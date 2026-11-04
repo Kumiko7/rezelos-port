@@ -1,9 +1,10 @@
 // Automated playback + comparison against the gameplay recordings.
 //
 // Plays a section on auto at the recordings' ×5 speed. Each rebuilt line knows
-// where it was seen (_src: recording + time). The viewer frame and the recording
-// frame one second into each line are compared, along with text, speaker and
-// on-screen duration.
+// where it was seen (_src: recording + time). The viewer and the recording are
+// compared at several moments into each line (OFFSETS: one frame alone mostly
+// measures where a motion happens to be), along with text, speaker and on-screen
+// duration.
 import { after } from './clock.js';
 
 const $ = s => document.querySelector(s);
@@ -14,7 +15,10 @@ const REGIONS = {
   bubble: [0.0, 0.07, 1.0, 0.34],    // speech bubble
 };
 const PANEL = { x: 552, w: 814, h: 1080 };   // game panel inside the 1920x1080 recording
-const AT = 1.0;                                 // seconds into a line where the frames are compared
+const AT = 1.0;                                 // seconds into a clip where its frame is compared
+// seconds of game time into a dialogue line where frames are compared (&frames=0.5,1,2 overrides);
+// a moment counts only while the line is still up in both the viewer and the recording
+const OFFSETS = (new URLSearchParams(location.search).get('frames') || '0.5,1,1.5,2').split(',').map(Number);
 const FLAT_VARIANCE = 9;                        // grey levels squared: below this a region is plain
 
 const norm = s => (s || '').replace(/[\s　\n]/g, '').replace(/[!！]/g, '！').replace(/[?？]/g, '？').replace(/―+|ー{2,}/g, '―');
@@ -123,11 +127,15 @@ export class Compare {
     this.onLine = e => {
       const id = e.detail.line.scenario_id;
       this.textStart.set(id, performance.now());
-      const capture = () => {
+      this.currentId = id;
+      const shots = new Map();                       // offset (s) -> canvas
+      this.shots.set(id, shots);
+      const capture = (at = AT) => {
+        if (this.currentId !== id) return;           // the line is gone: no frame for this moment
         const c = document.createElement('canvas');
         c.width = PANEL.w; c.height = PANEL.h;
         c.getContext('2d').drawImage(this.app.view, 0, 0, PANEL.w, PANEL.h);
-        this.shots.set(id, c);
+        shots.set(at, c);
       };
       // a clip is caught by its own clock (it may take a moment to load before it plays):
       // once past AT it is held on its frame at AT for the capture
@@ -141,7 +149,7 @@ export class Compare {
           resume?.();
         };
         poll();
-      } else after(AT * 1000 / p.timeScale, capture);
+      } else for (const at of OFFSETS) after(at * 1000 / p.timeScale, () => capture(at));
     };
     p.addEventListener('textStart', this.onLine);
     p.addEventListener('finished', () => this.finish(section), { once: true });
@@ -149,6 +157,7 @@ export class Compare {
   }
 
   async check({ line, n, elapsed }, ref) {
+    this.currentId = null;                           // its time is up (it stays drawn while we check)
     const src = line._src;
     const row = { n, id: line.scenario_id, text: line.msg_text, name: line.msg_character, video: line.video, checks: {} };
     if (!src?.video || src.kind === 'server_invisible') {
@@ -181,18 +190,35 @@ export class Compare {
       row.checks.timing = { level: r > 0.75 && r < 1.33 ? 'ok' : r > 0.5 && r < 2 ? 'warn' : 'bad',
                             value: `${(gameMs / 1000).toFixed(1)}s vs ${(refDur / 1000).toFixed(1)}s` };
     }
-    // visual: the viewer and the recording AT seconds after the line appeared (the line may be
-    // followed by an anime clip or a transition, so its end is not a good moment)
-    await this.seek(src.video, line.video ? src.t + AT : Math.min(u.t + AT, Math.max(u.t, u.end - 0.15)));
-    const cv = this.shots.get(line.scenario_id) || this.app.view;
-    const frame = document.createElement('canvas');
-    frame.width = PANEL.w; frame.height = PANEL.h;
-    frame.getContext('2d').drawImage(this.video, PANEL.x, 0, PANEL.w, PANEL.h, 0, 0, PANEL.w, PANEL.h);
-    for (const [k, reg] of Object.entries(REGIONS)) {
-      const c = corr(grayRegion(cv, cv.width, cv.height, reg), grayRegion(frame, PANEL.w, PANEL.h, reg));
+    // visual: the viewer and the recording at moments into the line (a clip: its frame at AT).
+    // A moment counts while the line is up in the recording (OCR end, less a sample) and the
+    // viewer captured it; with none, the latest the recording allows, against the live view.
+    const shots = this.shots.get(line.scenario_id) || new Map();
+    const upTo = u.end - u.t - 0.15;
+    let moments = line.video ? [[AT, src.t + AT]] : [...shots.keys()].filter(at => at <= upTo).map(at => [at, u.t + at]);
+    if (!moments.length) moments = [[null, line.video ? src.t + AT : Math.min(u.t + AT, Math.max(u.t, u.end - 0.15))]];
+    const sums = {}, frames = [];
+    let thumbs = null;
+    for (const [at, t] of moments) {
+      await this.seek(src.video, t);
+      const cv = (at != null && shots.get(at)) || this.app.view;
+      const frame = document.createElement('canvas');
+      frame.width = PANEL.w; frame.height = PANEL.h;
+      frame.getContext('2d').drawImage(this.video, PANEL.x, 0, PANEL.w, PANEL.h, 0, 0, PANEL.w, PANEL.h);
+      const f = { at };
+      for (const [k, reg] of Object.entries(REGIONS)) {
+        f[k] = +corr(grayRegion(cv, cv.width, cv.height, reg), grayRegion(frame, PANEL.w, PANEL.h, reg)).toFixed(2);
+        sums[k] = (sums[k] || 0) + f[k];
+      }
+      frames.push(f);
+      if (!thumbs || at === AT) thumbs = [this.thumb(cv), this.thumb(frame)];
+    }
+    for (const k of Object.keys(REGIONS)) {
+      const c = sums[k] / frames.length;
       row.checks[k] = { level: c >= 0.7 ? 'ok' : c >= 0.45 ? 'warn' : 'bad', value: +c.toFixed(2) };
     }
-    row.thumbs = [this.thumb(cv), this.thumb(frame)];
+    row.frames = frames;
+    row.thumbs = thumbs;
     row.ref = { video: src.video, t: u.t };
     this.add(row);
   }

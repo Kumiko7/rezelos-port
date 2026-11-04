@@ -4,11 +4,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "compare": "node tools/run.mjs compare",
+    "detect": "node tools/run.mjs detect"
   },
   "dependencies": {
     "pixi-live2d-display": "^0.4.0",
     "pixi.js": "^6.5.10",
     "vite": "^5.4.21"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.48.2"
   }
 }

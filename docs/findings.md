@@ -83,7 +83,9 @@ The viewer replays rebuilt sections with the game's own UI, models and effects. 
 
 ## Measuring against the recordings
 
-`?compare=<sections>` plays sections on auto at ×5 and compares each line with the recording: frames 1 s into the line (scene and bubble regions), text, speaker and on-screen duration. A line range (`?compare=1028:170-186`) keeps thumbnails; `analysis/scripts/compare_sheet.py` draws them and `compare_delta.py` diffs a range against a full run. A full run takes a few hours, so changes are checked on ranges.
+`?compare=<items>` plays on auto at ×5 and compares each line with the recording: frames at several moments into the line (0.5, 1, 1.5 and 2 s of game time while the line is up in both; one frame alone mostly measures where a motion happens to be), text, speaker and on-screen duration. Items are whole sections (`1028`), line ranges (`1028:170-186`) or scenes (`1028@3`); ranges and scenes keep thumbnails, which `analysis/scripts/compare_sheet.py` draws, and `compare_delta.py` diffs a report against a full run.
+
+Runs go through `viewer/tools/run.mjs` (`npm run compare --prefix viewer -- 1028@3,1029@2`): it builds the viewer, serves it and drives headless Chrome, so nothing depends on a browser window (a covered window throttles timers to ~1/s) or on the dev server (a reload restarts a run). Headless runs are several times faster than the browser pane (8 lines in ~12 s). Instead of full comparisons (hours), changes are checked scene by scene.
 
 Last full run (v4, before the latest work), 1,354 lines:
 
@@ -99,7 +101,7 @@ Since then, re-checked on ranges (scene correlation, v4 → now): 1029:1–60 0.
 
 Remaining gaps:
 
-- **Motions.** Until 2026-11-04 motion detection was mostly broken: a motion that once failed to load during a long run was cached as missing, scored as the unposed model, and the first motion in the list (`bikkuri`, a startle) won the tie, on 1,142 of 1,366 lines in the v4 detection. Fixed (failed requests are retried and never cached; a motion that does not load is skipped); a clean re-detection is in progress (`archive/detect/cards_motion2.json`) and still has to be applied and verified.
+- **Motions.** Until 2026-11-04 motion detection was mostly broken: a motion that once failed to load during a long run was cached as missing, scored as the unposed model, and the first motion in the list (`bikkuri`, a startle) won the tie, on 1,142 of 1,366 lines in the v4 detection. Two causes, both fixed: failed requests were cached (now retried and never cached; a motion that does not load is skipped), and a Live2D model instance can silently stop updating its drawn pose after many renders (detection now loads a fresh instance per line, with a per-line check that different motions render differently).
 - **Pose and expression within a line.** Beyond which motion: the motion phase, blinks and mouth differ. Picking a phase per line gains only ~0.03, and "no new motion" (idle) is often right but has to keep the previous loop playing rather than restart the idle motion.
 - **Fog density.** The recordings' fog leaves the middle much darker than the particle simulation does; nothing in the effect's data explains it.
 - **Dark scenes** (the prologue forest) correlate poorly because there is little contrast to compare.
@@ -114,8 +116,11 @@ Run Python scripts with `python -I` (isolated: a script folder must never shadow
 2. `apply_voices.py archive/scenario_build archive/voice/asr_ch01.json archive/voice_report.json`
 3. `minor_choices.py archive/scenario_build`, then `finalize_rebuild.py archive/scenario_build`
 4. `detect_bg.py` (all sections, or named ones), `detect_points.py`
-5. Card detection in the viewer: `?detect` (or `&files=…&out=…` for some sections, `&placement=<families>` to refit placement, `&cards=keep` for motions only). Long runs go on the preview build (port 5181), since a dev-server reload restarts them.
+5. Card detection: `node viewer/tools/run.mjs detect "<query>"` (query: `files=…&out=…` for some sections, `placement=<families>` to refit placement, `cards=keep` for motions only). It ends with `check_detect.py`, which fails the run when the results look broken (one motion on most lines, motions that rendered alike); never apply results that failed it.
 6. `apply_detections.py`, then `viewer/tools/build_data.py`
+7. Check the affected scenes: `node viewer/tools/run.mjs compare <section>@<scene>,…`
+
+The project is a git repository: code, docs, the scenario archive, the rebuild and the current detection results are tracked; game files, recordings, caches and generated viewer data are ignored (`.gitignore`).
 
 ## Where everything lives
 

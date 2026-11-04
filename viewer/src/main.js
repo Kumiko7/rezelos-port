@@ -99,30 +99,44 @@ async function main() {
     player.stop();
   });
   $('#run-compare').onclick = () => current && play(current);
-  // ?compare=1014,1009:170-185,...: run the comparison for each section (or a range of
-  // its lines) unattended and save each report to archive/detect/compare_<id>.json
+  // ?compare=1014,1009:170-185,1028@3,...: run the comparison for each section, a range
+  // of its lines, or one of its scenes, unattended, and save each report to
+  // archive/detect/compare_<item>.json. window.__done is set at the end (tools/run.mjs).
   const batch = new URLSearchParams(location.search).get('compare');
   if (batch) {
     document.querySelector('.modes button[data-mode="compare"]').click();
     (async () => {
+      const saved = [];
       for (const item of batch.split(',')) {
-        const [id, from, to] = item.split(/[:-]/).map(Number);
-        const section = index.flatMap(c => c.sections).find(s => s.id === id);
+        const [, sid, sep, a, b] = item.match(/^(\d+)(?:([:@])(\d+)(?:-(\d+))?)?$/) || [];
+        const section = index.flatMap(c => c.sections).find(s => s.id === +sid);
         if (!section) continue;
+        let from = sep === ':' ? +a : null, to = sep === ':' ? +b || null : null;
+        if (sep === '@') {
+          // a scene: its first and last line (file order) bound the run
+          const { lines } = await load(section);
+          const inScene = lines.filter(x => x._src?.scene === +a);
+          if (!inScene.length) continue;
+          [from, to] = [inScene[0].scenario_id, inScene.at(-1).scenario_id];
+        }
         const done = new Promise(r => player.addEventListener('finished', r, { once: true }));
-        await play(section, from || null, to || null);
+        await play(section, from, to);
         await done;
         await new Promise(r => setTimeout(r, 100));      // let Compare.finish build the report
-        await fetch(`/__save?name=compare_${item.replace(':', '_')}.json`, { method: 'POST', body: JSON.stringify(compare.report, null, 1) });
+        const name = `compare_${item.replace(/[:@]/, '_')}.json`;
+        await fetch(`/__save?name=${name}`, { method: 'POST', body: JSON.stringify(compare.report, null, 1) });
+        saved.push(name);
       }
       $('#status').textContent = 'comparison batch done';
-    })();
+      window.__done = { saved };
+    })().catch(e => { window.__done = { error: String(e) }; });
     return;
   }
   // ?detect[&files=a.json,b.json]: render-and-match cards/motions against the recordings
   if (new URLSearchParams(location.search).has('detect')) {
     const { run } = await import('./detect.js');
     window.detection = run(app, s => { $('#status').textContent = s; });
+    window.detection.then(() => { window.__done = { detect: true }; }, e => { window.__done = { error: String(e) }; });
     return;
   }
   // deep link: #s=<section>&l=<line>

@@ -1,0 +1,83 @@
+// Headless runs of the viewer's comparison and detection, independent of the dev
+// server and of any browser window (a covered or hidden window throttles timers;
+// a dev-server reload restarts a run).
+//
+//   node viewer/tools/run.mjs compare 1028@3,1029@2,1010:83-110
+//   node viewer/tools/run.mjs detect "cards=keep&placement=keep&files=ch001_s1019.json&out=cards_x.json"
+//
+// It builds the viewer into viewer/dist-run (--no-build reuses it), serves the build
+// with the viewer's own middleware (recordings, /__save into archive/detect), opens it
+// in headless Chrome and waits for the page to set window.__done. Then:
+//   compare - prints compare_summary.py for the saved reports
+//   detect  - runs check_detect.py on the results; its failure fails the run
+// Options: --port N (5182), --timeout MIN (240), --headed.
+import { spawnSync } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build, preview } from 'vite';
+import { chromium } from 'playwright-core';
+
+const VIEWER = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = path.resolve(VIEWER, '..');
+const OUT_DIR = 'dist-run';
+
+const args = process.argv.slice(2);
+const flag = name => args.includes(name);
+const opt = (name, d) => (args.includes(name) ? args[args.indexOf(name) + 1] : d);
+const [mode, what] = args.filter((a, i) => !a.startsWith('--') && !args[i - 1]?.match(/^--(port|timeout)$/));
+if (!['compare', 'detect'].includes(mode) || (mode === 'compare' && !what)) {
+  console.error('usage: run.mjs compare <items> | run.mjs detect [query]  [--no-build] [--port N] [--timeout MIN] [--headed]');
+  process.exit(2);
+}
+const port = +opt('--port', 5182);
+const timeoutMs = +opt('--timeout', 240) * 60_000;
+const config = { configFile: path.join(VIEWER, 'vite.config.js'), root: VIEWER, logLevel: 'warn' };
+
+const python = script => (...a) => spawnSync('python', ['-I', path.join(ROOT, 'analysis', 'scripts', script), ...a],
+  { cwd: ROOT, stdio: 'inherit', env: { ...process.env, PYTHONIOENCODING: 'utf-8' } }).status;
+
+async function main() {
+  if (!flag('--no-build')) await build({ ...config, build: { outDir: OUT_DIR, emptyOutDir: true } });
+  const server = await preview({ ...config, build: { outDir: OUT_DIR }, preview: { port, strictPort: true } });
+  const browser = await chromium.launch({
+    channel: 'chrome', headless: !flag('--headed'),
+    args: ['--autoplay-policy=no-user-gesture-required', '--use-angle=d3d11', '--enable-gpu', '--mute-audio'],
+  });
+  let status = 1;
+  try {
+    const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+    page.on('console', m => { if (['warning', 'error'].includes(m.type())) console.log(`[page ${m.type()}] ${m.text()}`); });
+    page.on('pageerror', e => console.log(`[page error] ${e.message}`));
+    const query = mode === 'compare' ? `compare=${what}` : `detect&${what || ''}`;
+    await page.goto(`http://localhost:${port}/?${query}`);
+    const start = Date.now();
+    let last = '';
+    let done = null;
+    while (!done) {
+      if (Date.now() - start > timeoutMs) throw new Error('timed out');
+      await page.waitForTimeout(2000);
+      done = await page.evaluate(() => window.__done || null);
+      const s = await page.evaluate(() => document.querySelector('#status')?.textContent || '');
+      if (s && s !== last) { last = s; process.stdout.write(`\r${s.slice(0, 100).padEnd(100)}`); }
+    }
+    process.stdout.write('\n');
+    if (done.error) throw new Error(done.error);
+    const minutes = ((Date.now() - start) / 60_000).toFixed(1);
+    if (mode === 'compare') {
+      console.log(`compared in ${minutes} min: ${done.saved.join(', ')}`);
+      python('compare_summary.py')(path.join(ROOT, 'archive', 'detect'), ...done.saved.map(n => n.replace(/^compare_|\.json$/g, '')));
+      status = 0;
+    } else {
+      const out = (what || '').match(/(?:^|&)out=([^&]+)/)?.[1] || 'cards.json';
+      console.log(`detected in ${minutes} min: archive/detect/${out}`);
+      status = python('check_detect.py')(path.join(ROOT, 'archive', 'detect', out));
+      if (status) console.log('sanity checks FAILED: do not apply these results');
+    }
+  } finally {
+    await browser.close();
+    await new Promise(r => server.httpServer.close(r));
+  }
+  process.exit(status);
+}
+
+main().catch(e => { console.error(e); process.exit(1); });
