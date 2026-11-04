@@ -145,6 +145,7 @@ export class Player extends EventTarget {
     this.stage.playVoice(null);
     this.stage.stopMovie();
     this.stage.setEffect(null);
+    this.stage.stopSe();
   }
 
   async play(section, lines, videos, movies, startId = null, endId = null) {
@@ -204,6 +205,8 @@ export class Player extends EventTarget {
     }
     if (line.bg_picture) await st.setBackground(line.bg_picture);
     if (line.command?.includes('stopbgm')) st.stopBgm();    // (ADV command, detect_bgm.py)
+    if (line.command?.includes('stopse')) st.stopSe();      // (ADV command, detect_sfx.py)
+    if (line.se) st.playSe(line.se);
     if (line.bg_music) st.playBgm(line.bg_music);
     st.setEffect(line._src?.effect || null);         // a screen effect seen in the recording (detect_bg.py)
     if (line.video) return this.showMovie(line, token);

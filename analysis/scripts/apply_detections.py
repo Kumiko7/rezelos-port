@@ -6,6 +6,7 @@
   archive/detect/points.json     (detect_points.py) -> _src.points, the bar's values per line
   archive/detect/bgm_music.json  (detect_bgm.py)    -> bg_music where a track starts, stopbgm where it stops
   archive/detect/faces.json      (detect_faces.py)  -> _src.choice.faces, each option's Subaru face
+  archive/detect/sfx_hits.json   (detect_sfx.py)    -> se where an effect plays, stopse where a loop ends
   NAME_FIXES                                       -> speaker labels the OCR misread
 
 Cards: _src.card is the model on screen (null = nobody) and _src.card_motion the
@@ -66,6 +67,67 @@ def speaker_families(cards):
 
 
 STOP, UNKNOWN = 'stop', None
+# sounds of the game's own UI (the points bar, choices, cards, battles), not the scenario's
+SYSTEM_SE = {'point_get', 'point_get2', 'card_draw', 'card_discard', 'branch_in01', 'challenge_clear',
+             'battle_start'}
+SE_REACH = 15.0             # s: an effect this long after its line's start belongs to it
+LOOP_GAP = 20.0             # s: hearings of a loop this close are one run
+
+
+def apply_sfx(lines, sfx):
+    """Sound effects heard in the recordings (detect_sfx.py, confirmed hits only). An effect
+    goes to the line on screen when it starts; a *_loop effect's run of hearings starts on
+    one line and gets stopse on the line where it was last heard. The original recordings
+    decide for the lines they show (straightbet's agree with them on 79% of shared lines,
+    ±1), straightbet fills in the rest. Returns the number of effects placed."""
+    if not sfx:
+        return 0
+    sights = collections.defaultdict(list)
+    for x in lines:
+        s = x.get('_src') or {}
+        for c in s.get('copies') or ([{'video': s['video'], 't': s['t']}] if s.get('t') is not None else []):
+            if c['video'] in sfx:
+                sights[c['video']].append((c['t'], x['scenario_id']))
+    by_id = {x['scenario_id']: x for x in lines}
+    decided = set()                                   # lines an original recording shows
+    for v in sights:
+        if not v.startswith('sb_'):
+            decided.update(sid for _, sid in sights[v])
+    starts, stops = {}, {}
+    for v in sorted(sights, key=lambda v: (v.startswith('sb_'), v)):
+        tl = sorted(sights[v])
+
+        def line_at(t):
+            c = [(lt, sid) for lt, sid in tl if lt <= t + 0.5]
+            return c[-1][1] if c and t - c[-1][0] <= SE_REACH else None
+        runs = {}
+        for h in sfx[v]:
+            if not h.get('ok') or h['effect'] in SYSTEM_SE or ';' in h['effect']:
+                continue
+            sid = line_at(h['t'])
+            if sid is None or (v.startswith('sb_') and sid in decided):
+                continue
+            if h['effect'].endswith('_loop'):
+                r = runs.get(h['effect'])
+                if r and h['t'] - r['last'] <= LOOP_GAP:
+                    r['last'], r['end'] = h['t'], sid
+                    continue
+                if r:
+                    stops.setdefault(r['end'], set()).add(h['effect'])
+                runs[h['effect']] = {'last': h['t'], 'end': sid}
+            starts.setdefault(sid, h['effect'])
+        for e, r in runs.items():
+            stops.setdefault(r['end'], set()).add(e)
+    for x in lines:
+        src = x.setdefault('_src', {})
+        src.setdefault('data_se', x['se'])
+        x['se'] = starts.get(x['scenario_id'], '')
+        x['command'] = [c for c in x['command'] if c != 'stopse'] + [''] * x['command'].count('stopse')
+        if x['scenario_id'] in stops and x['scenario_id'] not in starts and '' in x['command']:
+            x['command'][x['command'].index('')] = 'stopse'
+        if x['se']:
+            src['se_heard'] = True
+    return len(starts)
 FACE_MARGIN = 0.01          # summed margins a face needs over the next best (one sighting's
                             # margin is often under 0.01; sightings of one choice mostly agree)
 
@@ -186,6 +248,7 @@ def apply_bgm(lines, music):
 def main():
     bg, cards, points, music = load('bg.json'), load('cards.json'), load('points.json'), load('bgm_music.json')
     faces = load('faces.json')
+    sfx = load('sfx_hits.json')
     speaker_fam = speaker_families(cards)
     if load('placement.json'):
         shutil.copy2(os.path.join(ARCHIVE, 'detect', 'placement.json'), os.path.join(LIVE2D, 'placement.json'))
@@ -303,11 +366,12 @@ def main():
         apply_rewards(lines, all_reads)
         apply_faces(lines, faces.get(name, []))
         n_bgm = apply_bgm(lines, music)
+        n_se = apply_sfx(lines, sfx)
         json.dump(lines, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
         for x in lines:
             x.pop('_src', None)
         json.dump(lines, open(os.path.join(ARCHIVE, 'scenario', name), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
-        print(f'{name:24s} bg changed {n_bg:4d}, card fields changed {n_card:4d}, music changes {n_bgm}')
+        print(f'{name:24s} bg changed {n_bg:4d}, card fields changed {n_card:4d}, music changes {n_bgm}, effects {n_se}')
 
 
 if __name__ == '__main__':

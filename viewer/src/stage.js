@@ -402,6 +402,22 @@ export class Stage {
     this.bgm = a;
   }
 
+  // ADV sound effects (se on a line, detect_sfx.py): one-shots play over each other; a
+  // *_loop effect (ambience, a carriage) loops until the stopse command
+  playSe(name) {
+    const a = new Audio(`/se/${name}.ogg`);
+    a.volume = 0.6;
+    a.playbackRate = this.timeScale;
+    a.loop = name.endsWith('_loop');
+    if (a.loop) (this.seLoops ||= []).push(a);
+    a.play().catch(() => {});
+  }
+
+  stopSe() {
+    for (const a of this.seLoops || []) a.pause();
+    this.seLoops = [];
+  }
+
   // stopbgm fades the music out (AudioManager.StopBGM(fade = 1))
   stopBgm(fade = 1) {
     const a = this.bgm;

@@ -67,6 +67,20 @@ def bgm():
     print('bgm', n)
 
 
+def se():
+    """ADV sound effects (se_adv.acb, decoded per cue into archive/sfx by vgmstream)."""
+    n = 0
+    for f in sorted(glob.glob(os.path.join(ROOT, 'archive', 'sfx', '*.wav'))):
+        name = os.path.basename(f)[:-4]
+        if ';' in name:                  # streams shared by several cues: named by the first
+            name = name.split(';')[0].strip()
+        out = os.path.join(OUT, 'se', name + '.ogg')
+        if todo(out):
+            subprocess.run([FFMPEG, '-v', 'error', '-y', '-i', f, '-c:a', 'libopus', '-b:a', '96k', out])
+            n += 1
+    print('se', n)
+
+
 def voices():
     n = 0
     for f in sorted(glob.glob(os.path.join(ROOT, 'archive', 'voice', 'wav', '*', '*.wav'))):
@@ -88,5 +102,5 @@ def movies():
 
 
 if __name__ == '__main__':
-    for step in (sys.argv[1:] or ['backgrounds', 'stills', 'bgm', 'voices', 'movies']):
+    for step in (sys.argv[1:] or ['backgrounds', 'stills', 'bgm', 'se', 'voices', 'movies']):
         globals()[step]()

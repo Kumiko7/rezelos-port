@@ -11,6 +11,7 @@ from difflib import SequenceMatcher
 
 TOP_HUD = 70          # branch-points bar / home HUD live above this
 POINTS_VALUE = re.compile(r"[0-9]{1,4}")
+VOICE_ICON = re.compile(r"[(（][1lI|)）]?|[1lI|]")
 # the "ANIME" tag on anime clips and pictures, top-left of the clip square; OCR reads it as
 # ANIME, ANME, ANIE, ... so it is matched by place and shape: a few Latin capitals at the left edge
 ANIME_TAG = re.compile(r'[A-Z1l]{2,6}')
@@ -22,6 +23,10 @@ def is_anime_tag(l):
 
 def norm(s):
     return s.replace(' ', '').replace('!', '！').replace('?', '？')
+
+
+def is_voice_icon(l):
+    return l['box'][0] >= 550 and l['box'][1] < 140 and bool(VOICE_ICON.fullmatch(l['text'].replace(' ', '')))
 
 
 def is_name_tab(l):
@@ -37,7 +42,11 @@ def split_name(lines):
     vertical gaps); anything elsewhere on screen (choice buttons, battle UI)
     goes to extras.
     """
-    lines = sorted((l for l in lines if l['box'][1] >= TOP_HUD and not is_anime_tag(l)), key=lambda l: l['box'][1])
+    # the newer version's (straightbet) voice icon at the right of the tab's row, read as
+    # "(1", "(", "(I": dropped, or it sorts before the tab and is taken for it, which chops
+    # the line into fragments too short to keep
+    lines = sorted((l for l in lines if l['box'][1] >= TOP_HUD and not is_anime_tag(l) and not is_voice_icon(l)),
+                   key=lambda l: l['box'][1])
     # a bare number on top is a points value, not the tab: in some straightbet recordings
     # the bar's digits reach below TOP_HUD and were taken for the name, pushing the line
     # to extras
@@ -46,12 +55,16 @@ def split_name(lines):
     name = ''
     if lines and is_name_tab(lines[0]):
         a = lines[0]
-        nxt = lines[1] if len(lines) > 1 else None
+        # the line after the tab is the first one below it: the newer version (straightbet)
+        # draws a voice icon on the tab's own row, read as "(1", which made the tab look like
+        # the text and pushed the real line into extras (124 units)
+        below = [l for l in lines[1:] if l['box'][1] >= a['box'][3]]
+        nxt = below[0] if below else None
         if nxt is None:
             if a['box'][1] < 140:       # tab shown before the body types out
                 return norm(a['text']), [], []
         elif nxt['box'][1] - a['box'][3] >= 8 and a['box'][0] <= nxt['box'][0] + 12:
-            name, lines = norm(a['text']), lines[1:]
+            name, lines = norm(a['text']), below          # (icons on the tab's row are dropped)
     if not lines:
         return name, [], []
     body, extras = [lines[0]], []

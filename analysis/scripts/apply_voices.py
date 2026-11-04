@@ -30,7 +30,10 @@ ARCHIVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '
 SERVER = os.path.join(ARCHIVE, 'backup', 'scenario_20261028')
 LEAD = 0.5          # s: a voice may start this long before its line's first OCR sample
 REACH = 12.0        # s: and at most this long after it
-EARLY = 1.5         # s: a line OCR first sees this long after its voice started
+EARLY = 4.0         # s: a line OCR first sees this long after its voice started (1.5 missed
+                    # 5 lines whose transcript matched the next line at 92-100)
+MISSING = 30        # a heard clip whose words match no candidate line this well is left out:
+                    # its line is probably not in the build (a Ferris clip on an Emilia line)
 REPLY_AFTER = 1.2   # s: a Subaru clip this long into a choice line is a reply
 STRONG = 12         # votes: a hearing that places a clip on its own; weaker ones (short
                     # grunts) only between their neighbours in the sequence
@@ -102,10 +105,11 @@ def main():
         def on_screen(h):
             sl = seen.get(h['video'], [])
             before = [(t, i) for t, i in sl if t <= h['t'] + LEAD and h['t'] - t <= REACH][-2:]
-            after = [(t, i) for t, i in sl if h['t'] + LEAD < t <= h['t'] + EARLY][:1]
+            after = [(t, i) for t, i in sl if h['t'] + LEAD < t <= h['t'] + EARLY][:2]
             return [(10, t, i) for t, i in before[-1:]] + [(0, t, i) for t, i in before[:-1] + after]
 
         own, reply = {}, {}                               # line -> (votes, clip); (line, option) -> clip
+        misfit = {}                                      # heard clips no hearing of fits a line
         for c in clips:
             for h in hits.get(c, []):
                 if h['votes'] < STRONG:
@@ -114,6 +118,13 @@ def main():
                 if not cands:
                     continue
                 _, t, i = max(cands, key=lambda z: z[0] + text_score(c, z[2]))
+                words = kana(asr[c]['text'])
+                # (words alone: a speaker described before being named, 紫髪の騎士 for Julius,
+                # would cost the speaker term and fail lines that are right)
+                if len(set(words)) >= 6 and max(fuzz.ratio(words, lk[z[2]]) for z in cands) < MISSING:
+                    misfit.setdefault(c, h)          # another hearing (a replay) may fit
+                    continue
+                misfit.pop(c, None)
                 x = lines[i]
                 opts = [b['msg_quote_subject'] for b in x['branch_list']]
                 if len(x['branch_list']) == 2 and all(opts) and parse(c)['speaker'] == 'subaru'                         and h['t'] - t > REPLY_AFTER:
@@ -123,6 +134,10 @@ def main():
                 if h['votes'] > own.get(i, (0, None))[0]:
                     own[i] = (h['votes'], c)
                 break                                     # the best hearing decides
+        for c, h in misfit.items():
+            if not any(c == oc for _, oc in own.values()) and c not in reply.values():
+                report.setdefault('missing', []).append({'sec': sec, 'clip': c, 'asr': asr[c]['text'],
+                                                         'video': h['video'], 't': h['t']})
         placed = {c: i for i, (_, c) in own.items()}      # clips that lost a line to a stronger one stay free
         placed.update({c: i for (i, _), c in reply.items()})
         for i, (_, c) in own.items():
