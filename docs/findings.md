@@ -27,7 +27,7 @@ Every asset the scenarios reference is in `archive/files/AssetBundle/assets` (31
 | --- | --- | --- |
 | Story voices | `advs_chapterCC_sectionSSS.cpk` (one pack per section) | 10,580 encrypted HCA clips; extracted with our CPK reader and decoded by vgmstream |
 | Battle-dialogue voices | `advs_stage82xxxx_scene.cpk` (18 packs) | 999 clips; the server serves no battle scenarios to use them |
-| Anime clips | `adv_movie_*.usm` (153) | Encrypted VP9 + ADX; decrypted to `archive/movies/*.mkv`, about 23 min |
+| Anime clips | `adv_movie_*.usm` (153) | Encrypted VP9 + ADX; decrypted to `archive/movies/*.mkv`, about 23 min. Audio is masked per chunk from 0x140, except the plain header chunk; until 2026-11-04 the extractor took the header for an unmasked stream and every clip came out silent. 151 clips have sound; 11502 and 11803 are silent in the game too (their audio decrypts to zeros) |
 | Backgrounds, music, Live2D | `adv_bg*.png`, `bgm_adv*.acb`, `ac_*.prefab` / `.anim` | 295 backgrounds and 37 music tracks exist; the server data uses only 36 and 6 |
 
 ## Server data quality

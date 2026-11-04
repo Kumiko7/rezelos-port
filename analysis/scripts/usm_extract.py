@@ -1,7 +1,7 @@
 """Decrypt and demux CRI USM movies (adv_movie_*.usm etc.) to playable files.
 
 Key: CriWareDecrypterConfig.key serialized in the APK's assets/bin/Data/level0.
-Video is VP9 in IVF; audio is ADX. Both are muxed into <out>/<name>.mkv with ffmpeg.
+Video is VP9 in IVF; audio is ADX, masked per chunk. Both are muxed into <out>/<name>.mkv with ffmpeg.
 
 usage: usm_extract.py <out_dir> <ffmpeg> <file.usm>...
 """
@@ -89,7 +89,10 @@ def demux(path):
             if sig == b'@SFV':
                 v += unmask_video(body)
             elif sig == b'@SFA':
-                a += body
+                # each audio chunk is masked on its own from 0x140; the first holds the
+                # plain ADX header (0x8000), which once made every chunk look unmasked
+                # and turned the clips' audio into silence (fixed 2026-11-04)
+                a += body if body[:2] == b'\x80\x00' else unmask_audio(body)
         p += 8 + size
     return bytes(v), bytes(a)
 
@@ -105,8 +108,6 @@ def main():
             open(vf, 'wb').write(v)
             cmd = [ffmpeg, '-v', 'error', '-y', '-i', vf]
             if a:
-                if a[:2] != b'\x80\x00':  # ADX header missing -> masked audio
-                    a = unmask_audio(a)
                 open(af, 'wb').write(a)
                 cmd += ['-i', af]
             # ADX can't be stream-copied into MKV; video is copied untouched
