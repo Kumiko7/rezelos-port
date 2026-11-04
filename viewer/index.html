@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scenario Viewer</title>
+  <link rel="stylesheet" href="/src/style.css">
+  <script src="/lib/live2dcubismcore.min.js"></script>
+</head>
+<body>
+  <aside id="browser">
+    <header>
+      <h1>Scenario Viewer</h1>
+      <div class="modes">
+        <button data-mode="manual" class="active">Manual</button>
+        <button data-mode="compare">Auto + compare</button>
+      </div>
+    </header>
+    <input id="filter" type="search" placeholder="Filter sections (name, id, route)">
+    <div id="chapters"></div>
+  </aside>
+
+  <main id="stage-wrap">
+    <div id="stage"></div>
+    <div id="status"></div>
+  </main>
+
+  <aside id="compare" hidden>
+    <header>
+      <h2>Reference recording</h2>
+      <div id="compare-controls">
+        <button id="run-compare">Run section</button>
+        <button id="export-report" disabled>Export report</button>
+      </div>
+    </header>
+    <div id="ref-frame"><video id="ref-video" muted preload="auto"></video></div>
+    <div id="summary"></div>
+    <table id="diffs"><thead><tr><th>#</th><th>Line</th><th>Checks</th></tr></thead><tbody></tbody></table>
+  </aside>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

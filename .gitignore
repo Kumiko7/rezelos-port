@@ -1,0 +1,48 @@
+# Tracked: code, docs, and the project's own outputs (scenario JSON, the rebuild,
+# detection results). Not tracked: the game's files and anything extracted or
+# regenerated from them, the recordings, raw caches, tools and build output.
+
+# environments, dependencies, build output
+.venv/
+node_modules/
+viewer/dist*/
+__pycache__/
+*.pyc
+
+# the game: APK, asset bundles, IL2CPP dumps, third-party tools
+/apk/
+/tools/
+analysis/DummyDll/
+analysis/dump.cs
+analysis/il2cpp.h
+analysis/global-metadata.decrypted.dat
+analysis/script.json
+analysis/stringliteral.json
+
+# extracted / generated viewer data (viewer/tools/*, build_data.py) and the
+# Live2D Cubism Core runtime (proprietary: download it from Live2D)
+viewer/public/
+viewer/extract/
+
+# archive: source material and caches (large, or regenerated)
+archive/files/
+archive/recordings/
+archive/movies/
+archive/voice/
+archive/ocr_raw/
+archive/server/
+archive/backup/
+archive/snaps/
+
+# detection: keep the current results and the last full comparison (compare_v4);
+# partial comparison reports (with thumbnails) and hand-made backups stay local
+archive/detect/compare_*.json
+archive/detect/compare_baseline/
+archive/detect/compare_sampled/
+archive/detect/compare_final/
+archive/detect/compare_v2/
+archive/detect/compare_v3/
+archive/detect/*_v[0-9]*.json
+archive/detect/cards_redo*.json
+archive/detect/cards_m_test.json
+archive/detect/cards_motion*.json

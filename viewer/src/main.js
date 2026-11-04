@@ -1,0 +1,140 @@
+import * as PIXI from 'pixi.js';
+import { loadUI } from './unityui.js';
+import { Stage, W, H } from './stage.js';
+import { Player } from './player.js';
+import { Compare } from './compare.js';
+
+window.PIXI = PIXI;   // pixi-live2d-display expects it
+
+const $ = s => document.querySelector(s);
+
+async function main() {
+  const app = new PIXI.Application({ width: W, height: H, backgroundColor: 0x000000, preserveDrawingBuffer: true,
+                                     antialias: true, autoDensity: false });
+  $('#stage').appendChild(app.view);
+  // A hidden page gets no animation frames, which would freeze the UI clips and
+  // the ticker-driven playback (unattended comparison runs, a covered pane).
+  // Keep the ticker going from a MessageChannel loop, which isn't throttled.
+  // A covered pane isn't "hidden" but gets about one frame a second, so the pump steps in
+  // whenever the ticker has fallen behind, hidden or not.
+  const pump = new MessageChannel();
+  pump.port1.onmessage = () => {
+    const now = performance.now();
+    if (now - PIXI.Ticker.shared.lastTime >= 16) { PIXI.Ticker.shared.update(now); app.render(); }
+    pump.port2.postMessage(0);
+  };
+  pump.port2.postMessage(0);
+  await loadUI();
+  const stage = new Stage(app);
+  const ui = new PIXI.Container();
+  app.stage.addChild(stage.root, ui);
+  const player = new Player(app, stage, ui);
+  await player.init();
+  window.viewer = { app, stage, player };   // for debugging from the console
+  player.addEventListener('status', e => { $('#status').textContent = e.detail; });
+  player.addEventListener('line', e => {
+    const l = e.detail.line;
+    $('#status').textContent = `${current?.id ?? ''} · line ${l.scenario_id}` + (l._src?.video ? ` · ref ${l._src.video} @ ${l._src.t?.toFixed?.(1)}s` : '');
+  });
+
+  const index = await (await fetch('/data/index.json')).json();
+  const movies = await (await fetch('/data/movies.json')).json();
+  const compare = new Compare(app, player, index);
+  let current = null;
+
+  async function load(section) {
+    current = section;
+    document.querySelectorAll('.section').forEach(el => el.classList.toggle('current', +el.dataset.id === section.id));
+    const lines = await (await fetch(`/data/scenario/${section.file}`)).json();
+    const videos = section.videos ? await (await fetch(`/data/scenario/${section.file.replace('.json', '.videos.json')}`)).json() : [];
+    return { lines, videos };
+  }
+
+  async function play(section, startId = null, endId = null) {
+    const { lines, videos } = await load(section);
+    location.hash = `s=${section.id}` + (startId ? `&l=${startId}` : '');
+    if (mode === 'compare') return compare.run(section, lines, videos, movies, startId, endId);
+    player.chooser = null;
+    player.afterLine = null;
+    player.play(section, lines, videos, movies, startId);
+  }
+
+  // ---- section browser ----
+  const list = $('#chapters');
+  for (const ch of index) {
+    const det = document.createElement('details');
+    det.className = 'chapter';
+    det.open = ch.id <= 1;
+    det.innerHTML = `<summary>${ch.title} ${ch.name}</summary>`;
+    for (const s of ch.sections) {
+      const el = document.createElement('div');
+      el.className = 'section';
+      el.dataset.id = s.id;
+      el.dataset.search = `${s.id} ${s.name} ${s.route} ${ch.name}`.toLowerCase();
+      el.innerHTML = `<span class="id">${s.id}</span><span>${s.name || '—'}`
+        + `<span class="badge ${s.rebuilt ? 'rebuilt' : 'server'}">${s.rebuilt ? 'rebuilt' : 'server'}</span></span>`
+        + `<span class="route">${s.route}</span>`;
+      el.onclick = () => play(s);
+      det.appendChild(el);
+    }
+    list.appendChild(det);
+  }
+  $('#filter').oninput = e => {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll('.section').forEach(el => { el.hidden = !!q && !el.dataset.search.includes(q); });
+    document.querySelectorAll('details.chapter').forEach(d => {
+      const any = [...d.querySelectorAll('.section')].some(el => !el.hidden);
+      d.hidden = !any;
+      if (q && any) d.open = true;
+    });
+  };
+
+  // ---- modes ----
+  let mode = 'manual';
+  document.querySelectorAll('.modes button').forEach(b => b.onclick = () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll('.modes button').forEach(x => x.classList.toggle('active', x === b));
+    $('#compare').hidden = mode !== 'compare';
+    document.body.style.gridTemplateColumns = mode === 'compare' ? '300px 1fr 480px' : '300px 1fr';
+    player.stop();
+  });
+  $('#run-compare').onclick = () => current && play(current);
+  // ?compare=1014,1009:170-185,...: run the comparison for each section (or a range of
+  // its lines) unattended and save each report to archive/detect/compare_<id>.json
+  const batch = new URLSearchParams(location.search).get('compare');
+  if (batch) {
+    document.querySelector('.modes button[data-mode="compare"]').click();
+    (async () => {
+      for (const item of batch.split(',')) {
+        const [id, from, to] = item.split(/[:-]/).map(Number);
+        const section = index.flatMap(c => c.sections).find(s => s.id === id);
+        if (!section) continue;
+        const done = new Promise(r => player.addEventListener('finished', r, { once: true }));
+        await play(section, from || null, to || null);
+        await done;
+        await new Promise(r => setTimeout(r, 100));      // let Compare.finish build the report
+        await fetch(`/__save?name=compare_${item.replace(':', '_')}.json`, { method: 'POST', body: JSON.stringify(compare.report, null, 1) });
+      }
+      $('#status').textContent = 'comparison batch done';
+    })();
+    return;
+  }
+  // ?detect[&files=a.json,b.json]: render-and-match cards/motions against the recordings
+  if (new URLSearchParams(location.search).has('detect')) {
+    const { run } = await import('./detect.js');
+    window.detection = run(app, s => { $('#status').textContent = s; });
+    return;
+  }
+  // deep link: #s=<section>&l=<line>
+  const h = new URLSearchParams(location.hash.slice(1));
+  const linked = h.get('s') && index.flatMap(c => c.sections).find(s => s.id === +h.get('s'));
+  if (linked) play(linked, h.get('l') ? +h.get('l') : null);
+
+  window.addEventListener('keydown', e => {
+    if (e.key === ' ' || e.key === 'Enter') player.wake?.('tap');
+    if (e.key === 'a') player.setAuto(!player.auto);
+    if (e.key === 's') player.setSpeed(!player.speed);
+  });
+}
+
+main().catch(e => { console.error(e); document.body.insertAdjacentHTML('beforeend', `<pre style="color:#f88">${e.stack}</pre>`); });

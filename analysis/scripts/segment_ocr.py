@@ -1,0 +1,124 @@
+"""Group per-sample OCR (ocr_video.py output) into displayed text units.
+
+A unit is one dialogue line as shown on screen: it types out over several
+samples, holds, then is replaced. For each unit we keep the speaker name (the
+small tab above the body), the final body text, and start/end times.
+
+usage: segment_ocr.py <ocr.jsonl> <out.json>
+"""
+import json, re, sys
+from difflib import SequenceMatcher
+
+TOP_HUD = 70          # branch-points bar / home HUD live above this
+# the "ANIME" tag on anime clips and pictures, top-left of the clip square; OCR reads it as
+# ANIME, ANME, ANIE, ... so it is matched by place and shape: a few Latin capitals at the left edge
+ANIME_TAG = re.compile(r'[A-Z1l]{2,6}')
+
+
+def is_anime_tag(l):
+    return l['box'][0] < 80 and bool(ANIME_TAG.fullmatch(l['text'].replace(' ', '')))
+
+
+def norm(s):
+    return s.replace(' ', '').replace('!', '！').replace('?', '？')
+
+
+def is_name_tab(l):
+    """The speaker tab: a short, small line at the bubble's top-left."""
+    h = l['box'][3] - l['box'][1]
+    return len(l['text']) <= 16 and h <= 21
+
+
+def split_name(lines):
+    """Return (name, body_lines, extras).
+
+    body is the tight block of lines under the name (same left edge, small
+    vertical gaps); anything elsewhere on screen (choice buttons, battle UI)
+    goes to extras.
+    """
+    lines = sorted((l for l in lines if l['box'][1] >= TOP_HUD and not is_anime_tag(l)), key=lambda l: l['box'][1])
+    name = ''
+    if lines and is_name_tab(lines[0]):
+        a = lines[0]
+        nxt = lines[1] if len(lines) > 1 else None
+        if nxt is None:
+            if a['box'][1] < 140:       # tab shown before the body types out
+                return norm(a['text']), [], []
+        elif nxt['box'][1] - a['box'][3] >= 8 and a['box'][0] <= nxt['box'][0] + 12:
+            name, lines = norm(a['text']), lines[1:]
+    if not lines:
+        return name, [], []
+    body, extras = [lines[0]], []
+    for l in lines[1:]:
+        prev = body[-1]
+        if l['box'][1] - prev['box'][3] < 20 and abs(l['box'][0] - body[0]['box'][0]) < 60:
+            body.append(l)
+        else:
+            extras.append(l)
+    return name, body, extras
+
+
+def same_unit(cur, new):
+    if not cur or not new:
+        return False
+    if new.startswith(cur[:max(1, len(cur) - 2)]) or cur.startswith(new[:max(1, len(new) - 2)]):
+        return True
+    return SequenceMatcher(None, cur, new).ratio() >= 0.75
+
+
+def finalize(u):
+    texts = u.pop('texts')
+    m = max(len(t.replace('\n', '')) for t in texts)
+    full = [t for t in texts if len(t.replace('\n', '')) >= m * 0.95]
+    u['text'] = max(set(full), key=full.count)
+    names = [n for n in u.pop('names') if n]
+    u['name'] = max(set(names), key=names.count) if names else ''
+    u['samples'] = len(texts)
+    ex = u.pop('extras')
+    # keep extras that were on screen for a good part of the unit (choice
+    # buttons), ordered top-to-bottom then left-to-right like the buttons
+    words = [e[0] for e in ex]
+    keep = {w for w in words if words.count(w) >= max(2, len(texts) // 4)}
+    pos = {}
+    for w, x, y in ex:
+        if w in keep and w not in pos:
+            pos[w] = (y // 40, x)
+    u['extras'] = sorted(keep, key=lambda w: pos[w])
+    return u
+
+
+def segment(rows):
+    units, cur, pending_name = [], None, ''
+    for r in rows:
+        name, body, extras = split_name(r['lines'])
+        text = norm(''.join(l['text'] for l in body))
+        if not text and name:
+            pending_name = name          # bubble tab visible, body not typed yet
+            continue
+        name = name or pending_name
+        ex = [(norm(l['text']), l['box'][0], l['box'][1]) for l in extras]
+        shown = '\n'.join(norm(l['text']) for l in body)   # bubble line breaks kept
+        if cur and same_unit(cur['texts'][-1].replace('\n', ''), text) and r['t'] - cur['end'] <= 0.5:
+            cur['texts'].append(shown); cur['names'].append(name); cur['end'] = r['t']; cur['extras'] += ex
+            continue
+        if cur:
+            units.append(finalize(cur))
+            cur = None
+        if text:
+            pending_name = ''
+            cur = {'start': r['t'], 'end': r['t'], 'texts': [shown], 'names': [name], 'extras': ex,
+                   'box': [min(l['box'][0] for l in body), min(l['box'][1] for l in body)]}
+    if cur:
+        units.append(finalize(cur))
+    return units
+
+
+def main():
+    rows = [json.loads(l) for l in open(sys.argv[1], encoding='utf-8')]
+    units = segment(rows)
+    json.dump(units, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(len(units), 'units')
+
+
+if __name__ == '__main__':
+    main()

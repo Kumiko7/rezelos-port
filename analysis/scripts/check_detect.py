@@ -1,0 +1,86 @@
+"""Sanity checks for detection results, run after every detection pass.
+
+A broken render or a failed load does not crash detection: it quietly gives every
+candidate the same score and the first one wins (2026-11: 'bikkuri' on 1,142 of
+1,366 lines). These checks look at the shape of the results instead:
+
+  cards   - per section: share of the most common motion (> MAX_SHARE is suspect),
+            lines whose motions rendered alike (motion_suspect), card confidence
+  bg      - per section: lines without evidence, background switches per line
+  points  - readings per section, rejected readings
+
+usage: check_detect.py [cards.json] [--bg bg.json] [--points points.json]
+exit status 1 when any check fails.
+"""
+import collections, json, os, re, sys
+
+ARCHIVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive')
+MAX_SHARE = 0.4          # one motion on more lines than this: the renders probably broke
+MIN_CARD = 0.6           # apply_detections.CARD_MIN
+MAX_SWITCH_RATE = 0.25   # background changes per line
+
+
+def motion_name(r):
+    return 'idle' if r.get('idle') else re.sub(r'^ac_.*?_(act|face)_', '', r['motion'])
+
+
+def check_cards(cards):
+    ok = True
+    for f, rs in sorted(cards.items()):
+        lines = [r for r in rs if not r.get('skipped')]
+        moved = [r for r in lines if r.get('motion')]
+        names = collections.Counter(motion_name(r) for r in moved)
+        top, count = names.most_common(1)[0] if names else ('-', 0)
+        share = count / len(moved) if moved else 0
+        suspect = sum(1 for r in moved if r.get('motion_suspect'))
+        weak = sum(1 for r in lines if (r.get('card_score') or 0) < MIN_CARD)
+        bad = share > MAX_SHARE or suspect
+        ok &= not bad
+        print(f"{'FAIL' if bad else 'ok  '} {f:20s} {len(lines):4d} lines  top motion {top} {share:.0%}"
+              f"  suspect {suspect}  weak cards {weak}")
+    return ok
+
+
+def check_bg(bg):
+    ok = True
+    for f, rs in sorted(bg.items()):
+        seen = [r for r in rs if r.get('t') is not None]
+        none = sum(1 for r in seen if r.get('score') is None)
+        switches = sum(1 for a, b in zip(seen, seen[1:]) if a['best'] != b['best'])
+        rate = switches / max(1, len(seen))
+        bad = rate > MAX_SWITCH_RATE
+        ok &= not bad
+        print(f"{'FAIL' if bad else 'ok  '} {f:20s} {len(seen):4d} lines  no evidence {none}  switches {switches} ({rate:.0%})")
+    return ok
+
+
+def check_points(points):
+    ok = True
+    for f, rs in sorted(points.items()):
+        rejected = sum(1 for r in rs if any(v is None or v > 999 for v in r['points']))
+        bad = rs and rejected > len(rs) / 2
+        ok &= not bad
+        print(f"{'FAIL' if bad else 'ok  '} {f:20s} {len(rs):4d} readings  rejected {rejected}")
+    return ok
+
+
+def main():
+    args = sys.argv[1:]
+    opt = lambda k, d: args[args.index(k) + 1] if k in args else d
+    paths = [a for i, a in enumerate(args) if not a.startswith('--') and (i == 0 or not args[i - 1].startswith('--'))]
+    load = lambda p: json.load(open(p, encoding='utf-8')) if os.path.exists(p) else None
+    ok = True
+    cards = load(paths[0] if paths else os.path.join(ARCHIVE, 'detect', 'cards.json'))
+    if cards:
+        print('== cards'); ok &= check_cards(cards)
+    bg = load(opt('--bg', os.path.join(ARCHIVE, 'detect', 'bg.json')))
+    if bg:
+        print('== backgrounds'); ok &= check_bg(bg)
+    points = load(opt('--points', os.path.join(ARCHIVE, 'detect', 'points.json')))
+    if points:
+        print('== points'); ok &= check_points(points)
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == '__main__':
+    main()

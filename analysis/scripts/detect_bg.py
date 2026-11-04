@@ -1,0 +1,160 @@
+"""Detect each rebuilt line's background from the recordings.
+
+Every background is rendered the way the game frames it (the square texture
+stretched to the screen with 13% overscan, centred: 920x1220 in the 814x1080
+recording panel), and so is every anime picture (adv_pic_*: an 814 square at
+y=133 on black, like the anime clips), and compared with the recording frame
+1 s after the line appeared. Only the side strips are compared (the character card covers the
+middle; bubble, points bar and buttons cover the top and bottom). Per-line
+scores are smoothed per section with Viterbi so the background only switches
+when the evidence holds.
+
+Output: archive/detect/bg.json = {section file: [{scenario_id, t, data, best, score, top}]}
+        plain frames also get 'flat' (mean brightness) and 'fog' (see FOG_REGION)
+usage: detect_bg.py [annotated section files...]
+"""
+import glob, json, os, re, sys
+import cv2
+import numpy as np
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+ARCHIVE = os.path.join(ROOT, 'archive')
+BG_DIR = os.path.join(ROOT, 'viewer', 'public', 'bg')
+PIC_DIR = os.path.join(ROOT, 'viewer', 'public', 'pic')
+PIC_SIZE, PIC_TOP = 814, 133
+PANEL_X, PW, PH = 552, 814, 1080
+BG_W, BG_H = 920, 1220
+D = 4                                   # compare at 1/4 scale
+ROWS = (250, 950)
+STRIPS = ((0, 190), (624, 814))
+SWITCH = 0.2                           # Viterbi cost of changing background between lines
+MIN_EVIDENCE = 0.6                      # below this the frame shows something else (anime clip, fade)
+FLAT = {'adv_bg001_black': lambda m: m < 12, 'adv_bg001_white': lambda m: m > 243}   # plain screens, by mean
+# A near-black frame is either a black screen or the scene under adv_ef_black_fog (dark
+# smoke closing in on a dying Subaru), where the middle of the scene still shows faintly.
+# 'fog' = the share of the middle with any light in it: 0 on a black screen.
+FOG_REGION = (slice(300, 950), slice(100, 714))
+FOG_LIT = 4
+
+
+def mask_vec(panel):
+    """Side strips of a 814x1080 BGR panel, downscaled, as a mean-free unit vector."""
+    small = cv2.resize(panel, (PW // D, PH // D), interpolation=cv2.INTER_AREA).astype(np.float32)
+    parts = [small[ROWS[0] // D:ROWS[1] // D, a // D:b // D] for a, b in STRIPS]
+    v = np.concatenate([p.reshape(-1, 3) for p in parts])
+    mean, std = float(v.mean()), float(v.std())
+    v = v - v.mean(0)                   # per channel: robust to the game's colour grading / fades
+    n = np.linalg.norm(v)
+    return (v / n).ravel() if std > 6 else None, mean
+
+
+def render_bgs():
+    names, vecs = [], []
+    x0, y0 = (PW - BG_W) // 2, (PH - BG_H) // 2
+    for p in sorted(glob.glob(os.path.join(BG_DIR, 'adv_bg*.png'))):
+        im = cv2.imread(p)
+        if im.shape[0] < 100:
+            continue
+        big = cv2.resize(im, (BG_W, BG_H), interpolation=cv2.INTER_AREA)
+        panel = big[-y0:-y0 + PH, -x0:-x0 + PW]
+        v, _ = mask_vec(panel)
+        if v is not None:
+            names.append(os.path.basename(p)[:-4])
+            vecs.append(v)
+    for p in sorted(glob.glob(os.path.join(PIC_DIR, 'adv_pic_*.png'))):
+        panel = np.zeros((PH, PW, 3), np.uint8)
+        panel[PIC_TOP:PIC_TOP + PIC_SIZE] = cv2.resize(cv2.imread(p), (PIC_SIZE, PIC_SIZE), interpolation=cv2.INTER_AREA)
+        v, _ = mask_vec(panel)
+        if v is not None:
+            names.append(os.path.basename(p)[:-4])
+            vecs.append(v)
+    for n in FLAT:                       # no texture to correlate: scored by brightness instead
+        names.append(n)
+        vecs.append(np.zeros_like(vecs[0]))
+    return names, np.stack(vecs)
+
+
+class Frames:
+    def __init__(self):
+        self.caps = {}
+
+    def get(self, video, t):
+        cap = self.caps.get(video)
+        if cap is None:
+            cap = self.caps[video] = cv2.VideoCapture(os.path.join(ARCHIVE, 'recordings', video + '.mp4'))
+        cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
+        ok, im = cap.read()
+        return im[:, PANEL_X:PANEL_X + PW] if ok else None
+
+
+def viterbi(scores, names):
+    """scores: lines x candidates (None rows = no evidence). Returns best index per line."""
+    n, k = len(scores), len(names)
+    cost = np.zeros(k)
+    back = []
+    for s in scores:
+        s = np.zeros(k) if s is None else s
+        stay = cost
+        jump = cost.max() - SWITCH
+        prev = np.where(stay >= jump, np.arange(k), cost.argmax())
+        cost = np.maximum(stay, jump) + s
+        back.append(prev)
+    path = [int(cost.argmax())]
+    for b in reversed(back[1:]):
+        path.append(int(b[path[-1]]))
+    return path[::-1]
+
+
+def main():
+    files = sys.argv[1:] or sorted(f for f in glob.glob(os.path.join(ARCHIVE, 'rebuild', 'annotated', 'ch*_s*.json'))
+                                   if not f.endswith('.videos.json'))
+    names, M = render_bgs()
+    print(len(names), 'backgrounds')
+    frames = Frames()
+    out = {}
+    for f in files:
+        lines = json.load(open(f, encoding='utf-8'))
+        rows, recs = [], []
+        # pictures belong to one chapter (adv_pic_101003: chapter 1): others are excluded
+        chapter = int(re.search(r'ch(\d+)_', os.path.basename(f)).group(1))
+        allowed = np.array([not n.startswith('adv_pic_') or n[8:11] == f'{100 + chapter}' for n in names])
+        for x in lines:
+            src = x.get('_src') or {}
+            rec = {'scenario_id': x['scenario_id'], 't': src.get('t'), 'data': x['bg_picture']}
+            s = None
+            if src.get('video') and src.get('t') is not None and not x['video'] and x['scenario_type'] != 4:
+                fr = frames.get(src['video'], src['t'] + 1.0)
+                if fr is not None:
+                    v, mean = mask_vec(fr)
+                    if v is None:
+                        rec['flat'] = round(mean, 1)
+                        rec['fog'] = round(float((fr[FOG_REGION].max(2) > FOG_LIT).mean()), 3)
+                        hit = [n for n, test in FLAT.items() if test(mean)]
+                        if hit:
+                            s = np.array([1.0 if n == hit[0] else 0.0 for n in names])
+                            rec['top'] = [(hit[0], 1.0)]
+                    else:
+                        sc = np.where(allowed, M @ v, -1.0)
+                        top = np.argsort(-sc)[:3]
+                        rec['top'] = [(names[i], round(float(sc[i]), 3)) for i in top]
+                        if sc[top[0]] >= MIN_EVIDENCE:
+                            s = sc
+            rows.append(s)
+            recs.append(rec)
+        path = viterbi(rows, names)
+        for rec, i, s in zip(recs, path, rows):
+            rec['best'] = names[i]
+            rec['score'] = round(float(s[i]), 3) if s is not None else None
+        out[os.path.basename(f)] = recs
+        changed = sum(1 for r in recs if r['best'] != r['data'])
+        print(f'{os.path.basename(f):24s} {len(recs):4d} lines, {changed} differ from data;',
+              ' → '.join(dict.fromkeys(r['best'] for r in recs)))
+    os.makedirs(os.path.join(ARCHIVE, 'detect'), exist_ok=True)
+    path = os.path.join(ARCHIVE, 'detect', 'bg.json')
+    if sys.argv[1:] and os.path.exists(path):          # a partial run updates those sections only
+        out = {**json.load(open(path, encoding='utf-8')), **out}
+    json.dump(out, open(os.path.join(ARCHIVE, 'detect', 'bg.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,30 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "viewer",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--prefix",
+        "viewer"
+      ],
+      "port": 5180
+    },
+    {
+      "name": "viewer-detect",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "--outDir",
+        "dist-detect",
+        "--config",
+        "viewer/vite.config.js",
+        "viewer"
+      ],
+      "port": 5181
+    }
+  ]
+}

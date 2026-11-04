@@ -1,0 +1,135 @@
+# Re:Zero LiM scenario recovery — key findings
+
+Last updated 2026-11-04. Moved here from the Claude Doc of the same name, which is no longer maintained.
+
+All 21 chapters' scenario data (787 sections, 61,572 lines) is archived, and chapters 0–1 are rebuilt from gameplay video because the server's own data is unreliable.
+
+- The fan sim server answers the game's encrypted API without login, so every chapter, section list and master table can be pulled directly.
+- Its scenario text is an OCR'd reconstruction: misread characters, dropped lines, missing scenes, misfiled sections, few voice or video links.
+- All original assets are in the asset bundle download and are decryptable: backgrounds, music, Live2D, 10,580 voice clips and 153 anime clips.
+- The prologue and 10 chapter 1 sections are rebuilt from 8 recordings with corrected text, route choices, 83 dialogue choices, 270 voices and 14 anime clips. The other 24 chapter 1 sections remain unverified server data.
+- A viewer (`viewer/`) replays the rebuilt sections with the game's own UI, models, lighting and effects, and compares itself frame by frame with the recordings.
+
+## API and request encryption
+
+Requests are GET `<endpoint>.do?param=<cipher>` to `209.25.140.16:20001` with `Host: rzi-sim.rezero-lim.com`; responses are plain JSON.
+
+- **Cipher** (`SGNFW.Http.Connection.Encrypt`): hex of MD5(fields)\[0:4\], then the fields XORed with MD5 of those 4 bytes, then an MD5 signature. The XOR key comes from the payload, so the account key is not needed.
+- **Quirks:** the server ignores `chapter_id` and keys content on global section IDs (1001, 2011, …). It drops Python's default User-Agent and stalls on parallel requests, so calls are sequential via curl.
+- **Story endpoints:** `AdventureChapterListView` → `AdventureSectionListView` → `AdventureSceneProgress` (whole section, all routes, one response). Battle-scenario and skit endpoints return empty or placeholder data.
+- **Master data:** `Login.do` lists base-data types; `GetBaseData.do?type=Adv` returns the real section/scene structure: names, routes, scene titles, anime flags, `next_section_id`.
+
+## Assets
+
+Every asset the scenarios reference is in `archive/files/AssetBundle/assets` (31,466 files, 4.3 GB); voices and anime clips need the CRI key `1611432018519751642`, read from the APK's `level0`.
+
+| Asset | Where | Notes |
+| --- | --- | --- |
+| Story voices | `advs_chapterCC_sectionSSS.cpk` (one pack per section) | 10,580 encrypted HCA clips; extracted with our CPK reader and decoded by vgmstream |
+| Battle-dialogue voices | `advs_stage82xxxx_scene.cpk` (18 packs) | 999 clips; the server serves no battle scenarios to use them |
+| Anime clips | `adv_movie_*.usm` (153) | Encrypted VP9 + ADX; decrypted to `archive/movies/*.mkv`, about 23 min |
+| Backgrounds, music, Live2D | `adv_bg*.png`, `bgm_adv*.acb`, `ac_*.prefab` / `.anim` | 295 backgrounds and 37 music tracks exist; the server data uses only 36 and 6 |
+
+## Server data quality
+
+Only 56% of the dialogue in the chapter 0–1 recordings (931 of 1,671 lines) exists in the server data, so the server cannot be trusted as a script.
+
+- **Text:** OCR-style misreads throughout (徴章 for 徽章, はすなのに, 王都の街角 for 王都の商業街).
+- **Missing content:** whole scenes absent, including the 追憶郷 interludes with Shion and the anime-clip subtitles; chapter 9 is a placeholder.
+- **Structure:** scenes are merged into one per section, and content is misfiled. Chapter 1 scene 1 sat inside the prologue, and 1029's negotiation sat in 1021.
+- **Voices:** only \~15% of lines are linked, and many links are shifted onto a neighbouring line.
+- **Video:** no line references an anime clip.
+
+## Chapter 0–1 rebuild from video
+
+The prologue and 10 chapter 1 sections (第1–7話, including the ラム and ユリウス routes) are rebuilt with the video as the source of truth.
+
+1. OCR the game panel of 8 YouTube recordings at 6 samples/s with meikiocr (GPU, \~23 ms/frame) and group the samples into displayed lines.
+2. Split each video at the scene title cards and CLEAR cards, and map them to scene IDs from the master data.
+3. Merge every play of a section into one script; where plays split at a 分岐発生 choice, that becomes a branch labelled with its button text.
+4. Take background, music, character and motion from the matching server line. Restore server lines the OCR cannot see (dash-only bubbles, battle triggers).
+5. Attach voices by matching whisper transcriptions to line text, and insert anime clips found by frame matching, with their subtitles.
+6. Recover dialogue choices (Subaru picking one of two replies) from the OCR: both option labels, the reply text of each option seen, which one was taken and how long the player took (`minor_choices.py`).
+7. Detect from the recordings what the server data gets wrong or never says: background, card, outfit, motion, screen effect and the points bar (see below).
+
+| Section | Episode / route | Lines (server → rebuilt) | Voices | Clips |
+| --- | --- | --- | --- | --- |
+| 1 | Prologue | 132 → 90 | 0 | 0 |
+| 1001 | 第1話 | 42 → 113 | 17 | 0 |
+| 1014 | 第2話 | 60 → 81 | 15 | 4 |
+| 1019 | 第3話 | 154 → 147 | 36 | 1 |
+| 1010 | 第4話 | 193 → 205 | 55 | 1 |
+| 1009 | 第5話 | 155 → 95 | 16 | 1 |
+| 1002 | 第6話 (3 routes) | 162 → 281 | 25 | 0 |
+| 1021 | 第7話 前編 | 284 → 71 | 0 (no pack) | 0 |
+| 1029 | 第7話 後編 | 221 → 98 | 45 | 5 |
+| 1028 | 第7話 ラムVer. | 322 → 199 | 41 | 1 |
+| 1025 | 第7話 ユリウスVer. | 299 → 155 | 21 | 1 |
+
+Sections that shrank held other sections' misfiled content on the server. Not covered by the recordings: 24 chapter 1 sections (第8話 onward, the ミミ and ヴィルヘルム routes, and three IF routes). The rebuild has not yet been played in the game client.
+
+## Recreating the presentation
+
+The viewer replays rebuilt sections with the game's own UI, models and effects. What the server data never said is recovered from the recordings by rendering candidates and keeping the best match, or read directly from the game code and assets.
+
+- **Backgrounds:** each line's background is matched against all 293 backgrounds plus the 457 anime pictures (`adv_pic_*`), on the side strips the character never covers, smoothed with Viterbi so one weak frame can't switch it. The server put the castle town almost everywhere: 1,277 chapter 1 lines were wrong.
+- **Lighting:** each background has a lighting table (`clut_<bg>.asset`: a 32³ colour LUT and a bottom-to-top light gradient), applied to characters by the game's Live2D shader `Rigel-Unlit`, ported exactly (only the runtime viewport offset is fitted). The background gets the same light blended in at the table's `blendColor` alpha (0.7). That fits the recordings' backgrounds better than plain or fully lit (mean error 14.6 against 17.7 / 18.0). Anime pictures are not lit.
+- **Characters:** for every line the viewer renders each candidate model (outfit variants and generic NPCs included) on that line's background and correlates it with the recording frame 1 s into the line. Placement (size, top, centre) is fitted per character family. Ties between look-alikes go to the speaker's usual character (Julius without his mantle wears a jacket much like Subaru's tracksuit). Characters found this way that the server never names: Ton, Chin and Kan (the three thugs), Elsa and Julius without their mantles, Subaru in a black T-shirt, Al (the helmeted "派手な格好の男"), Puck.
+- **Motions:** the game plays a scenario motion once, then loops its `_w` variant. Per line, detection picks a newly started act motion, the previous motion carrying on, or none.
+- **Screen effects:** the near-black lines while Subaru is dying are the previous background under `adv_ef_black_fog`, a Unity particle effect (black puffs on a ring). Its Animator states (light / heavy / stop) set particle parameters, decoded through Unity's CRC32 property hashes. Telling fog from a real black screen: any light in the middle of the frame.
+- **Background effects:** prefabs carry particle systems (dust, light rays, snow, rain) and flow-map / distortion shader quads (water, flags), simulated for all 25 backgrounds that have them.
+- **UI:** scene title cards, the memory points bar (read per line from the recordings), the character-switch dissolve (blur hold ~0.3 s), dialogue choices with the game's slider UI, TextMeshPro line spacing and auto-size all reproduce the recordings to within a pixel.
+- **Timing:** text types at 10 characters/s, auto mode waits `chars × 0.1 + 1.5 s`, and a voice is cut when its line advances. The slower wait-for-voice behaviour belongs to a full-voice mode the recordings don't use.
+
+## Measuring against the recordings
+
+`?compare=<sections>` plays sections on auto at ×5 and compares each line with the recording: frames 1 s into the line (scene and bubble regions), text, speaker and on-screen duration. A line range (`?compare=1028:170-186`) keeps thumbnails; `analysis/scripts/compare_sheet.py` draws them and `compare_delta.py` diffs a range against a full run. A full run takes a few hours, so changes are checked on ranges.
+
+Last full run (v4, before the latest work), 1,354 lines:
+
+| Check | Match |
+| --- | --- |
+| Speaker | 99% |
+| Bubble image | 98% |
+| Text | 93% |
+| Timing (±25-33%) | 91% |
+| Scene image (background + character) | 65% clear, mean correlation 0.74 |
+
+Since then, re-checked on ranges (scene correlation, v4 → now): 1029:1–60 0.75 → 0.81, 1010:1–60 0.75 → 0.84, 1014:1–40 0.83 → 0.85, Puck lines in 1019 0.74 → 0.83, Ricardo lines in 1010 0.54 → 0.67, fog lines 0.49 → 0.58, the second route of 1002 (never reached by a full run) 0.69 → 0.78.
+
+Remaining gaps:
+
+- **Motions.** Until 2026-11-04 motion detection was mostly broken: a motion that once failed to load during a long run was cached as missing, scored as the unposed model, and the first motion in the list (`bikkuri`, a startle) won the tie, on 1,142 of 1,366 lines in the v4 detection. Fixed (failed requests are retried and never cached; a motion that does not load is skipped); a clean re-detection is in progress (`archive/detect/cards_motion2.json`) and still has to be applied and verified.
+- **Pose and expression within a line.** Beyond which motion: the motion phase, blinks and mouth differ. Picking a phase per line gains only ~0.03, and "no new motion" (idle) is often right but has to keep the previous loop playing rather than restart the idle motion.
+- **Fog density.** The recordings' fog leaves the middle much darker than the particle simulation does; nothing in the effect's data explains it.
+- **Dark scenes** (the prologue forest) correlate poorly because there is little contrast to compare.
+- **Choices:** the card shrinking into a white frame during a dialogue choice, and the portrait tints, are not reproduced; reply voices are unknown.
+- **Branching sections** are only partly covered by a full run (it follows one route).
+
+## Re-running the pipeline
+
+Run Python scripts with `python -I` (isolated: a script folder must never shadow a standard module).
+
+1. `segment_ocr.py` per recording, then `build_sections.py archive/scenario_build archive/build_report.json`
+2. `apply_voices.py archive/scenario_build archive/voice/asr_ch01.json archive/voice_report.json`
+3. `minor_choices.py archive/scenario_build`, then `finalize_rebuild.py archive/scenario_build`
+4. `detect_bg.py` (all sections, or named ones), `detect_points.py`
+5. Card detection in the viewer: `?detect` (or `&files=…&out=…` for some sections, `&placement=<families>` to refit placement, `&cards=keep` for motions only). Long runs go on the preview build (port 5181), since a dev-server reload restarts them.
+6. `apply_detections.py`, then `viewer/tools/build_data.py`
+
+## Where everything lives
+
+All paths are under `C:\Projects
+ezelos`.
+
+| Path | Contents |
+| --- | --- |
+| `archive/scenario/` | One file per section, all 21 chapters; rebuilt ch0–1 sections plus `.videos.json` clip subtitles |
+| `archive/server/` | Every raw server response, cached so nothing is fetched twice |
+| `archive/rebuild/` | `REPORT.md`, and annotated copies with each line's source and detections (`_src`) |
+| `archive/backup/` | Original server cache and scenario files, the full OCR run, the annotated files before detection |
+| `archive/recordings/`, `ocr_raw/`, `ocr_units/` | The 8 videos and their OCR |
+| `archive/movies/`, `archive/voice/` | Decrypted anime clips, decoded voices and transcriptions |
+| `archive/detect/` | Detection results (`bg.json`, `cards.json`, `placement.json`, `points.json`) and comparison reports |
+| `analysis/scripts/` | Pipeline: `rzclient.py`, `fetch_all_scenarios.py`, `ocr_video.py`, `scene_cards.py`, `build_sections.py`, `apply_voices.py`, `minor_choices.py`, `finalize_rebuild.py`, `detect_bg.py`, `detect_points.py`, `apply_detections.py`, `compare_*.py` |
+| `viewer/` | The viewer (`npm run dev --prefix viewer`, port 5180); `viewer/tools/` extracts its data from the game assets |

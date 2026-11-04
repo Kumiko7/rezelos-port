@@ -1,0 +1,239 @@
+// Automated playback + comparison against the gameplay recordings.
+//
+// Plays a section on auto at the recordings' ×5 speed. Each rebuilt line knows
+// where it was seen (_src: recording + time). The viewer frame and the recording
+// frame one second into each line are compared, along with text, speaker and
+// on-screen duration.
+import { after } from './clock.js';
+
+const $ = s => document.querySelector(s);
+
+// regions of the panel (fractions), compared separately
+const REGIONS = {
+  scene: [0.0, 0.36, 1.0, 0.86],     // background + character
+  bubble: [0.0, 0.07, 1.0, 0.34],    // speech bubble
+};
+const PANEL = { x: 552, w: 814, h: 1080 };   // game panel inside the 1920x1080 recording
+const AT = 1.0;                                 // seconds into a line where the frames are compared
+const FLAT_VARIANCE = 9;                        // grey levels squared: below this a region is plain
+
+const norm = s => (s || '').replace(/[\s　\n]/g, '').replace(/[!！]/g, '！').replace(/[?？]/g, '？').replace(/―+|ー{2,}/g, '―');
+
+function ratio(a, b) {
+  a = norm(a); b = norm(b);
+  if (!a && !b) return 1;
+  const m = a.length, n = b.length;
+  let prev = Array(n + 1).fill(0).map((_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return 1 - prev[n] / Math.max(m, n);
+}
+
+function grayRegion(src, sw, sh, [x0, y0, x1, y1], w = 48, h = 32) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(src, x0 * sw, y0 * sh, (x1 - x0) * sw, (y1 - y0) * sh, 0, 0, w, h);
+  const d = g.getImageData(0, 0, w, h).data;
+  const v = new Float32Array(w * h);
+  for (let i = 0; i < v.length; i++) v[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+  return v;
+}
+
+function corr(a, b) {
+  const n = a.length;
+  let ma = 0, mb = 0;
+  for (let i = 0; i < n; i++) { ma += a[i]; mb += b[i]; }
+  ma /= n; mb /= n;
+  let s = 0, sa = 0, sb = 0;
+  for (let i = 0; i < n; i++) { const x = a[i] - ma, y = b[i] - mb; s += x * y; sa += x * x; sb += y * y; }
+  // a plain screen (black between scenes) has nothing to correlate: against it, a region
+  // scores by how close its brightness and contrast are (a faint scene in the dark is near)
+  const flat = v => v / n < FLAT_VARIANCE;
+  if (flat(sa) || flat(sb)) {
+    const sd = Math.abs(Math.sqrt(sa / n) - Math.sqrt(sb / n));
+    return Math.max(0, 1 - Math.abs(ma - mb) / 16 - sd / 16);
+  }
+  return s / Math.sqrt(sa * sb);
+}
+
+export class Compare {
+  constructor(app, player, index) {
+    this.app = app;
+    this.player = player;
+    this.video = $('#ref-video');
+    this.refs = new Map();
+    $('#export-report').onclick = () => this.export();
+  }
+
+  async reference(video) {
+    if (!this.refs.has(video)) this.refs.set(video, fetch(`/data/reference/${video}.json`).then(r => r.json()));
+    return this.refs.get(video);
+  }
+
+  async seek(video, t) {
+    const src = `/recordings/${video}.mp4`;
+    if (!this.video.src.endsWith(src)) {
+      this.video.src = src;
+      await new Promise(r => this.video.addEventListener('loadeddata', r, { once: true }));
+    }
+    if (Math.abs(this.video.currentTime - t) < 0.02) return;
+    this.video.currentTime = t;
+    await new Promise(r => this.video.addEventListener('seeked', r, { once: true }));
+  }
+
+  // auto mode picks the branch whose next line was seen in the same recording
+  chooser(line, branches) {
+    if (line._src?.choice) return line._src.choice.taken;           // the reply the recording took
+    const want = this.recording;
+    for (let i = 0; i < branches.length; i++) {
+      const nid = branches[i].transition_list?.[0]?.next_scenario_id;
+      const nl = this.player.byId.get(nid);
+      if (nl?._src?.video === want) return i;
+    }
+    return 0;
+  }
+
+  async run(section, lines, videos, movies, startId = null, endId = null) {
+    // the recording that shows most of this section is the reference
+    const counts = {};
+    for (const l of lines) if (l._src?.video) counts[l._src.video] = (counts[l._src.video] || 0) + 1;
+    this.recording = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0];
+    this.rows = [];
+    this.partial = startId != null;      // a range of lines: its report keeps the thumbnails
+    $('#diffs tbody').innerHTML = '';
+    $('#export-report').disabled = true;
+    if (!this.recording) {
+      $('#summary').textContent = 'This section has no reference recording (server data only).';
+      return;
+    }
+    const ref = await this.reference(this.recording);
+    $('#summary').textContent = `Reference: ${this.recording} · ${lines.length} lines`;
+    const p = this.player;
+    p.chooser = (l, b) => this.chooser(l, b);
+    p.setAuto(true);
+    p.setSpeed(true);
+    p.afterLine = d => this.check(d, ref);
+    // capture the viewer 1 s of game time into each line, the moment compared with the recording
+    this.shots = new Map();
+    this.textStart = new Map();
+    this.onLine = e => {
+      const id = e.detail.line.scenario_id;
+      this.textStart.set(id, performance.now());
+      const capture = () => {
+        const c = document.createElement('canvas');
+        c.width = PANEL.w; c.height = PANEL.h;
+        c.getContext('2d').drawImage(this.app.view, 0, 0, PANEL.w, PANEL.h);
+        this.shots.set(id, c);
+      };
+      // a clip is caught by its own clock (it may take a moment to load before it plays):
+      // once past AT it is held on its frame at AT for the capture
+      const v = e.detail.line.video && p.stage.movie;
+      if (v) {
+        const poll = async () => {
+          if (!v.src || v.ended) return capture();
+          if (v.currentTime < AT) return after(0, poll);
+          const resume = await p.stage.holdMovie(AT);
+          capture();
+          resume?.();
+        };
+        poll();
+      } else after(AT * 1000 / p.timeScale, capture);
+    };
+    p.addEventListener('textStart', this.onLine);
+    p.addEventListener('finished', () => this.finish(section), { once: true });
+    p.play(section, lines, videos, movies, startId, endId);
+  }
+
+  async check({ line, n, elapsed }, ref) {
+    const src = line._src;
+    const row = { n, id: line.scenario_id, text: line.msg_text, name: line.msg_character, video: line.video, checks: {} };
+    if (!src?.video || src.kind === 'server_invisible') {
+      row.checks.ref = { level: 'warn', note: src?.kind === 'server_invisible' ? 'not visible in recordings' : 'no reference' };
+      return this.add(row);
+    }
+    // the reference unit this line came from, in the recording it came from (a section can
+    // span recordings: 1001 opens in 07 and continues in 02)
+    ref = await this.reference(src.video);
+    const u = ref.lines.find(x => Math.abs(x.t - src.t) < 0.01) || ref.lines.reduce((a, b) => (Math.abs(b.t - src.t) < Math.abs(a.t - src.t) ? b : a));
+    const nextU = ref.lines.find(x => x.t > u.end + 0.1);
+    if (!line.video) {
+      const tr = ratio(line.msg_text, u.text);
+      row.checks.text = { level: tr >= 0.95 ? 'ok' : tr >= 0.8 ? 'warn' : 'bad', value: +tr.toFixed(2), ref: u.text };
+      const nm = (line.msg_character || '').replace('???', '？？？');
+      row.checks.speaker = { level: !u.name || nm === u.name ? 'ok' : 'bad', value: nm, ref: u.name };
+    }
+    // on-screen duration: the recordings run auto at ×1 (speed mode off); the
+    // viewer runs ×5 to save time, so its durations are scaled back to game time.
+    // Dialogue: how long the text is up (typing starts -> replaced; OCR samples every
+    // 1/6 s); what follows a line (title cards, clips, card switches) is not its time.
+    // Anime clips: from the clip start to the next text on screen.
+    const started = this.textStart.get(line.scenario_id);
+    const gameMs = (line.video || started == null ? elapsed : performance.now() - started) * this.player.timeScale;
+    const afterClip = line.video && ref.lines.find(x => x.t > src.t + 0.5);
+    const refDur = (line.video ? (afterClip ? afterClip.t : src.t) - src.t : u.end - u.t + 1 / 6) * 1000;
+    const r = gameMs / Math.max(refDur, 1);
+    // a choice waits for the player in the recording: no timing to compare
+    if (line.branch_list.length < 2) {
+      row.checks.timing = { level: r > 0.75 && r < 1.33 ? 'ok' : r > 0.5 && r < 2 ? 'warn' : 'bad',
+                            value: `${(gameMs / 1000).toFixed(1)}s vs ${(refDur / 1000).toFixed(1)}s` };
+    }
+    // visual: the viewer and the recording AT seconds after the line appeared (the line may be
+    // followed by an anime clip or a transition, so its end is not a good moment)
+    await this.seek(src.video, line.video ? src.t + AT : Math.min(u.t + AT, Math.max(u.t, u.end - 0.15)));
+    const cv = this.shots.get(line.scenario_id) || this.app.view;
+    const frame = document.createElement('canvas');
+    frame.width = PANEL.w; frame.height = PANEL.h;
+    frame.getContext('2d').drawImage(this.video, PANEL.x, 0, PANEL.w, PANEL.h, 0, 0, PANEL.w, PANEL.h);
+    for (const [k, reg] of Object.entries(REGIONS)) {
+      const c = corr(grayRegion(cv, cv.width, cv.height, reg), grayRegion(frame, PANEL.w, PANEL.h, reg));
+      row.checks[k] = { level: c >= 0.7 ? 'ok' : c >= 0.45 ? 'warn' : 'bad', value: +c.toFixed(2) };
+    }
+    row.thumbs = [this.thumb(cv), this.thumb(frame)];
+    row.ref = { video: src.video, t: u.t };
+    this.add(row);
+  }
+
+  // (a range of lines keeps its thumbnails in the report: twice the size, to inspect)
+  thumb(src) {
+    const c = document.createElement('canvas'), k = this.partial ? 2 : 1;
+    c.width = 108 * k; c.height = 144 * k;
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.7);
+  }
+
+  add(row) {
+    this.rows.push(row);
+    const tr = document.createElement('tr');
+    const chks = Object.entries(row.checks).map(([k, v]) =>
+      `<span class="chk ${v.level}" title="${(v.ref ?? v.note ?? '').toString().replace(/"/g, '&quot;')}">${k}${v.value != null ? ' ' + v.value : ''}</span>`).join('');
+    tr.innerHTML = `<td class="n">${row.id}</td><td>${row.video ? '🎬 ' + row.video : (row.name ? `<b>${row.name}</b> ` : '') + (row.text || '').slice(0, 60)}`
+      + (row.thumbs ? `<div class="thumbs"><img src="${row.thumbs[0]}" title="viewer"><img src="${row.thumbs[1]}" title="recording"></div>` : '')
+      + `</td><td>${chks}</td>`;
+    if (row.ref) tr.onclick = () => this.seek(row.ref.video, row.ref.t);
+    $('#diffs tbody').appendChild(tr);
+    tr.scrollIntoView({ block: 'nearest' });
+  }
+
+  finish(section) {
+    const p = this.player;
+    p.afterLine = null; p.chooser = null; p.setSpeed(false); p.setAuto(false);
+    p.removeEventListener('textStart', this.onLine);
+    const all = this.rows.flatMap(r => Object.entries(r.checks).map(([k, v]) => [k, v.level]));
+    const count = lv => all.filter(([, l]) => l === lv).length;
+    $('#summary').textContent = `${section.id}: ${this.rows.length} lines · ${count('ok')} ok · ${count('warn')} warn · ${count('bad')} bad`;
+    this.report = { section: section.id, recording: this.recording, rows: this.rows.map(({ thumbs, ...r }) => (this.partial ? { ...r, thumbs } : r)) };
+    $('#export-report').disabled = false;
+  }
+
+  export() {
+    const blob = new Blob([JSON.stringify(this.report, null, 1)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `compare_${this.report.section}.json`;
+    a.click();
+  }
+}
