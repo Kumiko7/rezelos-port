@@ -7,7 +7,7 @@ All 21 chapters' scenario data (787 sections, 61,572 lines) is archived, and cha
 - The fan sim server answers the game's encrypted API without login, so every chapter, section list and master table can be pulled directly.
 - Its scenario text is an OCR'd reconstruction: misread characters, dropped lines, missing scenes, misfiled sections, few voice or video links.
 - All original assets are in the asset bundle download and are decryptable: backgrounds, music, Live2D, 10,580 voice clips and 153 anime clips.
-- The prologue and 10 chapter 1 sections are rebuilt from 8 recordings with corrected text, route choices, 83 dialogue choices, 270 voices and 14 anime clips. The other 24 chapter 1 sections remain unverified server data.
+- The prologue and all 34 chapter 1 sections are rebuilt from 43 recordings (くりあ's 8 plus straightbet8095's 35 全選択肢 videos). The rebuild has 6,465 lines, 248 dialogue choices with both options' replies, 1,008 voices placed by audio fingerprint, 25 anime clips with sound, and music detected from the recordings' audio.
 - A viewer (`viewer/`) replays the rebuilt sections with the game's own UI, models, lighting and effects, and compares itself frame by frame with the recordings.
 
 ## API and request encryption
@@ -42,31 +42,81 @@ Only 56% of the dialogue in the chapter 0–1 recordings (931 of 1,671 lines) ex
 
 ## Chapter 0–1 rebuild from video
 
-The prologue and 10 chapter 1 sections (第1–7話, including the ラム and ユリウス routes) are rebuilt with the video as the source of truth.
+The prologue and every chapter 1 section are rebuilt with the video as the source of truth.
 
-1. OCR the game panel of 8 YouTube recordings at 6 samples/s with meikiocr (GPU, \~23 ms/frame) and group the samples into displayed lines.
-2. Split each video at the scene title cards and CLEAR cards, and map them to scene IDs from the master data.
-3. Merge every play of a section into one script; where plays split at a 分岐発生 choice, that becomes a branch labelled with its button text.
-4. Take background, music, character and motion from the matching server line. Restore server lines the OCR cannot see (dash-only bubbles, battle triggers).
-5. Attach voices by matching whisper transcriptions to line text, and insert anime clips found by frame matching, with their subtitles.
-6. Recover dialogue choices (Subaru picking one of two replies) from the OCR: both option labels, the reply text of each option seen, which one was taken and how long the player took (`minor_choices.py`).
-7. Detect from the recordings what the server data gets wrong or never says: background, card, outfit, motion, screen effect and the points bar (see below).
+1. OCR the game panel of each recording at 6 samples/s with meikiocr (GPU, \~23 ms/frame), and group the samples into displayed lines (`segment_ocr.py`).
+2. Split each video at its scene title cards and CLEAR cards, and map them to scene IDs from the master data (`scene_cards.py`).
+3. Merge every play of a section into one script (`build_sections.py`). Where plays split at a choice, that becomes a branch. The straightbet replays become separate plays and reloads (see Video sources).
+4. Take background, character and motion from the matching server line. Restore server lines the OCR cannot see (dash-only bubbles, battle triggers).
+5. Read dialogue and route choices (`minor_choices.py`): both labels, each option's reply, the option taken and the player's pace.
+6. Place voices by audio fingerprint, clip order and text (`locate_voices.py`, `apply_voices.py`). Insert anime clips found by frame matching, with their subtitles.
+7. Detect from the recordings what the server data gets wrong or never says: background, card, outfit, motion, screen effect, music, the points bar and each option's effect (see below).
 
-| Section | Episode / route | Lines (server → rebuilt) | Voices | Clips |
-| --- | --- | --- | --- | --- |
-| 1 | Prologue | 132 → 90 | 0 | 0 |
-| 1001 | 第1話 | 42 → 113 | 17 | 0 |
-| 1014 | 第2話 | 60 → 81 | 15 | 4 |
-| 1019 | 第3話 | 154 → 147 | 36 | 1 |
-| 1010 | 第4話 | 193 → 205 | 55 | 1 |
-| 1009 | 第5話 | 155 → 95 | 16 | 1 |
-| 1002 | 第6話 (3 routes) | 162 → 281 | 25 | 0 |
-| 1021 | 第7話 前編 | 284 → 71 | 0 (no pack) | 0 |
-| 1029 | 第7話 後編 | 221 → 98 | 45 | 5 |
-| 1028 | 第7話 ラムVer. | 322 → 199 | 41 | 1 |
-| 1025 | 第7話 ユリウスVer. | 299 → 155 | 21 | 1 |
+| Section | Title | Lines (server → rebuilt) | Voices | Clips | Dialogue choices | Route branches |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | ??? | 132 → 90 | 0 | 0 | 1 | 0 |
+| 1001 | 第1話 | 42 → 126 | 23 (+4 replies) | 0 | 5 | 3 |
+| 1002 | 第6話 | 162 → 579 | 51 (+4 replies) | 0 | 27 | 9 |
+| 1003 | 第8話 | 53 → 104 | 32 | 1 | 6 | 2 |
+| 1004 | 第9話 | 253 → 582 | 33 | 1 | 26 | 8 |
+| 1005 | 第8話 | 166 → 162 | 38 | 0 | 4 | 0 |
+| 1006 | 第9話 | 271 → 216 | 0 | 0 | 6 | 1 |
+| 1007 | 第10話 | 97 → 254 | 27 | 0 | 7 | 1 |
+| 1009 | 第5話 | 155 → 125 | 19 | 2 | 8 | 5 |
+| 1010 | 第4話 | 193 → 250 | 70 | 1 | 13 | 9 |
+| 1011 | 第11話 | 126 → 89 | 20 (+4 replies) | 0 | 5 | 0 |
+| 1012 | 第12話 | 260 → 191 | 25 | 0 | 3 | 1 |
+| 1013 | 第13話 | 363 → 301 | 63 | 0 | 2 | 0 |
+| 1014 | 第2話 | 60 → 87 | 25 | 4 | 6 | 1 |
+| 1015 | 第9話 | 249 → 177 | 40 (+2 replies) | 0 | 3 | 1 |
+| 1016 | 第10話 | 267 → 233 | 0 | 0 | 4 | 1 |
+| 1017 | 第11話 | 69 → 92 | 29 | 0 | 2 | 0 |
+| 1018 | 第12話 | 110 → 111 | 7 | 0 | 1 | 0 |
+| 1019 | 第3話 | 154 → 166 | 43 | 1 | 9 | 2 |
+| 1020 | 第13話 | 99 → 132 | 58 | 0 | 1 | 0 |
+| 1021 | 第7話-前編 | 284 → 83 | 0 | 0 | 9 | 1 |
+| 1024 | 第7話-後編 | 242 → 157 | 21 | 1 | 3 | 0 |
+| 1025 | 第7話 | 299 → 163 | 21 | 1 | 3 | 5 |
+| 1026 | 第7話 | 271 → 123 | 10 | 1 | 7 | 1 |
+| 1027 | 第7話-前編 | 229 → 106 | 0 | 0 | 13 | 1 |
+| 1028 | 第7話 | 322 → 212 | 44 | 1 | 1 | 11 |
+| 1029 | 第7話-後編 | 221 → 275 | 74 | 5 | 20 | 5 |
+| 1041 | 第10話 | 258 → 84 | 0 | 0 | 11 | 2 |
+| 1042 | 第11話 | 165 → 127 | 29 | 2 | 12 | 0 |
+| 1043 | 第12話 | 140 → 113 | 5 | 2 | 7 | 0 |
+| 1045 | 第10話 | 320 → 163 | 36 | 0 | 6 | 1 |
+| 1046 | 第10話 | 307 → 154 | 9 | 0 | 9 | 0 |
+| 1047 | 第10話 | 312 → 191 | 34 | 0 | 0 | 0 |
+| 1048 | 第10話 | 448 → 294 | 95 | 0 | 0 | 1 |
+| 1049 | 第13話 | 166 → 153 | 13 | 2 | 8 | 2 |
+| **total** | | 7265 → 6465 | 1008 | 25 | 248 | 74 |
 
-Sections that shrank held other sections' misfiled content on the server. Not covered by the recordings: 24 chapter 1 sections (第8話 onward, the ミミ and ヴィルヘルム routes, and three IF routes). The rebuild has not yet been played in the game client.
+Sections that shrank held other sections' misfiled content on the server. Two scenes are in no recording: 1001 scene 20 and 1026 scene 24. The rebuild has not been played in the game client.
+
+### Voices
+
+Voice clips are named `advs_<speaker>_<chapter><route>_<EESS><n>`: a scene group, and the clip's place in that scene's voice sequence (n, not zero-padded). The sequence runs through the scene in script order, both options of every choice included. The original recordings were made with voices off; the straightbet ones have them on.
+
+- **Heard (940):** `locate_voices.py` fingerprints each section's pack against the straightbet recordings (`audio_fp.py`: landmark peak pairs, votes per start frame over the whole recording). A clip belongs to the line on screen when it starts. Voices start 0.14–0.31 s after OCR first sees their line (5–95%); 5% start earlier, so the line before and one appearing within 1.5 s compete, with text and speaker deciding. Hits of 6–11 votes (short grunts) count only between the clip's neighbours in the sequence, with an agreeing speaker.
+- **Replies (14):** the game plays no reply voice (1001 sb 2:44–2:50 is silent between the choice and the next line). The few reply clips are matched by text to an option's reply, near their place in the sequence.
+- **By text (38):** unheard clips are matched by Whisper text and speaker between their placed neighbours.
+- **Unplaced (178):** mostly grunts and breaths too short to fingerprint, plus near-silent clips that Whisper hallucinates on (「ご視聴ありがとうございました」).
+
+`apply_voices.py` must run after `minor_choices.py`, which rebuilds the choice branches.
+
+### Music
+
+Scenario lines name a track only where it starts (`bg_music`), and the game stops music with the ADV command `stopbgm` (`CMD_STOP_BGM`). The sim server dropped every command, and its `bg_music` values come from text-matched server lines. In 1014 they start fuon01 and every01 where the recording plays battle01 throughout.
+
+- `detect_bgm.py` fingerprints all 65 tracks against each recording in 6 s windows. Battle and jingle tracks are needed too, because scenes run into battles (`convert_media.py bgm` now decodes every `bgm_*`). A window hears a track with 15+ votes at one offset and twice the runner-up's. Runs of one track form a segment, and the first window's position dates its start (t − pos), even when the intro was too quiet to hear.
+- The music is identified for 77–97% of each original recording and 27–89% of the straightbet ones, where voices cover it. Quiet stretches below −36 dB are silence: the music stopped.
+- `apply_detections.py` walks each recording's lines in time order, originals first. It sets `bg_music` where a new track starts and `stopbgm` where the music stops into silence; a section no recording covers keeps its data. The `stopbgm` argument syntax is unknown, so it is written bare. The viewer fades out over 1 s, `StopBGM`'s default.
+
+### Option effects
+
+- **Faces:** each option's portrait shows its effect on the points as Subaru's face (`ADVChoice.SetFaceIcon`: `ADV_SEL_subaru_<int|courage|nori|charm>_<up|down>`, lavender `_02` while the choice is open). `detect_faces.py` compares both portraits, at fixed positions (120 px, the left one mirrored), with the eight faces in every sighting. Single sightings have small margins (median 0.006) but mostly agree (168 vs 22), so votes weighted by margin decide (`apply_detections.py`, `FACE_MARGIN`).
+- **Rewards:** the change of the points bar across the choice, in each recording that took an option. The straightbet replays took both, so both get theirs. `detect_points.py` reads every sighting in video order (seeking per frame took hours), at 0.5, 1, 1.5 and 2.5 s, each box keeping its best reading. A second, contrast-relative ink test reads white digits over a bright sky, where the absolute test caught the background.
+- **Viewer:** the faces (as detected, else from the reward), the reward's +N cells with their arrows during the hold after the choice (`adv_get_point_cell`, `adv_point_ui_entry_arrow_up/down`), and the handle's glow (its particle system: bursts of `Default-ParticleSystem` dots growing to 500 units over 0.5 s).
 
 ## Video sources
 
@@ -156,9 +206,9 @@ Remaining gaps:
 Run Python scripts with `python -I` (isolated: a script folder must never shadow a standard module).
 
 1. `segment_ocr.py` per recording (`process_sb.sh` for the straightbet set), then `build_sections.py archive/scenario_build archive/build_report.json`. Use `python -I -X utf8` when printing Japanese: `-I` ignores `PYTHONIOENCODING`, so the console otherwise gets cp932.
-2. `apply_voices.py archive/scenario_build archive/voice/asr_ch01.json archive/voice_report.json`
-3. `minor_choices.py archive/scenario_build`, then `finalize_rebuild.py archive/scenario_build`
-4. `detect_bg.py` (all sections, or named ones), `detect_points.py`
+2. `minor_choices.py archive/scenario_build`, then `locate_voices.py` (only when recordings or packs change) and `apply_voices.py archive/scenario_build archive/voice/asr_ch01.json archive/voice_report.json`, in that order.
+3. `finalize_rebuild.py archive/scenario_build` (publishes `archive/scenario` and `archive/rebuild/annotated`).
+4. `detect_bg.py` (all sections, or named ones), `detect_points.py`, `detect_faces.py`, `detect_bgm.py` (by recording; independent of the scripts).
 5. Card detection: `node viewer/tools/run.mjs detect "<query>"` (query: `files=…&out=…` for some sections, `placement=<families>` to refit placement, `cards=keep` for motions only). It ends with `check_detect.py`, which fails the run when the results look broken (one motion on most lines, motions that rendered alike); never apply results that failed it.
 6. `apply_detections.py`, then `viewer/tools/build_data.py`
 7. Check the affected scenes: `node viewer/tools/run.mjs compare <section>@<scene>,…`

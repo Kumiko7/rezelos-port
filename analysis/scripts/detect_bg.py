@@ -24,6 +24,9 @@ PIC_DIR = os.path.join(ROOT, 'viewer', 'public', 'pic')
 PIC_SIZE, PIC_TOP = 814, 133
 PANEL_X, PW, PH = 552, 814, 1080
 BG_W, BG_H = 920, 1220
+# the straightbet recordings' newer game version shows backgrounds larger: 1020 wide
+# (sb_vg9Hak9cjxA 0:28.5 matches adv_bg024b_slum at 0.994 against 0.52 at 920)
+SB_BG_W = 1020
 D = 4                                   # compare at 1/4 scale
 ROWS = (250, 950)
 STRIPS = ((0, 190), (624, 814))
@@ -48,14 +51,15 @@ def mask_vec(panel):
     return (v / n).ravel() if std > 6 else None, mean
 
 
-def render_bgs():
+def render_bgs(bg_w=BG_W):
     names, vecs = [], []
-    x0, y0 = (PW - BG_W) // 2, (PH - BG_H) // 2
+    bg_h = int(round(bg_w * BG_H / BG_W))
+    x0, y0 = (PW - bg_w) // 2, (PH - bg_h) // 2
     for p in sorted(glob.glob(os.path.join(BG_DIR, 'adv_bg*.png'))):
         im = cv2.imread(p)
         if im.shape[0] < 100:
             continue
-        big = cv2.resize(im, (BG_W, BG_H), interpolation=cv2.INTER_AREA)
+        big = cv2.resize(im, (bg_w, bg_h), interpolation=cv2.INTER_AREA)
         panel = big[-y0:-y0 + PH, -x0:-x0 + PW]
         v, _ = mask_vec(panel)
         if v is not None:
@@ -109,6 +113,7 @@ def main():
     files = sys.argv[1:] or sorted(f for f in glob.glob(os.path.join(ARCHIVE, 'rebuild', 'annotated', 'ch*_s*.json'))
                                    if not f.endswith('.videos.json'))
     names, M = render_bgs()
+    _, M_sb = render_bgs(SB_BG_W)
     print(len(names), 'backgrounds')
     frames = Frames()
     out = {}
@@ -134,7 +139,7 @@ def main():
                             s = np.array([1.0 if n == hit[0] else 0.0 for n in names])
                             rec['top'] = [(hit[0], 1.0)]
                     else:
-                        sc = np.where(allowed, M @ v, -1.0)
+                        sc = np.where(allowed, (M_sb if src['video'].startswith('sb_') else M) @ v, -1.0)
                         top = np.argsort(-sc)[:3]
                         rec['top'] = [(names[i], round(float(sc[i]), 3)) for i in top]
                         if sc[top[0]] >= MIN_EVIDENCE:
