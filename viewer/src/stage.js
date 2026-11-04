@@ -402,7 +402,14 @@ export class Stage {
     this.bgm = a;
   }
 
-  stopBgm() { this.bgm?.pause(); this.bgm = null; this.bgmName = null; }
+  // stopbgm fades the music out (AudioManager.StopBGM(fade = 1))
+  stopBgm(fade = 1) {
+    const a = this.bgm;
+    this.bgm = null; this.bgmName = null;
+    if (!a) return;
+    const v0 = a.volume;
+    this.tween(fade * 1000, t => { a.volume = v0 * (1 - t); }).then(() => a.pause());
+  }
 
   // returns a promise that resolves when the voice ends (or immediately if missing)
   playVoice(clip) {

@@ -47,7 +47,7 @@ def bgm():
     lp = os.path.join(OUT, 'bgm', 'loops.json')
     if os.path.exists(lp):
         loops = json.load(open(lp))
-    for f in sorted(glob.glob(os.path.join(ASSETS, 'bgm_adv*.awb'))):
+    for f in sorted(glob.glob(os.path.join(ASSETS, 'bgm_*.awb'))):     # adv, battle and the rest (scenes play battle music too)
         name = os.path.basename(f)[:-4]
         out = os.path.join(OUT, 'bgm', name + '.ogg')
         if not todo(out):

@@ -4,6 +4,8 @@
   archive/detect/cards.json      (viewer ?detect)  -> who is on screen, outfit, act motion
   archive/detect/placement.json  (viewer ?detect)  -> viewer/public/live2d/placement.json
   archive/detect/points.json     (detect_points.py) -> _src.points, the bar's values per line
+  archive/detect/bgm_music.json  (detect_bgm.py)    -> bg_music where a track starts, stopbgm where it stops
+  archive/detect/faces.json      (detect_faces.py)  -> _src.choice.faces, each option's Subaru face
   NAME_FIXES                                       -> speaker labels the OCR misread
 
 Cards: _src.card is the model on screen (null = nobody) and _src.card_motion the
@@ -59,8 +61,127 @@ def speaker_families(cards):
     return {who: c.most_common(1)[0][0] for who, c in seen.items() if c.most_common(1)[0][1] >= 0.5 * sum(c.values())}
 
 
+STOP, UNKNOWN = 'stop', None
+FACE_MARGIN = 0.01          # summed margins a face needs over the next best (one sighting's
+                            # margin is often under 0.01; sightings of one choice mostly agree)
+
+
+def apply_faces(lines, reads):
+    by_id = {x['scenario_id']: x for x in lines}
+    votes = collections.defaultdict(lambda: [collections.Counter(), collections.Counter()])
+    for r in reads:
+        for side, (face, score, margin) in enumerate(r['faces']):
+            votes[r['scenario_id']][side][face] += margin
+    for sid, (left, right) in votes.items():
+        x = by_id.get(sid)
+        c = x and (x.get('_src') or {}).get('choice')
+        if not c:
+            continue
+        got = []
+        for v in (left, right):
+            top = v.most_common(2)
+            lead = top[0][1] - (top[1][1] if len(top) > 1 else 0)
+            got.append(top[0][0] if top and lead >= FACE_MARGIN else None)
+        if any(got):
+            c['faces'] = got
+REWARD_LINES = 4            # lines after a choice the bar's change is looked for in
+MAX_GAIN = 50
+
+
+def apply_rewards(lines, reads):
+    by_vt = {(r.get('video'), round(r['t'], 2)): r['points'] for r in reads}
+    timeline = collections.defaultdict(list)          # video -> [(t, scenario_id)]
+    for x in lines:
+        s = x.get('_src') or {}
+        for c in s.get('copies') or ([{'video': s['video'], 't': s['t']}] if s.get('t') is not None else []):
+            timeline[c['video']].append((c['t'], x['scenario_id']))
+    for v in timeline:
+        timeline[v].sort()
+    by_id = {x['scenario_id']: x for x in lines}
+    for x in lines:
+        s = x.get('_src') or {}
+        c = s.get('choice')
+        if not c or len(x['branch_list']) != 2:
+            continue
+        nexts = [b['transition_list'][0]['next_scenario_id'] for b in x['branch_list']]
+        for cp in s.get('copies') or [{'video': s['video'], 't': s['t'], 'next': None}]:
+            before = by_vt.get((cp['video'], round(cp['t'], 2)))
+            if before is None:
+                continue
+            # the option this recording took: the one leading where it went next
+            k = nexts.index(cp['next']) if cp.get('next') in nexts and nexts.count(cp['next']) == 1 else                 (c['taken'] if cp['video'] == s.get('video') and abs(cp['t'] - s.get('t', -1)) < 0.01 else None)
+            if k is None:
+                continue
+            tl = timeline[cp['video']]
+            i = next((j for j, (t, sid) in enumerate(tl) if abs(t - cp['t']) < 0.01), None)
+            for t, sid in tl[i + 1:i + 1 + REWARD_LINES] if i is not None else []:
+                after = by_vt.get((cp['video'], round(t, 2)))
+                if (by_id[sid].get('_src') or {}).get('choice'):
+                    break
+                if after and after != before:
+                    gain = [b - a for a, b in zip(before, after)]
+                    if all(-MAX_GAIN <= g <= MAX_GAIN for g in gain) and any(gain):
+                        x['branch_list'][k]['gain_points'] = gain
+                        s.setdefault('reward_from', {})[str(k)] = cp['video']
+                    break
+
+
+def apply_bgm(lines, music):
+    """Music from the recordings' audio (detect_bgm.py). The game names a track only on
+    the line where it starts (later lines leave bg_music empty) and stops it with the
+    stopbgm command. Each recording gives the state on screen at each of its lines (a
+    track, stopped, or unknown when the audio can't tell); walking its lines in time
+    order, a line where the state changes gets the change. The original recordings
+    decide first (voices off, auto pace), straightbet fills in. Returns the number of
+    changes; a section no recording's music covers keeps its data."""
+    if not music:
+        return 0
+    sights = collections.defaultdict(list)
+    for x in lines:
+        s = x.get('_src') or {}
+        for c in s.get('copies') or ([{'video': s['video'], 't': s['t']}] if s.get('t') is not None else []):
+            if c['video'] in music:
+                sights[c['video']].append((c['t'], x['scenario_id']))
+    changes = {}
+    for v in sorted(sights, key=lambda v: (v.startswith('sb_'), v)):
+        segs, quiet = music[v]['segments'], music[v]['quiet']
+
+        def state(t):
+            on = [g for g in segs if g['start'] - 0.5 <= t < g['end']]
+            if on:
+                return max(on, key=lambda g: g['start'])['track']
+            q = next((q for q in quiet if q['start'] <= t < q['end']), None)
+            return STOP if q and q['silent'] else UNKNOWN
+        cur = UNKNOWN
+        for t, sid in sorted(sights[v]):
+            st = state(t)
+            if st is UNKNOWN:
+                continue
+            if st != cur and sid not in changes and (cur is not UNKNOWN or st != STOP):
+                changes[sid] = st
+            cur = st
+    if not changes:
+        return 0
+    for x in lines:
+        src = x.setdefault('_src', {})
+        src.setdefault('data_bg_music', x['bg_music'])
+        x['bg_music'] = ''
+        x['command'] = [c for c in x['command'] if c != 'stopbgm'] + [''] * (x['command'].count('stopbgm'))
+        st = changes.get(x['scenario_id'])
+        if st == STOP:
+            free = x['command'].index('') if '' in x['command'] else None
+            if free is not None:
+                x['command'][free] = 'stopbgm'
+        elif st:
+            x['bg_music'] = st
+        if st:
+            src['music'] = st
+    return len(changes)
+
+
 def main():
-    bg, cards, points = load('bg.json'), load('cards.json'), load('points.json')
+    bg, cards, points, music = load('bg.json'), load('cards.json'), load('points.json'), load('bgm_music.json')
+    faces = load('faces.json')
     speaker_fam = speaker_families(cards)
     if load('placement.json'):
         shutil.copy2(os.path.join(ARCHIVE, 'detect', 'placement.json'), os.path.join(LIVE2D, 'placement.json'))
@@ -89,7 +210,8 @@ def main():
                 x['msg_character'] = NAME_FIXES[x['msg_character']]
         # memory points on screen per line (detect_points.py): a new value counts once two
         # readings in a row agree (one misread digit must not flash a wrong value)
-        reads = [r for r in points.get(name, []) if all(v is not None and v <= 999 for v in r['points'])]
+        all_reads = [r for r in points.get(name, []) if all(v is not None and v <= 999 for v in r['points'])]
+        reads = [r for r in all_reads if (lambda x: x and r.get('video', x['_src'].get('video')) == x['_src'].get('video'))(line_of(r))]
         shown = None
         for prev, r in zip([None] + reads, reads):
             if shown is None or (prev and prev['points'] == r['points'] and r['points'] != shown):
@@ -171,34 +293,17 @@ def main():
                     motions[slot] = game_name
                     n_card += 1
                 x['motion'] = NL.join(motions)
-        # a dialogue choice's reward: what the points bar gained across it (same recording)
-        # The bar counts up during the following line, so the reward is the first change
-        # within the next few lines (before another choice).
-        by_id = {x['scenario_id']: x for x in lines}
-        for x in lines:
-            src = x.get('_src', {})
-            c = src.get('choice')
-            if not c or not src.get('points'):
-                continue
-            nid = x['branch_list'][0]['transition_list'][0]['next_scenario_id']
-            for _ in range(3):
-                nxt = by_id.get(nid)
-                after = nxt and nxt.get('_src', {})
-                if not after or after.get('video') != src.get('video'):
-                    break
-                if after.get('points') and after['points'] != src['points']:
-                    gain = [b - a for a, b in zip(src['points'], after['points'])]
-                    if all(0 <= g <= 50 for g in gain):
-                        x['branch_list'][c['taken']]['gain_points'] = gain
-                    break
-                if after.get('choice'):
-                    break
-                nid = nxt['branch_list'][0]['transition_list'][0]['next_scenario_id']
+        # a choice's reward: what the points bar gained across it, in each recording that took
+        # an option (straightbet took both). The bar counts up during the following line, so
+        # the reward is the first change in the next few lines that recording showed.
+        apply_rewards(lines, all_reads)
+        apply_faces(lines, faces.get(name, []))
+        n_bgm = apply_bgm(lines, music)
         json.dump(lines, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
         for x in lines:
             x.pop('_src', None)
         json.dump(lines, open(os.path.join(ARCHIVE, 'scenario', name), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
-        print(f'{name:24s} bg changed {n_bg:4d}, card fields changed {n_card:4d}')
+        print(f'{name:24s} bg changed {n_bg:4d}, card fields changed {n_card:4d}, music changes {n_bgm}')
 
 
 if __name__ == '__main__':

@@ -26,6 +26,14 @@ export const SPEAKER_IDS = {
   '派手な格好の男': 'al01',             // Al, helmeted, before he is named
 };
 
+// ADVChoice face for an option's reward: the stat it changes most, up or down
+const FACE_STATS = ['int', 'courage', 'nori', 'charm'];
+function faceOf(gain) {
+  if (!gain?.some(Boolean)) return null;
+  const i = gain.reduce((b, g, k) => (Math.abs(g) > Math.abs(gain[b]) ? k : b), 0);
+  return `${FACE_STATS[i]}_${gain[i] > 0 ? 'up' : 'down'}`;
+}
+
 export class Player extends EventTarget {
   constructor(app, stage, uiLayer) {
     super();
@@ -161,7 +169,9 @@ export class Player extends EventTarget {
       const before = lines.slice(0, lines.indexOf(line));
       const last = f => [...before].reverse().find(x => x[f])?.[f];
       if (last('bg_picture')) await this.stage.setBackground(last('bg_picture'));
-      if (last('bg_music')) this.stage.playBgm(last('bg_music'));
+      // the music playing then: the latest track started, unless a stopbgm came after it
+      const lastMusic = [...before].reverse().find(x => x.bg_music || x.command?.includes('stopbgm'));
+      if (lastMusic?.bg_music) this.stage.playBgm(lastMusic.bg_music);
     }
     let n = 0;
     // starting mid-scene: its title card was shown before
@@ -202,6 +212,7 @@ export class Player extends EventTarget {
       return this.nextOf(line, 0);
     }
     if (line.bg_picture) await st.setBackground(line.bg_picture);
+    if (line.command?.includes('stopbgm')) st.stopBgm();    // (ADV command, detect_bgm.py)
     if (line.bg_music) st.playBgm(line.bg_music);
     st.setEffect(line._src?.effect || null);         // a screen effect seen in the recording (detect_bg.py)
     if (line.video) return this.showMovie(line, token);
@@ -321,7 +332,9 @@ export class Player extends EventTarget {
       ]);
       panel.show(false);
       big?.show(false);
-      await sleep(CHOICE_HOLD * 1000 / this.timeScale);
+      const gain = this.pendingGain;
+      this.pendingGain = null;
+      await Promise.all([sleep(CHOICE_HOLD * 1000 / this.timeScale), this.gainPoints(gain)]);
       this.cardBefore = st.current?.id;
       this.swapping = st.cardReturn(card);
       return this.nextOf(line, pick);
@@ -408,6 +421,13 @@ export class Player extends EventTarget {
       }
     }
     sides.forEach((side, i) => side?.find('txt_tell')?.text?.set(options[i] || ''));
+    // each option's Subaru face shows its effect on the points (ADVChoice.SetFaceIcon):
+    // as read from the recordings (detect_faces.py), else from its reward
+    sides.forEach((side, i) => {
+      const face = c.faces?.[i] || faceOf(line.branch_list[i]?.gain_points);
+      const img = side?.find('img_subaru')?.image;
+      if (img) img.texture = PIXI.Texture.from(`/ui/ADV_SEL_subaru_${face || 'charm_down'}_02.png`);
+    });
     large.forEach((l, i) => {
       l?.find('txt_tell')?.text?.set(replies[i] || '');
       for (const n of ['img_reward_base', 'root_tell_locked_left', 'root_tell_locked_right']) l?.find(n)?.show(false);
@@ -444,6 +464,7 @@ export class Player extends EventTarget {
       animate(handle.find('anim_root'), 'adv_choose_handle_entry_pressed'),
       anim(0, 'entry_pressed'), anim(1, 'entry_pressed'),
     ]);
+    const stopGlow = this.handleGlow(handle);
     // drag to the chosen end; crossing the option's collider selects it
     const dir = pick ? 1 : -1;
     const dragMs = (CHOICE_TIMES.press - CHOICE_TIMES.select) * 1000 / this.timeScale - 100;
@@ -463,6 +484,7 @@ export class Player extends EventTarget {
     // release: the card drops (05 1:02.0 still shows it with the reply up), the slider and
     // the other option leave, then the reply's decide effect
     st.cardDrop(pick);
+    stopGlow();
     animate(slider, 'adv_slider_base_out_pressed');
     animate(handle.find('anim_root'), 'adv_choose_handle_out_pressed');
     anim(1 - pick, 'out_pressed');
@@ -476,10 +498,75 @@ export class Player extends EventTarget {
     moveHandle(0);
     this.largeShown = replies[pick] ? large[pick] : null;
     this.largeSide = lr[pick];
-    const gain = line.branch_list[pick]?.gain_points;
-    if (gain?.some(Boolean)) this.setPoints(this.points.map((v, i) => v + (gain[i] || 0)));
+    this.pendingGain = line.branch_list[pick]?.gain_points;   // shown during the hold after the choice
     this.dispatchEvent(new CustomEvent('choice', { detail: { line, options, pick } }));
     return pick;
+  }
+
+  // The handle's glow while it is held (adv_choose_handle_eff_on: its particle system):
+  // two bursts every second (at 0 and 0.4 s) of Default-ParticleSystem dots, each living
+  // 0.5 s, growing from 9% to 500 GUI units and fading out. Returns a stop function.
+  handleGlow(handle) {
+    const root = handle.find('anim_root');
+    if (!root) return () => {};
+    const layer = new PIXI.Container();
+    layer.position.set(root.rect.w / 2, root.rect.h / 2);
+    root.view.addChildAt(layer, 0);
+    const tex = PIXI.Texture.from('/ui/Default-ParticleSystem.png');
+    let t = 0, next = 0, on = true;
+    const dots = [];
+    everyTick(() => {
+      if (!on) {
+        layer.destroy({ children: true });
+        return false;
+      }
+      t += PIXI.Ticker.shared.deltaMS / 1000;
+      while (t >= next) {
+        for (let k = 0; k < 2; k++) {
+          const d = new PIXI.Sprite(tex);
+          d.anchor.set(0.5);
+          d.born = next;
+          layer.addChild(d);
+          dots.push(d);
+        }
+        next += next % 1 < 0.2 ? 0.4 : 0.6;
+      }
+      for (const d of [...dots]) {
+        const age = (t - d.born) / 0.5;
+        if (age >= 1) {
+          layer.removeChild(d);
+          dots.splice(dots.indexOf(d), 1);
+          continue;
+        }
+        d.width = d.height = 500 * (0.09 + 0.91 * age);
+        d.alpha = 1 - age;
+      }
+    });
+    return () => { on = false; };
+  }
+
+  // A choice's reward on the points bar (02 10:02.0-10:03.6, during the blurred hold): each
+  // changed value pops an adv_get_point_cell (+N with its arrow and sparkles) and the box
+  // shows its arrow (adv_point_ui_entry_arrow_up/down)
+  async gainPoints(gain) {
+    if (!gain?.some(Boolean)) return;
+    this.setPoints(this.points.map((v, i) => v + (gain[i] || 0)));
+    await Promise.all(gain.map(async (g, i) => {
+      if (!g) return;
+      const node = this.pointNodes[i], dir = g > 0 ? 'up' : 'down';
+      const holder = node?.find('root_point_get');
+      if (!holder) return;
+      const cell = await instantiate('adv_get_point_cell', holder.rect.w, holder.rect.h, null, true);
+      for (const k of ['root_point_up', 'root_point_down', 'root_point_up_memory_card']) cell.find(k)?.show(k === `root_point_${dir}`);
+      cell.find(`root_point_${dir}`)?.find('txt_value')?.text?.set(`${g > 0 ? '+' : ''}${g}`);
+      holder.view.addChild(cell.view);
+      await Promise.all([
+        animate(cell.find('anim_root'), `adv_get_point_cell_entry_${dir}`),
+        animate(node.find('anim_root'), `adv_point_ui_entry_arrow_${dir}`),
+      ]);
+      holder.view.removeChild(cell.view);
+      cell.view.destroy({ children: true });
+    }));
   }
 
   async titleCard(section, sceneNum) {
