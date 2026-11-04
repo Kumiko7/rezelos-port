@@ -12,6 +12,7 @@
 //   detect  - runs check_detect.py on the results; its failure fails the run
 // Options: --port N (5182), --timeout MIN (240), --headed.
 import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build, preview } from 'vite';
@@ -37,6 +38,10 @@ const python = script => (...a) => spawnSync('python', ['-I', path.join(ROOT, 'a
   { cwd: ROOT, stdio: 'inherit', env: { ...process.env, PYTHONIOENCODING: 'utf-8' } }).status;
 
 async function main() {
+  // a placement refit saves into archive/detect but starts from the viewer's copy: keep them
+  // in step, or a second refit drops the first one's families (2026-11-04: crusch, otto, ...)
+  const fitted = path.join(ROOT, 'archive', 'detect', 'placement.json');
+  if (mode === 'detect' && fs.existsSync(fitted)) fs.copyFileSync(fitted, path.join(VIEWER, 'public', 'live2d', 'placement.json'));
   if (!flag('--no-build')) await build({ ...config, build: { outDir: OUT_DIR, emptyOutDir: true } });
   const server = await preview({ ...config, build: { outDir: OUT_DIR }, preview: { port, strictPort: true } });
   const browser = await chromium.launch({

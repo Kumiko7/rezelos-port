@@ -13,7 +13,6 @@
 import * as PIXI from 'pixi.js';
 import { Stage, W, H, family } from './stage.js';
 import { loadMotion } from './live2d_motion.js';
-import { SPEAKER_IDS } from './player.js';
 
 const PANEL = { x: 552, w: 814, h: 1080 };
 const SW = 204, SH = 272;                       // compare size: the panel at 1/4
@@ -21,6 +20,10 @@ const CARD_REGION = [0.14, 0.24, 0.86, 0.9];    // fractions of the panel: below
 const FACE_REGION = [0.25, 0.2, 0.75, 0.62];
 const AT = 1.0;                                 // seconds after the line appeared
 const GENERIC = /^(citizen|villager|soldier|knight|nobility|poorman)/;
+// the open set (every family) is tried when the best candidate scores under WEAK; its top
+// OPEN_TOP families, if within OPEN_SLACK of the best, get all their outfits
+const WEAK = 0.6, OPEN_TOP = 3, OPEN_SLACK = 0.05;
+const POSE_TOP = 2;                             // characters re-scored in their act motions on a weak line
 
 const motionUrl = (id, name) => `/live2d/${id}/motions/AC_${name.slice(3)}.motion3.json`;
 
@@ -89,9 +92,14 @@ function sanity(res) {
 
 export async function run(app, status) {
   const models = await (await fetch('/live2d/index.json')).json();
-  const speakers = { ...(await (await fetch('/data/speakers.json')).json().catch(() => ({}))), ...SPEAKER_IDS };
+  const speakers = await (await fetch('/data/speakers.json')).json().catch(() => ({}));   // learned: build_data.py
   const families = {};
   for (const id of Object.keys(models)) (families[family(id)] ||= []).push(id);
+  // the default pose; a model without one (subaru_butler01) is compared at the start of its
+  // first act motion, which begins from the standing pose (its rest pose looks like nothing
+  // in the game, and it lost every line to subaru_tshirt01 in 1020 and 1017)
+  const idle = id => (models[id]?.includes(`ac_${id}__default`) ? `ac_${id}__default`
+    : (models[id] || []).find(m => m.includes('_act_') && !m.endsWith('_w')) || null);
 
   // an offscreen copy of the scene layers, rendered at compare size
   const stage = new Stage(app);
@@ -148,7 +156,21 @@ export async function run(app, status) {
       const n = Math.min(refit ? 12 : 6, all.length);
       const picks = Array.from({ length: n }, (_, i) => all[Math.floor(i * all.length / n)]);
       const samples = [];
-      for (const [id, x] of picks) samples.push({ id, x, target: vec(await rec.frame(x._src.video, x._src.t + AT), CARD_REGION) });
+      // each sample uses the family's outfit it shows (the speaker map names the base model:
+      // ferris01, a knight's uniform, where 1015 shows ferris_dress01), judged at a mid placement
+      for (const [, x] of picks) {
+        const target = vec(await rec.frame(x._src.video, x._src.t + AT), CARD_REGION);
+        if (x.bg_picture) await stage.setBackground(x.bg_picture);
+        stage.placement[fam] = { centerX: W / 2, top: 400, height: 2600 };
+        let best = null;
+        for (const oid of families[fam]) {
+          await stage.setCharacter(oid); stage.place();
+          const px = await render(oid, idle(oid), 0);
+          const s = px ? dot(target, vec(px, CARD_REGION)) : -1;
+          if (!best || s > best.s) best = { id: oid, s };
+        }
+        samples.push({ id: best.id, x, target });
+      }
       // robust: mean of the best 2/3 of the samples (the speaker is not always on screen)
       const score = async c => {
         stage.placement[fam] = c;
@@ -164,7 +186,7 @@ export async function run(app, status) {
         return sc.slice(0, k).reduce((a, b) => a + b, 0) / k;
       };
       let best = { s: -2 };
-      for (let height = 1400; height <= 3800; height += 200) {
+      for (let height = 1400; height <= 4600; height += 200) {      // (anastasia fitted at 3950 when this stopped at 3800)
         for (let top = -100; top <= 700; top += 50) {
           status(`placement ${fam} ${height} ${top}`);
           const c = { centerX: W / 2, top, height };
@@ -220,13 +242,61 @@ export async function run(app, status) {
       const scores = [];
       for (const id of cands) {
         if (id) { await stage.setCharacter(id); stage.place(); }
-        const px = await render(id, id ? `ac_${id}__default` : null, 0);
+        const px = await render(id, id ? idle(id) : null, 0);
         scores.push([id, dot(target, vec(px, CARD_REGION))]);
       }
       scores.sort((a, b) => b[1] - a[1]);
+      // open set: when no candidate matches well, the one on screen may be in no cast list and
+      // no mapped speaker's (Ferris in 1015 lost to Subaru and a villager). Every other family
+      // is rendered once (its first model, default pose); the best few get all their outfits.
+      let openSet = false;
+      if (!keepCards && scores[0][1] < WEAK) {
+        const base = [];
+        for (const f of Object.keys(families).filter(f => !fams.has(f))) {
+          const id0 = families[f][0];
+          await stage.setCharacter(id0); stage.place();
+          const px = await render(id0, idle(id0), 0);
+          if (px) base.push([f, dot(target, vec(px, CARD_REGION))]);
+        }
+        base.sort((a, b) => b[1] - a[1]);
+        for (const [f, s0] of base.slice(0, OPEN_TOP)) {
+          if (s0 <= scores[0][1] - OPEN_SLACK) break;
+          for (const oid of families[f]) {
+            if (oid !== families[f][0]) { await stage.setCharacter(oid); stage.place(); }
+            const px = oid === families[f][0] ? null : await render(oid, idle(oid), 0);
+            scores.push([oid, oid === families[f][0] ? s0 : (px ? dot(target, vec(px, CARD_REGION)) : -1)]);
+          }
+        }
+        scores.sort((a, b) => b[1] - a[1]);
+        openSet = !!scores[0][0] && !fams.has(family(scores[0][0]));
+      }
+      // pose: the comparison above is in the default pose, so a character mid-gesture can lose
+      // to a stranger standing still (Felt with her hands on her hips, 1042, against an old man).
+      // On a weak line the best POSE_TOP characters are scored again in each act motion.
+      let posed = false;
+      if (!keepCards && scores[0][1] < WEAK) {
+        // ... and the speaker, who is often the one on screen (its best-scoring outfit)
+        const pose = scores.filter(s => s[0]).slice(0, POSE_TOP).map(s => s[0]);
+        const own = spk && scores.find(s => s[0] && family(s[0]) === family(spk));
+        if (own && !pose.includes(own[0])) pose.push(own[0]);
+        for (const cid of pose) {
+          await stage.reloadCharacter(cid);
+          stage.place();
+          let best = -1;
+          for (const m of models[cid].filter(m => m.includes('_act_') && !m.endsWith('_w'))) {
+            const px = await render(cid, m, AT, true);
+            if (px) best = Math.max(best, dot(target, vec(px, CARD_REGION)));
+          }
+          const k = scores.findIndex(s => s[0] === cid);
+          if (best > scores[k][1]) { scores[k][1] = best; posed = true; }
+        }
+        scores.sort((a, b) => b[1] - a[1]);
+      }
       const [id, cardScore] = keepCards ? [src.card, src.card_score] : scores[0];
       const r = { scenario_id: x.scenario_id, t: src.t, card: id, card_score: +(cardScore ?? 0).toFixed(3),
                   runner_up: scores[1] && [scores[1][0], +scores[1][1].toFixed(3)] };
+      if (openSet) r.open_set = true;
+      if (posed) r.posed = true;
 
       // 2. which act motion: started at this line, the previous one carrying on, or none
       //    (the idle loop, as when a character comes on without one)

@@ -26,8 +26,12 @@ ARCHIVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '
 ANN = os.path.join(ARCHIVE, 'rebuild', 'annotated')
 LIVE2D = os.path.join(ARCHIVE, '..', 'viewer', 'public', 'live2d')
 CARD_MIN, CARD_MARGIN = 0.6, 0.03
+OPEN_SET_MIN = 0.65                     # a pick from detect.js's open set (every family) needs more: of 10
+                                        # confident ones on fresh sections, the 2 wrong scored 0.61 and 0.63
 EMPTY_MIN = 0.9
-OUTFIT_TIE = 0.005
+OUTFIT_TIE = 0.035                      # an outfit must beat its family's runner-up by this: distinct
+                                        # outfits win by >= 0.039 (ferris_dress01 0.040, felt 0.039), look-alikes
+                                        # sharing head and hair stay <= 0.033 (emilia_nemaki03 vs emilia01)
 MOTION_MARGIN = 0.02
 SPEAKER_TIE = 0.05                      # a runner-up this close that is the speaker wins
 BLACK, FOG, FOG_MIN = 'adv_bg001_black', 'adv_ef_black_fog:a', 0.005
@@ -257,7 +261,7 @@ def main():
             # (a near-perfect empty screen needs no margin: a runner-up that close renders next to nothing)
             empty = not cid and r['card_score'] >= EMPTY_MIN
             favoured = bool(cid and spk and family(cid) == spk)    # the speaker: a near-tie goes their way
-            if r['card_score'] < CARD_MIN or (not empty and not same_family and not favoured and r['card_score'] - runner < CARD_MARGIN):
+            if r['card_score'] < (OPEN_SET_MIN if r.get('open_set') else CARD_MIN) or (not empty and not same_family and not favoured and r['card_score'] - runner < CARD_MARGIN):
                 # a plain frame where no card scores: nobody is on screen (the speaker is off in the dark)
                 if id(x) in flat and r['card_score'] < CARD_MIN:
                     src['card'], src['card_score'] = None, r['card_score']

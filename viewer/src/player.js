@@ -17,15 +17,6 @@ const CHOICE_DEFAULT = 3;
 // the 1080-wide SafeFrame, and the released handle rests 576 from the centre (02 10:00.5)
 const SLIDER_W = 1080, SLIDER_H = 140, HANDLE_SELECT = 340, HANDLE_END = 576;
 
-// Speakers present in nearly every scene, which co-occurrence can't pin down.
-export const SPEAKER_IDS = {
-  'スバル': 'subaru01', 'シオン': 'shion01', '緑髪の少女': 'shion01', 'エミリア': 'emilia01', 'サテラ': 'emilia01',
-  '銀髪の少女': 'emilia01', 'パック': 'pack01', '喋る小猫': 'pack01',
-  // the three thugs of episode 1 (Ton, Chin, Kan), told apart by render-and-match
-  '大柄なチンピラ': 'ton01', '痩せぎすなチンピラ': 'chin01', '小柄なチンピラ': 'kan01',
-  '派手な格好の男': 'al01',             // Al, helmeted, before he is named
-};
-
 // ADVChoice face for an option's reward: the stat it changes most, up or down
 const FACE_STATS = ['int', 'courage', 'nori', 'charm'];
 function faceOf(gain) {
@@ -219,7 +210,7 @@ export class Player extends EventTarget {
 
     const chars = line.character.split('\n').map(s => s.trim()).filter(Boolean);
     const motions = (line.motion || '').split('\n');
-    const speaker = SPEAKER_IDS[line.msg_character] || this.speakers?.[line.msg_character];
+    const speaker = this.speakers?.[line.msg_character];      // learned: build_data.py
     // the points bar as the recording shows it at this line (detect_points.py)
     if (line._src?.points) this.setPoints(line._src.points);
     const seen = line._src && 'card' in line._src;

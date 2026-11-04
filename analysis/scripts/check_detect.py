@@ -18,6 +18,8 @@ import collections, json, os, re, sys
 ARCHIVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive')
 MAX_SHARE = 0.4          # one act motion on more lines than this: the renders probably broke
 MAX_IDLE = 0.7           # (no new motion is often right: only flag it when nearly universal)
+# motion_suspect (motions rendered alike) fails a section above 1% of its lines (at least 2):
+# the 2026-11 breakage hit 1,142 lines; one glitched line in 249 is not the renders breaking
 MIN_CARD = 0.6           # apply_detections.CARD_MIN
 MIN_CONFIDENT = 0.3      # share of lines with a confident card: below it the renders don't match
                          # the recordings at all (2026-11-04: cards run before the backgrounds
@@ -39,7 +41,7 @@ def check_cards(cards):
         share = count / len(moved) if moved else 0
         suspect = sum(1 for r in moved if r.get('motion_suspect'))
         weak = sum(1 for r in lines if (r.get('card_score') or 0) < MIN_CARD)
-        bad = share > (MAX_IDLE if top == 'idle' else MAX_SHARE) or suspect or (lines and 1 - weak / len(lines) < MIN_CONFIDENT)
+        bad = share > (MAX_IDLE if top == 'idle' else MAX_SHARE) or suspect > max(2, 0.01 * len(moved)) or (lines and 1 - weak / len(lines) < MIN_CONFIDENT)
         ok &= not bad
         print(f"{'FAIL' if bad else 'ok  '} {f:20s} {len(lines):4d} lines  top motion {top} {share:.0%}"
               f"  suspect {suspect}  weak cards {weak}")

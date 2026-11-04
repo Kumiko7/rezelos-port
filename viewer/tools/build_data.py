@@ -47,32 +47,34 @@ def main():
         index.append({'id': ch['id'], 'name': ch['name'], 'title': ch['title'], 'sections': secs})
     json.dump(index, open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
-    # speaker name -> Live2D character id. The game shows the speaking character,
-    # but talk_chara flags are unset in this data; learn the mapping from lines
-    # whose character list names a single model.
-    # Score by lift (how much more often an id is listed when this name speaks
-    # than overall), so ever-present characters like subaru01 don't win everything.
+    # speaker name -> Live2D character id, from the game's own speaker tags: each server
+    # line flags its speaking cast slot in talk_chara ("0\n1": the second of two), set on
+    # ~6,800 lines of the original server data (the rebuilt copies lose it). A name maps
+    # to the model it is flagged on, when the flags agree. Names the server never flags
+    # (descriptions used before a character is introduced: 猫耳の少女) are learned from
+    # the recordings: who is on screen when they speak (analysis/scripts/learn_speakers.py
+    # -> archive/detect/speakers_learned.json). Co-occurrence with cast lists, used before
+    # 2026-11-04, mapped エルザ, ユリウス and フェリス to nothing and 金髪の少女 to Ram.
     from collections import Counter, defaultdict
-    pairs, per_name, overall, total = defaultdict(Counter), Counter(), Counter(), 0
-    for p in glob.glob(os.path.join(OUT, 'scenario', 'ch*_s*[0-9].json')):
+    flagged = defaultdict(Counter)
+    for p in glob.glob(os.path.join(A, 'backup', 'scenario_20261028', 'ch*_s*.json')):
         for x in json.load(open(p, encoding='utf-8')):
-            ids = {c.strip() for c in x.get('character', '').split('\n') if c.strip()}
-            if not ids:
+            cast = [c.strip() for c in x.get('character', '').split('\n')]
+            talk = x.get('talk_chara', '').split('\n')
+            if not x.get('msg_character') or len(cast) != len(talk):
                 continue
-            total += 1
-            overall.update(ids)
-            if x.get('msg_character'):
-                per_name[x['msg_character']] += 1
-                pairs[x['msg_character']].update(ids)
+            on = [c for c, t in zip(cast, talk) if t.strip() == '1' and c]
+            if len(on) == 1:
+                flagged[x['msg_character']][on[0]] += 1
     speakers = {}
-    for name, c in pairs.items():
-        if per_name[name] < 3:
-            continue
-        lift = {i: (n / per_name[name]) / (overall[i] / total) for i, n in c.items() if n >= 2}
-        if lift:
-            best = max(lift, key=lift.get)
-            if lift[best] >= 1.5 and c[best] >= 0.5 * per_name[name]:
-                speakers[name] = best
+    for name, c in flagged.items():
+        best, n = c.most_common(1)[0]
+        if n >= 2 and n >= 0.6 * sum(c.values()):
+            speakers[name] = best
+    learned = os.path.join(A, 'detect', 'speakers_learned.json')
+    if os.path.exists(learned):
+        for name, v in json.load(open(learned, encoding='utf-8')).items():
+            speakers.setdefault(name, v['id'])
     json.dump(speakers, open(os.path.join(OUT, 'speakers.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
     # reference timelines: what each recording showed, line by line
