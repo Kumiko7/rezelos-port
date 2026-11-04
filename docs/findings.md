@@ -100,8 +100,29 @@ The viewer replays rebuilt sections with the game's own UI, models and effects. 
 - **Motions:** the game plays a scenario motion once, then loops its `_w` variant. Per line, detection picks a newly started act motion, the previous motion carrying on, or none.
 - **Screen effects:** the near-black lines while Subaru is dying are the previous background under `adv_ef_black_fog`, a Unity particle effect (black puffs on a ring). Its Animator states (light / heavy / stop) set particle parameters, decoded through Unity's CRC32 property hashes. Telling fog from a real black screen: any light in the middle of the frame.
 - **Background effects:** prefabs carry particle systems (dust, light rays, snow, rain) and flow-map / distortion shader quads (water, flags), simulated for all 25 backgrounds that have them.
-- **UI:** scene title cards, the memory points bar (read per line from the recordings), the character-switch dissolve (blur hold ~0.3 s), dialogue choices with the game's slider UI, TextMeshPro line spacing and auto-size all reproduce the recordings to within a pixel.
+- **UI:** scene title cards, the memory points bar (read per line from the recordings), the character-switch dissolve (blur hold ~0.3 s), choices (below), TextMeshPro line spacing and auto-size all reproduce the recordings to within a pixel.
 - **Timing:** text types at 10 characters/s, auto mode waits `chars × 0.1 + 1.5 s`, and a voice is cut when its line advances. The slower wait-for-voice behaviour belongs to a full-voice mode the recordings don't use.
+
+### Choices
+
+Dialogue choices and route choices (分岐発生) are the same game UI (`ADVChoice` per option, `ADVHandle`, `ADVSlider`, driven by `ADVSliderManager` and `CardBehaviour`), checked frame by frame against 02 9:56–10:04 and 01 8:31–8:46. The viewer plays the game's own clips (76 extracted: `adv_subaru_tell_*`, `adv_choose_handle_*`, `adv_slider_base_*`, `adv_tell_large_*`, `adv_appearance_branch_*`, including the `_pressed` states):
+
+1. **Open:** both options with labels above small portraits. The handle is centred on the band: the Slider stretches it over the band's height, at value 0.5. Labels carry the unread pink corner (the 既読 badge without its text). Route choices also show the 分岐発生 banner.
+2. **Press** (1.8 s before the line goes out): the scene shrinks into a white-framed card (panel rows 188–1005 at 0.661, framed at x 140, y 360) over the blurred, darkened background, and the slider switches to its pressed clips.
+3. **Drag:** past an option's collider (340 GUI units out), its Subaru grows and its line opens in the large bubble (`adv_tell_large_l/r`, not a copy of the speaker panel).
+4. **Release** (1.5 s): the card falls away and the slider leaves.
+5. **Decide** (1.2 s): the bubble's flash and edge lines.
+6. **After:** the bubbles go out, the screen stays blurred and empty for 1.9 s, then the next line's card comes back.
+
+Fixes this needed in the UI layer:
+
+- RectTransform rotations: the prefab dump now records `localRotation`. The decide lines run along the bubble's slanted edges, and 180° turns mirror nodes.
+- Clips animating `m_SizeDelta.x` and `m_Pivot.x`.
+- Scaling about the rect's pivot.
+- The two layout groups laid out by hand: the label row (`HorizontalLayoutGroup`) and the reply text (`VerticalLayoutGroup`).
+- The left label's stale grey prefab colour, which `ColorSelect` overrides at run time.
+
+Route choices store their labels in `msg_quote_subject` and Subaru's line in `msg_quote`, as the server's 161 route branches do; `minor_choices.py` reads both kinds. On 1014 lines 1–40 the change moves only the choice line (scene 0.82 → 0.88); every other line scores the same.
 
 ## Measuring against the recordings
 
@@ -127,7 +148,7 @@ Remaining gaps:
 - **Pose and expression within a line.** Beyond which motion: the motion phase, blinks and mouth differ. Picking a phase per line gains only ~0.03, and "no new motion" (idle) is often right but has to keep the previous loop playing rather than restart the idle motion.
 - **Fog density.** The recordings' fog leaves the middle much darker than the particle simulation does; nothing in the effect's data explains it.
 - **Dark scenes** (the prologue forest) correlate poorly because there is little contrast to compare.
-- **Choices:** the card shrinking into a white frame during a dialogue choice, and the portrait tints, are not reproduced; reply voices are unknown.
+- **Choices:** the option portraits' faces (`ADV_SEL_subaru_<point>_<up/down>`, picked by `ADVChoice.SetFaceIcon` from the option's point effect, which our data lacks), the handle's glow, the points-bar sparkle after a choice and the Connecting mark are not reproduced; the card's shrink and fall are fitted to the recordings, not decoded from `CardBehaviour`; reply voices are unknown.
 - **Branching sections** are only partly covered by a full run (it follows one route).
 
 ## Re-running the pipeline

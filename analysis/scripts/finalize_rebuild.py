@@ -62,7 +62,7 @@ def write_report(ann, rebuilt):
         d = json.load(open(p, encoding='utf-8'))
         for x in d:
             if len(x['branch_list']) > 1:
-                opts = ' / '.join(f"「{b['msg_quote']}」→ line {b['transition_list'][0]['next_scenario_id']}" for b in x['branch_list'])
+                opts = ' / '.join(f"「{b['msg_quote_subject'] or b['msg_quote']}」→ line {b['transition_list'][0]['next_scenario_id']}" for b in x['branch_list'])
                 L.append(f"- {os.path.basename(p)} line {x['scenario_id']} 「{x['msg_text'][:20]}…」: {opts}")
     unseen = sorted(s for s in names if (s == 1 or 1000 < s < 2000) and f'_s{s}.json' not in ''.join(rebuilt))
     L += ['', '## Not in the recordings (left as server data, unverified)', '',

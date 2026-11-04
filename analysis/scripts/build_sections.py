@@ -373,7 +373,7 @@ def to_scenario(sec, g, srv, report):
                 best = max(itertools.permutations(range(len(succ))), key=score)
                 if score(best) > (0, 0):
                     for j, i in enumerate(best):
-                        x['branch_list'][j]['msg_quote'] = choices[i]
+                        x['branch_list'][j]['msg_quote_subject'] = choices[i]   # as the server's route branches
             report['branches'].append({'sec': sec, 'line': x['msg_text'], 'choices': choices,
                                        'to': [res[newid[s] - 1]['msg_text'][:30] for s in succ]})
     return res

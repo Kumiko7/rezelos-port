@@ -43,6 +43,20 @@ function rectIn(node, pw, ph) {
   return { x: px - w * r.pivot.x, y: py - h * r.pivot.y, w, h };   // bottom-left, y up
 }
 
+// A RectTransform rotation as seen on screen: the quaternion's xy-plane part, as a
+// rotation (Pixi: clockwise, y down) and, when it mirrors (180° about X or Y, e.g. the
+// left choice portrait), a vertical flip. null when it changes nothing.
+function planar(q) {
+  if (!q || (Math.abs(q.x) < 1e-4 && Math.abs(q.y) < 1e-4 && Math.abs(q.z) < 1e-4)) return null;
+  const { x, y, z, w } = q;
+  // Unity (y up) 2x2 part, then conjugated into y-down screen space
+  const m00 = 1 - 2 * (y * y + z * z), m01 = 2 * (x * y - z * w);
+  const m10 = 2 * (x * y + z * w), m11 = 1 - 2 * (x * x + z * z);
+  const a = m00, b = -m01, c = -m10, d = m11;
+  const flip = a * d - b * c < 0 ? -1 : 1;
+  return { angle: Math.atan2(c, a), flip };          // = rotation · diag(1, flip)
+}
+
 // A UINode wraps one prefab node: .view (Container), .rect, .children by name.
 export class UINode {
   constructor(def, pw, ph, isRoot = false) {
@@ -56,11 +70,14 @@ export class UINode {
     // Canvas roots carry a runtime screen scale (saved as 0 or 0.3); it doesn't apply here
     const isCanvas = isRoot || def.components.some(c => c.type === 'Canvas');
     const s = isCanvas ? null : def.rect?.localScale;
-    if (s && (s.x !== 1 || s.y !== 1)) {
+    const rot = isCanvas ? null : planar(def.rect?.localRotation);
+    if ((s && (s.x !== 1 || s.y !== 1)) || rot) {
       const pvx = this.rect.w * def.rect.pivot.x, pvy = this.rect.h * (1 - def.rect.pivot.y);
       this.view.pivot.set(pvx, pvy);
       this.view.position.x += pvx; this.view.position.y += pvy;
-      this.view.scale.set(s.x, s.y);
+      this.flip = rot?.flip || 1;
+      this.view.rotation = rot?.angle || 0;
+      this.view.scale.set(s?.x ?? 1, (s?.y ?? 1) * this.flip);
     }
     this.view.visible = def.active;
     this.kids = [];
@@ -277,14 +294,32 @@ export function loadClip(name) {
 
 function applyCurve(node, attr, v) {
   const view = node.view;
+  if (!node.base && attr.startsWith('m_LocalScale') && !view.pivot.x && !view.pivot.y && node.def.rect) {
+    // Unity scales about the rect's pivot (the pressed choice labels mirror their base this way)
+    const pvx = node.rect.w * node.def.rect.pivot.x, pvy = node.rect.h * (1 - node.def.rect.pivot.y);
+    view.pivot.set(pvx, pvy);
+    view.position.x += pvx; view.position.y += pvy;
+  }
   const base = node.base ||= { x: view.x, y: view.y, sx: view.scale.x, sy: view.scale.y };
   switch (attr) {
     case 'm_Alpha': view.alpha = v; break;
     case 'm_IsActive': view.visible = v >= 0.5; break;
-    case 'm_AnchoredPosition.x': view.x = base.x + (v - (node.def.rect?.anchoredPosition.x || 0)); break;
+    case 'm_AnchoredPosition.x': case 'm_SizeDelta.x': case 'm_Pivot.x': {
+      // the rect's left edge = anchor point + anchoredPosition - width * pivot (the decide
+      // effect of adv_tell_large grows lines along the bubble's edges this way)
+      const r = node.def.rect;
+      if (!r) break;
+      const d = node.dyn ||= { ax: r.anchoredPosition.x, w: node.rect.w, px: r.pivot.x };
+      if (attr === 'm_AnchoredPosition.x') d.ax = v;
+      else if (attr === 'm_SizeDelta.x') d.w = node.rect.w + (v - r.sizeDelta.x);
+      else d.px = v;
+      view.x = base.x + (d.ax - r.anchoredPosition.x) + node.rect.w * r.pivot.x - d.w * d.px;
+      if (attr !== 'm_AnchoredPosition.x' && node.image) node.image.width = Math.max(0, d.w);
+      break;
+    }
     case 'm_AnchoredPosition.y': view.y = base.y - (v - (node.def.rect?.anchoredPosition.y || 0)); break;   // Unity y up
     case 'm_LocalScale.x': view.scale.x = v; break;
-    case 'm_LocalScale.y': view.scale.y = v; break;
+    case 'm_LocalScale.y': view.scale.y = v * (node.flip || 1); break;
     case 'm_Color.a': if (node.image) node.image.alpha = v; else if (node.text) node.text.view.alpha = v; break;
     case 'm_fontColor.a': if (node.text) node.text.view.alpha = v; break;
     case 'm_characterSpacing':

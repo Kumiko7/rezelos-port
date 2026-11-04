@@ -5,13 +5,16 @@ import { after, sleep, everyTick } from './clock.js';
 import { instantiate, TMPText, animate } from './unityui.js';
 import { W, H, REC, family } from './stage.js';
 
-// a dialogue choice: from the confirm to the line going out (06 7:55.6 -> 7:56.3)
-const CHOICE_CONFIRM = 0.75;
-// the reply bubble: the speaker's bubble 186 px lower in the recordings (= 329 GUI
-// units through the 0.75 SafeFrame), its base tinted lavender (207,193,222 vs 222,220,218)
-const REPLY_OFFSET = 329, REPLY_TINT = 0xeee0ff;
-// the slider handle rests over the current option (06 7:50.5: 240 px left of centre on screen)
-const HANDLE_CENTRE = 540, HANDLE_TRAVEL = 320, RIGHT_PORTRAIT_SHIFT = 347;
+// a dialogue choice, measured from the line going out (02 10:02.0): press 1.8 s before,
+// select (handle past the collider) 1.5 s, decide 1.2 s; the screen then stays blurred
+// and empty for CHOICE_HOLD until the next line's card comes in (02 10:04.0)
+const CHOICE_TIMES = { press: 1.8, select: 1.5, decide: 1.2 };
+const CHOICE_HOLD = 1.9;
+// a choice no recording timed (server-only sections): open this long before pressing
+const CHOICE_DEFAULT = 3;
+// the slider (GUI units): slide area width and height; an option's collider starts 340
+// from the centre (collider_l/_r)
+const SLIDER_W = 1080, SLIDER_H = 140, HANDLE_SELECT = 340;
 
 // Speakers present in nearly every scene, which co-occurrence can't pin down.
 export const SPEAKER_IDS = {
@@ -72,17 +75,6 @@ export class Player extends EventTarget {
     this.refreshButtons();
     this.setupPoints();
     this.choose = this.gui.find('root_choose');
-    // a second copy of the dialogue panel for dialogue-choice replies, below the first
-    const tell = this.gui.find('root_tell');
-    const reply = await instantiate('adv_in_game_ui', 1080, 1920, 'root_tell');
-    reply.view.position.set(tell.view.x, tell.view.y + REPLY_OFFSET);
-    tell.view.parent.addChildAt(reply.view, tell.view.parent.getChildIndex(tell.view) + 1);
-    for (const k of reply.kids) k.show(k.name === 'adv_tell_chara');
-    this.replyPanel = reply.find('adv_tell_chara');
-    for (const n of ['img_name_base', 'txt_name', 'root_page_arrow', 'root_full_voice']) this.replyPanel.find(n)?.show(false);
-    const base = this.replyPanel.find('img_base');
-    if (base?.image) base.image.tint = REPLY_TINT;
-    this.replyPanel.show(false);
     this.app.stage.interactive = true;
     this.app.stage.hitArea = { contains: () => true };
     this.app.stage.on('pointertap', e => this.onTap(e));
@@ -291,21 +283,17 @@ export class Player extends EventTarget {
     if (token !== this.token) return null;
     arrow?.show(true);
 
-    // a dialogue choice (Subaru's reply, minor_choices.py) takes the place of the auto wait
+    // a choice (Subaru's reply or a route, minor_choices.py) takes the place of the auto wait
     let pick = 0;
-    if (line._src?.choice) {
+    const choice = line.branch_list.length > 1;
+    if (choice) {
       pick = await this.dialogueChoice(line, token, lineStart);
       if (token !== this.token) return null;
-    } else if (line.branch_list.length > 1) {
-      const pick = await this.askChoice(line, token);
-      const gain = line.branch_list[pick]?.gain_points;
-      if (gain?.some(Boolean)) this.setPoints(this.points.map((v, i) => v + (gain[i] || 0)));
-      return this.nextOf(line, pick);
     }
     // auto wait (ADVPlayer.GetWaitTimeAutoMode), in game time, counted from the
     // moment the line appears (typing runs inside it). Recordings fit this:
     // unvoiced lines last 0.11*chars + ~1.5 s at x1.
-    if (!line._src?.choice) {
+    if (!choice) {
       let waitMs;
       if (fullVoice) {
         if (this.auto) await voiceDone;
@@ -320,42 +308,61 @@ export class Player extends EventTarget {
     }
     st.playVoice(null);
     arrow?.show(false);
-    // a character switch dissolves together with the bubble (detected cards only)
     const following = this.byId.get(this.nextOf(line, pick));
-    if (following?._src && 'card' in following._src) {
+    const card = following?._src && 'card' in following._src ? following._src.card : undefined;
+    if (choice) {
+      // the bubbles leave over the blurred, empty screen; the next line's card comes back
+      const big = this.largeShown;
+      this.largeShown = null;
+      await Promise.all([
+        animate(panel.find('anim_root'), `${kind}_out`),
+        big ? animate(big.find('anim_root'), `adv_tell_large_out_${this.largeSide}`) : null,
+      ]);
+      panel.show(false);
+      big?.show(false);
+      await sleep(CHOICE_HOLD * 1000 / this.timeScale);
       this.cardBefore = st.current?.id;
-      this.swapping = st.swapCharacter(following._src.card);
+      this.swapping = st.cardReturn(card);
+      return this.nextOf(line, pick);
     }
-    const replyShown = this.replyPanel?.view.visible;
-    await Promise.all([
-      animate(panel.find('anim_root'), `${kind}_out`),             // the gap between lines in the recordings
-      replyShown ? animate(this.replyPanel.find('anim_root'), 'adv_tell_chara_out') : null,
-    ]);
+    // a character switch dissolves together with the bubble (detected cards only)
+    if (card !== undefined) {
+      this.cardBefore = st.current?.id;
+      this.swapping = st.swapCharacter(card);
+    }
+    await animate(panel.find('anim_root'), `${kind}_out`);             // the gap between lines in the recordings
     panel.show(false);
-    this.replyPanel?.show(false);
     return this.nextOf(line, pick);
   }
 
-  // A dialogue choice as the recordings show it: the slider panel with Subaru's two
-  // portraits opens once the line is typed; the option under the slider hides its label
-  // and shows its reply in a second, lavender bubble below the speaker's; on confirm the
-  // panel closes and the reply stays up for a moment. Auto playback takes the recorded
-  // option after the recorded time (the player's pace); manually, tap a side.
+  // A dialogue choice as the game plays it (ADVChoice / ADVHandle / ADVSlider, driven by
+  // ADVSliderManager): the slider opens centred with both options; pressing the handle
+  // shrinks the scene into a card (stage.cardPress); dragging past an option's collider
+  // (340 GUI units from the centre) selects it: its Subaru grows and its reply opens in
+  // the large bubble (adv_tell_large_l/r); on release the card drops, the slider leaves
+  // and the bubble plays its decide effect. Auto playback presses at the recorded time
+  // (the player's pace, CHOICE_TIMES before the line went out); manually, tap a side.
   async dialogueChoice(line, token, lineStart) {
-    const c = line._src.choice;
-    const options = line.branch_list.map(b => b.msg_quote_subject);
-    const replies = line.branch_list.map(b => b.msg_quote);
-    const sides = [this.choose.find('root_subaru_l'), this.choose.find('root_subaru_r')];
+    // a line with no recorded choice: the first option after the default pause
+    const c = line._src?.choice || { taken: 0, shown: null };
+    // route choices (分岐発生) are labelled by msg_quote_subject like replies; builds before
+    // 2026-11-04 put the label in msg_quote
+    const options = line.branch_list.map(b => b.msg_quote_subject || b.msg_quote);
+    const replies = line.branch_list.map(b => (b.msg_quote_subject ? b.msg_quote : ''));
+    const nexts = new Set(line.branch_list.map(b => b.transition_list?.[0]?.next_scenario_id));
+    const route = c.route || nexts.size > 1;
+    const banner = route ? this.gui.find('root_appearance_branch') : null;
     const lr = ['l', 'r'];
+    const sides = [this.choose.find('root_subaru_l'), this.choose.find('root_subaru_r')];
+    const large = [this.gui.find('adv_tell_large_l'), this.gui.find('adv_tell_large_r')];
     const anim = (i, state) => animate(sides[i]?.find('anim_root'), `adv_subaru_tell_${lr[i]}_${state}`);
     const handle = this.choose.find('handle');
     const slider = this.choose.find('slider_base');
-    // Unity places these at run time (Slider value, ADVSliderManager); from the recording:
-    // the handle's prefab spot is the slider's left end (value 0), its centre is 540 GUI units
-    // right; the right portrait sits 347 GUI units further right than its prefab spot
     if (handle.baseX == null) {
-      handle.baseX = handle.view.x + HANDLE_CENTRE;
-      sides[1].view.x += RIGHT_PORTRAIT_SHIFT;
+      // the Slider stretches the handle over its height (anchors y 0-1), so it is centred on
+      // the band, and places it at its value (0.5) of the slide area's width
+      handle.baseX = handle.view.x + SLIDER_W / 2;
+      handle.view.y -= SLIDER_H / 2;
       // the handle's Subaru shows through a diamond (PolygonalImage2D mask)
       const m = handle.find('img_subaru_mask');
       if (m) {
@@ -364,44 +371,105 @@ export class Player extends EventTarget {
         m.view.addChild(diamond);
         m.view.mask = diamond;
       }
+      for (const side of sides) {
+        // first viewing (ADVChoice.SetUp): no lock; the read badge is the unread pink corner,
+        // without its 既読 (the recordings' first playthrough; ColorSelect's colour taken
+        // from the lock effect's pink, #FF3687; the recording shows 245,81,143)
+        for (const n of ['ic_lock', 'root_locked', 'txt_read']) side?.find(n)?.show(false);
+        const read = side?.find('root_read')?.find('img_base');
+        if (read?.image) read.image.tint = 0xff3687;
+        // the label row's HorizontalLayoutGroup (MiddleCenter, lock icon hidden): the text
+        // spans the 350x50 row. ColorSelect styles both labels alike at run time; the left
+        // prefab keeps a stale grey (0.49, 0.50, 0.53), so both take the right one's style
+        const row = side?.find('root_tell'), t = row?.find('txt_tell');
+        const style = sides[1]?.find('txt_tell')?.tmp;
+        if (t?.text && style) {
+          t.view.removeChild(t.text.view);
+          t.text = new TMPText(style, row.rect.w, row.rect.h);
+          t.view.addChild(t.text.view);
+          t.view.position.set(0, 0);
+        }
+      }
+      // the reply's VerticalLayoutGroup (no reward row): txt_tell fills root_position's
+      // height (1060x207), 810 wide and centred
+      for (const l of large) {
+        const area = l?.find('root_position'), t = area?.find('txt_tell');
+        if (!t?.text) continue;
+        t.view.removeChild(t.text.view);
+        t.text = new TMPText(t.tmp, 810, area.rect.h);
+        t.view.addChild(t.text.view);
+        t.view.position.set((area.rect.w - 810) / 2, 0);
+      }
     }
     sides.forEach((side, i) => side?.find('txt_tell')?.text?.set(options[i] || ''));
-    let current = null;
-    const select = i => {
-      if (current === i) return;
-      if (current != null) anim(current, 'stay');
-      current = i;
-      anim(i, 'selected_entry');                                  // the current option's label hides
-      handle.view.x = handle.baseX + (i ? 1 : -1) * HANDLE_TRAVEL;
-      const t = this.replyPanel.find('txt_tell').text;
-      t.set(replies[i] || '');
-      this.replyPanel.show(!!replies[i]);
-      if (replies[i]) animate(this.replyPanel.find('anim_root'), 'adv_tell_chara_entry');
-    };
+    large.forEach((l, i) => {
+      l?.find('txt_tell')?.text?.set(replies[i] || '');
+      for (const n of ['img_reward_base', 'root_tell_locked_left', 'root_tell_locked_right']) l?.find(n)?.show(false);
+      l?.show(false);
+    });
+    const moveHandle = x => { handle.view.x = handle.baseX + x; };
+    moveHandle(0);
     this.choose.show(true);
+    // a route choice announces itself with the 分岐発生 banner (adv_appearance_branch)
+    if (banner) {
+      banner.show(true);
+      animate(banner.find('anim_root'), 'adv_appearance_branch_entry');
+    }
     animate(slider, 'adv_slider_base_entry');
     animate(handle.find('anim_root'), 'adv_choose_handle_entry');
     await Promise.all([anim(0, 'entry'), anim(1, 'entry')]);
     let pick;
     if (this.auto || this.chooser) {
       pick = this.chooser ? this.chooser(line, line.branch_list) : c.taken;
-      select(pick);
-      const until = (c.shown - CHOICE_CONFIRM) * 1000 / this.timeScale - (performance.now() - lineStart);
+      const shown = c.shown ?? CHOICE_DEFAULT + CHOICE_TIMES.press + (performance.now() - lineStart) / 1000;
+      const until = (shown - CHOICE_TIMES.press) * 1000 / this.timeScale - (performance.now() - lineStart);
       await sleep(Math.max(0, until));
     } else {
-      select(c.taken);
       pick = await new Promise(resolve => { this.pendingChoice = resolve; });
       this.pendingChoice = null;
-      select(pick);
     }
-    // confirm: the taken side and the reply flash, the rest of the panel leaves
+    if (token !== this.token) return pick;
+    // press: the scene becomes a card, the slider switches to its pressed states
+    const st = this.stage;
+    if (banner) animate(banner.find('anim_root'), 'adv_appearance_branch_out').then(() => banner.show(false));
     await Promise.all([
-      anim(pick, 'decide'), anim(1 - pick, 'out'),
-      animate(slider, 'adv_slider_base_out'), animate(handle.find('anim_root'), 'adv_choose_handle_out'),
-      replies[pick] ? animate(this.replyPanel.find('anim_root'), 'adv_tell_chara_decide') : null,
+      st.cardPress(),
+      animate(slider, 'adv_slider_base_entry_pressed'),
+      animate(handle.find('anim_root'), 'adv_choose_handle_entry_pressed'),
+      anim(0, 'entry_pressed'), anim(1, 'entry_pressed'),
+    ]);
+    // drag to the chosen end; crossing the option's collider selects it
+    const dir = pick ? 1 : -1;
+    const dragMs = (CHOICE_TIMES.press - CHOICE_TIMES.select) * 1000 / this.timeScale - 100;
+    let selected = false;
+    await st.tween(Math.max(100, dragMs), t => {
+      const x = SLIDER_W / 2 * t * t;
+      moveHandle(dir * x);
+      if (!selected && x >= HANDLE_SELECT) {
+        selected = true;
+        anim(pick, 'selected_entry');
+        if (replies[pick]) {
+          large[pick].show(true);
+          animate(large[pick].find('anim_root'), `adv_tell_large_entry_${lr[pick]}`);
+        }
+      }
+    });
+    // release: the card drops (05 1:02.0 still shows it with the reply up), the slider and
+    // the other option leave, then the reply's decide effect
+    st.cardDrop(pick);
+    animate(slider, 'adv_slider_base_out_pressed');
+    animate(handle.find('anim_root'), 'adv_choose_handle_out_pressed');
+    anim(1 - pick, 'out_pressed');
+    await sleep((CHOICE_TIMES.select - CHOICE_TIMES.decide) * 1000 / this.timeScale);
+    await Promise.all([
+      anim(pick, 'decide'),
+      replies[pick] ? animate(large[pick].find('anim_root'), `adv_tell_large_decide_${lr[pick]}`)
+                    : sleep(CHOICE_TIMES.decide * 1000 / this.timeScale),
     ]);
     this.choose.show(false);
-    handle.view.x = handle.baseX;
+    moveHandle(0);
+    this.largeShown = replies[pick] ? large[pick] : null;
+    this.largeSide = lr[pick];
     const gain = line.branch_list[pick]?.gain_points;
     if (gain?.some(Boolean)) this.setPoints(this.points.map((v, i) => v + (gain[i] || 0)));
     this.dispatchEvent(new CustomEvent('choice', { detail: { line, options, pick } }));
@@ -471,32 +539,6 @@ export class Player extends EventTarget {
     t.view.position.set(60, 940 * REC);
     this.uiLayer.addChild(t.view);
     return t;
-  }
-
-  async askChoice(line, token) {
-    const opts = line.branch_list.map(b => b.msg_quote || '…');
-    if (this.chooser) {
-      const pick = this.chooser(line, line.branch_list);
-      this.dispatchEvent(new CustomEvent('choice', { detail: { line, options: opts, pick } }));
-      return pick;
-    }
-    this.choose.show(true);
-    const labels = [];
-    for (const [i, side] of [[0, 'root_subaru_l'], [1, 'root_subaru_r']]) {
-      const holder = this.choose.find(side)?.find('root_tell');
-      if (!holder) continue;
-      const t = new TMPText({ m_fontAsset: { ref: 'FOT-NewRodinProN-DB SDF' }, m_fontSize: 30, m_textAlignment: 514,
-                              m_fontColor: { r: 0.23, g: 0.23, b: 0.25 } }, holder.rect.w, holder.rect.h);
-      t.set(opts[i] || '');
-      holder.view.addChild(t.view);
-      labels.push([holder, t]);
-    }
-    const pick = await new Promise(resolve => { this.pendingChoice = resolve; });
-    this.pendingChoice = null;
-    for (const [h, t] of labels) h.view.removeChild(t.view);
-    this.choose.show(false);
-    this.dispatchEvent(new CustomEvent('choice', { detail: { line, options: opts, pick } }));
-    return token === this.token ? pick : 0;
   }
 
   status(s) { this.dispatchEvent(new CustomEvent('status', { detail: s })); }

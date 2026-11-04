@@ -134,7 +134,7 @@ class Dumper:
             if t == 'RectTransform':
                 rt = o.read_typetree()
                 out['rect'] = {k: rt[f'm_{k[0].upper() + k[1:]}'] for k in
-                               ('anchorMin', 'anchorMax', 'anchoredPosition', 'sizeDelta', 'pivot', 'localScale')}
+                               ('anchorMin', 'anchorMax', 'anchoredPosition', 'sizeDelta', 'pivot', 'localScale', 'localRotation')}
                 kids = rt['m_Children']
             elif t == 'Transform':
                 kids = o.read_typetree()['m_Children']

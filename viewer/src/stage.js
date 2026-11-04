@@ -247,6 +247,76 @@ export class Stage {
     this.cardLayer.alpha = 1;
   }
 
+  // Dialogue choice (CardBehaviour, driven by the slider): on press the scene shrinks into a
+  // white-framed card over the blurred, darkened background; on selection the card drops
+  // away and the screen stays blurred and empty until the next line brings the card back.
+  // Geometry from the recordings (02 10:00.2): the card shows panel rows 188-1005 at 0.661,
+  // framed at x 140, y 360 (814x1080 panel px).
+  async cardPress() {
+    const shot = PIXI.RenderTexture.create({ width: W, height: H });
+    this.app.renderer.render(this.root, { renderTexture: shot });
+    const k = 0.661, top = 188 * REC, rows = 817 * REC;
+    const card = new PIXI.Container();
+    const frame = new PIXI.Graphics().beginFill(0xffffff, 0.9).drawRect(-6, -6, W * k + 12, rows * k + 12).endFill();
+    const pic = new PIXI.Sprite(new PIXI.Texture(shot.baseTexture, new PIXI.Rectangle(0, top, W, rows)));
+    pic.scale.set(k);
+    card.addChild(frame, pic);
+    card.pivot.set(W * k / 2, rows * k / 2);
+    card.position.set(W / 2, 360 * REC + rows * k / 2);
+    this.pressCard = { card, shot };
+    const blur = new PIXI.filters.BlurFilter(0, 4), dim = new PIXI.filters.ColorMatrixFilter();
+    this.bgLayer.filters = [...this.bgLit(), blur, dim];
+    this.cardLayer.alpha = 0;
+    this.effectLayer.alpha = 0;
+    this.root.addChild(card);
+    await this.tween(100, t => {
+      blur.blur = 24 * t;
+      dim.brightness(1 - 0.4 * t, false);
+      card.scale.set(1 / k + (1 - 1 / k) * t);
+    });
+  }
+
+  // the card falls toward the chosen side and fades (02 10:00.5-10:00.6)
+  async cardDrop(side) {
+    const p = this.pressCard;
+    if (!p) return;
+    const x0 = p.card.x, y0 = p.card.y, dir = side ? 1 : -1;
+    await this.tween(200, t => {
+      p.card.position.set(x0 + dir * 60 * t, y0 + 40 * t);
+      p.card.rotation = dir * 0.06 * t;
+      p.card.alpha = 1 - t;
+    });
+    p.card.destroy({ children: true });
+    p.shot.destroy(true);
+    this.pressCard = null;
+  }
+
+  // the next line brings the card back as the blur clears (02 10:04.0), with its own
+  // character if it changes
+  async cardReturn(id) {
+    if (this.pressCard) await this.cardDrop(0);
+    if (id !== undefined && (this.current?.id ?? null) !== (id ?? null)) await this.setCharacter(id);
+    const [blur, dim] = (this.bgLayer.filters || []).slice(-2);
+    await this.tween(133, t => {
+      if (blur) blur.blur = 24 * (1 - t);
+      dim?.brightness?.(0.6 + 0.4 * t, false);
+      this.cardLayer.alpha = this.effectLayer.alpha = t;
+    });
+    this.bgLayer.filters = this.bgLit();
+  }
+
+  tween(ms, f) {
+    return new Promise(resolve => {
+      let t = 0;
+      const step = () => {
+        t += PIXI.Ticker.shared.deltaMS;
+        f(Math.min(1, t / ms));
+        if (t >= ms) { PIXI.Ticker.shared.remove(step); resolve(); }
+      };
+      PIXI.Ticker.shared.add(step);
+    });
+  }
+
   place(m = this.current?.model, id = this.current?.id) {
     if (!m) return;
     const c = this.placement[family(id)] || this.card;

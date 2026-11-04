@@ -76,6 +76,39 @@ def branch(nxt, uid, subject, quote):
                                  'next_scene_id': 0, 'next_scenario_label': ''}]}
 
 
+def read_route(x, src, sightings, units):
+    """A route choice (分岐発生) shows the same slider: its labels are the branches'
+    msg_quote_subject (msg_quote in builds before 2026-11-04), and the line Subaru says
+    for the option under the slider shows in the large bubble. Fills each branch's
+    msg_quote with it (as the server data's route branches are shaped) and records the
+    option taken."""
+    labels = [b['msg_quote_subject'] or b['msg_quote'] for b in x['branch_list']]
+    if not all(labels):
+        return False
+    taken, replies, shown = None, [None, None], None
+    for video, t, _ in sightings:
+        u = units.get(video, {}).get(round(t, 2))
+        res = u and read_choice(u, video, labels)
+        if not res:
+            continue
+        if taken is None:
+            taken, shown = res[0], round(u['end'] - u['start'] + 1 / 6, 2)
+        replies = [replies[i] or res[1][i] for i in range(2)]
+    if taken is None:
+        return False
+    # a locked option (event condition) shows the lock notice instead of a line, and its
+    # label picks up the lock icon as a digit
+    locked = [bool(r and '開放条件' in r) for r in replies]
+    replies = [None if lk else r for r, lk in zip(replies, locked)]
+    labels = [re.sub(r'^\d+', '', lab) if lk else lab for lab, lk in zip(labels, locked)]
+    for b, label, reply in zip(x['branch_list'], labels, replies):
+        b['msg_quote_subject'], b['msg_quote'] = label, reply or ''
+    src['choice'] = {'labels': labels, 'taken': taken, 'replies': replies, 'shown': shown, 'route': True}
+    if any(locked):
+        src['choice']['locked'] = locked
+    return True
+
+
 def main():
     build = sys.argv[1]
     units = {os.path.basename(p)[:-5]: {round(u['start'], 2): u for u in json.load(open(p, encoding='utf-8'))}
@@ -87,11 +120,18 @@ def main():
         for x in lines:
             src = x.get('_src') or {}
             succ = [b['transition_list'][0]['next_scenario_id'] for b in x['branch_list']]
-            # re-runnable: a line already holding a dialogue choice is read again; a line the
-            # build gave two successors may be a dialogue choice whose options both were recorded
-            if (len(succ) > 2 or (len(succ) == 2 and 'choice' not in src and not src.get('copies')))                     or src.get('t') is None or x['video']:
+            if src.get('t') is None or x['video']:
                 continue
             sightings = [(c['video'], c['t'], c['next']) for c in src.get('copies', [])] or [(src['video'], src['t'], None)]
+            first = units.get(src['video'], {}).get(round(src['t'], 2))
+            if first and '分岐発生' in first['extras'] and len(succ) == 2:
+                if read_route(x, src, sightings, units):
+                    found.append(f"{x['scenario_id']}:route")
+                continue
+            # re-runnable: a line already holding a dialogue choice is read again; a line the
+            # build gave two successors may be a dialogue choice whose options both were recorded
+            if len(succ) > 2 or (len(succ) == 2 and 'choice' not in src and not src.get('copies')):
+                continue
             reads = []                           # (taken, replies, next line) per recording of the line
             for video, t, nxt in sightings:
                 u = units.get(video, {}).get(round(t, 2))
