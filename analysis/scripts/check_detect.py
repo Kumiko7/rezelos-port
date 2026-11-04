@@ -4,7 +4,8 @@ A broken render or a failed load does not crash detection: it quietly gives ever
 candidate the same score and the first one wins (2026-11: 'bikkuri' on 1,142 of
 1,366 lines). These checks look at the shape of the results instead:
 
-  cards   - per section: share of the most common motion (> MAX_SHARE is suspect),
+  cards   - per section: share of the most common motion (> MAX_SHARE, or MAX_IDLE for
+            no new motion, is suspect),
             lines whose motions rendered alike (motion_suspect), card confidence
   bg      - per section: lines without evidence, background switches per line
   points  - readings per section, rejected readings
@@ -15,7 +16,8 @@ exit status 1 when any check fails.
 import collections, json, os, re, sys
 
 ARCHIVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive')
-MAX_SHARE = 0.4          # one motion on more lines than this: the renders probably broke
+MAX_SHARE = 0.4          # one act motion on more lines than this: the renders probably broke
+MAX_IDLE = 0.7           # (no new motion is often right: only flag it when nearly universal)
 MIN_CARD = 0.6           # apply_detections.CARD_MIN
 MAX_SWITCH_RATE = 0.25   # background changes per line
 
@@ -34,7 +36,7 @@ def check_cards(cards):
         share = count / len(moved) if moved else 0
         suspect = sum(1 for r in moved if r.get('motion_suspect'))
         weak = sum(1 for r in lines if (r.get('card_score') or 0) < MIN_CARD)
-        bad = share > MAX_SHARE or suspect
+        bad = share > (MAX_IDLE if top == 'idle' else MAX_SHARE) or suspect
         ok &= not bad
         print(f"{'FAIL' if bad else 'ok  '} {f:20s} {len(lines):4d} lines  top motion {top} {share:.0%}"
               f"  suspect {suspect}  weak cards {weak}")

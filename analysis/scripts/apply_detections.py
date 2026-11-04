@@ -160,7 +160,8 @@ def main():
             beats_data = r.get('motion_score', -1) - r.get('data_motion_score', -1) >= MOTION_MARGIN
             if r.get('idle') and not r.get('carry') and beats_data:
                 src['card_idle'] = True         # no act motion: the idle loop (not a game motion name)
-            elif (r.get('motion') or '').startswith(f'ac_{cid}_') and not r.get('carry') and beats_data:
+            elif (r.get('motion') or '').startswith(f'ac_{cid}_') and not r.get('carry') and (beats_data or r['motion'] == r.get('data_motion')):
+                # the motion that starts on this line (confirming the data's own, or replacing it)
                 src['card_motion'] = r['motion']
                 motions = (x['motion'].split(NL) if x['motion'] else []) + [''] * len(cast)
                 motions = motions[:len(cast)]

@@ -231,8 +231,8 @@ export class Player extends EventTarget {
       this.swapping = null;
       await st.swapCharacter(line._src.card);
       if (line._src.card_motion) st.playMotion('AC_' + line._src.card_motion.slice(3));
-      // (card_idle: no act motion on this line; whatever loop is playing carries on)
-      else if (line._src.card && line._src.card !== before) st.playMotion(`AC_${line._src.card}__default`);
+      // card_idle: the idle motion starts on this line (detection's idle candidate is exactly that)
+      else if (line._src.card && (line._src.card_idle || line._src.card !== before)) st.playMotion(`AC_${line._src.card}__default`);
     } else {
       // the card shows the speaking character; narration and unknown speakers keep the current one
       if (speaker) await st.swapCharacter(speaker);
