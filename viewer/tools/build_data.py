@@ -81,7 +81,15 @@ def main():
         parts = line.strip().split('|')
         if len(parts) == 4 and parts[0].isdigit():
             titles[f'{int(parts[0]):02d}_{parts[1]}'] = {'youtube': parts[1], 'title': parts[3], 'duration': parts[2]}
-    cards = json.load(open(os.path.join(A, 'scene_cards.json'), encoding='utf-8'))
+    # straightbet8095 recordings (sb_<id>, analysis/scripts/normalize_recording.py)
+    for line in open(os.path.join(A, 'playlist_sb.txt'), encoding='utf-8'):
+        parts = line.strip().split('|')
+        if len(parts) == 3 and os.path.exists(os.path.join(A, 'ocr_units', f'sb_{parts[0]}.json')):
+            titles[f'sb_{parts[0]}'] = {'youtube': parts[0], 'title': parts[2], 'duration': parts[1]}
+    cards = {}
+    for f in ('scene_cards.json', 'scene_cards_sb.json'):
+        if os.path.exists(os.path.join(A, f)):
+            cards.update(json.load(open(os.path.join(A, f), encoding='utf-8')))
     for v in titles:
         units = json.load(open(os.path.join(A, 'ocr_units', v + '.json'), encoding='utf-8'))
         json.dump({'video': v, 'cards': cards.get(v, []),

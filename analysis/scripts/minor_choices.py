@@ -13,7 +13,9 @@ the scene goes on. Only the taken path is recorded, so:
   - a reply seen while the other label was hidden is the other option's reply
 
 The line gets branch_list = [left option, right option] (portrait order), both
-continuing to the recorded next line; _src.choice records what was taken and how
+continuing to the recorded next line, unless recordings took both options (the
+straightbet 全選択肢 videos reload the choice) and the build kept the replies that
+followed each: then each option continues to its own; _src.choice records what was taken and how
 long the line stayed up (the player's pace, which auto playback reproduces).
 
 usage: minor_choices.py <build_dir>
@@ -84,28 +86,47 @@ def main():
         found = []
         for x in lines:
             src = x.get('_src') or {}
-            # re-runnable: a line already holding a dialogue choice is read again
-            if (len(x['branch_list']) != 1 and 'choice' not in src) or src.get('t') is None or x['video']:
+            succ = [b['transition_list'][0]['next_scenario_id'] for b in x['branch_list']]
+            # re-runnable: a line already holding a dialogue choice is read again; a line the
+            # build gave two successors may be a dialogue choice whose options both were recorded
+            if (len(succ) > 2 or (len(succ) == 2 and 'choice' not in src and not src.get('copies')))                     or src.get('t') is None or x['video']:
                 continue
-            u = units.get(src['video'], {}).get(round(src['t'], 2))
-            labels = u and labels_of(u)
-            if not labels:
+            sightings = [(c['video'], c['t'], c['next']) for c in src.get('copies', [])] or [(src['video'], src['t'], None)]
+            reads = []                           # (taken, replies, next line) per recording of the line
+            for video, t, nxt in sightings:
+                u = units.get(video, {}).get(round(t, 2))
+                labels = u and labels_of(u)
+                if not labels or '分岐発生' in u['extras']:
+                    continue
+                res = read_choice(u, video, labels)
+                if not res:
+                    continue
+                taken, replies = res
+                # the unit's steady extras hold the taken reply cleanly (it stays up while the
+                # choice closes): prefer them when the sampled reading is missing or garbled
+                steady = '\n'.join(e for e in u['extras'] if e not in labels and e not in UI_WORDS and len(e) > 1)
+                if steady and 'スワイプ' not in steady and (not replies[taken] or re.search(r'[A-Za-z0-9]', replies[taken])):
+                    replies[taken] = steady
+                reads.append((labels, taken, replies, u, nxt))
+            if not reads:
                 continue
-            res = read_choice(u, src['video'], labels)
-            if not res:
-                continue
-            taken, replies = res
-            # the unit's steady extras hold the taken reply cleanly (it stays up while the
-            # choice closes): prefer them when the sampled reading is missing or garbled
-            steady = '\n'.join(e for e in u['extras'] if e not in labels and e not in UI_WORDS and len(e) > 1)
-            if steady and 'スワイプ' not in steady and (not replies[taken] or re.search(r'[A-Za-z0-9]', replies[taken])):
-                replies[taken] = steady
-            nxt = x['branch_list'][0]['transition_list'][0]['next_scenario_id']
-            x['branch_list'] = [branch(nxt, x['scenario_id'], labels[i], replies[i]) for i in range(2)]
+            labels, taken, replies, u, _ = reads[0]
+            reads = [r for r in reads if r[0] == labels]
+            for _, tk, rp, _, _ in reads[1:]:     # other recordings fill in replies the first lacks
+                for i in range(2):
+                    replies[i] = replies[i] or rp[i]
+            # each option continues to the line that followed it in a recording that took it
+            nxt = [next((r[4] for r in reads if r[1] == i and r[4] in succ), None) for i in range(2)]
+            if len(succ) == 2 and None in nxt:
+                nxt = [n if n is not None else next(s for s in succ if s not in nxt) for n in nxt]
+            nxt = [n if n is not None else succ[0] for n in nxt]
+            x['branch_list'] = [branch(nxt[i], x['scenario_id'], labels[i], replies[i]) for i in range(2)]
             # how long the line stayed up in the recording: the player took this long to choose
             src['choice'] = {'labels': labels, 'taken': taken, 'replies': replies,
                              'shown': round(u['end'] - u['start'] + 1 / 6, 2)}
-            found.append(f"{x['scenario_id']}:{labels[taken]}")
+            if len(set(nxt)) > 1:
+                src['choice']['next'] = nxt
+            found.append(f"{x['scenario_id']}:{labels[taken]}{'*' if len(set(nxt)) > 1 else ''}")
         json.dump(lines, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
         total += len(found)
         print(os.path.basename(p), len(found), ' '.join(found))

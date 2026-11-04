@@ -27,7 +27,7 @@ def card_events(rows):
         if not (route and title):
             continue
         route, title = route[0], clean(title[0])
-        if fuzz.partial_ratio('本編', route) < 50:     # battle banners, menus, save dialogs
+        if max(fuzz.partial_ratio('本編', route), fuzz.partial_ratio('IFルート', route)) < 50:   # battle banners, menus, save dialogs
             continue
         if ev and r['t'] - ev[-1]['end'] <= 0.5:
             ev[-1]['end'] = r['t']; ev[-1]['titles'].append(title); ev[-1]['routes'].append(route)

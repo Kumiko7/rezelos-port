@@ -76,7 +76,19 @@ Sections that shrank held other sections' misfiled content on the server. Not co
 | straightbet8095 (`archive/playlist_sb.txt`, `archive/sb_sections.json`) | Every 第1章 section (第1–13話, all route versions, the Felt / Otto / Crusch IF routes), the 追憶郷 prologue; also 第2章, 第3章前編, 新章1, 追憶郷 quests, events | 全選択肢: every choice replayed both ways (both replies, both branches); 画面送り早め: lines tapped through, so no timing comparison; 1080×1440 at 60 fps, a newer UI (SKIP button) |
 | SEGA official channel | 追憶郷 scenario 節1–8, 新章1–3, the events | No main chapters 1–3 |
 
-straightbet8095 recordings are normalised into the original geometry (`normalize_recording.py`: 814×1080 panel at x=552 of a 1920×1080 frame, 30 fps, saved as `archive/recordings/sb_<id>.mp4`), so OCR, detection and comparison run on them unchanged; `process_sb.sh` normalises, OCRs and segments them. On 第2話 its OCR found all 76 lines of our rebuilt 1014.
+straightbet8095 recordings are normalised into the original geometry (`normalize_recording.py`: 814×1080 panel at x=552 of a 1920×1080 frame, 30 fps, saved as `archive/recordings/sb_<id>.mp4`), so OCR, detection and comparison run on them unchanged; `process_sb.sh` normalises, OCRs and segments them, then matches clips (`movie_matches_sb.json`, `movie_subs_sb.json`) and scene cards (`scene_cards_sb.json`). On 第2話 its OCR found all 76 lines of our rebuilt 1014.
+
+Merging the two sources (`build_sections.py`):
+
+- **Reference first.** The longest くりあ play of a section is the backbone; straightbet plays only add lines it lacks, so shared lines keep the くりあ OCR and timing.
+- **Anime blur doesn't matter.** straightbet blurs the anime clips (copyright), but clips come from the game files and the videos only place them: blurred clips still match at 0.95–0.999, and their subtitles read the same (timing within 0.16 s). straightbet found 4 clips the originals don't show (10108, 10202, 10304, 10305).
+- **Route replays.** After a route the player reloads its 分岐発生 line and picks the next option ("…Ver.へ移行"), then the route's card follows. A card for a scene the video already passed starts a new play; the lines from the reloaded choice line up to the card carry no scene, so they can join that line wherever it is.
+- **Reply replays.** Dialogue choices are reloaded to show each reply (choice line, reply A, common line, choice line, reply B, common line). A distinctive line that matches one this play already passed is a reload, not a new line. One the play is still adding can never be a rejoin target, or the script would loop.
+- **Many-branched sections.** When the 60-node look-ahead misses, a distinctive line can rejoin any line of the same scene that cannot loop back.
+- **Each option's own replies.** Every line records each recording's sighting and the line that came next (`_src.copies`). `minor_choices.py` reads the choice in every sighting and sends each option to the line that followed it (`_src.choice.next`); before, both options led to the one recorded path.
+- **Card filter.** Scene cards with IF routes (「IFルート：オットー」) were dropped by the 本編-only route filter; both are accepted now. The original videos' cards are unchanged.
+
+Trial build with 22 of 35 straightbet videos: 16 new sections. Mixed sections grow by the other branches and replies: 1002 281 → 580 lines, 1009 95 → 125, 1010 205 → 250, 1014 80 → 88, 1019 147 → 187. There are 194 dialogue choices, 159 of them with each option's own replies. Sections from くりあ only are unchanged except where the larger bigram corpus settles a one-character OCR disagreement differently (1025: ねえ → ねー). Known leftovers: short lines (< 12 characters) are not distinctive enough to rejoin from a distance, so a few straightbet copies stay as separate tails (1009: 5, 1010: 3). The first choice's reply in 1014 picks up the メモリーPT tutorial popup.
 
 ## Recreating the presentation
 
@@ -122,7 +134,7 @@ Remaining gaps:
 
 Run Python scripts with `python -I` (isolated: a script folder must never shadow a standard module).
 
-1. `segment_ocr.py` per recording, then `build_sections.py archive/scenario_build archive/build_report.json`
+1. `segment_ocr.py` per recording (`process_sb.sh` for the straightbet set), then `build_sections.py archive/scenario_build archive/build_report.json`. Use `python -I -X utf8` when printing Japanese: `-I` ignores `PYTHONIOENCODING`, so the console otherwise gets cp932.
 2. `apply_voices.py archive/scenario_build archive/voice/asr_ch01.json archive/voice_report.json`
 3. `minor_choices.py archive/scenario_build`, then `finalize_rebuild.py archive/scenario_build`
 4. `detect_bg.py` (all sections, or named ones), `detect_points.py`

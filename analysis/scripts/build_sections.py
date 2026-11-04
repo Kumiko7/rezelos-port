@@ -26,11 +26,17 @@ from assemble import fix_text, good_unit, flat   # noqa: E402
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive')
 SERVER = os.path.join(ROOT, 'backup', 'scenario_20261028')
 CHAIN = ['01_72eR71cgL-o', '02_l329-FAlroM', '03_ec0zpaCmzBI', '04__mvM4cpWQ48', '05_XBX05ziMNiU', '06_aoO02XVDRhw']
-VIDEOS = CHAIN + ['07_E4zK5O4jaoc', '08_WvmNEhkuZVs']
+ORIGINAL = CHAIN + ['07_E4zK5O4jaoc', '08_WvmNEhkuZVs']
+# straightbet8095 全選択肢 recordings (sb_<youtube id>, normalize_recording.py): every
+# branch and reply, but OCR a little worse, so they only add what the originals lack
+SECOND = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, 'ocr_units', 'sb_*.json')))
+VIDEOS = ORIGINAL + SECOND
 PROLOGUE = (1, 1)                     # ch0 section 1: everything in video 01 before its first card
 SAME = 85                             # two OCR'd lines are "the same line" at this fuzz ratio
 META = ('bg_picture', 'bg_music', 'se', 'character', 'character_image', 'motion', 'talk_chara', 'position')
 CHOICE_NOISE = {'分岐発生', '既読', 'MENU', 'NEXT', 'SKIP', 'AUTO', 'LOG'}
+RELOAD_BACK = 80                      # lines: how far back a reloaded line may be found in its play
+REPLAY_BACK = 30                      # s: how far before a replayed route's card its choice line may be
 PLACE = re.compile(r'.+・(朝|昼|夕刻|夕方|夜|深夜|早朝)$')
 
 
@@ -40,8 +46,11 @@ def key(t):
 
 def plays():
     """{(sec, scene): [ (video, [items]) ]} where items are units or movie markers, in time order."""
-    cards = json.load(open(os.path.join(ROOT, 'scene_cards.json'), encoding='utf-8'))
-    movies = json.load(open(os.path.join(ROOT, 'movie_subs.json'), encoding='utf-8'))
+    cards = {}
+    for f in ('scene_cards.json', 'scene_cards_sb.json'):
+        if os.path.exists(os.path.join(ROOT, f)):
+            cards.update(json.load(open(os.path.join(ROOT, f), encoding='utf-8')))
+    movies = load_movies()
     out, carry = {}, None
     for v in VIDEOS:
         units = json.load(open(os.path.join(ROOT, 'ocr_units', v + '.json'), encoding='utf-8'))
@@ -53,6 +62,7 @@ def plays():
         if v == CHAIN[0]:
             label = PROLOGUE
         bounds = [(e['start'], e['end'], None if e['clear'] else (e['sec'], e['scene'])) for e in ev]
+        replays = replay_starts(items, bounds) if v in SECOND else {}
         bi = 0
         for it in items:
             while bi < len(bounds) and bounds[bi][0] <= it['start']:
@@ -60,12 +70,34 @@ def plays():
                 bi += 1
             if label is None or any(s <= it['start'] <= e + 0.3 for s, e, _ in bounds):
                 continue
-            seq = out.setdefault(label, [])
-            pid = 'chain' if v in CHAIN else v        # chained videos are one continuous playthrough
+            lab = label
+            if bi in replays and it['start'] >= replays[bi]:
+                lab = (bounds[bi][2][0], None)               # reloaded choice: scene unknown until the card
+            replay = sum(1 for t in replays.values() if t <= it['start'])
+            seq = out.setdefault(lab, [])
+            pid = 'chain' if v in CHAIN else f'{v}#{replay}' if replay else v   # chained videos are one continuous playthrough
             if not seq or seq[-1][0] != pid:
                 seq.append((pid, []))
-            seq[-1][1].append(dict(it, scene=label[1]))
+            seq[-1][1].append(dict(it, scene=lab[1]))
         carry = label if v in CHAIN else None
+    return out
+
+
+def replay_starts(items, bounds):
+    """全選択肢 recordings show every branch: after a route ends the player reloads the
+    choice line (分岐発生) and picks the next option, then the route's card follows.
+    {card index: time the replay starts} for cards of a scene this video already
+    reached in that section; the replay starts at the reloaded choice line (if one is
+    shown in the REPLAY_BACK s before the card), else at the card."""
+    out, reached = {}, {}
+    for i, (s, _, lab) in enumerate(bounds):
+        if not lab:
+            continue
+        if reached.get(lab[0], -1) >= lab[1]:
+            back = [it['start'] for it in items if s - REPLAY_BACK <= it['start'] < s
+                    and any('分岐発生' in e for e in it.get('extras', []))]
+            out[i] = max(back) if back else s
+        reached[lab[0]] = lab[1]
     return out
 
 
@@ -86,6 +118,17 @@ class Graph:
         if a is not None and b not in self.succ[a]:
             self.succ[a].append(b)
 
+    def reaches(self, a, b):
+        seen, stack = {a}, [a]
+        while stack:
+            n = stack.pop()
+            if n == b:
+                return True
+            for s in self.succ[n]:
+                if s not in seen:
+                    seen.add(s); stack.append(s)
+        return False
+
     def ahead(self, start, limit=60):
         """Nodes reachable from start (excluding start), nearest first."""
         seen, order, frontier = {start}, [], [start]
@@ -100,8 +143,8 @@ class Graph:
 
 
 def same(a, b):
-    if a.get('scene') != b.get('scene'):            # different scenes never share lines, even if worded alike
-        return False
+    if None not in (a.get('scene'), b.get('scene')) and a.get('scene') != b.get('scene'):
+        return False                                 # different scenes never share lines, even if worded alike
     if 'movie' in a or 'movie' in b:
         return 'movie' in a and 'movie' in b and a['movie']['clip'] == b['movie']['clip']
     ka, kb = key(a['text']), key(b['text'])
@@ -114,32 +157,62 @@ def distinctive(it):
     return 'movie' in it or (len(key(it['text'])) >= 12 and not PLACE.match(it['text'].replace('\n', '').lstrip('―')))
 
 
+def load_movies():
+    """Clip matches with subtitles, original recordings first (movie_subs_sb.json: straightbet)."""
+    out = []
+    for f in ('movie_subs.json', 'movie_subs_sb.json'):
+        p = os.path.join(ROOT, f)
+        if os.path.exists(p):
+            out += json.load(open(p, encoding='utf-8'))
+    return out
+
+
 def merge(section_plays):
-    """section_plays: [[items], ...] (each one play through the section, scenes concatenated)."""
-    section_plays = sorted(section_plays, key=len, reverse=True)
-    g, prev = Graph(), None
-    for it in section_plays[0]:
-        prev = g.add(dict(it, extras_copies=[it.get('extras', [])],
-                          extras_by_video={it['video']: it.get('extras', [])}), prev)
-    g.root = 0
-    for play in section_plays[1:]:
-        cur, pending = None, []          # pending: new nodes added since leaving the graph
+    """section_plays: [[items], ...] (each one play through the section, scenes concatenated).
+    The longest original play is the backbone; second-source plays only add what it lacks."""
+    section_plays = sorted(section_plays, key=lambda p: (p[0]['video'] in SECOND, -len(p)))
+    g, trail = Graph(), []
+    for play in section_plays:
+        cur, pending, passed = None, [], []   # pending: new nodes added since leaving the graph
         for it in play:
+            if passed:
+                trail.append((passed[-1], prev_it))
+            prev_it = it
             # first line may join anywhere (a replay can fast-forward past the start)
             cands = range(len(g.nodes)) if cur is None and not pending else g.ahead(cur) if cur is not None else []
             near = set(g.succ[cur]) if cur is not None else set()
             hit = next((n for n in cands if same(g.nodes[n], it) and (n in near or distinctive(it))), None)
-            if hit is not None:
-                if pending:
-                    g.link(pending[-1], hit)         # rejoin after a divergence
-                g.nodes[hit].setdefault('extras_copies', []).append(it.get('extras', []))   # buttons per recording
-                g.nodes[hit].setdefault('extras_by_video', {})[it['video']] = it.get('extras', [])
-                cur, pending = hit, []
+            back = None
+            if hit is None and it['video'] in SECOND and distinctive(it):
+                # 全選択肢 recordings reload a choice to show its other options: back to a line this play passed
+                back = next((n for n in reversed(passed[-RELOAD_BACK:]) if same(g.nodes[n], it)), None)
+                if back is None and it.get('scene') is not None:
+                    # the scene's lines may lie beyond the look-ahead in a many-branched section
+                    src = pending[-1] if pending else cur
+                    hit = next((n for n in range(len(g.nodes)) if g.nodes[n].get('scene') == it['scene']
+                                and same(g.nodes[n], it) and n not in pending
+                                and (src is None or not g.reaches(n, src))), None)
+            if hit is not None or back is not None:
+                if hit is not None and pending and hit not in pending:
+                    g.link(pending[-1], hit)         # rejoin after a divergence (one of its own lines: a reload)
+                n = hit if hit is not None else back
+                g.nodes[n].setdefault('extras_copies', []).append(it.get('extras', []))   # buttons per recording
+                g.nodes[n].setdefault('extras_by_video', {}).setdefault(it['video'], it.get('extras', []))
+                cur, pending = n, []
+                passed.append(n)
                 continue
             # a line the graph doesn't have: branch off the current line
-            parent = pending[-1] if pending else (cur if cur is not None else 0)
+            parent = pending[-1] if pending else cur if cur is not None else 0 if g.nodes else None
             pending.append(g.add(dict(it, extras_copies=[it.get('extras', [])],
                                       extras_by_video={it['video']: it.get('extras', [])}), parent))
+            passed.append(pending[-1])
+        if passed:
+            trail.append((passed[-1], prev_it))
+        # every sighting of a line and the line the recording showed next (minor_choices.py
+        # maps each dialogue option to the replies that followed it)
+        for (a, it), (b, _) in zip(trail, trail[1:] + [(None, None)]):
+            g.nodes[a].setdefault('copies', []).append({'video': it['video'], 't': it['start'], 'next': b})
+        trail.clear()
         # a play that ends off the backbone leaves its tail as a leaf (FINISH)
     return g
 
@@ -266,6 +339,9 @@ def to_scenario(sec, g, srv, report):
             x['_src'] = {'video': it['video'], 't': it['start'], 'ocr': it['text'], 'scene': it.get('scene'),
                          'server_match': round(hit[1], 1) if hit else None,
                          'server_text': donor['msg_text'] if donor else None}
+            if len(it.get('copies', [])) > 1:
+                x['_src']['copies'] = [{'video': c['video'], 't': c['t'], 'next': newid.get(c['next'])}
+                                       for c in it['copies']]
             copies = it.get('extras_copies') or [it.get('extras', [])]
             if any('分岐発生' in c for c in copies) or len(g.succ[n]) > 1:
                 x['_src']['choices'] = buttons(copies, max(2, len(g.succ[n])))
@@ -364,7 +440,9 @@ def main():
         for v, items in ps:
             sec_plays.setdefault(sec, {}).setdefault(v, []).append((items[0]['start'], scene, items))
     srv = server_index()
-    movies = json.load(open(os.path.join(ROOT, 'movie_subs.json'), encoding='utf-8'))
+    movies = {}
+    for m in load_movies():                          # subtitles: first (original) reading of each clip
+        movies.setdefault(m['clip'], m)
     # character-pair counts over every server line (all chapters) + all OCR text, to
     # arbitrate one-character OCR/server disagreements ("手問" vs "手間")
     import assemble
@@ -389,11 +467,11 @@ def main():
         path = os.path.join(out_dir, f'ch{ch:03d}_s{sec}.json')
         json.dump(res, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
         vids = [{'name': m['clip'], 'command_list': [dict(c, serif=fix_text(c['serif'])) for c in m['command_list']]}
-                for x in res if x['video'] for m in movies if m['clip'] == x['video']]
+                for x in res if x['video'] and x['video'] in movies for m in [movies[x['video']]]]
         if vids:
             json.dump(vids, open(path.replace('.json', '.videos.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
         report['sections'][sec] = {'lines': len(res), 'plays': {v: len(x) for v, x in zip(sec_plays[sec], per_video)},
-                                   'scenes_seen': sorted(sc for (s, sc) in by_scene if s == sec),
+                                   'scenes_seen': sorted(sc for (s, sc) in by_scene if s == sec and sc is not None),
                                    'from_server_text': sum(1 for x in res if (x.get('_src') or {}).get('server_match')),
                                    'invisible_lines_restored': dash,
                                    'movies': sum(1 for x in res if x['video'])}
