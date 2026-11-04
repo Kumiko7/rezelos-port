@@ -13,8 +13,9 @@ const CHOICE_HOLD = 1.9;
 // a choice no recording timed (server-only sections): open this long before pressing
 const CHOICE_DEFAULT = 3;
 // the slider (GUI units): slide area width and height; an option's collider starts 340
-// from the centre (collider_l/_r)
-const SLIDER_W = 1080, SLIDER_H = 140, HANDLE_SELECT = 340;
+// from the centre (collider_l/_r). In the recordings the band spans the whole screen, not
+// the 1080-wide SafeFrame, and the released handle rests 576 from the centre (02 10:00.5)
+const SLIDER_W = 1080, SLIDER_H = 140, HANDLE_SELECT = 340, HANDLE_END = 576;
 
 // Speakers present in nearly every scene, which co-occurrence can't pin down.
 export const SPEAKER_IDS = {
@@ -363,6 +364,11 @@ export class Player extends EventTarget {
       // the band, and places it at its value (0.5) of the slide area's width
       handle.baseX = handle.view.x + SLIDER_W / 2;
       handle.view.y -= SLIDER_H / 2;
+      const band = slider.find('img_base'), screenW = W / this.gui.view.scale.x;
+      if (band?.image) {
+        band.image.width = screenW;
+        band.image.x -= (screenW - SLIDER_W) / 2;
+      }
       // the handle's Subaru shows through a diamond (PolygonalImage2D mask)
       const m = handle.find('img_subaru_mask');
       if (m) {
@@ -443,7 +449,7 @@ export class Player extends EventTarget {
     const dragMs = (CHOICE_TIMES.press - CHOICE_TIMES.select) * 1000 / this.timeScale - 100;
     let selected = false;
     await st.tween(Math.max(100, dragMs), t => {
-      const x = SLIDER_W / 2 * t * t;
+      const x = HANDLE_END * t * t;
       moveHandle(dir * x);
       if (!selected && x >= HANDLE_SELECT) {
         selected = true;

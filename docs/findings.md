@@ -107,9 +107,9 @@ The viewer replays rebuilt sections with the game's own UI, models and effects. 
 
 Dialogue choices and route choices (分岐発生) are the same game UI (`ADVChoice` per option, `ADVHandle`, `ADVSlider`, driven by `ADVSliderManager` and `CardBehaviour`), checked frame by frame against 02 9:56–10:04 and 01 8:31–8:46. The viewer plays the game's own clips (76 extracted: `adv_subaru_tell_*`, `adv_choose_handle_*`, `adv_slider_base_*`, `adv_tell_large_*`, `adv_appearance_branch_*`, including the `_pressed` states):
 
-1. **Open:** both options with labels above small portraits. The handle is centred on the band: the Slider stretches it over the band's height, at value 0.5. Labels carry the unread pink corner (the 既読 badge without its text). Route choices also show the 分岐発生 banner.
+1. **Open:** both options with labels above small portraits. The band spans the whole screen, wider than the SafeFrame. The handle is centred on it: the Slider stretches it over the band's height, at value 0.5. Labels carry the unread pink corner (the 既読 badge without its text). Route choices also show the 分岐発生 banner.
 2. **Press** (1.8 s before the line goes out): the scene shrinks into a white-framed card (panel rows 188–1005 at 0.661, framed at x 140, y 360) over the blurred, darkened background, and the slider switches to its pressed clips.
-3. **Drag:** past an option's collider (340 GUI units out), its Subaru grows and its line opens in the large bubble (`adv_tell_large_l/r`, not a copy of the speaker panel).
+3. **Drag:** the handle goes 576 GUI units out. Past an option's collider (340 out), its Subaru grows and its line opens in the large bubble (`adv_tell_large_l/r`, not a copy of the speaker panel).
 4. **Release** (1.5 s): the card falls away and the slider leaves.
 5. **Decide** (1.2 s): the bubble's flash and edge lines.
 6. **After:** the bubbles go out, the screen stays blurred and empty for 1.9 s, then the next line's card comes back.
