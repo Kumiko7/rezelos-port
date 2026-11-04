@@ -68,6 +68,16 @@ The prologue and 10 chapter 1 sections (第1–7話, including the ラム and �
 
 Sections that shrank held other sections' misfiled content on the server. Not covered by the recordings: 24 chapter 1 sections (第8話 onward, the ミミ and ヴィルヘルム routes, and three IF routes). The rebuild has not yet been played in the game client.
 
+## Video sources
+
+| Source | What it covers | Notes |
+| --- | --- | --- |
+| 誰ガ為のくりあ (the original 8, `archive/playlist.txt`) | Prologue, 第1章 第1–7話 (main route, Ram and Julius versions) | Auto mode at ×1 speed, so timing is comparable; one route per choice; 1920×1080 with the game as an 814×1080 panel |
+| straightbet8095 (`archive/playlist_sb.txt`, `archive/sb_sections.json`) | Every 第1章 section (第1–13話, all route versions, the Felt / Otto / Crusch IF routes), the 追憶郷 prologue; also 第2章, 第3章前編, 新章1, 追憶郷 quests, events | 全選択肢: every choice replayed both ways (both replies, both branches); 画面送り早め: lines tapped through, so no timing comparison; 1080×1440 at 60 fps, a newer UI (SKIP button) |
+| SEGA official channel | 追憶郷 scenario 節1–8, 新章1–3, the events | No main chapters 1–3 |
+
+straightbet8095 recordings are normalised into the original geometry (`normalize_recording.py`: 814×1080 panel at x=552 of a 1920×1080 frame, 30 fps, saved as `archive/recordings/sb_<id>.mp4`), so OCR, detection and comparison run on them unchanged; `process_sb.sh` normalises, OCRs and segments them. On 第2話 its OCR found all 76 lines of our rebuilt 1014.
+
 ## Recreating the presentation
 
 The viewer replays rebuilt sections with the game's own UI, models and effects. What the server data never said is recovered from the recordings by rendering candidates and keeping the best match, or read directly from the game code and assets.

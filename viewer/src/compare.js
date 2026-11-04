@@ -185,8 +185,9 @@ export class Compare {
     const afterClip = line.video && ref.lines.find(x => x.t > src.t + 0.5);
     const refDur = (line.video ? (afterClip ? afterClip.t : src.t) - src.t : u.end - u.t + 1 / 6) * 1000;
     const r = gameMs / Math.max(refDur, 1);
-    // a choice waits for the player in the recording: no timing to compare
-    if (line.branch_list.length < 2) {
+    // a choice waits for the player in the recording: no timing to compare; nor do recordings
+    // tapped through by hand (sb_*: straightbet8095, normalize_recording.py)
+    if (line.branch_list.length < 2 && !src.video.startsWith('sb_')) {
       row.checks.timing = { level: r > 0.75 && r < 1.33 ? 'ok' : r > 0.5 && r < 2 ? 'warn' : 'bad',
                             value: `${(gameMs / 1000).toFixed(1)}s vs ${(refDur / 1000).toFixed(1)}s` };
     }

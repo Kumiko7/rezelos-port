@@ -4,7 +4,7 @@ Crops the portrait game panel, samples at FPS, runs meikiocr on each sample and
 writes one JSON line per sample:
   {"t": seconds, "lines": [{"text", "box": [x0,y0,x1,y1], "conf"}...]}
 plus <name>.thumbs.npy: a 48x48 grayscale thumbnail per sample (for matching
-anime clips later). UI buttons (LOG/AUTO/SPEED, bottom-left) are dropped.
+anime clips later). UI buttons (LOG/AUTO/SPEED bottom-left, the bottom button bar) are dropped.
 
 usage: ocr_video.py <video> <out_dir> [fps]
 """
@@ -45,11 +45,13 @@ FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
 X0, X1, H = 552, 1366, 1080          # game panel in the 1920x1080 recording
 W = X1 - X0
 UI = (0, 960, 300, 1080)             # LOG/AUTO/SPEED buttons, panel coords
+UI_BAR = 985                         # button labels below this anywhere (later versions add SKIP and move
+                                     # SPEED right; MENU sits bottom right); clip subtitles end above ~975
 
 
 def in_ui(box):
     cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
-    return UI[0] <= cx <= UI[2] and UI[1] <= cy <= UI[3]
+    return (UI[0] <= cx <= UI[2] and UI[1] <= cy <= UI[3]) or cy >= UI_BAR
 
 
 def main():
