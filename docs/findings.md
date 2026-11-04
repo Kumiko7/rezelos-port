@@ -97,10 +97,12 @@ Sections that shrank held other sections' misfiled content on the server. Two sc
 
 Voice clips are named `advs_<speaker>_<chapter><route>_<EESS><n>`: a scene group, and the clip's place in that scene's voice sequence (n, not zero-padded). The sequence runs through the scene in script order, both options of every choice included. The original recordings were made with voices off; the straightbet ones have them on.
 
-- **Heard (940):** `locate_voices.py` fingerprints each section's pack against the straightbet recordings (`audio_fp.py`: landmark peak pairs, votes per start frame over the whole recording). A clip belongs to the line on screen when it starts. Voices start 0.14–0.31 s after OCR first sees their line (5–95%); 5% start earlier, so the line before and one appearing within 1.5 s compete, with text and speaker deciding. Hits of 6–11 votes (short grunts) count only between the clip's neighbours in the sequence, with an agreeing speaker.
+- **Heard (999):** `locate_voices.py` fingerprints each section's pack against the straightbet recordings (`audio_fp.py`: landmark peak pairs, votes per start frame over the whole recording). A clip belongs to the line on screen when it starts. Voices start 0.14–0.31 s after OCR first sees their line (5–95%), but OCR can see a line up to 4 s late. So the line before and lines appearing within 4 s compete, with text and speaker deciding. Hits of 6–11 votes (short grunts) count only between the clip's neighbours in the sequence, with an agreeing speaker.
 - **Replies (14):** the game plays no reply voice (1001 sb 2:44–2:50 is silent between the choice and the next line). The few reply clips are matched by text to an option's reply, near their place in the sequence.
-- **By text (38):** unheard clips are matched by Whisper text and speaker between their placed neighbours.
-- **Unplaced (178):** mostly grunts and breaths too short to fingerprint, plus near-silent clips that Whisper hallucinates on (「ご視聴ありがとうございました」).
+- **By text (26):** unheard clips are matched by Whisper text and speaker between their placed neighbours.
+- **Unplaced (146):** mostly grunts and breaths too short to fingerprint, plus near-silent clips that Whisper hallucinates on (「ご視聴ありがとうございました」).
+- **Missing lines (10):** a heard clip whose words match no line on screen (by words alone: a speaker described before being named, 紫髪の騎士, would otherwise fail) is left out and reported. They led to two segmentation fixes: the newer version's voice icon on the name row (「(1」) made the name tab look like the text, and when sorted first it chopped lines into fragments too short to keep. 33 lines came back.
+- **Check:** of placements long enough to judge, 933 of 947 (98.5%) have a transcript agreeing with their line's text. The 3 sentence-length disagreements are right lines that Whisper misheard (「逃げなさい、バルス」 as 「憎けなさい、ヴァルス」).
 
 `apply_voices.py` must run after `minor_choices.py`, which rebuilds the choice branches.
 
@@ -110,7 +112,17 @@ Scenario lines name a track only where it starts (`bg_music`), and the game stop
 
 - `detect_bgm.py` fingerprints all 65 tracks against each recording in 6 s windows. Battle and jingle tracks are needed too, because scenes run into battles (`convert_media.py bgm` now decodes every `bgm_*`). A window hears a track with 15+ votes at one offset and twice the runner-up's. Runs of one track form a segment, and the first window's position dates its start (t − pos), even when the intro was too quiet to hear.
 - The music is identified for 77–97% of each original recording and 27–89% of the straightbet ones, where voices cover it. Quiet stretches below −36 dB are silence: the music stopped.
+- **Check:** on lines both sources show, the two detections agree on 912 of 934 (97.6%); the differences sit at track changes, where the two players' pace differs. Every silent stretch in the original recordings contains 2–22 s of digital silence (−90 to −180 dB), which no quiet track produces. Of the 24 lines the originals call stopped, straightbet agrees on 6 and can't tell on 15 (its voices fill the silence).
 - `apply_detections.py` walks each recording's lines in time order, originals first. It sets `bg_music` where a new track starts and `stopbgm` where the music stops into silence; a section no recording covers keeps its data. The `stopbgm` argument syntax is unknown, so it is written bare. The viewer fades out over 1 s, `StopBGM`'s default.
+
+### Sound effects
+
+The server data has no `se` on any line, and its ADV commands (`se`, `stopse`) were dropped. The game's ADV effects are one CRI bank, `se_adv.acb` (244 streams, decoded per cue into `archive/sfx`).
+
+- `detect_sfx.py` fingerprints every effect against each recording, like the voices.
+- Fingerprints alone aren't enough for short effects. Of 24 hits checked by spectral correlation, 12 were clearly real and the false ones had 6–17 votes. So each hit is confirmed against the same effect at 40 random places in that recording (z ≥ 3, or correlation ≥ 0.6 and 0.3 above background).
+- Confirmation lifts cross-source agreement from 48% to 79% (straightbet hits found within one line in the originals). The rest are options the two players took differently, or effects the originals have under music.
+- `apply_detections.py` sets `se` on the line where an effect starts, and `stopse` where a `*_loop` effect (ambience, a carriage) was last heard. Originals decide for the lines they show. Interface sounds (`point_get2` and the like) are left out. The viewer plays them (`convert_media.py se`).
 
 ### Option effects
 
