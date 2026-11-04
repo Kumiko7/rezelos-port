@@ -114,7 +114,7 @@ Scenario lines name a track only where it starts (`bg_music`), and the game stop
 
 ### Option effects
 
-- **Faces:** each option's portrait shows its effect on the points as Subaru's face (`ADVChoice.SetFaceIcon`: `ADV_SEL_subaru_<int|courage|nori|charm>_<up|down>`, lavender `_02` while the choice is open). `detect_faces.py` compares both portraits, at fixed positions (120 px, the left one mirrored), with the eight faces in every sighting. Single sightings have small margins (median 0.006) but mostly agree (168 vs 22), so votes weighted by margin decide (`apply_detections.py`, `FACE_MARGIN`).
+- **Faces:** each option's portrait shows its effect on the points as Subaru's face (`ADVChoice.SetFaceIcon`: `ADV_SEL_subaru_<int|courage|nori|charm>_<up|down>`, lavender `_02` while the choice is open). `detect_faces.py` compares both portraits, at fixed positions (120 px, the left one mirrored), with the eight faces in every sighting. Single sightings have small margins (median 0.006) but mostly agree (168 vs 22), so votes weighted by margin decide (`apply_detections.py`, `FACE_MARGIN`). It is not reliable, though. It reads 170 of 253 choices, but almost never outputs courage_up (3, where rewards imply 43) and over-reports int_up (92). Where an option has both a face and a reward they agree only 21 times in 76. The viewer therefore takes the face from the reward, and the detected face only for options without one.
 - **Rewards:** the change of the points bar across the choice, in each recording that took an option. The straightbet replays took both, so both get theirs. `detect_points.py` reads every sighting in video order (seeking per frame took hours), at 0.5, 1, 1.5 and 2.5 s, each box keeping its best reading. A second, contrast-relative ink test reads white digits over a bright sky, where the absolute test caught the background.
 - **Viewer:** the faces (as detected, else from the reward), the reward's +N cells with their arrows during the hold after the choice (`adv_get_point_cell`, `adv_point_ui_entry_arrow_up/down`), and the handle's glow (its particle system: bursts of `Default-ParticleSystem` dots growing to 500 units over 0.5 s).
 
@@ -209,9 +209,10 @@ Run Python scripts with `python -I` (isolated: a script folder must never shadow
 2. `minor_choices.py archive/scenario_build`, then `locate_voices.py` (only when recordings or packs change) and `apply_voices.py archive/scenario_build archive/voice/asr_ch01.json archive/voice_report.json`, in that order.
 3. `finalize_rebuild.py archive/scenario_build` (publishes `archive/scenario` and `archive/rebuild/annotated`).
 4. `detect_bg.py` (all sections, or named ones), `detect_points.py`, `detect_faces.py`, `detect_bgm.py` (by recording; independent of the scripts).
-5. Card detection: `node viewer/tools/run.mjs detect "<query>"` (query: `files=…&out=…` for some sections, `placement=<families>` to refit placement, `cards=keep` for motions only). It ends with `check_detect.py`, which fails the run when the results look broken (one motion on most lines, motions that rendered alike); never apply results that failed it.
-6. `apply_detections.py`, then `viewer/tools/build_data.py`
-7. Check the affected scenes: `node viewer/tools/run.mjs compare <section>@<scene>,…`
+5. `apply_detections.py`, then `viewer/tools/build_data.py`, **before** card detection. Characters are rendered with their background's lighting, so cards detected over the server's backgrounds score 0–20% confident instead of ~95% (a 2026-11-04 run).
+6. Card detection: `node viewer/tools/run.mjs detect "<query>"` (query: `files=…&out=…` for some sections, `placement=<families>` to refit placement, `cards=keep` for motions only). It ends with `check_detect.py`, which fails the run when the results look broken: one motion on most lines, motions that rendered alike, or under 30% confident cards. Never apply results that failed it.
+7. `apply_detections.py` and `viewer/tools/build_data.py` again.
+8. Check the affected scenes: `node viewer/tools/run.mjs compare <section>@<scene>,…`
 
 The project is a git repository: code, docs, the scenario archive, the rebuild and the current detection results are tracked; game files, recordings, caches and generated viewer data are ignored (`.gitignore`).
 

@@ -421,10 +421,11 @@ export class Player extends EventTarget {
       }
     }
     sides.forEach((side, i) => side?.find('txt_tell')?.text?.set(options[i] || ''));
-    // each option's Subaru face shows its effect on the points (ADVChoice.SetFaceIcon):
-    // as read from the recordings (detect_faces.py), else from its reward
+    // each option's Subaru face shows its effect on the points (ADVChoice.SetFaceIcon): from
+    // its reward, else as read from the recordings (detect_faces.py confuses courage_up with
+    // int_up: where both exist they agree 21 times in 76)
     sides.forEach((side, i) => {
-      const face = c.faces?.[i] || faceOf(line.branch_list[i]?.gain_points);
+      const face = faceOf(line.branch_list[i]?.gain_points) || c.faces?.[i];
       const img = side?.find('img_subaru')?.image;
       if (img) img.texture = PIXI.Texture.from(`/ui/ADV_SEL_subaru_${face || 'charm_down'}_02.png`);
     });
