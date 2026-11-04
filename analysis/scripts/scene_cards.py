@@ -37,8 +37,8 @@ def card_events(rows):
     for e in ev:
         if len(e['titles']) < 3:
             continue
-        t = max(set(e['titles']), key=e['titles'].count)
-        rt = max(set(e['routes']), key=e['routes'].count)
+        t = max(dict.fromkeys(e['titles']), key=e['titles'].count)
+        rt = max(dict.fromkeys(e['routes']), key=e['routes'].count)
         out.append({'start': e['start'], 'end': e['end'], 'route': rt, 'title': t, 'clear': t.upper().startswith('CLEAR')})
     return out
 

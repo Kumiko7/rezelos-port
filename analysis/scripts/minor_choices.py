@@ -27,6 +27,14 @@ UI_WORDS = {'MENU', '分岐発生', '既読', 'NEXT', 'SKIP', 'AUTO', 'LOG', 'SW
 LABEL = re.compile(r'[^、。！？!?…―\s]{2,10}')
 REPLY_Y = (270, 450)          # the reply bubble's text rows (recording panel px)
 LABEL_Y = (430, 700)          # the option labels beside the portraits
+# the first choices come with tutorial popups over the reply bubble (1014: メモリーPT)
+TUTORIAL = re.compile(r'メモリー|PT|TUTORIAL|チュートリアル')
+POPUP = re.compile(r'ここでは|場合によって|変動|選択肢|ストーリー')
+
+
+def junk(reply):
+    """Lines of a reply reading that are not the reply: tutorial popup text, fragments."""
+    return sum(1 for l in reply.split('\n') if len(l) <= 3 or TUTORIAL.search(l) or POPUP.search(l))
 
 
 def labels_of(unit):
@@ -49,7 +57,8 @@ def read_choice(unit, video, labels):
         vis = [i for i, lab in enumerate(labels)
                if any(l['text'] == lab and LABEL_Y[0] <= l['box'][1] <= LABEL_Y[1] for l in r['lines'])]
         reply = '\n'.join(l['text'] for l in sorted(r['lines'], key=lambda l: l['box'][1])
-                        if REPLY_Y[0] <= l['box'][1] <= REPLY_Y[1] and l['box'][0] < 300)
+                        if REPLY_Y[0] <= l['box'][1] <= REPLY_Y[1] and l['box'][0] < 300
+                        and not TUTORIAL.search(l['text']))
         if len(vis) == 1:
             last_visible = vis[0]
             current = 1 - vis[0]                    # the hidden label is the one under the slider
@@ -65,7 +74,7 @@ def read_choice(unit, video, labels):
             return None
         m = max(len(r) for r in rs)
         full = [r for r in rs if len(r) >= 0.9 * m]
-        return max(set(full), key=full.count)
+        return max(dict.fromkeys(full), key=full.count)
     return 1 - last_visible, [settle(r) for r in readings]
 
 
@@ -152,13 +161,13 @@ def main():
                 continue
             labels, taken, replies, u, _ = reads[0]
             reads = [r for r in reads if r[0] == labels]
-            for _, tk, rp, _, _ in reads[1:]:     # other recordings fill in replies the first lacks
-                for i in range(2):
-                    replies[i] = replies[i] or rp[i]
+            # each option's reply from the cleanest reading among the recordings (a tutorial
+            # popup can cover the bubble in one of them)
+            replies = [min((r[2][i] for r in reads if r[2][i]), key=junk, default=None) for i in range(2)]
             # each option continues to the line that followed it in a recording that took it
             nxt = [next((r[4] for r in reads if r[1] == i and r[4] in succ), None) for i in range(2)]
             if len(succ) == 2 and None in nxt:
-                nxt = [n if n is not None else next(s for s in succ if s not in nxt) for n in nxt]
+                nxt = [n if n is not None else next((s for s in succ if s not in nxt), succ[0]) for n in nxt]
             nxt = [n if n is not None else succ[0] for n in nxt]
             x['branch_list'] = [branch(nxt[i], x['scenario_id'], labels[i], replies[i]) for i in range(2)]
             # how long the line stayed up in the recording: the player took this long to choose

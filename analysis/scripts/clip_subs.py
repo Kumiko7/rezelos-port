@@ -39,7 +39,7 @@ def events(samples):
             continue
         m = max(len(x.replace('\n', '')) for x in e['texts'])
         full = [x for x in e['texts'] if len(x.replace('\n', '')) >= 0.95 * m]
-        text = max(set(full), key=full.count)
+        text = max(dict.fromkeys(full), key=full.count)
         lines = text.split('\n')
         speaker = ''
         if lines and SPEAKER.match(lines[0]):

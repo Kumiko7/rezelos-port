@@ -1,12 +1,24 @@
-"""Attach voice clips to rebuilt scenario lines.
+"""Attach voice clips to rebuilt scenario lines (run after minor_choices.py).
 
 Voice packs are per section (advs_chapterCC_sectionSSS.cpk, section id =
-CC*1000+SSS). Each clip is named advs_<speaker>_<route>_<SSCCNN> and was
-transcribed by asr_voices.py. A clip is matched to the line in its section
-whose text reads the same (compared as hiragana) and whose speaker agrees with
-the clip's speaker token; lines the server already voiced are kept.
+CC*1000+SSS). Each clip is named advs_<speaker>_<CCC><route>_<EESS><n>: a scene
+group (route + EESS) and the clip's place in that scene's voice sequence (n, not
+zero-padded). The sequence runs through the scene in script order and includes
+both options of every choice: the choice line, the reply for each option (in
+option order), the lines after each option, and so on.
 
-usage: apply_voices.py <fixed_dir> <asr.json> <report.json>
+Clips are placed with three kinds of evidence, strongest first:
+  1. heard: locate_voices.py found the clip in a recording (archive/detect/
+     voice_hits.json). It belongs to the line on screen when it starts; a Subaru
+     clip starting well after a choice line appeared is that choice's reply
+     (branch quote_voice), the option chosen by its text.
+  2. order: an unheard clip lies between its heard neighbours in the sequence, so
+     only lines between theirs are candidates; among them its whisper text
+     (asr_voices.py) and speaker decide.
+  3. text: no heard neighbour in the scene: whisper text and speaker over the
+     section, as before 2026-11-04.
+
+usage: apply_voices.py <build_dir> <asr.json> <report.json>
 """
 import collections, glob, json, os, re, sys
 import pykakasi
@@ -14,7 +26,15 @@ from rapidfuzz import fuzz
 
 KKS = pykakasi.kakasi()
 THRESH = 70
-SERVER = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive', 'backup', 'scenario_20261028')
+ARCHIVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive')
+SERVER = os.path.join(ARCHIVE, 'backup', 'scenario_20261028')
+LEAD = 0.5          # s: a voice may start this long before its line's first OCR sample
+REACH = 12.0        # s: and at most this long after it
+EARLY = 1.5         # s: a line OCR first sees this long after its voice started
+REPLY_AFTER = 1.2   # s: a Subaru clip this long into a choice line is a reply
+STRONG = 12         # votes: a hearing that places a clip on its own; weaker ones (short
+                    # grunts) only between their neighbours in the sequence
+NAME = re.compile(r'advs_(.+?)_(\d{3})([a-z]+)_(\d{4})(\d*)$')
 
 
 def kana(s):
@@ -22,65 +42,178 @@ def kana(s):
     return ''.join(x['hira'] for x in KKS.convert(s))
 
 
-def speaker(clip):
-    return clip.split('_')[1]
+def parse(clip):
+    m = NAME.match(clip)
+    return m and {'speaker': m.group(1), 'group': m.group(3) + m.group(4), 'n': int(m.group(5) or 0)}
 
 
 def main():
-    fixed, asr, rep_path = sys.argv[1], json.load(open(sys.argv[2], encoding='utf-8')), sys.argv[3]
+    build, asr, rep_path = sys.argv[1], json.load(open(sys.argv[2], encoding='utf-8')), sys.argv[3]
+    hits = json.load(open(os.path.join(ARCHIVE, 'detect', 'voice_hits.json'), encoding='utf-8'))
     by_pack = collections.defaultdict(list)
     for clip, v in asr.items():
         by_pack[v['pack']].append(clip)
-    files = {int(re.findall(r'_s(\d+)', p)[0]): p for p in glob.glob(os.path.join(fixed, 'ch*_s*.json'))
-             if not p.endswith('.videos.json')}
     # speaker token -> display names, learned from lines the server voiced
     tok2name = collections.defaultdict(collections.Counter)
     for p in glob.glob(os.path.join(SERVER, 'ch*_s*.json')):
         for x in json.load(open(p, encoding='utf-8')):
             for v in filter(None, x['voice'].split('\n')):
-                tok2name[speaker(v)][x['msg_character']] += 1
-    report = {'added': [], 'unplaced': [], 'kept': 0}
+                tok2name[v.split('_')[1]][x['msg_character']] += 1
+    files = {int(re.findall(r'_s(\d+)', p)[0]): p for p in glob.glob(os.path.join(build, 'ch*_s*[0-9].json'))}
+    report = {'heard': [], 'order': [], 'text': [], 'replies': [], 'unplaced': []}
     for sec, path in sorted(files.items()):
         pack = f'advs_chapter{sec // 1000:02d}_section{sec % 1000:03d}'
-        clips = sorted(by_pack.get(pack, []), key=lambda c: c.rsplit('_', 1)[1])
+        clips = [c for c in by_pack.get(pack, []) if parse(c)]
         if not clips:
             continue
         lines = json.load(open(path, encoding='utf-8'))
-        used = {v for x in lines for v in x['voice'].split('\n') if v}
-        report['kept'] += len(used)
+        for x in lines:                                   # re-runnable: placements are recomputed
+            if (x.get('_src') or {}).get('kind') != 'server_invisible':
+                x['voice'] = ''
+            for b in x['branch_list']:
+                b['quote_voice'] = ''
+        order = {x['scenario_id']: i for i, x in enumerate(lines)}
         lk = [kana(x['msg_text']) for x in lines]
-        pairs = []
+        # every sighting of a line: (video, t) -> line index
+        seen = collections.defaultdict(list)
+        for i, x in enumerate(lines):
+            s = x.get('_src') or {}
+            for c in s.get('copies') or ([{'video': s['video'], 't': s['t']}] if s.get('t') is not None else []):
+                seen[c['video']].append((c['t'], i))
+        for v in seen:
+            seen[v].sort()
+
+        def text_score(c, i, quote=None):
+            ck, target = kana(asr[c]['text']), kana(quote) if quote is not None else lk[i]
+            if not ck or not target:
+                return 0
+            s = fuzz.ratio(ck, target)
+            names = tok2name.get(parse(c)['speaker'])
+            if quote is None and names:
+                agrees = lines[i]['msg_character'] in names
+                s += 10 if agrees else (-25 if lines[i]['msg_character'] not in ('', '???') else 0)
+                if min(len(ck), len(target)) < 8 and not (agrees and s >= 80):
+                    return 0
+            return s
+
+        # 1. heard clips: the line on screen when the clip starts. Voices start 0.14-0.31 s
+        # after OCR first sees their line (5-95%), but 5% start earlier (a late OCR start), so
+        # the line before and one appearing within EARLY s compete, text and speaker deciding
+        def on_screen(h):
+            sl = seen.get(h['video'], [])
+            before = [(t, i) for t, i in sl if t <= h['t'] + LEAD and h['t'] - t <= REACH][-2:]
+            after = [(t, i) for t, i in sl if h['t'] + LEAD < t <= h['t'] + EARLY][:1]
+            return [(10, t, i) for t, i in before[-1:]] + [(0, t, i) for t, i in before[:-1] + after]
+
+        own, reply = {}, {}                               # line -> (votes, clip); (line, option) -> clip
         for c in clips:
-            if c in used:
-                continue
-            ck = kana(asr[c]['text'])
-            names = tok2name.get(speaker(c))
-            for i, x in enumerate(lines):
-                if x['voice'] or not lk[i]:
+            for h in hits.get(c, []):
+                if h['votes'] < STRONG:
                     continue
-                s = fuzz.ratio(ck, lk[i])
-                agrees = bool(names) and x['msg_character'] in names
-                if names:
-                    s += 10 if agrees else (-25 if x['msg_character'] not in ('', '???') else 0)
-                # short lines/interjections ("うっ……") look alike: need the speaker to agree too
-                if min(len(ck), len(lk[i])) < 8 and not (agrees and s >= 80):
+                cands = on_screen(h)
+                if not cands:
                     continue
-                if s >= THRESH:
-                    pairs.append((s, c, i))
-        taken_c, taken_l = set(), set()
-        for s, c, i in sorted(pairs, reverse=True):
-            if c in taken_c or i in taken_l:
-                continue
-            taken_c.add(c); taken_l.add(i)
+                _, t, i = max(cands, key=lambda z: z[0] + text_score(c, z[2]))
+                x = lines[i]
+                opts = [b['msg_quote_subject'] for b in x['branch_list']]
+                if len(x['branch_list']) == 2 and all(opts) and parse(c)['speaker'] == 'subaru'                         and h['t'] - t > REPLY_AFTER:
+                    k = max(range(2), key=lambda j: text_score(c, i, x['branch_list'][j]['msg_quote'] or opts[j]))
+                    reply.setdefault((i, k), c)
+                    break
+                if h['votes'] > own.get(i, (0, None))[0]:
+                    own[i] = (h['votes'], c)
+                break                                     # the best hearing decides
+        placed = {c: i for i, (_, c) in own.items()}      # clips that lost a line to a stronger one stay free
+        placed.update({c: i for (i, _), c in reply.items()})
+        for i, (_, c) in own.items():
             lines[i]['voice'] = c
-            lines[i].setdefault('_src', {})['voice_match'] = {'asr': asr[c]['text'], 'score': round(s, 1)}
-            report['added'].append({'sec': sec, 'clip': c, 'line': lines[i]['msg_text'], 'asr': asr[c]['text'], 'score': round(s, 1)})
+            report['heard'].append({'sec': sec, 'clip': c, 'line': lines[i]['scenario_id'], 'text': lines[i]['msg_text']})
+        for (i, k), c in reply.items():
+            lines[i]['branch_list'][k]['quote_voice'] = c
+            report['replies'].append({'sec': sec, 'clip': c, 'line': lines[i]['scenario_id'], 'option': k,
+                                      'asr': asr[c]['text'], 'reply': lines[i]['branch_list'][k]['msg_quote']})
+        # 2./3. unheard clips: whisper text, between their heard neighbours in the sequence
+        groups = collections.defaultdict(list)
         for c in clips:
-            if c not in used and c not in taken_c:
-                report['unplaced'].append({'sec': sec, 'clip': c, 'asr': asr[c]['text']})
+            groups[parse(c)['group']].append(c)
+        for g, cs in groups.items():
+            cs.sort(key=lambda c: parse(c)['n'])
+            # replies are never heard (the game plays no quote voice; 1001 sb 2:44-2:50 is
+            # silent between the choice and the next line), but they follow their choice in
+            # the sequence: unheard Subaru clips after a choice line, before the next placed
+            # clip's line, are its options' replies (by text, else in option order)
+            for j, c in enumerate(cs):
+                if c in placed or parse(c)['speaker'] != 'subaru':
+                    continue
+                prev = next((placed[d] for d in reversed(cs[:j]) if d in placed), None)
+                nxt = next((placed[d] for d in cs[j + 1:] if d in placed), None)
+                lo = order[lines[prev]['scenario_id']] if prev is not None else 0
+                hi = order[lines[nxt]['scenario_id']] if nxt is not None else len(lines) - 1
+                choices = [i for i in range(min(lo, hi), max(lo, hi) + 1)
+                           if len(lines[i]['branch_list']) == 2 and all(b['msg_quote_subject'] for b in lines[i]['branch_list'])]
+                every = [i for i, x in enumerate(lines)
+                         if len(x['branch_list']) == 2 and all(b['msg_quote_subject'] for b in x['branch_list'])]
+                score = lambda i, k, b: text_score(c, i, b['msg_quote'] or b['msg_quote_subject']) - (0 if i in choices else 25)
+                best = max(((score(i, k, b), i, k) for i in every for k, b in enumerate(lines[i]['branch_list'])
+                            if (i, k) not in reply), default=(0, None, None))   # outside the bound: near-exact text only
+                if best[0] < 55:              # (by order alone it caught grunts: text must agree)
+                    continue
+                _, i, k = best
+                reply[(i, k)] = c
+                placed[c] = i
+                b = lines[i]['branch_list'][k]
+                b['quote_voice'] = c
+                report['replies'].append({'sec': sec, 'clip': c, 'line': lines[i]['scenario_id'], 'option': k,
+                                          'asr': asr[c]['text'], 'reply': b['msg_quote'], 'score': best[0]})
+            for j, c in enumerate(cs):
+                if c in placed:
+                    continue
+                prev = next((placed[d] for d in reversed(cs[:j]) if d in placed), None)
+                nxt = next((placed[d] for d in cs[j + 1:] if d in placed), None)
+                lo = order[lines[prev]['scenario_id']] if prev is not None else 0
+                hi = order[lines[nxt]['scenario_id']] if nxt is not None else len(lines) - 1
+                weak = None
+                for h in (hits.get(c, []) if (prev is not None or nxt is not None) and lo <= hi else []):
+                    cands = [(t, i) for t, i in seen.get(h['video'], []) if t <= h['t'] + LEAD]
+                    names = tok2name.get(parse(c)['speaker'])
+                    if cands and h['t'] - cands[-1][0] <= REACH and lo <= cands[-1][1] <= hi                             and not lines[cands[-1][1]]['voice']                             and (not names or lines[cands[-1][1]]['msg_character'] in names
+                                 or lines[cands[-1][1]]['msg_character'] in ('', '???')):
+                        weak = cands[-1][1]
+                        break
+                if weak is not None:
+                    lines[weak]['voice'] = c
+                    placed[c] = weak
+                    own[weak] = (0, c)
+                    report['heard'].append({'sec': sec, 'clip': c, 'line': lines[weak]['scenario_id'],
+                                            'text': lines[weak]['msg_text'], 'weak': True})
+                    continue
+                nxt = next((placed[d] for d in cs[j + 1:] if d in placed), None)
+                lo = order[lines[prev]['scenario_id']] if prev is not None else 0
+                hi = order[lines[nxt]['scenario_id']] if nxt is not None else len(lines) - 1
+                bounded = prev is not None or nxt is not None
+                if lo > hi:                               # neighbours on different branches: no bound
+                    lo, hi, bounded = 0, len(lines) - 1, False
+                best = max(((text_score(c, i), i) for i in range(lo, hi + 1)
+                            if not lines[i]['voice'] and lk[i]), default=(0, None))
+                if best[1] is None or best[0] < THRESH:
+                    report['unplaced'].append({'sec': sec, 'clip': c, 'asr': asr[c]['text']})
+                    continue
+                i = best[1]
+                lines[i]['voice'] = c
+                placed[c] = i
+                report['order' if bounded else 'text'].append({'sec': sec, 'clip': c, 'line': lines[i]['scenario_id'],
+                                                               'asr': asr[c]['text'], 'text': lines[i]['msg_text'],
+                                                               'score': best[0]})
+        for i, x in enumerate(lines):
+            if x['voice'] and x['voice'] in asr:
+                x.setdefault('_src', {})['voice_match'] = {'asr': asr[x['voice']]['text'],
+                                                           'how': 'heard' if i in own else 'text'}
         json.dump(lines, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+        print(sec, f"heard {len(own)} replies {len(reply)} by text {sum(1 for c in clips if c in placed) - len(own) - len(reply)}"
+                   f" unplaced {sum(1 for u in report['unplaced'] if u['sec'] == sec)}", flush=True)
     json.dump(report, open(rep_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print('kept', report['kept'], 'added', len(report['added']), 'unplaced', len(report['unplaced']))
+    print('heard', len(report['heard']), 'replies', len(report['replies']), 'order', len(report['order']),
+          'text', len(report['text']), 'unplaced', len(report['unplaced']))
 
 
 if __name__ == '__main__':

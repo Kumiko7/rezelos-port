@@ -10,6 +10,7 @@ import json, re, sys
 from difflib import SequenceMatcher
 
 TOP_HUD = 70          # branch-points bar / home HUD live above this
+POINTS_VALUE = re.compile(r"[0-9]{1,4}")
 # the "ANIME" tag on anime clips and pictures, top-left of the clip square; OCR reads it as
 # ANIME, ANME, ANIE, ... so it is matched by place and shape: a few Latin capitals at the left edge
 ANIME_TAG = re.compile(r'[A-Z1l]{2,6}')
@@ -37,6 +38,11 @@ def split_name(lines):
     goes to extras.
     """
     lines = sorted((l for l in lines if l['box'][1] >= TOP_HUD and not is_anime_tag(l)), key=lambda l: l['box'][1])
+    # a bare number on top is a points value, not the tab: in some straightbet recordings
+    # the bar's digits reach below TOP_HUD and were taken for the name, pushing the line
+    # to extras
+    if lines and lines[0]['box'][1] < 100 and POINTS_VALUE.fullmatch(lines[0]['text'].replace(' ', '')):
+        lines = lines[1:]
     name = ''
     if lines and is_name_tab(lines[0]):
         a = lines[0]
@@ -70,9 +76,9 @@ def finalize(u):
     texts = u.pop('texts')
     m = max(len(t.replace('\n', '')) for t in texts)
     full = [t for t in texts if len(t.replace('\n', '')) >= m * 0.95]
-    u['text'] = max(set(full), key=full.count)
+    u['text'] = max(dict.fromkeys(full), key=full.count)
     names = [n for n in u.pop('names') if n]
-    u['name'] = max(set(names), key=names.count) if names else ''
+    u['name'] = max(dict.fromkeys(names), key=names.count) if names else ''
     u['samples'] = len(texts)
     ex = u.pop('extras')
     # keep extras that were on screen for a good part of the unit (choice
@@ -83,7 +89,7 @@ def finalize(u):
     for w, x, y in ex:
         if w in keep and w not in pos:
             pos[w] = (y // 40, x)
-    u['extras'] = sorted(keep, key=lambda w: pos[w])
+    u['extras'] = sorted(keep, key=lambda w: (pos[w], w))     # (ties by text: a set's order varies per run)
     return u
 
 

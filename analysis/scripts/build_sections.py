@@ -174,23 +174,27 @@ def merge(section_plays):
     g, trail = Graph(), []
     for play in section_plays:
         cur, pending, passed = None, [], []   # pending: new nodes added since leaving the graph
-        for it in play:
+        for idx, it in enumerate(play):
             if passed:
                 trail.append((passed[-1], prev_it))
             prev_it = it
+            follow = play[idx + 1] if idx + 1 < len(play) else None
+            # a short line ("ですよねー") may rejoin from a distance too, when the line the
+            # recording shows next also follows it in the graph
+            sure = lambda n: distinctive(it) or (follow is not None and any(same(g.nodes[m], follow) for m in g.succ[n]))
             # first line may join anywhere (a replay can fast-forward past the start)
             cands = range(len(g.nodes)) if cur is None and not pending else g.ahead(cur) if cur is not None else []
             near = set(g.succ[cur]) if cur is not None else set()
-            hit = next((n for n in cands if same(g.nodes[n], it) and (n in near or distinctive(it))), None)
+            hit = next((n for n in cands if same(g.nodes[n], it) and (n in near or sure(n))), None)
             back = None
-            if hit is None and it['video'] in SECOND and distinctive(it):
+            if hit is None and it['video'] in SECOND:
                 # 全選択肢 recordings reload a choice to show its other options: back to a line this play passed
-                back = next((n for n in reversed(passed[-RELOAD_BACK:]) if same(g.nodes[n], it)), None)
+                back = next((n for n in reversed(passed[-RELOAD_BACK:]) if same(g.nodes[n], it) and sure(n)), None)
                 if back is None and it.get('scene') is not None:
                     # the scene's lines may lie beyond the look-ahead in a many-branched section
                     src = pending[-1] if pending else cur
                     hit = next((n for n in range(len(g.nodes)) if g.nodes[n].get('scene') == it['scene']
-                                and same(g.nodes[n], it) and n not in pending
+                                and same(g.nodes[n], it) and sure(n) and n not in pending
                                 and (src is None or not g.reaches(n, src))), None)
             if hit is not None or back is not None:
                 if hit is not None and pending and hit not in pending:
