@@ -30,6 +30,9 @@ CARD_MIN, CARD_MARGIN = 0.6, 0.03
 OPEN_SET_MIN = 0.65                     # a pick from detect.js's open set (every family) needs more: of 10
                                         # confident ones on fresh sections, the 2 wrong scored 0.61 and 0.63
 EMPTY_MIN = 0.9
+EMPTY_LEAD = 0.15                       # ... or an empty screen this far ahead of every character, however
+                                        # low (dark scenes, the bubble and the next-line sparkle pull it down:
+                                        # 8 of 8 sampled at 0.157-0.277 ahead were empty, 196 lines in all)
 OUTFIT_TIE = 0.035                      # an outfit must beat its family's runner-up by this: distinct
                                         # outfits win by >= 0.039 (ferris_dress01 0.040, felt 0.039), look-alikes
                                         # sharing head and hair stay <= 0.033 (emilia_nemaki03 vs emilia01)
@@ -323,8 +326,9 @@ def main():
             # the margin is about *who*: a runner-up outfit of the same character doesn't count against it
             # (a near-perfect empty screen needs no margin: a runner-up that close renders next to nothing)
             empty = not cid and r['card_score'] >= EMPTY_MIN
+            clear = not cid and r['card_score'] - runner >= EMPTY_LEAD
             favoured = bool(cid and spk and family(cid) == spk)    # the speaker: a near-tie goes their way
-            if r['card_score'] < (OPEN_SET_MIN if r.get('open_set') else CARD_MIN) or (not empty and not same_family and not favoured and r['card_score'] - runner < CARD_MARGIN):
+            if not clear and (r['card_score'] < (OPEN_SET_MIN if r.get('open_set') else CARD_MIN) or (not empty and not same_family and not favoured and r['card_score'] - runner < CARD_MARGIN)):
                 # a plain frame where no card scores: nobody is on screen (the speaker is off in the dark)
                 if id(x) in flat and r['card_score'] < CARD_MIN:
                     src['card'], src['card_score'] = None, r['card_score']

@@ -24,6 +24,7 @@ const GENERIC = /^(citizen|villager|soldier|knight|nobility|poorman)/;
 // OPEN_TOP families, if within OPEN_SLACK of the best, get all their outfits
 const WEAK = 0.6, OPEN_TOP = 3, OPEN_SLACK = 0.05;
 const POSE_TOP = 2;                             // characters re-scored in their act motions on a weak line
+const POSE_SLACK = 0.05;                        // ... with their outfits scoring this close in the default pose
 
 const motionUrl = (id, name) => `/live2d/${id}/motions/AC_${name.slice(3)}.motion3.json`;
 
@@ -67,8 +68,14 @@ class Recording {
       v.src = `/recordings/${name}.mp4`;
       await new Promise(r => { v.onloadeddata = r; });
     }
+    // 'seeked' can fire before the new frame is presented: headless runs then drew the
+    // previous line's frame now and then (1021 at 341.3 s scored Felt from the line before,
+    // where the recording shows Subaru; ~20 lines of 6400). Wait for the frame itself.
+    const presented = v.requestVideoFrameCallback
+      ? new Promise(r => { v.requestVideoFrameCallback(r); setTimeout(r, 300); }) : null;
     v.currentTime = t;
     await new Promise(r => { v.onseeked = r; });
+    await presented;
     this.ctx.drawImage(v, PANEL.x, 0, PANEL.w, PANEL.h, 0, 0, SW, SH);
     return this.ctx.getImageData(0, 0, SW, SH).data;
   }
@@ -127,7 +134,7 @@ export async function run(app, status) {
     app.renderer.render(stage.root, { renderTexture: rt });
     return app.renderer.extract.pixels(rt);
   }
-  stage.cardFilter.uniforms.screenH = stage.bgFilter.uniforms.screenH = SH;
+  stage.cardFilter.uniforms.screenH = SH;
 
 
   const rec = new Recording();
@@ -212,16 +219,29 @@ export async function run(app, status) {
   // &cards=keep: who is on screen comes from the data (_src.card); only the motion is detected
   const keepCards = params.get('cards') === 'keep';
   const only = params.get('files');
+  // &redo=1: re-detect only the lines in /data/redo.json ({file: [scenario_id]}) and keep the
+  // rest from the previous run (/data/cards_prev.json, matched by recording time: a rebuild
+  // renumbers lines). Each line depends only on its candidates and the previous line's motion,
+  // which the kept results restore.
+  const redo = params.get('redo') ? await (await fetch('/data/redo.json')).json() : null;
+  const kept = redo ? await (await fetch('/data/cards_prev.json')).json() : null;
   const out = {};
-  for (const file of files.filter(f => !only || only.split(',').includes(f))) {
+  for (const file of files.filter(f => (!only || only.split(',').includes(f)) && (!redo || kept[f]))) {
     const lines = data[file];
     const res = out[file] = [];
     // candidate families: every cast list and mapped speaker in the section (casts are often incomplete)
     const sectionFams = new Set(lines.flatMap(x => [...x.character.split('\n'), speakers[x.msg_character]])
       .map(s => s?.trim()).filter(id => id && models[id]).map(family));
     let prev = null;                    // { id, motion, start } of the previous line
+    const before = redo && new Map(kept[file].filter(r => r.t != null).map(r => [r.t.toFixed(2), r]));
     for (const [n, x] of lines.entries()) {
       const src = x._src || {};
+      const old = redo && usable(x) && !redo[file]?.includes(x.scenario_id) && before.get(src.t.toFixed(2));
+      if (old) {
+        res.push({ ...old, scenario_id: x.scenario_id });
+        prev = old.card && old.motion ? { id: old.card, motion: old.motion, start: old.carry && prev ? prev.start : src.t } : null;
+        continue;
+      }
       if (!usable(x) || (keepCards && !src.card)) { res.push({ scenario_id: x.scenario_id, skipped: true }); continue; }
       status(`${file} ${n + 1}/${lines.length}`);
       const frame = await rec.frame(src.video, src.t + AT);
@@ -279,6 +299,12 @@ export async function run(app, status) {
         const pose = scores.filter(s => s[0]).slice(0, POSE_TOP).map(s => s[0]);
         const own = spk && scores.find(s => s[0] && family(s[0]) === family(spk));
         if (own && !pose.includes(own[0])) pose.push(own[0]);
+        // ... with their look-alike outfits, or an outfit wins by its pose alone (felt_beast01,
+        // with ears, over plain felt01 in 1042: only the former was tried with hands on hips)
+        for (const cid of [...pose]) {
+          const s0 = scores.find(s => s[0] === cid)[1];
+          for (const [o, s] of scores) if (o && o !== cid && family(o) === family(cid) && s >= s0 - POSE_SLACK && !pose.includes(o)) pose.push(o);
+        }
         for (const cid of pose) {
           await stage.reloadCharacter(cid);
           stage.place();

@@ -25,15 +25,24 @@ export const family = id => (NPC.test(id) ? id.replace(/\d+$/, '') : id.match(/^
 const CARD = { centerX: W / 2, top: 155, height: 3276 };
 
 // Scene lighting, as the game's Live2D shader (Stella/Live2D Cubism/Rigel-Unlit) does it
-// with the background's ADVLightingScriptableObject (clut/index.json); the background
-// gets it too, blended (see bgFilter):
+// with the background's ADVLightingScriptableObject (clut/index.json). Backgrounds are not
+// lit: their sprite shader reads none of the light, and unlit they match the recordings'
+// side strips best (32 backgrounds: mean error 16.2 per pixel, 18.6 with the light blended in
+// at the table's blendColor alpha, which the Live2D shader uses for its flow map instead)
 //   colour  = LUT(texture colour)                     1024x32 strip, 32 blue slices
 //   light   = mix(fadeColor, color, clamp(y * fade + offset) * colorScale) * scale
 //   output  = sRGB(linear(colour) * light)            y: 0 at the bottom of the screen
 // The game evaluates the light per vertex; here per pixel of the card layer.
-// _ViewportScaleY / _ViewportOffsetY are set at runtime (ColorShiftSetter); fitted on 24
-// confident card lines: score is flat near (1.1-1.2, -0.2..-0.25), (1, 0) is clearly worse
-export const VIEWPORT = [1.15, -0.22];
+// color / fadeColor are global shader colours (Shader.SetGlobalColor): the game renders in
+// linear space, so Unity hands them to the shader linearised (linearColor below). Unconverted,
+// night blue (024c: 0.33, 0.50, 1.0) came out grey: a face (139,153,193) where the game
+// shows (84,128,236).
+// _ViewportScaleY / _ViewportOffsetY are set at runtime (ColorShiftSetter); fitted on 92
+// confident card lines over 32 backgrounds, by the mean colour of the character's top and
+// bottom halves: error 10.5 at (0.7, 0) against 12.1 unconverted at the old (1.15, -0.22),
+// lower for every LUT and both recording sources (night blue in the originals 21.7 -> 5.9)
+export const VIEWPORT = [0.7, 0];
+const linearColor = c => c.slice(0, 3).map(v => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
 const CARD_FRAG = `
 varying vec2 vTextureCoord;
 uniform sampler2D uSampler;
@@ -48,7 +57,6 @@ uniform float offset;
 uniform float colorScale;
 uniform float scale;
 uniform vec2 viewport;             // _ViewportScaleY, _ViewportOffsetY
-uniform vec4 blend;                // lit share: 1 for cards, the lighting's blendColor for the background
 vec3 toLinear(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
 vec3 toSRGB(vec3 c) { return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
 void main() {
@@ -61,7 +69,7 @@ void main() {
   float y = (1.0 - (vTextureCoord.y * inputSize.y + outputFrame.y) / screenH) * viewport.x + viewport.y;
   vec3 light = mix(fadeColor, color, clamp(y * fade + offset, 0.0, 1.0) * colorScale) * scale;
   vec3 lit = toSRGB(toLinear(graded) * light);
-  gl_FragColor = vec4(mix(s, lit * blend.rgb, blend.a) * c.a, c.a);
+  gl_FragColor = vec4(lit * c.a, c.a);
 }`;
 
 export class Stage {
@@ -77,16 +85,11 @@ export class Stage {
     // every uniform must exist before the first render: Pixi binds the sampler set it sees then
     // (neutral until the lighting table loads: identity LUT, white light)
     const neutral = () => ({
-      screenH: H, viewport: VIEWPORT, lut: this.lut('clut_nop'), blend: [1, 1, 1, 1],
+      screenH: H, viewport: VIEWPORT, lut: this.lut('clut_nop'),
       color: [1, 1, 1], fadeColor: [1, 1, 1], fade: 1, offset: 0, colorScale: 1, scale: 1,
     });
     this.cardFilter = new PIXI.Filter(undefined, CARD_FRAG, neutral());
     this.cardLayer.filters = [this.cardFilter];
-    // The background gets the same light, blended in by the lighting's blendColor (alpha 0.7
-    // in every table): against the recordings' side strips, mean error 17.7 plain, 18.0
-    // fully lit, 14.6 blended (6 backgrounds, 031a/b, 027a, 010a, 011a, 008a)
-    this.bgFilter = new PIXI.Filter(undefined, CARD_FRAG, neutral());
-    this.bgLayer.filters = this.bgLit();
     this.bgName = null;
     this.models = new Map();      // character id -> Live2DModel (cached)
     this.current = null;          // { id, model }
@@ -140,7 +143,6 @@ export class Stage {
     this.fx?.destroy();
     this.fx = null;
     this.bgLayer.removeChildren();
-    if (this.bgLayer.filters?.length <= 1) this.bgLayer.filters = this.bgLit();   // (a switch's blur stays)
     if (!tex) return;
     if (pic) {
       // anime pictures (adv_pic_*) are framed like the anime clips: a square on black, tagged
@@ -162,10 +164,6 @@ export class Stage {
     }
   }
 
-  // the background's filters: lit like the cards, except anime pictures (framed like the clips)
-  bgLit() {
-    return this.bgName?.startsWith('adv_pic_') ? [] : [this.bgFilter];
-  }
 
   // neighbouring pixels jump between LUT slices, so mipmaps would blur the lookup
   lut(name) {
@@ -177,11 +175,10 @@ export class Stage {
     const l = this.lighting[bg?.toLowerCase()] || this.lighting.nop;
     if (!l) return;
     const u = {
-      lut: this.lut(l.lut || 'clut_nop'), color: l.color.slice(0, 3), fadeColor: l.fadeColor.slice(0, 3),
+      lut: this.lut(l.lut || 'clut_nop'), color: linearColor(l.color), fadeColor: linearColor(l.fadeColor),
       fade: l.fade, offset: l.offset, colorScale: l.colorScale, scale: l.scale,
     };
     Object.assign(this.cardFilter.uniforms, u);
-    Object.assign(this.bgFilter.uniforms, u, { blend: l.blendColor || [1, 1, 1, 0.7] });
   }
 
   // ---- characters ----------------------------------------------------------
@@ -228,7 +225,7 @@ export class Stage {
   async swapCharacter(id) {
     if ((this.current?.id ?? null) === (id ?? null)) return;
     const blur = new PIXI.filters.BlurFilter(0, 4);
-    this.bgLayer.filters = [...this.bgLit(), blur];
+    this.bgLayer.filters = [blur];
     const tween = (ms, f) => new Promise(resolve => {
       let t = 0;
       const step = () => {
@@ -243,7 +240,7 @@ export class Stage {
     await Promise.all([tween(300, () => {}), id ? this.model(id) : null]);
     await this.setCharacter(id);
     await tween(133, k => { blur.blur = BLUR * (1 - k); this.cardLayer.alpha = k; });
-    this.bgLayer.filters = this.bgLit();
+    this.bgLayer.filters = [];
     this.cardLayer.alpha = 1;
   }
 
@@ -265,7 +262,7 @@ export class Stage {
     card.position.set(W / 2, 360 * REC + rows * k / 2);
     this.pressCard = { card, shot };
     const blur = new PIXI.filters.BlurFilter(0, 4), dim = new PIXI.filters.ColorMatrixFilter();
-    this.bgLayer.filters = [...this.bgLit(), blur, dim];
+    this.bgLayer.filters = [blur, dim];
     this.cardLayer.alpha = 0;
     this.effectLayer.alpha = 0;
     this.root.addChild(card);
@@ -302,7 +299,7 @@ export class Stage {
       dim?.brightness?.(0.6 + 0.4 * t, false);
       this.cardLayer.alpha = this.effectLayer.alpha = t;
     });
-    this.bgLayer.filters = this.bgLit();
+    this.bgLayer.filters = [];
   }
 
   tween(ms, f) {
@@ -342,7 +339,6 @@ export class Stage {
     this.stopMovie();
     const video = document.createElement('video');
     video.src = `/movie/${name}.webm`;
-    video.playbackRate = this.timeScale;
     video.playsInline = true;
     const black = new PIXI.Graphics().beginFill(0).drawRect(0, 0, W, H).endFill();
     const frame = this.clipFrame(PIXI.Texture.from(video), geometry);
@@ -397,7 +393,6 @@ export class Stage {
       if (loop && a.currentTime >= loop.end - 0.05) a.currentTime = loop.start;
     });
     a.addEventListener('ended', () => { a.currentTime = loop ? loop.start : 0; a.play(); });
-    a.playbackRate = this.timeScale;
     a.play().catch(() => {});
     this.bgm = a;
   }
@@ -407,7 +402,6 @@ export class Stage {
   playSe(name) {
     const a = new Audio(`/se/${name}.ogg`);
     a.volume = 0.6;
-    a.playbackRate = this.timeScale;
     a.loop = name.endsWith('_loop');
     if (a.loop) (this.seLoops ||= []).push(a);
     a.play().catch(() => {});
@@ -432,7 +426,6 @@ export class Stage {
     this.voice?.pause();
     if (!clip) return Promise.resolve(0);
     const a = new Audio(`/voice/${clip}.ogg`);
-    a.playbackRate = this.timeScale;
     this.voice = a;
     const ctx = this.audioCtx ||= new AudioContext();
     const src = ctx.createMediaElementSource(a);
@@ -457,10 +450,12 @@ export class Stage {
     });
   }
 
+  // the speed mode scales the game's clock (text, waits, motions, effects); clips, music,
+  // voices and sound effects play at their own speed, as in straightbet's x5 recordings
+  // (clips run their full length, and voices and music fingerprint at x1)
   setTimeScale(s) {
     this.timeScale = s;
     PIXI.Ticker.shared.speed = s;
     for (const p of this.models.values()) p.then(m => { if (m) m.animator.timeScale = s; });
-    for (const a of [this.bgm, this.voice, this.movie]) if (a) a.playbackRate = s;
   }
 }

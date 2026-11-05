@@ -91,14 +91,13 @@ export class Compare {
 
   // auto mode picks the branch whose next line was seen in the same recording
   chooser(line, branches) {
-    if (line._src?.choice) return line._src.choice.taken;           // the reply the recording took
-    const want = this.recording;
-    for (let i = 0; i < branches.length; i++) {
-      const nid = branches[i].transition_list?.[0]?.next_scenario_id;
-      const nl = this.player.byId.get(nid);
-      if (nl?._src?.video === want) return i;
-    }
-    return 0;
+    // the branch that goes on in the reference recording; the reply a recording took, while it
+    // does (1029's route choice: straightbet took the short branch, the reference the main one)
+    const shown = i => this.player.byId.get(branches[i]?.transition_list?.[0]?.next_scenario_id)?._src?.video === this.recording;
+    const taken = line._src?.choice?.taken;
+    if (taken != null && (shown(taken) || !branches.some((b, i) => shown(i)))) return taken;
+    const i = branches.findIndex((b, i) => shown(i));
+    return i >= 0 ? i : taken ?? 0;
   }
 
   async run(section, lines, videos, movies, startId = null, endId = null) {
@@ -107,6 +106,7 @@ export class Compare {
     for (const l of lines) if (l._src?.video) counts[l._src.video] = (counts[l._src.video] || 0) + 1;
     this.recording = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0];
     this.rows = [];
+    this.lines = lines;
     this.partial = startId != null;      // a range of lines: its report keeps the thumbnails
     $('#diffs tbody').innerHTML = '';
     $('#export-report').disabled = true;
@@ -181,8 +181,12 @@ export class Compare {
     // 1/6 s); what follows a line (title cards, clips, card switches) is not its time.
     // Anime clips: from the clip start to the next text on screen.
     const started = this.textStart.get(line.scenario_id);
-    const gameMs = (line.video || started == null ? elapsed : performance.now() - started) * this.player.timeScale;
-    const afterClip = line.video && ref.lines.find(x => x.t > src.t + 0.5);
+    // a clip plays at its own speed in the speed mode too (straightbet's x5 recordings: 25.3 s
+    // of 10203 up 28.5 s), so its time is not scaled
+    const gameMs = line.video ? elapsed : (started == null ? elapsed : performance.now() - started) * this.player.timeScale;
+    // (a clip's subtitles are text on screen too: its end is the next line of the section)
+    const afterClip = line.video && this.lines.map(x => x._src)
+      .filter(s => s?.video === src.video && s.t > src.t + 0.5).sort((a, b) => a.t - b.t)[0];
     const refDur = (line.video ? (afterClip ? afterClip.t : src.t) - src.t : u.end - u.t + 1 / 6) * 1000;
     const r = gameMs / Math.max(refDur, 1);
     // a choice waits for the player in the recording: no timing to compare; nor do recordings

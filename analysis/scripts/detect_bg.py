@@ -13,7 +13,7 @@ Output: archive/detect/bg.json = {section file: [{scenario_id, t, data, best, sc
         plain frames also get 'flat' (mean brightness) and 'fog' (see FOG_REGION)
 usage: detect_bg.py [annotated section files...]
 """
-import glob, json, os, re, sys
+import collections, glob, json, os, re, sys
 import cv2
 import numpy as np
 
@@ -32,6 +32,7 @@ ROWS = (250, 950)
 STRIPS = ((0, 190), (624, 814))
 SWITCH = 0.2                           # Viterbi cost of changing background between lines
 MIN_EVIDENCE = 0.6                      # below this the frame shows something else (anime clip, fade)
+EARLY = 0.4                 # s into the line: a second look when the frame at 1 s is plain
 FLAT = {'adv_bg001_black': lambda m: m < 12, 'adv_bg001_white': lambda m: m > 243}   # plain screens, by mean
 # A near-black frame is either a black screen or the scene under adv_ef_black_fog (dark
 # smoke closing in on a dying Subaru), where the middle of the scene still shows faintly.
@@ -116,34 +117,52 @@ def main():
     _, M_sb = render_bgs(SB_BG_W)
     print(len(names), 'backgrounds')
     frames = Frames()
+    chapter_of = lambda f: re.search(r'ch(\d+)_', os.path.basename(f)).group(1)
+    parts = collections.defaultdict(set)
+    for g in glob.glob(os.path.join(ARCHIVE, 'rebuild', 'annotated', 'ch*_s*.json')):
+        if not g.endswith('.videos.json'):
+            parts[chapter_of(g)].update(x['video'][10:13] for x in json.load(open(g, encoding='utf-8')) if x['video'].startswith('adv_movie_'))
     out = {}
     for f in files:
         lines = json.load(open(f, encoding='utf-8'))
         rows, recs = [], []
-        # pictures belong to one chapter (adv_pic_101003: chapter 1): others are excluded
-        chapter = int(re.search(r'ch(\d+)_', os.path.basename(f)).group(1))
-        allowed = np.array([not n.startswith('adv_pic_') or n[8:11] == f'{100 + chapter}' for n in names])
+        # pictures belong to the parts of the story their chapter's anime clips come from
+        # (chapter 1: adv_movie_101xx-103xx, so adv_pic_101xxx-103xxx); others are excluded
+        allowed = np.array([not n.startswith('adv_pic_') or n[8:11] in parts[chapter_of(f)] for n in names])
         for x in lines:
             src = x.get('_src') or {}
             rec = {'scenario_id': x['scenario_id'], 't': src.get('t'), 'data': x['bg_picture']}
             s = None
             if src.get('video') and src.get('t') is not None and not x['video'] and x['scenario_type'] != 4:
-                fr = frames.get(src['video'], src['t'] + 1.0)
-                if fr is not None:
+                M_v = M_sb if src['video'].startswith('sb_') else M
+
+                def look(at):
+                    """(scores or None, record fields, textured match?) for the frame at t + at"""
+                    fr = frames.get(src['video'], src['t'] + at)
+                    if fr is None:
+                        return None, {}, False
                     v, mean = mask_vec(fr)
                     if v is None:
-                        rec['flat'] = round(mean, 1)
-                        rec['fog'] = round(float((fr[FOG_REGION].max(2) > FOG_LIT).mean()), 3)
+                        got = {'flat': round(mean, 1), 'fog': round(float((fr[FOG_REGION].max(2) > FOG_LIT).mean()), 3)}
                         hit = [n for n, test in FLAT.items() if test(mean)]
-                        if hit:
-                            s = np.array([1.0 if n == hit[0] else 0.0 for n in names])
-                            rec['top'] = [(hit[0], 1.0)]
-                    else:
-                        sc = np.where(allowed, (M_sb if src['video'].startswith('sb_') else M) @ v, -1.0)
-                        top = np.argsort(-sc)[:3]
-                        rec['top'] = [(names[i], round(float(sc[i]), 3)) for i in top]
-                        if sc[top[0]] >= MIN_EVIDENCE:
-                            s = sc
+                        if not hit:
+                            return None, got, False
+                        return np.array([1.0 if n == hit[0] else 0.0 for n in names]), {**got, 'top': [(hit[0], 1.0)]}, False
+                    sc = np.where(allowed, M_v @ v, -1.0)
+                    top = np.argsort(-sc)[:3]
+                    ok = sc[top[0]] >= MIN_EVIDENCE
+                    return (sc if ok else None), {'top': [(names[i], round(float(sc[i]), 3)) for i in top]}, ok
+
+                # the frame 1 s in, unless it matches no texture and one early in the line does:
+                # in recordings tapped through, 1 s in can already be the fade to the next line
+                # (1003 sb: black at 20.7 s in a line showing Subaru in the street; black at 66 s
+                # in a line that shows adv_pic_102001 until 65.9 s)
+                s, got, ok = look(1.0)
+                if not ok:
+                    s2, got2, ok2 = look(EARLY)
+                    if ok2:
+                        s, got = s2, {**got2, 'early': True}
+                rec.update(got)
             rows.append(s)
             recs.append(rec)
         path = viterbi(rows, names)
