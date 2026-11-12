@@ -9,8 +9,10 @@ candidate the same score and the first one wins (2026-11: 'bikkuri' on 1,142 of
             lines whose motions rendered alike (motion_suspect), card confidence
   bg      - per section: lines without evidence, background switches per line
   points  - readings per section, rejected readings
+  arrows  - (detect_arrows.py) frames with an up and a down arrow on one stat must be 0; histogram of the
+            patterns of the sightings; at least MIN_ARROW_SIGHTS of the sightings must show an arrow
 
-usage: check_detect.py [cards.json] [--bg bg.json] [--points points.json]
+usage: check_detect.py [cards.json] [--bg bg.json] [--points points.json] [--arrows arrows.json]
 exit status 1 when any check fails.
 """
 import collections, json, os, re, sys
@@ -71,6 +73,26 @@ def check_points(points):
     return ok
 
 
+MIN_ARROW_SIGHTS = 0.3   # share of sightings (a choice is open in them) with some arrow pattern: 2026-11-12 run 0.93
+
+
+def check_arrows(arrows):
+    """archive/detect/arrows.json: {frames, both_up_and_down_on_one_stat, readings: {video@t: {sighting: {pattern: frames}}}}"""
+    hist, sights, with_arrow = collections.Counter(), 0, 0
+    for per in arrows['readings'].values():
+        for pats in per.values():
+            sights += 1
+            seen = [p for p, n in pats.items() if n >= 2 and p != '----']
+            with_arrow += bool(seen)
+            hist.update(seen)
+    both = arrows['both_up_and_down_on_one_stat']
+    share = with_arrow / max(1, sights)
+    bad = both > 0 or share < MIN_ARROW_SIGHTS
+    print(f"{'FAIL' if bad else 'ok  '} arrows: {arrows['frames']} frames, up+down on one stat {both}, {with_arrow}/{sights} sightings with an arrow ({share:.0%})")
+    print('     patterns:', ', '.join(f'{p} {n}' for p, n in hist.most_common(12)), '...')
+    return not bad
+
+
 def main():
     args = sys.argv[1:]
     opt = lambda k, d: args[args.index(k) + 1] if k in args else d
@@ -86,6 +108,9 @@ def main():
     points = load(opt('--points', os.path.join(ARCHIVE, 'detect', 'points.json')))
     if points:
         print('== points'); ok &= check_points(points)
+    arrows = load(opt('--arrows', os.path.join(ARCHIVE, 'detect', 'arrows.json')))
+    if arrows:
+        print('== arrows'); ok &= check_arrows(arrows)
     sys.exit(0 if ok else 1)
 
 

@@ -189,7 +189,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "文明はお約束の中世風、たぶん\n剣と魔法、冒険もありありの世界観……。\nさ、これからどうするかな",
+    "msg_text": "文明はお約束の中世風、たぶん、\n剣と魔法、冒険もありありの世界観……。\nさ、これからどうするかな",
     "msg_character": "スバル",
     "command": [
       "",
@@ -238,7 +238,7 @@
           {
             "uniq_id": 3,
             "transition_id": 1,
-            "next_scenario_id": 103,
+            "next_scenario_id": 102,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -262,7 +262,7 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 17.5,
-          "next": 103
+          "next": 102
         },
         {
           "video": "sb_wSUBxqpD8pI",
@@ -292,20 +292,27 @@
         "shown": 13.17,
         "route": true,
         "faces": [
-          "charm_up",
-          null
+          "int_down",
+          "int_down"
         ]
       },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.952,
+      "data_motion": "AC_subaru01_act_unazuku",
       "data_bg_music": "",
       "music": "bgm_adv_every02_cd2_07",
       "data_se": "",
       "se_heard": true,
-      "data_motion": "AC_subaru01_act_unazuku",
       "card": "subaru01",
       "card_score": 0.854,
-      "card_motion": "ac_subaru01_act_oioi"
+      "card_motion": "ac_subaru01_act_oioi",
+      "text_fix": {
+        "old": "文明はお約束の中世風、たぶん\n剣と魔法、冒険もありありの世界観……。\nさ、これからどうするかな",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {
@@ -383,9 +390,9 @@
       ],
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.952,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "subaru01",
       "card_score": 0.894,
       "card_motion": "ac_subaru01_act_oioi"
@@ -466,9 +473,9 @@
       ],
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.952,
+      "data_motion": "AC_subaru01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "AC_subaru01_act_unazuku",
       "card": "subaru01",
       "card_score": 0.852,
       "card_motion": "ac_subaru01_act_oioi"
@@ -581,7 +588,31 @@
     "branch_list": [
       {
         "uniq_id": 0,
-        "branch_id": 100103,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          5,
+          0,
+          5
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "はあああ――つ!",
+        "msg_quote_subject": "子供を動かす",
+        "transition_list": [
+          {
+            "uniq_id": 7,
+            "transition_id": 1,
+            "next_scenario_id": 101,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      },
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
         "gain_points": [
           0,
           0,
@@ -590,8 +621,8 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
+        "msg_quote": "止まれ――っ!",
+        "msg_quote_subject": "竜車を止める",
         "transition_list": [
           {
             "uniq_id": 7,
@@ -605,7 +636,7 @@
       },
       {
         "uniq_id": 0,
-        "branch_id": 100104,
+        "branch_id": 0,
         "gain_points": [
           0,
           0,
@@ -620,31 +651,7 @@
           {
             "uniq_id": 7,
             "transition_id": 1,
-            "next_scenario_id": 100,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 100105,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 7,
-            "transition_id": 1,
-            "next_scenario_id": 102,
+            "next_scenario_id": 99,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -668,12 +675,12 @@
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 125.5,
-          "next": 100
+          "next": 99
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 136.0,
-          "next": 102
+          "next": 101
         },
         {
           "video": "sb_LrtYOP_uEaw",
@@ -686,12 +693,55 @@
         "子供を動かす",
         "竜車を止める"
       ],
+      "choice": {
+        "labels": [
+          "子供を動かす",
+          "竜車を止める"
+        ],
+        "taken": 1,
+        "replies": [
+          "はあああ――つ!",
+          "止まれ――っ!"
+        ],
+        "shown": 8.33,
+        "next": [
+          101,
+          8
+        ],
+        "extra": [
+          99
+        ],
+        "faces": [
+          "courage_up",
+          "int_down"
+        ]
+      },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.952,
+      "data_motion": "AC_subaru01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
-      "data_motion": "AC_subaru01_act_unazuku",
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            0,
+            5,
+            0,
+            5
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/184885",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        }
+      },
       "card": "subaru01",
       "card_score": 0.87,
       "card_motion": "ac_subaru01_act_oioi"
@@ -1055,9 +1105,9 @@
       ],
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.952,
+      "data_motion": "AC_subaru01_act_unazuku\n",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "AC_subaru01_act_unazuku\n",
       "card": "subaru01",
       "card_score": 0.873,
       "card_motion": "ac_subaru01_act_kangaeru"
@@ -1174,7 +1224,7 @@
         "gain_points": [
           0,
           0,
-          0,
+          10,
           0
         ],
         "quote_voice": "advs_subaru_001hon_010102",
@@ -1197,7 +1247,7 @@
         "branch_id": 0,
         "gain_points": [
           0,
-          0,
+          10,
           0,
           0
         ],
@@ -1267,7 +1317,7 @@
         ],
         "faces": [
           "nori_up",
-          null
+          "courage_up"
         ]
       },
       "voice_match": {
@@ -1278,6 +1328,44 @@
       "bg_score": 0.808,
       "data_bg_music": "",
       "data_se": "",
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            0,
+            0,
+            10,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/184885",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        },
+        "1": {
+          "gain_points": [
+            0,
+            10,
+            0,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/184885",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        }
+      },
       "card": "kadomon01",
       "card_score": 0.693,
       "card_idle": true
@@ -1395,7 +1483,7 @@
           0,
           0,
           0,
-          0
+          10
         ],
         "quote_voice": "advs_subaru_001hon_010107",
         "type": 0,
@@ -1418,7 +1506,7 @@
         "gain_points": [
           0,
           0,
-          0,
+          10,
           0
         ],
         "quote_voice": "advs_subaru_001hon_010108",
@@ -1452,12 +1540,22 @@
         },
         {
           "video": "sb_wSUBxqpD8pI",
+          "t": 177.167,
+          "next": 14
+        },
+        {
+          "video": "sb_wSUBxqpD8pI",
           "t": 195.5,
           "next": 97
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 222.667,
+          "next": 17
+        },
+        {
+          "video": "sb_LrtYOP_uEaw",
+          "t": 634.167,
           "next": 17
         }
       ],
@@ -1481,7 +1579,7 @@
           97
         ],
         "faces": [
-          null,
+          "charm_up",
           "nori_up"
         ]
       },
@@ -1493,6 +1591,44 @@
       "bg_score": 0.737,
       "data_bg_music": "",
       "data_se": "",
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            0,
+            0,
+            0,
+            10
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/184885",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        },
+        "1": {
+          "gain_points": [
+            0,
+            0,
+            10,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/184885",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        }
+      },
       "card": "kadomon01",
       "card_score": 0.64,
       "card_idle": true
@@ -1654,7 +1790,7 @@
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 237.5,
-          "next": 104
+          "next": 103
         },
         {
           "video": "sb_LrtYOP_uEaw",
@@ -1668,9 +1804,9 @@
       },
       "data_bg": "adv_bg005a_fruitshop",
       "bg_score": 0.976,
+      "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_hohoemu",
       "card": "subaru01",
       "card_score": 0.817,
       "card_motion": "ac_subaru01_act_shinken"
@@ -1902,9 +2038,9 @@
       "server_text": null,
       "data_bg": "adv_bg005a_fruitshop",
       "bg_score": 0.956,
+      "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_hohoemu",
       "card": "subaru01",
       "card_score": 0.747,
       "card_motion": "ac_subaru01_act_egao"
@@ -1968,9 +2104,9 @@
       "server_text": null,
       "data_bg": "adv_bg005a_fruitshop",
       "bg_score": 0.945,
+      "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_hohoemu",
       "card": "shion01",
       "card_score": 0.73,
       "card_motion": "ac_shion01_act_uru"
@@ -2034,9 +2170,9 @@
       "server_text": null,
       "data_bg": "adv_bg005a_fruitshop",
       "bg_score": 0.899,
+      "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_hohoemu",
       "card": "subaru01",
       "card_score": 0.684,
       "card_motion": "ac_subaru01_act_shinken"
@@ -2100,9 +2236,9 @@
       "server_text": null,
       "data_bg": "adv_bg005a_fruitshop",
       "bg_score": 0.95,
+      "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_hohoemu",
       "card": "shion01",
       "card_score": 0.712,
       "card_motion": "ac_shion01_act_nayamu"
@@ -2166,9 +2302,9 @@
       "server_text": null,
       "data_bg": "adv_bg005a_fruitshop",
       "bg_score": 0.965,
+      "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_hohoemu",
       "card": "subaru01",
       "card_score": 0.873,
       "card_motion": "ac_subaru01_act_oioi"
@@ -2232,9 +2368,9 @@
       "server_text": null,
       "data_bg": "adv_bg005a_fruitshop",
       "bg_score": 0.966,
+      "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_hohoemu",
       "card": "subaru01",
       "card_score": 0.8,
       "card_motion": "ac_subaru01_act_unazuku"
@@ -2298,9 +2434,9 @@
       "server_text": null,
       "data_bg": "adv_bg005a_fruitshop",
       "bg_score": 0.895,
+      "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_hohoemu",
       "card": "subaru01",
       "card_score": 0.655,
       "card_motion": "ac_subaru01_act_kessin"
@@ -2364,9 +2500,9 @@
       "server_text": null,
       "data_bg": "adv_bg005a_fruitshop",
       "bg_score": 0.948,
+      "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_hohoemu",
       "card": "shion01",
       "card_score": 0.715,
       "card_motion": "ac_shion01_act_nayamu"
@@ -2890,9 +3026,9 @@
       "server_text": null,
       "data_bg": "adv_bg005a_fruitshop",
       "bg_score": 0.969,
+      "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_hohoemu",
       "card": "subaru01",
       "card_score": 0.843,
       "card_motion": "ac_subaru01_act_shinken"
@@ -2980,7 +3116,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "わりと世知辛いな。\nこれ、俺の記憶の話だよね！？",
+    "msg_text": "わりと世知辛いな！\nこれ、俺の記憶の話だよね！？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -3027,7 +3163,14 @@
       "data_se": "",
       "card": "subaru01",
       "card_score": 0.887,
-      "card_motion": "ac_subaru01_act_kessin"
+      "card_motion": "ac_subaru01_act_kessin",
+      "text_fix": {
+        "old": "わりと世知辛いな。\nこれ、俺の記憶の話だよね！？",
+        "classes": [
+          "。>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3413,9 +3556,9 @@
       "server_text": null,
       "data_bg": "adv_bg005a_fruitshop",
       "bg_score": 0.9,
-      "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_motion": "\nAC_subaru01_act_hohoemu"
     }
   },
   {
@@ -4539,7 +4682,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "誤魔化しているかもしれませんが\n前方の怪しげなトリオの方が\n先決です",
+    "msg_text": "誤魔化しているかもしれませんが、\n前方の怪しげなトリオの方が\n先決です",
     "msg_character": "シオン",
     "command": [
       "",
@@ -4584,7 +4727,14 @@
       "data_bg_music": "",
       "data_se": "",
       "card": "shion01",
-      "card_score": 0.864
+      "card_score": 0.864,
+      "text_fix": {
+        "old": "誤魔化しているかもしれませんが\n前方の怪しげなトリオの方が\n先決です",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4731,7 +4881,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "喉元まで出かかってるんだが……。\nあの顔の並びを見ていると。\nちょっとイライラしてくるな……",
+    "msg_text": "喉元まで出かかってるんだが……。\nあの顔の並びを見ていると、\nちょっとイライラしてくるな……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -4776,7 +4926,14 @@
       "data_bg_music": "",
       "data_se": "",
       "card": "subaru01",
-      "card_score": 0.844
+      "card_score": 0.844,
+      "text_fix": {
+        "old": "喉元まで出かかってるんだが……。\nあの顔の並びを見ていると。\nちょっとイライラしてくるな……",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4989,7 +5146,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "うぉわっ！？　あっぶねぇ！\n何だよこいつ……」",
+    "msg_text": "うぉわっ！？　あっぶねぇ！\n何だよこいつ……！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -5035,7 +5192,14 @@
       "music": "bgm_adv_battle01_cd2_12",
       "data_se": "",
       "card": "subaru01",
-      "card_score": 0.809
+      "card_score": 0.809,
+      "text_fix": {
+        "old": "うぉわっ！？　あっぶねぇ！\n何だよこいつ……」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5248,7 +5412,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "罠ってことは\n俺が狙われてるってことか……！",
+    "msg_text": "罠ってことは、\n俺が狙われてるってことか……！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -5293,7 +5457,14 @@
       "data_bg_music": "",
       "data_se": "",
       "card": "subaru01",
-      "card_score": 0.827
+      "card_score": 0.827,
+      "text_fix": {
+        "old": "罠ってことは\n俺が狙われてるってことか……！",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5377,7 +5548,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ったく……頭の中に刺客を差し向けられる\nなんて、記憶をなくす前の俺はよっぽど\n人気者だったんだな』",
+    "msg_text": "ったく……頭の中に刺客を差し向けられる\nなんて、記憶をなくす前の俺はよっぽど\n人気者だったんだな！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -5423,7 +5594,14 @@
       "data_se": "",
       "card": "subaru01",
       "card_score": 0.894,
-      "card_idle": true
+      "card_idle": true,
+      "text_fix": {
+        "old": "ったく……頭の中に刺客を差し向けられる\nなんて、記憶をなくす前の俺はよっぽど\n人気者だったんだな』",
+        "classes": [
+          "mark_swap"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5809,9 +5987,9 @@
       "server_text": null,
       "data_bg": "adv_bg005a_fruitshop",
       "bg_score": 0.992,
+      "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_hohoemu",
       "card": "subaru01",
       "card_score": 0.878,
       "card_motion": "ac_subaru01_act_oioi"
@@ -5939,10 +6117,10 @@
       "server_text": null,
       "data_bg": "adv_bg005a_fruitshop",
       "bg_score": 0.977,
+      "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "music": "bgm_adv_fuon02_cd2_14",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_hohoemu",
       "card": "subaru01",
       "card_score": 0.874,
       "card_motion": "ac_subaru01_act_kangaeru"
@@ -6029,7 +6207,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "夢幻術師の間では\n『改竄』と呼ばれる技です",
+    "msg_text": "夢幻術師の間では、\n『改竄』と呼ばれる技です",
     "msg_character": "シオン",
     "command": [
       "",
@@ -6074,7 +6252,14 @@
       "data_bg_music": "",
       "data_se": "",
       "card": "shion01",
-      "card_score": 0.864
+      "card_score": 0.864,
+      "text_fix": {
+        "old": "夢幻術師の間では\n『改竄』と呼ばれる技です",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6222,7 +6407,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "犯人は近くにいると思われますから。\nその方を探しましょう",
+    "msg_text": "犯人は近くにいると思われますから、\nその方を探しましょう",
     "msg_character": "シオン",
     "command": [
       "",
@@ -6268,7 +6453,14 @@
       "data_se": "",
       "card": "shion01",
       "card_score": 0.874,
-      "card_idle": true
+      "card_idle": true,
+      "text_fix": {
+        "old": "犯人は近くにいると思われますから。\nその方を探しましょう",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6546,7 +6738,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "そういうことです。\nでは、次の記憶へいきましょう！",
+    "msg_text": "そういうことです！\nでは、次の記憶へいきましょう！",
     "msg_character": "シオン",
     "command": [
       "stopbgm",
@@ -6592,7 +6784,14 @@
       "music": "stop",
       "data_se": "",
       "card": "shion01",
-      "card_score": 0.867
+      "card_score": 0.867,
+      "text_fix": {
+        "old": "そういうことです。\nでは、次の記憶へいきましょう！",
+        "classes": [
+          "。>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6676,7 +6875,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "さあみんな、もうすぐ\n『魔法少女ホワイトグロキシニア』が\n始まる時間だよ」",
+    "msg_text": "さあみんな、もうすぐ\n『魔法少女ホワイトグロキシニア』が\n始まる時間だよ！",
     "msg_character": "ホワイトクロキシニア",
     "command": [
       "",
@@ -6721,7 +6920,14 @@
       "data_bg_music": "",
       "data_se": "",
       "card": null,
-      "card_score": 0.72
+      "card_score": 0.72,
+      "text_fix": {
+        "old": "さあみんな、もうすぐ\n『魔法少女ホワイトグロキシニア』が\n始まる時間だよ」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6872,7 +7078,7 @@
     "voice": "advs_kadomon_001hon_010105",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "リンガ、1個銅貨2枚だ。\nこんなのも読めなくて大丈夫かよ？",
+    "msg_text": "リンガ、１個銅貨２枚だ。\nこんなのも読めなくて大丈夫かよ？",
     "msg_character": "果物屋の店主",
     "command": [
       "",
@@ -6897,7 +7103,7 @@
           {
             "uniq_id": 98,
             "transition_id": 1,
-            "next_scenario_id": 99,
+            "next_scenario_id": 16,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -6916,12 +7122,12 @@
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 170.333,
-          "next": 99
+          "next": 16
         },
         {
           "video": "sb_LrtYOP_uEaw",
           "t": 627.5,
-          "next": 99
+          "next": 16
         }
       ],
       "voice_match": {
@@ -6934,125 +7140,19 @@
       "data_se": "",
       "card": "kadomon01",
       "card_score": 0.787,
-      "card_idle": true
+      "card_idle": true,
+      "text_fix": {
+        "old": "リンガ、1個銅貨2枚だ。\nこんなのも読めなくて大丈夫かよ？",
+        "classes": [
+          "width"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {
     "uniq_id": 100100010099,
     "scenario_id": 99,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg008a_fruitshop",
-    "bg_music": "",
-    "se": "",
-    "character": "kadomon01\nsubaru01",
-    "character_image": "",
-    "motion": "",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "で、リンガ、どうだ？",
-    "msg_character": "果物屋の店主",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "おお、買う買う！\nたぶんこれで足りるよな？",
-        "msg_quote_subject": "買えるだろ",
-        "transition_list": [
-          {
-            "uniq_id": 99,
-            "transition_id": 1,
-            "next_scenario_id": 99,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "すまねぇ、オッチャン。\n見ての通りの異邦人でさ。\n今の俺、天下無双の一文無し",
-        "msg_quote_subject": "円じゃ無理だろ",
-        "transition_list": [
-          {
-            "uniq_id": 99,
-            "transition_id": 1,
-            "next_scenario_id": 99,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ],
-    "_src": {
-      "video": "sb_wSUBxqpD8pI",
-      "t": 177.167,
-      "ocr": "で、リンガ、どうだ？",
-      "scene": 1,
-      "server_match": 100.0,
-      "server_text": "で、リンガ、どうだ？",
-      "copies": [
-        {
-          "video": "sb_wSUBxqpD8pI",
-          "t": 177.167,
-          "next": 14
-        },
-        {
-          "video": "sb_LrtYOP_uEaw",
-          "t": 634.167,
-          "next": 17
-        }
-      ],
-      "choice": {
-        "labels": [
-          "買えるだろ",
-          "円じゃ無理だろ"
-        ],
-        "taken": 0,
-        "replies": [
-          "おお、買う買う！\nたぶんこれで足りるよな？",
-          "すまねぇ、オッチャン。\n見ての通りの異邦人でさ。\n今の俺、天下無双の一文無し"
-        ],
-        "shown": 7.33
-      },
-      "data_bg": "adv_bg005a_fruitshop",
-      "bg_score": 0.718,
-      "data_bg_music": "",
-      "data_se": "",
-      "card": "kadomon01",
-      "card_score": 0.602,
-      "card_idle": true
-    }
-  },
-  {
-    "uniq_id": 100100010100,
-    "scenario_id": 100,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -7066,7 +7166,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "バカヤローっ！！」",
+    "msg_text": "バカヤロ――っ！！",
     "msg_character": "竜車の御者",
     "command": [
       "",
@@ -7089,9 +7189,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 100,
+            "uniq_id": 99,
             "transition_id": 1,
-            "next_scenario_id": 101,
+            "next_scenario_id": 100,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -7109,12 +7209,19 @@
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.983,
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "バカヤローっ！！」",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
-    "uniq_id": 100100010101,
-    "scenario_id": 101,
+    "uniq_id": 100100010100,
+    "scenario_id": 100,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -7151,9 +7258,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 101,
+            "uniq_id": 100,
             "transition_id": 1,
-            "next_scenario_id": 101,
+            "next_scenario_id": 100,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": "FINISH"
@@ -7170,13 +7277,13 @@
       "server_text": "おお――っ、よくやった！",
       "data_bg_music": "",
       "data_se": "",
-      "data_bg": "adv_bg003a_castletown",
-      "bg_score": 0.978
+      "bg_score": 0.978,
+      "data_bg": "adv_bg003a_castletown"
     }
   },
   {
-    "uniq_id": 100100010102,
-    "scenario_id": 102,
+    "uniq_id": 100100010101,
+    "scenario_id": 101,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -7213,7 +7320,7 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 102,
+            "uniq_id": 101,
             "transition_id": 1,
             "next_scenario_id": 10,
             "next_section_id": 0,
@@ -7239,8 +7346,8 @@
     }
   },
   {
-    "uniq_id": 100100010103,
-    "scenario_id": 103,
+    "uniq_id": 100100010102,
+    "scenario_id": 102,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -7277,9 +7384,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 103,
+            "uniq_id": 102,
             "transition_id": 1,
-            "next_scenario_id": 104,
+            "next_scenario_id": 103,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -7296,18 +7403,18 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.896,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
-      "data_motion": "",
       "card": "subaru01",
       "card_score": 0.658,
       "card_motion": "ac_subaru01_act_bikkuri"
     }
   },
   {
-    "uniq_id": 100100010104,
-    "scenario_id": 104,
+    "uniq_id": 100100010103,
+    "scenario_id": 103,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -7344,9 +7451,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 104,
+            "uniq_id": 103,
             "transition_id": 1,
-            "next_scenario_id": 105,
+            "next_scenario_id": 104,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -7365,12 +7472,12 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 40.667,
-          "next": 105
+          "next": 104
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 275.5,
-          "next": 105
+          "next": 104
         }
       ],
       "data_bg": "adv_bg003a_castletown",
@@ -7382,8 +7489,8 @@
     }
   },
   {
-    "uniq_id": 100100010105,
-    "scenario_id": 105,
+    "uniq_id": 100100010104,
+    "scenario_id": 104,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -7420,9 +7527,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 105,
+            "uniq_id": 104,
             "transition_id": 1,
-            "next_scenario_id": 106,
+            "next_scenario_id": 105,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -7441,12 +7548,12 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 46.833,
-          "next": 106
+          "next": 105
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 278.5,
-          "next": 106
+          "next": 105
         }
       ],
       "points": [
@@ -7457,17 +7564,17 @@
       ],
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.938,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "subaru01",
       "card_score": 0.724,
       "card_motion": "ac_subaru01_act_hohoemu"
     }
   },
   {
-    "uniq_id": 100100010106,
-    "scenario_id": 106,
+    "uniq_id": 100100010105,
+    "scenario_id": 105,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -7504,9 +7611,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 106,
+            "uniq_id": 105,
             "transition_id": 1,
-            "next_scenario_id": 107,
+            "next_scenario_id": 106,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -7525,12 +7632,12 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 52.0,
-          "next": 107
+          "next": 106
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 283.667,
-          "next": 107
+          "next": 106
         }
       ],
       "data_bg": "adv_bg003a_castletown",
@@ -7543,8 +7650,8 @@
     }
   },
   {
-    "uniq_id": 100100010107,
-    "scenario_id": 107,
+    "uniq_id": 100100010106,
+    "scenario_id": 106,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -7581,9 +7688,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 107,
+            "uniq_id": 106,
             "transition_id": 1,
-            "next_scenario_id": 108,
+            "next_scenario_id": 107,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -7602,27 +7709,27 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 56.5,
-          "next": 108
+          "next": 107
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 286.667,
-          "next": 108
+          "next": 107
         }
       ],
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.962,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "subaru01",
       "card_score": 0.884,
       "card_motion": "ac_subaru01_act_kangaeru"
     }
   },
   {
-    "uniq_id": 100100010108,
-    "scenario_id": 108,
+    "uniq_id": 100100010107,
+    "scenario_id": 107,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -7659,9 +7766,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 108,
+            "uniq_id": 107,
             "transition_id": 1,
-            "next_scenario_id": 109,
+            "next_scenario_id": 108,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -7680,27 +7787,27 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 60.833,
-          "next": 109
+          "next": 108
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 289.333,
-          "next": 109
+          "next": 108
         }
       ],
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.963,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "subaru01",
       "card_score": 0.879,
       "card_motion": "ac_subaru01_act_kangaeru"
     }
   },
   {
-    "uniq_id": 100100010109,
-    "scenario_id": 109,
+    "uniq_id": 100100010108,
+    "scenario_id": 108,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -7737,9 +7844,9 @@
         "msg_quote_subject": "謝って否定する",
         "transition_list": [
           {
-            "uniq_id": 109,
+            "uniq_id": 108,
             "transition_id": 1,
-            "next_scenario_id": 110,
+            "next_scenario_id": 109,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -7761,9 +7868,9 @@
         "msg_quote_subject": "正直に認める",
         "transition_list": [
           {
-            "uniq_id": 109,
+            "uniq_id": 108,
             "transition_id": 1,
-            "next_scenario_id": 124,
+            "next_scenario_id": 123,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -7782,17 +7889,17 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 64.833,
-          "next": 110
+          "next": 109
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 292.0,
-          "next": 124
+          "next": 123
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 316.5,
-          "next": 110
+          "next": 109
         }
       ],
       "choices": [
@@ -7811,8 +7918,12 @@
         ],
         "shown": 9.83,
         "next": [
-          110,
-          124
+          109,
+          123
+        ],
+        "faces": [
+          "int_down",
+          "int_down"
         ]
       },
       "voice_match": {
@@ -7821,17 +7932,17 @@
       },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.953,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "ram01",
       "card_score": 0.768,
       "card_motion": "ac_ram01_act_ikaru"
     }
   },
   {
-    "uniq_id": 100100010110,
-    "scenario_id": 110,
+    "uniq_id": 100100010109,
+    "scenario_id": 109,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -7868,9 +7979,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 110,
+            "uniq_id": 109,
             "transition_id": 1,
-            "next_scenario_id": 111,
+            "next_scenario_id": 110,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -7889,12 +8000,12 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 77.333,
-          "next": 111
+          "next": 110
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 325.833,
-          "next": 111
+          "next": 110
         }
       ],
       "voice_match": {
@@ -7903,17 +8014,17 @@
       },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.962,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "ram01",
       "card_score": 0.819,
       "card_motion": "ac_ram01_act_punpun"
     }
   },
   {
-    "uniq_id": 100100010111,
-    "scenario_id": 111,
+    "uniq_id": 100100010110,
+    "scenario_id": 110,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -7950,9 +8061,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 111,
+            "uniq_id": 110,
             "transition_id": 1,
-            "next_scenario_id": 112,
+            "next_scenario_id": 111,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -7971,17 +8082,17 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 83.0,
-          "next": 112
+          "next": 111
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 313.5,
-          "next": 109
+          "next": 108
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 332.167,
-          "next": 112
+          "next": 111
         }
       ],
       "voice_match": {
@@ -7998,8 +8109,8 @@
     }
   },
   {
-    "uniq_id": 100100010112,
-    "scenario_id": 112,
+    "uniq_id": 100100010111,
+    "scenario_id": 111,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -8036,9 +8147,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 112,
+            "uniq_id": 111,
             "transition_id": 1,
-            "next_scenario_id": 113,
+            "next_scenario_id": 112,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8057,12 +8168,12 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 90.0,
-          "next": 113
+          "next": 112
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 342.667,
-          "next": 113
+          "next": 112
         }
       ],
       "voice_match": {
@@ -8071,17 +8182,17 @@
       },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.95,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "subaru01",
       "card_score": 0.763,
       "card_motion": "ac_subaru01_act_zetsubou"
     }
   },
   {
-    "uniq_id": 100100010113,
-    "scenario_id": 113,
+    "uniq_id": 100100010112,
+    "scenario_id": 112,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -8118,9 +8229,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 113,
+            "uniq_id": 112,
             "transition_id": 1,
-            "next_scenario_id": 114,
+            "next_scenario_id": 113,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8139,12 +8250,12 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 94.0,
-          "next": 114
+          "next": 113
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 348.167,
-          "next": 114
+          "next": 113
         }
       ],
       "voice_match": {
@@ -8153,17 +8264,17 @@
       },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.962,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "ram01",
       "card_score": 0.802,
       "card_motion": "ac_ram01_act_nayamu"
     }
   },
   {
-    "uniq_id": 100100010114,
-    "scenario_id": 114,
+    "uniq_id": 100100010113,
+    "scenario_id": 113,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -8200,9 +8311,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 114,
+            "uniq_id": 113,
             "transition_id": 1,
-            "next_scenario_id": 115,
+            "next_scenario_id": 114,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8221,12 +8332,12 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 100.833,
-          "next": 115
+          "next": 114
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 358.0,
-          "next": 115
+          "next": 114
         }
       ],
       "voice_match": {
@@ -8235,17 +8346,17 @@
       },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.962,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "subaru01",
       "card_score": 0.789,
       "card_motion": "ac_subaru01_act_shinken"
     }
   },
   {
-    "uniq_id": 100100010115,
-    "scenario_id": 115,
+    "uniq_id": 100100010114,
+    "scenario_id": 114,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -8282,9 +8393,9 @@
         "msg_quote_subject": "手伝うと言う",
         "transition_list": [
           {
-            "uniq_id": 115,
+            "uniq_id": 114,
             "transition_id": 1,
-            "next_scenario_id": 116,
+            "next_scenario_id": 115,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8306,9 +8417,9 @@
         "msg_quote_subject": "人相を聞く",
         "transition_list": [
           {
-            "uniq_id": 115,
+            "uniq_id": 114,
             "transition_id": 1,
-            "next_scenario_id": 123,
+            "next_scenario_id": 122,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8327,17 +8438,17 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 106.0,
-          "next": 116
+          "next": 115
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 365.667,
-          "next": 123
+          "next": 122
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 382.667,
-          "next": 116
+          "next": 115
         }
       ],
       "choices": [
@@ -8356,8 +8467,12 @@
         ],
         "shown": 9.0,
         "next": [
-          116,
-          123
+          115,
+          122
+        ],
+        "faces": [
+          "int_down",
+          "int_down"
         ]
       },
       "voice_match": {
@@ -8366,17 +8481,17 @@
       },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.954,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "ram01",
       "card_score": 0.772,
       "card_motion": "ac_ram01_act_ikaru"
     }
   },
   {
-    "uniq_id": 100100010116,
-    "scenario_id": 116,
+    "uniq_id": 100100010115,
+    "scenario_id": 115,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -8413,9 +8528,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 116,
+            "uniq_id": 115,
             "transition_id": 1,
-            "next_scenario_id": 117,
+            "next_scenario_id": 116,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8434,12 +8549,12 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 117.333,
-          "next": 117
+          "next": 116
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 391.167,
-          "next": 117
+          "next": 116
         }
       ],
       "voice_match": {
@@ -8456,8 +8571,8 @@
     }
   },
   {
-    "uniq_id": 100100010117,
-    "scenario_id": 117,
+    "uniq_id": 100100010116,
+    "scenario_id": 116,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -8494,9 +8609,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 117,
+            "uniq_id": 116,
             "transition_id": 1,
-            "next_scenario_id": 118,
+            "next_scenario_id": 117,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8515,17 +8630,17 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 120.833,
-          "next": 118
+          "next": 117
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 380.167,
-          "next": 115
+          "next": 114
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 394.833,
-          "next": 118
+          "next": 117
         }
       ],
       "voice_match": {
@@ -8542,8 +8657,8 @@
     }
   },
   {
-    "uniq_id": 100100010118,
-    "scenario_id": 118,
+    "uniq_id": 100100010117,
+    "scenario_id": 117,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -8580,9 +8695,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 118,
+            "uniq_id": 117,
             "transition_id": 1,
-            "next_scenario_id": 119,
+            "next_scenario_id": 118,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8601,12 +8716,12 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 127.5,
-          "next": 119
+          "next": 118
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 403.667,
-          "next": 119
+          "next": 118
         }
       ],
       "voice_match": {
@@ -8615,13 +8730,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
-      "data_bg": "adv_bg003a_castletown",
-      "bg_score": 0.963
+      "bg_score": 0.963,
+      "data_bg": "adv_bg003a_castletown"
     }
   },
   {
-    "uniq_id": 100100010119,
-    "scenario_id": 119,
+    "uniq_id": 100100010118,
+    "scenario_id": 118,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -8635,7 +8750,7 @@
     "voice": "advs_subaru_001ram_010113",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "わ、わかった。俺が悪かった」\nだからそんなおっかない顔しないでくれ",
+    "msg_text": "わ、わかった。俺が悪かった！\nだからそんなおっかない顔しないでくれ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -8658,9 +8773,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 119,
+            "uniq_id": 118,
             "transition_id": 1,
-            "next_scenario_id": 120,
+            "next_scenario_id": 119,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8679,12 +8794,12 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 133.833,
-          "next": 120
+          "next": 119
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 412.333,
-          "next": 120
+          "next": 119
         }
       ],
       "voice_match": {
@@ -8693,17 +8808,24 @@
       },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.939,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "subaru01",
       "card_score": 0.729,
-      "card_motion": "ac_subaru01_act_hohoemu"
+      "card_motion": "ac_subaru01_act_hohoemu",
+      "text_fix": {
+        "old": "わ、わかった。俺が悪かった」\nだからそんなおっかない顔しないでくれ",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {
-    "uniq_id": 100100010120,
-    "scenario_id": 120,
+    "uniq_id": 100100010119,
+    "scenario_id": 119,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -8740,9 +8862,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 120,
+            "uniq_id": 119,
             "transition_id": 1,
-            "next_scenario_id": 121,
+            "next_scenario_id": 120,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8761,12 +8883,12 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 139.167,
-          "next": 121
+          "next": 120
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 419.667,
-          "next": 121
+          "next": 120
         }
       ],
       "voice_match": {
@@ -8775,17 +8897,17 @@
       },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.964,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "ram01",
       "card_score": 0.796,
       "card_motion": "ac_ram01_act_bikkuri"
     }
   },
   {
-    "uniq_id": 100100010121,
-    "scenario_id": 121,
+    "uniq_id": 100100010120,
+    "scenario_id": 120,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -8822,9 +8944,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 121,
+            "uniq_id": 120,
             "transition_id": 1,
-            "next_scenario_id": 122,
+            "next_scenario_id": 121,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8843,12 +8965,12 @@
         {
           "video": "07_E4zK5O4jaoc",
           "t": 142.167,
-          "next": 122
+          "next": 121
         },
         {
           "video": "sb_wSUBxqpD8pI",
           "t": 424.833,
-          "next": 122
+          "next": 121
         }
       ],
       "voice_match": {
@@ -8865,8 +8987,8 @@
     }
   },
   {
-    "uniq_id": 100100010122,
-    "scenario_id": 122,
+    "uniq_id": 100100010121,
+    "scenario_id": 121,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -8903,9 +9025,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 122,
+            "uniq_id": 121,
             "transition_id": 1,
-            "next_scenario_id": 122,
+            "next_scenario_id": 121,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": "FINISH"
@@ -8938,17 +9060,17 @@
       },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.962,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "subaru01",
       "card_score": 0.781,
       "card_motion": "ac_subaru01_act_shinken"
     }
   },
   {
-    "uniq_id": 100100010123,
-    "scenario_id": 123,
+    "uniq_id": 100100010122,
+    "scenario_id": 122,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -8985,9 +9107,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 123,
+            "uniq_id": 122,
             "transition_id": 1,
-            "next_scenario_id": 117,
+            "next_scenario_id": 116,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -9016,8 +9138,8 @@
     }
   },
   {
-    "uniq_id": 100100010124,
-    "scenario_id": 124,
+    "uniq_id": 100100010123,
+    "scenario_id": 123,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
@@ -9031,7 +9153,7 @@
     "voice": "advs_ram_001ram_010103",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "妙な物言いもあったものだわ。\n嘘でも、悪意もなさそうだけれど………\n不愉快だからやめなさい",
+    "msg_text": "妙な物言いもあったものだわ。\n嘘でも、悪意もなさそうだけれど……\n不愉快だからやめなさい",
     "msg_character": "桃色髪の少女",
     "command": [
       "",
@@ -9054,9 +9176,9 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 124,
+            "uniq_id": 123,
             "transition_id": 1,
-            "next_scenario_id": 111,
+            "next_scenario_id": 110,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -9077,12 +9199,19 @@
       },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.973,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "ram01",
       "card_score": 0.692,
-      "card_motion": "ac_ram01_act_punpun"
+      "card_motion": "ac_ram01_act_punpun",
+      "text_fix": {
+        "old": "妙な物言いもあったものだわ。\n嘘でも、悪意もなさそうだけれど………\n不愉快だからやめなさい",
+        "classes": [
+          "del:…"
+        ],
+        "evidence": "B"
+      }
     }
   }
 ]

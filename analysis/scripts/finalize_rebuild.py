@@ -1,7 +1,11 @@
 """Publish a rebuild: back up the OCR run, write clean section files into
 archive/scenario, keep annotated copies, and write a Markdown report.
 
-usage: finalize_rebuild.py <build_dir>
+usage: finalize_rebuild.py <build_dir> [--out <dir>]
+
+With --out the files go to <dir>/scenario and <dir>/rebuild/annotated instead of archive/, and
+the OCR backup and REPORT.md are skipped (a scratch build; check_structure.py <dir>/scenario
+then reads the annotated copies next to it).
 """
 import glob, json, os, re, shutil, sys, time
 
@@ -10,17 +14,27 @@ STAMP = time.strftime('%Y%m%d')
 
 
 def main():
-    build = sys.argv[1]
+    args = sys.argv[1:]
+    out = None
+    if '--out' in args:
+        i = args.index('--out')
+        out = args[i + 1]
+        del args[i:i + 2]
+    build = args[0]
     # 1. back up everything the OCR run produced
-    bk = os.path.join(ROOT, 'backup', f'ocr_run_{STAMP}')
-    os.makedirs(bk, exist_ok=True)
-    for d in ('ocr_raw', 'ocr_units'):
-        shutil.copytree(os.path.join(ROOT, d), os.path.join(bk, d), dirs_exist_ok=True)
-    for f in ('scene_cards.json', 'movie_matches.json', 'movie_subs.json', 'build_report.json', 'voice_report.json',
-              os.path.join('voice', 'asr_ch01.json')):
-        shutil.copy2(os.path.join(ROOT, f), os.path.join(bk, os.path.basename(f)))
+    bk = None
+    if out is None:
+        bk = os.path.join(ROOT, 'backup', f'ocr_run_{STAMP}')
+        os.makedirs(bk, exist_ok=True)
+        for d in ('ocr_raw', 'ocr_units'):
+            shutil.copytree(os.path.join(ROOT, d), os.path.join(bk, d), dirs_exist_ok=True)
+        for f in ('scene_cards.json', 'movie_matches.json', 'movie_subs.json', 'build_report.json', 'voice_report.json',
+                  os.path.join('voice', 'asr_ch01.json')):
+            shutil.copy2(os.path.join(ROOT, f), os.path.join(bk, os.path.basename(f)))
     # 2. annotated copies (with _src provenance) and clean files for the game
-    ann = os.path.join(ROOT, 'rebuild', 'annotated')
+    scen = os.path.join(out, 'scenario') if out else os.path.join(ROOT, 'scenario')
+    ann = os.path.join(out, 'rebuild', 'annotated') if out else os.path.join(ROOT, 'rebuild', 'annotated')
+    os.makedirs(scen, exist_ok=True)
     shutil.copytree(build, ann, dirs_exist_ok=True)
     rebuilt = []
     for p in sorted(glob.glob(os.path.join(build, 'ch*_s*.json'))):
@@ -30,9 +44,10 @@ def main():
             for x in data:
                 x.pop('_src', None)
             rebuilt.append(name)
-        json.dump(data, open(os.path.join(ROOT, 'scenario', name), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
-    write_report(ann, rebuilt)
-    print('published', len(rebuilt), 'sections; backup', bk)
+        json.dump(data, open(os.path.join(scen, name), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+    if out is None:
+        write_report(ann, rebuilt)
+    print('published', len(rebuilt), 'sections to', scen, '; backup', bk)
 
 
 def write_report(ann, rebuilt):

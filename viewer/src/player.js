@@ -17,12 +17,16 @@ const CHOICE_DEFAULT = 3;
 // the 1080-wide SafeFrame, and the released handle rests 576 from the centre (02 10:00.5)
 const SLIDER_W = 1080, SLIDER_H = 140, HANDLE_SELECT = 340, HANDLE_END = 576;
 
-// ADVChoice face for an option's reward: the stat it changes most, up or down
+// ADVChoice.GetSelectIconName (docs/client-spec.md section 4): the stat with the largest |gain_points|
+// (strictly greater, so ties go to the lowest index); up when that value is >= 1, else down, so an all-zero
+// option shows int_down. No gain_points at all: int_up. (Suffix: _02 at rest, as here; _01 while selected,
+// _03 on an IF route are not drawn.)
 const FACE_STATS = ['int', 'courage', 'nori', 'charm'];
 function faceOf(gain) {
-  if (!gain?.some(Boolean)) return null;
-  const i = gain.reduce((b, g, k) => (Math.abs(g) > Math.abs(gain[b]) ? k : b), 0);
-  return `${FACE_STATS[i]}_${gain[i] > 0 ? 'up' : 'down'}`;
+  if (!gain) return 'int_up';
+  let i = 0;
+  for (let k = 1; k < 4; k++) if (Math.abs(gain[k]) > Math.abs(gain[i])) i = k;
+  return `${FACE_STATS[i]}_${gain[i] >= 1 ? 'up' : 'down'}`;
 }
 
 export class Player extends EventTarget {
@@ -415,11 +419,10 @@ export class Player extends EventTarget {
       }
     }
     sides.forEach((side, i) => side?.find('txt_tell')?.text?.set(options[i] || ''));
-    // each option's Subaru face shows its effect on the points (ADVChoice.SetFaceIcon): from
-    // its reward, else as read from the recordings (detect_faces.py confuses courage_up with
-    // int_up: where both exist they agree 21 times in 76)
+    // each option's Subaru face follows its gain_points (ADVChoice.SetFaceIcon); the faces read from the
+    // recordings (faces.json) are not used: they agree with the wiki's points no better than chance
     sides.forEach((side, i) => {
-      const face = faceOf(line.branch_list[i]?.gain_points) || c.faces?.[i];
+      const face = faceOf(line.branch_list[i]?.gain_points);
       const img = side?.find('img_subaru')?.image;
       if (img) img.texture = PIXI.Texture.from(`/ui/ADV_SEL_subaru_${face || 'charm_down'}_02.png`);
     });

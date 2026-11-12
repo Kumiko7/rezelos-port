@@ -5,8 +5,15 @@
   archive/detect/placement.json  (viewer ?detect)  -> viewer/public/live2d/placement.json
   archive/detect/points.json     (detect_points.py) -> _src.points, the bar's values per line
   archive/detect/bgm_music.json  (detect_bgm.py)    -> bg_music where a track starts, stopbgm where it stops
-  archive/detect/faces.json      (detect_faces.py)  -> _src.choice.faces, each option's Subaru face
+  archive/detect/choices_wiki.json (reconcile_choices.py) -> branch gain_points / labels of the options whose wiki value
+                                     the recordings confirm (apply / apply_label), with provenance in _src.wiki_choice
+  (faces.json, detect_faces.py: no longer read. Its readings agree with the wiki's points no better than chance;
+   _src.choice.faces now follows the client's rule from gain_points, see face_from_gain)
   archive/detect/sfx_hits.json   (detect_sfx.py)    -> se where an effect plays, stopse where a loop ends
+  archive/detect/text_fix.json   (verify_text.py + text_fix.py) -> msg_text where the rendered-text check corrected it and
+                                     every edit class has a measured precision of 95% or more (apply: true); the old text,
+                                     the edit classes and the evidence level go to _src.text_fix. Lines whose text is not the
+                                     one the overlay was made against are left alone (stale)
   NAME_FIXES                                       -> speaker labels the OCR misread
 
 Cards: _src.card is the model on screen (null = nobody) and _src.card_motion the
@@ -19,9 +26,13 @@ the data's own motion; a near-certain empty screen needs no margin).
 
 Edits archive/rebuild/annotated in place (old values kept in _src.data_*), then
 rewrites the clean copies in archive/scenario.
-usage: apply_detections.py
+usage: apply_detections.py [--ann <annotated dir>] [--scenario <output dir>] [--detect <overlay dir>]
+
+With --ann and --scenario the annotated copies are read from and updated in <annotated dir> and the clean
+copies go to <output dir>; the viewer's placement.json is left alone (a scratch run). --detect reads the
+overlays (bg.json, cards.json, ...) from another directory than archive/detect.
 """
-import collections, glob, json, os, re, shutil
+import collections, glob, json, os, re, shutil, sys
 
 ARCHIVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive')
 ANN = os.path.join(ARCHIVE, 'rebuild', 'annotated')
@@ -47,8 +58,11 @@ NL = '\n'
 family = lambda cid: re.sub(r'\d+$', '', cid) if re.match(r'(citizen|villager|yubisaki)_', cid) else re.match(r'[a-z]+', cid).group()
 
 
+DETECT = os.path.join(ARCHIVE, 'detect')
+
+
 def load(name):
-    p = os.path.join(ARCHIVE, 'detect', name)
+    p = os.path.join(DETECT, name)
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 
 
@@ -131,28 +145,73 @@ def apply_sfx(lines, sfx):
         if x['se']:
             src['se_heard'] = True
     return len(starts)
-FACE_MARGIN = 0.01          # summed margins a face needs over the next best (one sighting's
-                            # margin is often under 0.01; sightings of one choice mostly agree)
+STAT_NAMES = ['int', 'courage', 'nori', 'charm']
 
 
-def apply_faces(lines, reads):
-    by_id = {x['scenario_id']: x for x in lines}
-    votes = collections.defaultdict(lambda: [collections.Counter(), collections.Counter()])
-    for r in reads:
-        for side, (face, score, margin) in enumerate(r['faces']):
-            votes[r['scenario_id']][side][face] += margin
-    for sid, (left, right) in votes.items():
-        x = by_id.get(sid)
-        c = x and (x.get('_src') or {}).get('choice')
-        if not c:
+def face_from_gain(gain):
+    """ADVChoice.GetSelectIconName (docs/client-spec.md section 4): the stat with the largest |value| (ties to the
+    lowest index); up when that value is >= 1, else down (an all-zero option shows int_down). No gain_points: int_up."""
+    if gain is None:
+        return 'int_up'
+    best = 0
+    for i in range(1, 4):
+        if abs(gain[i]) > abs(gain[best]):
+            best = i
+    return STAT_NAMES[best] + ('_up' if gain[best] >= 1 else '_down')
+
+
+def apply_faces(lines):
+    """_src.choice.faces: each option's face from its gain_points. The detected faces (faces.json) are not used."""
+    for x in lines:
+        c = (x.get('_src') or {}).get('choice')
+        if c and len(x['branch_list']) >= 2:
+            c['faces'] = [face_from_gain(b['gain_points']) for b in x['branch_list'][:2]]
+
+
+def apply_wiki(lines, entries, stats):
+    """archive/detect/choices_wiki.json: options the recordings confirm (apply) get the wiki's gain_points, and
+    (apply_label) its spelling. Not applied where the arrows contradict the wiki (arrows_check absent or
+    attribution_disagrees: ours stays). Provenance goes to _src.wiki_choice[index]."""
+    by_key = {}
+    for x in lines:
+        s = x.get('_src') or {}
+        if s.get('t') is not None:
+            by_key.setdefault((s['video'], round(s['t'], 2)), []).append(x)
+    for e in entries.values():
+        xs = [x for x in by_key.get((e['video'], round(e['t'], 2)), []) if x['scenario_id'] == e['scenario_id']]
+        if not xs:
+            stats['line_not_found'] += 1
             continue
-        got = []
-        for v in (left, right):
-            top = v.most_common(2)
-            lead = top[0][1] - (top[1][1] if len(top) > 1 else 0)
-            got.append(top[0][0] if top and lead >= FACE_MARGIN else None)
-        if any(got):
-            c['faces'] = got
+        x = xs[0]
+        c = x['_src'].get('choice') or {}          # lines without a read choice get no choice record from here
+        for o in e['options']:
+            k = o['index']
+            if k >= len(x['branch_list']):
+                continue
+            b = x['branch_list'][k]
+            ok_arrows = o.get('arrows_check') not in ('absent', 'attribution_disagrees')
+            rec = None
+            if o['apply'] and ok_arrows:
+                if b['gain_points'] not in (o['ours']['gain_points'], o['gain_points']):
+                    stats['stale'] += 1                      # the line changed since the overlay was made
+                    continue
+                rec = {'gain_points': o['gain_points'], 'ours_gain_points': o['ours']['gain_points']}
+                b['gain_points'] = list(o['gain_points'])
+                stats['gain'] += 1
+            elif o['apply'] and not ok_arrows:
+                stats['kept_ours_arrows'] += 1
+            if o['apply_label'] and (b['msg_quote_subject'] or '') in (o['ours']['label'], o['label']):
+                rec = rec or {}
+                rec.update(label=o['label'], ours_label=o['ours']['label'])
+                b['msg_quote_subject'] = o['label']
+                if k < len(c.get('labels', [])):
+                    c['labels'][k] = o['label']
+                stats['label'] += 1
+            if rec:
+                rec.update(source=o['source'], status=o['status'], evidence=o.get('evidence'), magnitude_verified=o.get('magnitude_verified'))
+                x['_src'].setdefault('wiki_choice', {})[str(k)] = rec
+
+
 REWARD_LINES = 4            # lines after a choice the bar's change is looked for in
 MAX_GAIN = 50
 
@@ -193,6 +252,26 @@ def apply_rewards(lines, reads):
                         x['branch_list'][k]['gain_points'] = gain
                         s.setdefault('reward_from', {})[str(k)] = cp['video']
                     break
+
+
+def apply_text(lines, fixes, stats):
+    """archive/detect/text_fix.json: corrected msg_text of the lines marked apply. Keyed by (video, t) of the
+    line's first sighting. A line is changed only while its text is the one the fix was made against
+    ('text'); if it already is the fix ('final') only the provenance is kept, anything else is stale."""
+    for x in lines:
+        src = x.get('_src') or {}
+        if src.get('t') is None or not src.get('video'):
+            continue
+        fx = fixes.get(f"{src['video']}|{src['t']}")
+        if not fx or not fx.get('apply'):
+            continue
+        if x['msg_text'] == fx['text']:
+            x['msg_text'] = fx['final']
+            stats['text_fixed'] += 1
+        elif x['msg_text'] != fx['final']:
+            stats['text_stale'] += 1
+            continue
+        src['text_fix'] = {'old': fx['text'], 'classes': fx['classes'], 'evidence': fx['evidence']}
 
 
 def apply_bgm(lines, music):
@@ -249,11 +328,31 @@ def apply_bgm(lines, music):
 
 
 def main():
+    global ANN, DETECT
+    scenario, scratch = os.path.join(ARCHIVE, 'scenario'), False
+    args = sys.argv[1:]
+    for flag in ('--ann', '--scenario', '--detect'):
+        if flag in args:
+            i = args.index(flag)
+            if flag == '--ann':
+                ANN = args[i + 1]
+            elif flag == '--detect':
+                DETECT = args[i + 1]
+            else:
+                scenario = args[i + 1]
+            scratch = True
+    os.makedirs(scenario, exist_ok=True)
     bg, cards, points, music = load('bg.json'), load('cards.json'), load('points.json'), load('bgm_music.json')
-    faces = load('faces.json')
+    wiki = (json.load(open(os.path.join(DETECT, 'choices_wiki.json'), encoding='utf-8')) if os.path.exists(os.path.join(DETECT, 'choices_wiki.json')) else {'entries': {}})['entries']
+    wiki_by_section = collections.defaultdict(dict)
+    for k, e in wiki.items():
+        wiki_by_section['ch001_s%d.json' % e['section']][k] = e
+    wiki_stats = collections.Counter()
     sfx = load('sfx_hits.json')
+    text_fix = (load('text_fix.json') or {}).get('lines', {})
+    text_stats = collections.Counter()
     speaker_fam = speaker_families(cards)
-    if load('placement.json'):
+    if load('placement.json') and not scratch:
         shutil.copy2(os.path.join(ARCHIVE, 'detect', 'placement.json'), os.path.join(LIVE2D, 'placement.json'))
     for p in sorted(glob.glob(os.path.join(ANN, 'ch*_s*.json'))):
         name = os.path.basename(p)
@@ -368,14 +467,19 @@ def main():
         # an option (straightbet took both). The bar counts up during the following line, so
         # the reward is the first change in the next few lines that recording showed.
         apply_rewards(lines, all_reads)
-        apply_faces(lines, faces.get(name, []))
+        apply_wiki(lines, wiki_by_section.get(name, {}), wiki_stats)
+        apply_faces(lines)
         n_bgm = apply_bgm(lines, music)
         n_se = apply_sfx(lines, sfx)
+        apply_text(lines, text_fix, text_stats)
         json.dump(lines, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
         for x in lines:
             x.pop('_src', None)
-        json.dump(lines, open(os.path.join(ARCHIVE, 'scenario', name), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+        json.dump(lines, open(os.path.join(scenario, name), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
         print(f'{name:24s} bg changed {n_bg:4d}, card fields changed {n_card:4d}, music changes {n_bgm}, effects {n_se}')
+
+    print('wiki overlay:', dict(wiki_stats))
+    print('text overlay:', dict(text_stats))
 
 
 if __name__ == '__main__':

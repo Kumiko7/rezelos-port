@@ -35,6 +35,10 @@ PROLOGUE = (1, 1)                     # ch0 section 1: everything in video 01 be
 SAME = 85                             # two OCR'd lines are "the same line" at this fuzz ratio
 META = ('bg_picture', 'bg_music', 'se', 'character', 'character_image', 'motion', 'talk_chara', 'position')
 CHOICE_NOISE = {'分岐発生', '既読', 'MENU', 'NEXT', 'SKIP', 'AUTO', 'LOG'}
+REPLY_SAME = 90                       # fuzz ratio: two showings with this similar a reply bubble show the same reply
+LABEL_SAME = 80                       # fuzz ratio: two OCR readings of one option button
+MAX_EXTRA = 3                         # lines: the most a false fork's extra branch may have
+EXTRA_LEN = 24                        # characters: ... and each of those lines is short
 RELOAD_BACK = 80                      # lines: how far back a reloaded line may be found in its play
 REPLAY_BACK = 30                      # s: how far before a replayed route's card its choice line may be
 PLACE = re.compile(r'.+・(朝|昼|夕刻|夕方|夜|深夜|早朝)$')
@@ -142,14 +146,52 @@ class Graph:
         return order
 
 
-def same(a, b):
-    if None not in (a.get('scene'), b.get('scene')) and a.get('scene') != b.get('scene'):
+def same(a, b, any_scene=False):
+    if not any_scene and None not in (a.get('scene'), b.get('scene')) and a.get('scene') != b.get('scene'):
         return False                                 # different scenes never share lines, even if worded alike
     if 'movie' in a or 'movie' in b:
         return 'movie' in a and 'movie' in b and a['movie']['clip'] == b['movie']['clip']
     ka, kb = key(a['text']), key(b['text'])
     # long lines tolerate OCR variance between recordings; short ones must agree closely
     return fuzz.ratio(ka, kb) >= (78 if min(len(ka), len(kb)) >= 10 else 92)
+
+
+BUTTON_NOISE = CHOICE_NOISE | {'SWIPE', 'XX', 'スワイプ'}
+
+
+def option_labels(extras):
+    """Strings of a unit's extras that can be option buttons (short, not UI text, not digits or Latin letters)."""
+    return [e for e in extras if e not in BUTTON_NOISE and 2 <= len(e) <= 14 and not re.fullmatch(r'[A-Za-z0-9 ]+', e)]
+
+
+def shows_options(extras, other):
+    """Two showings of a line show the same option buttons: at least two different short strings of
+    one are found (OCR slips allowed) in the other. One unrelated pair of strings does not make a
+    choice: only a choice shows the same two buttons on the same line twice."""
+    a, b = option_labels(extras), option_labels(other)
+    hit = {i for i, x in enumerate(a) if any(fuzz.ratio(x, y) >= LABEL_SAME for y in b)}
+    return len(hit) >= 2
+
+
+def reply_text(extras, labels):
+    """What a showing's extras hold besides the option buttons and UI text: the reply bubble of the option taken."""
+    return ' '.join(e for e in extras if e not in BUTTON_NOISE and not any(fuzz.ratio(e, l) >= LABEL_SAME for l in labels))
+
+
+def reload_of_choice(node, it):
+    """`it` is the choice line `node` showed again (全選択肢 recordings reload a choice to take the
+    other option): the same text, the same option buttons, and a different reply bubble. That
+    the reply differs is what tells a reload from a line the script repeats: Rom's toast
+    (1004) says 「白鯨に」 three times with the same two buttons and nothing else on screen,
+    each time in a new place of a retry loop; merging those makes a cycle. The scene label may
+    differ (the reloaded line is labelled with the scene of the card that follows)."""
+    for c in node.get('extras_copies', []):
+        if shows_options(it.get('extras', []), c):
+            labels = [e for e in option_labels(c) if any(fuzz.ratio(e, f) >= LABEL_SAME for f in option_labels(it.get('extras', [])))]
+            ra, rb = reply_text(it.get('extras', []), labels), reply_text(c, labels)
+            if (ra or rb) and fuzz.ratio(ra, rb) < REPLY_SAME:
+                return True
+    return False
 
 
 def distinctive(it):
@@ -167,7 +209,7 @@ def load_movies():
     return out
 
 
-def merge(section_plays):
+def merge(section_plays, log=None):
     """section_plays: [[items], ...] (each one play through the section, scenes concatenated).
     The longest original play is the backbone; second-source plays only add what it lacks."""
     section_plays = sorted(section_plays, key=lambda p: (p[0]['video'] in SECOND, -len(p)))
@@ -189,12 +231,18 @@ def merge(section_plays):
             back = None
             if hit is None and it['video'] in SECOND:
                 # 全選択肢 recordings reload a choice to show its other options: back to a line this play passed
-                back = next((n for n in reversed(passed[-RELOAD_BACK:]) if same(g.nodes[n], it) and sure(n)), None)
+                back = next((n for n in reversed(passed[-RELOAD_BACK:]) if ((same(g.nodes[n], it) and sure(n)) or (same(g.nodes[n], it, any_scene=True) and reload_of_choice(g.nodes[n], it)))), None)
+                if back is not None and log is not None:
+                    log.append({'video': it['video'], 't': it['start'], 'text': it['text'][:40], 'scene': it.get('scene'),
+                                'node_scene': g.nodes[back].get('scene'), 'node_t': g.nodes[back].get('start'),
+                                'sure': bool(sure(back) and same(g.nodes[back], it)),        # False: the option-button rule
+                                'between': len(passed) - 1 - passed.index(back) if back in passed else None,
+                                'gap': round(it['start'] - (play[idx - 1].get('end', play[idx - 1]['start']) if idx else it['start']), 2)})
                 if back is None and it.get('scene') is not None:
                     # the scene's lines may lie beyond the look-ahead in a many-branched section
                     src = pending[-1] if pending else cur
                     hit = next((n for n in range(len(g.nodes)) if g.nodes[n].get('scene') == it['scene']
-                                and same(g.nodes[n], it) and sure(n) and n not in pending
+                                and same(g.nodes[n], it) and (sure(n) or reload_of_choice(g.nodes[n], it)) and n not in pending
                                 and (src is None or not g.reaches(n, src))), None)
             if hit is not None or back is not None:
                 if hit is not None and pending and hit not in pending:
@@ -219,6 +267,46 @@ def merge(section_plays):
         trail.clear()
         # a play that ends off the backbone leaves its tail as a leaf (FINISH)
     return g
+
+
+def buttons_seen(node):
+    """Did any recording show option buttons (two button-like strings) or the route banner on this line?"""
+    return any('分岐発生' in c or len(option_labels(c)) >= 2 for c in node.get('extras_copies', []))
+
+
+def chain(g, n, limit):
+    """n and the lines that follow it while each has exactly one successor (at most `limit` lines)."""
+    out = [n]
+    while len(out) < limit and len(g.succ[out[-1]]) == 1 and g.succ[out[-1]][0] not in out:
+        out.append(g.succ[out[-1]][0])
+    return out
+
+
+def collapse_false_forks(g, log=None):
+    """Two plays that disagree where one skipped a short line (or the OCR missed it) leave a fork
+    that is not a choice: no recording showed option buttons, and one branch is the other with
+    extra lines in front. Make it the straight sequence: the line is followed by the extra lines,
+    then by what both reach. (A choice needs at least two options, which show as buttons; a
+    reload merged by merge() leaves nothing like this.)"""
+    done = 0
+    for f in range(len(g.nodes)):
+        if len(g.succ[f]) < 2 or buttons_seen(g.nodes[f]):
+            continue
+        merged = True
+        while merged and len(g.succ[f]) >= 2:
+            merged = False
+            for a, b in itertools.permutations(g.succ[f], 2):
+                ch = chain(g, b, MAX_EXTRA + 1)
+                if a in ch[1:] and all(len(key(g.nodes[e].get('text', ''))) <= EXTRA_LEN for e in ch[:ch.index(a)]):
+                    extra = ch[:ch.index(a)]
+                    g.succ[f] = [s for s in g.succ[f] if s != a]
+                    done += 1
+                    if log is not None:
+                        log.append({'line': g.nodes[f].get('text', ''), 'video': g.nodes[f].get('video'), 't': g.nodes[f].get('start'),
+                                    'kept': [g.nodes[e].get('text', '') for e in extra]})
+                    merged = True
+                    break
+    return done
 
 
 def server_index():
@@ -464,8 +552,9 @@ def main():
         for v, scs in sec_plays[sec].items():
             scs.sort(key=lambda s: s[0])
             per_video.append([it for _, _, items in scs for it in items])
-        g = merge(per_video)
+        g = merge(per_video, report.setdefault('reloads', {}).setdefault(sec, []))
         dash = restore_invisible_lines(g, srv)
+        forks = collapse_false_forks(g, report.setdefault('collapsed', {}).setdefault(sec, []))
         res = to_scenario(sec, g, srv, report)
         ch = 0 if sec < 1000 else sec // 1000
         path = os.path.join(out_dir, f'ch{ch:03d}_s{sec}.json')

@@ -203,9 +203,9 @@
       ],
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.991,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "subaru01",
       "card_score": 0.79,
       "card_motion": "ac_subaru01_act_kessin"
@@ -368,7 +368,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "待て待て待て！\n違う！　そうじゃない。\n話を聞いてくれ、フェルト！",
+    "msg_text": "待て待て待て！\n違う！　そうじゃない！\n話を聞いてくれ、フェルト！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -416,12 +416,19 @@
       ],
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.94,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "subaru01",
       "card_score": 0.647,
-      "card_motion": "ac_subaru01_act_bikkuri"
+      "card_motion": "ac_subaru01_act_bikkuri",
+      "text_fix": {
+        "old": "待て待て待て！\n違う！　そうじゃない。\n話を聞いてくれ、フェルト！",
+        "classes": [
+          "。>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -440,7 +447,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "うっせー！　問答無用だ！\nとっとと消えろって言ってんだろ、",
+    "msg_text": "うっせー！　問答無用だ！\nとっとと消えろって言ってんだろ！",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -488,12 +495,19 @@
       ],
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.892,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "felt01",
       "card_score": 0.753,
-      "card_motion": "ac_felt01_act_egao"
+      "card_motion": "ac_felt01_act_egao",
+      "text_fix": {
+        "old": "うっせー！　問答無用だ！\nとっとと消えろって言ってんだろ、",
+        "classes": [
+          "、>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -524,8 +538,8 @@
         "uniq_id": 0,
         "branch_id": 0,
         "gain_points": [
-          0,
-          0,
+          10,
+          10,
           0,
           0
         ],
@@ -551,7 +565,7 @@
           0,
           0,
           20,
-          0
+          -2
         ],
         "quote_voice": "",
         "type": 0,
@@ -608,7 +622,7 @@
           127
         ],
         "faces": [
-          "nori_up",
+          "int_up",
           "nori_up"
         ]
       },
@@ -625,7 +639,45 @@
       },
       "data_bg_music": "",
       "music": "bgm_btl_adv_win01",
-      "data_se": ""
+      "data_se": "",
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            10,
+            10,
+            0,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        },
+        "1": {
+          "gain_points": [
+            0,
+            0,
+            20,
+            -2
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            20,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "bar_change",
+          "magnitude_verified": true
+        }
+      }
     }
   },
   {
@@ -644,7 +696,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "はぁ？　「商談ってなんだよ？\n聞く価値のある話なんだろーな？",
+    "msg_text": "はぁ？　商談ってなんだよ？\n聞く価値のある話なんだろーな？",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -686,12 +738,19 @@
       "server_text": "はあ？商談ってなんだよ？聞く価値のあ",
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.893,
+      "data_motion": "\nAC_felt01_act_tameiki",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_felt01_act_tameiki",
       "card": "felt01",
       "card_score": 0.75,
-      "card_motion": "ac_felt01_act_egao"
+      "card_motion": "ac_felt01_act_egao",
+      "text_fix": {
+        "old": "はぁ？　「商談ってなんだよ？\n聞く価値のある話なんだろーな？",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -802,7 +861,7 @@
           0,
           0,
           6,
-          0
+          -2
         ],
         "quote_voice": "",
         "type": 0,
@@ -823,15 +882,15 @@
         "uniq_id": 0,
         "branch_id": 0,
         "gain_points": [
-          0,
-          0,
-          0,
+          3,
+          1,
+          -2,
           0
         ],
         "quote_voice": "",
         "type": 0,
         "msg_quote": "どっちかっていうと、二度と会わずに\n済ませたいんだ。むしろ関わりたくない",
-        "msg_quote_subject": "種の災害",
+        "msg_quote_subject": "一種の災害",
         "transition_list": [
           {
             "uniq_id": 11,
@@ -870,7 +929,7 @@
       "choice": {
         "labels": [
           "全員の敵",
-          "種の災害"
+          "一種の災害"
         ],
         "taken": 0,
         "replies": [
@@ -883,8 +942,8 @@
           126
         ],
         "faces": [
-          null,
-          "nori_up"
+          "nori_up",
+          "int_up"
         ]
       },
       "points": [
@@ -899,7 +958,47 @@
         "0": "sb_cypygqoABgQ"
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            0,
+            0,
+            6,
+            -2
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            6,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        },
+        "1": {
+          "gain_points": [
+            3,
+            1,
+            -2,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "label": "一種の災害",
+          "ours_label": "種の災害",
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        }
+      }
     }
   },
   {
@@ -966,10 +1065,10 @@
       ],
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.991,
+      "data_character": "subaru01\nfelt01",
+      "data_motion": "\nAC_felt01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_felt01_act_hohoemu",
-      "data_character": "subaru01\nfelt01",
       "card": "felt_beast01",
       "card_score": 0.64,
       "card_motion": "ac_felt_beast01_act_nayamu"
@@ -1074,7 +1173,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "ずいぶん焦ってんな……。\nまあ、いいさ。\nで？　兄ちゃんはいくら出すんだ？",
+    "msg_text": "ずいぶん焦ってんな……。\nまぁ、いいさ。\nで？　兄ちゃんはいくら出すんだ？",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -1088,13 +1187,13 @@
         "gain_points": [
           0,
           0,
-          0,
+          20,
           0
         ],
         "quote_voice": "",
         "type": 0,
         "msg_quote": "俺が出すのは金じゃねぇ。\n聞いて驚け、見てはしゃげ。\nこれが巷で大流行の『ミーティア』だ」",
-        "msg_quote_subject": "インバクトで",
+        "msg_quote_subject": "インパクトで",
         "transition_list": [
           {
             "uniq_id": 14,
@@ -1111,9 +1210,9 @@
         "branch_id": 0,
         "gain_points": [
           0,
+          10,
           0,
-          0,
-          0
+          10
         ],
         "quote_voice": "",
         "type": 0,
@@ -1156,7 +1255,7 @@
       ],
       "choice": {
         "labels": [
-          "インバクトで",
+          "インパクトで",
           "評価額で"
         ],
         "taken": 0,
@@ -1170,15 +1269,62 @@
           125
         ],
         "faces": [
-          "int_up",
-          "charm_up"
+          "nori_up",
+          "courage_up"
         ]
       },
       "data_bg": "adv_bg023a_slum",
       "bg_score": null,
       "data_bg_music": "",
       "music": "bgm_adv_comical02_cd2_09",
-      "data_se": ""
+      "data_se": "",
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            0,
+            0,
+            20,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "label": "インパクトで",
+          "ours_label": "インバクトで",
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        },
+        "1": {
+          "gain_points": [
+            0,
+            10,
+            0,
+            10
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "bar_change",
+          "magnitude_verified": true
+        }
+      },
+      "text_fix": {
+        "old": "ずいぶん焦ってんな……。\nまあ、いいさ。\nで？　兄ちゃんはいくら出すんだ？",
+        "classes": [
+          "あ>ぁ"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {
@@ -1197,7 +1343,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "『ミーティア』あ？\n初めて見るけど、これすげーのかよ？",
+    "msg_text": "『ミーティア』ぁ？\n初めて見るけど、これすげーのかよ？",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -1239,12 +1385,19 @@
       "server_text": "『ミーティア』あ？初めて見るけど、これすげーのかよ",
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.991,
+      "data_motion": "\nAC_felt01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_felt01_act_hohoemu",
       "card": "felt01",
       "card_score": 0.71,
-      "card_motion": "ac_felt01_act_suneru"
+      "card_motion": "ac_felt01_act_suneru",
+      "text_fix": {
+        "old": "『ミーティア』あ？\n初めて見るけど、これすげーのかよ？",
+        "classes": [
+          "あ>ぁ"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1263,7 +1416,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "貧民街の奥にある盗品蔵。\nそこにいるロム爺って偏屈爺さんに\n鑑定してもらうのが公平だせ",
+    "msg_text": "貧民街の奥にある盗品蔵。\nそこにいるロム爺って偏屈爺さんに\n鑑定してもらうのが公平だぜ",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -1321,7 +1474,14 @@
       "data_se": "",
       "card": "felt01",
       "card_score": 0.785,
-      "card_idle": true
+      "card_idle": true,
+      "text_fix": {
+        "old": "貧民街の奥にある盗品蔵。\nそこにいるロム爺って偏屈爺さんに\n鑑定してもらうのが公平だせ",
+        "classes": [
+          "dakuten"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {
@@ -1382,9 +1542,9 @@
       "server_text": null,
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.751,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "subaru01",
       "card_score": 0.708,
       "card_motion": "ac_subaru01_act_punpun"
@@ -1448,9 +1608,9 @@
       "server_text": "なんだ？盗品蔵にいけない理由でもあんのかこ",
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.893,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "felt01",
       "card_score": 0.756,
       "card_motion": "ac_felt01_act_egao"
@@ -1536,7 +1696,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "ぱっ！　そうじゃねぇよ！\n……しょうがねぇな",
+    "msg_text": "ばっ！　そうじゃねぇよ！\n……しょうがねぇな",
     "msg_character": "スバル",
     "command": [
       "",
@@ -1578,12 +1738,19 @@
       "server_text": "ばっ！そうじゃねえよ！しようがねえな",
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.941,
+      "data_motion": "\nAC_subaru01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_unazuku",
       "card": "subaru01",
       "card_score": 0.647,
-      "card_motion": "ac_subaru01_act_bikkuri"
+      "card_motion": "ac_subaru01_act_bikkuri",
+      "text_fix": {
+        "old": "ぱっ！　そうじゃねぇよ！\n……しょうがねぇな",
+        "classes": [
+          "dakuten"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1602,7 +1769,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "よーし、わかった。いこう。\nすぐいこう。パッといこう。\nちゃちゃっといこう」",
+    "msg_text": "よーし、わかった。いこう。\nすぐいこう。パッといこう。\nちゃちゃっといこう！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -1647,7 +1814,14 @@
       "data_bg_music": "",
       "data_se": "",
       "card": "subaru01",
-      "card_score": 0.797
+      "card_score": 0.797,
+      "text_fix": {
+        "old": "よーし、わかった。いこう。\nすぐいこう。パッといこう。\nちゃちゃっといこう」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1821,7 +1995,7 @@
         "gain_points": [
           0,
           0,
-          0,
+          5,
           0
         ],
         "quote_voice": "",
@@ -1846,7 +2020,7 @@
           0,
           0,
           0,
-          0
+          5
         ],
         "quote_voice": "",
         "type": 0,
@@ -1903,14 +2077,52 @@
           124
         ],
         "faces": [
-          null,
+          "nori_up",
           "charm_up"
         ]
       },
       "data_bg": "adv_bg023a_slum",
       "bg_score": null,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            0,
+            0,
+            5,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "bar_change",
+          "magnitude_verified": true
+        },
+        "1": {
+          "gain_points": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        }
+      }
     }
   },
   {
@@ -2042,9 +2254,9 @@
       "server_text": "潔い他力本願だな。しかし、結局、盗品蔵か。",
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.973,
-      "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
+      "data_motion": "\nAC_subaru01_act_hohoemu",
       "card": "subaru01",
       "card_score": 0.701
     }
@@ -2192,9 +2404,9 @@
       },
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.973,
-      "data_motion": "AC_felt01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
+      "data_motion": "AC_felt01_act_unazuku",
       "card": "subaru01",
       "card_score": 0.701
     }
@@ -2400,9 +2612,9 @@
       },
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.992,
-      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
+      "data_motion": "",
       "card": "felt01",
       "card_score": 0.767
     }
@@ -2841,7 +3053,7 @@
     "voice": "advs_felt_001hon_040814",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ちょ、頭撫でんな」\nなんだよ、やめろっつの！",
+    "msg_text": "ちょ、頭撫でんな！\nなんだよ、やめろっつの！",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -2892,7 +3104,14 @@
       "data_se": "",
       "card": "felt01",
       "card_score": 0.688,
-      "card_motion": "ac_felt01_act_bikkuri"
+      "card_motion": "ac_felt01_act_bikkuri",
+      "text_fix": {
+        "old": "ちょ、頭撫でんな」\nなんだよ、やめろっつの！",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -2911,7 +3130,7 @@
     "voice": "advs_subaru_001hon_040815",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "うまくやらなきゃいけねえよな。\n俺にしか、できないことだ……",
+    "msg_text": "うまくやらなきゃいけねぇよな。\n俺にしか、できないことだ……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -2961,7 +3180,14 @@
       "data_se": "",
       "card": "subaru01",
       "card_score": 0.847,
-      "card_idle": true
+      "card_idle": true,
+      "text_fix": {
+        "old": "うまくやらなきゃいけねえよな。\n俺にしか、できないことだ……",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3165,9 +3391,9 @@
       },
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.854,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "felt01",
       "card_score": 0.755,
       "card_motion": "ac_felt01_act_egao"
@@ -3235,9 +3461,9 @@
       },
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.971,
+      "data_motion": "\nAC_subaru01_act_ikaru",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_ikaru",
       "card": "subaru01",
       "card_score": 0.631,
       "card_motion": "ac_subaru01_act_bikkuri"
@@ -3259,7 +3485,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "――フェルトの主張で、結局盗品蔵に足を運\nぶことになったスバルたち。迫る刻限に、焦\nるスバルだが………",
+    "msg_text": "――フェルトの主張で、結局盗品蔵に足を運\nぶことになったスバルたち。迫る刻限に、焦\nるスバルだが……",
     "msg_character": "",
     "command": [
       "",
@@ -3304,7 +3530,14 @@
       "data_bg_music": "",
       "data_se": "",
       "card": null,
-      "card_score": 0.57
+      "card_score": 0.57,
+      "text_fix": {
+        "old": "――フェルトの主張で、結局盗品蔵に足を運\nぶことになったスバルたち。迫る刻限に、焦\nるスバルだが………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3648,7 +3881,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "よっしやあ！\nてなわけで、交渉成立！",
+    "msg_text": "よっしゃあ！\nてなわけで、交渉成立！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -3690,11 +3923,18 @@
       "server_text": "よっしやあ！てなわけで、交渉成立！",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.969,
-      "data_motion": "AC_subaru01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
+      "data_motion": "AC_subaru01_act_unazuku",
       "card": "subaru01",
-      "card_score": 0.888
+      "card_score": 0.888,
+      "text_fix": {
+        "old": "よっしやあ！\nてなわけで、交渉成立！",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3755,9 +3995,9 @@
       "server_text": "じゃ、話は終わりとして、これからみんなで商談成立の祝いに、一杯やりに行こうぜ！",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.972,
-      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
+      "data_motion": "",
       "card": "subaru01",
       "card_score": 0.88
     }
@@ -3791,8 +4031,8 @@
         "branch_id": 0,
         "gain_points": [
           0,
-          0,
-          0,
+          -5,
+          -2,
           0
         ],
         "quote_voice": "",
@@ -3815,8 +4055,8 @@
         "branch_id": 0,
         "gain_points": [
           0,
-          0,
-          0,
+          10,
+          -2,
           0
         ],
         "quote_voice": "",
@@ -3863,25 +4103,63 @@
           "早く手に入れる",
           "早く逃げ出す"
         ],
-        "taken": 1,
+        "taken": 0,
         "replies": [
           "は?早く確実に欲しいからに\n決まってんだろ",
           "ここは危険なんだ。\n早く話をまとめて、移動した方がいい"
         ],
-        "shown": 4.83,
+        "shown": 5.17,
         "next": [
           53,
           123
         ],
         "faces": [
-          null,
-          "nori_up"
+          "courage_down",
+          "courage_up"
         ]
       },
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            0,
+            -5,
+            -2,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        },
+        "1": {
+          "gain_points": [
+            0,
+            10,
+            -2,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        }
+      }
     }
   },
   {
@@ -3942,9 +4220,9 @@
       "server_text": "それも嘘じゃねーだろーよ。けど、兄ちゃんはそれだけに見えねーな",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.974,
+      "data_motion": "\nAC_felt01_act_bikkuri",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_felt01_act_bikkuri",
       "card": "felt01",
       "card_score": 0.727,
       "card_motion": "ac_felt01_act_nayamu"
@@ -3966,7 +4244,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "確かに、何から何まで怪しい若僧じゃが\n誰でも後ろ暗いものの一つや二つ\n持つてて当然ではあるからの",
+    "msg_text": "確かに、何から何まで怪しい若僧じゃが\n誰でも後ろ暗いものの一つや二つ\n持ってて当然ではあるからの",
     "msg_character": "ロム爺",
     "command": [
       "",
@@ -4024,7 +4302,14 @@
       "data_se": "",
       "card": "rom01",
       "card_score": 0.933,
-      "card_idle": true
+      "card_idle": true,
+      "text_fix": {
+        "old": "確かに、何から何まで怪しい若僧じゃが\n誰でも後ろ暗いものの一つや二つ\n持つてて当然ではあるからの",
+        "classes": [
+          "src"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {
@@ -4091,9 +4376,9 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.975,
+      "data_motion": "AC_subaru01_act_hohoemu\n",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "AC_subaru01_act_hohoemu\n",
       "card": "subaru01",
       "card_score": 0.893,
       "card_motion": "ac_subaru01_act_shinken"
@@ -4115,7 +4400,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "つーかさ\nそもそもなんで兄ちゃんが\nこの徽章を欲しがんだよ？",
+    "msg_text": "つーかさ、\nそもそもなんで兄ちゃんが\nこの徽章を欲しがんだよ？",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -4163,13 +4448,20 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "\nAC_felt01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
-      "data_motion": "\nAC_felt01_act_unazuku",
       "card": "felt01",
       "card_score": 0.897,
-      "card_motion": "ac_felt01_act_ikaru"
+      "card_motion": "ac_felt01_act_ikaru",
+      "text_fix": {
+        "old": "つーかさ\nそもそもなんで兄ちゃんが\nこの徽章を欲しがんだよ？",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4225,9 +4517,9 @@
         "branch_id": 0,
         "gain_points": [
           0,
+          10,
           0,
-          0,
-          0
+          -2
         ],
         "quote_voice": "",
         "type": 0,
@@ -4284,8 +4576,8 @@
           122
         ],
         "faces": [
-          "nori_up",
-          null
+          "charm_down",
+          "courage_up"
         ]
       },
       "points": [
@@ -4301,7 +4593,27 @@
       },
       "data_bg_music": "",
       "music": "bgm_adv_battle02_cd2_17",
-      "data_se": ""
+      "data_se": "",
+      "wiki_choice": {
+        "1": {
+          "gain_points": [
+            0,
+            10,
+            0,
+            -2
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        }
+      }
     }
   },
   {
@@ -4368,9 +4680,9 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "\nAC_felt01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_felt01_act_unazuku",
       "card": "felt01",
       "card_score": 0.842,
       "card_motion": "ac_felt01_act_egao"
@@ -4551,7 +4863,7 @@
         "branch_id": 0,
         "gain_points": [
           0,
-          0,
+          -2,
           0,
           0
         ],
@@ -4574,10 +4886,10 @@
         "uniq_id": 0,
         "branch_id": 0,
         "gain_points": [
+          10,
           0,
           0,
-          0,
-          0
+          -2
         ],
         "quote_voice": "",
         "type": 0,
@@ -4634,14 +4946,52 @@
           121
         ],
         "faces": [
-          "nori_up",
-          "nori_up"
+          "courage_down",
+          "int_up"
         ]
       },
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            0,
+            -2,
+            0,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        },
+        "1": {
+          "gain_points": [
+            10,
+            0,
+            0,
+            -2
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        }
+      }
     }
   },
   {
@@ -4660,7 +5010,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "何にビビッてんのか知らねーけど\nそれを決めるのは兄ちゃんじゃねーよ。\nこれ以上、嘘には付き合いきれねーな",
+    "msg_text": "何にビビッてんのか知らねーけど、\nそれを決めるのは兄ちゃんじゃねーよ。\nこれ以上、嘘には付き合いきれねーな",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -4702,12 +5052,19 @@
       "server_text": "何にビビッてんのか知らねーけど、それを決めるのは兄ちゃんじゃねーよ。これ以上、嘘には付",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "\nAC_felt01_act_bikkuri",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_felt01_act_bikkuri",
       "card": "felt01",
       "card_score": 0.888,
-      "card_motion": "ac_felt01_act_ikaru"
+      "card_motion": "ac_felt01_act_ikaru",
+      "text_fix": {
+        "old": "何にビビッてんのか知らねーけど\nそれを決めるのは兄ちゃんじゃねーよ。\nこれ以上、嘘には付き合いきれねーな",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4916,9 +5273,9 @@
       "server_text": "ロム爺までほだされんなよ。アタシは騙されねーよ",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "felt01",
       "card_score": 0.884,
       "card_motion": "ac_felt01_act_ikaru"
@@ -5111,9 +5468,9 @@
       "server_text": null,
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "rom01",
       "card_score": 0.711,
       "card_motion": "ac_rom01_act_nayamu"
@@ -5365,9 +5722,9 @@
       "server_text": "よかった、いてくれて。……今度は逃がさないか",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
-      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
+      "data_motion": "",
       "card": "emilia01",
       "card_score": 0.832
     }
@@ -5430,9 +5787,9 @@
       "server_text": "ど、どうしてあの子がここに？まだ明るい時間なの",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.955,
+      "data_motion": "AC_subaru01_act_nayamu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "AC_subaru01_act_nayamu",
       "card": "subaru01",
       "card_score": 0.736,
       "card_motion": "ac_subaru01_act_odoroku2"
@@ -5454,7 +5811,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ひょっとして、俺がいなけりゃ。\nこんだけ早く辿り着けたってことか？",
+    "msg_text": "ひょっとして、俺がいなけりゃ、\nこんだけ早く辿り着けたってことか？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -5496,12 +5853,19 @@
       "server_text": "ひょっとして、俺がいなけりゃ、こんだけ早く迦り着けたってことかこ",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.961,
+      "data_motion": "AC_subaru01_act_egao",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "AC_subaru01_act_egao",
       "card": "subaru01",
       "card_score": 0.788,
-      "card_motion": "ac_subaru01_act_punpun"
+      "card_motion": "ac_subaru01_act_punpun",
+      "text_fix": {
+        "old": "ひょっとして、俺がいなけりゃ。\nこんだけ早く辿り着けたってことか？",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5535,7 +5899,7 @@
           0,
           0,
           0,
-          0
+          -2
         ],
         "quote_voice": "",
         "type": 0,
@@ -5556,10 +5920,10 @@
         "uniq_id": 0,
         "branch_id": 0,
         "gain_points": [
+          10,
           0,
           0,
-          0,
-          0
+          -2
         ],
         "quote_voice": "",
         "type": 0,
@@ -5616,15 +5980,53 @@
           120
         ],
         "faces": [
-          "nori_up",
-          null
+          "charm_down",
+          "int_up"
         ]
       },
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
       "data_bg_music": "",
       "music": "bgm_adv_fuon02_cd2_14",
-      "data_se": ""
+      "data_se": "",
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            0,
+            0,
+            0,
+            -2
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        },
+        "1": {
+          "gain_points": [
+            10,
+            0,
+            0,
+            -2
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        }
+      }
     }
   },
   {
@@ -5708,7 +6110,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "大体、持ち主に返すとか、\nおかしなこと言いやがるから、\n怪しいとは思ってたんだ」",
+    "msg_text": "大体、持ち主に返すとか、\nおかしなこと言いやがるから、\n怪しいとは思ってたんだ！",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -5762,12 +6164,19 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "felt01",
       "card_score": 0.839,
-      "card_motion": "ac_felt01_act_egao"
+      "card_motion": "ac_felt01_act_egao",
+      "text_fix": {
+        "old": "大体、持ち主に返すとか、\nおかしなこと言いやがるから、\n怪しいとは思ってたんだ」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {
@@ -5799,8 +6208,8 @@
         "branch_id": 0,
         "gain_points": [
           0,
-          0,
-          0,
+          5,
+          5,
           0
         ],
         "quote_voice": "",
@@ -5825,7 +6234,7 @@
           0,
           0,
           0,
-          0
+          10
         ],
         "quote_voice": "",
         "type": 0,
@@ -5880,12 +6289,54 @@
         "next": [
           79,
           119
+        ],
+        "faces": [
+          "courage_up",
+          "charm_up"
         ]
       },
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
       "data_bg_music": "",
       "data_se": "",
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            0,
+            5,
+            5,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        },
+        "1": {
+          "gain_points": [
+            0,
+            0,
+            0,
+            10
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        }
+      },
       "card": "emilia01",
       "card_score": 0.651,
       "card_idle": true
@@ -6225,9 +6676,9 @@
       "server_text": "とにかく、釈然としない",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.974,
-      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
+      "data_motion": "",
       "card": "emilia01",
       "card_score": 0.882
     }
@@ -6248,7 +6699,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "納得いかねーのは\nアタシも一緒だよ！\n兄ちゃんはなんなんだよ！",
+    "msg_text": "納得いかねーのは、\nアタシも一緒だよ！\n兄ちゃんはなんなんだよ！",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -6290,12 +6741,19 @@
       "server_text": "納得いかねーのは、アタシも一緒だよ！兄ちゃんはなんなんだよ！",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "AC_felt01_act_egao",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "AC_felt01_act_egao",
       "card": "felt01",
       "card_score": 0.855,
-      "card_motion": "ac_felt01_act_tameiki02"
+      "card_motion": "ac_felt01_act_tameiki02",
+      "text_fix": {
+        "old": "納得いかねーのは\nアタシも一緒だよ！\n兄ちゃんはなんなんだよ！",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6356,9 +6814,9 @@
       "server_text": "その説明は難しくて……",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.958,
+      "data_motion": "\nAC_subaru01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_unazuku",
       "card": "subaru01",
       "card_score": 0.705,
       "card_motion": "ac_subaru01_act_odoroku2"
@@ -6380,7 +6838,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "――つ！\nパック！　防げ！！",
+    "msg_text": "――っ！\nパック！　防げ！！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -6422,12 +6880,19 @@
       "server_text": null,
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.904,
+      "data_motion": "\nAC_subaru01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_unazuku",
       "card": "subaru01",
       "card_score": 0.749,
-      "card_motion": "ac_subaru01_act_bikkuri"
+      "card_motion": "ac_subaru01_act_bikkuri",
+      "text_fix": {
+        "old": "――つ！\nパック！　防げ！！",
+        "classes": [
+          "つ>っ"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6460,12 +6925,12 @@
         "gain_points": [
           0,
           0,
-          0,
-          0
+          2,
+          10
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "ナイス、パック\nまだら時前、勤務時間内で助かった。\nあんがとよ",
+        "msg_quote": "ナイス、パック。\nまだら時前、勤務時間内で助かった。\nあんがとよ",
         "msg_quote_subject": "防御について",
         "transition_list": [
           {
@@ -6483,14 +6948,14 @@
         "branch_id": 0,
         "gain_points": [
           0,
+          2,
           0,
-          0,
-          0
+          10
         ],
         "quote_voice": "",
         "type": 0,
         "msg_quote": "まさか、いきなり奇襲でくるとはな!\nしかも想定よりずっと早い!",
-        "msg_quote_subject": "攻璧について",
+        "msg_quote_subject": "攻撃について",
         "transition_list": [
           {
             "uniq_id": 87,
@@ -6529,27 +6994,65 @@
       "choice": {
         "labels": [
           "防御について",
-          "攻璧について"
+          "攻撃について"
         ],
-        "taken": 1,
+        "taken": 0,
         "replies": [
-          "ナイス、パック\nまだら時前、勤務時間内で助かった。\nあんがとよ",
+          "ナイス、パック。\nまだら時前、勤務時間内で助かった。\nあんがとよ",
           "まさか、いきなり奇襲でくるとはな!\nしかも想定よりずっと早い!"
         ],
-        "shown": 5.67,
+        "shown": 6.17,
         "next": [
           88,
           118
         ],
         "faces": [
-          null,
-          "nori_up"
+          "charm_up",
+          "charm_up"
         ]
       },
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            0,
+            0,
+            2,
+            10
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        },
+        "1": {
+          "gain_points": [
+            0,
+            2,
+            0,
+            10
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        }
+      }
     }
   },
   {
@@ -6610,9 +7113,9 @@
       "server_text": "どういたしまして。ボクも娘が守れてよかったよ",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.972,
+      "data_motion": "\nAC_pack01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_pack01_act_hohoemu",
       "card": "pack01",
       "card_score": 0.659,
       "card_motion": "ac_pack01_act_nayamu"
@@ -6688,9 +7191,9 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.943,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "elsa01",
       "card_score": 0.749,
       "card_motion": "ac_elsa01_act_ikaru"
@@ -6754,9 +7257,9 @@
       "server_text": "おい！どーいうことだよ！？なんていきなり斬りかかってき",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.971,
+      "data_motion": "\nAC_felt01_act_bikkuri",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_felt01_act_bikkuri",
       "card": "felt01",
       "card_score": 0.812,
       "card_motion": "ac_felt01_act_odoroku"
@@ -6854,9 +7357,9 @@
         "uniq_id": 0,
         "branch_id": 0,
         "gain_points": [
+          2,
           0,
-          0,
-          0,
+          2,
           0
         ],
         "quote_voice": "",
@@ -6881,7 +7384,7 @@
           0,
           0,
           0,
-          0
+          3
         ],
         "quote_voice": "",
         "type": 0,
@@ -6938,14 +7441,52 @@
           117
         ],
         "faces": [
-          "nori_up",
-          null
+          "int_up",
+          "charm_up"
         ]
       },
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            2,
+            0,
+            2,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        },
+        "1": {
+          "gain_points": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        }
+      }
     }
   },
   {
@@ -7006,10 +7547,10 @@
       "server_text": null,
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.944,
+      "data_motion": "",
       "data_bg_music": "",
       "music": "bgm_adv_kinpaku02_cd2_18",
       "data_se": "",
-      "data_motion": "",
       "card": "elsa01",
       "card_score": 0.777,
       "card_motion": "ac_elsa01_act_ikaru"
@@ -7122,9 +7663,9 @@
         "branch_id": 0,
         "gain_points": [
           0,
+          2,
           0,
-          0,
-          0
+          2
         ],
         "quote_voice": "",
         "type": 0,
@@ -7145,8 +7686,8 @@
         "uniq_id": 0,
         "branch_id": 0,
         "gain_points": [
-          0,
-          0,
+          -2,
+          -2,
           0,
           0
         ],
@@ -7194,25 +7735,63 @@
           "部外者じゃない",
           "部外者でいたい"
         ],
-        "taken": 1,
+        "taken": 0,
         "replies": [
           "お前にとっちゃ部外者でも、\n俺にとっちゃとっくに、\nそうじゃねぇんだよ」",
           "俺も、できるなら\n部外者のままでいたかったよ……"
         ],
-        "shown": 4.83,
+        "shown": 5.5,
         "next": [
           96,
           98
         ],
         "faces": [
-          "nori_up",
-          "charm_up"
+          "courage_up",
+          "int_down"
         ]
       },
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            0,
+            2,
+            0,
+            2
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        },
+        "1": {
+          "gain_points": [
+            -2,
+            -2,
+            0,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/186473",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        }
+      }
     }
   },
   {
@@ -7338,9 +7917,9 @@
       "server_text": null,
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.973,
+      "data_motion": "\nAC_elsa01_act_bikkuri",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_elsa01_act_bikkuri",
       "card": "felt01",
       "card_score": 0.774,
       "card_motion": "ac_felt01_act_odoroku"
@@ -7533,9 +8112,9 @@
       "server_text": "あなたは仕事を全うできなかった。口ばかり達者なだけでお粗末な仕事こ",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.944,
+      "data_motion": "\nAC_elsa01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_elsa01_act_unazuku",
       "card": "elsa01",
       "card_score": 0.776,
       "card_motion": "ac_elsa01_act_ikaru"
@@ -7663,9 +8242,9 @@
       "server_text": null,
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.975,
-      "data_motion": "\nAC_elsa01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
+      "data_motion": "\nAC_elsa01_act_unazuku",
       "card": "felt01",
       "card_score": 0.862
     }
@@ -7887,7 +8466,7 @@
     "voice": "advs_subaru_001hon_041104",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "予定狂ったからちゃぶ台ひっくり返して\n全部オジャンって、ガキかてめえは！",
+    "msg_text": "予定狂ったからちゃぶ台ひっくり返して\n全部オジャンって、ガキかてめぇは！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -7938,7 +8517,14 @@
       "data_se": "",
       "card": "subaru01",
       "card_score": 0.883,
-      "card_motion": "ac_subaru01_act_kangaeru"
+      "card_motion": "ac_subaru01_act_kangaeru",
+      "text_fix": {
+        "old": "予定狂ったからちゃぶ台ひっくり返して\n全部オジャンって、ガキかてめえは！",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -7957,7 +8543,7 @@
     "voice": "advs_subaru_001hon_041105",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "命を大事にしろ！\n腹切られるとどんだけ痛いか。\n知ってんのか！　俺は知ってます！",
+    "msg_text": "命を大事にしろ！\n腹切られるとどんだけ痛いか、\n知ってんのか！　俺は知ってます！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -8001,14 +8587,21 @@
         "asr": "命を大事にしろ腹切られるとどんだけ痛いか知ってんのが俺は知ってます",
         "how": "heard"
       },
-      "data_bg_music": "",
-      "data_se": "",
-      "data_motion": "",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.976,
+      "data_motion": "",
+      "data_bg_music": "",
+      "data_se": "",
       "card": "subaru01",
       "card_score": 0.629,
-      "card_motion": "ac_subaru01_act_kangaeru"
+      "card_motion": "ac_subaru01_act_kangaeru",
+      "text_fix": {
+        "old": "命を大事にしろ！\n腹切られるとどんだけ痛いか。\n知ってんのか！　俺は知ってます！",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8071,10 +8664,10 @@
         "asr": "何を言ってるの、あなた。",
         "how": "heard"
       },
-      "data_bg_music": "",
-      "data_se": "",
       "data_bg": "adv_bg027a_stealshop",
-      "bg_score": 0.948
+      "bg_score": 0.948,
+      "data_bg_music": "",
+      "data_se": ""
     }
   },
   {
@@ -8674,9 +9267,9 @@
       "server_text": "あなたにとっては、不本意のようだけど、やっぱりまた会えたわね",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.943,
+      "data_motion": "\nAC_elsa01_act_egao",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_elsa01_act_egao",
       "card": "elsa01",
       "card_score": 0.776,
       "card_motion": "ac_elsa01_act_ikaru"
@@ -8827,7 +9420,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "どーだか！\n正々堂々ってんなら。\n依頼主と競り合うのが筋ってもんだろ？",
+    "msg_text": "どーだか！\n正々堂々ってんなら、\n依頼主と競り合うのが筋ってもんだろ？",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -8869,12 +9462,19 @@
       "server_text": "どーだか！正々堂々ってんなら、依頼主と競り合う",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "\nAC_felt01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_felt01_act_unazuku",
       "card": "felt01",
       "card_score": 0.644,
-      "card_motion": "ac_felt01_act_ikaru"
+      "card_motion": "ac_felt01_act_ikaru",
+      "text_fix": {
+        "old": "どーだか！\n正々堂々ってんなら。\n依頼主と競り合うのが筋ってもんだろ？",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8935,9 +9535,9 @@
       "server_text": "なんで兄ちゃんがそれ知ってんだよ？兄ちゃんが関係者なら、ますます徽章の本当の値打ちは怪しくなるな",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "\nAC_felt01_act_egao",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_felt01_act_egao",
       "card": "felt01",
       "card_score": 0.642,
       "card_motion": "ac_felt01_act_ikaru"
@@ -9001,9 +9601,9 @@
       "server_text": "は？持ち主に返す？つくならもっとマシな嘘をつけよ。は",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "\nAC_felt01_act_bikkuri",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_felt01_act_bikkuri",
       "card": "felt01",
       "card_score": 0.631,
       "card_motion": "ac_felt01_act_ikaru"
@@ -9073,9 +9673,9 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "\nAC_felt01_act_tameiki",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_felt01_act_tameiki",
       "card": "felt01",
       "card_score": 0.631,
       "card_motion": "ac_felt01_act_ikaru"
@@ -9097,7 +9697,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "うんな奴らと一緒にすんなし",
+    "msg_text": "あんな奴らと一緒にすんな",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -9144,7 +9744,14 @@
       "data_se": "",
       "card": "felt01",
       "card_score": 0.768,
-      "card_motion": "ac_felt01_act_punpun"
+      "card_motion": "ac_felt01_act_punpun",
+      "text_fix": {
+        "old": "うんな奴らと一緒にすんなし",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -9205,9 +9812,9 @@
       "server_text": null,
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.991,
+      "data_motion": "AC_felt01_act_egao",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "AC_felt01_act_egao",
       "card": "felt01",
       "card_score": 0.709,
       "card_motion": "ac_felt01_act_suneru"
@@ -9271,10 +9878,10 @@
       "server_text": null,
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.991,
+      "data_character": "felt01",
+      "data_motion": "AC_felt01_act_egao",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "AC_felt01_act_egao",
-      "data_character": "felt01",
       "card": "felt_beast01",
       "card_score": 0.642,
       "card_motion": "ac_felt_beast01_act_nayamu"
@@ -9296,7 +9903,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "おい\nなんで兄ちゃんが徽章のこと知ってんだよ",
+    "msg_text": "おい、\nなんで兄ちゃんが徽章のこと知ってんだよ",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -9348,7 +9955,14 @@
       "data_se": "",
       "card": "felt01",
       "card_score": 0.758,
-      "card_motion": "ac_felt01_act_egao"
+      "card_motion": "ac_felt01_act_egao",
+      "text_fix": {
+        "old": "おい\nなんで兄ちゃんが徽章のこと知ってんだよ",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   }
 ]

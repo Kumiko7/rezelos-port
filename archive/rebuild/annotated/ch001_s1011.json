@@ -206,9 +206,9 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "felt01",
       "card_score": 0.898,
       "card_motion": "ac_felt01_act_ikaru"
@@ -230,7 +230,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "だから言ってるだろ？\nきっともう相手はこねえって。\n諦めて、俺と商談しようぜ",
+    "msg_text": "だから言ってるだろ？\nきっともう相手はこねぇって。\n諦めて、俺と商談しようぜ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -278,12 +278,19 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.951,
+      "data_motion": "\nAC_subaru01_act_bikkuri",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_bikkuri",
       "card": "subaru01",
       "card_score": 0.839,
-      "card_motion": "ac_subaru01_act_nayamu"
+      "card_motion": "ac_subaru01_act_nayamu",
+      "text_fix": {
+        "old": "だから言ってるだろ？\nきっともう相手はこねえって。\n諦めて、俺と商談しようぜ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -421,9 +428,9 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.975,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "felt01",
       "card_score": 0.733,
       "card_motion": "ac_felt01_act_nayamu"
@@ -634,9 +641,9 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.959,
+      "data_motion": "\nAC_subaru01_act_ikaru",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_subaru01_act_ikaru",
       "card": "subaru01",
       "card_score": 0.736,
       "card_motion": "ac_subaru01_act_odoroku2"
@@ -658,7 +665,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "この小僧の言い分にも一理あるじゃろ。\nこれだけ待たせるような相手じや。\n果たす義理ももうあるまいて",
+    "msg_text": "この小僧の言い分にも一理あるじゃろ。\nこれだけ待たせるような相手じゃ。\n果たす義理ももうあるまいて",
     "msg_character": "ロム爺",
     "command": [
       "",
@@ -710,7 +717,14 @@
       "data_se": "",
       "card": "rom01",
       "card_score": 0.88,
-      "card_idle": true
+      "card_idle": true,
+      "text_fix": {
+        "old": "この小僧の言い分にも一理あるじゃろ。\nこれだけ待たせるような相手じや。\n果たす義理ももうあるまいて",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -849,9 +863,9 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.973,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "felt01",
       "card_score": 0.727,
       "card_motion": "ac_felt01_act_nayamu"
@@ -993,9 +1007,9 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "felt01",
       "card_score": 0.729,
       "card_motion": "ac_felt01_act_uru"
@@ -1136,9 +1150,9 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.972,
-      "data_motion": "\nAC_subaru01_act_bikkuri",
       "data_bg_music": "",
       "data_se": "",
+      "data_motion": "\nAC_subaru01_act_bikkuri",
       "card": "subaru01",
       "card_score": 0.871
     }
@@ -1682,7 +1696,7 @@
           {
             "uniq_id": 24,
             "transition_id": 1,
-            "next_scenario_id": 89,
+            "next_scenario_id": 25,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -1706,7 +1720,7 @@
           {
             "uniq_id": 24,
             "transition_id": 1,
-            "next_scenario_id": 25,
+            "next_scenario_id": 89,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -1749,8 +1763,12 @@
         ],
         "shown": 9.83,
         "next": [
-          89,
-          25
+          25,
+          89
+        ],
+        "faces": [
+          "int_down",
+          "int_down"
         ]
       },
       "voice_match": {
@@ -1788,7 +1806,7 @@
     "voice": "advs_emilia_001ott_010204",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "そんなこと言って。\n油断させようとしてもダメよ！",
+    "msg_text": "そんなこと言って、\n油断させようとしてもダメよ！",
     "msg_character": "銀髪の少女",
     "command": [
       "",
@@ -1832,12 +1850,19 @@
         "asr": "そんなこと言って油断させようとしてもダメよ",
         "how": "heard"
       },
-      "data_bg_music": "",
-      "data_se": "",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.975,
+      "data_bg_music": "",
+      "data_se": "",
       "card": "emilia01",
-      "card_score": 0.703
+      "card_score": 0.703,
+      "text_fix": {
+        "old": "そんなこと言って。\n油断させようとしてもダメよ！",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1920,9 +1945,9 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "\nAC_felt01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_felt01_act_unazuku",
       "card": "felt01",
       "card_score": 0.837,
       "card_motion": "ac_felt01_act_egao"
@@ -2018,7 +2043,7 @@
     "voice": "advs_rom_001ott_010208",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "お前さんの家でもないんじやがのぅ",
+    "msg_text": "お前さんの家でもないんじゃがのぅ",
     "msg_character": "ロム爺",
     "command": [
       "",
@@ -2070,12 +2095,19 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "rom01",
       "card_score": 0.777,
-      "card_motion": "ac_rom01_act_nayamu"
+      "card_motion": "ac_rom01_act_nayamu",
+      "text_fix": {
+        "old": "お前さんの家でもないんじやがのぅ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -2146,9 +2178,9 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.973,
-      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
+      "data_motion": "",
       "card": "emilia01",
       "card_score": 0.884
     }
@@ -2254,15 +2286,19 @@
           "穏やかにいこう",
           "徽章を返そう"
         ],
-        "taken": 1,
+        "taken": 0,
         "replies": [
           "おいフェルト\n頼むから話をややこしくしないでくれ",
           "もう話はついただろ、フェルト。\nあの子に徽章を返してやってくれよ"
         ],
-        "shown": 7.17,
+        "shown": 8.5,
         "next": [
           31,
           88
+        ],
+        "faces": [
+          "int_down",
+          "int_down"
         ]
       },
       "voice_match": {
@@ -2299,7 +2335,7 @@
     "voice": "advs_felt_001ott_010213",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "こっちはいきなり殴り込まれてんだ」\nこれが騒がねーでいられっかよ！",
+    "msg_text": "こっちはいきなり殴り込まれてんだ！\nこれが騒がねーでいられっかよ！",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -2345,12 +2381,19 @@
       },
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.973,
+      "data_motion": "\nAC_felt01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_felt01_act_unazuku",
       "card": "felt01",
       "card_score": 0.811,
-      "card_motion": "ac_felt01_act_suneru"
+      "card_motion": "ac_felt01_act_suneru",
+      "text_fix": {
+        "old": "こっちはいきなり殴り込まれてんだ」\nこれが騒がねーでいられっかよ！",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -2427,9 +2470,9 @@
       },
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.972,
-      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
+      "data_motion": "",
       "card": "emilia01",
       "card_score": 0.883
     }
@@ -2450,7 +2493,7 @@
     "voice": "advs_subaru_001ott_010216",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "お願いだから、話を聞いてくれ。",
+    "msg_text": "お願いだから、話を聞いてくれ！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -2499,7 +2542,14 @@
       "data_bg_music": "",
       "data_se": "",
       "card": "subaru01",
-      "card_score": 0.896
+      "card_score": 0.896,
+      "text_fix": {
+        "old": "お願いだから、話を聞いてくれ。",
+        "classes": [
+          "。>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -2518,7 +2568,7 @@
     "voice": "advs_emilia_001ott_010217",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "いいえ\n泥棒と話すことなんてもうありません！",
+    "msg_text": "いいえ、\n泥棒と話すことなんてもうありません！",
     "msg_character": "銀髪の少女",
     "command": [
       "",
@@ -2567,7 +2617,14 @@
       "data_bg_music": "",
       "data_se": "",
       "card": "emilia01",
-      "card_score": 0.743
+      "card_score": 0.743,
+      "text_fix": {
+        "old": "いいえ\n泥棒と話すことなんてもうありません！",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -2630,11 +2687,11 @@
         "asr": "その構えは……ちょ、ちょっと落ち着いて!",
         "how": "heard"
       },
-      "data_bg_music": "",
-      "data_se": "",
-      "data_motion": "",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.954,
+      "data_motion": "",
+      "data_bg_music": "",
+      "data_se": "",
       "card": "subaru01",
       "card_score": 0.643,
       "card_motion": "ac_subaru01_act_syosou"
@@ -2724,7 +2781,7 @@
     "voice": "advs_pack_001ott_010220",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "ちょっと眠いけど、まだ大丈夫。\nじゃあ、ちゃちゃっとやっちゃおうか~",
+    "msg_text": "ちょっと眠いけど、まだ大丈夫。\nじゃあ、ちゃちゃっとやっちゃおうか〜",
     "msg_character": "パック",
     "command": [
       "",
@@ -2770,12 +2827,19 @@
       },
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "\nAC_pack01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_pack01_act_hohoemu",
       "card": "pack01",
       "card_score": 0.673,
-      "card_motion": "ac_pack01_act_tameiki"
+      "card_motion": "ac_pack01_act_tameiki",
+      "text_fix": {
+        "old": "ちょっと眠いけど、まだ大丈夫。\nじゃあ、ちゃちゃっとやっちゃおうか~",
+        "classes": [
+          "~>〜"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -2840,9 +2904,9 @@
       },
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.897,
+      "data_motion": "\nAC_pack01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_pack01_act_hohoemu",
       "card": "subaru01",
       "card_score": 0.665,
       "card_motion": "ac_subaru01_act_bikkuri"
@@ -2996,7 +3060,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "あああああああ！！",
+    "msg_text": "わああああああ！！",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -3036,10 +3100,17 @@
       "scene": 2,
       "server_match": 88.9,
       "server_text": "あああああああ！！",
+      "data_bg": "adv_bg027a_stealshop",
+      "bg_score": null,
       "data_bg_music": "",
       "data_se": "",
-      "data_bg": "adv_bg027a_stealshop",
-      "bg_score": null
+      "text_fix": {
+        "old": "あああああああ！！",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3361,9 +3432,9 @@
       "server_text": "あの娘、まさか精霊使いじゃったとまったく、ひどい目に",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
-      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
+      "data_motion": "",
       "card": "rom01",
       "card_score": 0.774
     }
@@ -3384,7 +3455,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "いてーし、ひでーし\n冗談じゃね一つつの！\nとんだ災難だぜ……いててて……",
+    "msg_text": "いてーし、ひでーし、\n冗談じゃねーっつの！\nとんだ災難だぜ……いててて……",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -3480,14 +3551,21 @@
           87
         ],
         "faces": [
-          "int_up",
-          "int_up"
+          "int_down",
+          "int_down"
         ]
       },
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "いてーし、ひでーし\n冗談じゃね一つつの！\nとんだ災難だぜ……いててて……",
+        "classes": [
+          "src"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {
@@ -3571,7 +3649,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "ま、待てよ！\nあの子がこんなに早くここにくるなんて\n俺にも想定外だったんだ」",
+    "msg_text": "ま、待てよ！\nあの子がこんなに早くここにくるなんて\n俺にも想定外だったんだ！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -3625,12 +3703,19 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.957,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "subaru01",
       "card_score": 0.738,
-      "card_motion": "ac_subaru01_act_hohoemu"
+      "card_motion": "ac_subaru01_act_hohoemu",
+      "text_fix": {
+        "old": "ま、待てよ！\nあの子がこんなに早くここにくるなんて\n俺にも想定外だったんだ」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {
@@ -3743,6 +3828,10 @@
         "next": [
           51,
           86
+        ],
+        "faces": [
+          "int_down",
+          "int_down"
         ]
       },
       "data_bg": "adv_bg027a_stealshop",
@@ -3809,9 +3898,9 @@
       "server_text": "なんじゃ、暗い顔なぞしおって。泣きたいのはこ",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "",
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
-      "data_motion": "",
       "card": "rom01",
       "card_score": 0.776,
       "card_motion": "ac_rom01_act_nayamu"
@@ -3833,7 +3922,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "いずれにせよ。\nあの徽章は厄介な代物だったらしい。\n儲け話は諦めた方がいいじゃろうな",
+    "msg_text": "いずれにせよ、\nあの徽章は厄介な代物だったらしい。\n儲け話は諦めた方がいいじゃろうな",
     "msg_character": "ロム爺",
     "command": [
       "",
@@ -3887,12 +3976,19 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "rom01",
       "card_score": 0.76,
-      "card_motion": "ac_rom01_act_unazuku"
+      "card_motion": "ac_rom01_act_unazuku",
+      "text_fix": {
+        "old": "いずれにせよ。\nあの徽章は厄介な代物だったらしい。\n儲け話は諦めた方がいいじゃろうな",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {
@@ -3953,9 +4049,9 @@
       "server_text": "みてーだな。クソ、やられたぜ",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.968,
+      "data_motion": "AC_felt01_act_ikaru\n",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "AC_felt01_act_ikaru\n",
       "card": "felt01",
       "card_score": 0.8,
       "card_motion": "ac_felt01_act_punpun"
@@ -4203,8 +4299,8 @@
           85
         ],
         "faces": [
-          "int_up",
-          "int_up"
+          "int_down",
+          "int_down"
         ]
       },
       "data_bg": "adv_bg027a_stealshop",
@@ -4229,7 +4325,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "こいつもいらねーよ！\nまたどんな厄介事が舞い込んでくるか\nわかりゃしねーんだからな」",
+    "msg_text": "こいつもいらねーよ！\nまたどんな厄介事が舞い込んでくるか\nわかりゃしねーんだからな！",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -4271,12 +4367,19 @@
       "server_text": "こいつもいらねーよ！またどんな厄介事が舞い込んでくるかわかりゃしねーんだ",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.721,
+      "data_motion": "AC_felt01_act_unazuku\n",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "AC_felt01_act_unazuku\n",
       "card": "felt01",
       "card_score": 0.69,
-      "card_motion": "ac_felt01_act_nayamu"
+      "card_motion": "ac_felt01_act_nayamu",
+      "text_fix": {
+        "old": "こいつもいらねーよ！\nまたどんな厄介事が舞い込んでくるか\nわかりゃしねーんだからな」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4349,9 +4452,9 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.958,
+      "data_motion": "AC_felt01_act_unazuku\n",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "AC_felt01_act_unazuku\n",
       "card": "subaru01",
       "card_score": 0.737,
       "card_motion": "ac_subaru01_act_odoroku2"
@@ -4438,7 +4541,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "どこがこの程度だ。\n散々じゃねーかよ！",
+    "msg_text": "どこがこの程度だ！\n散々じゃねーかよ！",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -4480,12 +4583,19 @@
       "server_text": "どこがこの程度だ！散々じゃねーかよ！",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.967,
+      "data_motion": "AC_felt01_act_hohoemu\n",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "AC_felt01_act_hohoemu\n",
       "card": "felt01",
       "card_score": 0.827,
-      "card_motion": "ac_felt01_act_punpun"
+      "card_motion": "ac_felt01_act_punpun",
+      "text_fix": {
+        "old": "どこがこの程度だ。\n散々じゃねーかよ！",
+        "classes": [
+          "。>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4612,9 +4722,9 @@
       "server_text": "本当なら店の弁償をさせたいとこじ催もフェルトと同意見じゃ",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "rom01",
       "card_score": 0.691,
       "card_motion": "ac_rom01_act_ikaru"
@@ -4678,9 +4788,9 @@
       "server_text": "ぐ……なんて恩知らずな……！俺はお前らの命の恩人でもあるのに",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.96,
+      "data_motion": "AC_subaru01_act_odoroku",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "AC_subaru01_act_odoroku",
       "card": "subaru01",
       "card_score": 0.787,
       "card_motion": "ac_subaru01_act_punpun"
@@ -4876,9 +4986,9 @@
       "server_text": "それがわかってんなら、早くこっから出ていけ",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "felt01",
       "card_score": 0.618,
       "card_motion": "ac_felt01_act_nayamu"
@@ -4900,7 +5010,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ちっくしよー！！",
+    "msg_text": "ちっくしょー！！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -4947,7 +5057,14 @@
       "data_se": "",
       "card": "subaru01",
       "card_score": 0.837,
-      "card_motion": "ac_subaru01_act_kessin"
+      "card_motion": "ac_subaru01_act_kessin",
+      "text_fix": {
+        "old": "ちっくしよー！！",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4966,7 +5083,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "――一貧民街・夜",
+    "msg_text": "――貧民街・夜",
     "msg_character": "",
     "command": [
       "",
@@ -5011,7 +5128,14 @@
       "data_bg_music": "",
       "data_se": "",
       "card": null,
-      "card_score": 0.846
+      "card_score": 0.846,
+      "text_fix": {
+        "old": "――一貧民街・夜",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5200,9 +5324,9 @@
       "server_text": "――体、俺はどこで何を間違えちまっ",
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.993,
+      "data_motion": "AC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "AC_subaru01_act_hohoemu",
       "card": "subaru01",
       "card_score": 0.631,
       "card_motion": "ac_subaru01_act_oioi"
@@ -5266,9 +5390,9 @@
       "server_text": "このあと、俺は何すりゃいいんだよ。目的らしこ",
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.991,
+      "data_motion": "AC_subaru01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "AC_subaru01_act_unazuku",
       "card": "subaru01",
       "card_score": 0.674,
       "card_motion": "ac_subaru01_act_nayamu"
@@ -5356,7 +5480,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "あるじゃねえか、まともな装備「",
+    "msg_text": "あるじゃねぇか、まともな装備！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -5398,12 +5522,19 @@
       "server_text": "あるじゃねえか、まともな装備！",
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.795,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "subaru01",
       "card_score": 0.6,
-      "card_motion": "ac_subaru01_act_odoroku2"
+      "card_motion": "ac_subaru01_act_odoroku2",
+      "text_fix": {
+        "old": "あるじゃねえか、まともな装備「",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5488,7 +5619,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "いや、ダメだ\nそれじゃ、当面はよくてもいずれは\n野垂れ死んじまう………",
+    "msg_text": "いや、ダメだ。\nそれじゃ、当面はよくてもいずれは\n野垂れ死んじまう……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -5535,7 +5666,15 @@
       "data_se": "",
       "card": "subaru01",
       "card_score": 0.619,
-      "card_motion": "ac_subaru01_act_unazuku"
+      "card_motion": "ac_subaru01_act_unazuku",
+      "text_fix": {
+        "old": "いや、ダメだ\nそれじゃ、当面はよくてもいずれは\n野垂れ死んじまう………",
+        "classes": [
+          "del:…@end",
+          "ins:。"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5684,7 +5823,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "つっても、こっちの世界の言葉の読み書きも\nできねえからな。雇ってもらえるかどうかは\nかなり難易度が高い………",
+    "msg_text": "つっても、こっちの世界の言葉の読み書きも\nできねぇからな。雇ってもらえるかどうかは\nかなり難易度が高い……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -5726,12 +5865,19 @@
       "server_text": "つっても、こっちの世界の言葉の読み書きもできねえからな。雇ってもらえるかどうかはかなり難易度が高い",
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.991,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "subaru01",
       "card_score": 0.67,
-      "card_motion": "ac_subaru01_act_nayamu"
+      "card_motion": "ac_subaru01_act_nayamu",
+      "text_fix": {
+        "old": "つっても、こっちの世界の言葉の読み書きも\nできねえからな。雇ってもらえるかどうかは\nかなり難易度が高い………",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5923,9 +6069,9 @@
       "server_text": "俺の知識にあって、実現は可能で、かつこの世界の人たちにも受け入れられそうなものか……",
       "data_bg": "adv_bg023a_slum",
       "bg_score": 0.982,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "subaru01",
       "card_score": 0.623,
       "card_motion": "ac_subaru01_act_syosou"
@@ -6186,9 +6332,9 @@
       "server_text": "じゃが、向こうはお前さんのことを知らんようじ",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "",
       "card": "rom01",
       "card_score": 0.75,
       "card_motion": "ac_rom01_act_unazuku"
@@ -6252,9 +6398,9 @@
       "server_text": "白々しいにと言うんじゃねーよ。アイツは兄ちゃんが手引きしたんだこ",
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.973,
+      "data_motion": "AC_felt01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "AC_felt01_act_unazuku",
       "card": "felt01",
       "card_score": 0.814,
       "card_motion": "ac_felt01_act_punpun"
@@ -6322,9 +6468,9 @@
       },
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": null,
+      "data_motion": "\nAC_felt01_act_bikkuri",
       "data_bg_music": "",
       "data_se": "",
-      "data_motion": "\nAC_felt01_act_bikkuri",
       "card": "felt01",
       "card_score": 0.884,
       "card_motion": "ac_felt01_act_ikaru"
@@ -6346,7 +6492,7 @@
     "voice": "advs_emilia_001ott_010205",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "悪いけど\n泥棒の話を聞いてあげる暇はないの、",
+    "msg_text": "悪いけど、\n泥棒の話を聞いてあげる暇はないの！",
     "msg_character": "銀髪の少女",
     "command": [
       "",
@@ -6398,11 +6544,19 @@
       ],
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.974,
-      "data_motion": "\nAC_felt01_act_bikkuri",
       "data_bg_music": "",
       "data_se": "",
+      "data_motion": "\nAC_felt01_act_bikkuri",
       "card": "emilia01",
-      "card_score": 0.87
+      "card_score": 0.87,
+      "text_fix": {
+        "old": "悪いけど\n泥棒の話を聞いてあげる暇はないの、",
+        "classes": [
+          "ins:、",
+          "、>！"
+        ],
+        "evidence": "B"
+      }
     }
   }
 ]
