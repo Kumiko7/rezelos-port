@@ -244,6 +244,10 @@ Remaining gaps:
 - **Choices:** the face suffixes `_01` (selecting) and `_03` (IF route) are not drawn (only `_02`; the faces come from `gain_points`, 204 options now have the wiki's values), the handle's glow, the points-bar sparkle after a choice and the Connecting mark are not reproduced; the card's shrink and fall are fitted to the recordings, not decoded from `CardBehaviour`; reply voices are unknown.
 - **Branching sections** are only partly covered by a full run (it follows one route).
 
+### Command channel survey (D4 step 0, 2026-11-12, `docs/notes/d4-event-survey.md`)
+
+Per-frame signals over all 43 recordings (8,257 line sightings, nothing written to scenario data), thresholds read off histograms. Found: the 分岐発生 banner on 30 of 30 route-choice lines (setjunction; template, agreement between sightings 0.55); black fades of the whole screen including the UI bar, 0.7 s or more, on 116 sightings (84% of lines that precede an anime clip); white fades only in the straightbet client (34 of 35; never in くりあ, so not the script); strips-luminance flashes with fx (white flash plus magenta slash, ice barrier) on 373 sightings, agreement 0.6; no red, blue or yellow wipes; no sepia/negative profile seen. Not found: a quake. The large synchronous card-and-background oscillations (35 sightings) sit on the widest characters (ricardo01, rom01), so the strips are not a still reference; a rendered background is needed, on くりあ ×1 or the 60 fps originals. The bubble is at the top of the panel; the default card change dims the whole panel (UI included) to black for about 0.1 s at ×5 and 0.4-1 s at ×1 and is on 70% of lines. Auto-mode interval = 0.101 s x characters + 2.12 s (MAD 0.44); residuals are dominated by scene ends and clips.
+
 ## Re-running the pipeline
 
 Run Python scripts with `python -I` (isolated: a script folder must never shadow a standard module).
