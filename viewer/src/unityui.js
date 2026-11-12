@@ -331,7 +331,8 @@ function applyCurve(node, attr, v) {
 
 // Play a clip on a node; resolves when it ends. The shared ticker's dt already
 // carries the speed-mode scale (Stage.setTimeScale sets Ticker.shared.speed).
-export async function animate(node, clipName) {
+// `cancel` ({ stop: true }) ends a looping clip at the next tick.
+export async function animate(node, clipName, cancel = null) {
   const clip = await loadClip(clipName);
   if (!clip || !node) return;
   const targets = clip.curves.map(c => ({ c, n: node.at(c.path) })).filter(x => x.n);
@@ -342,7 +343,7 @@ export async function animate(node, clipName) {
       t += dt / 60;
       const f = Math.min(frames - 1, Math.floor(t * clip.fps));
       for (const { c, n } of targets) applyCurve(n, c.attr, c.values[Math.min(f, c.values.length - 1)]);
-      if (t >= clip.duration) { PIXI.Ticker.shared.remove(step); resolve(); }
+      if (t >= clip.duration || cancel?.stop) { PIXI.Ticker.shared.remove(step); resolve(); }
     };
     PIXI.Ticker.shared.add(step);
     step(0);

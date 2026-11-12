@@ -2999,16 +2999,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "rom01",
-      "card_score": 0.747,
-      "card_motion": "ac_rom01_act_egao",
       "text_fix": {
         "old": "普通は聖金背が二十枚もあれば、\n競り負けんもんなんじゃがのう……",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "rom01",
+      "card_score": 0.747,
+      "card_motion": "ac_rom01_act_egao"
     }
   },
   {
@@ -3116,7 +3116,7 @@
     "command": [
       "",
       "",
-      ""
+      "setjunction"
     ],
     "branch_list": [
       {
@@ -3227,9 +3227,54 @@
       "bg_score": 0.927,
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "elsa01",
       "card_score": 0.826,
-      "card_idle": true
+      "card_idle": true,
+      "commands": [
+        {
+          "slot": 2,
+          "command": "setjunction",
+          "class": "setjunction",
+          "confidence": "high",
+          "evidence": {
+            "note": "3 of 3 sightings show the banner, 1 at x1",
+            "sightings": [
+              {
+                "video": "06_aoO02XVDRhw",
+                "t": 673.0,
+                "frames": 150,
+                "run_start": 2.73,
+                "run_len": 5.4
+              },
+              {
+                "video": "sb_dPJL3kF3aGI",
+                "t": 191.833,
+                "frames": 137,
+                "run_start": 0.0,
+                "run_len": 4.7
+              },
+              {
+                "video": "sb_dPJL3kF3aGI",
+                "t": 800.167,
+                "frames": 158,
+                "run_start": -0.13,
+                "run_len": 6.03
+              }
+            ],
+            "has_choice_record": true,
+            "route": true,
+            "branches": 2,
+            "next_ids": 2,
+            "prefab": "adv_appearance_branch (BranchTelop)"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -7361,9 +7406,6 @@
       "bg_score": 1.0,
       "data_bg_music": "",
       "data_se": "",
-      "effect": "adv_ef_black_fog:a",
-      "card": null,
-      "card_score": 0.268,
       "text_fix": {
         "old": "あう……うあ……",
         "classes": [
@@ -7371,7 +7413,10 @@
           "あ>ぁ"
         ],
         "evidence": "B"
-      }
+      },
+      "effect": "adv_ef_black_fog:a",
+      "card": null,
+      "card_score": 0.268
     }
   },
   {
@@ -8044,16 +8089,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.892,
-      "card_motion": "ac_subaru01_act_kessin",
       "text_fix": {
         "old": "もう、わけわっかんねえ……",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.892,
+      "card_motion": "ac_subaru01_act_kessin"
     }
   },
   {
@@ -8537,16 +8582,16 @@
       "data_motion": "\nAC_subaru01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.847,
-      "card_motion": "ac_subaru01_act_oioi",
       "text_fix": {
         "old": "待ってくれ、\nサテラぁ――",
         "classes": [
           "ins:！"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.847,
+      "card_motion": "ac_subaru01_act_oioi"
     }
   },
   {
@@ -8625,16 +8670,16 @@
       "bg_score": 0.965,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.89,
-      "card_idle": true,
       "text_fix": {
         "old": "無視、しないでくれ\nいなくなったのも言うことを\n聞かなかったのも俺が悪かった",
         "classes": [
           "ins:。"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.89,
+      "card_idle": true
     }
   },
   {
@@ -8944,16 +8989,16 @@
       "data_bg_music": "",
       "music": "bgm_adv_fuon03_cd2_20",
       "data_se": "",
-      "card": "emilia01",
-      "card_score": 0.863,
-      "card_idle": true,
       "text_fix": {
         "old": "誰だか知らないけど。\n人を『嫉妬の魔女』の名前で呼んで、\nどういうつもりなの！？",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "emilia01",
+      "card_score": 0.863,
+      "card_idle": true
     }
   },
   {
@@ -9308,16 +9353,16 @@
       "bg_score": null,
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
-      "card": "rom01",
-      "card_score": 0.709,
-      "card_idle": true,
       "text_fix": {
         "old": "一緒に逃げるなぞ許す相手か」\nぐ、ぬがあああ！」",
         "classes": [
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "rom01",
+      "card_score": 0.709,
+      "card_idle": true
     }
   },
   {
@@ -10118,16 +10163,16 @@
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
-      "card": "subaru01",
-      "card_score": 0.816,
-      "card_motion": "ac_subaru01_act_shinken",
       "text_fix": {
         "old": "美人にそう言われて光栄だよ。\nまたな、エルザさん」",
         "classes": [
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.816,
+      "card_motion": "ac_subaru01_act_shinken"
     }
   },
   {
@@ -10453,16 +10498,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.816,
-      "card_motion": "ac_subaru01_act_shinken",
       "text_fix": {
         "old": "商売のプロがそう言ってくれるなら\n間違いはねえな！\nありがとよ、ロム爺！",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.816,
+      "card_motion": "ac_subaru01_act_shinken"
     }
   },
   {
@@ -10590,16 +10635,16 @@
       "bg_score": 0.972,
       "data_bg_music": "",
       "data_se": "",
-      "card": "felt01",
-      "card_score": 0.904,
-      "card_idle": true,
       "text_fix": {
         "old": "さて……と\nほらよ、これでこいつはアンタのもんだ",
         "classes": [
           "ins:。"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "felt01",
+      "card_score": 0.904,
+      "card_idle": true
     }
   },
   {
@@ -11055,16 +11100,16 @@
       "data_se": "",
       "bg_score": 0.974,
       "data_bg": "adv_bg027a_stealshop",
-      "card": "subaru01",
-      "card_score": 0.922,
-      "card_idle": true,
       "text_fix": {
         "old": "そのためにはまず。\n銀髪美少女を探し出さないといけねぇな！",
         "classes": [
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.922,
+      "card_idle": true
     }
   },
   {
@@ -11465,16 +11510,16 @@
       "data_motion": "",
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.745,
-      "card_motion": "ac_subaru01_act_punpun",
       "text_fix": {
         "old": "俺とあの子の関係を語るのに、\nそんなことは些細な問題だぜし",
         "classes": [
           "sub_other"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.745,
+      "card_motion": "ac_subaru01_act_punpun"
     }
   },
   {
@@ -11538,16 +11583,16 @@
       "data_motion": "",
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
-      "card": "felt01",
-      "card_score": 0.701,
-      "card_motion": "ac_felt01_act_uru",
       "text_fix": {
         "old": "はぁ……。\nまあ、兄ちゃんがアタシらを\n売る気がねーってんならそれでいいよ",
         "classes": [
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "felt01",
+      "card_score": 0.701,
+      "card_motion": "ac_felt01_act_uru"
     }
   },
   {
@@ -11611,16 +11656,16 @@
       "data_motion": "",
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.795,
-      "card_motion": "ac_subaru01_act_kessin",
       "text_fix": {
         "old": "あー、そういう心配か。\nここまで手順踏んで徽章を取り戻したんだ。\n今さらそんな真似しねえよ",
         "classes": [
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.795,
+      "card_motion": "ac_subaru01_act_kessin"
     }
   },
   {
@@ -12402,16 +12447,16 @@
       "data_motion": "AC_subaru01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.726,
-      "card_motion": "ac_subaru01_act_odoroku2",
       "text_fix": {
         "old": "やっぱり、ここだよな！\n待つてたら辿り着くと思ってたんだ！",
         "classes": [
           "つ>っ"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.726,
+      "card_motion": "ac_subaru01_act_odoroku2"
     }
   },
   {
@@ -12606,9 +12651,6 @@
       "data_motion": "AC_subaru01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.698,
-      "card_motion": "ac_subaru01_act_punpun",
       "text_fix": {
         "old": "もちろんさ！　今の俺に\n他の奴らなんか見えやしねえ。\nずっと君のことを探してたんだぜ？",
         "classes": [
@@ -12616,7 +12658,10 @@
           "え>ぇ"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.698,
+      "card_motion": "ac_subaru01_act_punpun"
     }
   },
   {
@@ -12803,15 +12848,15 @@
       "bg_score": 0.992,
       "data_bg_music": "",
       "data_se": "",
-      "card": "emilia01",
-      "card_score": 0.754,
       "text_fix": {
         "old": "私があなたを助けた……？\nそんな覚えはないけど……。",
         "classes": [
           "del:。@end"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "emilia01",
+      "card_score": 0.754
     }
   },
   {
@@ -12887,16 +12932,16 @@
       "data_motion": "AC_subaru01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.672,
-      "card_motion": "ac_subaru01_act_odoroku2",
       "text_fix": {
         "old": "俺と会ったことを忘れてる？\nい、いや、そんなことあるはずねぇ……」",
         "classes": [
           "」>！"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.672,
+      "card_motion": "ac_subaru01_act_odoroku2"
     }
   },
   {
@@ -13696,16 +13741,16 @@
       "data_motion": "AC_subaru01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.697,
-      "card_motion": "ac_subaru01_act_hohoemu",
       "text_fix": {
         "old": "ズバリ！\n俺は君に渡したいものがあるんだ。",
         "classes": [
           "。>！"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.697,
+      "card_motion": "ac_subaru01_act_hohoemu"
     }
   },
   {
@@ -14028,16 +14073,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "rom01",
-      "card_score": 0.776,
-      "card_motion": "ac_rom01_act_nayamu",
       "text_fix": {
         "old": "うむ。あの徽章じゃが\nお前さんの依頼主が聖金貨二十枚で取引き\nすることを見込んでおった一品じゃ",
         "classes": [
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "rom01",
+      "card_score": 0.776,
+      "card_motion": "ac_rom01_act_nayamu"
     }
   },
   {
@@ -14101,16 +14146,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "rom01",
-      "card_score": 0.733,
-      "card_motion": "ac_rom01_act_nayamu",
       "text_fix": {
         "old": "そんな大層な代物を\n見つけましたと届けたところで\n警戒されるのがオチじゃろう",
         "classes": [
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "rom01",
+      "card_score": 0.733,
+      "card_motion": "ac_rom01_act_nayamu"
     }
   },
   {
@@ -14174,15 +14219,15 @@
       "data_bg_music": "",
       "data_se": "",
       "data_motion": "",
-      "card": "felt01",
-      "card_score": 0.814,
       "text_fix": {
         "old": "そりゃそうだよなー\n親しい関係ってわけじゃなさそうだし、\nそんなん意味わかんねーもんな",
         "classes": [
           "ins:。"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "felt01",
+      "card_score": 0.814
     }
   },
   {
@@ -14384,16 +14429,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "felt01",
-      "card_score": 0.824,
-      "card_motion": "ac_felt01_act_unazuku",
       "text_fix": {
         "old": "ふーん……でもよ\nもし実際にそうだったとしても、\nアタシらには関係ねーことだろ",
         "classes": [
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "felt01",
+      "card_score": 0.824,
+      "card_motion": "ac_felt01_act_unazuku"
     }
   },
   {
@@ -14534,16 +14579,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "rom01",
-      "card_score": 0.751,
-      "card_motion": "ac_rom01_act_unazuku02",
       "text_fix": {
         "old": "こうして店を出ていったあとも、\n妙な胸騒ぎが収まらん………",
         "classes": [
           "del:…@end"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "rom01",
+      "card_score": 0.751,
+      "card_motion": "ac_rom01_act_unazuku02"
     }
   },
   {
@@ -14810,16 +14855,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "felt01",
-      "card_score": 0.883,
-      "card_motion": "ac_felt01_act_ikaru",
       "text_fix": {
         "old": "おいおい、そういうときのために、\n口ム爺に立ち会ってもらったんじゃねーか",
         "classes": [
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "felt01",
+      "card_score": 0.883,
+      "card_motion": "ac_felt01_act_ikaru"
     }
   },
   {
@@ -15014,16 +15059,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "felt01",
-      "card_score": 0.854,
-      "card_motion": "ac_felt01_act_suneru",
       "text_fix": {
         "old": "ったく、しょうがねーな。\nなんか借り作ったみてーで気持ちわりーし、\nちょっと様子でも見てきてやるが",
         "classes": [
           "dakuten"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "felt01",
+      "card_score": 0.854,
+      "card_motion": "ac_felt01_act_suneru"
     }
   },
   {
@@ -15751,16 +15796,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.765,
-      "card_motion": "ac_subaru01_act_egao_kuzu",
       "text_fix": {
         "old": "いやいや、そんな警戒しないで、\n俺はただ、約束を果たしたいだけなんだよ",
         "classes": [
           "、>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.765,
+      "card_motion": "ac_subaru01_act_egao_kuzu"
     }
   },
   {
@@ -15824,16 +15869,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.754,
-      "card_motion": "ac_subaru01_act_kangaeru",
       "text_fix": {
         "old": "君は知らないと思うけど、\n俺は自分に約束したんだ。\n……君を助けるって！",
         "classes": [
           "。>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.754,
+      "card_motion": "ac_subaru01_act_kangaeru"
     }
   },
   {
@@ -15897,16 +15942,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.827,
-      "card_motion": "ac_subaru01_act_uru_kuzu",
       "text_fix": {
         "old": "それだけのことなんだ」\n信じてくれ、サテラ！",
         "classes": [
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.827,
+      "card_motion": "ac_subaru01_act_uru_kuzu"
     }
   },
   {
@@ -16160,15 +16205,15 @@
       "data_bg_music": "",
       "data_se": "",
       "data_motion": "",
-      "card": "emilia01",
-      "card_score": 0.728,
       "text_fix": {
         "old": "私が……銀髪で、ハーフエルフだから？\nそんなの、いくらなんでも話すぎる！",
         "classes": [
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "emilia01",
+      "card_score": 0.728
     }
   },
   {
@@ -17246,16 +17291,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.632,
-      "card_motion": "ac_subaru01_act_bikkuri",
       "text_fix": {
         "old": "うおわあっ！？",
         "classes": [
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.632,
+      "card_motion": "ac_subaru01_act_bikkuri"
     }
   },
   {
@@ -17787,16 +17832,16 @@
       "bg_score": null,
       "data_bg_music": "",
       "data_se": "",
-      "card": "rom01",
-      "card_score": 0.837,
-      "card_idle": true,
       "text_fix": {
         "old": "ええい、鬱陶しい。\nいつまでここに居座っとるつもりじゃ！",
         "classes": [
           "。>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "rom01",
+      "card_score": 0.837,
+      "card_idle": true
     }
   },
   {
@@ -17990,16 +18035,16 @@
       "bg_score": 0.985,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.853,
-      "card_idle": true,
       "text_fix": {
         "old": "人生の最大の目的を見失っちまったんだ。\nこれからいったいどうすりゃいいんだ………",
         "classes": [
           "del:…@end"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.853,
+      "card_idle": true
     }
   },
   {
@@ -18850,9 +18895,6 @@
       "bg_score": 0.612,
       "data_bg_music": "",
       "data_se": "",
-      "card": "rom01",
-      "card_score": 0.675,
-      "card_idle": true,
       "text_fix": {
         "old": "長年この商売をしとるとな……\n奴さんの儂らを見る目が\nどうも尋常ではないように見えてのう",
         "classes": [
@@ -18860,7 +18902,10 @@
           "small_kana"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "rom01",
+      "card_score": 0.675,
+      "card_idle": true
     }
   },
   {
@@ -18990,16 +19035,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "felt01",
-      "card_score": 0.875,
-      "card_motion": "ac_felt01_act_tameiki",
       "text_fix": {
         "old": "まあ、ロム爺が言うんだから、\n実際、ヤバかったんだろーよ",
         "classes": [
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "felt01",
+      "card_score": 0.875,
+      "card_motion": "ac_felt01_act_tameiki"
     }
   },
   {
@@ -19255,16 +19300,16 @@
       "data_motion": "",
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.714,
-      "card_motion": "ac_subaru01_act_punpun",
       "text_fix": {
         "old": "つまり、二人が無事だった功労者、\nナツキ・スバル！　そんな俺からの頼みを、\n聞いてもらえたらなーって………",
         "classes": [
           "del:…@end"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.714,
+      "card_motion": "ac_subaru01_act_punpun"
     }
   },
   {
@@ -19740,16 +19785,16 @@
       "data_motion": "",
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.756,
-      "card_motion": "ac_subaru01_act_kessin",
       "text_fix": {
         "old": "掃除でも洗濯でも何でもやる！\n召使い扱いで、しばらく匿ってくれ、",
         "classes": [
           "、>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.756,
+      "card_motion": "ac_subaru01_act_kessin"
     }
   },
   {
@@ -20027,16 +20072,16 @@
       "data_motion": "",
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
-      "card": "felt01",
-      "card_score": 0.816,
-      "card_motion": "ac_felt01_act_ikaru",
       "text_fix": {
         "old": "それでも仲間になりてーってんなら\n兄ちゃん、完璧に頭イカれてんな",
         "classes": [
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "felt01",
+      "card_score": 0.816,
+      "card_motion": "ac_felt01_act_ikaru"
     }
   },
   {
@@ -20306,16 +20351,16 @@
       "data_motion": "",
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
-      "card": "rom01",
-      "card_score": 0.843,
-      "card_motion": "ac_rom01_act_tameiki02",
       "text_fix": {
         "old": "ここは盗品蔵じゃぞ。働くとなれば」\nどんな形であれ犯罪と関わることになるぞ",
         "classes": [
           "mark_swap"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "rom01",
+      "card_score": 0.843,
+      "card_motion": "ac_rom01_act_tameiki02"
     }
   },
   {
@@ -20575,15 +20620,15 @@
       "bg_score": 0.992,
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
-      "card": "emilia01",
-      "card_score": 0.728,
       "text_fix": {
         "old": "変な言いがかり、つけないで」",
         "classes": [
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "emilia01",
+      "card_score": 0.728
     }
   },
   {

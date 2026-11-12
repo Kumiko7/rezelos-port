@@ -582,8 +582,6 @@
       "bg_score": 0.992,
       "data_bg_music": "",
       "data_se": "",
-      "card": "felt01",
-      "card_score": 0.715,
       "text_fix": {
         "old": "ちょうどよかった」\n今、依頼された徽章が奪われそうなんだ。\n後ろのメイドを何とかしてくれ！",
         "classes": [
@@ -591,7 +589,9 @@
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "felt01",
+      "card_score": 0.715
     }
   },
   {
@@ -1309,16 +1309,16 @@
       "data_motion": "\nAC_elsa01_act_egao",
       "data_bg_music": "",
       "data_se": "",
-      "card": "ram01",
-      "card_score": 0.741,
-      "card_motion": "ac_ram01_act_unazuku02",
       "text_fix": {
         "old": "生憎だけど。\n楽しませてあげる義理はないわ",
         "classes": [
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "ram01",
+      "card_score": 0.741,
+      "card_motion": "ac_ram01_act_unazuku02"
     }
   },
   {
@@ -1406,8 +1406,8 @@
     "msg_text": "クソ、ラムの奴、\n一人で先走りやがって……！",
     "msg_character": "スバル",
     "command": [
-      "",
-      "",
+      "wipeout",
+      "wipein",
       ""
     ],
     "branch_list": [
@@ -1447,9 +1447,82 @@
       "bg_score": 0.992,
       "data_bg_music": "bgm_adv_comical01_cd2_06",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru01",
       "card_score": 0.854,
-      "card_idle": true
+      "card_idle": true,
+      "commands": [
+        {
+          "slot": 0,
+          "command": "wipeout",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "sb_vg9Hak9cjxA",
+                "tB": 62.667,
+                "run": [
+                  58.43,
+                  3.53
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.2,
+                "out_len": 0.57,
+                "in_len": 0.57,
+                "start_vs_wait": 0.7,
+                "type": "sweep"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "wipein",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "sb_vg9Hak9cjxA",
+                "tB": 62.667,
+                "run": [
+                  58.43,
+                  3.53
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.2,
+                "out_len": 0.57,
+                "in_len": 0.57,
+                "start_vs_wait": 0.7,
+                "type": "sweep"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -2102,16 +2175,16 @@
       "bg_score": 0.991,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.828,
-      "card_idle": true,
       "text_fix": {
         "old": "親の仇っていうか、\n俺の仇みたいなもんだからな」",
         "classes": [
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.828,
+      "card_idle": true
     }
   },
   {
@@ -2240,16 +2313,16 @@
       "bg_score": 0.992,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.844,
-      "card_idle": true,
       "text_fix": {
         "old": "おっかねぇこと言いやがる……。\nおい、ラム、なんでこうなってるんだ？\nこいつはかなりやべぇ奴だそ",
         "classes": [
           "dakuten"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.844,
+      "card_idle": true
     }
   },
   {
@@ -2966,15 +3039,15 @@
       "bg_score": 0.992,
       "data_bg_music": "",
       "data_se": "",
-      "card": "felt01",
-      "card_score": 0.784,
       "text_fix": {
         "old": "脅しなら、もう十分だろーが！\nこいつらも、これ以上追っかけてこねーよ。\nだから………",
         "classes": [
           "del:…@end"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "felt01",
+      "card_score": 0.784
     }
   },
   {
@@ -3296,16 +3369,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.691,
-      "card_motion": "ac_subaru01_act_hohoemu",
       "text_fix": {
         "old": "――つ！\nフェルト、離れろ――！",
         "classes": [
           "つ>っ"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.691,
+      "card_motion": "ac_subaru01_act_hohoemu"
     }
   },
   {
@@ -3435,9 +3508,6 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.81,
-      "card_motion": "ac_subaru01_act_shinken",
       "text_fix": {
         "old": "フェルトおおお――つ！！",
         "classes": [
@@ -3445,7 +3515,10 @@
           "つ>っ"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.81,
+      "card_motion": "ac_subaru01_act_shinken"
     }
   },
   {
@@ -5327,9 +5400,6 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "pack01",
-      "card_score": 0.607,
-      "card_motion": "ac_pack01_act_unazuku",
       "text_fix": {
         "old": "ボクの娘は傷付けさせないよ？\nどうしてもやりたいんなら。\nボクの親心を突破してもらおうが",
         "classes": [
@@ -5337,7 +5407,10 @@
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "pack01",
+      "card_score": 0.607,
+      "card_motion": "ac_pack01_act_unazuku"
     }
   },
   {
@@ -5820,16 +5893,16 @@
       "bg_score": 0.992,
       "data_bg_music": "",
       "data_se": "",
-      "card": "pack01",
-      "card_score": 0.746,
-      "card_idle": true,
       "text_fix": {
         "old": "それをするには\n娘への愛が大きすぎてね。\nだから、君に退場してもらうよ！",
         "classes": [
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "pack01",
+      "card_score": 0.746,
+      "card_idle": true
     }
   },
   {
@@ -5897,16 +5970,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "elsa01",
-      "card_score": 0.687,
-      "card_motion": "ac_elsa01_act_ikaru",
       "text_fix": {
         "old": "つれないわ。\n存分に楽しませてちょうだい、ね」",
         "classes": [
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "elsa01",
+      "card_score": 0.687,
+      "card_motion": "ac_elsa01_act_ikaru"
     }
   },
   {
@@ -6110,16 +6183,16 @@
       "data_motion": "\nAC_subaru01_act_egao",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.684,
-      "card_motion": "ac_subaru01_act_hohoemu",
       "text_fix": {
         "old": "ああクソ！　始まっちまった。\nあの子を巻き込みたくなかったのに！",
         "classes": [
           "。>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.684,
+      "card_motion": "ac_subaru01_act_hohoemu"
     }
   },
   {
@@ -6321,16 +6394,16 @@
       "bg_score": 0.992,
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
-      "card": "ram01",
-      "card_score": 0.826,
-      "card_idle": true,
       "text_fix": {
         "old": "だからって\nお一人で戦わせるわけにいかないわ。\nバルスは下がってなさい。死ぬから",
         "classes": [
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "ram01",
+      "card_score": 0.826,
+      "card_idle": true
     }
   },
   {
@@ -6876,16 +6949,16 @@
       "data_motion": "\nAC_ram01_act_egao",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.797,
-      "card_motion": "ac_subaru01_act_kessin",
       "text_fix": {
         "old": "くどい顔つきなんて表現、\n聞いたことねぇよ」",
         "classes": [
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.797,
+      "card_motion": "ac_subaru01_act_kessin"
     }
   },
   {
@@ -7020,16 +7093,16 @@
       "bg_score": 0.989,
       "data_bg_music": "",
       "data_se": "",
-      "card": "elsa01",
-      "card_score": 0.643,
-      "card_idle": true,
       "text_fix": {
         "old": "ふふっ、あははは」\n楽しくなってきたわね。\nもっと速度を上げてみたらどうかしら？",
         "classes": [
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "elsa01",
+      "card_score": 0.643,
+      "card_idle": true
     }
   },
   {
@@ -8276,16 +8349,16 @@
       "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.829,
-      "card_motion": "ac_subaru01_act_kangaeru",
       "text_fix": {
         "old": "だからだよ」\n役立たずの俺の仕事はお前の保護だ。\nお前に死なれちゃ困るんでな",
         "classes": [
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.829,
+      "card_motion": "ac_subaru01_act_kangaeru"
     }
   },
   {
@@ -8349,16 +8422,16 @@
       "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "card": "felt01",
-      "card_score": 0.708,
-      "card_motion": "ac_felt01_act_odoroku",
       "text_fix": {
         "old": "ば……！　調子に乗るんじゃねー！\nアタシと兄ちゃんたちは敵だろーが、\n徽章を取り合う関係なんだぞ！",
         "classes": [
           "、>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "felt01",
+      "card_score": 0.708,
+      "card_motion": "ac_felt01_act_odoroku"
     }
   },
   {
@@ -8707,8 +8780,8 @@
     "msg_text": "あははははは！\n素敵！　素敵だわ！",
     "msg_character": "エルザ",
     "command": [
-      "",
-      "",
+      "wipeout",
+      "wipein",
       ""
     ],
     "branch_list": [
@@ -8748,15 +8821,88 @@
       "bg_score": 0.99,
       "data_bg_music": "",
       "data_se": "",
-      "card": "elsa01",
-      "card_score": 0.64,
       "text_fix": {
         "old": "あははははは」\n素敵！　素敵だわ！",
         "classes": [
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "card": "elsa01",
+      "card_score": 0.64,
+      "commands": [
+        {
+          "slot": 0,
+          "command": "wipeout",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "sb_vg9Hak9cjxA",
+                "tB": 600.833,
+                "run": [
+                  598.27,
+                  1.23
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.2,
+                "out_len": 0.57,
+                "in_len": 0.57,
+                "start_vs_wait": -2.13,
+                "type": "sweep"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "wipein",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "sb_vg9Hak9cjxA",
+                "tB": 600.833,
+                "run": [
+                  598.27,
+                  1.23
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.2,
+                "out_len": 0.57,
+                "in_len": 0.57,
+                "start_vs_wait": -2.13,
+                "type": "sweep"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -9139,15 +9285,15 @@
       "bg_score": null,
       "data_bg_music": "",
       "data_se": "",
-      "card": "emilia01",
-      "card_score": 0.675,
       "text_fix": {
         "old": "パックもラムも、\n私も本気で狙ってるのに………",
         "classes": [
           "del:…@end"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "emilia01",
+      "card_score": 0.675
     }
   },
   {
@@ -9818,8 +9964,8 @@
     "msg_text": "――っ、さむっ！\nなんなんだ？",
     "msg_character": "フェルト",
     "command": [
-      "",
-      "",
+      "wipeout",
+      "wipein",
       ""
     ],
     "branch_list": [
@@ -9859,8 +10005,81 @@
       "bg_score": 0.729,
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": null,
-      "card_score": 0.597
+      "card_score": 0.597,
+      "commands": [
+        {
+          "slot": 0,
+          "command": "wipeout",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "sb_vg9Hak9cjxA",
+                "tB": 644.333,
+                "run": [
+                  642.3,
+                  1.27
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.2,
+                "out_len": 0.57,
+                "in_len": 0.57,
+                "start_vs_wait": -1.69,
+                "type": "sweep"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "wipein",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "sb_vg9Hak9cjxA",
+                "tB": 644.333,
+                "run": [
+                  642.3,
+                  1.27
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.2,
+                "out_len": 0.57,
+                "in_len": 0.57,
+                "start_vs_wait": -1.69,
+                "type": "sweep"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -9924,16 +10143,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.675,
-      "card_motion": "ac_subaru01_act_syosou",
       "text_fix": {
         "old": "まさか、パックとあの子の力？\n魔法って、ここまでやれんのか……",
         "classes": [
           "ins:！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.675,
+      "card_motion": "ac_subaru01_act_syosou"
     }
   },
   {
@@ -10405,16 +10624,16 @@
       "bg_score": 0.992,
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.851,
-      "card_idle": true,
       "text_fix": {
         "old": "あいつのマントは魔法を防ぐんだ！\nそれを知らなきゃ、みんなやられる。",
         "classes": [
           "。>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.851,
+      "card_idle": true
     }
   },
   {
@@ -10556,16 +10775,16 @@
       "data_motion": "",
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.709,
-      "card_motion": "ac_subaru01_act_hohoemu",
       "text_fix": {
         "old": "今、この瞬間まで忘れてたんだよ」\nお前も二、三回、自分の腹を\nざっくりやられてみたら気持ちがわからぁ！",
         "classes": [
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.709,
+      "card_motion": "ac_subaru01_act_hohoemu"
     }
   },
   {
@@ -10988,16 +11207,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "felt01",
-      "card_score": 0.751,
-      "card_motion": "ac_felt01_act_tameiki",
       "text_fix": {
         "old": "兄ちゃん、アタシが伝えにいく。\n一瞬でいいから、あの女の気い引いてくれ",
         "classes": [
           "small_kana"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "felt01",
+      "card_score": 0.751,
+      "card_motion": "ac_felt01_act_tameiki"
     }
   },
   {
@@ -11846,16 +12065,16 @@
       "bg_score": 0.991,
       "data_bg_music": "",
       "data_se": "",
-      "card": "elsa01",
-      "card_score": 0.755,
-      "card_idle": true,
       "text_fix": {
         "old": "あなたが嫌いなんて、とんでもない。\nだって――。",
         "classes": [
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "elsa01",
+      "card_score": 0.755,
+      "card_idle": true
     }
   },
   {
@@ -12066,15 +12285,15 @@
       "bg_score": 0.852,
       "data_bg_music": "",
       "data_se": "",
-      "card": "pack01",
-      "card_score": 0.613,
       "text_fix": {
         "old": "もう、耳を貸す必要もないね。\nいい加減、幕を下ろそうか――",
         "classes": [
           "ins:！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "pack01",
+      "card_score": 0.613
     }
   },
   {
@@ -12354,15 +12573,15 @@
       "bg_score": 0.694,
       "data_bg_music": "",
       "data_se": "",
-      "card": null,
-      "card_score": 0.593,
       "text_fix": {
         "old": "あの子は……！\nバルスは何をしているの！？",
         "classes": [
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "card": null,
+      "card_score": 0.593
     }
   },
   {
@@ -12576,16 +12795,16 @@
       "data_bg_music": "",
       "music": "bgm_adv_kinpaku03_cd2_21",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.816,
-      "card_motion": "ac_subaru01_act_uru_kuzu",
       "text_fix": {
         "old": "おおおおおい！\nエルザ！　こっちを見ろおおお！！",
         "classes": [
           "small_kana"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.816,
+      "card_motion": "ac_subaru01_act_uru_kuzu"
     }
   },
   {
@@ -12930,16 +13149,16 @@
       "bg_score": 0.992,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.84,
-      "card_idle": true,
       "text_fix": {
         "old": "惜しい！　正解は、2だ！！",
         "classes": [
           "width"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.84,
+      "card_idle": true
     }
   },
   {
@@ -13300,9 +13519,6 @@
       "bg_score": 0.992,
       "data_bg_music": "",
       "data_se": "",
-      "card": "felt01",
-      "card_score": 0.797,
-      "card_idle": true,
       "text_fix": {
         "old": "あの兄ちゃんから伝言だ」\nあいつのマントは魔法を一発防ぐんだと、",
         "classes": [
@@ -13310,7 +13526,10 @@
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "felt01",
+      "card_score": 0.797,
+      "card_idle": true
     }
   },
   {
@@ -13525,16 +13744,16 @@
       "bg_score": null,
       "data_bg_music": "",
       "data_se": "",
-      "card": "emilia01",
-      "card_score": 0.721,
-      "card_idle": true,
       "text_fix": {
         "old": "ええ、そうね」\nそれなら……ラム！",
         "classes": [
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "emilia01",
+      "card_score": 0.721,
+      "card_idle": true
     }
   },
   {
@@ -14643,16 +14862,16 @@
       "data_motion": "\nAC_subaru01_act_bikkuri",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.796,
-      "card_motion": "ac_subaru01_act_normal_hai",
       "text_fix": {
         "old": "本当に………",
         "classes": [
           "del:…@end"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.796,
+      "card_motion": "ac_subaru01_act_normal_hai"
     }
   },
   {
@@ -15109,16 +15328,16 @@
       "data_motion": "\nAC_subaru01_act_odoroku",
       "data_bg_music": "",
       "data_se": "",
-      "card": "pack01",
-      "card_score": 0.647,
-      "card_motion": "ac_pack01_act_nayamu",
       "text_fix": {
         "old": "この子の言う通り\nそんな状態じゃ続けられないでしょ。\nまさか、挑んでこないよね？",
         "classes": [
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "pack01",
+      "card_score": 0.647,
+      "card_motion": "ac_pack01_act_nayamu"
     }
   },
   {
@@ -17616,15 +17835,15 @@
       "bg_score": 0.957,
       "data_bg_music": "",
       "data_se": "",
-      "card": null,
-      "card_score": 0.627,
       "text_fix": {
         "old": "あなたもね」",
         "classes": [
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": null,
+      "card_score": 0.627
     }
   },
   {
@@ -17688,9 +17907,6 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.634,
-      "card_motion": "ac_subaru01_act_bikkuri",
       "text_fix": {
         "old": "いや、待て待て待て待て\n爽やかにエンディングを迎えそうだけど。\n俺のターンがまだ残ってるだろ！？",
         "classes": [
@@ -17698,7 +17914,10 @@
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.634,
+      "card_motion": "ac_subaru01_act_bikkuri"
     }
   },
   {
@@ -18834,15 +19053,15 @@
       "bg_score": 0.993,
       "data_bg_music": "",
       "data_se": "",
-      "card": "emilia01",
-      "card_score": 0.743,
       "text_fix": {
         "old": "ありがとう、バルスト\nおかげですごーく助かっちゃった",
         "classes": [
           "sub_other"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "emilia01",
+      "card_score": 0.743
     }
   },
   {
@@ -19119,16 +19338,16 @@
       "bg_score": 0.993,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.82,
-      "card_idle": true,
       "text_fix": {
         "old": "俺の本名はナツキ・スバル！\n一日千秋、一生一度の無一文！",
         "classes": [
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.82,
+      "card_idle": true
     }
   },
   {
@@ -19690,16 +19909,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.83,
-      "card_motion": "ac_subaru01_act_kangaeru",
       "text_fix": {
         "old": "ああ、君にしかできないことだ。\n俺の願いはオンリーワン、ただ一つ、",
         "classes": [
           "、>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.83,
+      "card_motion": "ac_subaru01_act_kangaeru"
     }
   },
   {

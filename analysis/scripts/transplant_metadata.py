@@ -17,9 +17,17 @@ result (archive/detect/text_fix.json, applied by apply_detections.py) and the ol
 replaced, so restoring it would undo the fix. `_src.text_fix` itself is not in SRC_FIELDS for the same
 reason (the loop below drops _src fields the old line lacks).
 
+command is restored from the old file like the other fields, then the commands detect_commands.py put on the line
+(`_src.commands`, applied by apply_detections.py from archive/detect/commands.json; the old annotated files predate
+them, so their `command` lacks them) are joined back into their slots. `_src.commands` / `_src.data_command` are not in
+SRC_FIELDS, so they stay as apply_detections.py wrote them. If the old files already carry them, nothing is added twice.
+
 usage: transplant_metadata.py <old annotated dir> [<annotated dir> [<scenario dir>]]
 """
 import collections, glob, json, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))      # python -I does not put the script's folder on the path
+from apply_detections import join_command
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive')
 METADATA = ('bg_picture', 'bg_music', 'se', 'character', 'character_image', 'motion', 'voice', 'video',
@@ -58,7 +66,15 @@ def main():
                 if f == 'msg_text' and (x.get('_src') or {}).get('text_fix'):
                     continue                    # corrected by the rendered-text check: keep the fix
                 if f in o and x.get(f) != o[f] and not (key(x) + (f,)) in EXEMPT:
-                    x[f] = o[f]
+                    if f == 'command' and (x.get('_src') or {}).get('commands'):
+                        new = list(o[f])
+                        for c in x['_src']['commands']:
+                            join_command(new, c['slot'], c['command'])
+                        if x.get(f) == new:
+                            continue
+                        x[f] = new
+                    else:
+                        x[f] = o[f]
                     changed[f] += 1
             xs, os_ = x.setdefault('_src', {}), o.get('_src') or {}
             for f in SRC_FIELDS:

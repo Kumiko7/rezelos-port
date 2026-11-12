@@ -316,15 +316,15 @@
       "bg_score": 0.971,
       "data_bg_music": "",
       "data_se": "",
-      "card": null,
-      "card_score": 0.979,
       "text_fix": {
         "old": "……これは……膝枕……？　なんか、\n美少女って思ったより毛深いんだね……\nって、そんなわけあるかあ！",
         "classes": [
           "あ>ぁ"
         ],
         "evidence": "A"
-      }
+      },
+      "card": null,
+      "card_score": 0.979
     }
   },
   {
@@ -863,16 +863,16 @@
       "bg_score": 0.992,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.887,
-      "card_idle": true,
       "text_fix": {
         "old": "なんか、悪かったな。結局\n目が覚めるまで付き合ってくれた\nみたいで……",
         "classes": [
           "ins:、"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.887,
+      "card_idle": true
     }
   },
   {
@@ -1248,9 +1248,6 @@
       "bg_score": 0.992,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.89,
-      "card_idle": true,
       "text_fix": {
         "old": "つて言ってますが\n実際のところどうなんでしょうか？\n相方のパックさん",
         "classes": [
@@ -1258,7 +1255,10 @@
           "つ>っ"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.89,
+      "card_idle": true
     }
   },
   {
@@ -1634,15 +1634,15 @@
       "bg_score": 0.98,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.815,
       "text_fix": {
         "old": "え、デジャビュ？\nごめんなさいだけど、\nちょっと心当たりはないかなあって",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.815
     }
   },
   {
@@ -1947,16 +1947,16 @@
       "bg_score": 0.992,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.893,
-      "card_idle": true,
       "text_fix": {
         "old": "俺の治療で手間かけたのに、\n手掛かりなしで、ホントにすまねえ",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.893,
+      "card_idle": true
     }
   },
   {
@@ -2708,16 +2708,16 @@
       "data_motion": "\nAC_subaru01_act_egao",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.879,
-      "card_motion": "ac_subaru01_act_unazuku",
       "text_fix": {
         "old": "そんな生き方、めちゃくちゃ\n損するばっかじゃねえか！",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.879,
+      "card_motion": "ac_subaru01_act_unazuku"
     }
   },
   {
@@ -2876,16 +2876,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.679,
-      "card_motion": "ac_subaru01_act_kessin",
       "text_fix": {
         "old": "おーい！\n待ってくれよ。",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.679,
+      "card_motion": "ac_subaru01_act_kessin"
     }
   },
   {
@@ -4329,7 +4329,7 @@
     "command": [
       "",
       "",
-      ""
+      "setjunction"
     ],
     "branch_list": [
       {
@@ -4389,8 +4389,53 @@
       "bg_score": 0.966,
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "emilia01",
-      "card_score": 0.756
+      "card_score": 0.756,
+      "commands": [
+        {
+          "slot": 2,
+          "command": "setjunction",
+          "class": "setjunction",
+          "confidence": "high",
+          "evidence": {
+            "note": "3 of 3 sightings show the banner, 1 at x1",
+            "sightings": [
+              {
+                "video": "03_ec0zpaCmzBI",
+                "t": 302.833,
+                "frames": 128,
+                "run_start": 2.37,
+                "run_len": 5.0
+              },
+              {
+                "video": "sb_W-_pxAGGUfw",
+                "t": 263.5,
+                "frames": 118,
+                "run_start": 0.0,
+                "run_len": 4.5
+              },
+              {
+                "video": "sb_W-_pxAGGUfw",
+                "t": 350.167,
+                "frames": 153,
+                "run_start": 0.1,
+                "run_len": 5.6
+              }
+            ],
+            "has_choice_record": false,
+            "route": false,
+            "branches": 1,
+            "next_ids": 1,
+            "prefab": "adv_appearance_branch (BranchTelop)"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -4696,16 +4741,16 @@
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
-      "card": "subaru01",
-      "card_score": 0.893,
-      "card_idle": true,
       "text_fix": {
         "old": "さて、犯人探しはいいけど\nさっきの子は攻撃力より回避力の\nステータスが高そうな感じだったからな",
         "classes": [
           "ins:、"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.893,
+      "card_idle": true
     }
   },
   {
@@ -5595,7 +5640,7 @@
     "command": [
       "",
       "",
-      ""
+      "setjunction"
     ],
     "branch_list": [
       {
@@ -5644,8 +5689,39 @@
       "bg_score": 0.966,
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "emilia01",
-      "card_score": 0.756
+      "card_score": 0.756,
+      "commands": [
+        {
+          "slot": 2,
+          "command": "setjunction",
+          "class": "setjunction",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the banner, 1 at x1",
+            "sightings": [
+              {
+                "video": "03_ec0zpaCmzBI",
+                "t": 401.167,
+                "frames": 114,
+                "run_start": 2.33,
+                "run_len": 4.57
+              }
+            ],
+            "has_choice_record": false,
+            "route": false,
+            "branches": 1,
+            "next_ids": 1,
+            "prefab": "adv_appearance_branch (BranchTelop)"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -6967,7 +7043,7 @@
     "command": [
       "",
       "",
-      ""
+      "setjunction"
     ],
     "branch_list": [
       {
@@ -7075,9 +7151,54 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "pack01",
       "card_score": 0.691,
-      "card_motion": "ac_pack01_act_nayamu"
+      "card_motion": "ac_pack01_act_nayamu",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "setjunction",
+          "class": "setjunction",
+          "confidence": "high",
+          "evidence": {
+            "note": "3 of 3 sightings show the banner, 1 at x1",
+            "sightings": [
+              {
+                "video": "03_ec0zpaCmzBI",
+                "t": 500.5,
+                "frames": 152,
+                "run_start": 3.23,
+                "run_len": 5.73
+              },
+              {
+                "video": "sb_W-_pxAGGUfw",
+                "t": 434.167,
+                "frames": 119,
+                "run_start": -0.03,
+                "run_len": 4.53
+              },
+              {
+                "video": "sb_W-_pxAGGUfw",
+                "t": 451.5,
+                "frames": 131,
+                "run_start": 0.2,
+                "run_len": 4.77
+              }
+            ],
+            "has_choice_record": true,
+            "route": true,
+            "branches": 2,
+            "next_ids": 2,
+            "prefab": "adv_appearance_branch (BranchTelop)"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -7667,16 +7788,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "ferris_dress01",
-      "card_score": 0.845,
-      "card_motion": "ac_ferris_dress01_act_itazura01",
       "text_fix": {
         "old": "んん~？\n今、にゃーんか聞きなれない\n変な音がしなかった？",
         "classes": [
           "~>〜"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "ferris_dress01",
+      "card_score": 0.845,
+      "card_motion": "ac_ferris_dress01_act_itazura01"
     }
   },
   {
@@ -8456,16 +8577,16 @@
       "bg_score": 0.888,
       "data_bg_music": "",
       "data_se": "",
-      "card": "ferris_dress01",
-      "card_score": 0.889,
-      "card_idle": true,
       "text_fix": {
         "old": "特別ね~。\nそんなに珍しい物なの？",
         "classes": [
           "~>〜"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "ferris_dress01",
+      "card_score": 0.889,
+      "card_idle": true
     }
   },
   {
@@ -8550,15 +8671,15 @@
       "bg_score": 0.974,
       "data_bg_music": "bgm_adv_comical01_cd2_06",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.898,
       "text_fix": {
         "old": "まあな！　軽くて丈夫、その上\n急な雨でも水を弾いてくれる。\nこう見えて、便利で優秀なヤツなんだぜ？",
         "classes": [
           "ins:、"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.898
     }
   },
   {
@@ -9162,16 +9283,16 @@
       "data_motion": "AC_subaru01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.892,
-      "card_motion": "ac_subaru01_act_oioi",
       "text_fix": {
         "old": "このナツキ・スバル。\n天に誓って悪さなんかしてねえぜ！",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.892,
+      "card_motion": "ac_subaru01_act_oioi"
     }
   },
   {
@@ -9516,16 +9637,16 @@
       "data_motion": "AC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.892,
-      "card_motion": "ac_subaru01_act_kangaeru",
       "text_fix": {
         "old": "フェリちゃんとか言ってたな、あの猫耳娘。\nあれで騎士だってんだから、\n人は見かけによらねえもんだ",
         "classes": [
           "え>ぇ"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.892,
+      "card_motion": "ac_subaru01_act_kangaeru"
     }
   },
   {
@@ -9608,16 +9729,16 @@
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
-      "card": "subaru01",
-      "card_score": 0.899,
-      "card_motion": "ac_subaru01_act_uru_kuzu",
       "text_fix": {
         "old": "まあ、俺には関係のねえことだ。\nさて、さくっと戻らねえとな",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.899,
+      "card_motion": "ac_subaru01_act_uru_kuzu"
     }
   },
   {
@@ -9846,16 +9967,16 @@
       "data_motion": "AC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.872,
-      "card_motion": "ac_subaru01_act_kessin",
       "text_fix": {
         "old": "さっきはでかい口叩いちまったけど、\nこの街って探し物するには広すぎねえ？",
         "classes": [
           "え>ぇ"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.872,
+      "card_motion": "ac_subaru01_act_kessin"
     }
   },
   {
@@ -10007,15 +10128,15 @@
       "bg_score": 0.952,
       "data_bg_music": "",
       "data_se": "",
-      "card": "emilia01",
-      "card_score": 0.762,
       "text_fix": {
         "old": "……あ、まさか\nここがどこかも知らなかったの？\nええと……",
         "classes": [
           "ins:、"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "emilia01",
+      "card_score": 0.762
     }
   },
   {
@@ -10094,16 +10215,16 @@
       "bg_score": 0.952,
       "data_bg_music": "",
       "data_se": "",
-      "card": "pack01",
-      "card_score": 0.806,
-      "card_idle": true,
       "text_fix": {
         "old": "そういえば\nお互いまだ名前も聞いてないよね。\n自己紹介、しておく？",
         "classes": [
           "ins:、"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "pack01",
+      "card_score": 0.806,
+      "card_idle": true
     }
   },
   {
@@ -13097,15 +13218,15 @@
       "bg_score": 0.897,
       "data_bg_music": "",
       "data_se": "",
-      "card": "ferris_dress01",
-      "card_score": 0.812,
       "text_fix": {
         "old": "そ、そんな危にゃいものをなんで！\n……にゃーんちゃって、\nちょっと変わった物ってだけみたいだね",
         "classes": [
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "ferris_dress01",
+      "card_score": 0.812
     }
   },
   {

@@ -194,7 +194,7 @@
     "command": [
       "",
       "",
-      ""
+      "setjunction"
     ],
     "branch_list": [
       {
@@ -303,16 +303,68 @@
       "music": "bgm_adv_every02_cd2_07",
       "data_se": "",
       "se_heard": true,
-      "card": "subaru01",
-      "card_score": 0.854,
-      "card_motion": "ac_subaru01_act_oioi",
       "text_fix": {
         "old": "文明はお約束の中世風、たぶん\n剣と魔法、冒険もありありの世界観……。\nさ、これからどうするかな",
         "classes": [
           "ins:、"
         ],
         "evidence": "A"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "card": "subaru01",
+      "card_score": 0.854,
+      "card_motion": "ac_subaru01_act_oioi",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "setjunction",
+          "class": "setjunction",
+          "confidence": "high",
+          "evidence": {
+            "note": "4 of 4 sightings show the banner, 2 at x1",
+            "sightings": [
+              {
+                "video": "01_72eR71cgL-o",
+                "t": 510.833,
+                "frames": 166,
+                "run_start": 5.13,
+                "run_len": 6.87
+              },
+              {
+                "video": "07_E4zK5O4jaoc",
+                "t": 17.5,
+                "frames": 113,
+                "run_start": 5.1,
+                "run_len": 4.53
+              },
+              {
+                "video": "sb_wSUBxqpD8pI",
+                "t": 111.5,
+                "frames": 127,
+                "run_start": 0.27,
+                "run_len": 5.17
+              },
+              {
+                "video": "sb_LrtYOP_uEaw",
+                "t": 560.0,
+                "frames": 373,
+                "run_start": 0.2,
+                "run_len": 15.33
+              }
+            ],
+            "has_choice_record": true,
+            "route": true,
+            "branches": 2,
+            "next_ids": 2,
+            "prefab": "adv_appearance_branch (BranchTelop)"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -1132,8 +1184,8 @@
     "msg_text": "――果物屋の前・昼",
     "msg_character": "",
     "command": [
-      "",
-      "",
+      "wipeout",
+      "wipein",
       ""
     ],
     "branch_list": [
@@ -1190,8 +1242,131 @@
       "bg_score": 0.981,
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": null,
-      "card_score": 0.963
+      "card_score": 0.963,
+      "commands": [
+        {
+          "slot": 0,
+          "command": "wipeout",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "2 of 3 sightings show the fade, the others do not",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 2
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "01_72eR71cgL-o",
+                "tB": 567.833,
+                "run": [
+                  564.13,
+                  2.57
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.43,
+                "out_len": 0.57,
+                "in_len": 0.5,
+                "start_vs_wait": 0.01,
+                "type": "sweep"
+              },
+              {
+                "video": "sb_LrtYOP_uEaw",
+                "tB": 611.833,
+                "run": [
+                  609.07,
+                  1.5
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.2,
+                "out_len": 0.57,
+                "in_len": 0.57,
+                "start_vs_wait": -1.38,
+                "type": "sweep"
+              },
+              {
+                "video": "sb_wSUBxqpD8pI",
+                "tB": 153.833,
+                "run": null,
+                "kind": null,
+                "bubble_held": null,
+                "out_len": null,
+                "in_len": null,
+                "start_vs_wait": null,
+                "type": null
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "wipein",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "2 of 3 sightings show the fade, the others do not",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 2
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "01_72eR71cgL-o",
+                "tB": 567.833,
+                "run": [
+                  564.13,
+                  2.57
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.43,
+                "out_len": 0.57,
+                "in_len": 0.5,
+                "start_vs_wait": 0.01,
+                "type": "sweep"
+              },
+              {
+                "video": "sb_LrtYOP_uEaw",
+                "tB": 611.833,
+                "run": [
+                  609.07,
+                  1.5
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.2,
+                "out_len": 0.57,
+                "in_len": 0.57,
+                "start_vs_wait": -1.38,
+                "type": "sweep"
+              },
+              {
+                "video": "sb_wSUBxqpD8pI",
+                "tB": 153.833,
+                "run": null,
+                "kind": null,
+                "bubble_held": null,
+                "out_len": null,
+                "in_len": null,
+                "start_vs_wait": null,
+                "type": null
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -2527,8 +2702,8 @@
     "msg_text": "あ、あのリンゴ……こっちだと、\nリンガだっけ？　を売ってるオッチャン！\nざっくり覚えてる！",
     "msg_character": "スバル",
     "command": [
-      "",
-      "",
+      "wipeout",
+      "wipein",
       ""
     ],
     "branch_list": [
@@ -2569,9 +2744,82 @@
       "data_bg_music": "",
       "music": "bgm_adv_comical01_cd2_06",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru01",
       "card_score": 0.688,
-      "card_motion": "ac_subaru01_act_hohoemu"
+      "card_motion": "ac_subaru01_act_hohoemu",
+      "commands": [
+        {
+          "slot": 0,
+          "command": "wipeout",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "02_l329-FAlroM",
+                "tB": 63.5,
+                "run": [
+                  56.17,
+                  1.97
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.4,
+                "out_len": 0.57,
+                "in_len": 0.53,
+                "start_vs_wait": 0.0,
+                "type": "sweep"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "wipein",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "02_l329-FAlroM",
+                "tB": 63.5,
+                "run": [
+                  56.17,
+                  1.97
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.4,
+                "out_len": 0.57,
+                "in_len": 0.53,
+                "start_vs_wait": 0.0,
+                "type": "sweep"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -2658,8 +2906,8 @@
     "msg_text": "何だよ、むっつり黙り込んで……。\n客商売にあるまじき愛想の悪さじゃねぇか？",
     "msg_character": "スバル",
     "command": [
-      "",
-      "",
+      "wipeout",
+      "wipein",
       ""
     ],
     "branch_list": [
@@ -2700,9 +2948,82 @@
       "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru01",
       "card_score": 0.779,
-      "card_motion": "ac_subaru01_act_zetsubou"
+      "card_motion": "ac_subaru01_act_zetsubou",
+      "commands": [
+        {
+          "slot": 0,
+          "command": "wipeout",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "02_l329-FAlroM",
+                "tB": 76.333,
+                "run": [
+                  72.13,
+                  0.97
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.4,
+                "out_len": 0.53,
+                "in_len": 0.57,
+                "start_vs_wait": -0.05,
+                "type": "sweep"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "wipein",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "02_l329-FAlroM",
+                "tB": 76.333,
+                "run": [
+                  72.13,
+                  0.97
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.4,
+                "out_len": 0.53,
+                "in_len": 0.57,
+                "start_vs_wait": -0.05,
+                "type": "sweep"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -3161,16 +3482,16 @@
       "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.887,
-      "card_motion": "ac_subaru01_act_kessin",
       "text_fix": {
         "old": "わりと世知辛いな。\nこれ、俺の記憶の話だよね！？",
         "classes": [
           "。>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.887,
+      "card_motion": "ac_subaru01_act_kessin"
     }
   },
   {
@@ -4040,8 +4361,8 @@
     "msg_text": "こんな路地裏まで、\nよく作り込まれてるんだな",
     "msg_character": "スバル",
     "command": [
-      "",
-      "",
+      "wipeout",
+      "wipein",
       ""
     ],
     "branch_list": [
@@ -4081,9 +4402,82 @@
       "bg_score": 0.992,
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru01",
       "card_score": 0.891,
-      "card_idle": true
+      "card_idle": true,
+      "commands": [
+        {
+          "slot": 0,
+          "command": "wipeout",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "02_l329-FAlroM",
+                "tB": 180.833,
+                "run": [
+                  174.23,
+                  2.17
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.37,
+                "out_len": 0.53,
+                "in_len": 0.5,
+                "start_vs_wait": -0.06,
+                "type": "sweep"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "wipein",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "02_l329-FAlroM",
+                "tB": 180.833,
+                "run": [
+                  174.23,
+                  2.17
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.37,
+                "out_len": 0.53,
+                "in_len": 0.5,
+                "start_vs_wait": -0.06,
+                "type": "sweep"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -4726,15 +5120,15 @@
       "bg_score": 0.988,
       "data_bg_music": "",
       "data_se": "",
-      "card": "shion01",
-      "card_score": 0.864,
       "text_fix": {
         "old": "誤魔化しているかもしれませんが\n前方の怪しげなトリオの方が\n先決です",
         "classes": [
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "shion01",
+      "card_score": 0.864
     }
   },
   {
@@ -4925,15 +5319,15 @@
       "bg_score": 0.989,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.844,
       "text_fix": {
         "old": "喉元まで出かかってるんだが……。\nあの顔の並びを見ていると。\nちょっとイライラしてくるな……",
         "classes": [
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.844
     }
   },
   {
@@ -5191,15 +5585,15 @@
       "data_bg_music": "",
       "music": "bgm_adv_battle01_cd2_12",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.809,
       "text_fix": {
         "old": "うぉわっ！？　あっぶねぇ！\n何だよこいつ……」",
         "classes": [
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.809
     }
   },
   {
@@ -5456,15 +5850,15 @@
       "bg_score": 0.98,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.827,
       "text_fix": {
         "old": "罠ってことは\n俺が狙われてるってことか……！",
         "classes": [
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.827
     }
   },
   {
@@ -5592,16 +5986,16 @@
       "bg_score": 0.977,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.894,
-      "card_idle": true,
       "text_fix": {
         "old": "ったく……頭の中に刺客を差し向けられる\nなんて、記憶をなくす前の俺はよっぽど\n人気者だったんだな』",
         "classes": [
           "mark_swap"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.894,
+      "card_idle": true
     }
   },
   {
@@ -5948,8 +6342,8 @@
     "msg_text": "ふぅ……倒せたな……。\n大したことなくて助かったぜ……",
     "msg_character": "スバル",
     "command": [
-      "",
-      "",
+      "wipeout",
+      "wipein",
       ""
     ],
     "branch_list": [
@@ -5990,9 +6384,82 @@
       "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru01",
       "card_score": 0.878,
-      "card_motion": "ac_subaru01_act_oioi"
+      "card_motion": "ac_subaru01_act_oioi",
+      "commands": [
+        {
+          "slot": 0,
+          "command": "wipeout",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "other": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "02_l329-FAlroM",
+                "tB": 410.0,
+                "run": [
+                  406.07,
+                  1.63
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.63,
+                "out_len": 0.37,
+                "in_len": 0.47,
+                "start_vs_wait": 4.12,
+                "type": "other"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "wipein",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "other": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "02_l329-FAlroM",
+                "tB": 410.0,
+                "run": [
+                  406.07,
+                  1.63
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.63,
+                "out_len": 0.37,
+                "in_len": 0.47,
+                "start_vs_wait": 4.12,
+                "type": "other"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -6251,15 +6718,15 @@
       "bg_score": 0.985,
       "data_bg_music": "",
       "data_se": "",
-      "card": "shion01",
-      "card_score": 0.864,
       "text_fix": {
         "old": "夢幻術師の間では\n『改竄』と呼ばれる技です",
         "classes": [
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "shion01",
+      "card_score": 0.864
     }
   },
   {
@@ -6451,16 +6918,16 @@
       "bg_score": 0.978,
       "data_bg_music": "",
       "data_se": "",
-      "card": "shion01",
-      "card_score": 0.874,
-      "card_idle": true,
       "text_fix": {
         "old": "犯人は近くにいると思われますから。\nその方を探しましょう",
         "classes": [
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "shion01",
+      "card_score": 0.874,
+      "card_idle": true
     }
   },
   {
@@ -6783,15 +7250,15 @@
       "data_bg_music": "",
       "music": "stop",
       "data_se": "",
-      "card": "shion01",
-      "card_score": 0.867,
       "text_fix": {
         "old": "そういうことです。\nでは、次の記憶へいきましょう！",
         "classes": [
           "。>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "shion01",
+      "card_score": 0.867
     }
   },
   {
@@ -6919,15 +7386,15 @@
       "bg_score": 0.82,
       "data_bg_music": "",
       "data_se": "",
-      "card": null,
-      "card_score": 0.72,
       "text_fix": {
         "old": "さあみんな、もうすぐ\n『魔法少女ホワイトグロキシニア』が\n始まる時間だよ」",
         "classes": [
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": null,
+      "card_score": 0.72
     }
   },
   {
@@ -7138,16 +7605,16 @@
       "bg_score": 0.653,
       "data_bg_music": "",
       "data_se": "",
-      "card": "kadomon01",
-      "card_score": 0.787,
-      "card_idle": true,
       "text_fix": {
         "old": "リンガ、1個銅貨2枚だ。\nこんなのも読めなくて大丈夫かよ？",
         "classes": [
           "width"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "kadomon01",
+      "card_score": 0.787,
+      "card_idle": true
     }
   },
   {
@@ -8811,16 +9278,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.729,
-      "card_motion": "ac_subaru01_act_hohoemu",
       "text_fix": {
         "old": "わ、わかった。俺が悪かった」\nだからそんなおっかない顔しないでくれ",
         "classes": [
           "」>！"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.729,
+      "card_motion": "ac_subaru01_act_hohoemu"
     }
   },
   {
@@ -9202,16 +9669,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "ram01",
-      "card_score": 0.692,
-      "card_motion": "ac_ram01_act_punpun",
       "text_fix": {
         "old": "妙な物言いもあったものだわ。\n嘘でも、悪意もなさそうだけれど………\n不愉快だからやめなさい",
         "classes": [
           "del:…"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "ram01",
+      "card_score": 0.692,
+      "card_motion": "ac_ram01_act_punpun"
     }
   }
 ]

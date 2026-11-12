@@ -1327,16 +1327,16 @@
       "bg_score": 0.986,
       "data_bg_music": "",
       "data_se": "",
-      "card": "reinhard01",
-      "card_score": 0.807,
-      "card_idle": true,
       "text_fix": {
         "old": "君は……そうか、知らないのか\nそうだね、家柄ではないけど、\n役柄には近いかもしれない",
         "classes": [
           "ins:。"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "reinhard01",
+      "card_score": 0.807,
+      "card_idle": true
     }
   },
   {
@@ -1740,15 +1740,15 @@
       "bg_score": 0.984,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.784,
       "text_fix": {
         "old": "あー、事情、事情か……。\nいや、そこまで迷惑はかけられねえ。\nあとは自分で何とかするさ",
         "classes": [
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.784
     }
   },
   {
@@ -2182,15 +2182,15 @@
       "bg_score": 0.92,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.772,
       "text_fix": {
         "old": "白いローブを着た、銀髪の女の子だ。\n付け加えると、超絶美少女、",
         "classes": [
           "、>！"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.772
     }
   },
   {
@@ -2495,16 +2495,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.808,
-      "card_motion": "ac_subaru01_act_unazuku",
       "text_fix": {
         "old": "じゃあ……もしその子を見かけたら\n何があっても盗品蔵には近付くなって\n伝えてくれ",
         "classes": [
           "ins:、"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.808,
+      "card_motion": "ac_subaru01_act_unazuku"
     }
   },
   {
@@ -2893,15 +2893,15 @@
       "bg_score": 0.992,
       "data_bg_music": "",
       "data_se": "",
-      "card": null,
-      "card_score": 0.752,
       "text_fix": {
         "old": "――自分で出した結論に従い、フェルトを探\nして貧民街へと足を踏み入れたスバル。フェ\nルトの住処は聞き出せたが………",
         "classes": [
           "del:…@end"
         ],
         "evidence": "B"
-      }
+      },
+      "card": null,
+      "card_score": 0.752
     }
   },
   {
@@ -3612,16 +3612,16 @@
       "bg_score": 0.99,
       "data_bg_music": "",
       "data_se": "",
-      "card": "elsa01",
-      "card_score": 0.766,
-      "card_idle": true,
       "text_fix": {
         "old": "あら？　、そう聞こえたならごめんなさい。\n余計怖がらせてしまったわね",
         "classes": [
           "del:、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "elsa01",
+      "card_score": 0.766,
+      "card_idle": true
     }
   },
   {
@@ -4211,7 +4211,7 @@
     "command": [
       "",
       "",
-      ""
+      "setjunction"
     ],
     "branch_list": [
       {
@@ -4310,7 +4310,45 @@
       "data_bg": "",
       "bg_score": null,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "setjunction",
+          "class": "setjunction",
+          "confidence": "high",
+          "evidence": {
+            "note": "2 of 2 sightings show the banner",
+            "sightings": [
+              {
+                "video": "sb_IP058TxVCCQ",
+                "t": 254.667,
+                "frames": 116,
+                "run_start": 0.1,
+                "run_len": 4.5
+              },
+              {
+                "video": "sb_IP058TxVCCQ",
+                "t": 268.833,
+                "frames": 103,
+                "run_start": -0.03,
+                "run_len": 3.97
+              }
+            ],
+            "has_choice_record": true,
+            "route": true,
+            "branches": 2,
+            "next_ids": 2,
+            "prefab": "adv_appearance_branch (BranchTelop)"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -4506,15 +4544,15 @@
       "data_bg_music": "",
       "music": "bgm_adv_kinpaku01_cd2_23",
       "data_se": "",
-      "card": null,
-      "card_score": 0.751,
       "text_fix": {
         "old": "――勇気を振り絞って、できる限りエルザを\n足止めしようと決心したスバルは、引き続き\n路上でエルザと話す………",
         "classes": [
           "del:…@end"
         ],
         "evidence": "B"
-      }
+      },
+      "card": null,
+      "card_score": 0.751
     }
   },
   {
@@ -5074,15 +5112,15 @@
       "bg_score": 0.989,
       "data_bg_music": "",
       "data_se": "",
-      "card": "elsa01",
-      "card_score": 0.658,
       "text_fix": {
         "old": "ずいぶんな言いようだけど、まあ、いいわ。\n気遣ってくれたみたいだしね",
         "classes": [
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "elsa01",
+      "card_score": 0.658
     }
   },
   {
@@ -5709,16 +5747,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.845,
-      "card_motion": "ac_subaru01_act_shinken",
       "text_fix": {
         "old": "はは、そりゃ、助かるぜ………",
         "classes": [
           "del:…@end"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.845,
+      "card_motion": "ac_subaru01_act_shinken"
     }
   },
   {
@@ -5977,16 +6015,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.819,
-      "card_motion": "ac_subaru01_act_uru_kuzu",
       "text_fix": {
         "old": "つて、いけねえ！\n気を抜いてる場合じゃねえんだ！",
         "classes": [
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.819,
+      "card_motion": "ac_subaru01_act_uru_kuzu"
     }
   },
   {
@@ -6051,9 +6089,6 @@
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
-      "card": "subaru01",
-      "card_score": 0.821,
-      "card_motion": "ac_subaru01_act_uru_kuzu",
       "text_fix": {
         "old": "俺の目的は\nまだ終わっちゃいねえんだからな！",
         "classes": [
@@ -6061,7 +6096,10 @@
           "え>ぇ"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.821,
+      "card_motion": "ac_subaru01_act_uru_kuzu"
     }
   },
   {

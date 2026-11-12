@@ -14,6 +14,11 @@
                                      every edit class has a measured precision of 95% or more (apply: true); the old text,
                                      the edit classes and the evidence level go to _src.text_fix. Lines whose text is not the
                                      one the overlay was made against are left alone (stale)
+  archive/detect/commands.json   (detect_commands.py) -> command[slot] of the line (setjunction, wipeout, wipein) where the
+                                     overlay says apply: true. Joined with <br> after what the slot already holds (stopbgm,
+                                     stopse stay); each applied command goes to _src.commands (slot, command, class,
+                                     confidence, the overlay's evidence) so a re-run first takes exactly those out again
+                                     and transplant_metadata.py can put them back
   NAME_FIXES                                       -> speaker labels the OCR misread
 
 Cards: _src.card is the model on screen (null = nobody) and _src.card_motion the
@@ -327,6 +332,57 @@ def apply_bgm(lines, music):
     return len(changes)
 
 
+def cell_tokens(cell):
+    return [t for t in (cell or '').split('<br>') if t != '']
+
+
+def strip_commands(lines):
+    """Take the commands an earlier run applied (_src.commands) out of their slots, so applying is a fixpoint and
+    apply_bgm / apply_sfx see only what they own."""
+    for x in lines:
+        done = (x.get('_src') or {}).get('commands')
+        if not done:
+            continue
+        for c in done:
+            toks = [t for t in cell_tokens(x['command'][c['slot']]) if t != c['command']]
+            x['command'][c['slot']] = '<br>'.join(toks)
+        x['_src'].pop('commands')
+
+
+def join_command(cmds, slot, command):
+    """Put `command` into cmds[slot], after what is there (<br> between commands, as the client's grammar reads it)."""
+    toks = cell_tokens(cmds[slot])
+    if command not in toks:
+        toks.append(command)
+    cmds[slot] = '<br>'.join(toks)
+
+
+def apply_commands(lines, overlay, stats):
+    """archive/detect/commands.json: {lines: {"video|t": {scenario_id, commands: [{slot, command, class, evidence,
+    confidence, apply}]}}}, keyed by the line's _src.video / _src.t. Only apply: true entries are written; a line whose
+    scenario id is not the one the overlay was made for is left alone (stale)."""
+    for x in lines:
+        src = x.get('_src') or {}
+        if src.get('t') is None or not src.get('video'):
+            continue
+        e = overlay.get(f"{src['video']}|{src['t']}")
+        if not e:
+            continue
+        todo = [c for c in e['commands'] if c['apply']]
+        if not todo:
+            continue
+        if e['scenario_id'] != x['scenario_id']:
+            stats['stale'] += 1
+            continue
+        src.setdefault('data_command', list(x['command']))
+        for c in sorted(todo, key=lambda c: c['slot']):
+            join_command(x['command'], c['slot'], c['command'])
+            src.setdefault('commands', []).append({'slot': c['slot'], 'command': c['command'], 'class': c['class'],
+                                                  'confidence': c['confidence'], 'evidence': c['evidence'],
+                                                  'source': 'archive/detect/commands.json'})
+            stats[c['command']] += 1
+
+
 def main():
     global ANN, DETECT
     scenario, scratch = os.path.join(ARCHIVE, 'scenario'), False
@@ -351,6 +407,8 @@ def main():
     sfx = load('sfx_hits.json')
     text_fix = (load('text_fix.json') or {}).get('lines', {})
     text_stats = collections.Counter()
+    cmd_overlay = (load('commands.json') or {}).get('lines', {})
+    cmd_stats = collections.Counter()
     speaker_fam = speaker_families(cards)
     if load('placement.json') and not scratch:
         shutil.copy2(os.path.join(ARCHIVE, 'detect', 'placement.json'), os.path.join(LIVE2D, 'placement.json'))
@@ -463,6 +521,7 @@ def main():
                     motions[slot] = game_name
                     n_card += 1
                 x['motion'] = NL.join(motions)
+        strip_commands(lines)           # (before apply_bgm / apply_sfx, which rebuild stopbgm / stopse in the free slots)
         # a choice's reward: what the points bar gained across it, in each recording that took
         # an option (straightbet took both). The bar counts up during the following line, so
         # the reward is the first change in the next few lines that recording showed.
@@ -472,6 +531,7 @@ def main():
         n_bgm = apply_bgm(lines, music)
         n_se = apply_sfx(lines, sfx)
         apply_text(lines, text_fix, text_stats)
+        apply_commands(lines, cmd_overlay, cmd_stats)
         json.dump(lines, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
         for x in lines:
             x.pop('_src', None)
@@ -480,6 +540,7 @@ def main():
 
     print('wiki overlay:', dict(wiki_stats))
     print('text overlay:', dict(text_stats))
+    print('commands overlay:', dict(cmd_stats))
 
 
 if __name__ == '__main__':

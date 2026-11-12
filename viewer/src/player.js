@@ -4,6 +4,7 @@ import * as PIXI from 'pixi.js';
 import { after, sleep, everyTick } from './clock.js';
 import { instantiate, TMPText, animate } from './unityui.js';
 import { W, H, REC, family } from './stage.js';
+import { CommandRunner, hasCommand } from './commands.js';
 
 // a dialogue choice, measured from the line going out (02 10:02.0): press 1.8 s before,
 // select (handle past the collider) 1.5 s, decide 1.2 s; the screen then stays blurred
@@ -40,6 +41,8 @@ export class Player extends EventTarget {
     this.textOption = 0;         // 0 middle, 1 high, 2 instant (AdvOptionManager.TextSpeed)
     this.chooser = null;         // auto mode: (line, branches) -> branch index
     this.token = 0;
+    this.cmds = new CommandRunner(this);     // command[0..2] of each line (commands.js)
+    this.heldPanel = null;                   // the bubble kept up through the next line's wipe-out
   }
 
   async init() {
@@ -150,6 +153,8 @@ export class Player extends EventTarget {
     this.stage.stopMovie();
     this.stage.setEffect(null);
     this.stage.stopSe();
+    this.cmds.coverAll(false);
+    this.cmds.reset();
   }
 
   async play(section, lines, videos, movies, startId = null, endId = null) {
@@ -166,7 +171,7 @@ export class Player extends EventTarget {
       const last = f => [...before].reverse().find(x => x[f])?.[f];
       if (last('bg_picture')) await this.stage.setBackground(last('bg_picture'));
       // the music playing then: the latest track started, unless a stopbgm came after it
-      const lastMusic = [...before].reverse().find(x => x.bg_music || x.command?.includes('stopbgm'));
+      const lastMusic = [...before].reverse().find(x => x.bg_music || hasCommand(x, 'stopbgm'));
       if (lastMusic?.bg_music) this.stage.playBgm(lastMusic.bg_music);
     }
     let n = 0;
@@ -207,9 +212,15 @@ export class Player extends EventTarget {
       await sleep(600 / this.timeScale);
       return this.nextOf(line, 0);
     }
+    // command[0] (stopbgm / stopse from detect_bgm.py / detect_sfx.py, wipeout, ... from detect_commands.py): the client runs it after
+    // the line's setup and before the card. The card view (background + character) only changes with the card, so a wipe-out in
+    // this slot covers the previous picture, and the background is set under it.
+    this.cmds.reset();
+    await this.cmds.run(line, 0, token);
+    if (token !== this.token) return null;
+    this.heldPanel?.show(false);                  // the previous line's bubble stayed up while the picture wiped out
+    this.heldPanel = null;
     if (line.bg_picture) await st.setBackground(line.bg_picture);
-    if (line.command?.includes('stopbgm')) st.stopBgm();    // (ADV command, detect_bgm.py)
-    if (line.command?.includes('stopse')) st.stopSe();      // (ADV command, detect_sfx.py)
     if (line.se) st.playSe(line.se);
     if (line.bg_music) st.playBgm(line.bg_music);
     st.setEffect(line._src?.effect || null);         // a screen effect seen in the recording (detect_bg.py)
@@ -244,6 +255,8 @@ export class Player extends EventTarget {
       if (motion) st.playMotion(motion);
     }
 
+    await this.cmds.run(line, 1, token);          // command[1]: the card is in, the text is not (wipein)
+    if (token !== this.token) return null;
     const panel = line.msg_character ? this.panels.chara : this.panels.system;
     const other = panel === this.panels.chara ? this.panels.system : this.panels.chara;
     other.show(false);
@@ -275,6 +288,7 @@ export class Player extends EventTarget {
     const lineStart = performance.now();
     // the moment the recordings date a line by (its bubble appears and typing starts)
     this.dispatchEvent(new CustomEvent('textStart', { detail: { line, t: lineStart } }));
+    const slot2 = this.cmds.run(line, 2, token);  // command[2]: runs while the text types, before the wait for the player (setjunction)
     if (this.textOption === 2 && !fullVoice) body.text.reveal(Infinity);
     else {
       body.text.reveal(0);
@@ -290,6 +304,7 @@ export class Player extends EventTarget {
       this.wake = null;
       body.text.reveal(Infinity);
     }
+    await slot2;
     if (token !== this.token) return null;
     arrow?.show(true);
 
@@ -337,6 +352,13 @@ export class Player extends EventTarget {
       this.swapping = st.cardReturn(card);
       return this.nextOf(line, pick);
     }
+    // a wipe-out in the next line's command[0] takes over: the recordings keep the bubble and the old card up until the
+    // picture has wiped out
+    if (following && hasCommand(following, 'wipeout', 0)) {
+      this.heldPanel = panel;
+      arrow?.show(false);
+      return this.nextOf(line, pick);
+    }
     // a character switch dissolves together with the bubble (detected cards only)
     if (card !== undefined) {
       this.cardBefore = st.current?.id;
@@ -362,8 +384,11 @@ export class Player extends EventTarget {
     const options = line.branch_list.map(b => b.msg_quote_subject || b.msg_quote);
     const replies = line.branch_list.map(b => (b.msg_quote_subject ? b.msg_quote : ''));
     const nexts = new Set(line.branch_list.map(b => b.transition_list?.[0]?.next_scenario_id));
-    const route = c.route || nexts.size > 1;
+    // the 分岐発生 telop: setjunction (command) sets View.mIsShowJunction and View.ShowUI draws the telop with the choice UI. Sections
+    // that were never rebuilt (no _src: raw server data, which dropped every command) keep the old inference from the branches.
+    const route = this.cmds.junction || (!line._src && (c.route || nexts.size > 1));
     const banner = route ? this.gui.find('root_appearance_branch') : null;
+    const pulse = { stop: false };
     const lr = ['l', 'r'];
     const sides = [this.choose.find('root_subaru_l'), this.choose.find('root_subaru_r')];
     const large = [this.gui.find('adv_tell_large_l'), this.gui.find('adv_tell_large_r')];
@@ -436,8 +461,14 @@ export class Player extends EventTarget {
     this.choose.show(true);
     // a route choice announces itself with the 分岐発生 banner (adv_appearance_branch)
     if (banner) {
+      // entry, then the pulse (loop_entry once, loop repeating) until the handle is pressed
       banner.show(true);
-      animate(banner.find('anim_root'), 'adv_appearance_branch_entry');
+      const root = banner.find('anim_root');
+      (async () => {
+        await animate(root, 'adv_appearance_branch_entry', pulse);
+        await animate(root, 'adv_appearance_branch_loop_entry', pulse);
+        while (!pulse.stop) await animate(root, 'adv_appearance_branch_loop', pulse);
+      })();
     }
     animate(slider, 'adv_slider_base_entry');
     animate(handle.find('anim_root'), 'adv_choose_handle_entry');
@@ -455,7 +486,10 @@ export class Player extends EventTarget {
     if (token !== this.token) return pick;
     // press: the scene becomes a card, the slider switches to its pressed states
     const st = this.stage;
-    if (banner) animate(banner.find('anim_root'), 'adv_appearance_branch_out').then(() => banner.show(false));
+    if (banner) {
+      pulse.stop = true;
+      animate(banner.find('anim_root'), 'adv_appearance_branch_out').then(() => banner.show(false));
+    }
     await Promise.all([
       st.cardPress(),
       animate(slider, 'adv_slider_base_entry_pressed'),
@@ -601,6 +635,7 @@ export class Player extends EventTarget {
     const subText = this.subtitle ||= this.makeSubtitle();
     subText.view.visible = true;
     this.menu.show(false);                       // the game hides LOG/AUTO/SPEED during clips
+    await this.cmds.run(line, 1, token);         // Movie_Init: card in, command[1], then the clip
     const video = st.playMovie(line.video, meta?.geometry);
     this.dispatchEvent(new CustomEvent('textStart', { detail: { line, t: performance.now() } }));   // the clip starts
     let i = 0;

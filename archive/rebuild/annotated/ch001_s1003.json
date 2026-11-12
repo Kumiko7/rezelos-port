@@ -365,16 +365,16 @@
       "bg_score": 0.978,
       "data_bg_music": "",
       "data_se": "",
-      "card": "emilia02",
-      "card_score": 0.713,
-      "card_idle": true,
       "text_fix": {
         "old": "とぼけないで、\n知らないなんて言わせないわ",
         "classes": [
           "、>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "emilia02",
+      "card_score": 0.713,
+      "card_idle": true
     }
   },
   {
@@ -523,16 +523,16 @@
       "bg_score": 0.978,
       "data_bg_music": "",
       "data_se": "",
-      "card": "emilia01",
-      "card_score": 0.711,
-      "card_idle": true,
       "text_fix": {
         "old": "誰に言われたか知らないけど。\n趣味が悪すぎる。乗る方も乗る方よ",
         "classes": [
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "emilia01",
+      "card_score": 0.711,
+      "card_idle": true
     }
   },
   {
@@ -1582,15 +1582,15 @@
       "bg_score": 0.978,
       "data_bg_music": "",
       "data_se": "",
-      "card": "emilia01",
-      "card_score": 0.675,
       "text_fix": {
         "old": "いえ、それは後回しよ。\n早く追いかけないと！",
         "classes": [
           "。>、"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "emilia01",
+      "card_score": 0.675
     }
   },
   {
@@ -1938,15 +1938,15 @@
       "bg_score": 0.995,
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.814,
       "text_fix": {
         "old": "クソッ……」\n誰かもっと……俺に優しくしろよ……！\n何のための……異世界召喚だよ……！",
         "classes": [
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.814
     }
   },
   {
@@ -2016,16 +2016,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "kan01",
-      "card_score": 0.78,
-      "card_motion": "ac_kan01_act_ikaru",
       "text_fix": {
         "old": "てめえ、なにブッブツ言ってんだぁ？",
         "classes": [
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "kan01",
+      "card_score": 0.78,
+      "card_motion": "ac_kan01_act_ikaru"
     }
   },
   {
@@ -2245,15 +2245,15 @@
       "bg_score": 0.995,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.779,
       "text_fix": {
         "old": "ビビんのも無理ねえが、\n素直に従えば痛え思いはしねえで済むぜ",
         "classes": [
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.779
     }
   },
   {
@@ -2335,16 +2335,16 @@
       "data_motion": "\nAC_subaru01_act_egao",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.788,
-      "card_motion": "ac_subaru01_act_kangaeru",
       "text_fix": {
         "old": "邪魔、すんな！\n俺はいかなきゃいけねえところが\nあるんだよ！",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.788,
+      "card_motion": "ac_subaru01_act_kangaeru"
     }
   },
   {
@@ -2655,7 +2655,7 @@
     "command": [
       "",
       "",
-      ""
+      "setjunction"
     ],
     "branch_list": [
       {
@@ -2757,7 +2757,45 @@
       "bg_score": 0.874,
       "data_bg_music": "",
       "music": "bgm_adv_battle02_cd2_17",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "setjunction",
+          "class": "setjunction",
+          "confidence": "high",
+          "evidence": {
+            "note": "2 of 2 sightings show the banner",
+            "sightings": [
+              {
+                "video": "sb_f6PX-DVw2bo",
+                "t": 170.667,
+                "frames": 96,
+                "run_start": 0.33,
+                "run_len": 4.0
+              },
+              {
+                "video": "sb_f6PX-DVw2bo",
+                "t": 284.667,
+                "frames": 91,
+                "run_start": 0.2,
+                "run_len": 3.53
+              }
+            ],
+            "has_choice_record": true,
+            "route": true,
+            "branches": 2,
+            "next_ids": 2,
+            "prefab": "adv_appearance_branch (BranchTelop)"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -3670,16 +3708,16 @@
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
-      "card": "subaru01",
-      "card_score": 0.876,
-      "card_motion": "ac_subaru01_act_oioi",
       "text_fix": {
         "old": "……なあ、オッチャン。\n俺のこの顔を見るのって、何回目？",
         "classes": [
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.876,
+      "card_motion": "ac_subaru01_act_oioi"
     }
   },
   {
@@ -5129,16 +5167,16 @@
       "bg_score": 0.984,
       "data_bg_music": "",
       "data_se": "",
-      "card": "crusch01",
-      "card_score": 0.798,
-      "card_idle": true,
       "text_fix": {
         "old": "卿のことはフェリスが発見して治療した。\n傷が深く危険な状態だったそうだ。\nフェリスの治療なら問題ないと思うが………",
         "classes": [
           "del:…@end"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "crusch01",
+      "card_score": 0.798,
+      "card_idle": true
     }
   },
   {
@@ -5276,16 +5314,16 @@
       },
       "data_bg_music": "",
       "data_se": "",
-      "card": "ferris_dress01",
-      "card_score": 0.732,
-      "card_motion": "ac_ferris_dress01_act_tameiki",
       "text_fix": {
         "old": "やーん、クルシュ様ってば褒めすぎですよ。\nそんな真っ直ぐ凛々しく言われたら、\nもうフェリちゃんメロメロ~",
         "classes": [
           "~>〜"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "ferris_dress01",
+      "card_score": 0.732,
+      "card_motion": "ac_ferris_dress01_act_tameiki"
     }
   },
   {
@@ -5434,16 +5472,16 @@
       "bg_score": 0.921,
       "data_bg_music": "",
       "data_se": "",
-      "card": "ferris_dress01",
-      "card_score": 0.841,
-      "card_idle": true,
       "text_fix": {
         "old": "クルシュ様、クルシュ様。\n気にするところってそこですかぁ？",
         "classes": [
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "ferris_dress01",
+      "card_score": 0.841,
+      "card_idle": true
     }
   },
   {
@@ -6287,16 +6325,16 @@
       "bg_score": 0.92,
       "data_bg_music": "",
       "data_se": "",
-      "card": "ferris_dress01",
-      "card_score": 0.852,
-      "card_idle": true,
       "text_fix": {
         "old": "別に、そんな不安がらなくても、\nお金取ったりしにゃいってば~、もう",
         "classes": [
           "~>〜"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "ferris_dress01",
+      "card_score": 0.852,
+      "card_idle": true
     }
   },
   {
@@ -6857,15 +6895,15 @@
       "bg_score": 0.997,
       "data_bg_music": "",
       "data_se": "",
-      "card": null,
-      "card_score": 0.769,
       "text_fix": {
         "old": "スバルきゅん、起きてる~？",
         "classes": [
           "~>〜"
         ],
         "evidence": "B"
-      }
+      },
+      "card": null,
+      "card_score": 0.769
     }
   },
   {
@@ -7147,15 +7185,15 @@
       "bg_score": 0.997,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.747,
       "text_fix": {
         "old": "これならもう動けそうだし\n何か手伝えることとかないか？\n置いてもらってるだけだと据わりが悪くて",
         "classes": [
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.747
     }
   },
   {
@@ -7224,8 +7262,6 @@
       "bg_score": 0.961,
       "data_bg_music": "",
       "data_se": "",
-      "card": "ferris01",
-      "card_score": 0.797,
       "text_fix": {
         "old": "ダ~メ。傷は塞がってるけど。\n血が全然足りてないんだから。\n今は大人しくしててネ",
         "classes": [
@@ -7233,7 +7269,9 @@
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "ferris01",
+      "card_score": 0.797
     }
   },
   {
@@ -7303,15 +7341,15 @@
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
-      "card": "subaru01",
-      "card_score": 0.677,
       "text_fix": {
         "old": "ぐぐぐ、やっぱダメか……。\n全然大丈夫だと思うんだけどな………",
         "classes": [
           "del:…@end"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.677
     }
   },
   {
@@ -8102,16 +8140,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "ferris_dress01",
-      "card_score": 0.841,
-      "card_motion": "ac_ferris_dress01_act_nayamu",
       "text_fix": {
         "old": "命拾いして目が覚めて。\n最初に気にするのがそれにゃわけ？\n変な子、見つけちゃったかな？",
         "classes": [
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "ferris_dress01",
+      "card_score": 0.841,
+      "card_motion": "ac_ferris_dress01_act_nayamu"
     }
   },
   {
@@ -8319,16 +8357,16 @@
       "bg_score": 0.978,
       "data_bg_music": "",
       "data_se": "",
-      "card": "emilia02",
-      "card_score": 0.713,
-      "card_idle": true,
       "text_fix": {
         "old": "誰に吹き込まれたのか知らないけど。\nあなたに名前を答える義理はないわ",
         "classes": [
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "emilia02",
+      "card_score": 0.713,
+      "card_idle": true
     }
   }
 ]

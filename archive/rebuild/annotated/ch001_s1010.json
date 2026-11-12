@@ -1376,7 +1376,7 @@
     "command": [
       "stopse",
       "",
-      ""
+      "setjunction"
     ],
     "branch_list": [
       {
@@ -1483,8 +1483,53 @@
       "bg_score": 0.965,
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "stopse",
+        "",
+        ""
+      ],
       "card": "emilia01",
-      "card_score": 0.836
+      "card_score": 0.836,
+      "commands": [
+        {
+          "slot": 2,
+          "command": "setjunction",
+          "class": "setjunction",
+          "confidence": "high",
+          "evidence": {
+            "note": "3 of 3 sightings show the banner, 1 at x1",
+            "sightings": [
+              {
+                "video": "04__mvM4cpWQ48",
+                "t": 98.5,
+                "frames": 159,
+                "run_start": 3.43,
+                "run_len": 6.23
+              },
+              {
+                "video": "sb_2t1DbGJ84E4",
+                "t": 89.167,
+                "frames": 172,
+                "run_start": 0.07,
+                "run_len": 6.5
+              },
+              {
+                "video": "sb_2t1DbGJ84E4",
+                "t": 164.167,
+                "frames": 139,
+                "run_start": 0.1,
+                "run_len": 5.23
+              }
+            ],
+            "has_choice_record": true,
+            "route": true,
+            "branches": 2,
+            "next_ids": 2,
+            "prefab": "adv_appearance_branch (BranchTelop)"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -1898,16 +1943,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.842,
-      "card_motion": "ac_subaru01_act_oioi",
       "text_fix": {
         "old": "……はい。\n消えたコインはこんなところにおりました",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.842,
+      "card_motion": "ac_subaru01_act_oioi"
     }
   },
   {
@@ -3550,7 +3595,7 @@
     "command": [
       "",
       "",
-      ""
+      "setjunction"
     ],
     "branch_list": [
       {
@@ -3598,7 +3643,38 @@
       "bg_score": null,
       "data_bg_music": "",
       "data_se": "",
-      "se_heard": true
+      "se_heard": true,
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "setjunction",
+          "class": "setjunction",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the banner, 1 at x1",
+            "sightings": [
+              {
+                "video": "04__mvM4cpWQ48",
+                "t": 214.833,
+                "frames": 68,
+                "run_start": 0.0,
+                "run_len": 2.5
+              }
+            ],
+            "has_choice_record": false,
+            "route": false,
+            "branches": 1,
+            "next_ids": 1,
+            "prefab": "adv_appearance_branch (BranchTelop)"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -5005,16 +5081,16 @@
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
-      "card": "subaru01",
-      "card_score": 0.886,
-      "card_motion": "ac_subaru01_act_uru_kuzu",
       "text_fix": {
         "old": "これはコンポタ………\nって言ってもわかんねえか",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.886,
+      "card_motion": "ac_subaru01_act_uru_kuzu"
     }
   },
   {
@@ -6180,16 +6256,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "mimi01",
-      "card_score": 0.726,
-      "card_motion": "ac_mimi01_act_ikaru",
       "text_fix": {
         "old": "うー、そこをなんとかー。\nお金ならお嬢が………",
         "classes": [
           "del:…@end"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "mimi01",
+      "card_score": 0.726,
+      "card_motion": "ac_mimi01_act_ikaru"
     }
   },
   {
@@ -7079,16 +7155,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.744,
-      "card_motion": "ac_subaru01_act_zetsubou",
       "text_fix": {
         "old": "なんだなんだ！？\nでけぇ声だな、オイン",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.744,
+      "card_motion": "ac_subaru01_act_zetsubou"
     }
   },
   {
@@ -7894,16 +7970,16 @@
           "magnitude_verified": false
         }
       },
-      "card": "ricardo01",
-      "card_score": 0.741,
-      "card_motion": "ac_ricardo01_act_ikaru",
       "text_fix": {
         "old": "ところでやけど、兄ちやんの方こそ、\nミミに悪さしとったわけやないわな？",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "ricardo01",
+      "card_score": 0.741,
+      "card_motion": "ac_ricardo01_act_ikaru"
     }
   },
   {
@@ -8069,9 +8145,6 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "ricardo01",
-      "card_score": 0.872,
-      "card_motion": "ac_ricardo01_act_egao",
       "text_fix": {
         "old": "ま、ミミになんかしようとしても\n兄ちゃんやったら返り討ちってなもんやろ\nそんくらい、腕は立つからなぁ」",
         "classes": [
@@ -8079,7 +8152,10 @@
           "」>！"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "ricardo01",
+      "card_score": 0.872,
+      "card_motion": "ac_ricardo01_act_egao"
     }
   },
   {
@@ -8492,16 +8568,16 @@
       "bg_score": null,
       "data_bg_music": "",
       "data_se": "",
-      "card": "ricardo01",
-      "card_score": 0.741,
-      "card_idle": true,
       "text_fix": {
         "old": "冗談言うてどないすんねや。\nま、兄ちゃんやったら。\n二秒であの世いきってところやろな",
         "classes": [
           "。>、"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "ricardo01",
+      "card_score": 0.741,
+      "card_idle": true
     }
   },
   {
@@ -8581,16 +8657,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "mimi01",
-      "card_score": 0.662,
-      "card_motion": "ac_mimi01_act_tameiki",
       "text_fix": {
         "old": "おー、二秒、二秒|\nおにーさん、ようがんばりましたなー！",
         "classes": [
           "sub_other"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "mimi01",
+      "card_score": 0.662,
+      "card_motion": "ac_mimi01_act_tameiki"
     }
   },
   {
@@ -8915,16 +8991,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "mimi01",
-      "card_score": 0.818,
-      "card_motion": "ac_mimi01_act_tameiki",
       "text_fix": {
         "old": "で、このおにーさん、すごーいいひと！\nミミにほんこたくれた！",
         "classes": [
           "dakuten"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "mimi01",
+      "card_score": 0.818,
+      "card_motion": "ac_mimi01_act_tameiki"
     }
   },
   {
@@ -9004,16 +9080,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "ricardo01",
-      "card_score": 0.792,
-      "card_motion": "ac_ricardo01_act_nayamu",
       "text_fix": {
         "old": "なんや、ミミ\n初対面の相手に餌付けされよって。\nほんまにしゃあないやっちゃなぁ",
         "classes": [
           "ins:、"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "ricardo01",
+      "card_score": 0.792,
+      "card_motion": "ac_ricardo01_act_nayamu"
     }
   },
   {
@@ -9264,16 +9340,16 @@
           "magnitude_verified": false
         }
       },
-      "card": "ricardo01",
-      "card_score": 0.818,
-      "card_idle": true,
       "text_fix": {
         "old": "ワイはリカードっちゆうねん。\nどうや、兄ちゃん、このあと用事は？\nミミが世話になった礼に飯でもいかんか？",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "ricardo01",
+      "card_score": 0.818,
+      "card_idle": true
     }
   },
   {
@@ -9751,16 +9827,16 @@
       "data_motion": "AC_subaru01_act_odoroku",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.916,
-      "card_motion": "ac_subaru01_act_uru_kuzu",
       "text_fix": {
         "old": "で、迷子問題を解決したはいいですが。\nだいぶ遠回りになった件について。\nお姉さんはどう釈明をなさるんでしょーか",
         "classes": [
           "。>、"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.916,
+      "card_motion": "ac_subaru01_act_uru_kuzu"
     }
   },
   {
@@ -10745,16 +10821,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.9,
-      "card_motion": "ac_subaru01_act_shinken",
       "text_fix": {
         "old": "他の誰でもなく\n君にだけは言われたくねえな",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.9,
+      "card_motion": "ac_subaru01_act_shinken"
     }
   },
   {
@@ -10829,15 +10905,15 @@
       "bg_score": 0.975,
       "data_bg_music": "",
       "data_se": "",
-      "card": "emilia01",
-      "card_score": 0.81,
       "text_fix": {
         "old": "悪い子じや、ないのよね……",
         "classes": [
           "small_kana"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "emilia01",
+      "card_score": 0.81
     }
   },
   {
@@ -11370,15 +11446,15 @@
       "bg_score": 0.975,
       "data_bg_music": "",
       "data_se": "",
-      "card": "emilia01",
-      "card_score": 0.805,
       "text_fix": {
         "old": "――あ",
         "classes": [
           "あ>ぁ"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "emilia01",
+      "card_score": 0.805
     }
   },
   {
@@ -11669,16 +11745,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.9,
-      "card_motion": "ac_subaru01_act_shinken",
       "text_fix": {
         "old": "そんな理由じゃ殴られた側は\n納得いかねえよ。\nプニプニだったから許すけど",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.9,
+      "card_motion": "ac_subaru01_act_shinken"
     }
   },
   {
@@ -11754,16 +11830,16 @@
       "data_motion": "\nAC_pack01_act_ikaru",
       "data_bg_music": "",
       "data_se": "",
-      "card": "pack01",
-      "card_score": 0.763,
-      "card_motion": "ac_pack01_act_nayamu",
       "text_fix": {
         "old": "ボクも別に怒って叩いたわけじゃないよ。\nどっちかつていうと、逆だね",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "pack01",
+      "card_score": 0.763,
+      "card_motion": "ac_pack01_act_nayamu"
     }
   },
   {
@@ -12015,7 +12091,7 @@
     "command": [
       "",
       "",
-      ""
+      "setjunction"
     ],
     "branch_list": [
       {
@@ -12071,9 +12147,47 @@
       "data_motion": "AC_subaru01_act_hohoemu\n",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru01",
       "card_score": 0.876,
-      "card_motion": "ac_subaru01_act_kessin"
+      "card_motion": "ac_subaru01_act_kessin",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "setjunction",
+          "class": "setjunction",
+          "confidence": "high",
+          "evidence": {
+            "note": "2 of 2 sightings show the banner, 1 at x1",
+            "sightings": [
+              {
+                "video": "04__mvM4cpWQ48",
+                "t": 762.667,
+                "frames": 171,
+                "run_start": 3.87,
+                "run_len": 6.7
+              },
+              {
+                "video": "sb_2t1DbGJ84E4",
+                "t": 820.833,
+                "frames": 146,
+                "run_start": 0.33,
+                "run_len": 5.67
+              }
+            ],
+            "has_choice_record": false,
+            "route": false,
+            "branches": 1,
+            "next_ids": 1,
+            "prefab": "adv_appearance_branch (BranchTelop)"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -12493,7 +12607,7 @@
     "command": [
       "",
       "",
-      ""
+      "setjunction"
     ],
     "branch_list": [
       {
@@ -12537,9 +12651,40 @@
       "data_motion": "AC_subaru01_act_hohoemu\n",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru01",
       "card_score": 0.761,
-      "card_motion": "ac_subaru01_act_kessin"
+      "card_motion": "ac_subaru01_act_kessin",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "setjunction",
+          "class": "setjunction",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the banner, 1 at x1",
+            "sightings": [
+              {
+                "video": "04__mvM4cpWQ48",
+                "t": 815.0,
+                "frames": 171,
+                "run_start": 0.2,
+                "run_len": 6.7
+              }
+            ],
+            "has_choice_record": false,
+            "route": false,
+            "branches": 1,
+            "next_ids": 1,
+            "prefab": "adv_appearance_branch (BranchTelop)"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -13454,15 +13599,15 @@
       "data_character": "subaru01\npack01",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru_gown01",
-      "card_score": 0.619,
       "text_fix": {
         "old": "あっ、ユリウス殿\nいえ、騎士殿のお手を\n煩わせることでは……！",
         "classes": [
           "ins:！"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru_gown01",
+      "card_score": 0.619
     }
   },
   {
@@ -13965,16 +14110,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "julius01",
-      "card_score": 0.868,
-      "card_motion": "ac_julius01_act_unazuku",
       "text_fix": {
         "old": "とにかく。\n目的の品の名前や特徴も言えないようでは\n協力したくとも難しい",
         "classes": [
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "julius01",
+      "card_score": 0.868,
+      "card_motion": "ac_julius01_act_unazuku"
     }
   },
   {
@@ -14236,16 +14381,16 @@
           "magnitude_verified": false
         }
       },
-      "card": "julius01",
-      "card_score": 0.702,
-      "card_motion": "ac_julius01_act_ikaru",
       "text_fix": {
         "old": "どうやら言葉に嘘はないようだが\n正式に対応するには相応の手続きが\n必要なんだ。やはり、協力はできない",
         "classes": [
           "ins:、"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "julius01",
+      "card_score": 0.702,
+      "card_motion": "ac_julius01_act_ikaru"
     }
   },
   {
@@ -14888,16 +15033,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.912,
-      "card_motion": "ac_subaru01_act_shinken",
       "text_fix": {
         "old": "いいのかよ、そんな態度で。\n今度はこうして、ほれ\nお得意様候補を連れてきてやったんだぜ？",
         "classes": [
           "ins:、"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.912,
+      "card_motion": "ac_subaru01_act_shinken"
     }
   },
   {
@@ -15717,16 +15862,16 @@
       "bg_score": 0.981,
       "data_bg_music": "",
       "data_se": "",
-      "card": "julius01",
-      "card_score": 0.819,
-      "card_idle": true,
       "text_fix": {
         "old": "ふふつ。主人のお店なので\nちょっと立ち寄ったんですよ",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "julius01",
+      "card_score": 0.819,
+      "card_idle": true
     }
   },
   {
@@ -16634,16 +16779,16 @@
       "bg_score": 0.981,
       "data_bg_music": "",
       "data_se": "",
-      "card": "emilia01",
-      "card_score": 0.899,
-      "card_idle": true,
       "text_fix": {
         "old": "ふふつ。ほらね。ちゃんとめぐりめぐって、\n私たちのためになったじゃない？",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "emilia01",
+      "card_score": 0.899,
+      "card_idle": true
     }
   },
   {
@@ -17382,16 +17527,16 @@
           "magnitude_verified": false
         }
       },
-      "card": "kadomon01",
-      "card_score": 0.867,
-      "card_idle": true,
       "text_fix": {
         "old": "……ひよっとすると、\nフェルトの奴かもしれねえな。\n貧民街でもはしっこくて有名だ",
         "classes": [
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "card": "kadomon01",
+      "card_score": 0.867,
+      "card_idle": true
     }
   },
   {
@@ -18105,16 +18250,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.835,
-      "card_motion": "ac_subaru01_act_oioi",
       "text_fix": {
         "old": "悪い、そこ重要だよな。女の子だよ",
         "classes": [
           "small_kana"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.835,
+      "card_motion": "ac_subaru01_act_oioi"
     }
   },
   {
@@ -18384,15 +18529,15 @@
       "bg_score": 0.98,
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.635,
       "text_fix": {
         "old": "ん？　、誰だ？",
         "classes": [
           "del:、"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.635
     }
   },
   {
@@ -18851,16 +18996,16 @@
       "bg_score": null,
       "data_bg_music": "",
       "data_se": "",
-      "card": "ricardo01",
-      "card_score": 0.747,
-      "card_idle": true,
       "text_fix": {
         "old": "おお、そやったんか。\nしたら、しゃあないわない",
         "classes": [
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "ricardo01",
+      "card_score": 0.747,
+      "card_idle": true
     }
   },
   {
@@ -18928,16 +19073,16 @@
       "data_motion": "",
       "data_bg_music": "",
       "data_se": "",
-      "card": "ricardo01",
-      "card_score": 0.699,
-      "card_motion": "ac_ricardo01_act_bikkuri",
       "text_fix": {
         "old": "餌付けとはよう言うわし\nま、ミミに一番効果的な方法やけどな！",
         "classes": [
           "sub_other"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "ricardo01",
+      "card_score": 0.699,
+      "card_motion": "ac_ricardo01_act_bikkuri"
     }
   },
   {
@@ -20469,7 +20614,7 @@
     "command": [
       "",
       "",
-      ""
+      "setjunction"
     ],
     "branch_list": [
       {
@@ -20513,9 +20658,40 @@
       "data_motion": "AC_subaru01_act_hohoemu\n",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru01",
       "card_score": 0.705,
-      "card_motion": "ac_subaru01_act_kessin"
+      "card_motion": "ac_subaru01_act_kessin",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "setjunction",
+          "class": "setjunction",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the banner",
+            "sightings": [
+              {
+                "video": "sb_2t1DbGJ84E4",
+                "t": 869.833,
+                "frames": 157,
+                "run_start": 0.23,
+                "run_len": 6.27
+              }
+            ],
+            "has_choice_record": false,
+            "route": false,
+            "branches": 1,
+            "next_ids": 1,
+            "prefab": "adv_appearance_branch (BranchTelop)"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -20643,16 +20819,16 @@
       "data_motion": "AC_subaru01_act_hohoemu\n",
       "data_bg_music": "",
       "data_se": "",
-      "card": "subaru01",
-      "card_score": 0.84,
-      "card_motion": "ac_subaru01_act_uru_kuzu",
       "text_fix": {
         "old": "そっか……。あー、けど、君のことは\n言わずに俺が一人で、犯人の情報だけ\n聞いてくるくらいなら、大丈夫じゃね？",
         "classes": [
           "dakuten"
         ],
         "evidence": "B"
-      }
+      },
+      "card": "subaru01",
+      "card_score": 0.84,
+      "card_motion": "ac_subaru01_act_uru_kuzu"
     }
   },
   {
