@@ -1,0 +1,148 @@
+"""D4 playfx, item cut-ins: identify the adv_cutin_item<NNN> picture shown in event strips (detect_fx.py events).
+
+The cut-in is the item's own PNG (frame included) drawn as a square at about 0.11 of its 1024 px size in the 1/4-scale panel. For
+each event with the right area / duration, the peak frame of its strip is matched (TM_CCOEFF_NORMED, 3 scales) against all item pictures;
+the best and second-best item and their scores are kept. A cut-in is a best score >= 0.85 with the second best below 0.8 (histogram printed).
+Output: archive/detect/fx_cutin.json.   usage: detect_cutin.py [--extract]
+"""
+import glob, json, os, sys, collections
+import cv2
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import detect_fx as d
+
+ASSETS = os.path.join(d.ROOT, 'archive', 'files', 'AssetBundle', 'assets')
+TEX = os.path.join(d.SCRATCH, 'cutin')
+SCALES = (0.10, 0.11, 0.12)
+
+
+def extract():
+    import UnityPy
+    os.makedirs(TEX, exist_ok=True)
+    for p in sorted(glob.glob(os.path.join(ASSETS, 'adv_cutin_item*.png'))):
+        for o in UnityPy.load(p).objects:
+            if o.type.name == 'Texture2D':
+                t = o.read()
+                t.image.save(os.path.join(TEX, t.m_Name + '.png'))
+
+
+def load_items():
+    items = {}
+    for p in sorted(glob.glob(os.path.join(TEX, 'ADV_cutin_item*.png'))):
+        t0 = cv2.imread(p, cv2.IMREAD_UNCHANGED)
+        a = t0[..., 3:4] / 255.0 if t0.shape[2] == 4 else 1.0
+        t0 = (t0[..., :3] * a + 255 * (1 - a)).astype(np.uint8)[100:924, 100:924]
+        items[os.path.basename(p)[len('ADV_cutin_item'):-4]] = [cv2.resize(t0, None, fx=s, fy=s, interpolation=cv2.INTER_AREA) for s in SCALES]
+    return items
+
+
+def main():
+    if '--extract' in sys.argv:
+        extract()
+    items = load_items()
+    data = json.load(open(d.OUT_EVENTS, encoding='utf-8'))
+    out = {}
+    ev = [x for x in d.owned_events(data) if 0.08 <= x[2]['area_peak'] <= 0.5 and x[2]['dur'] >= 0.8]
+    print(len(items), 'items;', len(ev), 'candidate events')
+    for n, (k, e, x) in enumerate(ev):
+        im = cv2.imread(d.strip_path(k, e))
+        if im is None:
+            continue
+        sc = []
+        for f in (2, 3):                      # two frames of the strip: two thirds in, and the peak
+            fr = im[:, f * 204:(f + 1) * 204]
+            for name, ts in items.items():
+                sc.append((max(float(cv2.matchTemplate(fr, t, cv2.TM_CCOEFF_NORMED).max()) for t in ts), name, f))
+        best = {}
+        for s, name, f in sc:
+            if s > best.get(name, (0,))[0]:
+                best[name] = (s, f)
+        order = sorted(best.items(), key=lambda kv: -kv[1][0])
+        out[f'{k}#{e}'] = dict(key=k, event=e, best=order[0][0], score=round(order[0][1][0], 3), second=order[1][0], score2=round(order[1][1][0], 3),
+                               start=x['start'], dur=x['dur'], area=x['area_peak'])
+        if n % 300 == 0:
+            print(n, flush=True)
+    json.dump(out, open(os.path.join(d.DETECT, 'fx_cutin.json'), 'w', encoding='utf-8'), indent=0)
+    h, _ = np.histogram([v['score'] for v in out.values()], bins=[0, .5, .6, .7, .8, .85, .9, .95, 1.01])
+    print('best-score histogram [0,.5,.6,.7,.8,.85,.9,.95,1]:', h.tolist())
+
+
+def rescore(out, items):
+    """Events whose two sampled frames missed the picture (it slides in and out): all five strip frames for the picture that matched best."""
+    n = 0
+    for v in out.values():
+        if 0.7 <= v['score'] < 0.85:
+            im = cv2.imread(d.strip_path(v['key'], v['event']))
+            b = max(float(cv2.matchTemplate(im[:, f * 204:(f + 1) * 204], t, cv2.TM_CCOEFF_NORMED).max()) for f in range(5) for t in items[v['best']])
+            if b >= 0.85:
+                v['score'], v['rescored'] = round(b, 3), True
+                n += 1
+    return n
+
+
+def line_keys():
+    """sighting key (video|t) -> (line key video|t of _src, section, scenario_id)"""
+    m = {}
+    for f in sorted(glob.glob(os.path.join(d.ANN, 'ch*_s*.json'))):
+        if f.endswith('.videos.json'):
+            continue
+        for l in json.load(open(f, encoding='utf-8')):
+            s = l['_src']
+            if s.get('t') is None:
+                continue
+            lk = f"{s['video']}|{s['t']}"
+            for c in (s.get('copies') or [{'video': s['video'], 't': s['t']}]):
+                m[d.skey(c['video'], round(c['t'], 3))] = (lk, os.path.basename(f), l['scenario_id'])
+    return m
+
+
+def commands():
+    """Write the cut-in commands into archive/detect/commands.json (class playfx_cutin, slot 2)."""
+    items = load_items()
+    out = json.load(open(os.path.join(d.DETECT, 'fx_cutin.json'), encoding='utf-8'))
+    print('rescored', rescore(out, items))
+    json.dump(out, open(os.path.join(d.DETECT, 'fx_cutin.json'), 'w', encoding='utf-8'), indent=0)
+    lk = line_keys()
+    ev = json.load(open(d.OUT_EVENTS, encoding='utf-8'))
+    sm = ev['sight_meta']
+    pos = collections.defaultdict(list)
+    for v in out.values():
+        if v['score'] >= 0.85:
+            pos[lk[v['key']][0]].append(v)
+    sights = collections.defaultdict(set)                 # line -> measured sightings
+    for k, (l, sec, sid) in lk.items():
+        if k in ev['sightings'] and 'events' in ev['sightings'][k]:
+            sights[l].add(k)
+    ov = json.load(open(os.path.join(d.DETECT, 'commands.json'), encoding='utf-8'))
+    for l in list(ov['lines']):                            # a re-run replaces its own entries
+        ov['lines'][l]['commands'] = [c for c in ov['lines'][l]['commands'] if c['class'] != 'playfx_cutin']
+        if not ov['lines'][l]['commands']:
+            del ov['lines'][l]
+    n, conflicts = 0, []
+    for l, vs in sorted(pos.items()):
+        names = sorted(set(v['best'] for v in vs))
+        if len(names) != 1:
+            conflicts.append((l, names))
+            continue
+        k0 = vs[0]['key']
+        _, sec, sid = lk[k0]
+        npos = len(set(v['key'] for v in vs))
+        e = ov['lines'].setdefault(l, dict(scenario_id=sid, section=sec, commands=[]))
+        e['commands'].append(dict(
+            slot=2, command=f'playfx,adv_cutin_item{names[0]}', **{'class': 'playfx_cutin'},
+            evidence=dict(note=f"item picture adv_cutin_item{names[0]} matched in {npos} of {len(sights[l])} measured sightings (best {max(v['score'] for v in vs):.2f}, runner-up {max(v['score2'] for v in vs):.2f})",
+                          sightings=[dict(key=v['key'], score=v['score'], second=v['score2'], start=v['start'], dur=v['dur']) for v in vs],
+                          measured=len(sights[l]), prefab='adv_cutin_item (item picture drawn on its Quad; ADV_cutin_in 0.5 s slide from x=-4)',
+                          slot_note='starts about 1.1 s after the typing ends at x1 (a preceding wait would explain it; not written); the recordings cut the picture off at the window end, so its length is not measured'),
+            confidence='high' if npos >= 2 else 'medium', apply=True))
+        n += 1
+    ov['meta']['playfx_cutin'] = dict(script='analysis/scripts/detect_cutin.py', threshold=0.85, scales=list(SCALES), lines=n, conflicts=conflicts)
+    json.dump(ov, open(os.path.join(d.DETECT, 'commands.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('lines', n, 'conflicts', conflicts, collections.Counter(c['confidence'] for e in ov['lines'].values() for c in e['commands'] if c['class'] == 'playfx_cutin'))
+
+
+if __name__ == '__main__':
+    if 'commands' in sys.argv:
+        commands()
+    else:
+        main()

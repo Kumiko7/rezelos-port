@@ -13,6 +13,8 @@ candidate the same score and the first one wins (2026-11: 'bikkuri' on 1,142 of
             the dialogue choices that have a choice record (<= MAX_DIALOGUE_BANNER), template blips (1-29 frames) at most
             MAX_BLIPS of the sightings; wipes: at most MAX_WIPE_SHARE of the mid-scene boundaries carry one, the long
             black runs are bimodal (the 0.5-0.7 s bin is smaller than the 0.7-1.0 s bin), at least MIN_WIPES applied
+  playfx  - (detect_cutin.py) item cut-ins: a clean gap in the picture-match scores, no ambiguous matches, a small share of the
+            sightings, at least MIN_CUTIN_ITEMS different items, none on the black-fog sightings
   arrows  - (detect_arrows.py) frames with an up and a down arrow on one stat must be 0; histogram of the
             patterns of the sightings; at least MIN_ARROW_SIGHTS of the sightings must show an arrow
 
@@ -134,6 +136,36 @@ def check_commands(raw):
     return ok
 
 
+MIN_CUTIN_SCORE = 0.85   # fx_cutin.json: a picture match this good (best on 20 of 20 sampled; negatives top out at 0.81)
+MAX_CUTIN_SHARE = 0.02   # share of the measured sightings with a cut-in: 44 of 8,228 (0.5%) in the 2026-11-12 run
+MAX_CUTIN_GAP = 0        # scores in [0.83, 0.88): the histogram has a clean gap between the pictures (>= 0.90) and the rest (<= 0.82)
+MIN_CUTIN_ITEMS = 5      # distinct item pictures found: 7
+
+
+def check_playfx(cut, events):
+    """playfx cut-ins (detect_cutin.py): picture matches are a bimodal score, a small share of the sightings, several different
+    items, never ambiguous (runner-up below the threshold) and never on the sightings of a black-fog line (a control)."""
+    ok = True
+    vs = list(cut.values())
+    pos = [v for v in vs if v['score'] >= MIN_CUTIN_SCORE]
+    gap = sum(1 for v in vs if 0.83 <= v['score'] < 0.88)
+    amb = sum(1 for v in pos if v['score2'] >= MIN_CUTIN_SCORE)
+    measured = sum(1 for r in events['sightings'].values() if 'events' in r)
+    items = {v['best'] for v in pos}
+    fog = {k for k, m in events['sight_meta'].items() if any(a.startswith('fx:adv_ef_black_fog') for a in (m.get('anchors') or []))}
+    on_fog = sum(1 for v in pos if v['key'] in fog)
+    share = len({v['key'] for v in pos}) / max(1, measured)
+    for name, bad, msg in (
+            ('gap', gap > MAX_CUTIN_GAP, f'{gap} candidate events score in [0.83, 0.88)'),
+            ('ambiguous', amb > 0, f'{amb} positives with a runner-up >= {MIN_CUTIN_SCORE}'),
+            ('share', share > MAX_CUTIN_SHARE, f'{share:.2%} of {measured} measured sightings show a cut-in (max {MAX_CUTIN_SHARE:.0%})'),
+            ('items', len(items) < MIN_CUTIN_ITEMS, f'{len(items)} distinct item pictures among {len(pos)} positives (>= {MIN_CUTIN_ITEMS})'),
+            ('fog', on_fog > 0, f'{on_fog} cut-ins on black-fog sightings (control: 0)')):
+        ok &= not bad
+        print(f"{'FAIL' if bad else 'ok  '} playfx cut-in {name}: {msg}")
+    return ok
+
+
 def main():
     args = sys.argv[1:]
     opt = lambda k, d: args[args.index(k) + 1] if k in args else d
@@ -152,6 +184,10 @@ def main():
     commands = load(opt('--commands', os.path.join(ARCHIVE, 'detect', 'commands_detect.json')))
     if commands:
         print('== commands'); ok &= check_commands(commands)
+    cut = load(opt('--playfx', os.path.join(ARCHIVE, 'detect', 'fx_cutin.json')))
+    fxev = load(os.path.join(ARCHIVE, 'detect', 'fx_events.json'))
+    if cut and fxev:
+        print('== playfx'); ok &= check_playfx(cut, fxev)
     arrows = load(opt('--arrows', os.path.join(ARCHIVE, 'detect', 'arrows.json')))
     if arrows:
         print('== arrows'); ok &= check_arrows(arrows)

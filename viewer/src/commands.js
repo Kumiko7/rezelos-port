@@ -10,8 +10,8 @@
 // 1 after the card is in and before the text, 2 after the text is set and before the wait for the player. Nothing runs
 // when a line is left. The player calls run(line, slot) at those moments.
 import * as PIXI from 'pixi.js';
-import { everyTick } from './clock.js';
-import { W, H } from './stage.js';
+import { everyTick, sleep } from './clock.js';
+import { W, H, REC } from './stage.js';
 
 export function parseCommand(cell) {
   if (!cell) return [];
@@ -35,11 +35,27 @@ export const WIPE_SECONDS = 0.55;
 // the edge of the wipe is soft: the streaks of the recordings spread over about this share of the width
 const EDGE = 0.18;
 
+// Item cut-in: playfx,adv_cutin_item<NNN> (docs/notes/d4-effects.md). The picture is the item's own PNG on the prefab's Quad; the prefab's
+// ADV_cutin_in clip slides it in from x = -4 units to 0 in 0.5 s (cubic coefficients extracted by tools/extract_cutin.py, public/cutin/).
+// Size and unit are fitted on 43 recordings of 7 items (the picture is centred, 0.40-0.44 of its 1024 px at 1/4 of the 814 px panel): the picture is
+// 450 recording px wide and one world unit is 225 recording px. It stays until the next line starts (the recordings show it to the window's end);
+// the out clip is not played because no playfxstate was found.
+const CUTIN_PX = 450 * REC, CUTIN_UNIT = 225 * REC;
+const CUTIN_DELAY_PER_CHAR = 0.108, CUTIN_DELAY = 1.5;
+
+function cubicAt(keys, t) {
+  let k = keys[0];
+  for (const key of keys) if (key[0] <= t) k = key;
+  const dt = t - k[0];
+  return ((k[1] * dt + k[2]) * dt + k[3]) * dt + k[4];
+}
+
 export class CommandRunner {
   constructor(player) {
     this.player = player;
     this.wipe = { prefab: '', texture: '' };          // what the previous wipe set (wipein reuses it, CommandUtil.Wipe)
     this.layer = null;
+    this.epoch = 0;                                   // counts lines: a delayed effect checks it
     this.junction = false;                            // View.mIsShowJunction: the choice UI shows the 分岐発生 telop
   }
 
@@ -67,9 +83,45 @@ export class CommandRunner {
     }
   }
 
-  // state that belongs to one line (the junction flag is set again by each line's own command)
+  // state that belongs to one line (the junction flag is set again by each line's own command; a cut-in goes with the line)
   reset() {
     this.junction = false;
+    this.epoch = (this.epoch || 0) + 1;
+    this.cutin?.destroy({ children: true });
+    this.cutin = null;
+  }
+
+  // playfx,<name>[,x,y,z]: only the item cut-ins (adv_cutin_item<NNN>) are drawn; other prefabs are not implemented (ignored)
+  async playfx(args, line) {
+    const name = (args[1] || '').trim();
+    if (!/^adv_cutin_item\d+$/.test(name)) return;
+    // the recordings (x1) show the picture 0.108 s per character + 1.5 s after the line's key time (fitted on 5 lines, 2 more within 0.1 s):
+    // after the typing, so something in the slot waits (not read from the client); the command does not block the line
+    const chars = [...(line?.msg_text || '').replace(/\s/g, '')].length;
+    const token = this.player.token, epoch = this.epoch;
+    await sleep((CUTIN_DELAY_PER_CHAR * chars + CUTIN_DELAY) * 1000 / (this.player.timeScale || 1));
+    if (token !== this.player.token || epoch !== this.epoch) return;           // the line was left
+    const [anim, tex] = await Promise.all([
+      fetch('/cutin/adv_cutin_item.json').then(r => r.json()),
+      PIXI.Texture.fromURL(`/cutin/${name}.png`).catch(() => null),
+    ]);
+    if (!tex) return;
+    this.cutin?.destroy({ children: true });
+    const sp = new PIXI.Sprite(tex);
+    sp.anchor.set(0.5);
+    sp.width = sp.height = CUTIN_PX;
+    const holder = new PIXI.Container();
+    holder.addChild(sp);
+    holder.position.set(W / 2 - CUTIN_UNIT * 4, H / 2);
+    this.player.stage.effectLayer.addChild(holder);
+    this.cutin = holder;
+    const keys = anim.clips.ADV_cutin_in.x, t0 = performance.now();
+    everyTick(() => {
+      if (this.cutin !== holder || holder.destroyed) return false;
+      const t = (performance.now() - t0) / 1000;
+      holder.x = W / 2 + cubicAt(keys, Math.min(t, anim.clips.ADV_cutin_in.length)) * CUTIN_UNIT;
+      return t < anim.clips.ADV_cutin_in.length;
+    });
   }
 
   get handlers() {
@@ -77,6 +129,7 @@ export class CommandRunner {
       stopbgm: () => { this.player.stage.stopBgm(); },
       stopse: () => { this.player.stage.stopSe(); },
       setjunction: () => { this.junction = true; },
+      playfx: (args, line) => this.playfx(args, line),
       wipeout: args => this.doWipe(true, args),
       wipein: args => this.doWipe(false, args),
     };
