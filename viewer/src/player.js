@@ -200,6 +200,7 @@ export class Player extends EventTarget {
       n++;
       if (next == null || line.scenario_id === endId) break;
       line = this.byId.get(next);
+      if (this.until?.(line)) break;                    // (route coverage: it was played on another path)
     }
     if (token === this.token) this.dispatchEvent(new CustomEvent('finished', { detail: { section } }));
   }

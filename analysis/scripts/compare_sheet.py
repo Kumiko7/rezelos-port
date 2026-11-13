@@ -22,7 +22,10 @@ def main():
             im = Image.open(io.BytesIO(base64.b64decode(t.split(',', 1)[1])))
             sheet.paste(im, (ox + j * tw, oy + 16))
         c = x['checks']
-        d.text((ox + 2, oy + 2), f"{x['id']} sc {c.get('scene', {}).get('value')} bu {c.get('bubble', {}).get('value')}", fill=(255, 255, 255))
+        # (a merged report names each line's section and keeps the recording; row.fit: scene on the part both views hold, at framing 1 / zoomed)
+        fit = x.get('fit') or {}
+        d.text((ox + 2, oy + 2), f"{x.get('section', '')}:{x['id']} sc {c.get('scene', {}).get('value')} bu {c.get('bubble', {}).get('value')}"
+               + (f" fit z{max(fit, key=fit.get)}:{max(fit.values())}" if fit else '') + f" {(x.get('ref') or {}).get('video', '')[:5]}", fill=(255, 255, 255))
     sheet.save(sys.argv[2])
 
 

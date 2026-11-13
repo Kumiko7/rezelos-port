@@ -10,7 +10,7 @@
 // in headless Chrome and waits for the page to set window.__done. Then:
 //   compare - prints compare_summary.py for the saved reports
 //   detect  - runs check_detect.py on the results; its failure fails the run
-// Options: --port N (5182), --timeout MIN (240), --headed.
+// Options: --port N (5182), --timeout MIN (240), --headed, --query "ref=sb&tag=sb" (compare options).
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,7 +25,7 @@ const OUT_DIR = 'dist-run';
 const args = process.argv.slice(2);
 const flag = name => args.includes(name);
 const opt = (name, d) => (args.includes(name) ? args[args.indexOf(name) + 1] : d);
-const [mode, what] = args.filter((a, i) => !a.startsWith('--') && !args[i - 1]?.match(/^--(port|timeout)$/));
+const [mode, what] = args.filter((a, i) => !a.startsWith('--') && !args[i - 1]?.match(/^--(port|timeout|query)$/));
 if (!['compare', 'detect'].includes(mode) || (mode === 'compare' && !what)) {
   console.error('usage: run.mjs compare <items> | run.mjs detect [query]  [--no-build] [--port N] [--timeout MIN] [--headed]');
   process.exit(2);
@@ -53,17 +53,29 @@ async function main() {
     const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
     page.on('console', m => { if (['warning', 'error'].includes(m.type())) console.log(`[page ${m.type()}] ${m.text()}`); });
     page.on('pageerror', e => console.log(`[page error] ${e.message}`));
-    const query = mode === 'compare' ? `compare=${what}` : `detect&${what || ''}`;
+    const extra = opt('--query', '');       // e.g. --query "ref=sb&tag=sb": the viewer's compare options
+    const query = mode === 'compare' ? `compare=${what}${extra ? '&' + extra : ''}` : `detect&${what || ''}`;
     await page.goto(`http://localhost:${port}/?${query}`);
     const start = Date.now();
-    let last = '';
+    let last = '', lastChange = Date.now(), stalled = false;
     let done = null;
     while (!done) {
       if (Date.now() - start > timeoutMs) throw new Error('timed out');
       await page.waitForTimeout(2000);
       done = await page.evaluate(() => window.__done || null);
       const s = await page.evaluate(() => document.querySelector('#status')?.textContent || '');
-      if (s && s !== last) { last = s; process.stdout.write(`\r${s.slice(0, 100).padEnd(100)}`); }
+      if (s && s !== last) { last = s; lastChange = Date.now(); stalled = false; process.stdout.write(`\r${s.slice(0, 100).padEnd(100)}`); }
+      // a status line that stays put for 2 minutes: say where the page is stuck (once per stall)
+      if (!stalled && Date.now() - lastChange > 120_000) {
+        stalled = true;
+        const d = await page.evaluate(() => {
+          const v = document.querySelector('#ref-video'), p = window.viewer?.player;
+          return { status: document.querySelector('#status')?.textContent, token: p?.token, auto: p?.auto, scale: p?.timeScale,
+            video: v && { src: v.src, readyState: v.readyState, networkState: v.networkState, seeking: v.seeking, t: v.currentTime, error: v.error?.message },
+            glLost: window.viewer?.app?.renderer?.gl?.isContextLost?.() };
+        }).catch(e => String(e));
+        console.log(`\n[stalled 2 min] ${JSON.stringify(d)}`);
+      }
     }
     process.stdout.write('\n');
     if (done.error) throw new Error(done.error);

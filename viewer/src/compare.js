@@ -14,14 +14,36 @@ const REGIONS = {
   scene: [0.0, 0.36, 1.0, 0.86],     // background + character
   bubble: [0.0, 0.07, 1.0, 0.34],    // speech bubble
 };
+// Framing of the recordings' scene (background + character; the UI keeps its place). Some straightbet
+// videos show the scene 1/0.9 larger about the panel centre than the viewer and the くりあ set
+// (found by fitting scale on kr-vs-sb frame pairs of the same lines: 0.90 for 45 of 49 lines of 1019,
+// 1.00 in others; docs/notes/v-baseline-triage.md). Both framings are measured on the part of the scene
+// both views contain (viewer [.1,.9] x [.36,.86] against the frame zoomed by each of FIT_ZOOMS about the
+// centre): row.fit = { <zoom>: correlation }; compare_summary.py / the triage note read the best one.
+const FIT_VIEWER = [0.1, 0.36, 0.9, 0.86];
+const FIT_ZOOMS = [0.95, 1, 1.05, 1 / 0.9, 1.18, 1.25];
+const zoomed = ([x0, y0, x1, y1], z) => [0.5 + (x0 - 0.5) * z, 0.5 + (y0 - 0.5) * z, 0.5 + (x1 - 0.5) * z, 0.5 + (y1 - 0.5) * z];
 const PANEL = { x: 552, w: 814, h: 1080 };   // game panel inside the 1920x1080 recording
 const AT = 1.0;                                 // seconds into a clip where its frame is compared
 // seconds of game time into a dialogue line where frames are compared (&frames=0.5,1,2 overrides);
 // a moment counts only while the line is still up in both the viewer and the recording
 const OFFSETS = (new URLSearchParams(location.search).get('frames') || '0.5,1,1.5,2').split(',').map(Number);
+// &ref=sb|kr: compare against the sighting of that source (straightbet's sb_* or the くりあ 01_-08_ set)
+// listed in a line's _src.copies instead of its main one (the paired experiment, v-baseline-triage);
+// &mscale=auto|1: auto divides the moments' offsets by the recording's speed factor (sb_*: x5), so that
+// the viewer's game time at N s is set against the recording's game time at N s, not 5 N s
+const QUERY = new URLSearchParams(location.search);
+const PREFER = QUERY.get('ref');
+const MSCALE = QUERY.get('mscale') || 'auto';
+const SPEEDUP = { sb_: 5 };
+const speedOf = video => (MSCALE === 'auto' ? Object.entries(SPEEDUP).find(([k]) => (video || '').startsWith(k))?.[1] : null) || 1;
+const isSb = video => (video || '').startsWith('sb_');
+const sightings = line => [line._src, ...(line._src?.copies || [])].filter(s => s?.video);
 const FLAT_VARIANCE = 9;                        // grey levels squared: below this a region is plain
 
-const norm = s => (s || '').replace(/[\s　\n]/g, '').replace(/[!！]/g, '！').replace(/[?？]/g, '？').replace(/―+|ー{2,}/g, '―');
+// (the OCR reference reads a scene-title card's leading dash as a dash of any length, 一, or not at all, and the next-page
+// sparkle after a line's end as a '.': neither is in the verified text, so neither counts)
+const norm = s => (s || '').replace(/[\s　\n]/g, '').replace(/[!！]/g, '！').replace(/[?？]/g, '？').replace(/―+|ー{2,}/g, '―').replace(/^[―ー一]/, '').replace(/\.+$/, '');
 
 function ratio(a, b) {
   a = norm(a); b = norm(b);
@@ -78,22 +100,45 @@ export class Compare {
     return this.refs.get(video);
   }
 
+  // (an event that never comes - a video that fails to load, a seek the browser merges - used to stop a
+  // run silently until its timeout: now an error, which check() turns into a row)
+  once(type, ms = 20000) {
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => { this.video.removeEventListener(type, ok); reject(new Error(`recording: no '${type}' in ${ms / 1000} s (${this.video.src})`)); }, ms);
+      const ok = () => { clearTimeout(timer); resolve(); };
+      this.video.addEventListener(type, ok, { once: true });
+      this.video.addEventListener('error', () => { clearTimeout(timer); reject(new Error(`recording: ${this.video.error?.message || 'load error'} (${this.video.src})`)); }, { once: true });
+    });
+  }
+
   async seek(video, t) {
     const src = `/recordings/${video}.mp4`;
     if (!this.video.src.endsWith(src)) {
+      const loaded = this.once('loadeddata');
       this.video.src = src;
-      await new Promise(r => this.video.addEventListener('loadeddata', r, { once: true }));
+      await loaded;
     }
     if (Math.abs(this.video.currentTime - t) < 0.02) return;
+    const seeked = this.once('seeked');
     this.video.currentTime = t;
-    await new Promise(r => this.video.addEventListener('seeked', r, { once: true }));
+    await seeked;
+  }
+
+  // the sighting of a line that serves as its reference (the preferred source when asked)
+  sighting(line) {
+    if (!PREFER) return line._src;
+    return sightings(line).find(s => (PREFER === 'sb') === isSb(s.video));
   }
 
   // auto mode picks the branch whose next line was seen in the same recording
   chooser(line, branches) {
+    if (this.cover) return this.cover(line, branches);
     // the branch that goes on in the reference recording; the reply a recording took, while it
     // does (1029's route choice: straightbet took the short branch, the reference the main one)
-    const shown = i => this.player.byId.get(branches[i]?.transition_list?.[0]?.next_scenario_id)?._src?.video === this.recording;
+    const shown = i => {
+      const next = this.player.byId.get(branches[i]?.transition_list?.[0]?.next_scenario_id);
+      return next && sightings(next).some(s => s.video === this.recording);
+    };
     const taken = line._src?.choice?.taken;
     if (taken != null && (shown(taken) || !branches.some((b, i) => shown(i)))) return taken;
     const i = branches.findIndex((b, i) => shown(i));
@@ -103,7 +148,7 @@ export class Compare {
   async run(section, lines, videos, movies, startId = null, endId = null) {
     // the recording that shows most of this section is the reference
     const counts = {};
-    for (const l of lines) if (l._src?.video) counts[l._src.video] = (counts[l._src.video] || 0) + 1;
+    for (const l of lines) { const v = this.sighting(l)?.video; if (v) counts[v] = (counts[v] || 0) + 1; }
     this.recording = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0];
     this.rows = [];
     this.lines = lines;
@@ -112,6 +157,9 @@ export class Compare {
     $('#export-report').disabled = true;
     if (!this.recording) {
       $('#summary').textContent = 'This section has no reference recording (server data only).';
+      // a batch waits for 'finished': without it the run would hang on this item until the timeout
+      this.report = { section: section.id, recording: null, rows: [] };
+      setTimeout(() => this.player.dispatchEvent(new CustomEvent('finished', { detail: { section } })), 0);
       return;
     }
     const ref = await this.reference(this.recording);
@@ -149,19 +197,33 @@ export class Compare {
           resume?.();
         };
         poll();
-      } else for (const at of OFFSETS) after(at * 1000 / p.timeScale, () => capture(at));
+      } else {
+        for (const at of OFFSETS) after(at * 1000 / p.timeScale, () => capture(at));
+        // the bubble once its text is typed in full: the recordings tapped through by hand (sb_*) show the
+        // whole text from the first moments (a tap completes the typing), which the moments above do not
+        const chars = (e.detail.line.msg_text || '').replace(/\n/g, '').length;
+        after((chars / 10 + 0.4) * 1000 / p.timeScale, () => capture('full'));
+      }
     };
     p.addEventListener('textStart', this.onLine);
     p.addEventListener('finished', () => this.finish(section), { once: true });
     p.play(section, lines, videos, movies, startId, endId);
   }
 
-  async check({ line, n, elapsed }, ref) {
+  // (an exception here would end the player's loop without 'finished' and hang a batch: it becomes a row)
+  async check(detail, ref) {
+    try { await this.checkLine(detail, ref); } catch (e) {
+      console.error(`compare: line ${detail.line.scenario_id}: ${e.stack || e}`);
+      this.add({ n: detail.n, id: detail.line.scenario_id, text: detail.line.msg_text, name: detail.line.msg_character, checks: { error: { level: 'bad', note: String(e) } } });
+    }
+  }
+
+  async checkLine({ line, n, elapsed }, ref) {
     this.currentId = null;                           // its time is up (it stays drawn while we check)
-    const src = line._src;
+    const src = this.sighting(line);
     const row = { n, id: line.scenario_id, text: line.msg_text, name: line.msg_character, video: line.video, checks: {} };
-    if (!src?.video || src.kind === 'server_invisible') {
-      row.checks.ref = { level: 'warn', note: src?.kind === 'server_invisible' ? 'not visible in recordings' : 'no reference' };
+    if (!src?.video || line._src?.kind === 'server_invisible') {
+      row.checks.ref = { level: 'warn', note: line._src?.kind === 'server_invisible' ? 'not visible in recordings' : 'no reference' };
       return this.add(row);
     }
     // the reference unit this line came from, in the recording it came from (a section can
@@ -185,7 +247,7 @@ export class Compare {
     // of 10203 up 28.5 s), so its time is not scaled
     const gameMs = line.video ? elapsed : (started == null ? elapsed : performance.now() - started) * this.player.timeScale;
     // (a clip's subtitles are text on screen too: its end is the next line of the section)
-    const afterClip = line.video && this.lines.map(x => x._src)
+    const afterClip = line.video && this.lines.map(x => this.sighting(x))
       .filter(s => s?.video === src.video && s.t > src.t + 0.5).sort((a, b) => a.t - b.t)[0];
     const refDur = (line.video ? (afterClip ? afterClip.t : src.t) - src.t : u.end - u.t + 1 / 6) * 1000;
     const r = gameMs / Math.max(refDur, 1);
@@ -200,7 +262,8 @@ export class Compare {
     // viewer captured it; with none, the latest the recording allows, against the live view.
     const shots = this.shots.get(line.scenario_id) || new Map();
     const upTo = u.end - u.t - 0.15;
-    let moments = line.video ? [[AT, src.t + AT]] : [...shots.keys()].filter(at => at <= upTo).map(at => [at, u.t + at]);
+    const speed = speedOf(src.video);
+    let moments = line.video ? [[AT, src.t + AT]] : [...shots.keys()].filter(at => at !== 'full' && at / speed <= upTo).map(at => [at, u.t + at / speed]);
     if (!moments.length) moments = [[null, line.video ? src.t + AT : Math.min(u.t + AT, Math.max(u.t, u.end - 0.15))]];
     const sums = {}, frames = [];
     let thumbs = null;
@@ -215,6 +278,8 @@ export class Compare {
         f[k] = +corr(grayRegion(cv, cv.width, cv.height, reg), grayRegion(frame, PANEL.w, PANEL.h, reg)).toFixed(2);
         sums[k] = (sums[k] || 0) + f[k];
       }
+      const mine = grayRegion(cv, cv.width, cv.height, FIT_VIEWER);
+      f.fit = Object.fromEntries(FIT_ZOOMS.map(z => [+z.toFixed(3), +corr(mine, grayRegion(frame, PANEL.w, PANEL.h, zoomed(FIT_VIEWER, z))).toFixed(2)]));
       frames.push(f);
       if (!thumbs || at === AT) thumbs = [this.thumb(cv), this.thumb(frame)];
     }
@@ -222,9 +287,21 @@ export class Compare {
       const c = sums[k] / frames.length;
       row.checks[k] = { level: c >= 0.7 ? 'ok' : c >= 0.45 ? 'warn' : 'bad', value: +c.toFixed(2) };
     }
+    // bubble with the text complete on both sides: the viewer once typed in full, the recording at the end of the line
+    if (!line.video && shots.get('full')) {
+      await this.seek(src.video, Math.max(u.t, u.end - 0.15));
+      const frame = document.createElement('canvas');
+      frame.width = PANEL.w; frame.height = PANEL.h;
+      frame.getContext('2d').drawImage(this.video, PANEL.x, 0, PANEL.w, PANEL.h, 0, 0, PANEL.w, PANEL.h);
+      const cv = shots.get('full');
+      const c = corr(grayRegion(cv, cv.width, cv.height, REGIONS.bubble), grayRegion(frame, PANEL.w, PANEL.h, REGIONS.bubble));
+      row.checks.bubble_full = { level: c >= 0.7 ? 'ok' : c >= 0.45 ? 'warn' : 'bad', value: +c.toFixed(2) };
+    }
     row.frames = frames;
+    row.fit = Object.fromEntries(Object.keys(frames[0].fit).map(z => [z, +(frames.reduce((a, f) => a + f.fit[z], 0) / frames.length).toFixed(2)]));
     row.thumbs = thumbs;
     row.ref = { video: src.video, t: u.t };
+    row.speed = speed;
     this.add(row);
   }
 
@@ -238,6 +315,7 @@ export class Compare {
 
   add(row) {
     this.rows.push(row);
+    this.onRow?.(row);
     const tr = document.createElement('tr');
     const chks = Object.entries(row.checks).map(([k, v]) =>
       `<span class="chk ${v.level}" title="${(v.ref ?? v.note ?? '').toString().replace(/"/g, '&quot;')}">${k}${v.value != null ? ' ' + v.value : ''}</span>`).join('');

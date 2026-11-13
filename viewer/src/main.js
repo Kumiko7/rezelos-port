@@ -99,6 +99,43 @@ async function main() {
     player.stop();
   });
   $('#run-compare').onclick = () => current && play(current);
+  // 1002~all: every route of a branching section, as legs: the first from line 1, each next from the
+  // target of a choice option no leg has taken yet; a leg stops where it meets a line already compared,
+  // so shared lines are rendered once. Returns one report holding the rows of all legs.
+  async function coverRoutes(section) {
+    const { lines } = await load(section);
+    const byId = new Map(lines.map(x => [x.scenario_id, x]));
+    const visited = new Set(), queued = new Set(), rows = [], legs = [];
+    const target = b => b?.transition_list?.[0]?.next_scenario_id;
+    compare.cover = (line, branches) => {
+      // an untaken option's target joins the queue; this leg takes the first one nobody has reached
+      const fresh = branches.map((b, i) => i).filter(i => target(branches[i]) != null && !visited.has(target(branches[i])) && !queued.has(target(branches[i])));
+      const take = fresh.length ? fresh[0] : 0;
+      branches.forEach((b, i) => { const t = target(b); if (i !== take && t != null && !visited.has(t)) queued.add(t); });
+      queued.delete(target(branches[take]));
+      return take;
+    };
+    player.until = line => visited.has(line.scenario_id);
+    compare.onRow = row => visited.add(row.id);
+    const queue = [lines[0].scenario_id];
+    try {
+      while (queue.length) {
+        const start = queue.shift();
+        if (visited.has(start)) continue;
+        const before = rows.length;
+        const done = new Promise(r => player.addEventListener('finished', r, { once: true }));
+        await play(section, start, null);
+        await done;
+        await new Promise(r => setTimeout(r, 100));
+        rows.push(...compare.report.rows);
+        legs.push({ start, lines: compare.report.rows.length });
+        $('#status').textContent = `${section.id}: ${visited.size}/${lines.length} lines, ${legs.length} legs`;
+        queue.push(...[...queued].filter(x => !visited.has(x)));
+        queued.clear();
+      }
+    } finally { compare.cover = null; player.until = null; compare.onRow = null; }
+    return { section: section.id, recording: 'all routes', legs, unreached: lines.filter(x => !visited.has(x.scenario_id)).map(x => x.scenario_id), rows };
+  }
   // ?compare=1014,1009:170-185,1028@3,...: run the comparison for each section, a range
   // of its lines, or one of its scenes, unattended, and save each report to
   // archive/detect/compare_<item>.json. window.__done is set at the end (tools/run.mjs).
@@ -107,8 +144,11 @@ async function main() {
     document.querySelector('.modes button[data-mode="compare"]').click();
     (async () => {
       const saved = [];
+      const tag = new URLSearchParams(location.search).get('tag');
+      const merge = new URLSearchParams(location.search).get('merge');   // one report (compare_<merge>.json) for all items
+      const merged = [];
       for (const item of batch.split(',')) {
-        const [, sid, sep, a, b] = item.match(/^(\d+)(?:([:@])(\d+)(?:-(\d+))?)?$/) || [];
+        const [, sid, sep, a, b] = item.match(/^(\d+)(?:([:@])(\d+)(?:-(\d+))?|(~all))?$/) || [];
         const section = index.flatMap(c => c.sections).find(s => s.id === +sid);
         if (!section) continue;
         let from = sep === ':' ? +a : null, to = sep === ':' ? +b || null : null;
@@ -119,12 +159,24 @@ async function main() {
           if (!inScene.length) continue;
           [from, to] = [inScene[0].scenario_id, inScene.at(-1).scenario_id];
         }
-        const done = new Promise(r => player.addEventListener('finished', r, { once: true }));
-        await play(section, from, to);
-        await done;
-        await new Promise(r => setTimeout(r, 100));      // let Compare.finish build the report
-        const name = `compare_${item.replace(/[:@]/, '_')}.json`;
-        await fetch(`/__save?name=${name}`, { method: 'POST', body: JSON.stringify(compare.report, null, 1) });
+        let report;
+        if (item.endsWith('~all')) {
+          report = await coverRoutes(section);
+        } else {
+          const done = new Promise(r => player.addEventListener('finished', r, { once: true }));
+          await play(section, from, to);
+          await done;
+          await new Promise(r => setTimeout(r, 100));      // let Compare.finish build the report
+          report = compare.report;
+        }
+        if (merge) { merged.push(...report.rows.map(r => ({ ...r, section: section.id }))); continue; }
+        const name = `compare_${item.replace(/[:@]/, '_').replace('~', '_')}${tag ? '_' + tag : ''}.json`;
+        await fetch(`/__save?name=${name}`, { method: 'POST', body: JSON.stringify(report, null, 1) });
+        saved.push(name);
+      }
+      if (merge) {
+        const name = `compare_${merge}.json`;
+        await fetch(`/__save?name=${name}`, { method: 'POST', body: JSON.stringify({ section: merge, rows: merged }) });
         saved.push(name);
       }
       $('#status').textContent = 'comparison batch done';
