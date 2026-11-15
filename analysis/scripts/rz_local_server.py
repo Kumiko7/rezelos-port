@@ -45,16 +45,29 @@ def log(entry):
 
 
 PLAY_ENDPOINTS = ('AdventureResume.do', 'AdventureSceneProgress.do')
+QUEUE = {'mtime': None, 'finished': 0}          # queue position: AdventureFinish requests since play.json was written
 
 
 def play(endpoint, res, how):
     """archive/client_caps/play.json {"scenario": <path>} puts that scenario file's lines into the resume / scene answers,
-    so the client plays it (Login at tutorial step 3 resumes straight into the ADV player)."""
+    so the client plays it (Login at tutorial step 3 resumes straight into the ADV player).
+    {"queue": [<path>, ...]} plays the files one after another: when a section ends the client sends AdventureFinish,
+    then asks AdventureSceneProgress for the next section, which gets the next file (a new section: effects and casts
+    left by the previous file are gone)."""
     p = os.path.join(CAPS, 'play.json')
-    if endpoint not in PLAY_ENDPOINTS or not os.path.exists(p):
+    if not os.path.exists(p):
+        return res, how
+    mtime = os.path.getmtime(p)
+    if mtime != QUEUE['mtime']:
+        QUEUE.update(mtime=mtime, finished=0)
+    if endpoint == 'AdventureFinish.do':
+        QUEUE['finished'] += 1
+        return res, f'{how}+finished:{QUEUE["finished"]}'
+    if endpoint not in PLAY_ENDPOINTS:
         return res, how
     cfg = json.load(open(p, encoding='utf-8'))
-    path = os.path.join(ROOT, cfg['scenario'])
+    queue = cfg.get('queue') or [cfg['scenario']]
+    path = os.path.join(ROOT, queue[min(QUEUE['finished'], len(queue) - 1)])
     lines = json.load(open(path, encoding='utf-8'))
     # Route branches (several branches, none with a label) are picked by the route system before the section, not by
     # the player; the client would show them as an unlabelled choice. Keep only the chosen route (index, default 0).

@@ -50,8 +50,15 @@ def align(cap_dir, meta):
     for a, b in zip(parts, parts[1:]):
         guess = b['host_start'] - a['host_start']                    # b's start on a's local clock, roughly
         ta, tha = _thumbs(os.path.join(cap_dir, a['file']), since=guess - 8)
-        tb, thb = _thumbs(os.path.join(cap_dir, b['file']), until=a.get('length', ta[-1]) - guess + 8)
+        tb, thb = _thumbs(os.path.join(cap_dir, b['file']), until=(ta[-1] if len(ta) else 180) - guess + 8)
         best = None
+        if len(ta) < 2 or len(tb) < 2:
+            # a still screen in the overlap: screenrecord writes no frames, nothing to match. The host start times
+            # (accurate to ~0.1 s where both could be compared, s1002_r1) place the part.
+            b['t0'] = round(a['t0'] + guess, 4)
+            b['use_from'] = round(max((ta[-1] if len(ta) else 0) - guess, 0), 4)
+            report.append({'part': b['file'], 'offset_vs_host': 0, 'residual': None, 'overlap': 0, 'by': 'host'})
+            continue
         for off in np.arange(guess - 6, guess + 6, 1 / 60):
             lo, hi = max(ta[0], off + tb[0]), min(ta[-1], off + tb[-1])
             if hi - lo < 2:

@@ -24,7 +24,7 @@ CAPS = os.path.join(ROOT, 'archive', 'client_caps')
 ADB = [r'C:\Program Files\BlueStacks_nxt\HD-Adb.exe', '-s', 'emulator-5554']
 LOG = os.path.join(CAPS, 'server_log.jsonl')
 CHUNK = 175                                          # seconds per screenrecord file (limit 180)
-OVERLAP = 10                                         # seconds the next chunk starts before this one ends
+OVERLAP = 30                                         # seconds the next chunk starts before this one ends (the loop can block ~15 s)
 TAP_NOTICE, TAP_START, TAP_AGREE, TAP_AUTO = (540, 1000), (540, 700), (740, 1250), (330, 1380)
 
 
@@ -74,6 +74,16 @@ def first_line():
     return prev
 
 
+def auto_on():
+    """The AUTO button is pink while auto mode is on (BGR ~176,135,238) and grey when off (~135,134,132)."""
+    png = adb('exec-out', 'screencap', '-p').stdout
+    im = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_COLOR)
+    if im is None:
+        return None
+    b, g, r = im[1355:1405, 305:355].reshape(-1, 3).mean(0)
+    return r - g > 60
+
+
 def start_auto(prev):
     """Tap AUTO and check that the text box changes; tap again if it does not."""
     for _ in range(3):
@@ -98,9 +108,15 @@ def main():
     if a.align_only:
         return finish(out, json.load(open(os.path.join(out, 'meta.json'), encoding='utf-8')))
     os.makedirs(out, exist_ok=True)
-    cfg = {'scenario': os.path.relpath(os.path.join(ROOT, a.scenario) if not os.path.isabs(a.scenario) else a.scenario,
-                                       ROOT).replace(os.sep, '/'),
-           'route': a.route, 'decide_choices': True, 'choices': json.loads(a.choices)}
+    src = os.path.relpath(os.path.join(ROOT, a.scenario) if not os.path.isabs(a.scenario) else a.scenario,
+                          ROOT).replace(os.sep, '/')
+    cfg = {'route': a.route, 'decide_choices': True, 'choices': json.loads(a.choices)}
+    manifest = json.load(open(os.path.join(ROOT, src), encoding='utf-8'))
+    if isinstance(manifest, dict) and 'queue' in manifest:   # a queue of sections, played one after another
+        cfg['queue'] = manifest['queue']
+    else:
+        cfg['scenario'] = src
+    n_sections = len(cfg.get('queue', [None]))
     json.dump(cfg, open(os.path.join(CAPS, 'play.json'), 'w', encoding='utf-8'))
     n0 = len(log_lines())
     if not boot(n0):
@@ -123,7 +139,8 @@ def main():
     if not start_auto(settled):
         adb('shell', 'pkill', '-INT', 'screenrecord')
         sys.exit('AUTO did not take: the first line never advanced')
-    last, still, why = None, 0, 'time limit'
+    last, still, why, sections_seen = None, 0, 'time limit', 0
+    last_box, box_still = None, 0
     deadline = time.time() + a.minutes * 60
     while time.time() < deadline:
         time.sleep(5)
@@ -135,11 +152,42 @@ def main():
         last = g if g is not None else last
         # the section's end: the client reports AdventureFinish, then asks for the next section, which play mode would
         # answer with the same scenario again (it loops)
-        if any('AdventureFinish' in l for l in log_lines()[n0:]):
-            why = 'section finished'
+        done = sum('AdventureFinish' in l for l in log_lines()[n0:])
+        if done >= n_sections:
+            why = 'section finished' if n_sections == 1 else f'{done} sections finished'
             break
+        if done > sections_seen:                      # the next queued section starts: auto mode may not carry over
+            sections_seen = done
+            # a new section's first line waits for input even with auto on (lib_test, 2026-11-15: AUTO pink, line 1
+            # held for minutes; the same when 1002 looped). Toggling AUTO off and on starts its timer; a tap on the
+            # scene advances the line if it still holds.
+            settled_next = first_line()
+            if auto_on():
+                tap(TAP_AUTO)
+                time.sleep(1)
+            tap(TAP_AUTO)
+            time.sleep(1)
+            if not auto_on():
+                tap(TAP_AUTO)
+            for _ in range(10):
+                time.sleep(1)
+                b = box()
+                if b is not None and settled_next is not None and np.abs(b - settled_next).mean() > 6:
+                    break
+            else:
+                print('section start still holding after AUTO off/on: tapping the scene', flush=True)
+                tap(TAP_NOTICE)
         if still >= 60:
             why = 'screen still for 60 s'
+            break
+        # a hang that keeps animating (the scene moves, the line never changes): the text box unchanged for 45 s
+        bx = box()
+        if bx is not None and last_box is not None and np.abs(bx - last_box).mean() < 2:
+            box_still += 5
+        else:
+            box_still, last_box = 0, bx
+        if box_still >= 45:
+            why = 'hung: the same line for 45 s'
             break
     time.sleep(3)
     adb('shell', 'pkill', '-INT', 'screenrecord')
@@ -155,7 +203,7 @@ def main():
     meta['server_requests'] = [json.loads(l) for l in log_lines()[n0:]]
     fin = [r for r in meta['server_requests'] if r.get('endpoint') == 'AdventureFinish.do']
     if fin:                                           # the section's end on the capture clock (server log, whole s)
-        meta['finished_at'] = time.mktime(time.strptime(fin[0]['time'], '%Y-%m-%d %H:%M:%S')) - meta['started']
+        meta['finished_at'] = time.mktime(time.strptime(fin[-1]['time'], '%Y-%m-%d %H:%M:%S')) - meta['started']
     finish(out, meta)
 
 

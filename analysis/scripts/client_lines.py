@@ -27,10 +27,14 @@ SCALE = 2                      # downscale of the text region
 LAG = 3                        # frames back that ink is compared with (~0.1 s at 30 fps)
 REMOVED = 40                   # ink pixels (at 1/SCALE) gone that make a boundary
 MERGE = 0.5                    # seconds: boundaries closer than this are one
+CONTINUE = 0.7                # ink kept across a boundary (share of the settled text): a reflow, not a new line
 MIN_LINE = 1.0                 # seconds: a shorter piece between boundaries belongs to the next line
 
 
 def expected_path(cfg):
+    """Scenario ids in play order; for a queue, [file index, scenario id] pairs over all its files."""
+    if cfg.get('queue'):
+        return [[k, sid] for k, f in enumerate(cfg['queue']) for sid in expected_path(dict(cfg, queue=None, scenario=f))]
     lines = {x['scenario_id']: x for x in json.load(open(os.path.join(ROOT, cfg['scenario']), encoding='utf-8'))}
     picks = {int(k): v for k, v in (cfg.get('choices') or {}).items()}
     path, sid, seen = [], min(lines), set()
@@ -69,7 +73,7 @@ def finished_at(meta):
     if 'finished_at' in meta:
         return meta['finished_at'] + 3
     fin = [r for r in meta.get('server_requests', []) if r.get('endpoint') == 'AdventureFinish.do']
-    return time.mktime(time.strptime(fin[0]['time'], '%Y-%m-%d %H:%M:%S')) - meta['started'] + 3 if fin else 1e9
+    return time.mktime(time.strptime(fin[-1]['time'], '%Y-%m-%d %H:%M:%S')) - meta['started'] + 3 if fin else 1e9
 
 
 def box_signal(cap_dir, meta):
@@ -116,19 +120,38 @@ def segment(ts, counts, removed):
     return out
 
 
+def continuations(lines, ts, counts):
+    """Join a piece to the one before when the box never emptied between them. A new line clears the box before typing
+    (ink at the boundary falls to <= 0.1 of the settled text); a long word wrapping onto the next row while it types
+    moves the text instead, which reads as ink removed but keeps it all (ratio ~1.0). lib_b01: 4 such splits,
+    s1002_r1: 26 (181 pieces for 155 lines); nothing between 0.6 and 0.9 in either."""
+    out = []
+    for l in lines:
+        if out:
+            ia = int(np.searchsorted(ts, out[-1]['end'] - 0.2))
+            ib = int(np.searchsorted(ts, l['start']))
+            if counts[ia] > 30 and counts[ia:ib + 4].min() / counts[ia] >= CONTINUE:
+                out[-1] = dict(out[-1], end=l['end'], ink=max(out[-1]['ink'], l['ink']),
+                               joined=out[-1].get('joined', 0) + 1)
+                continue
+        out.append(l)
+    return out
+
+
 def main():
     name = sys.argv[1]
     cap_dir = os.path.join(CAPS, name)
     meta = client_frames.load_meta(cap_dir)
     path = expected_path(meta['play'])
     ts, counts, removed = box_signal(cap_dir, meta)
-    found = segment(ts, counts, removed)
+    found = continuations(segment(ts, counts, removed), ts, counts)
     # what starts after the section's end (AdventureFinish, logged in whole seconds) is the empty scene left behind
     end = finished_at(meta) - 3
     after = [f for f in found if f['start'] > end - 1]
     found = [f for f in found if f['start'] <= end - 1]
     if after:
         print('dropped', len(after), 'segment(s) after the section end at', round(end, 1))
+    print('joined', sum(f.get('joined', 0) for f in found), 'piece(s) to the line before (box never emptied)')
     hist = np.histogram(removed, bins=[0, 5, 10, 20, 40, 80, 160, 320, 640, 10**6])
     print('frames', len(ts), 'duration', round(float(ts[-1] - ts[0]), 1) if len(ts) else 0)
     print('ink removed per frame, histogram', list(zip(hist[1][:-1].tolist(), hist[0].tolist())))
