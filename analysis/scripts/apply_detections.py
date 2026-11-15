@@ -53,6 +53,15 @@ OUTFIT_TIE = 0.035                      # an outfit must beat its family's runne
                                         # outfits win by >= 0.039 (ferris_dress01 0.040, felt 0.039), look-alikes
                                         # sharing head and hair stay <= 0.033 (emilia_nemaki03 vs emilia01)
 MOTION_MARGIN = 0.02
+# Outfits are decided per scene, not per line (2026-11-15). A character keeps one outfit through a scene, and the
+# detector separates some families' outfits cleanly (Subaru: butler scenes vote butler on nearly every line) but not
+# others (Emilia: emilia01 / 02 / nemaki03 votes scatter within one scene, and frames showed emilia01 where nemaki03
+# or pink01 won). So a scene's outfit for a family is the vote of its confident lines, applied only when one outfit
+# group holds OUTFIT_SHARE of at least OUTFIT_VOTES votes; otherwise the data's outfit stays.
+# Outfits that tie (within OUTFIT_TIE) on TIE_GROUP of the lines where either wins are one group, transitively: the
+# detector cannot tell them apart (Emilia: 01-02 0.81, 01-nemaki03 0.18, nemaki01-pink01 0.49; Subaru butler01-02 0.89),
+# while separable outfits tie rarely (subaru01-tshirt01 0.08). Frames: emilia01 shown on all 8 sampled nemaki03/pink01/02 picks.
+OUTFIT_SHARE, OUTFIT_VOTES, TIE_GROUP = 0.75, 4, 0.15
 SPEAKER_TIE = 0.05                      # a runner-up this close that is the speaker wins
 BLACK, FOG, FOG_MIN = 'adv_bg001_black', 'adv_ef_black_fog:a', 0.005
 # speaker labels OCR misread (each next to the correct label, which is far more frequent)
@@ -69,6 +78,88 @@ DETECT = os.path.join(ARCHIVE, 'detect')
 def load(name):
     p = os.path.join(DETECT, name)
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+
+
+def outfit_groups(cards):
+    """Outfits of one family that the detector cannot separate: a pair within OUTFIT_TIE of each other on at least
+    TIE_GROUP of the confident lines where either is best. Returns id -> frozenset (only grouped ids)."""
+    best, tie = collections.Counter(), collections.Counter()
+    for rs in cards.values():
+        for r in rs:
+            if r.get('skipped') or not r.get('card') or (r.get('card_score') or 0) < CARD_MIN:
+                continue
+            best[r['card']] += 1
+            ru = r.get('runner_up') or [None, -1]
+            if ru[0] and ru[0] != r['card'] and family(ru[0]) == family(r['card']) and r['card_score'] - ru[1] < OUTFIT_TIE:
+                tie[tuple(sorted((r['card'], ru[0])))] += 1
+    parent = {}
+
+    def root(a):
+        while parent.get(a, a) != a:
+            a = parent[a]
+        return a
+    for (a, b), n in tie.items():
+        if n >= TIE_GROUP * (best[a] + best[b]):
+            parent[root(a)] = root(b)
+    groups = collections.defaultdict(set)
+    for a in parent:
+        groups[root(a)].add(a)
+        groups[root(a)].add(root(a))
+    return {a: frozenset(g) for g in groups.values() for a in g}
+
+
+def motion_for(model, motion):
+    """The same act motion on another outfit's model (AC_<old>_act_x -> AC_<new>_act_x), or '' if it has none."""
+    m = re.match(r'(?i)AC_.+?_((?:act|face)_.*)$', motion.strip())
+    if not m:
+        return motion
+    name = f'AC_{model}_{m.group(1)}'
+    return name if os.path.exists(os.path.join(LIVE2D, model, 'motions', name + '.motion3.json')) else ''
+
+
+def apply_scene_outfits(lines, votes, groups, stats):
+    """Set each family's outfit per scene from the votes of its confident lines (see OUTFIT_SHARE)."""
+    decided = {}
+    for (scene, fam), v in votes.items():
+        by_group = collections.Counter()
+        for cid, n in v.items():
+            by_group[groups.get(cid, frozenset([cid]))] += n
+        g, n = by_group.most_common(1)[0]
+        total = sum(v.values())
+        if total >= OUTFIT_VOTES and n >= OUTFIT_SHARE * total:
+            # a group of look-alikes names no outfit by itself: its base model (<family>01) if it has one, else the vote
+            base = [c for c in g if c == fam + '01']
+            decided[(scene, fam)] = (g, base[0] if len(g) > 1 and base else max(g, key=lambda c: v.get(c, 0)), n, total)
+    for x in lines:
+        if not x.get('character'):
+            continue
+        src = x.setdefault('_src', {})
+        scene = src.get('scene')
+        cast = x['character'].split(NL)
+        motions = (x['motion'].split(NL) if x.get('motion') else []) + [''] * len(cast)
+        motions = motions[:len(cast)]
+        changed = False
+        for i, c in enumerate(cast):
+            c = c.strip()
+            d = decided.get((scene, family(c))) if c else None
+            if not d:
+                if c and motions[i].strip() and not motions[i].strip().lower().startswith(f'ac_{c.lower()}_'):
+                    motions[i], changed = motion_for(c, motions[i]), True
+                continue
+            g, top, n, total = d
+            new = c if c in g else top
+            src.setdefault('outfit_vote', {})[family(c)] = {'outfit': new, 'votes': n, 'of': total}
+            if new != c:
+                src.setdefault('data_character', x['character'])
+                cast[i], changed = new, True
+                stats[f'{c}->{new}'] += 1
+            if motions[i].strip() and not motions[i].strip().lower().startswith(f'ac_{new.lower()}_'):
+                src.setdefault('data_motion', x.get('motion', ''))
+                motions[i], changed = motion_for(new, motions[i]), True
+        if changed:
+            x['character'] = NL.join(cast)
+            if any(m.strip() for m in motions):
+                x['motion'] = NL.join(motions)
 
 
 def speaker_families(cards):
@@ -410,6 +501,9 @@ def main():
     cmd_overlay = (load('commands.json') or {}).get('lines', {})
     cmd_stats = collections.Counter()
     speaker_fam = speaker_families(cards)
+    groups = outfit_groups(cards)
+    settled = (load('empty_settled.json') or {}).get('lines', {})
+    outfit_stats = collections.Counter()
     if load('placement.json') and not scratch:
         shutil.copy2(os.path.join(ARCHIVE, 'detect', 'placement.json'), os.path.join(LIVE2D, 'placement.json'))
     for p in sorted(glob.glob(os.path.join(ANN, 'ch*_s*.json'))):
@@ -465,6 +559,7 @@ def main():
             if x['bg_picture'] != best:
                 x['bg_picture'] = best
                 n_bg += 1
+        votes = collections.defaultdict(collections.Counter)    # (scene, family) -> outfit -> confident lines
         for r in cards.get(name, []):
             x = line_of(r)
             if not x or r.get('skipped'):
@@ -491,36 +586,45 @@ def main():
                     src['card'], src['card_score'] = None, r['card_score']
                 continue
             cast = x['character'].split(NL) if x['character'] else []
-            if same_family and r['card_score'] - runner < OUTFIT_TIE:
-                # outfits that render alike (emilia01 / emilia02): keep the cast's id, else the base model
-                in_cast = [c.strip() for c in cast if c.strip() and family(c.strip()) == family(cid)]
-                cid = in_cast[0] if in_cast else family(cid) + '01'
             src['card'], src['card_score'] = cid, r['card_score']
             if not cid:
+                # nobody on screen, and the frame is settled (not the card-switch hold: check_empty_settled.py). The client
+                # hides every character when `character` is empty (View.ShowLive2D), so the cast goes.
+                if x['character'] and (settled.get(f"{src.get('video')}|{src.get('t')}") or {}).get('settled'):
+                    src.setdefault('data_character', x['character'])
+                    if x.get('motion'):
+                        src.setdefault('data_motion', x['motion'])
+                    x['character'], x['motion'], src['empty_settled'] = '', '', True
+                    n_card += 1
                 continue
+            votes[(src.get('scene'), family(cid))][cid] += 1
+            # who is on screen is decided here; which outfit, per scene (apply_scene_outfits). Until 2026-11-15 the
+            # outfit was decided per line, and a tie went to the cast's id even when it was not one of the two tied
+            # outfits: butler01 0.834 / butler02 0.833 became subaru01, the jacket, on about 200 lines.
             slot = next((i for i, c in enumerate(cast) if family(c.strip()) == family(cid)), None)
             if slot is None:
                 cast.append(cid)
                 slot = len(cast) - 1
-            if cast[slot] != cid:
                 src.setdefault('data_character', x['character'])
-                cast[slot] = cid
                 n_card += 1
+            cid = cast[slot].strip()
             x['character'] = NL.join(cast)
             beats_data = r.get('motion_score', -1) - r.get('data_motion_score', -1) >= MOTION_MARGIN
             if r.get('idle') and not r.get('carry') and beats_data:
                 src['card_idle'] = True         # no act motion: the idle loop (not a game motion name)
-            elif (r.get('motion') or '').startswith(f'ac_{cid}_') and not r.get('carry') and (beats_data or r['motion'] == r.get('data_motion')):
+            # (the motion is named on the model it was detected with; apply_scene_outfits renames it to the scene's outfit)
+            elif (r.get('motion') or '').startswith(f"ac_{r['card']}_") and not r.get('carry') and (beats_data or r['motion'] == r.get('data_motion')):
                 # the motion that starts on this line (confirming the data's own, or replacing it)
                 src['card_motion'] = r['motion']
                 motions = (x['motion'].split(NL) if x['motion'] else []) + [''] * len(cast)
                 motions = motions[:len(cast)]
                 game_name = 'AC_' + r['motion'][3:]
-                if motions[slot].strip().lower() != r['motion']:
+                if motions[slot].strip().lower() not in {r['motion'], motion_for(cid, game_name).lower()} - {''}:
                     src.setdefault('data_motion', x['motion'])
                     motions[slot] = game_name
                     n_card += 1
                 x['motion'] = NL.join(motions)
+        apply_scene_outfits(lines, votes, groups, outfit_stats)
         strip_commands(lines)           # (before apply_bgm / apply_sfx, which rebuild stopbgm / stopse in the free slots)
         # a choice's reward: what the points bar gained across it, in each recording that took
         # an option (straightbet took both). The bar counts up during the following line, so
@@ -540,6 +644,7 @@ def main():
 
     print('wiki overlay:', dict(wiki_stats))
     print('text overlay:', dict(text_stats))
+    print('scene outfits:', dict(outfit_stats.most_common()))
     print('commands overlay:', dict(cmd_stats))
 
 

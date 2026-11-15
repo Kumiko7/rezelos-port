@@ -62,4 +62,4 @@ Pipeline order is in `docs/findings.md` ("Re-running the pipeline"). Backgrounds
 - Record findings in `docs/findings.md` as they are made. Commit at each verified checkpoint (a work package applied and its checks passing), with the configured git identity and no attribution lines. Do not commit files another agent is still writing.
 - Subagents run one at a time (shared rate limit), on a cheaper model, each with a written brief and a note in `docs/notes/` as its deliverable. Review the result before the next one starts.
 - Changes to published data go through the pipeline, after a backup under `archive/backup/`, and are followed by `check_structure.py` and a key-matched before/after diff (`diff_fields.py`) showing that only the intended fields moved.
-- After any `apply_detections.py` run, re-run `transplant_metadata.py` until the old motion/character values are replaced by a clean re-detection.
+- Published data must be reproducible: one `apply_detections.py` run over the build and the overlays gives it, and a second run changes nothing. Check that after changing the apply rules.

@@ -191,6 +191,12 @@ async function main() {
     window.detection.then(() => { window.__done = { detect: true }; }, e => { window.__done = { error: String(e) }; });
     return;
   }
+  // ?framing: how large each recording shows the scene (archive/detect/framing.json)
+  if (new URLSearchParams(location.search).has('framing')) {
+    const { run } = await import('./framing_fit.js');
+    run(app, s => { $('#status').textContent = s; }).then(() => { window.__done = { framing: true }; }, e => { window.__done = { error: String(e) }; });
+    return;
+  }
   // deep link: #s=<section>&l=<line>
   const h = new URLSearchParams(location.hash.slice(1));
   const linked = h.get('s') && index.flatMap(c => c.sections).find(s => s.id === +h.get('s'));

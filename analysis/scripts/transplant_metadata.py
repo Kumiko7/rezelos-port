@@ -1,4 +1,7 @@
-"""Carry the published line metadata over a rebuild, line by line.
+"""RETIRED 2026-11-15: apply_detections.py now reproduces the published data from the build and the overlays (outfits are
+decided per scene, docs/notes/d5-outfits.md). Kept for reference; do not run it in the pipeline.
+
+Carry the published line metadata over a rebuild, line by line.
 
 This exists because the published motion, character (and the other detected) values come from runs the
 overlays in archive/detect no longer reproduce: re-applying the overlays to a fresh build gives about 200

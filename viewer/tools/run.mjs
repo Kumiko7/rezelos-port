@@ -3,6 +3,7 @@
 // a dev-server reload restarts a run).
 //
 //   node viewer/tools/run.mjs compare 1028@3,1029@2,1010:83-110
+//   node viewer/tools/run.mjs framing "n=40&videos=sb_"   (writes archive/detect/framing.json)
 //   node viewer/tools/run.mjs detect "cards=keep&placement=keep&files=ch001_s1019.json&out=cards_x.json"
 //
 // It builds the viewer into viewer/dist-run (--no-build reuses it), serves the build
@@ -26,8 +27,8 @@ const args = process.argv.slice(2);
 const flag = name => args.includes(name);
 const opt = (name, d) => (args.includes(name) ? args[args.indexOf(name) + 1] : d);
 const [mode, what] = args.filter((a, i) => !a.startsWith('--') && !args[i - 1]?.match(/^--(port|timeout|query)$/));
-if (!['compare', 'detect'].includes(mode) || (mode === 'compare' && !what)) {
-  console.error('usage: run.mjs compare <items> | run.mjs detect [query]  [--no-build] [--port N] [--timeout MIN] [--headed]');
+if (!['compare', 'detect', 'framing'].includes(mode) || (mode === 'compare' && !what)) {
+  console.error('usage: run.mjs compare <items> | run.mjs detect [query] | run.mjs framing [query]  [--no-build] [--port N] [--timeout MIN] [--headed]');
   process.exit(2);
 }
 const port = +opt('--port', 5182);
@@ -41,6 +42,9 @@ async function main() {
   // a placement refit saves into archive/detect but starts from the viewer's copy: keep them
   // in step, or a second refit drops the first one's families (2026-11-04: crusch, otto, ...)
   const fitted = path.join(ROOT, 'archive', 'detect', 'placement.json');
+  // the framing table (framing.js) is read from public/data/
+  const framing = path.join(ROOT, 'archive', 'detect', 'framing.json');
+  if (fs.existsSync(framing)) fs.copyFileSync(framing, path.join(VIEWER, 'public', 'data', 'framing.json'));
   if (mode === 'detect' && fs.existsSync(fitted)) fs.copyFileSync(fitted, path.join(VIEWER, 'public', 'live2d', 'placement.json'));
   if (!flag('--no-build')) await build({ ...config, build: { outDir: OUT_DIR, emptyOutDir: true } });
   const server = await preview({ ...config, build: { outDir: OUT_DIR }, preview: { port, strictPort: true } });
@@ -83,6 +87,9 @@ async function main() {
     if (mode === 'compare') {
       console.log(`compared in ${minutes} min: ${done.saved.join(', ')}`);
       python('compare_summary.py')(path.join(ROOT, 'archive', 'detect'), ...done.saved.map(n => n.replace(/^compare_|\.json$/g, '')));
+      status = 0;
+    } else if (mode === 'framing') {
+      console.log(`framing fitted in ${minutes} min: archive/detect/framing.json`);
       status = 0;
     } else {
       const out = (what || '').match(/(?:^|&)out=([^&]+)/)?.[1] || 'cards.json';

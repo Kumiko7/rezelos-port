@@ -14,23 +14,23 @@ import * as PIXI from 'pixi.js';
 import { Stage, W, H, family } from './stage.js';
 import { loadMotion } from './live2d_motion.js';
 
-const PANEL = { x: 552, w: 814, h: 1080 };
-const SW = 204, SH = 272;                       // compare size: the panel at 1/4
-const CARD_REGION = [0.14, 0.24, 0.86, 0.9];    // fractions of the panel: below the bubble, above the buttons
-const FACE_REGION = [0.25, 0.2, 0.75, 0.62];
-const AT = 1.0;                                 // seconds after the line appeared
-const GENERIC = /^(citizen|villager|soldier|knight|nobility|poorman)/;
+export const PANEL = { x: 552, w: 814, h: 1080 };
+export const SW = 204, SH = 272;                       // compare size: the panel at 1/4
+export const CARD_REGION = [0.14, 0.24, 0.86, 0.9];    // fractions of the panel: below the bubble, above the buttons
+export const FACE_REGION = [0.25, 0.2, 0.75, 0.62];
+export const AT = 1.0;                                 // seconds after the line appeared
+export const GENERIC = /^(citizen|villager|soldier|knight|nobility|poorman)/;
 // the open set (every family) is tried when the best candidate scores under WEAK; its top
 // OPEN_TOP families, if within OPEN_SLACK of the best, get all their outfits
-const WEAK = 0.6, OPEN_TOP = 3, OPEN_SLACK = 0.05;
-const POSE_TOP = 2;                             // characters re-scored in their act motions on a weak line
-const POSE_SLACK = 0.05;                        // ... with their outfits scoring this close in the default pose
+export const WEAK = 0.6, OPEN_TOP = 3, OPEN_SLACK = 0.05;
+export const POSE_TOP = 2;                             // characters re-scored in their act motions on a weak line
+export const POSE_SLACK = 0.05;                        // ... with their outfits scoring this close in the default pose
 
-const motionUrl = (id, name) => `/live2d/${id}/motions/AC_${name.slice(3)}.motion3.json`;
+export const motionUrl = (id, name) => `/live2d/${id}/motions/AC_${name.slice(3)}.motion3.json`;
 
 // region of an RGBA buffer as a mean-free (per channel) unit vector. Plain colour
 // works once the renders carry the game's card shading (see render()).
-function vec(px, [x0, y0, x1, y1]) {
+export function vec(px, [x0, y0, x1, y1]) {
   const xa = Math.round(x0 * SW), xb = Math.round(x1 * SW), ya = Math.round(y0 * SH), yb = Math.round(y1 * SH);
   const n = (xb - xa) * (yb - ya);
   const v = new Float32Array(n * 3);
@@ -50,9 +50,9 @@ function vec(px, [x0, y0, x1, y1]) {
   return v;
 }
 
-const dot = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
+export const dot = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
 
-class Recording {
+export class Recording {
   constructor() {
     this.video = document.createElement('video');
     this.video.muted = true;
@@ -61,7 +61,14 @@ class Recording {
     this.ctx = this.canvas.getContext('2d', { willReadFrequently: true });
   }
 
-  async frame(name, t) {
+  // z: the recording shows its scene z times larger about the panel centre than the viewer does (framing.js);
+  // the frame is sampled from the correspondingly larger window, so the viewer's coordinates apply to it
+  async frame(name, t, z = 1) {
+    await this.seek(name, t);
+    return this.grab(z);
+  }
+
+  async seek(name, t) {
     const v = this.video;
     if (this.name !== name) {
       this.name = name;
@@ -76,14 +83,17 @@ class Recording {
     v.currentTime = t;
     await new Promise(r => { v.onseeked = r; });
     await presented;
-    this.ctx.drawImage(v, PANEL.x, 0, PANEL.w, PANEL.h, 0, 0, SW, SH);
+  }
+
+  grab(z = 1) {
+    this.ctx.drawImage(this.video, PANEL.x + PANEL.w * (0.5 - 0.5 * z), PANEL.h * (0.5 - 0.5 * z), PANEL.w * z, PANEL.h * z, 0, 0, SW, SH);
     return this.ctx.getImageData(0, 0, SW, SH).data;
   }
 }
 
 // what a file's results look like: one motion picked for most lines, or many lines whose
 // motions all rendered alike, means the renders broke (not that the game did that)
-function sanity(res) {
+export function sanity(res) {
   const motions = {};
   let n = 0, suspect = 0;
   for (const r of res) {
