@@ -1,0 +1,143 @@
+"""Line timing in a real-client capture (S4, 2026-11-15).
+
+A capture (client_capture.py) is screen video only. Line starts are found from the text rows of the box at the top of
+the 1080x1440 picture (TEXT: below the speaker name, above the 分岐発生 banner, left of the next-page icon). Text is
+"ink": dark glyphs on the light speech bubble, light glyphs on the dark narration box (chosen per frame by the region's
+median). Typing only adds ink; a new line removes the old line's ink (or the whole box goes). So a line boundary is a
+frame where many ink pixels of LAG frames earlier are gone (after a 1-pixel dilation against compression jitter).
+Boundaries closer than MERGE seconds are one (box animations). A whole-frame diff, used first, missed text replaced
+inside an unchanged bubble (two lines of one speaker): the old text is a small part of the region.
+The expected sequence of lines comes from the served scenario with the server's branch rules (rz_local_server.play),
+so the count can be checked.
+
+usage: client_lines.py <capture name>      -> archive/client_caps/<name>/lines.json
+"""
+import json, os, sys
+
+import cv2
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import client_frames  # noqa: E402
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+CAPS = os.path.join(ROOT, 'archive', 'client_caps')
+TEXT = (150, 290, 220, 840)   # y0, y1, x0, x1 in the 1080x1440 picture: the text rows of box and bubble
+SCALE = 2                      # downscale of the text region
+LAG = 3                        # frames back that ink is compared with (~0.1 s at 30 fps)
+REMOVED = 40                   # ink pixels (at 1/SCALE) gone that make a boundary
+MERGE = 0.5                    # seconds: boundaries closer than this are one
+MIN_LINE = 1.0                 # seconds: a shorter piece between boundaries belongs to the next line
+
+
+def expected_path(cfg):
+    lines = {x['scenario_id']: x for x in json.load(open(os.path.join(ROOT, cfg['scenario']), encoding='utf-8'))}
+    picks = {int(k): v for k, v in (cfg.get('choices') or {}).items()}
+    path, sid, seen = [], min(lines), set()
+    while sid in lines and sid not in seen:
+        seen.add(sid)
+        x = lines[sid]
+        path.append(sid)
+        bl = x.get('branch_list') or []
+        if not bl:
+            break
+        if len(bl) > 1 and not any(b.get('msg_quote') or b.get('msg_quote_subject') for b in bl):
+            b = bl[min(cfg.get('route', 0), len(bl) - 1)]
+        else:
+            b = bl[min(picks.get(sid, 0), len(bl) - 1)] if len(bl) > 1 else bl[0]
+        tl = b.get('transition_list') or []
+        if not tl or tl[0].get('next_scenario_label') in ('FINISH', 'FAILD', 'FAILED'):
+            break
+        nxt = tl[0]['next_scenario_id']
+        if tl[0].get('next_section_id') not in (0, None, x['uniq_id'] // 10**8):
+            break
+        sid = nxt
+    return path
+
+
+def ink(fr):
+    y0, y1, x0, x1 = TEXT
+    g = cv2.cvtColor(fr[y0:y1, x0:x1], cv2.COLOR_BGR2GRAY)
+    g = cv2.resize(g, (g.shape[1] // SCALE, g.shape[0] // SCALE), interpolation=cv2.INTER_AREA)
+    return (g < 110) if np.median(g) > 128 else (g > 170)
+
+
+def finished_at(meta):
+    """Capture time of the section's end: the client's AdventureFinish request (server log time, whole seconds; the
+    finish follows the last line's wait, so the second's rounding cuts no line)."""
+    import time
+    if 'finished_at' in meta:
+        return meta['finished_at'] + 3
+    fin = [r for r in meta.get('server_requests', []) if r.get('endpoint') == 'AdventureFinish.do']
+    return time.mktime(time.strptime(fin[0]['time'], '%Y-%m-%d %H:%M:%S')) - meta['started'] + 3 if fin else 1e9
+
+
+def box_signal(cap_dir, meta):
+    """Per frame: capture time, ink pixel count, ink pixels removed since LAG frames before."""
+    ts, counts, removed = [], [], []
+    hist = []
+    kernel = np.ones((3, 3), np.uint8)
+    for t, fr in client_frames.frames(cap_dir, meta, stop=finished_at(meta)):
+        m = ink(fr)
+        near = cv2.dilate(m.astype(np.uint8), kernel) > 0
+        removed.append(int((hist[-LAG] & ~near).sum()) if len(hist) >= LAG else 0)
+        hist = (hist + [m])[-LAG:]
+        counts.append(int(m.sum()))
+        ts.append(t)
+    return np.array(ts), np.array(counts), np.array(removed)
+
+
+def segment(ts, counts, removed):
+    """Lines between boundaries. A line's start is the first frame after its boundary cluster; its end the last frame
+    before the next boundary."""
+    hits = np.nonzero(removed >= REMOVED)[0]
+    bounds = []                                       # [first, last] frame index of each boundary cluster
+    for i in hits:
+        if bounds and ts[i] - ts[bounds[-1][1]] < MERGE:
+            bounds[-1][1] = i
+        else:
+            bounds.append([i, i])
+    starts = [0] + [b[1] + 1 for b in bounds]
+    ends = [b[0] - 1 for b in bounds] + [len(ts) - 1]
+    lines = []
+    for a, e in zip(starts, ends):
+        a, e = min(a, len(ts) - 1), max(e, 0)
+        if counts[a:e + 1].max(initial=0) == 0:      # no text at all between two boundaries (a box animation)
+            continue
+        lines.append({'start': float(ts[a]), 'end': float(ts[e]), 'ink': int(counts[a:e + 1].max())})
+    # a piece shorter than MIN_LINE is the box or bubble animating in (or a title card): part of the next line
+    out = []
+    for k, l in enumerate(lines):
+        if out and out[-1].get('carry'):
+            l = dict(l, start=out.pop()['start'])
+        if l['end'] - l['start'] < MIN_LINE and k + 1 < len(lines):
+            l = dict(l, carry=True)
+        out.append(l)
+    return out
+
+
+def main():
+    name = sys.argv[1]
+    cap_dir = os.path.join(CAPS, name)
+    meta = client_frames.load_meta(cap_dir)
+    path = expected_path(meta['play'])
+    ts, counts, removed = box_signal(cap_dir, meta)
+    found = segment(ts, counts, removed)
+    # what starts after the section's end (AdventureFinish, logged in whole seconds) is the empty scene left behind
+    end = finished_at(meta) - 3
+    after = [f for f in found if f['start'] > end - 1]
+    found = [f for f in found if f['start'] <= end - 1]
+    if after:
+        print('dropped', len(after), 'segment(s) after the section end at', round(end, 1))
+    hist = np.histogram(removed, bins=[0, 5, 10, 20, 40, 80, 160, 320, 640, 10**6])
+    print('frames', len(ts), 'duration', round(float(ts[-1] - ts[0]), 1) if len(ts) else 0)
+    print('ink removed per frame, histogram', list(zip(hist[1][:-1].tolist(), hist[0].tolist())))
+    print('lines expected', len(path), 'found', len(found))
+    np.savez_compressed(os.path.join(cap_dir, 'ink.npz'), ts=ts, counts=counts, removed=removed)
+    json.dump({'expected_path': path, 'found': found, 'params': {'text': TEXT, 'scale': SCALE, 'lag': LAG,
+                                                                 'removed': REMOVED, 'merge': MERGE}},
+              open(os.path.join(cap_dir, 'lines.json'), 'w', encoding='utf-8'), indent=1)
+
+
+if __name__ == '__main__':
+    main()

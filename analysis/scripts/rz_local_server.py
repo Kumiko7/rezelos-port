@@ -44,7 +44,46 @@ def log(entry):
           flush=True)
 
 
+PLAY_ENDPOINTS = ('AdventureResume.do', 'AdventureSceneProgress.do')
+
+
+def play(endpoint, res, how):
+    """archive/client_caps/play.json {"scenario": <path>} puts that scenario file's lines into the resume / scene answers,
+    so the client plays it (Login at tutorial step 3 resumes straight into the ADV player)."""
+    p = os.path.join(CAPS, 'play.json')
+    if endpoint not in PLAY_ENDPOINTS or not os.path.exists(p):
+        return res, how
+    cfg = json.load(open(p, encoding='utf-8'))
+    path = os.path.join(ROOT, cfg['scenario'])
+    lines = json.load(open(path, encoding='utf-8'))
+    # Route branches (several branches, none with a label) are picked by the route system before the section, not by
+    # the player; the client would show them as an unlabelled choice. Keep only the chosen route (index, default 0).
+    # Player choices: the tutorial-mode ADV player shows the choice card but does not take the drag (2026-11-15), so a
+    # choice is decided here too when "decide_choices" is set: "choices" {scenario_id: index}, else index 0.
+    route = cfg.get('route', 0)
+    picks = {int(k): v for k, v in (cfg.get('choices') or {}).items()}
+    for x in lines:
+        bl = x.get('branch_list') or []
+        if len(bl) > 1 and not any(b.get('msg_quote') or b.get('msg_quote_subject') for b in bl):
+            x['branch_list'] = [bl[min(route, len(bl) - 1)]]
+        elif len(bl) > 1 and cfg.get('decide_choices'):
+            x['branch_list'] = [bl[min(picks.get(x['scenario_id'], 0), len(bl) - 1)]]
+    start = [x for x in lines if x['scenario_id'] == cfg['start']][0] if cfg.get('start') else lines[0]
+    first = start['uniq_id']                                     # SSSSCCCCNNNN: section, scene, scenario
+    res = dict(res, scenario_list=lines, video_list=cfg.get('video_list', res.get('video_list', [])))
+    res['adventure_data'] = dict(res.get('adventure_data') or {}, uniq_id=first, section_id=first // 10**8,
+                                 scene_id=first // 10**4, scenario_id=start['scenario_id'], points=[0, 0, 0, 0])
+    if res.get('user_data'):
+        res['user_data'] = dict(res['user_data'], adventure_uid=first)
+    return res, f'{how}+play:{os.path.basename(path)}'
+
+
 def answer(endpoint, params):
+    res, how = answer_base(endpoint, params)
+    return play(endpoint, res, how)
+
+
+def answer_base(endpoint, params):
     name = endpoint.replace('.do', '')
     p = os.path.join(OVERRIDES, name.replace('/', '_') + '.json')
     if os.path.exists(p):

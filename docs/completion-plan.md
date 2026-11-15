@@ -16,12 +16,12 @@ Per package: what happened and where the plan has not held. Notes in `docs/notes
 | S0 searches | done | No original scenario data anywhere; fan wiki gave chapter 1 choices and stats |
 | S2 constants from prefabs | not started | |
 | S3 effect inventory | done | 80 prefabs dumped |
-| S4 / S5 real client | **in progress** | 2026-11-15: the sim server is gone; a local stand-in server (`rz_local_server.py`) boots the real client into the ADV player, which plays what `AdventureResume` returns. Since our server answers every request, stages 1 and 2 merge: next is serving a chosen section and capturing it |
+| S4 / S5 real client | **in progress** | 2026-11-15: the sim server is gone; a local stand-in server (`rz_local_server.py`) boots the real client into the ADV player, which plays any scenario file we serve (`play.json`). Captures, line timing, client-vs-recording and client-vs-viewer comparison: `docs/notes/s4-client-capture.md`. Calibration sections 9901-9905 (`make_calibration.py`) |
 | D1 structure | done | hard errors 19 -> 2 (both checker false positives) |
 | D2 text | **short of target** | 69% verified, 1,045 lines corrected, 846 unresolved (424 dakuten ambiguity). The 99.5% automatic target is not reachable from the recordings alone |
 | D3 choices, D8 rewards/faces | done for chapter 1 | wiki points with signs confirmed by the arrow detector; faces by the client rule |
 | D4 commands | **partial, approach failed for most** | setjunction 24, wipes 8, item cut-ins 37. The residual method is swamped by card changes; quakes and profiles not separable from the ×5 footage |
-| D5 characters, outfits | in progress | outfits per scene, empty screens (`d5-outfits.md`) |
+| D5 characters, outfits | in progress | outfits per scene, empty screens (`d5-outfits.md`). 2026-11-15: the real client shows every `character` entry side by side, the recordings one card: `character` must become the shown card (4,277 ch001 lines list 2-3), with the viewer rendering the list as the client does (S4 `cards` calibration) |
 | D6 motions, D7 audio, D9 gaps, V1–V4 | not started | |
 
 Where the plan should be rethought (reported to the user 2026-11-15):

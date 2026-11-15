@@ -45,7 +45,21 @@ def main():
                          'scenes': [{'num': x['scene_num'], 'name': x['name'], 'anime': bool(x.get('is_anime'))}
                                     for x in scenes.get(sid, [])]})
         index.append({'id': ch['id'], 'name': ch['name'], 'title': ch['title'], 'sections': secs})
-    json.dump(index, open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # calibration sections (make_calibration.py), with _src pointing at real-client captures where one has been
+    # converted (client_reference.py): chapter 99, compared like any rebuilt section (compare=9901)
+    cal = []
+    for p in sorted(glob.glob(os.path.join(A, 'calibration', 'cal_*.json'))):
+        ann = os.path.join(A, 'calibration', 'annotated', os.path.basename(p))
+        src = ann if os.path.exists(ann) else p
+        lines = json.load(open(src, encoding='utf-8'))
+        fname = os.path.basename(p)
+        shutil.copy2(src, os.path.join(OUT, 'scenario', fname))
+        cal.append({'id': lines[0]['uniq_id'] // 10**8, 'file': fname, 'name': fname[4:-5], 'route': 'calibration',
+                    'summary': '', 'next': [], 'rebuilt': os.path.exists(ann), 'videos': False,
+                    'scenes': [{'num': 1, 'name': fname[4:-5], 'anime': False}]})
+    if cal:
+        index.append({'id': 99, 'name': 'calibration', 'title': 'calibration', 'sections': cal})
+    json.dump(index,open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
     # speaker name -> Live2D character id, from the game's own speaker tags: each server
     # line flags its speaking cast slot in talk_chara ("0\n1": the second of two), set on
@@ -98,6 +112,10 @@ def main():
                    'lines': [{'t': u['start'], 'end': u['end'], 'name': u['name'], 'text': u['text'], 'box': u['box'],
                               'extras': u['extras']} for u in units]},
                   open(os.path.join(OUT, 'reference', v + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    for p in glob.glob(os.path.join(A, 'calibration', 'reference', 'cl_*.json')):     # client captures
+        shutil.copy2(p, os.path.join(OUT, 'reference', os.path.basename(p)))
+        v = os.path.basename(p)[:-5]
+        titles[v] = {'youtube': '', 'title': f'real client capture {v[3:]}', 'duration': ''}
     json.dump(titles, open(os.path.join(OUT, 'recordings.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(sum(len(c['sections']) for c in index), 'sections;', len(titles), 'recordings')
 

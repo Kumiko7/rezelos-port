@@ -61,6 +61,17 @@ this PC; the server binds that address on 20001 and 20010. What the client needs
   persists in the emulator until `adb shell wm size reset`) makes the client render 1080×1440 portrait, the straightbet
   originals' size. Text box, buttons and SafeFrame then sit where they do in the recordings (checked on 1002's first line
   against `sb_67a3cQQTxGQ` at 5.3 s). The tutorial-mode ADV player hides MENU and the points bar.
+- **The client shows every `character` entry at once** (2026-11-15, capture `s1002_r0` of our rebuilt 1002): lines
+  22–27 (`subaru01\nrowdy01`, `subaru01\nrowdy01\nton01`) put two or three characters side by side, where both
+  recordings (くりあ `07_` and straightbet `sb_67a3cQQTxGQ`, the newer client) show one card, the speaker. So
+  `character` is "who is on screen", not the scene's cast. The rebuilt data keeps the server's casts plus the detected
+  card (`apply_detections.py`). That has 2–3 entries on 4,277 of ch001's lines, which the game would render as a crowd.
+  The viewer hid this because it shows `_src.card` or the speaker's model, never the list. Data fix: `character` = the
+  shown card (D5). Viewer fix: render `character` the way the client does, measured with calibration set `cards`.
+- Line timing in captures: `client_lines.py` finds boundaries where text "ink" disappears (typing only adds ink).
+  A whole-region frame diff missed lines replaced inside an unchanged bubble (one speaker twice). On 1002's first
+  170 s it finds 37 lines for the first 37 of the expected path. The ~0.6 s of bubble pop-in between lines is folded
+  into the next line.
 
 ## Assets
 
