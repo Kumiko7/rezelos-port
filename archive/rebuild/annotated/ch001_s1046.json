@@ -4376,7 +4376,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_ef_zangeki02"
     ],
     "branch_list": [
       {
@@ -4433,9 +4433,37 @@
           "of": 14
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "elsa01",
       "card_score": 0.824,
-      "card_idle": true
+      "card_idle": true,
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_zangeki02",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki02 on the sweep sheet (cyan arc and blue particles, the library zangeki02 shape; its first frame whitens or darkens the panel); white run +2.8 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_2PaYCjjCuDM|206.000",
+                "t": 208.8,
+                "start": 2.8,
+                "run": 1,
+                "base": 76.7,
+                "peak": 213.7
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {

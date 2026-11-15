@@ -616,6 +616,112 @@ def cmd_flash(a):
     print('wrote', OV_FLASH, len(out), 'lines', collections.Counter(v['status'] for v in out.values()), sheets)
 
 
+# --- whole-panel white runs from the proxies (the flash02 sweep) --------------------------------------------------
+
+OV_WHITE = os.path.join(ROOT, 'archive', 'detect', 'fx_white_review.json')
+# WREG on the 51x68 proxy (1/4 of the 204x270 frame in each direction)
+PREG = {'top': np.s_[0:5, 5:46], 'bubble': np.s_[6:14, 8:45], 'ui': np.s_[61:68, :], 'mid': np.s_[15:60, 18:33],
+        'edge': np.s_[15:60, list(range(0, 10)) + list(range(41, 51))]}
+WHITE = 200                                   # every region at least this grey: the client's flash02 peaks at 218-254
+WHITE_MAX_RUN = 5                             # proxy frames (15 fps): flash02 is white for 0.1-0.2 s; longer runs are
+                                              # fades, title cards and battle screens
+WHITE_BASE = 150                              # the picture before it is darker than this (a flash, not a white scene)
+
+
+def white_runs(video):
+    """[(time of the first white proxy frame, run length, baseline grey, peak darkest-region grey)] of one recording."""
+    px = fx_proxy.Proxy(video)
+    S, s0 = px.window(0, px.n * fx_proxy.STEP / detect_fx.FPS + 1)
+    px.close()
+    g = S.mean(-1)
+    reg = np.stack([g[(slice(None),) + r].reshape(len(g), -1).mean(1) for r in PREG.values()], 1)
+    lo = reg.min(1)
+    out, i = [], 0
+    dt = fx_proxy.STEP / detect_fx.FPS
+    while i < len(lo):
+        if lo[i] < WHITE:
+            i += 1
+            continue
+        j = i
+        while j < len(lo) and lo[j] >= WHITE:
+            j += 1
+        base = float(np.median(reg[max(i - 8, 0):max(i - 1, 1)].mean(1)))
+        out.append((round(s0 + i * dt, 3), j - i, round(base, 1), round(float(lo[i:j].max()), 1)))
+        i = j
+    return out
+
+
+def cmd_whites(a):
+    sm = json.load(open(detect_fx.OUT_EVENTS, encoding='utf-8'))['sight_meta']
+    lines = line_index()
+    own = {k: l for l in lines for k in l['sightings']}
+    by_video = collections.defaultdict(list)          # video -> [(t, end, sighting key)] of non-movie sightings
+    for k, m in sm.items():
+        if k in own and not m.get('movie'):
+            v, t = k.rsplit('|', 1)
+            by_video[v].append((float(t) - 0.3, float(t) + (m.get('dur') or 0) + 0.2, k))
+    done = set()
+    for f in (OV_FLASH, OV_SOUND):
+        if os.path.exists(f):
+            done |= {lk for lk, v in json.load(open(f, encoding='utf-8'))['lines'].items() if v.get('command')}
+    vids = sorted(v for v in fx_proxy.videos_all() if not v.startswith('cl_'))
+    hist = collections.Counter()
+    cand = collections.defaultdict(list)
+    n_runs = 0
+    for v in vids:
+        for t, run, base, peak in white_runs(v):
+            n_runs += 1
+            hist[(min(run, 8), base < WHITE_BASE)] += 1
+            if run > WHITE_MAX_RUN or base >= WHITE_BASE:
+                continue
+            hit = [k for a0, a1, k in by_video[v] if a0 <= t <= a1]
+            if not hit:
+                hist['outside a line'] += 1
+                continue
+            k = max(hit, key=lambda k: float(k.rsplit('|', 1)[1]))
+            cand[own[k]['key']].append({'sighting': k, 't': t, 'start': round(t - float(k.rsplit('|', 1)[1]), 2),
+                                        'run': run, 'base': base, 'peak': peak})
+    print(f'{n_runs} white runs; (run length capped at 8, darker baseline): count', sorted(
+        (k, c) for k, c in hist.items() if k != 'outside a line'), '; short runs outside any line window:',
+        hist['outside a line'])
+    print(len(cand), 'lines with a short white run inside a line window;', len(set(cand) & done),
+          'of them already have a reviewed effect command')
+    prev = json.load(open(OV_WHITE, encoding='utf-8'))['lines'] if os.path.exists(OV_WHITE) else {}
+    verdicts = dict(v.split('=', 1) for v in a.verdict)
+    lpos = {l['key']: l for l in lines}
+    rows, out = [], {}
+    order = sorted(cand, key=lambda lk: (lpos[lk]['section'], lpos[lk]['scenario_id']))
+    for n, lk in enumerate(order):
+        l, runs = lpos[lk], cand[lk]
+        r0 = runs[0]
+        video = r0['sighting'].rsplit('|', 1)[0]
+        w0 = max(r0['t'] - 0.6, 0)
+        F = detect_fx.decode(video, w0, 2.2, None)
+        if len(F):
+            i0 = int(round((r0['t'] - w0) * detect_fx.FPS))
+            tiles = [_tile(F[min(max(i0 + d, 0), len(F) - 1)], f'{(i0 + d) / detect_fx.FPS + w0 - r0["t"]:+.2f}s')
+                     for d in (-12, -2, 1, 5, 9, 18, 36)]
+            rows.append(_label(np.hstack(tiles), f"#{n} {l['section'][:-5]}:{l['scenario_id']} {r0['sighting']} +{r0['start']:.1f}s "
+                                                 f"run {r0['run']} base {r0['base']:.0f} se {l['se'] or '-'} sightings with white "
+                                                 f"{len({x['sighting'] for x in runs})}/{len(l['sightings'])}"
+                                                 f"{'  REVIEWED' if lk in done else ''}"))
+        review = (prev.get(lk) or {}).get('review')
+        if lk in verdicts:
+            review = {'verdict': verdicts[lk], 'reason': verdicts.get(lk + '#reason', ''), 'by': a.reviewer}
+        out[lk] = {'section': l['section'], 'scenario_id': l['scenario_id'], 'se': l['se'], 'text': l['text'], 'n': n,
+                   'class': 'playfx_flash', 'already_reviewed': lk in done,
+                   'command': 'playfx,adv_ef_flash02' if review and review['verdict'].startswith('flash02') else None,
+                   'evidence': {'rule': f'every region of the proxy >= {WHITE} grey for <= {WHITE_MAX_RUN} frames (15 fps) '
+                                        f'after a picture darker than {WHITE_BASE}, inside [t - 0.3, t + dur + 0.2] of a '
+                                        'non-movie sighting', 'runs': runs},
+                   'review': review, 'status': review['verdict'] if review else 'unreviewed'}
+    sheets = _write_sheets(rows, 'whites', per=12)
+    json.dump({'meta': {'script': 'analysis/scripts/fx_review.py whites', 'sheets': sheets,
+                        'note': 'not applied by itself; review_commands.py reads verdicts flash02*. Keyed by line key'},
+               'lines': out}, open(OV_WHITE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('wrote', OV_WHITE, len(out), 'lines', collections.Counter(v['status'] for v in out.values()), sheets)
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -643,12 +749,15 @@ def main():
     f2.add_argument('--rise', type=float, default=30, help='grey levels every region must brighten for a whole-panel flash')
     f2.add_argument('--verdict', nargs='*', default=[], help='onset_key=verdict and onset_key#reason=text (key video|t@start)')
     f2.add_argument('--reviewer', default='model review of the contact sheet (a candidate until a human confirms)')
+    wh = sub.add_parser('whites')
+    wh.add_argument('--verdict', nargs='*', default=[], help='line_key=verdict and line_key#reason=text, from the sheet')
+    wh.add_argument('--reviewer', default='model review of the contact sheet (a candidate until a human confirms)')
     fl = sub.add_parser('foglabels')
     fl.add_argument('--verdict', nargs='*', default=[], help='line_key=verdict and line_key#reason=text, from the sheet')
     fl.add_argument('--reviewer', default='model review of the contact sheet (a candidate until a human confirms)')
     a = ap.parse_args()
     {'se': cmd_se, 'rank': cmd_rank, 'sounds': cmd_sounds, 'level': cmd_level, 'foglabels': cmd_foglabels,
-     'flash': cmd_flash}[a.cmd](a)
+     'flash': cmd_flash, 'whites': cmd_whites}[a.cmd](a)
 
 
 if __name__ == '__main__':

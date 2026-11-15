@@ -718,7 +718,7 @@
     "msg_character": "銀髪の少女",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_iceshield01<br>playfx,adv_ef_protect01",
       ""
     ],
     "branch_list": [
@@ -765,9 +765,58 @@
           "of": 4
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "emilia02",
       "card_score": 0.903,
-      "card_idle": true
+      "card_idle": true,
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_iceshield01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_iceshield01 on the sweep sheet (hexagonal snowflake shield over the card (the library iceshield01) and the protect01 beam, black blast and gold sparks); white run +0.0 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb__Stle9Fw5-c|39.833",
+                "t": 39.867,
+                "start": 0.03,
+                "run": 1,
+                "base": 114.9,
+                "peak": 214.5
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_protect01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_protect01 on the sweep sheet (hexagonal snowflake shield over the card (the library iceshield01) and the protect01 beam, black blast and gold sparks); white run +0.0 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb__Stle9Fw5-c|39.833",
+                "t": 39.867,
+                "start": 0.03,
+                "run": 1,
+                "base": 114.9,
+                "peak": 214.5
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -3392,7 +3441,7 @@
     "msg_character": "エルザ",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_flash02",
       ""
     ],
     "branch_list": [
@@ -3443,7 +3492,43 @@
       "data_bg": "adv_bg027a_stealshop",
       "bg_score": 0.959,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "flash02 on the sweep sheet (whole-panel white, bars included, fading back to the same picture in about 0.4 s: the client flash02); white run -0.0 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb__Stle9Fw5-c|162.500",
+                "t": 162.467,
+                "start": -0.03,
+                "run": 3,
+                "base": 39.9,
+                "peak": 213.6
+              },
+              {
+                "sighting": "sb__Stle9Fw5-c|173.333",
+                "t": 173.333,
+                "start": 0.0,
+                "run": 3,
+                "base": 39.8,
+                "peak": 213.6
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -4652,7 +4737,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_ef_zangeki01"
     ],
     "branch_list": [
       {
@@ -4704,7 +4789,35 @@
           "votes": 6,
           "of": 6
         }
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_zangeki01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki01 on the sweep sheet (magenta slash and particles, the library zangeki01 shape; its first frame whitens or darkens the panel); white run +1.5 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb__Stle9Fw5-c|231.500",
+                "t": 233.0,
+                "start": 1.5,
+                "run": 1,
+                "base": 18.5,
+                "peak": 213.7
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -5626,7 +5739,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_flash02",
       ""
     ],
     "branch_list": [
@@ -5683,9 +5796,37 @@
           "of": 6
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru01",
       "card_score": 0.892,
-      "card_motion": "ac_subaru01_act_kangaeru"
+      "card_motion": "ac_subaru01_act_kangaeru",
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "flash02 on the sweep sheet (whole-panel white, bars included, fading back to the same picture in about 0.4 s: the client flash02); white run +0.0 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb__Stle9Fw5-c|267.000",
+                "t": 267.0,
+                "start": 0.0,
+                "run": 3,
+                "base": 46.1,
+                "peak": 213.6
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -6344,7 +6485,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_ef_protect01"
     ],
     "branch_list": [
       {
@@ -6414,9 +6555,37 @@
         }
       },
       "data_character": "elsa01\nemilia01",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "emilia_pink01",
       "card_score": 0.693,
-      "card_idle": true
+      "card_idle": true,
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_protect01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_protect01 on the sweep sheet (a yellow vertical beam, a black frame with a dark blast, gold sparks: the library protect01 frame by frame (cl_lib_b02 288.9 s)); white run +2.4 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb__Stle9Fw5-c|307.667",
+                "t": 310.067,
+                "start": 2.4,
+                "run": 3,
+                "base": 70.5,
+                "peak": 214.9
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -7850,7 +8019,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_ef_zangeki01"
     ],
     "branch_list": [
       {
@@ -7909,9 +8078,37 @@
           "of": 9
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "elsa_nomantle01",
       "card_score": 0.866,
-      "card_motion": "ac_elsa_nomantle01_act_unazuku"
+      "card_motion": "ac_elsa_nomantle01_act_unazuku",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_zangeki01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki01 on the sweep sheet (magenta slash and particles, the library zangeki01 shape; its first frame whitens or darkens the panel); white run +2.4 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb__Stle9Fw5-c|395.667",
+                "t": 398.067,
+                "start": 2.4,
+                "run": 1,
+                "base": 48.7,
+                "peak": 213.7
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -8017,7 +8214,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_iceshield01<br>playfx,adv_ef_protect01",
       ""
     ],
     "branch_list": [
@@ -8077,9 +8274,58 @@
         }
       },
       "data_character": "subaru01\nelsa01",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru01",
       "card_score": 0.637,
-      "card_motion": "ac_subaru01_act_bikkuri"
+      "card_motion": "ac_subaru01_act_bikkuri",
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_iceshield01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_iceshield01 on the sweep sheet (hexagonal snowflake shield over the card (the library iceshield01) and the protect01 beam, black blast and gold sparks); white run +0.1 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb__Stle9Fw5-c|401.333",
+                "t": 401.4,
+                "start": 0.07,
+                "run": 1,
+                "base": 115.1,
+                "peak": 215.2
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_protect01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_protect01 on the sweep sheet (hexagonal snowflake shield over the card (the library iceshield01) and the protect01 beam, black blast and gold sparks); white run +0.1 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb__Stle9Fw5-c|401.333",
+                "t": 401.4,
+                "start": 0.07,
+                "run": 1,
+                "base": 115.1,
+                "peak": 215.2
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -8986,7 +9232,7 @@
     "msg_character": "エルザ",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_flash02",
       ""
     ],
     "branch_list": [
@@ -9034,9 +9280,37 @@
           "of": 9
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "elsa_nomantle01",
       "card_score": 0.783,
-      "card_motion": "ac_elsa_nomantle01_act_unazuku"
+      "card_motion": "ac_elsa_nomantle01_act_unazuku",
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "flash02 on the sweep sheet (whole-panel white, bars included, fading back to the same picture in about 0.4 s: the client flash02); white run +0.0 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb__Stle9Fw5-c|428.333",
+                "t": 428.333,
+                "start": 0.0,
+                "run": 2,
+                "base": 34.8,
+                "peak": 213.6
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -9205,7 +9479,7 @@
     "msg_character": "ロム爺",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_flash02",
       ""
     ],
     "branch_list": [
@@ -9245,9 +9519,37 @@
       "bg_score": null,
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "rom01",
       "card_score": 0.848,
-      "card_idle": true
+      "card_idle": true,
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "flash02 on the sweep sheet (whole-panel white, bars included, fading back to the same picture in about 0.4 s: the client flash02); white run +0.0 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb__Stle9Fw5-c|170.333",
+                "t": 170.333,
+                "start": 0.0,
+                "run": 3,
+                "base": 33.1,
+                "peak": 213.7
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {

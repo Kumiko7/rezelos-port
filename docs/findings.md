@@ -347,6 +347,16 @@ server's id even when it was not one of the tied outfits, which showed Subaru in
   explosion_l01 → smoke01, weapon_pose01/clash01 → zangeki01/02 on a white panel. Applied the same day through
   `review_commands.py` (classes `playfx_flash`, 20 lines, confidence medium; `playfx_effect`, 7 lines, low): slot 1 when
   the effect starts before the text, else slot 2, no `wait` written. Only `command` moved, on those 27 lines.
+- flash02 sweep (2026-11-16, `fx_review.py whites`, `fx_white_review.json`): whole-panel white runs in the proxies
+  (every region >= 200 grey for <= 5 frames at 15 fps after a darker picture, inside a non-movie line window) mark 157
+  lines; the 21 already reviewed came back with the same verdict. Sheet verdicts: flash02 50, zangeki01 29 (its first
+  frame whitens or darkens the panel, so the slash lines need no separate flash), zangeki02 7, **protect01 13** (the
+  "yellow beam": beam, black frame with a dark blast, gold sparks, frame by frame as the library; 6 of them with
+  iceshield01), explosion01 1; not commands: 30 straightbet title transitions, 12 battle screens; 8 "flash02 at line
+  change" (white for 1-2 frames, then black and the next card, in the x1 recordings: line and slot not settled, not
+  applied), 6 other or unclear. Applied through `review_commands.py`: 80 more lines (only `command` moved). Chapter 1
+  now has 170 playfx commands on 162 lines: cut-ins 56, flash02 51, zangeki01 31, protect01 13, zangeki02 8, iceshield01 6,
+  smoke01 2, juliusspecial01, shion_magic, explosion01.
 - `apply_detections.py` on a line that gets its first command writes `_src.data_command` in a different key position
   than the next run does: the second run reorders `_src` keys (same JSON value), the third changes nothing. The
   published scenario files are identical from the first run.

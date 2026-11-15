@@ -13104,7 +13104,7 @@
     "command": [
       "",
       "",
-      "playfx,adv_cutin_item006"
+      "playfx,adv_cutin_item006<br>playfx,adv_ef_zangeki01"
     ],
     "branch_list": [
       {
@@ -13208,6 +13208,35 @@
             "measured": 2,
             "prefab": "adv_cutin_item (item picture drawn on its Quad; ADV_cutin_in 0.5 s slide from x=-4)",
             "slot_note": "starts about 1.1 s after the typing ends at x1 (a preceding wait would explain it; not written); the recordings cut the picture off at the window end, so its length is not measured"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_zangeki01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki01 on the sweep sheet (magenta slash and particles, the library zangeki01 shape; its first frame whitens or darkens the panel); white run +3.1 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "07_E4zK5O4jaoc|1558.500",
+                "t": 1565.133,
+                "start": 6.63,
+                "run": 1,
+                "base": 20.8,
+                "peak": 226.8
+              },
+              {
+                "sighting": "sb_a6Bpg-wIB5k|482.000",
+                "t": 485.133,
+                "start": 3.13,
+                "run": 1,
+                "base": 42.7,
+                "peak": 213.3
+              }
+            ]
           },
           "source": "archive/detect/commands.json"
         }
@@ -13889,7 +13918,7 @@
     "msg_character": "エルザ",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_flash02",
       ""
     ],
     "branch_list": [
@@ -13961,9 +13990,37 @@
         }
       },
       "data_character": "subaru01\nelsa01",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "elsa01",
       "card_score": 0.773,
-      "card_motion": "ac_elsa01_act_bikkuri"
+      "card_motion": "ac_elsa01_act_bikkuri",
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "flash02 on the sweep sheet (whole-panel white, bars included, fading back to the same picture in about 0.4 s: the client flash02); white run -0.1 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_a6Bpg-wIB5k|502.000",
+                "t": 501.933,
+                "start": -0.07,
+                "run": 5,
+                "base": 47.7,
+                "peak": 213.4
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -14975,7 +15032,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_ef_zangeki01"
     ],
     "branch_list": [
       {
@@ -15045,9 +15102,45 @@
           "of": 26
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru01",
       "card_score": 0.844,
-      "card_motion": "ac_subaru01_act_oioi"
+      "card_motion": "ac_subaru01_act_oioi",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_zangeki01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki01 on the sweep sheet (magenta slash and particles, the library zangeki01 shape; its first frame whitens or darkens the panel); white run +3.6 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "07_E4zK5O4jaoc|1646.833",
+                "t": 1651.667,
+                "start": 4.83,
+                "run": 1,
+                "base": 23.3,
+                "peak": 226.8
+              },
+              {
+                "sighting": "sb_a6Bpg-wIB5k|532.500",
+                "t": 536.133,
+                "start": 3.63,
+                "run": 1,
+                "base": 44.5,
+                "peak": 213.4
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -16811,7 +16904,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_zangeki01",
       ""
     ],
     "branch_list": [
@@ -16894,9 +16987,37 @@
         }
       },
       "data_character": "subaru01\nelsa01",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru01",
       "card_score": 0.7,
-      "card_motion": "ac_subaru01_act_hohoemu"
+      "card_motion": "ac_subaru01_act_hohoemu",
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_zangeki01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki01 on the sweep sheet (magenta slash and particles, the library zangeki01 shape; its first frame whitens or darkens the panel); white run -0.1 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_a6Bpg-wIB5k|645.333",
+                "t": 645.2,
+                "start": -0.13,
+                "run": 1,
+                "base": 46.2,
+                "peak": 211.4
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {

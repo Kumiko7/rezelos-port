@@ -2027,7 +2027,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_ef_protect01"
     ],
     "branch_list": [
       {
@@ -2086,8 +2086,36 @@
         }
       },
       "data_character": "felt01\nsubaru01",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": null,
-      "card_score": 0.31
+      "card_score": 0.31,
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_protect01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_protect01 on the sweep sheet (a yellow vertical beam, a black frame with a dark blast, gold sparks: the library protect01 frame by frame (cl_lib_b02 288.9 s)); white run +1.5 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_GSQbZ7Wsvuc|84.333",
+                "t": 85.867,
+                "start": 1.53,
+                "run": 1,
+                "base": 40.0,
+                "peak": 214.7
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -3061,7 +3089,7 @@
     "msg_character": "ユリウス",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_flash02",
       ""
     ],
     "branch_list": [
@@ -3114,8 +3142,36 @@
           "of": 5
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": null,
-      "card_score": 0.384
+      "card_score": 0.384,
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "flash02 on the sweep sheet (whole-panel white, bars included, fading back to the same picture in about 0.4 s: the client flash02); white run +0.1 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_GSQbZ7Wsvuc|116.333",
+                "t": 116.4,
+                "start": 0.07,
+                "run": 2,
+                "base": 38.5,
+                "peak": 213.4
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -3138,7 +3194,7 @@
     "msg_character": "エルザ",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_protect01",
       ""
     ],
     "branch_list": [
@@ -3191,8 +3247,36 @@
           "of": 5
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": null,
-      "card_score": 0.485
+      "card_score": 0.485,
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_protect01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_protect01 on the sweep sheet (a yellow vertical beam, a black frame with a dark blast, gold sparks: the library protect01 frame by frame (cl_lib_b02 288.9 s)); white run -0.1 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_GSQbZ7Wsvuc|118.000",
+                "t": 117.933,
+                "start": -0.07,
+                "run": 1,
+                "base": 43.1,
+                "peak": 214.3
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -5674,7 +5758,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_ef_zangeki01<br>playfx,adv_ef_zangeki02"
     ],
     "branch_list": [
       {
@@ -5726,8 +5810,57 @@
           "of": 16
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": null,
-      "card_score": 0.312
+      "card_score": 0.312,
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_zangeki01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki01 on the sweep sheet (a magenta slash then a cyan arc: zangeki01 and zangeki02); white run +1.4 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_GSQbZ7Wsvuc|224.167",
+                "t": 225.6,
+                "start": 1.43,
+                "run": 2,
+                "base": 39.9,
+                "peak": 213.5
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_zangeki02",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki02 on the sweep sheet (a magenta slash then a cyan arc: zangeki01 and zangeki02); white run +1.4 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_GSQbZ7Wsvuc|224.167",
+                "t": 225.6,
+                "start": 1.43,
+                "run": 2,
+                "base": 39.9,
+                "peak": 213.5
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -6192,7 +6325,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_zangeki01",
       ""
     ],
     "branch_list": [
@@ -6246,7 +6379,35 @@
         }
       },
       "data_character": "elsa01\nsubaru01",
-      "data_motion": "\nAC_subaru01_act_bikkuri"
+      "data_motion": "\nAC_subaru01_act_bikkuri",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_zangeki01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki01 on the sweep sheet (magenta slash and particles, the library zangeki01 shape; its first frame whitens or darkens the panel); white run -0.1 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_GSQbZ7Wsvuc|240.333",
+                "t": 240.267,
+                "start": -0.07,
+                "run": 1,
+                "base": 39.9,
+                "peak": 213.4
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -7816,7 +7977,7 @@
     "msg_character": "エルザ",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_explosion01",
       ""
     ],
     "branch_list": [
@@ -7867,7 +8028,35 @@
           "votes": 16,
           "of": 16
         }
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_explosion01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_explosion01 on the sweep sheet (yellow-green explosion with black smoke over the whole panel: the library explosion01); white run -0.1 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_GSQbZ7Wsvuc|351.667",
+                "t": 351.6,
+                "start": -0.07,
+                "run": 2,
+                "base": 120.7,
+                "peak": 209.1
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -8499,7 +8688,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_ef_zangeki01"
     ],
     "branch_list": [
       {
@@ -8545,8 +8734,36 @@
           "of": 16
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": null,
-      "card_score": 0.426
+      "card_score": 0.426,
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_zangeki01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki01 on the sweep sheet (magenta slash and particles, the library zangeki01 shape; its first frame whitens or darkens the panel); white run +2.0 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_GSQbZ7Wsvuc|378.667",
+                "t": 380.667,
+                "start": 2.0,
+                "run": 1,
+                "base": 44.3,
+                "peak": 213.5
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {

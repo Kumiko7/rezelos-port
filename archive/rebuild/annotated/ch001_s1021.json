@@ -2276,7 +2276,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_ef_flash02"
     ],
     "branch_list": [
       {
@@ -2417,9 +2417,53 @@
           "of": 8
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "rom01",
       "card_score": 0.75,
-      "card_motion": "ac_rom01_act_unazuku"
+      "card_motion": "ac_rom01_act_unazuku",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "flash02 on the sweep sheet (whole-panel white, bars included, fading back to the same picture in about 0.4 s: the client flash02); white run +8.0 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "06_aoO02XVDRhw|133.000",
+                "t": 146.333,
+                "start": 13.33,
+                "run": 3,
+                "base": 19.4,
+                "peak": 226.7
+              },
+              {
+                "sighting": "sb_oPKAPBefi2k|82.167",
+                "t": 90.133,
+                "start": 7.97,
+                "run": 3,
+                "base": 29.3,
+                "peak": 213.4
+              },
+              {
+                "sighting": "sb_oPKAPBefi2k|98.833",
+                "t": 106.933,
+                "start": 8.1,
+                "run": 3,
+                "base": 34.3,
+                "peak": 213.4
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {

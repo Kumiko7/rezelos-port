@@ -6,6 +6,8 @@ classes it owns on every run (detect_commands.py and detect_cutin.py own the oth
   fx_flash_review.json  verdict flash02                  -> class playfx_flash,  playfx,adv_ef_flash02
   fx_sound_review.json  verdict accepted / fx_<name>     -> class playfx_effect, playfx,adv_ef_<name>
                         (lines whose command a flash entry already gives are skipped)
+  fx_white_review.json  verdict flash02 / fx_<name>, several joined by '+' (the flash02 sweep; commands the two
+                        reviews above already give are skipped)
 
 Slot: the client runs command[1] after the card comes in and before the text, command[2] after the text panel is set
 (docs/client-spec.md section 2). An effect whose onset is before t + SLOT2_FROM (t = the line's text) goes to slot 1,
@@ -69,6 +71,27 @@ def main():
                                               f"{e['start']:+.1f} s; se {v['se']}; reviewed: {v['review']['by']}",
                                          overlay='archive/detect/fx_sound_review.json', sighting=e['sighting'],
                                          start=e['start'])))
+    wh = json.load(open(os.path.join(D, 'fx_white_review.json'), encoding='utf-8'))['lines']
+    dup = 0
+    for lk, v in wh.items():
+        verdict = (v['review'] or {}).get('verdict', '')
+        toks = [t for t in verdict.split('+') if t == 'flash02' or t.startswith('fx_')]
+        if not toks:
+            continue
+        run = min(v['evidence']['runs'], key=lambda r: r['start'])
+        have = {c['command'] for kk, (vv, c) in add.items() if kk.split('#')[0] == lk}
+        for j, tok in enumerate(toks):
+            cmd = 'playfx,adv_ef_' + ('flash02' if tok == 'flash02' else tok[3:])
+            if cmd in have:
+                dup += 1
+                continue
+            flash = tok == 'flash02'
+            add[f'{lk}#white{j}'] = (v, entry(
+                'playfx_flash' if flash else 'playfx_effect', cmd, 1 if run['start'] < SLOT2_FROM else 2,
+                'medium' if flash else 'low',
+                dict(note=f"{tok} on the sweep sheet ({v['review']['reason']}); white run {run['start']:+.1f} s from the "
+                          f"line's text; reviewed: {v['review']['by']}", overlay='archive/detect/fx_white_review.json',
+                     runs=v['evidence']['runs'])))
     n = collections.Counter()
     for k, (v, c) in add.items():
         lk = k.split('#')[0]
@@ -80,7 +103,8 @@ def main():
     ov['meta']['review_commands'] = dict(script='analysis/scripts/review_commands.py', classes=list(OWN),
                                          lines=len(add), skipped_same_as_flash=skipped)
     json.dump(ov, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print('entries', sum(n.values()), dict(n), 'skipped (flash already gives them)', skipped)
+    print('entries', sum(n.values()), dict(n), 'skipped (flash already gives them)', skipped,
+          '; sweep entries already given by the flash / sound reviews', dup)
 
 
 if __name__ == '__main__':

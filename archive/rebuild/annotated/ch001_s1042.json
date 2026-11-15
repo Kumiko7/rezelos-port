@@ -7677,7 +7677,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_ef_iceshield01<br>playfx,adv_ef_protect01"
     ],
     "branch_list": [
       {
@@ -7736,9 +7736,58 @@
           "of": 9
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru01",
       "card_score": 0.749,
-      "card_motion": "ac_subaru01_act_bikkuri"
+      "card_motion": "ac_subaru01_act_bikkuri",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_iceshield01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_iceshield01 on the sweep sheet (hexagonal snowflake shield over the card (the library iceshield01) and the protect01 beam, black blast and gold sparks); white run +2.2 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_cypygqoABgQ|507.167",
+                "t": 509.333,
+                "start": 2.17,
+                "run": 1,
+                "base": 115.4,
+                "peak": 215.0
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_protect01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_protect01 on the sweep sheet (hexagonal snowflake shield over the card (the library iceshield01) and the protect01 beam, black blast and gold sparks); white run +2.2 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_cypygqoABgQ|507.167",
+                "t": 509.333,
+                "start": 2.17,
+                "run": 1,
+                "base": 115.4,
+                "peak": 215.0
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
