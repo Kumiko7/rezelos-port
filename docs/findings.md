@@ -57,7 +57,10 @@ this PC; the server binds that address on 20001 and 20010. What the client needs
 - Login's tutorial step picks the first scene: `is_tutorial 1, tutorial_sequence 3` opens the ADV player directly, which
   asks `AdventureResume` and plays it (section 1002 from the cache plays with voices and Live2D). With the tutorial done it
   goes to the home screen, whose story menu (`ADVSelect`) loads its chapter list but shows nothing yet.
-- The client renders 1080×1920 (9:16) at the emulator's current resolution; the recordings are 3:4.
+- Capture geometry: `adb shell wm size 1440x1080` (an Android display override, BlueStacks' own settings untouched; it
+  persists in the emulator until `adb shell wm size reset`) makes the client render 1080×1440 portrait, the straightbet
+  originals' size. Text box, buttons and SafeFrame then sit where they do in the recordings (checked on 1002's first line
+  against `sb_67a3cQQTxGQ` at 5.3 s). The tutorial-mode ADV player hides MENU and the points bar.
 
 ## Assets
 
