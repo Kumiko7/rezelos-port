@@ -16,7 +16,7 @@ Per package: what happened and where the plan has not held. Notes in `docs/notes
 | S0 searches | done | No original scenario data anywhere; fan wiki gave chapter 1 choices and stats |
 | S2 constants from prefabs | not started | |
 | S3 effect inventory | done | 80 prefabs dumped |
-| S4 / S5 real client | **not started** | Needs BlueStacks running (user) |
+| S4 / S5 real client | **blocked** | 2026-11-15: BlueStacks and adb work, but the sim server now rejects the installed client (findings, "API"). Stage 1 needs a server; only a local server built from the cache can provide one |
 | D1 structure | done | hard errors 19 -> 2 (both checker false positives) |
 | D2 text | **short of target** | 69% verified, 1,045 lines corrected, 846 unresolved (424 dakuten ambiguity). The 99.5% automatic target is not reachable from the recordings alone |
 | D3 choices, D8 rewards/faces | done for chapter 1 | wiki points with signs confirmed by the arrow detector; faces by the client rule |

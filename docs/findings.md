@@ -1,6 +1,6 @@
 # Re:Zero LiM scenario recovery — key findings
 
-Last updated 2026-11-04. Moved here from the Claude Doc of the same name, which is no longer maintained.
+Last updated 2026-11-15. Moved here from the Claude Doc of the same name, which is no longer maintained.
 
 All 21 chapters' scenario data (787 sections, 61,572 lines) is archived, and chapters 0–1 are rebuilt from gameplay video because the server's own data is unreliable.
 
@@ -18,6 +18,21 @@ Requests are GET `<endpoint>.do?param=<cipher>` to `209.25.140.16:20001` with `H
 - **Quirks:** the server ignores `chapter_id` and keys content on global section IDs (1001, 2011, …). It drops Python's default User-Agent and stalls on parallel requests, so calls are sequential via curl.
 - **Story endpoints:** `AdventureChapterListView` → `AdventureSectionListView` → `AdventureSceneProgress` (whole section, all routes, one response). Battle-scenario and skit endpoints return empty or placeholder data.
 - **Master data:** `Login.do` lists base-data types; `GetBaseData.do?type=Adv` returns the real section/scene structure: names, routes, scene titles, anime flags, `next_section_id`.
+
+**The sim server no longer serves us or the installed client (checked 2026-11-15).** The 857 cached responses (last fetched
+2026-10-28) are now the only copy; treat `archive/server/` as irreplaceable.
+
+- `rzi-sim.rezero-lim.com` no longer resolves (NXDOMAIN). Port 20001 now speaks only TLS (aiohttp) and answers 404 to every
+  path and Host header; plain HTTP gets an empty reply. Port 20010 answers plain HTTP with the same empty envelope
+  (`"value":{}`, `resource_update_required:true`) for every path, `AdventureSceneProgress` included.
+- The installed client (com.sega.stella 1.19.7, installed 2026-10-28) carries `librzshim.so`: it hooks libc in the game,
+  maps every lookup to a sentinel, rewrites `:443 -> 209.25.140.16:20001` and `:8080 -> :20010` (config is the plain-text blob
+  `RZSHIMCFG1|209.25.140.16|20001|20010|`), and opens each connection with a 36-byte preamble `RZID` + a 32-hex player ID
+  persisted under the app's files. Decompiled with Ghidra (scratch, not kept).
+- With the preamble, port 20001 closes the connection before the TLS handshake, for the client's own ID and for a fresh
+  random one. The client shows 通信に失敗しました (-1) at boot. The cause is on the server side (access control or a protocol
+  change); it was not probed further.
+- `re-zero-rezelos.jp` (named in the shim) is the official game site and redirects to sega.jp.
 
 ## Assets
 
