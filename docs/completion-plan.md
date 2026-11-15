@@ -16,7 +16,7 @@ Per package: what happened and where the plan has not held. Notes in `docs/notes
 |S0 searches|done|No original scenario data anywhere; fan wiki gave chapter 1 choices and stats|
 |S2 constants from prefabs|not started||
 |S3 effect inventory|done|80 prefabs dumped|
-|S4 / S5 real client|**in progress**|2026-11-15: the sim server is gone; a local stand-in server (`rz\_local\_server.py`) boots the real client into the ADV player, which plays any scenario file we serve (`play.json`). Captures, line timing, client-vs-recording and client-vs-viewer comparison: `docs/notes/s4-client-capture.md`. Calibration sections 9901-9905 (`make\_calibration.py`) Effect library: every effect the client has, captured in 8 batches (`docs/notes/s4-fx-library.md`); recording matcher finds item cut-ins on 47/51 lines with 8% false calls on plain card changes; next: decode-once proxy and ranked review ("Iteration cost of the effect matcher" above)|
+|S4 / S5 real client|**in progress**|2026-11-15: the sim server is gone; a local stand-in server (`rz\_local\_server.py`) boots the real client into the ADV player, which plays any scenario file we serve (`play.json`). Captures, line timing, client-vs-recording and client-vs-viewer comparison: `docs/notes/s4-client-capture.md`. Calibration sections 9901-9905 (`make\_calibration.py`) Effect library: every effect the client has, captured in 8 batches (`docs/notes/s4-fx-library.md`); recording matcher finds item cut-ins on 46/51 lines with 8% false calls on plain card changes. Decode-once proxies (scan 5 min, dev-set validate 20 s), ranked review: 19 cut-in lines lacking their command found (overlays, not applied); level matcher for fog 4/16 at 2/500. Next: review the 75 darkenings and the flashes, apply the cut-ins, time-compressed templates for x5|
 |D1 structure|done|hard errors 19 -> 2 (both checker false positives)|
 |D2 text|**short of target**|69% verified, 1,045 lines corrected, 846 unresolved (424 dakuten ambiguity). The 99.5% automatic target is not reachable from the recordings alone|
 |D3 choices, D8 rewards/faces|done for chapter 1|wiki points with signs confirmed by the arrow detector; faces by the client rule|
@@ -31,6 +31,8 @@ Where the plan should be rethought (reported to the user 2026-11-15):
 3. **D2's 99.5% and D4's "no residual cluster" bars** need either the real client or human review; from the recordings alone they cannot be met.
 
 ### Iteration cost of the effect matcher (review, 2026-11-15)
+
+Status (2026-11-15, later): points 1-4 and 6 are done (proxies, dev set, ranked review with the se prior, level matcher); see `docs/notes/s4-fx-library.md`. Points 5 (labelled set), 7 (speed mode) and 8 (V1) are open.
 
 Written by a second session reviewing S4/D4 (`fx_library.py`, `docs/notes/s4-fx-library.md`). The effect library from the real client is the right direction and has already found a command the data lacks (ch001_s1007 line 216, item cut-in). The way it is being tuned is not: between 11:06 and 13:10 UTC five scans ran, each 20–30 minutes, and each re-decoded the recordings to test a change that only touched templates, negatives or thresholds. The last readings were cut-ins 47/51 with 1,323 of 4,795 plain card changes called an effect (thr 0.5), or 12–24/51 with negatives, and black fog 0/14.
 

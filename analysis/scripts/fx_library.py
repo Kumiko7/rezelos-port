@@ -9,17 +9,23 @@ recording event (archive/detect/fx_events.json), labelled with the command that 
   extract <capture> [...]   -> archive/calibration/fx_library_events.json (merged; keyed by case and line)
   report                    per case: events on the effect lines vs the base / after lines (a clean case has events
                             only where the command runs)
+  Frames for templates / negatives / scan / devset come from the decode-once proxies (fx_proxy.py build), not from a
+  decode per run: a full scan takes 5 minutes in one process.
   templates                 residual signature of every library event -> archive/calibration/fx_templates.npz
   scan [--known-only]       every recording event's residual against every template
-                            -> archive/detect/fx_residual_match.json
+                            -> archive/detect/fx_residual_match.json (git-ignored; 29 MB, regenerated in 5 min)
   negatives                 no-effect templates from plain card changes in every other recording
                             -> archive/calibration/fx_negatives.npz (scan --holdout then skips those recordings)
-  validate                  known recording lines (cut-ins, black fog, plain card changes) against their best template
+  devset [--cards 500]      onset stacks of the development set (known cut-in and fog lines, 500 held-out plain card
+                            changes) -> archive/calibration/fx_devset.npz
+  validate [--file F]       the development set scored against the current templates, in memory (20 s), per source
+                            (kuria x1 / straightbet x5); --file: a scan's output instead
+  Review of the calls: fx_review.py (sheets, overlays); persistent effects: fx_level.py.
   match [--k 3]             (superseded: D4 features do not transfer) every recording event against the library (detect_fx.feature_matrix, standardised over
                             both sets): nearest library events and distances -> archive/detect/fx_library_match.json,
                             a histogram of distances, and the count per matched command
 
-usage: fx_library.py extract lib_b00 | report | match
+usage: fx_library.py extract lib_b00 | report | templates | negatives | scan | devset | validate
 """
 import argparse, collections, json, os, sys
 
@@ -27,6 +33,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import detect_fx  # noqa: E402
+import fx_proxy  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 CAPS = os.path.join(ROOT, 'archive', 'client_caps')
@@ -182,12 +189,15 @@ def cmd_sheet(a):
 TPL = os.path.join(ROOT, 'archive', 'calibration', 'fx_templates.npz')    # git-ignored
 RMATCH = os.path.join(ROOT, 'archive', 'detect', 'fx_residual_match.json')
 NEG = os.path.join(ROOT, 'archive', 'calibration', 'fx_negatives.npz')       # git-ignored
+DEV = os.path.join(ROOT, 'archive', 'calibration', 'fx_devset.npz')          # git-ignored
 # Residual signatures. D4's global features describe the whole changed area, background included, so they do not carry
 # over from the library's street to the story's scenes (cmd_match: 0/107 cut-ins, 0/95 black fog). An additive effect's
 # own contribution -- the frames minus the picture just before it began -- is largely the same on any background, so
 # events are compared as residual image sequences. Panel at 1/16 (51x68), 15 fps, the text bubble and buttons masked.
-TW, TH = 51, 68
-STEP = 2                                      # 30 fps -> 15 fps
+# Frames come from the decode-once proxies (fx_proxy.py: FrameStream, then _small), not from a decode per scan.
+TW, TH = fx_proxy.TW, fx_proxy.TH
+STEP = fx_proxy.STEP                          # 30 fps -> 15 fps
+FPS15 = fx_proxy.FPS
 PRE_REF = (-0.8, -0.35)                       # reference picture: median over this span before the event onset
 SIG = (-0.2, 1.4)                             # template span around its onset
 SHIFT = 3                                     # recording onset tolerance, frames at 15 fps (+-0.2 s)
@@ -197,21 +207,9 @@ MASK[int(TH * 960 / 1080):] = 0               # buttons
 
 
 def _small(F):
+    """The matcher's resize path from FrameStream frames (fx_proxy.py stores exactly this, frames 0, 2, 4, ...)."""
     import cv2
     return np.stack([cv2.resize(f, (TW, TH), interpolation=cv2.INTER_AREA) for f in F[::STEP]]).astype(np.float32)
-
-
-def _stack(stream, onset, lo, hi):
-    """Residual frames over [onset+lo, onset+hi] against the picture over PRE_REF, masked; None if too short."""
-    w0 = onset + PRE_REF[0]
-    F = stream.window(max(w0, 0), hi - PRE_REF[0])
-    if w0 < 0 or len(F) < (hi - PRE_REF[0]) * detect_fx.FPS * 0.9:
-        return None
-    S = _small(F)
-    nref = int(round((PRE_REF[1] - PRE_REF[0]) * detect_fx.FPS / STEP))
-    ref = np.median(S[:nref], axis=0)
-    i0 = int(round((lo - PRE_REF[0]) * detect_fx.FPS / STEP))
-    return (S[i0:] - ref) * MASK
 
 
 def _norm(x):
@@ -225,6 +223,7 @@ LAGS = (5, 15)                                # onset detectors: frames back (15
 ONSET_T = 3.0                                 # mean abs change (0-255, masked) that starts a change (lib_b00: line changes
                                               # peak at <= 2.1, effects at 6-79)
 ONSET_GAP = 0.5                               # s: onsets closer than this are one
+BODY = 8.0                                    # s of a line searched for onsets (as detect_fx.BODY_CAP)
 
 
 def _lines(rows):
@@ -232,10 +231,19 @@ def _lines(rows):
     return [(k, v, t, min(d or BODY, BODY)) for k, v, t, d in rows if d is None or d > 0.3]
 
 
-BODY = 8.0                                    # s of a line searched for onsets (as detect_fx.BODY_CAP)
+def _onset_energy(S):
+    """Per frame: mean masked abs change against the frame LAGS earlier (the slow lag scaled down), the max over lags."""
+    n = len(S)
+    valid = MASK.sum() * 3
+    E = np.zeros(n)
+    for lag in LAGS:
+        if n > lag:
+            e = (np.abs(S[lag:] - S[:-lag]) * MASK).reshape(n - lag, -1).sum(1) / valid * LAGS[0] / lag
+            E[lag:] = np.maximum(E[lag:], e)
+    return E
 
 
-def _line_stacks(stream, t, body, pad):
+def _line_stacks(px, t, body, pad):
     """Onsets in a line and a residual stack per onset. Onsets: frames where the masked picture starts to differ from
     the one LAGF frames earlier by ONSET_T (rising edge), from 0.2 s before the text to the line's end. D4's events do
     not mark these: a run of change can hold several (an item cut-in appeared 2.5 s into a run that began with the
@@ -244,22 +252,16 @@ def _line_stacks(stream, t, body, pad):
     w1 = t + body + SIG[1] + pad + 0.1
     if w0 < 0:
         return []
-    F = stream.window(w0, w1 - w0)
-    if len(F) < (w1 - w0) * detect_fx.FPS * 0.9:
+    S, s0 = px.window(w0, w1 - w0)
+    fps = FPS15
+    if len(S) < (w1 - w0) * fps * 0.9:
         return []
-    S = _small(F)
     n = len(S)
-    fps = detect_fx.FPS / STEP
-    valid = MASK.sum() * 3
-    E = np.zeros(n)
-    for lag in LAGS:
-        for i in range(lag, n):
-            e = float(np.abs((S[i] - S[i - lag]) * MASK).sum() / valid) * LAGS[0] / lag
-            E[i] = max(E[i], e)
+    E = _onset_energy(S)
     out, last = [], -1e9
     nref = int(round((PRE_REF[1] - PRE_REF[0]) * fps))
     for i in range(1, n):
-        ti = w0 + i / fps
+        ti = s0 + i / fps
         if not (t - 0.2 <= ti <= t + body):
             continue
         if E[i] >= ONSET_T and E[i - 1] < ONSET_T and ti - last >= ONSET_GAP:
@@ -274,34 +276,22 @@ def _line_stacks(stream, t, body, pad):
     return out
 
 
-def _scan_video(job):
-    """Onsets of one video's lines with their residual stacks: kept as templates, or scored against them."""
-    import cv2
-    cv2.setNumThreads(1)
-    video, items, mode = job['video'], sorted(job['items'], key=lambda r: r[2]), job['mode']
-    stream = detect_fx.FrameStream(video)
-    pad = SHIFT * STEP / detect_fx.FPS if mode == 'score' else 0
+PAD = SHIFT * STEP / detect_fx.FPS            # s of extra frames a scored onset carries for the shift search
+
+
+def onsets_of(items, pad=PAD, log=None):
+    """[(key, t, onset, peak, R)] for line items [(key, video, t, body)], one proxy open at a time."""
+    by = collections.defaultdict(list)
+    for it in items:
+        by[it[1]].append(it)
     out = []
-    if mode == 'score':
-        names, TM = _templates()
-        nt = TM.shape[1] // (TW * TH * 3)
-        cls = [n.split('|')[0] for n in names]
-        classes = sorted(set(cls))
-        members = [np.array([j for j, c in enumerate(cls) if c == k]) for k in classes]
-    for key, _, t, body in items:
-        for onset, peak, R in _line_stacks(stream, t, body, pad):
-            if mode == 'template':
-                out.append((key, onset, peak, R.astype(np.float16)))
-                continue
-            W = np.stack([R[d:d + nt].reshape(-1) for d in range(2 * SHIFT + 1) if d + nt <= len(R)])
-            C = _norm(W) @ TM.T                                                # [shifts, templates]
-            best = C.max(0)
-            order = np.argsort(-best)[:8]
-            out.append({'key': key, 'onset': onset, 'start': round(onset - t, 3), 'peak': round(peak, 2),
-                        'best': [[names[j], round(float(best[j]), 3), int(C[:, j].argmax()) - SHIFT] for j in order],
-                        'cls': {k: round(float(np.sort(best[m])[-min(REC_K, len(m)) if k == '(rec)' else -1]), 3)
-                                for k, m in zip(classes, members)}})
-    stream.close()
+    for video in sorted(by):
+        px = fx_proxy.Proxy(video)
+        for key, _, t, body in sorted(by[video], key=lambda r: r[2]):
+            out += [(key, t, onset, peak, R) for onset, peak, R in _line_stacks(px, t, body, pad)]
+        px.close()
+        if log:
+            log(video, len(by[video]))
     return out
 
 
@@ -309,21 +299,67 @@ REC_K = 3                                     # the recording no-effect class sc
                                               # unscreened effect among the samples cannot carry it
 
 
-def _templates():
+def _templates(neg=True):
     """Library templates plus, when made, the no-effect templates from recordings (cmd_negatives)."""
     T = np.load(TPL)
     names, sig = list(T['names']), [T['sig'].astype(np.float32)]
-    if os.path.exists(NEG):
+    if neg and os.path.exists(NEG):
         N = np.load(NEG)
         names += list(N['names'])
         sig.append(N['sig'].astype(np.float32))
     return names, np.concatenate(sig)
 
 
+class Bank:
+    """The templates as one matrix; score() gives each onset its best templates and its score per class."""
+
+    def __init__(self, neg=True):
+        self.names, self.TM = _templates(neg)
+        self.nt = self.TM.shape[1] // (TW * TH * 3)
+        cls = [n.split('|')[0] for n in self.names]
+        self.classes = sorted(set(cls))
+        self.members = [np.array([j for j, c in enumerate(cls) if c == k]) for k in self.classes]
+
+    def score(self, stacks, chunk=24):
+        out = []
+        for c0 in range(0, len(stacks), chunk):
+            part = stacks[c0:c0 + chunk]
+            Ws = [np.stack([R[d:d + self.nt].reshape(-1) for d in range(2 * SHIFT + 1) if d + self.nt <= len(R)])
+                  for _, _, _, _, R in part]
+            C_all = _norm(np.concatenate(Ws).astype(np.float32)) @ self.TM.T        # [shifts of all, templates]
+            i = 0
+            for (key, t, onset, peak, _), W in zip(part, Ws):
+                C = C_all[i:i + len(W)]
+                i += len(W)
+                best = C.max(0)
+                order = np.argsort(-best)[:8]
+                out.append({'key': key, 'onset': onset, 'start': round(onset - t, 3), 'peak': round(peak, 2),
+                            'best': [[self.names[j], round(float(best[j]), 3), int(C[:, j].argmax()) - SHIFT]
+                                     for j in order],
+                            'cls': {k: round(float(np.sort(best[m])[-min(REC_K, len(m)) if k == '(rec)' else -1]), 3)
+                                    for k, m in zip(self.classes, self.members)}})
+        return out
+
+
 def _split(videos):
     """Videos whose plain card changes give no-effect templates (every other one, sorted), and the rest."""
     v = sorted(videos)
     return set(v[0::2]), set(v[1::2])
+
+
+def _plain_card_changes(data, known):
+    """{video: [(key, video, t, dur)]} of plain card-change sightings: a card change, no background change, no
+    known effect."""
+    sm = data['sight_meta']
+    by = collections.defaultdict(list)
+    for k, v in data['sightings'].items():
+        m = sm[k]
+        if v.get('skipped') or 'events' not in v or (m['section'], m['scenario_id']) in known:
+            continue
+        if m['card_changed'] and not m['bg_changed']:
+            video, t = k.rsplit('|', 1)
+            by[video].append((k, video, float(t), m.get('dur')))
+    return by
 
 
 def cmd_negatives(a):
@@ -334,23 +370,13 @@ def cmd_negatives(a):
     --holdout)."""
     import random
     data = json.load(open(detect_fx.OUT_EVENTS, encoding='utf-8'))
-    sm = data['sight_meta']
-    known = _known()
-    by = collections.defaultdict(list)
-    for k, v in data['sightings'].items():
-        m = sm[k]
-        if v.get('skipped') or 'events' not in v or (m['section'], m['scenario_id']) in known:
-            continue
-        if m['card_changed'] and not m['bg_changed']:
-            video, t = k.rsplit('|', 1)
-            by[video].append((k, video, float(t), m.get('dur')))
+    by = _plain_card_changes(data, _known())
     train, _ = _split(by)
     rnd = random.Random(1)
-    jobs = []
+    res = []
     for video in sorted(train):
         lines = sorted(rnd.sample(by[video], min(a.lines, len(by[video]))), key=lambda r: r[2])
-        jobs.append({'video': video, 'items': _lines(lines), 'mode': 'template'})
-    res = _pool(jobs, min(a.procs, len(jobs)))
+        res.append([(k, o, p, R.astype(np.float16)) for k, _, o, p, R in onsets_of(_lines(lines), pad=0)])
     # screen: a 'plain' line can hold an effect the data lacks (the first sample held an item cut-in,
     # sb_yeVhNXSE5Fo 739.3 s, which then out-scored the cut-in templates on 39 of 51 cut-in lines); drop samples that
     # clearly match a library effect. Not lower: at 0.6, 208 samples went, among them the card dims that are the
@@ -372,18 +398,11 @@ def cmd_negatives(a):
                 names.append(f"(rec)|{key}|{onset:.2f}|plain card change")
                 sigs.append(x)
                 kept += 1
-    np.savez_compressed(NEG, names=np.array(names), sig=np.stack(sigs).astype(np.float16),
+    out = a.out or NEG
+    np.savez_compressed(out, names=np.array(names), sig=np.stack(sigs).astype(np.float16),
                         videos=np.array(sorted(train)))
-    print('wrote', NEG, len(names), 'no-effect templates from', len(train), 'recordings;', len(dropped),
+    print('wrote', out, len(names), 'no-effect templates from', len(train), 'recordings;', len(dropped),
           f'samples dropped as effect-like (>= {a.screen}):', dropped[:20])
-
-
-def _pool(jobs, procs):
-    import multiprocessing as mp
-    if procs <= 1:
-        return [_scan_video(j) for j in jobs]
-    with mp.Pool(procs) as pool:
-        return pool.map(_scan_video, jobs, chunksize=1)
 
 
 def label_of(v):
@@ -410,24 +429,20 @@ def cmd_templates(a):
     no-effect classes (the card leaving or coming back, a line change)."""
     lib = json.load(open(OUT, encoding='utf-8'))
     items = _lines([(k, v['video'], v['t'], v['dur']) for k, v in lib.items()])
-    by = collections.defaultdict(list)
-    for it in items:
-        by[it[1]].append(it)
-    res = _pool([{'video': v, 'items': its, 'mode': 'template'} for v, its in by.items()], min(a.procs, len(by)))
     names, sigs, peaks = [], [], []
-    for part in res:
-        for key, onset, peak, R in part:
-            v = lib[key]
-            label = label_of(v)
-            names.append(f"{label}|{v['scenario_id']}|{onset - v['t']:+.2f}|{' '.join(c for c in v['command'] if c)}")
-            sigs.append(R.astype(np.float32).reshape(-1))
-            peaks.append(peak)
+    for key, _, onset, peak, R in onsets_of(items, pad=0):
+        v = lib[key]
+        label = label_of(v)
+        names.append(f"{label}|{v['scenario_id']}|{onset - v['t']:+.2f}|{' '.join(c for c in v['command'] if c)}")
+        sigs.append(R.astype(np.float32).reshape(-1))
+        peaks.append(peak)
     S = _norm(np.stack(sigs)).astype(np.float16)
-    np.savez_compressed(TPL, names=np.array(names), sig=S, peak=np.array(peaks))
+    out = a.out or TPL
+    np.savez_compressed(out, names=np.array(names), sig=S, peak=np.array(peaks))
     cnt = collections.Counter(n.split('|')[0] for n in names)
     eff = {c for c in cnt if not c.startswith('(')}
     cases = {label_of(v) for v in lib.values()} - {c for c in cnt if c.startswith('(')}
-    print('wrote', TPL, len(names), 'templates;', len(eff), 'of', len(cases), 'effect classes have an onset; none:',
+    print('wrote', out, len(names), 'templates;', len(eff), 'of', len(cases), 'effect classes have an onset; none:',
           sorted(cases - eff), '; no-effect:', {c: n for c, n in cnt.items() if c.startswith('(')})
 
 
@@ -436,7 +451,7 @@ def _known():
     known = {}
     ann = os.path.join(ROOT, 'archive', 'rebuild', 'annotated')
     for f in os.listdir(ann):
-        if f.startswith('ch') and f.endswith('.json'):
+        if f.startswith('ch') and f.endswith('.json') and not f.endswith('.videos.json'):
             prev_fog = False
             for x in json.load(open(os.path.join(ann, f), encoding='utf-8')):
                 if any('adv_cutin' in (c or '') for c in x.get('command') or []):
@@ -449,10 +464,7 @@ def _known():
     return known
 
 
-def cmd_scan(a):
-    """Every onset in every recording line (lines and durations from archive/detect/fx_events.json) scored against every
-    template."""
-    data = json.load(open(detect_fx.OUT_EVENTS, encoding='utf-8'))
+def _scan_rows(a, data):
     sm = data['sight_meta']
     rows = []
     for k, v in data['sightings'].items():
@@ -468,18 +480,35 @@ def cmd_scan(a):
         known = _known()
         items = [it for it in items if (sm[it[0]]['section'], sm[it[0]]['scenario_id']) in known
                  or sm[it[0]]['card_changed'] and not sm[it[0]]['bg_changed']]
+    return items
+
+
+def cmd_scan(a):
+    """Every onset in every recording line (lines and durations from archive/detect/fx_events.json) scored against every
+    template, from the proxies (fx_proxy.py build)."""
+    import time
+    t0 = time.time()
+    data = json.load(open(detect_fx.OUT_EVENTS, encoding='utf-8'))
+    items = _scan_rows(a, data)
     by = collections.defaultdict(list)
     for it in items:
         by[it[1]].append(it)
     print(len(items), 'lines in', len(by), 'videos')
-    res = [r for part in _pool([{'video': v, 'items': its, 'mode': 'score'} for v, its in sorted(by.items())],
-                               min(a.procs, len(by))) for r in part]
+    bank = Bank(neg=not a.no_neg)
+    res = []
+    for video in sorted(by):
+        st = onsets_of(by[video])
+        res += bank.score(st)
+        print(f'  {video}: {len(by[video])} lines, {len(st)} onsets  ({time.time() - t0:.0f} s)', flush=True)
     out = a.out or RMATCH
     json.dump({'meta': {'script': 'analysis/scripts/fx_library.py scan', 'templates': os.path.relpath(TPL, ROOT),
-                        'size': [TW, TH], 'step': STEP, 'pre_ref': PRE_REF, 'sig': SIG, 'shift': SHIFT,
-                        'lags': LAGS, 'onset_t': ONSET_T, 'onset_gap': ONSET_GAP, 'body': BODY}, 'events': res}, open(out, 'w', encoding='utf-8'), ensure_ascii=False)
-    print('wrote', out, len(res))
-    cmd_validate(argparse.Namespace(file=out))
+                        'negatives': os.path.relpath(NEG, ROOT) if not a.no_neg and os.path.exists(NEG) else None,
+                        'frames': 'archive/proxy (fx_proxy.py)', 'size': [TW, TH], 'step': STEP, 'pre_ref': PRE_REF,
+                        'sig': SIG, 'shift': SHIFT, 'lags': LAGS, 'onset_t': ONSET_T, 'onset_gap': ONSET_GAP,
+                        'body': BODY, 'seconds': round(time.time() - t0)}, 'events': res},
+              open(out, 'w', encoding='utf-8'), ensure_ascii=False)
+    print('wrote', out, len(res), f'onsets, {time.time() - t0:.0f} s')
+    report(*_truths(res))
 
 
 THR, MARGIN = 0.6, 0.1                        # decision: effect score and lead over the best no-effect class (validate)
@@ -494,6 +523,14 @@ def decide(r, thr=THR, margin=MARGIN):
         return None
     v, k = max(eff)
     return (k, v) if v >= thr and v - non >= margin else None
+
+
+def lead(r, cls=None):
+    """(effect class, its score, its lead over the best no-effect class): the ranking key for review. cls: that
+    class, else the best effect class."""
+    v, k = (r['cls'][cls], cls) if cls else max((v, k) for k, v in r['cls'].items() if not k.startswith('('))
+    non = max([v for k, v in r['cls'].items() if k.startswith('(')] or [0])
+    return k, v, round(v - non, 3)
 
 
 def line_calls(onsets, thr=THR, margin=MARGIN):
@@ -521,35 +558,113 @@ def _truths(res):
     return by, truth
 
 
-def cmd_validate(a):
-    """Known recording lines under the decision rule (decide): item cut-ins and black-fog onset lines should get their
-    label, plain card changes (no known effect, no background change) none. A sweep over thr and margin, then the
-    confusions at the chosen point."""
-    res = json.load(open(a.file, encoding='utf-8'))['events']
-    by, truth = _truths(res)
-    n = collections.Counter(truth.values())
-    print(f'known lines: {dict(n)}')
-    print('  thr  margin   cutin  black fog  card change called an effect')
-    for thr in (0.5, 0.6, 0.7):
-        for margin in (0.0, 0.05, 0.1, 0.15, 0.2):
+def source_of(key):
+    """kuria (01_-08_: auto mode x1) or sb (straightbet, sb_: tapped, x5)."""
+    v = key.rsplit('|', 1)[0]
+    return 'kuria' if v[:2].isdigit() else 'sb' if v.startswith('sb_') else 'other'
+
+
+def report(by, truth, thrs=(0.5, 0.6, 0.7), margins=(0.0, 0.05, 0.1, 0.15, 0.2), point=(THR, MARGIN)):
+    """Known lines under the decision rule: item cut-ins and black-fog onset lines should get their label, plain card
+    changes none. A sweep over thr and margin, per source (kuria x1 / straightbet x5), then the confusions at one point."""
+    n = collections.Counter((source_of(k), t) for k, t in truth.items())
+    srcs = sorted({s for s, _ in n})
+    print('known lines:', {f'{s}:{t}': c for (s, t), c in sorted(n.items())})
+    print('  thr  margin  ' + '  '.join(f'{s + ": cutin":>11s} {"fog":>9s} {"card called fx":>20s}' for s in srcs))
+    sweep = {}
+    for thr in thrs:
+        for margin in margins:
             ok = collections.Counter()
             for k, t in truth.items():
                 calls = line_calls(by[k], thr, margin)
-                if t == 'card change':
-                    ok[t] += bool(calls)
-                else:
-                    ok[t] += any(c[0] == t for c in calls)
-            print(f'  {thr:.2f} {margin:5.2f}   {ok["cutin"]:3d}/{n["cutin"]}  {ok["st_black_fog"]:3d}/{n["st_black_fog"]}'
-                  f'      {ok["card change"]:4d}/{n["card change"]}')
+                ok[(source_of(k), t)] += bool(calls) if t == 'card change' else any(c[0] == t for c in calls)
+            sweep[(thr, margin)] = ok
+            cells = []
+            for s in srcs:
+                nc = n[(s, 'card change')]
+                cells.append(f'{ok[(s, "cutin")]:5d}/{n[(s, "cutin")]:<5d} {ok[(s, "st_black_fog")]:4d}/{n[(s, "st_black_fog")]:<4d}'
+                             f' {ok[(s, "card change")]:6d}/{nc:<6d}({ok[(s, "card change")] / max(nc, 1):4.0%})')
+            print(f'  {thr:.2f} {margin:5.2f}  ' + '  '.join(cells))
     conf = collections.defaultdict(collections.Counter)
     for k, t in truth.items():
-        calls = line_calls(by[k])
+        calls = line_calls(by[k], *point)
         conf[t][calls[0][0] if calls else '-'] += 1
-    print(f'at thr {THR}, margin {MARGIN}: top call per known line')
+    print(f'at thr {point[0]}, margin {point[1]}: top call per known line')
     for t, c in conf.items():
         print(f'  {t:12s} {c.most_common(10)}')
-    cnt = collections.Counter(d[0] for r in res for d in [decide(r)] if d)
-    print('calls over all scanned onsets:', cnt.most_common(40))
+    return sweep
+
+
+def dev_items(n_card=500, seed=1):
+    """The development set: every sighting of a known cut-in line or black-fog onset line, and n_card plain card
+    changes from the recordings the no-effect templates were not taken from. [(key, video, t, body, truth)]"""
+    import random
+    data = json.load(open(detect_fx.OUT_EVENTS, encoding='utf-8'))
+    sm = data['sight_meta']
+    known = _known()
+    train = set(np.load(NEG)['videos']) if os.path.exists(NEG) else set()
+    pos = []
+    for k, v in data['sightings'].items():
+        m = sm[k]
+        t = known.get((m['section'], m['scenario_id']))
+        if t and not v.get('skipped') and 'events' in v:
+            video, ts = k.rsplit('|', 1)
+            pos += [(it, t) for it in _lines([(k, video, float(ts), m.get('dur'))])]
+    cards = [r for video, rows in _plain_card_changes(data, known).items() if video not in train for r in rows]
+    cards = random.Random(seed).sample(sorted(cards), min(n_card, len(cards)))
+    neg = [(it, 'card change') for it in _lines(cards)]
+    return [(*it, t) for it, t in sorted(pos + neg)]
+
+
+def cmd_devset(a):
+    """Onset stacks of the development set, from the proxies -> archive/calibration/fx_devset.npz."""
+    import time
+    t0 = time.time()
+    rows = dev_items(a.cards)
+    truth = {r[0]: r[4] for r in rows}
+    st = onsets_of([r[:4] for r in rows])
+    lens = np.array([len(R) for *_, R in st])
+    np.savez(DEV, keys=np.array([s[0] for s in st]), t=np.array([s[1] for s in st]),
+             onset=np.array([s[2] for s in st]), peak=np.array([s[3] for s in st]), lens=lens,
+             R=np.concatenate([R.astype(np.float16) for *_, R in st]),
+             lines=np.array(list(truth)), truth=np.array([truth[k] for k in truth]))
+    print('wrote', DEV, len(truth), 'lines', collections.Counter(truth.values()), len(st), f'onsets, {time.time() - t0:.0f} s')
+
+
+def load_dev():
+    """(stacks [(key, t, onset, peak, R)], truth {key: label}) of the development set, held in memory."""
+    D = np.load(DEV)
+    R = D['R'].astype(np.float32)
+    ends = np.cumsum(D['lens'])
+    st = [(str(k), float(t), float(o), float(p), R[e - n:e]) for k, t, o, p, n, e in
+          zip(D['keys'], D['t'], D['onset'], D['peak'], D['lens'], ends)]
+    return st, dict(zip(map(str, D['lines']), map(str, D['truth'])))
+
+
+def cmd_validate(a):
+    """Known recording lines under the decision rule (decide). Default: the development set in memory (cmd_devset),
+    scored against the current templates; --file: a scan's output."""
+    import time
+    t0 = time.time()
+    if a.file:
+        res = json.load(open(a.file, encoding='utf-8'))['events']
+        report(*_truths(res))
+        return
+    if not os.path.exists(DEV):
+        cmd_devset(argparse.Namespace(cards=500))
+    st, truth = load_dev()
+    t1 = time.time()
+    res = Bank(neg=not a.no_neg).score(st)
+    by = collections.defaultdict(list)
+    for r in res:
+        by[r['key']].append(r)
+    for k in truth:
+        by.setdefault(k, [])                  # a line with no onset gets no call
+    print(f'dev set: {len(truth)} lines, {len(st)} onsets; loaded {t1 - t0:.1f} s, scored {time.time() - t1:.1f} s')
+    report(by, truth)
+    if a.out:
+        json.dump({'meta': {'script': 'fx_library.py validate (dev set)'}, 'events': res},
+                  open(a.out, 'w', encoding='utf-8'), ensure_ascii=False)
 
 
 def main():
@@ -559,17 +674,20 @@ def main():
     sub.add_parser('report')
     m = sub.add_parser('match'); m.add_argument('--k', type=int, default=3)
     c = sub.add_parser('sheet'); c.add_argument('captures', nargs='+')
-    t = sub.add_parser('templates'); t.add_argument('--procs', type=int, default=4)
-    sc = sub.add_parser('scan'); sc.add_argument('--procs', type=int, default=4); sc.add_argument('--videos', nargs='*')
+    t = sub.add_parser('templates'); t.add_argument('--out')
+    sc = sub.add_parser('scan'); sc.add_argument('--videos', nargs='*')
     sc.add_argument('--known-only', action='store_true'); sc.add_argument('--out')
     sc.add_argument('--holdout', action='store_true', help='only recordings not used by negatives')
-    ng = sub.add_parser('negatives'); ng.add_argument('--procs', type=int, default=6)
+    sc.add_argument('--no-neg', action='store_true', help='library templates only')
+    ng = sub.add_parser('negatives'); ng.add_argument('--out')
     ng.add_argument('--lines', type=int, default=60); ng.add_argument('--per-video', type=int, default=14)
     ng.add_argument('--screen', type=float, default=0.75)
-    v = sub.add_parser('validate'); v.add_argument('--file', default=RMATCH)
+    dv = sub.add_parser('devset'); dv.add_argument('--cards', type=int, default=500)
+    v = sub.add_parser('validate'); v.add_argument('--file'); v.add_argument('--out')
+    v.add_argument('--no-neg', action='store_true')
     a = ap.parse_args()
     {'extract': cmd_extract, 'report': cmd_report, 'match': cmd_match, 'sheet': cmd_sheet, 'templates': cmd_templates,
-     'scan': cmd_scan, 'validate': cmd_validate, 'negatives': cmd_negatives}[a.cmd](a)
+     'scan': cmd_scan, 'validate': cmd_validate, 'negatives': cmd_negatives, 'devset': cmd_devset}[a.cmd](a)
 
 
 if __name__ == '__main__':

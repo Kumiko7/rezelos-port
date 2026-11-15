@@ -17,7 +17,11 @@ not teach anything the data had lost. The library instead covers everything the 
 | Events | `fx_library.py extract lib_bNN ...`, `report`, `sheet lib_bNN` | `archive/calibration/fx_library_events.json`, `effects_NN.jpg` per capture |
 | Templates | `fx_library.py templates` (+ `extract cal_cards` for the card class) | `archive/calibration/fx_templates.npz` (git-ignored) |
 | No-effect samples | `fx_library.py negatives` | `archive/calibration/fx_negatives.npz` (git-ignored) |
-| Recordings | `fx_library.py scan [--known-only] [--out F]`, `validate --file F` | `archive/detect/fx_residual_match.json` |
+| Proxies (once) | `fx_proxy.py build`, `check <video>` | `archive/proxy/<video>.u8` + `.json` (git-ignored) |
+| Recordings | `fx_library.py scan [--known-only] [--out F]`, `validate --file F` | `archive/detect/fx_residual_match.json` (git-ignored) |
+| Dev set | `fx_library.py devset`, `validate` | `archive/calibration/fx_devset.npz` (git-ignored) |
+| Review | `fx_review.py se`, `se --keys ...`, `rank`, `sounds` | `archive/detect/fx_se_cutin.json`, `fx_rank_cutin.json`, `fx_rank.json`, sheets in `fx_review_sheets/` |
+| Persistent effects | `fx_level.py templates`, `validate`, `scan` | `archive/calibration/fx_level_templates.npz`, `archive/detect/fx_level_match.json` (git-ignored) |
 
 Each case: a base line (the scene with no effect, 1.5 s), the effect line(s) held by `wait`, a `cardout` line, and an
 after line (3 s; anything still on screen there is a leftover). Background adv_bg012a_street, card subaru01. Cases:
@@ -118,18 +122,125 @@ chapter 1, including this one:
 like `black_fade` and like a line change. Persistent effects need a before/after level matcher, as the review below
 says.
 
-## Cost, and what comes next (review by a second session, `docs/completion-plan.md` "Iteration cost of the effect matcher")
+## Cost (review by a second session, `docs/completion-plan.md` "Iteration cost of the effect matcher")
 
-Every scan re-decodes all 43 recordings (20–30 min on 6–8 processes), even when only templates, negatives or
-thresholds changed. Five such scans ran here. Next, in order:
-1. Decode once: a 51×68, 15 fps proxy of every recording and library capture through one resize path (FrameStream,
-   then `_small`). Onsets, templates and thresholds then re-score in seconds.
-2. A fixed development set in memory: cut-in lines, fog lines, ~500 card changes. A full scan only per accepted design,
-   on held-out recordings.
-3. Rank per effect class for review (contact sheets, accepted through an overlay with evidence) instead of tuning
-   the classifier to zero false calls.
-4. Use `se` as the prior: the 12 cut-in lines above, then the other 39 sound names (241 lines).
-5. One matcher per kind: onset residuals (short additive effects), before/after level (fog, profiles, snow), motion
-   (quakes), D4 (wipes).
-6. Speed mode: time-compressed templates for the ×5 footage before any recapture.
-7. V1 (the viewer against the library) needs no scans and can run beside this.
+Every scan re-decoded all 43 recordings (20–30 min on 6–8 processes), even when only templates, negatives or
+thresholds changed. Five such scans ran before the review. Its first five points are done (next section); open:
+- Speed mode: time-compressed templates for the ×5 footage before any recapture (straightbet cut-ins 35/42 against
+  くりあ 11/11).
+- V1 (the viewer against the library) needs no scans and can run beside this.
+
+## Decode once, development set, ranked review, level matcher (2026-11-15, third session)
+
+### Decode once (`fx_proxy.py`)
+
+`fx_proxy.py build` writes a proxy of each of the 53 recordings (43 story recordings, the 9 library captures,
+cl_cal_cards): the panel through the matcher's own resize path (`detect_fx.FrameStream` 204×270 area scale, then
+`cv2.resize` INTER_AREA to 51×68), every 2nd source frame (15 fps; proxy frame k is source frame 2k), uint8, one raw
+file plus a JSON sidecar per video under `archive/proxy/` (git-ignored, 6.4 GB). It took 8 minutes on 8 processes,
+once. `fx_library.py` templates, negatives, scan and devset read the proxies (`fx_proxy.Proxy.window`).
+
+Parity, checked before switching (the HEAD version of `fx_library.py`, run from the session scratchpad, scanning one
+video with its own decode):
+- `fx_proxy.py check`: proxy frames equal `FrameStream` + `_small` bit for bit (06_ first 300 s, sb_yeVhNXSE5Fo first
+  120 s; max difference 0).
+- Old against new scan of 06_aoO02XVDRhw (158 lines): 280 of 295 old onsets matched within 0.15 s (median shift 0,
+  otherwise one source frame), class scores |Δ| median 0.000, p99 0.038; 4 onsets new only. 11 of the 15 old-only
+  onsets sat on the window's first frame (−0.2 s, a change already under way) and none got a call. The top call per
+  line differs on 3 of 158 lines (none known). Cause: the old `_small` took every 2nd frame from wherever a window
+  began, so its phase varied from window to window; the proxy always uses even source frames.
+- Cost: the old scan of that one video took 56 s; the new one 8 s.
+
+Full scan from proxies (`fx_library.py scan`, one process, BLAS matrix products in batches of 24 onsets): 8,228 lines,
+12,079 onsets, **5 minutes** (was 20–30). Its held-out validation repeats the earlier one: cut-ins 46/51 at
+0.5 / 0.05 (was 47), card changes called an effect 8%. `fx_residual_match.json` (29 MB) is git-ignored now.
+
+### Development set (`fx_library.py devset`, `validate`)
+
+`devset` keeps the onset stacks of 569 lines: every sighting of a known cut-in line (53) or black-fog onset line (16),
+and 500 plain card changes from the recordings the no-effect templates were not taken from (seeded sample), in
+`archive/calibration/fx_devset.npz` (git-ignored; 9 s to build). `validate` scores them against the current templates
+in memory: **20 s** (0.8 s load, 18 s scoring). `validate --file F` still reads a scan.
+
+By source:
+
+| thr / margin | くりあ cut-ins | くりあ cards called fx | straightbet cut-ins | straightbet cards called fx | fog |
+| --- | --- | --- | --- | --- | --- |
+| 0.5 / 0.05 | 11/11 | 11/108 (10%) | 35/42 | 27/392 (7%) | 0/16 |
+| 0.5 / 0.10 | 11/11 | 8/108 (7%) | 31/42 | 15/392 (4%) | 0/16 |
+| 0.6 / 0.10 | 11/11 | 7/108 (6%) | 26/42 | 12/392 (3%) | 0/16 |
+
+The ×5 footage loses cut-in recall; the ×1 library fits くりあ. Time-compressed templates are the next lever.
+
+### Ranked review (`fx_review.py`) and the commands found
+
+Review replaces tuning to zero false calls. `fx_review.py` writes contact sheets to `archive/detect/fx_review_sheets/`
+(git-ignored) and overlays keyed by line key (`video|t` of `_src`) to `archive/detect/`. Nothing is applied.
+
+**The `se` prior** (`fx_review.py se`): the 12 lines whose `se` is `cutin_item01` with no cut-in command. Each sighting's
+line window (t − 0.3 s to its end + 1.5 s, 1/4-scale frames) is matched on every 2nd frame against all 90 cut-in item
+pictures (`detect_cutin.py`'s measure, TM_CCOEFF_NORMED at 3 scales), and the residual matcher's cut-in score is added.
+**All 12 show an item picture** (best 0.96–0.99; runner-up item at most 0.82, the coins item005 / item033 being the
+closest pair). Items: 002 ×5, 007 ×4, 005, 012, 016. The sheet (`se_cutin_item01_00/01.jpg`) shows the picture on
+every line. On s1026:34 one copy is misaligned (262.3 s shows a choice screen); its other two sightings show the
+picture. The residual matcher called 10 of these 16 sightings at 0.5 / 0.05; the item picture is the evidence.
+Overlay: `archive/detect/fx_se_cutin.json`, 12 accepted (sheet review by the model, so candidates until a human looks).
+
+The rule's ambiguity bound is `check_detect.py`'s 0.85 (a runner-up item that good would make the call ambiguous).
+The first run used 0.80 from `detect_cutin.py`'s docstring and rejected the coin line (runner-up 0.82).
+
+**Ranking per class** (`fx_review.py rank`): onsets of the full scan on lines with no known effect, ranked by lead
+over the best no-effect class (`fx_rank.json`; sheets for the 6 classes with most onsets at lead >= 0.1: `st_tut_r`
+147, `st_black_fade` 109, cut-in 33, `fx_flash02` 26, `fx_premagic_enemy_s` 24, `fx_electric_shock01_l` 23).
+- Cut-in: of the 33 onsets, 14 are on the `se` lines above, 11 are the picture sliding out at the start of the line
+  after a known cut-in (the picture stays until the next line), and 8 are on other lines. The item check on those 8
+  found **7 more lines with a cut-in, with no `se` and no command**: s1004:390, 449, 528 and s1048:188 (item006, the
+  phone), s1016:207, s1020:31, s1029:120 (item002). s1006:208 shows none (rejected). s1004:528 also has a misaligned
+  copy (776.0 s). Overlay: `archive/detect/fx_rank_cutin.json`.
+- `fx_flash02`: the top onsets are whole-panel white flashes, UI included, in both sources (07_, 08_ and sb_). Not
+  reviewed further; the survey's 373 flash sightings are likely this class.
+- `st_tut_r` and `st_black_fade` lead by count: card dims and darkenings the no-effect classes do not fully cover.
+  Not reviewed.
+
+So chapter 1 has at least **19 cut-in lines without a command** (12 with the sound, 7 without), against 37 with one.
+
+**Other sound names** (`fx_review.py sounds`): per `se` name, the best onset of each line by lead
+(`fx_review_sheets/sounds.json`, `sounds_NN.jpg`, 2 lines per name). Most names have no onset leading a no-effect class
+by 0.1. The one `julius01_special01` line's best onset is `fx_juliusspecial01`; `wilhelm_attack01` and `elsa_attack01`
+lines go to `fx_flash02`. These sheets are not reviewed yet.
+
+### Level matcher for persistent effects (`fx_level.py`)
+
+The fog labels are unreliable as onsets. On a sheet of the 12 black-fog runs (`_src.effect`), the darkening often
+starts with the card change of the line before the labelled one (06_ 961.2: the panel's mean luminance falls from 27 to
+1–2 from 2.7 s before t). Two labelled runs show no fog entering (s1029:99, whose copies jump in time; s1029:210, a
+black frame). A fixed before / after pair around t therefore measured brightening on 7 of 16 fog sightings.
+
+`fx_level.py` searches for the split instead. Per line, over [t − 3 s, t + body]: the split where the masked mean
+luminance of the 2 s after (0.4–2.4 s; longer than a ×1 card-change dim) falls most below the 0.7 s before. At that
+split, the per-pixel, per-channel log ratio of the after and before pictures is compared (cosine) with the same map of
+every library line: persistent effect lines against their case's base line (`st_*`, the 10 profiles), and the
+no-effect lines (cards, card-outs, after lines, plain lines) at their own split. Short `playfx` effects are left out
+(they are over when the after picture is taken). The map keeps the 14 outer columns on each side (of 51): the card
+stands in the middle, the fog darkens the sides. The whole panel and 10 columns did worse.
+
+Validation (`fx_level.py validate`, 516 lines, 21 s). The levels alone do not tell `black_fog` from `black_fade` or the
+tutorial dimmers (`st_tut_*`), so the call is that darkening family: best family map >= 0.5, leading the no-effect
+classes by 0.05, picture at least 0.5 darker (log). That gives **fog 4/16 sightings (くりあ 1/4, straightbet 3/12), card
+changes 2/500**. As a ranking, 3 fog sightings rank above every card change and 5 within the top 22; the other 11
+rank below 120 card changes. Window variants (after 0.4–1.4 s or 0.6–3.0 s, look-back 1.5 s) did no better.
+
+Over all 8,228 lines (`fx_level.py scan`, 172 s, `fx_level_match.json`, git-ignored): 107 sightings called, 75
+distinct darkenings (the look-back puts one darkening on two neighbouring lines), 4 on fog onset lines, 11 with a
+background change. They are the fog's review queue; not reviewed.
+
+### Next
+
+1. Review the 75 darkenings (a sheet per event: fog, fade, or a card or scene change), then the `fx_flash02` flashes
+   and the sounds sheets.
+2. Apply the 19 cut-ins through the pipeline (`commands.json` class `playfx_cutin`, slot 2) after a human looks at
+   the two sheets, with a backup, `check_structure.py` and `diff_fields.py`.
+3. Time-compressed templates for ×5.
+4. The item check costs about 70 s per sighting (90 items × 3 scales on every 2nd frame). Restrict it to the frames
+   around the matcher's onsets before running it over more lines. It reads the item pictures from
+   `detect_cutin.TEX`, another session's scratchpad; `detect_cutin.py --extract` rebuilds them.

@@ -330,10 +330,20 @@ server's id even when it was not one of the tied outfits, which showed Subaru in
   (0 cut-ins). Held-out validation: item cut-ins 47/51 lines, with 8% of plain card changes called an effect (thr 0.5,
   margin 0.05). くりあ 11/11; straightbet 29/40 at margin 0.1. Black fog 0/14: a slow fade needs a level-difference
   matcher.
-- Found: ch001_s1007:216 shows an item002 cut-in with no command. `se: cutin_item01` on lines without a cut-in command
-  gives 12 such candidates in chapter 1.
-- Each scan re-decodes every recording (20–30 min). The next step is a decode-once proxy, then review sheets ranked
-  per class (completion plan, "Iteration cost of the effect matcher").
+- **19 cut-in lines lack their command** (chapter 1 has 37 with one). The 12 lines with `se: cutin_item01` and no
+  cut-in command all show an item picture (item check: 0.96–0.99, runner-up item at most 0.82). Ranking the matcher's
+  cut-in onsets found 7 more, with neither sound nor command (item006 the phone ×4, item002 ×3). Overlays
+  `archive/detect/fx_se_cutin.json` and `fx_rank_cutin.json`, keyed by line key; not applied.
+- A cut-in picture stays until the next line and slides out at its start. That is a third of the cut-in onsets on
+  lines with no known cut-in.
+- Decode once (`fx_proxy.py`): a 51×68, 15 fps proxy of every recording, bit-identical to the matcher's own resize
+  path. A full scan now takes 5 minutes in one process (was 20–30 on 6–8). A development set (569 lines) re-validates
+  in 20 s. Per source at 0.5 / 0.05: くりあ cut-ins 11/11, straightbet 35/42; cards called an effect 10% / 7%.
+- The black-fog onset labels are unreliable: the darkening often starts with the previous line's card change, and two
+  runs show no fog entering. A before/after level matcher that searches for the split (`fx_level.py`) gets fog 4/16
+  sightings with 2/500 card changes; levels cannot tell the fog from `black_fade` or the tutorial dimmers. It calls
+  75 darkenings over all lines, the review queue.
+- Whole-panel white flashes (UI included) appear in both sources and match `fx_flash02`; not reviewed.
 
 ### Command channel survey (D4 step 0, 2026-11-12, `docs/notes/d4-event-survey.md`)
 
