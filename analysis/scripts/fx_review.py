@@ -9,13 +9,24 @@ Effect lines in chapters 0-1 number in the hundreds, so a call costs review time
                                             (detect_cutin.py's measure, on every 2nd frame of the line), and the
                                             matcher's cut-in score -> archive/detect/fx_review_sheets/se_<name>_NN.jpg,
                                             archive/detect/fx_se_cutin.json (overlay, verdict per line)
-  sounds [--top 4]                          every other se name: its lines' onsets ranked by the matcher's lead
-                                            (best effect class over the best no-effect class) -> sheets per name
+  sounds [--top 4] [--review]               every other se name: its lines' onsets ranked by the matcher's lead
+                                            (best effect class over the best no-effect class) -> sheets per name;
+                                            --review: the lines whose best onset is a short effect class (lead >= 0.1)
+                                            -> sounds_review_NN.jpg, archive/detect/fx_sound_review.json
   rank [--file F] [--top 16] [--classes ..] per effect class, the top onsets of a scan (fx_library.py scan) not on a
                                             known line -> sheets per class, and a ranked list
                                             archive/detect/fx_rank.json
+  level                                     the level matcher's darkenings (fx_level.py scan), one row per event with
+                                            library reference rows -> level_NN.jpg, archive/detect/fx_level_review.json
+  foglabels                                 the first line of each labelled black-fog run (_src.effect), 3 s before to
+                                            3.5 s after -> foglabels_NN.jpg, archive/detect/fx_foglabel_review.json
+  flash [--cls fx_flash02]                  onsets of a class with lead >= 0.1 on lines with no known effect, with the
+                                            whiteness of top bar, bubble, UI bar and picture -> flash_<cls>_NN.jpg,
+                                            archive/detect/fx_flash_review.json
 
-usage: fx_review.py se | sounds | rank
+Every review subcommand takes --verdict key=verdict key#reason=text (kept across re-runs) and --reviewer.
+
+usage: fx_review.py se | sounds | rank | level | foglabels | flash
 """
 import argparse, collections, glob, json, os, sys
 
@@ -49,7 +60,8 @@ def line_index():
             main = detect_fx.skey(s['video'], round(s['t'], 3))
             out.append({'section': os.path.basename(f), 'scenario_id': x['scenario_id'], 'key': f"{s['video']}|{s['t']}",
                         'se': x.get('se') or '', 'command': [c for c in x.get('command') or [] if c],
-                        'text': x.get('msg_text', ''), 'sightings': [main] + [k for k in sights if k != main]})
+                        'text': x.get('msg_text', ''), 'effect': s.get('effect') or '', 'bg': x.get('bg_picture') or '',
+                        'sightings': [main] + [k for k in sights if k != main]})
     return out
 
 
@@ -266,6 +278,342 @@ def cmd_sounds(a):
                 sheet_rows.append(row)
     print('sheets', _write_sheets(sheet_rows, 'sounds'))
     json.dump(summary, open(os.path.join(SHEETS, 'sounds.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    if a.review:
+        sound_review(a, by)
+
+
+OV_SOUND = os.path.join(ROOT, 'archive', 'detect', 'fx_sound_review.json')
+
+
+def sound_review(a, by):
+    """Every line (any se name) whose best onset is a short effect class (not a level class st_*: those darkenings are
+    card and scene changes, see `level`) leading the no-effect classes by >= min_lead: a sheet row each and an overlay
+    keyed by line key. The score and lead are the evidence; a sheet verdict on an effect other than a cut-in stays a
+    candidate (no independent check like the item pictures)."""
+    prev = json.load(open(OV_SOUND, encoding='utf-8'))['lines'] if os.path.exists(OV_SOUND) else {}
+    verdicts = dict(v.split('=', 1) for v in a.verdict)
+    rows, out = [], {}
+    cands = [(se, l, b) for se, xs in by.items() for l, b in xs
+             if b and b[2] >= a.min_lead and not b[0].startswith(('st_', '('))]
+    for n, (se, l, b) in enumerate(sorted(cands, key=lambda x: (x[0], -x[2][2]))):
+        cls, v, ld, r = b
+        row = _onset_row(r, f"#{n} [{se}] {l['section'][:-5]}:{l['scenario_id']} ")
+        if row is None:
+            continue
+        rows.append(row)
+        lk = l['key']
+        review = (prev.get(lk) or {}).get('review')
+        if lk in verdicts:
+            review = {'verdict': verdicts[lk], 'reason': verdicts.get(lk + '#reason', ''), 'by': a.reviewer}
+        # verdict 'accepted' keeps the matcher's class; 'fx_<name>' accepts the effect under the class the sheet shows
+        acc = review and (review['verdict'] == 'accepted' or review['verdict'].startswith('fx_'))
+        if review and review['verdict'].startswith('fx_'):
+            cls = review['verdict']
+        out[lk] = {'section': l['section'], 'scenario_id': l['scenario_id'], 'se': se, 'text': l['text'], 'n': n,
+                   'class': cls, 'command': None, 'slot': None,
+                   'candidate_command': f'playfx,adv_ef_{cls[3:]}' if cls.startswith('fx_') else None,
+                   'evidence': {'rule': f'best onset of the line by lead over the no-effect classes, lead >= {a.min_lead}, '
+                                        'short effect classes only', 'sighting': r['key'], 'onset': r['onset'],
+                                'start': r['start'], 'score': round(v, 3), 'lead': round(ld, 3),
+                                'top': sorted(r['cls'].items(), key=lambda kv: -kv[1])[:4]},
+                   'review': review, 'status': review['verdict'] if review else 'unreviewed'}
+        if acc:
+            out[lk]['command'] = out[lk]['candidate_command']
+        print(f"  #{n} [{se}] {l['section'][:-5]}:{l['scenario_id']} {r['key']} +{r['start']:.1f}s {cls} {v:.2f} lead {ld:+.2f}")
+    sheets = _write_sheets(rows, 'sounds_review') if rows else []
+    json.dump({'meta': {'script': 'analysis/scripts/fx_review.py sounds --review', 'sheets': sheets,
+                        'note': 'not applied; keyed by line key. accepted = the sheet shows the effect the class names '
+                                '(a candidate: no independent check); slot not established'}, 'lines': out},
+              open(OV_SOUND, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('wrote', OV_SOUND, len(out), 'lines', collections.Counter(v['status'] for v in out.values()), sheets)
+
+
+# --- the level matcher's darkenings (black fog's review queue) ---------------------------------------------------
+
+OV_LEVEL = os.path.join(ROOT, 'archive', 'detect', 'fx_level_review.json')
+LEVEL_AT = (-1.0, -0.3, 0.5, 1.0, 2.0, 3.5)    # s from the split: the sheet's frames
+# regions of the 1/4-scale panel (204x270) for the level evidence: the fog darkens the sides and keeps the UI bar and
+# the middle faintly lit; a black fade darkens everything (D4 survey, library cl_lib_b04)
+REG = {'ui': (np.s_[244:270, :]), 'edge': (np.s_[60:240, list(range(0, 40)) + list(range(164, 204))]),
+       'mid': (np.s_[60:240, 72:132]), 'top': (np.s_[0:20, :])}
+LEVEL_REFS = [('cl_lib_b04', 103.7, 'ref st_black_fade (playfx)'), ('cl_lib_b04', 116.2, 'ref st_black_fade state 1'),
+              ('cl_lib_b04', 141.8, 'ref st_black_fog (playfx)'), ('cl_lib_b04', 154.0, 'ref st_black_fog state 1')]
+
+
+def level_stats(F, split, w0):
+    """Log luminance ratio after / before per region (before: split -0.9..-0.2 s, after: +0.4..+2.4 s; medians), and
+    the after picture's mean grey level per region."""
+    g = F.astype(np.float32).mean(-1)
+    i = lambda s: int(round((split + s - w0) * detect_fx.FPS))
+    B = np.median(g[max(i(-0.9), 0):max(i(-0.2), 1)], axis=0)
+    A = np.median(g[i(0.4):max(i(2.4), i(0.4) + 1)], axis=0)
+    out = {}
+    for k, r in REG.items():
+        b, a = float(B[r].mean()), float(A[r].mean())
+        out[k] = round(float(np.log((a + 8) / (b + 8))), 2)
+        out[k + '_after'] = round(a, 1)
+    return out
+
+
+def _level_row(video, split, head, extra_at=None):
+    w0 = max(split + LEVEL_AT[0] - 0.95, 0)
+    F = detect_fx.decode(video, w0, LEVEL_AT[-1] - LEVEL_AT[0] + 1.2, None)
+    if not len(F):
+        return None, None
+    st = level_stats(F, split, w0)
+    tiles = [_tile(F[min(max(int(round((split + dt - w0) * detect_fx.FPS)), 0), len(F) - 1)], f'{dt:+.1f}s')
+             for dt in (extra_at or LEVEL_AT)]
+    head = head + f"  | ui {st['ui']:+.2f} edge {st['edge']:+.2f} mid {st['mid']:+.2f} (after ui {st['ui_after']:.0f} " \
+                  f"edge {st['edge_after']:.0f} mid {st['mid_after']:.0f})"
+    return _label(np.hstack(tiles), head), st
+
+
+def _sight_lines(lines, sm):
+    """video -> [(t, body, line, sighting key)] sorted by t."""
+    out = collections.defaultdict(list)
+    for l in lines:
+        for k in l['sightings']:
+            video, t = k.rsplit('|', 1)
+            m = sm.get(k) or {}
+            out[video].append((float(t), min(m.get('dur') or fx_library.BODY, fx_library.BODY), l, k))
+    for v in out.values():
+        v.sort(key=lambda x: x[0])
+    return out
+
+
+def _line_at(by_video, video, split):
+    """The sighting whose [t, t + body] contains the split, else the latest starting before it."""
+    rows = by_video.get(video, [])
+    inside = [r for r in rows if r[0] <= split <= r[0] + r[1]]
+    if inside:
+        return max(inside, key=lambda r: r[0])
+    before = [r for r in rows if r[0] <= split]
+    return before[-1] if before else None
+
+
+def cmd_level(a):
+    import fx_level
+    lm = json.load(open(fx_level.OUT, encoding='utf-8'))['lines']
+    ev = json.load(open(detect_fx.OUT_EVENTS, encoding='utf-8'))
+    sm = ev['sight_meta']
+    lines = line_index()
+    pos = {(l['section'], l['scenario_id']): i for i, l in enumerate(lines)}
+    by_video = _sight_lines(lines, sm)
+    own = {r[3]: r for rs in by_video.values() for r in rs}
+    calls = [(k, e['dark']) for k, e in lm.items() if fx_level.decide(e, a.thr, a.margin, a.dmin)]
+    events = []                                   # one darkening: calls in one video whose splits lie within 0.5 s
+    for k, r in sorted(calls, key=lambda x: (x[0].rsplit('|', 1)[0], x[1]['split'])):
+        video = k.rsplit('|', 1)[0]
+        if not (events and events[-1]['video'] == video and r['split'] - events[-1]['split'] <= 0.5):
+            events.append({'video': video, 'split': r['split'], 'sightings': []})
+        s, ld = fx_level.family(r)
+        events[-1]['sightings'].append({'key': k, 'split': r['split'], 'd': r['d'], 'family': round(s, 3),
+                                        'lead': round(ld, 3), 'top': sorted(r['cls'].items(), key=lambda kv: -kv[1])[:3]})
+    print(len(calls), 'sightings called,', len(events), 'distinct events (splits within 0.5 s merged; by (video, split '
+          'to 0.1 s):', len({(c[0].rsplit('|', 1)[0], round(c[1]['split'], 1)) for c in calls}), ')')
+    rows, out = [], {}
+    prev = json.load(open(OV_LEVEL, encoding='utf-8'))['lines'] if os.path.exists(OV_LEVEL) else {}
+    verdicts = dict(v.split('=', 1) for v in a.verdict)
+    for n, e in enumerate(events):
+        hit = _line_at(by_video, e['video'], e['split'])
+        if hit is None:                           # before the video's first line: the calling sighting's own line
+            hit = own[max(e['sightings'], key=lambda s: s['lead'])['key']]
+        t, body, l, sk = hit
+        i = pos[(l['section'], l['scenario_id'])]
+        prv = lines[i - 1] if i and lines[i - 1]['section'] == l['section'] else None
+        fog_here = 'fog' in l['effect']
+        fog_near = [f"{x['section'][:-5]}:{x['scenario_id']}" for x in lines[max(i - 3, 0):i + 4]
+                    if x['section'] == l['section'] and 'fog' in x['effect'] and x is not l]
+        best = max(e['sightings'], key=lambda s: s['lead'])
+        head = (f"#{n} {l['section'][:-5]}:{l['scenario_id']} {e['video']}|{e['split']:.1f} (line +{e['split'] - t:.1f}s) "
+                f"d {best['d']:+.2f} fam {best['family']:.2f} lead {best['lead']:+.2f} "
+                f"{' '.join(c.split(':')[0][:14] + f' {v:.2f}' for c, v in best['top'])}"
+                f"{'  FOG-LABEL' if fog_here else ''}{'  fog near ' + ','.join(fog_near) if fog_near else ''}"
+                f"{'  bg ' + prv['bg'] + '>' + l['bg'] if prv and prv['bg'] != l['bg'] else ''}")
+        row, st = _level_row(e['video'], e['split'], head)
+        if row is None:
+            continue
+        rows.append(row)
+        lk = l['key']
+        ek = f"{e['video']}|{e['split']:.1f}"     # event key: verdicts are given per event
+        old = {x['key']: x.get('review') for x in (prev.get(lk, {}).get('evidence') or {}).get('events', [])}
+        rv = old.get(ek)
+        if ek in verdicts:
+            rv = {'verdict': verdicts[ek], 'reason': verdicts.get(ek + '#reason', ''), 'by': a.reviewer}
+        evd = {'key': ek, 'event': n, 'video': e['video'], 'split': e['split'], 'split_from_line': round(e['split'] - t, 2),
+               'sighting': sk, 'sightings': e['sightings'], 'levels': st, 'review': rv}
+        if lk in out:                             # a second darkening on the same line (another copy, or later on)
+            out[lk]['evidence']['events'].append(evd)
+            print(f"  {head}", flush=True)
+            continue
+        out[lk] = {'section': l['section'], 'scenario_id': l['scenario_id'], 'text': l['text'],
+                   'class': 'playfxstate_fog', 'command': None, 'slot': None,
+                   'evidence': {'rule': f'fx_level.decide(entry, {a.thr}, {a.margin}, {a.dmin}); calls within 0.5 s in one '
+                                        'video are one event; assigned to the sighting whose [t, t + body] holds the split, '
+                                        'else the latest line starting before it, else the calling sighting\'s line',
+                                'events': [evd], 'fog_label_here': fog_here, 'fog_label_near': fog_near,
+                                'bg_change': bool(prv and prv['bg'] != l['bg'])},
+                   'review': None, 'status': None}
+        print(f"  {head}", flush=True)
+    for v in out.values():                        # the line's review: its events' verdicts (fog wins: it is the class)
+        rs = [x['review'] for x in v['evidence']['events'] if x['review']]
+        vs = sorted({r['verdict'] for r in rs})
+        v['review'] = None if not rs else {'verdict': 'fog' if 'fog' in vs else '/'.join(vs),
+                                           'reason': ' | '.join(f"{x['key']}: {x['review']['verdict']}: {x['review']['reason']}"
+                                                                for x in v['evidence']['events'] if x['review']),
+                                           'by': rs[0]['by']}
+        v['status'] = v['review']['verdict'] if v['review'] else 'unreviewed'
+    for video, at, name in LEVEL_REFS:
+        row, st = _level_row(video, at, name)
+        if row is not None:
+            rows.append(row)
+            print(f'  {name}: {st}')
+    sheets = _write_sheets(rows, 'level')
+    json.dump({'meta': {'script': 'analysis/scripts/fx_review.py level', 'sheets': sheets,
+                        'note': 'not applied; keyed by line key (video|t of _src); the playfxstate state number (0/1/2) '
+                                'is not established, so command stays null. Reference rows (cl_lib_b04) at the end '
+                                'of the last sheet.'}, 'lines': out},
+              open(OV_LEVEL, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('wrote', OV_LEVEL, len(out), 'lines', collections.Counter(v['status'] for v in out.values()), sheets)
+
+
+def cmd_foglabels(a):
+    """The labelled black-fog runs (_src.effect): each run's first line, every sighting, frames from 3 s before the line
+    to 3.5 s after, with the level split found on that sighting."""
+    import fx_level
+    lm = json.load(open(fx_level.OUT, encoding='utf-8'))['lines']
+    lines = line_index()
+    rows, runs = [], []
+    for i, l in enumerate(lines):
+        if 'fog' in l['effect'] and not (i and lines[i - 1]['section'] == l['section'] and 'fog' in lines[i - 1]['effect']):
+            n = 1
+            while i + n < len(lines) and lines[i + n]['section'] == l['section'] and 'fog' in lines[i + n]['effect']:
+                n += 1
+            runs.append((l, n))
+    print(len(runs), 'fog runs')
+    out = []
+    for l, n in runs:
+        for k in l['sightings']:
+            video, t = k.rsplit('|', 1)
+            t = float(t)
+            r = (lm.get(k) or {}).get('dark')
+            sp = '-' if not r else '%+.1fs d %+.2f' % (r['start'], r['d'])
+            head = f"{l['section'][:-5]}:{l['scenario_id']} (run of {n}) {k}  split {sp}"
+            row, st = _level_row(video, t, head, extra_at=(-3.0, -2.0, -1.0, -0.3, 0.5, 1.5, 3.5))
+            if row is None:
+                continue
+            rows.append(row)
+            out.append({'line': l['key'], 'section': l['section'], 'scenario_id': l['scenario_id'], 'run': n,
+                        'sighting': k, 'split_start': r and r['start'], 'd': r and r['d'], 'levels_at_t': st})
+            print(' ', head, st, flush=True)
+    sheets = _write_sheets(rows, 'foglabels')
+    path = os.path.join(ROOT, 'archive', 'detect', 'fx_foglabel_review.json')
+    prev = json.load(open(path, encoding='utf-8'))['lines'] if os.path.exists(path) else {}
+    verdicts = dict(v.split('=', 1) for v in a.verdict)
+    ov = {}
+    for l, n in runs:
+        lk = l['key']
+        review = prev.get(lk, {}).get('review')
+        if lk in verdicts:
+            review = {'verdict': verdicts[lk], 'reason': verdicts.get(lk + '#reason', ''), 'by': a.reviewer}
+        ov[lk] = {'section': l['section'], 'scenario_id': l['scenario_id'], 'effect': l['effect'], 'run': n,
+                  'evidence': {'sightings': [x for x in out if x['line'] == lk]}, 'review': review,
+                  'status': review['verdict'] if review else 'unreviewed'}
+    json.dump({'meta': {'script': 'analysis/scripts/fx_review.py foglabels', 'sheets': sheets,
+                        'note': 'the first line of each labelled black-fog run (_src.effect): is the fog onset there? '
+                                'verdicts: on time, late (the fog enters on an earlier line), continuation (the fog is '
+                                'already on screen: the run is split by unlabelled lines), wrong (no fog)'}, 'lines': ov},
+              open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('wrote', path, collections.Counter(v['status'] for v in ov.values()), sheets)
+
+
+# --- white flashes (fx_flash02 onsets) ---------------------------------------------------------------------------
+
+OV_FLASH = os.path.join(ROOT, 'archive', 'detect', 'fx_flash_review.json')
+# the client's adv_ef_flash02 (library cl_lib_b01 42.7 s): the whole panel goes white (top bar 143 -> 235, UI bar
+# 148 -> 218, bubble 72 -> 235) at the line's start and fades in about 0.4 s; flash01 / flash03 are a starburst over the
+# middle that leaves the top bar and the UI bar as they were
+WREG = {'top': np.s_[0:20, 20:185], 'bubble': np.s_[22:56, 30:180], 'ui': np.s_[244:270, :], 'mid': np.s_[60:240, 72:132],
+        'edge': np.s_[60:240, list(range(0, 40)) + list(range(164, 204))]}
+
+
+def flash_stats(F, i0):
+    """Per region: grey level before (median of the 0.5 s before the onset) and at the brightest frame after it."""
+    g = F.astype(np.float32).mean(-1)
+    whole = np.stack([g[(slice(None),) + r].reshape(len(g), -1).mean(1) for r in WREG.values()], 1)
+    pk = i0 + int(np.argmax(whole[i0:i0 + 30].mean(1)))
+    b = np.median(whole[max(i0 - 15, 0):max(i0, 1)], axis=0)
+    return pk, {k: [round(float(b[j])), round(float(whole[pk, j]))] for j, k in enumerate(WREG)}
+
+
+def cmd_flash(a):
+    res = json.load(open(a.file, encoding='utf-8'))['events']
+    sm = json.load(open(detect_fx.OUT_EVENTS, encoding='utf-8'))['sight_meta']
+    known = fx_library._known()
+    lines = line_index()
+    by_sight = {k: l for l in lines for k in l['sightings']}
+    cands = []
+    for r in res:
+        m = sm[r['key']]
+        if (m['section'], m['scenario_id']) in known:
+            continue
+        k, v, ld = fx_library.lead(r)
+        if k == a.cls and ld >= a.min_lead:
+            cands.append((ld, v, r))
+    cands.sort(key=lambda x: (-x[0], -x[1]))
+    print(len(cands), f'onsets of {a.cls} with lead >= {a.min_lead} on lines with no known effect')
+    prev = json.load(open(OV_FLASH, encoding='utf-8'))['lines'] if os.path.exists(OV_FLASH) else {}
+    verdicts = dict(v.split('=', 1) for v in a.verdict)
+    rows, out = [], {}
+    for n, (ld, v, r) in enumerate(cands):
+        video = r['key'].rsplit('|', 1)[0]
+        on = float(r['onset'])
+        w0 = max(on - 0.6, 0)
+        F = detect_fx.decode(video, w0, 2.4, None)
+        if not len(F):
+            continue
+        i0 = int(round((on - w0) * detect_fx.FPS))
+        pk, st = flash_stats(F, i0)
+        l = by_sight[r['key']]
+        whole = all(st[k][1] - st[k][0] >= a.rise for k in ('top', 'bubble', 'ui', 'mid'))
+        tiles = [_tile(F[min(max(pk + d, 0), len(F) - 1)], f'{(pk + d) / detect_fx.FPS + w0 - on:+.2f}s')
+                 for d in (-9, -2, 0, 3, 6, 12, 24)]
+        rows.append(_label(np.hstack(tiles), f"#{n} {l['section'][:-5]}:{l['scenario_id']} {r['key']} +{r['start']:.1f}s lead "
+                                             f"{ld:+.2f} se {l['se'] or '-'} | " +
+                                             ' '.join(f"{k} {b}>{p}" for k, (b, p) in st.items())))
+        lk = l['key']
+        ek = f"{r['key']}@{r['start']:.1f}"
+        old = {x['key']: x.get('review') for x in (prev.get(lk, {}).get('evidence') or {}).get('onsets', [])}
+        rv = old.get(ek)
+        if ek in verdicts:
+            rv = {'verdict': verdicts[ek], 'reason': verdicts.get(ek + '#reason', ''), 'by': a.reviewer}
+        evd = {'key': ek, 'n': n, 'sighting': r['key'], 'onset': on, 'start': r['start'], 'score': v, 'lead': round(ld, 3),
+               'levels': st, 'whole_panel': whole, 'review': rv}
+        e = out.setdefault(lk, {'section': l['section'], 'scenario_id': l['scenario_id'], 'se': l['se'], 'text': l['text'],
+                                'class': 'playfx_flash', 'command': None, 'slot': 2,
+                                'evidence': {'rule': f'{a.cls} onset leading the no-effect classes by >= {a.min_lead}; '
+                                                     f'whole panel = top bar, bubble, UI bar and middle all brighten '
+                                                     f'by >= {a.rise} grey levels at the peak (the client\'s flash02 does)',
+                                             'onsets': []}, 'review': None, 'status': None})
+        e['evidence']['onsets'].append(evd)
+        print(f"  #{n} {l['section'][:-5]}:{l['scenario_id']} {r['key']} start {r['start']:+.1f} lead {ld:+.2f} se "
+              f"{l['se'] or '-'} whole {whole} {st}", flush=True)
+    for v in out.values():
+        rs = [x['review'] for x in v['evidence']['onsets'] if x['review']]
+        vs = sorted({x['verdict'] for x in rs})
+        v['review'] = None if not rs else {'verdict': '/'.join(vs), 'by': rs[0]['by'],
+                                           'reason': ' | '.join(f"{x['key']}: {x['review']['verdict']}: {x['review']['reason']}"
+                                                                for x in v['evidence']['onsets'] if x['review'])}
+        v['status'] = v['review']['verdict'] if v['review'] else 'unreviewed'
+        acc = [x for x in v['evidence']['onsets'] if x['review'] and x['review']['verdict'] == 'flash02']
+        v['command'] = 'playfx,adv_ef_flash02' if acc else None
+    sheets = _write_sheets(rows, f'flash_{a.cls}')
+    json.dump({'meta': {'script': 'analysis/scripts/fx_review.py flash', 'file': os.path.relpath(a.file, ROOT),
+                        'sheets': sheets, 'note': 'not applied; keyed by line key (video|t of _src). Slot 2: the flash comes with the text already on screen (1-8 s into the line), which is after command[1]; a wait before it is likely and not measured. The slot and the '
+                                                  'moment in the line (the flash comes at the line start in the client) '
+                                                  'are not checked against the recordings'}, 'lines': out},
+              open(OV_FLASH, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('wrote', OV_FLASH, len(out), 'lines', collections.Counter(v['status'] for v in out.values()), sheets)
 
 
 def main():
@@ -283,8 +631,24 @@ def main():
     r.add_argument('--sheets', type=int, default=8, help='classes with a sheet (most onsets over min-lead first)')
     so = sub.add_parser('sounds'); so.add_argument('--file', default=fx_library.RMATCH); so.add_argument('--top', type=int, default=3)
     so.add_argument('--min-lead', type=float, default=0.1)
+    so.add_argument('--review', action='store_true', help='also a sheet and overlay of the lines with a short-effect lead')
+    so.add_argument('--verdict', nargs='*', default=[], help='line_key=verdict and line_key#reason=text, from the sheet')
+    so.add_argument('--reviewer', default='model review of the contact sheet (a candidate until a human confirms)')
+    lv =sub.add_parser('level'); lv.add_argument('--thr', type=float, default=0.5)
+    lv.add_argument('--margin', type=float, default=0.05); lv.add_argument('--dmin', type=float, default=0.5)
+    lv.add_argument('--verdict', nargs='*', default=[], help='line_key=verdict and line_key#reason=text, from the sheet')
+    lv.add_argument('--reviewer', default='model review of the contact sheet (a candidate until a human confirms)')
+    f2 = sub.add_parser('flash'); f2.add_argument('--file', default=fx_library.RMATCH)
+    f2.add_argument('--cls', default='fx_flash02'); f2.add_argument('--min-lead', type=float, default=0.1)
+    f2.add_argument('--rise', type=float, default=30, help='grey levels every region must brighten for a whole-panel flash')
+    f2.add_argument('--verdict', nargs='*', default=[], help='onset_key=verdict and onset_key#reason=text (key video|t@start)')
+    f2.add_argument('--reviewer', default='model review of the contact sheet (a candidate until a human confirms)')
+    fl = sub.add_parser('foglabels')
+    fl.add_argument('--verdict', nargs='*', default=[], help='line_key=verdict and line_key#reason=text, from the sheet')
+    fl.add_argument('--reviewer', default='model review of the contact sheet (a candidate until a human confirms)')
     a = ap.parse_args()
-    {'se': cmd_se, 'rank': cmd_rank, 'sounds': cmd_sounds}[a.cmd](a)
+    {'se': cmd_se, 'rank': cmd_rank, 'sounds': cmd_sounds, 'level': cmd_level, 'foglabels': cmd_foglabels,
+     'flash': cmd_flash}[a.cmd](a)
 
 
 if __name__ == '__main__':

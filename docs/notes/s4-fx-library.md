@@ -244,3 +244,114 @@ background change. They are the fog's review queue; not reviewed.
 4. The item check costs about 70 s per sighting (90 items × 3 scales on every 2nd frame). Restrict it to the frames
    around the matcher's onsets before running it over more lines. It reads the item pictures from
    `detect_cutin.TEX`, another session's scratchpad; `detect_cutin.py --extract` rebuilds them.
+
+(Items 1 and 2 are done: see the next section.)
+
+## Review round 2: cut-ins applied, darkenings, flashes, sound names (2026-11-16, fourth session)
+
+All sheets are under `archive/detect/fx_review_sheets/` (git-ignored); every overlay is keyed by line key and carries
+its evidence and a verdict per event with reason and reviewer. Verdicts other than the cut-ins are the model's reading
+of a sheet: candidates.
+
+### The 19 cut-ins, applied
+
+The user looked at `se_cutin_item01_00/01.jpg` and `rank_cutin_lines_00.jpg` and accepted them; their verdicts are in
+`fx_se_cutin.json` / `fx_rank_cutin.json` (`by: user, contact sheet review 2026-11-16`). The bottom row of
+`se_cutin_item01_00.jpg` is s1026:34's misaligned copy (262.3 s, a choice screen, item score 0.66, not counted); the
+line's other copies show item002 at 0.98. That copy is the line's own `_src.t`, so the line key points at the wrong
+moment (a D1 timing issue, not fixed here).
+
+`detect_cutin.py commands` now also adds the accepted lines of both review overlays to `commands.json` (class
+`playfx_cutin`, slot 2, confidence high when a user reviewed them), after its own fx_cutin.json lines, so a re-run of
+`detect_commands.py detect` followed by `detect_cutin.py commands` restores them. Roll-out: backup
+`archive/backup/d4_before_cutin_review/`, `apply_detections.py`, `check_structure.py` (hard errors 2, the known false
+positives), `diff_fields.py` (annotated: `command`, `_src.commands`, `_src.data_command` on 19 lines; scenario:
+`command` on 19 lines), `build_data.py`, `check_detect.py` (all pass; its cut-in checks read fx_cutin.json only).
+Reproducibility: the published scenario files are identical after a second run; the annotated files change key order in
+`_src` on the second run (`data_command` moves before the card fields; same JSON value) and are stable from the third.
+
+### A. Darkenings (`fx_review.py level`, `fx_level_review.json`)
+
+107 called sightings form **70 events** when calls within 0.5 s in one video are merged (75 by the handover's
+rounding to 0.1 s; 5 pairs were 0.2–0.3 s apart). 7 fall before the first line of their video and go to the calling
+sighting's line; one line can carry two events (copies), so 64 lines. Each row has frames at −1.0 … +3.5 s from the
+split and the log level change of the UI bar, the sides and the middle; four library reference rows (cl_lib_b04: fade
+and fog, playfx and state 1) close the last sheet. In the library both are vignettes; the fade dims the middle too
+(state 1: middle −0.43), the fog keeps it lit (−0.17).
+
+| verdict | events |
+| --- | --- |
+| scene change (title card, black between scenes, fade to black, event still ending) | 39 |
+| card change (a card leaves; the dim or short black between cards) | 16 |
+| choice screen closing | 7 |
+| **fog** | 5 (4 lines; s1029:75 in two recordings) |
+| vignette, class not settled | 1 (s1003:35: a dark oval over a blurred picture, middle dims −0.49; no label) |
+| unclear | 2 (a white flash into a special-attack picture; a 2 s dim without a vignette) |
+
+The fog: s1028:176 matches its label; on s1009:82, s1024:123 and s1029:75 the fog enters one line **before** the
+labelled run starts. No fog without any label nearby was found. So at these thresholds the level matcher is a fog
+detector with a precision of about 5/70 and the labels' main fault is their start.
+
+The 12 labelled runs (`fx_review.py foglabels`, `fx_foglabel_review.json`, frames −3 … +3.5 s around each run's
+first line): **3 on time** (s1025:129 and s1026:88 come in from black with the fog; s1028:176), **3 late** by one line
+(s1009:83, s1024:124, s1029:76: the three above), **5 continuations** (s1024:130, 135, s1026:90, 100, s1029:99: the
+fog is already on screen; the runs are split by unlabelled lines in between, so lines inside a fog are missing the
+label), **1 wrong** (s1029:210: smoke bursts and a blue light effect, no fog). None early.
+
+### B. White flashes (`fx_review.py flash`, `fx_flash_review.json`)
+
+The client settles what the flash is. In `cl_lib_b01` the line with `playfx,adv_ef_flash02` turns the **whole panel
+white**, top bar, bubble and UI bar included (top 143 → 235, UI bar 148 → 218, bubble 72 → 235), at the line's start,
+for 0.1–0.2 s, fading in about 0.4 s. flash01 and flash03 are a starburst over the middle that leaves the bars as they
+were. So the recordings' whole-panel flashes are flash02, in both sources (くりあ ×1 and straightbet ×5).
+
+The 26 `fx_flash02` onsets with lead >= 0.1 (lines with no known effect): **24 flash02 on 20 lines** (s1018:21,
+s1024:60, 90, s1025:86, 87, 88, 97, 131, 133, s1026:64, 93, s1028:112, 129, 172, s1045:70, s1046:58, s1048:104, 130,
+175, 177; four seen in both sources), 2 other (s1029:39: a grey haze, the library's smoke01; s1014:49: a cyan burst,
+like icebullet01). Every region rose by >= 30 grey levels on all 24. In the recordings the flash comes 1–8 s into the
+line with the text already shown (once, s1024:90, at the line start): `command[2]`, likely after a `wait`, so the
+overlay says slot 2 and leaves the command unapplied. The sounds `wilhelm_attack01` and `elsa_attack01` sit on two of
+these lines.
+
+The ranking sees only part of them. An exploration over the proxies (whole-panel white: every region >= 200 grey;
+scratch script, not kept) found 424 white runs, 231 short ones (<= 5 frames at 15 fps after a darker picture) on 162
+lines, and 23 of the 24 reviewed onsets among them. A sample of 16 short runs not reviewed: about 6 flash02 on story
+lines, 3 a white flash opening a magenta slash, 7 battle-start, CLEAR and title screens (not scenario commands). A
+whiteness detector with the battle screens excluded is the next step for flash02.
+
+### C. Sound names (`fx_review.py sounds --review`, `fx_sound_review.json`)
+
+Lines whose best onset is a short effect class (not `st_*`: queue A shows those darkenings are card and scene changes)
+leading the no-effect classes by >= 0.1: 21 lines over 15 sound names. Checked against library reference rows:
+
+| se | line | verdict |
+| --- | --- | --- |
+| julius01_special01 | s1025:113 | juliusspecial01 (ring, purple sphere, arcs, white), as matched |
+| magic_shion01 | ch000_s1:19 | **shion_magic** (hexagons), not the matched minya_preparation |
+| explosion_l01 | s1018:47 | **smoke01** (grey cloud over the panel), not the matched electric_shock01_l |
+| wilhelm_attack01 | s1025:87 / s1029:39 | flash02 / smoke01 |
+| elsa_attack01 | s1028:129 | flash02 |
+| weapon_clash01 | s1018:8 | zangeki02 shape on a white panel |
+| weapon_pose01 | s1018:6, s1024:65 | zangeki01 shape on a white panel |
+| vinyl_shake01, weapon_attack01 | s1019:89, 95, s1016:56 | cut-ins the lines already have |
+| cloth_cape01, crowd01_loop, door_open01, run01, magic_iceshield01 | 9 lines | nothing (card or scene change, no effect, or a movie) |
+
+The slash lines show the panel white under the slash, which the library zangeki01/02 do not: a flash02 with them is
+likely (the proxy white runs show the same: a white flash that opens a magenta slash). Most sound names have
+no onset leading a no-effect class by 0.1 (21 of 39 have none at all); the sound alone is not evidence of an effect.
+
+### Counts
+
+Cut-ins applied 19 (56 cut-in lines in chapter 1). Reviewed, not applied: fog onsets 4 (all near a label), flash02
+20 lines, other effects 8 lines (juliusspecial01 1, shion_magic 1, smoke01 2, zangeki01 2, zangeki02 1, plus one
+unsettled vignette). Labels: 3 late, 1 wrong, 5 continuations hiding unlabelled fog lines.
+
+### Next
+
+1. Decide how a reviewed effect without an independent check gets applied (the cut-ins had the item pictures). For
+   flash02 the whiteness of the top and UI bars is such a check (nothing else in the library whitens them); the
+   overlay's `whole_panel` field records it.
+2. A flash02 sweep over all lines from the proxies (white runs), excluding battle and title screens, then review.
+3. Fog labels: move the three late starts one line earlier and fill the continuations (lines inside a fog), drop
+   s1029:210; the state number (0/1/2) is still open.
+4. Fix s1026:34's `_src.t` (its main sighting is a misaligned copy).

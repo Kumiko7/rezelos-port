@@ -338,6 +338,13 @@ server's id even when it was not one of the tied outfits, which showed Subaru in
   (`playfx_cutin`, slot 2), so chapter 1 now has 56 cut-in lines. Only `command` moved, on those 19 lines
   (`diff_fields.py`). s1026:34's line key is its misaligned copy (262.3 s, a choice screen); its two other copies show
   item002, so the line's `_src.t` itself points at the wrong moment.
+- Review round 2 (2026-11-16, `docs/notes/s4-fx-library.md`): the client's `adv_ef_flash02` turns the whole panel
+  white, top bar, bubble and UI bar included, for 0.1–0.2 s (flash01/03 leave the bars alone), so the recordings'
+  whole-panel flashes are flash02: 20 lines reviewed (`fx_flash_review.json`), 1–8 s into the line (slot 2), about 160
+  lines with short white runs in all. Of the level matcher's 70 darkenings, 5 are fog (4 lines), the rest scene and card
+  changes. The fog labels: 3 of 12 runs start one line late, 1 is wrong (s1029:210), 5 are continuations of a fog whose
+  middle lines lack the label. Sound names: julius01_special01 → juliusspecial01, magic_shion01 → shion_magic,
+  explosion_l01 → smoke01, weapon_pose01/clash01 → zangeki01/02 on a white panel. Nothing but the cut-ins applied.
 - `apply_detections.py` on a line that gets its first command writes `_src.data_command` in a different key position
   than the next run does: the second run reorders `_src` keys (same JSON value), the third changes nothing. The
   published scenario files are identical from the first run.

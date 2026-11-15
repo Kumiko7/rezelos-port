@@ -20,7 +20,7 @@ Per package: what happened and where the plan has not held. Notes in `docs/notes
 |D1 structure|done|hard errors 19 -> 2 (both checker false positives)|
 |D2 text|**short of target**|69% verified, 1,045 lines corrected, 846 unresolved (424 dakuten ambiguity). The 99.5% automatic target is not reachable from the recordings alone|
 |D3 choices, D8 rewards/faces|done for chapter 1|wiki points with signs confirmed by the arrow detector; faces by the client rule|
-|D4 commands|**partial, approach failed for most**|setjunction 24, wipes 8, item cut-ins 37. The residual method is swamped by card changes; quakes and profiles not separable from the ×5 footage|
+|D4 commands|**partial; review replaces tuning**|setjunction 24, wipes 8, item cut-ins 56 (19 added 2026-11-16 from the reviewed overlays). Reviewed, not applied (2026-11-16): flash02 on 20 lines, black fog 4 onsets (3 labels one line late, 1 label wrong), 7 other effects from the sound names and 1 unsettled vignette (`archive/detect/fx_*_review.json`). Quakes and profiles not separable from the ×5 footage|
 |D5 characters, outfits|in progress|outfits per scene, empty screens (`d5-outfits.md`). 2026-11-15: the real client shows every `character` entry side by side, the recordings one card: `character` must become the shown card (4,277 ch001 lines list 2-3), with the viewer rendering the list as the client does (S4 `cards` calibration)|
 |D6 motions, D7 audio, D9 gaps, V1–V4|not started||
 
@@ -32,7 +32,7 @@ Where the plan should be rethought (reported to the user 2026-11-15):
 
 ### Iteration cost of the effect matcher (review, 2026-11-15)
 
-Status (2026-11-15, later): points 1-4 and 6 are done (proxies, dev set, ranked review with the se prior, level matcher); see `docs/notes/s4-fx-library.md`. Points 5 (labelled set), 7 (speed mode) and 8 (V1) are open.
+Status (2026-11-15, later): points 1-4 and 6 are done (proxies, dev set, ranked review with the se prior, level matcher); see `docs/notes/s4-fx-library.md`. Points 5 (labelled set), 7 (speed mode) and 8 (V1) are open. 2026-11-16: the three review queues (darkenings, white flashes, sound names) are reviewed and the 19 cut-ins applied; the other reviewed effects wait for a decision on how a model-reviewed effect without an independent check gets applied.
 
 Written by a second session reviewing S4/D4 (`fx_library.py`, `docs/notes/s4-fx-library.md`). The effect library from the real client is the right direction and has already found a command the data lacks (ch001_s1007 line 216, item cut-in). The way it is being tuned is not: between 11:06 and 13:10 UTC five scans ran, each 20–30 minutes, and each re-decoded the recordings to test a change that only touched templates, negatives or thresholds. The last readings were cut-ins 47/51 with 1,323 of 4,795 plain card changes called an effect (thr 0.5), or 12–24/51 with negatives, and black fog 0/14.
 
