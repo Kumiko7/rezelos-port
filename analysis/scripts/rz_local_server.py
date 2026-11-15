@@ -1,10 +1,10 @@
 """Local stand-in for the sim server, for the real client in BlueStacks (S4/S5, 2026-11-15).
 
 The installed client's shim (librzshim.so, docs/findings.md "API") sends every API call to 209.25.140.16: port 443 traffic
-to :20001 as TLS, port 8080 traffic to :20010 as plain HTTP, each connection opened by a 36-byte preamble `RZID` + 32 hex
-player ID. The client accepts any certificate (Connection.OnRemoteCertificateValidation returns true), so a self-signed
-one is enough. That address no longer serves the sim server; this server takes its place once the address is local
-(tools are in analysis/scripts/redirect_on.ps1).
+to :20001, port 8080 traffic to :20010, each connection opened by a 36-byte preamble `RZID` + 32 hex player ID, then TLS
+or plain HTTP on either port (sniffed). The client accepts any certificate (Connection.OnRemoteCertificateValidation
+returns true), so a self-signed one is enough. That address no longer serves the sim server; this server takes its place
+once the address is local (analysis/scripts/redirect_on.ps1). API paths come under /socialsv/ or /bd/.
 
 Requests are GET/POST `<endpoint>.do?param=<cipher>`; the cipher's key comes from the payload, so the fields decode
 without the account key (fetch_scenario.encrypt). Answers, first match wins:

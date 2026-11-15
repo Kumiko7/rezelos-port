@@ -1,5 +1,5 @@
 {
- "why": "Cached Login (a fresh user from fetch_scenario, is_tutorial 1) changed to an established user so the client skips the tutorial and name entry: is_new_user false, is_tutorial 0, tutorial_sequence 99, a name. basedata_version as cached (the GetBaseData answers come from the device's own cache files).",
+ "why": "Cached Login (a fresh user from fetch_scenario) changed to a named user. is_tutorial 1 + tutorial_sequence 3 puts Tutorial2 at main step 3, for which the title scene opens the ADV player directly (Title.Control.InAppPurchaseWait_Proc: ChangeSceneNoReturnToADV(1001)); the client then asks AdventureResume and plays what it returns. With is_tutorial 0 it goes to the home screen instead, whose story menu does not open yet (2026-11-15).",
  "response": {
   "sid": "6431CD20399980F3A37E8E5E171558B9",
   "check_code": "1",
@@ -22,8 +22,8 @@
    "rank": 100,
    "rank_exp": 0,
    "adventure_uid": 100010001,
-   "is_tutorial": 0,
-   "tutorial_sequence": 99,
+   "is_tutorial": 1,
+   "tutorial_sequence": 3,
    "ap": 999,
    "lp": 999
   },

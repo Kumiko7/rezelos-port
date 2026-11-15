@@ -30,9 +30,34 @@ Requests are GET `<endpoint>.do?param=<cipher>` to `209.25.140.16:20001` with `H
   `RZSHIMCFG1|209.25.140.16|20001|20010|`), and opens each connection with a 36-byte preamble `RZID` + a 32-hex player ID
   persisted under the app's files. Decompiled with Ghidra (scratch, not kept).
 - With the preamble, port 20001 closes the connection before the TLS handshake, for the client's own ID and for a fresh
-  random one. The client shows 通信に失敗しました (-1) at boot. The cause is on the server side (access control or a protocol
-  change); it was not probed further.
+  random one. The client shows 通信に失敗しました (-1) at boot.
+- The address now serves another project: its certificate is `CN=cosmos.channel.or.jp`, issued 2026-11-14 by "MHUR Local
+  Stand-in CA". The Re:Zero sim server is gone from it; nothing more is sent there.
 - `re-zero-rezelos.jp` (named in the shim) is the official game site and redirects to sega.jp.
+
+### Local stand-in server (S4, 2026-11-15)
+
+`analysis/scripts/rz_local_server.py` replaces the sim server for the installed client. `redirect_on.ps1` (run once as
+Administrator; gone at reboot) adds 209.25.140.16/32 to the loopback interface, so BlueStacks' connections to it stay on
+this PC; the server binds that address on 20001 and 20010. What the client needs, learned by booting it:
+
+- The shim's 36-byte `RZID` preamble, then TLS **or** plain HTTP on either port (the `/bd/` API goes as https to the 8080
+  port). The client accepts any certificate (`Connection.OnRemoteCertificateValidation` is `mov w0,#1; ret`).
+- API roots: `/socialsv/` (GetUrl) and `/bd/` (everything after: GetUrl's `base_data_url` is the API root, not a file
+  store). Asset lists at `/ab/Android/<asset_bundle_version>/ja/ab_list.txt`; the device keeps all 31,466 bundles, so no
+  bundle is downloaded. A 404 for `ab_list.txt` was saved as the device's list (restored by serving ours).
+- Master data: the device's `Android/data/com.sega.stella/cache/<type>.d` files are exactly the base64-decoded `data` of
+  `GetBaseData` (checked for Adv). All five types are now in the cache, made from the device copies
+  (`archive/client_caps/basedata_device/`).
+- Boot order: `upd/version.json` (fan APK's Java side, `{}` is fine), GetUrl, ab_list, Title, (terms dialog), Login,
+  SNEntry, GetBaseData if versions differ, `iap/CpProductList`, then Home or ADV. Hand-made answers, each with its reason,
+  in `analysis/overrides/server/`: Title (`socialsv_hash`/`branch` must be strings: Crashlytics throws on null), GetUrl (web
+  pages moved off the old server's LAN address), CpProductList (one placeholder product: an empty list never finishes the
+  billing setup), Home (user, character, badge and unlock conditions; empty lists left it black), Login.
+- Login's tutorial step picks the first scene: `is_tutorial 1, tutorial_sequence 3` opens the ADV player directly, which
+  asks `AdventureResume` and plays it (section 1002 from the cache plays with voices and Live2D). With the tutorial done it
+  goes to the home screen, whose story menu (`ADVSelect`) loads its chapter list but shows nothing yet.
+- The client renders 1080×1920 (9:16) at the emulator's current resolution; the recordings are 3:4.
 
 ## Assets
 
