@@ -2545,7 +2545,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_cutin_item002"
     ],
     "branch_list": [
       {
@@ -2604,9 +2604,42 @@
       },
       "data_character": "crusch01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_egao",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru_butler01",
       "card_score": 0.8,
-      "card_idle": true
+      "card_idle": true,
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_cutin_item002",
+          "class": "playfx_cutin",
+          "confidence": "high",
+          "evidence": {
+            "note": "item picture adv_cutin_item002 matched in 1 of 1 sightings over the whole line (best 0.98, runner-up 0.74); found by fx_review.py, reviewed: user, contact sheet review 2026-11-16",
+            "overlay": "archive/detect/fx_rank_cutin.json",
+            "rule": "item picture >= 0.85 with the runner-up item < 0.85 (check_detect.py playfx bounds), one item across the sightings that show one",
+            "sightings": [
+              {
+                "key": "sb_VqJ_9FQTvG8|93.167",
+                "score": 0.983,
+                "second": 0.736,
+                "at": 2.63
+              }
+            ],
+            "review": {
+              "verdict": "accepted",
+              "reason": "",
+              "by": "user, contact sheet review 2026-11-16"
+            },
+            "se": ""
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {

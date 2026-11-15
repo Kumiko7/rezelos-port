@@ -4992,7 +4992,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_cutin_item002"
     ],
     "branch_list": [
       {
@@ -5058,9 +5058,42 @@
           "of": 9
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "felt01",
       "card_score": 0.897,
-      "card_motion": "ac_felt01_act_ikaru"
+      "card_motion": "ac_felt01_act_ikaru",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_cutin_item002",
+          "class": "playfx_cutin",
+          "confidence": "high",
+          "evidence": {
+            "note": "item picture adv_cutin_item002 matched in 1 of 1 sightings over the whole line (best 0.98, runner-up 0.79); found by fx_review.py, reviewed: user, contact sheet review 2026-11-16",
+            "overlay": "archive/detect/fx_se_cutin.json",
+            "rule": "item picture >= 0.85 with the runner-up item < 0.85 (check_detect.py playfx bounds), one item across the sightings that show one",
+            "sightings": [
+              {
+                "key": "sb_cypygqoABgQ|321.333",
+                "score": 0.985,
+                "second": 0.789,
+                "at": 2.37
+              }
+            ],
+            "review": {
+              "verdict": "accepted",
+              "reason": "",
+              "by": "user, contact sheet review 2026-11-16"
+            },
+            "se": "cutin_item01"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {

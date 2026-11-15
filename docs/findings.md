@@ -333,7 +333,14 @@ server's id even when it was not one of the tied outfits, which showed Subaru in
 - **19 cut-in lines lack their command** (chapter 1 has 37 with one). The 12 lines with `se: cutin_item01` and no
   cut-in command all show an item picture (item check: 0.96–0.99, runner-up item at most 0.82). Ranking the matcher's
   cut-in onsets found 7 more, with neither sound nor command (item006 the phone ×4, item002 ×3). Overlays
-  `archive/detect/fx_se_cutin.json` and `fx_rank_cutin.json`, keyed by line key; not applied.
+  `archive/detect/fx_se_cutin.json` and `fx_rank_cutin.json`, keyed by line key. **Applied 2026-11-16** after the user
+  looked at the sheets: `detect_cutin.py commands` adds the accepted lines of both overlays to `commands.json`
+  (`playfx_cutin`, slot 2), so chapter 1 now has 56 cut-in lines. Only `command` moved, on those 19 lines
+  (`diff_fields.py`). s1026:34's line key is its misaligned copy (262.3 s, a choice screen); its two other copies show
+  item002, so the line's `_src.t` itself points at the wrong moment.
+- `apply_detections.py` on a line that gets its first command writes `_src.data_command` in a different key position
+  than the next run does: the second run reorders `_src` keys (same JSON value), the third changes nothing. The
+  published scenario files are identical from the first run.
 - A cut-in picture stays until the next line and slides out at its start. That is a third of the cut-in onsets on
   lines with no known cut-in.
 - Decode once (`fx_proxy.py`): a 51×68, 15 fps proxy of every recording, bit-identical to the matcher's own resize

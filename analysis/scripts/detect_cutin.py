@@ -14,6 +14,7 @@ import detect_fx as d
 ASSETS = os.path.join(d.ROOT, 'archive', 'files', 'AssetBundle', 'assets')
 TEX = os.path.join(d.SCRATCH, 'cutin')
 SCALES = (0.10, 0.11, 0.12)
+REVIEWED = ('fx_se_cutin.json', 'fx_rank_cutin.json')   # fx_review.py overlays; their accepted lines join commands.json
 
 
 def extract():
@@ -136,7 +137,33 @@ def commands():
                           slot_note='starts about 1.1 s after the typing ends at x1 (a preceding wait would explain it; not written); the recordings cut the picture off at the window end, so its length is not measured'),
             confidence='high' if npos >= 2 else 'medium', apply=True))
         n += 1
-    ov['meta']['playfx_cutin'] = dict(script='analysis/scripts/detect_cutin.py', threshold=0.85, scales=list(SCALES), lines=n, conflicts=conflicts)
+    # lines found by fx_review.py (the se prior and the ranked matcher onsets) whose item picture a reviewer accepted
+    reviewed, dup = 0, []
+    for f in REVIEWED:
+        p = os.path.join(d.DETECT, f)
+        if not os.path.exists(p):
+            continue
+        for l, r in json.load(open(p, encoding='utf-8'))['lines'].items():
+            if r['status'] != 'accepted' or not r['command']:
+                continue
+            e = ov['lines'].setdefault(l, dict(scenario_id=r['scenario_id'], section=r['section'], commands=[]))
+            if any(c['class'] == 'playfx_cutin' for c in e['commands']):
+                dup.append(l)
+                continue
+            pos = [s for s in r['evidence']['sightings'] if s['score'] >= 0.85 and s['score2'] < 0.85]
+            e['commands'].append(dict(
+                slot=r['slot'], command=r['command'], **{'class': 'playfx_cutin'},
+                evidence=dict(note=f"item picture {r['command'].split(',')[1]} matched in {len(pos)} of {len(r['evidence']['sightings'])} "
+                                   f"sightings over the whole line (best {max(s['score'] for s in pos):.2f}, runner-up "
+                                   f"{max(s['score2'] for s in pos):.2f}); found by fx_review.py, reviewed: {r['review']['by'] if r['review'] else '-'}",
+                              overlay=f'archive/detect/{f}', rule=r['evidence']['rule'],
+                              sightings=[dict(key=s['key'], score=s['score'], second=s['score2'], at=s['at']) for s in r['evidence']['sightings']],
+                              review=r['review'], se=r['se']),
+                confidence='high' if r['review'] and r['review']['by'].startswith('user') else 'medium', apply=True))
+            reviewed += 1
+    print('reviewed lines added', reviewed, 'already present', dup)
+    ov['meta']['playfx_cutin'] = dict(script='analysis/scripts/detect_cutin.py', threshold=0.85, scales=list(SCALES), lines=n, conflicts=conflicts,
+                                      reviewed=dict(overlays=list(REVIEWED), lines=reviewed, already_present=dup))
     json.dump(ov, open(os.path.join(d.DETECT, 'commands.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('lines', n, 'conflicts', conflicts, collections.Counter(c['confidence'] for e in ov['lines'].values() for c in e['commands'] if c['class'] == 'playfx_cutin'))
 

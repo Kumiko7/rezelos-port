@@ -17214,7 +17214,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_cutin_item002"
     ],
     "branch_list": [
       {
@@ -17267,9 +17267,42 @@
         }
       },
       "data_character": "subaru01",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru_butler02",
       "card_score": 0.785,
-      "card_idle": true
+      "card_idle": true,
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_cutin_item002",
+          "class": "playfx_cutin",
+          "confidence": "high",
+          "evidence": {
+            "note": "item picture adv_cutin_item002 matched in 1 of 1 sightings over the whole line (best 0.98, runner-up 0.74); found by fx_review.py, reviewed: user, contact sheet review 2026-11-16",
+            "overlay": "archive/detect/fx_rank_cutin.json",
+            "rule": "item picture >= 0.85 with the runner-up item < 0.85 (check_detect.py playfx bounds), one item across the sightings that show one",
+            "sightings": [
+              {
+                "key": "sb_eCKsMuUu1mo|681.667",
+                "score": 0.982,
+                "second": 0.736,
+                "at": 3.83
+              }
+            ],
+            "review": {
+              "verdict": "accepted",
+              "reason": "",
+              "by": "user, contact sheet review 2026-11-16"
+            },
+            "se": ""
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {

@@ -3052,7 +3052,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_cutin_item002"
     ],
     "branch_list": [
       {
@@ -3212,9 +3212,54 @@
           "of": 5
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "felt01",
       "card_score": 0.752,
-      "card_motion": "ac_felt01_act_hohoemu"
+      "card_motion": "ac_felt01_act_hohoemu",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_cutin_item002",
+          "class": "playfx_cutin",
+          "confidence": "high",
+          "evidence": {
+            "note": "item picture adv_cutin_item002 matched in 2 of 3 sightings over the whole line (best 0.98, runner-up 0.74); found by fx_review.py, reviewed: user, contact sheet review 2026-11-16",
+            "overlay": "archive/detect/fx_se_cutin.json",
+            "rule": "item picture >= 0.85 with the runner-up item < 0.85 (check_detect.py playfx bounds), one item across the sightings that show one",
+            "sightings": [
+              {
+                "key": "sb_byZulHjXgp4|262.333",
+                "score": 0.656,
+                "second": 0.606,
+                "at": 0.1
+              },
+              {
+                "key": "sb_byZulHjXgp4|273.833",
+                "score": 0.981,
+                "second": 0.733,
+                "at": 1.7
+              },
+              {
+                "key": "sb_byZulHjXgp4|288.667",
+                "score": 0.977,
+                "second": 0.738,
+                "at": 0.17
+              }
+            ],
+            "review": {
+              "verdict": "accepted",
+              "reason": "the line key's own sighting (262.3 s) is a misaligned copy showing a choice screen (sheet 00 bottom row, item score 0.66, not counted); its copies at 273.8 and 288.7 s show item002 at 0.98",
+              "by": "user, contact sheet review 2026-11-16"
+            },
+            "se": "cutin_item01"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
