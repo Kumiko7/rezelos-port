@@ -314,6 +314,27 @@ server's id even when it was not one of the tied outfits, which showed Subaru in
 (`check_empty_settled.py`) clears the cast (98 lines). One `apply_detections.py` run now reproduces the published data;
 `transplant_metadata.py` is retired.
 
+### Effect library from the real client (S4/D4, 2026-11-15, `docs/notes/s4-fx-library.md`)
+- The real client played every effect it has: 80 playfx prefabs, playfxstate 0/1/2, quakes, wipes, profiles,
+  cut-ins and misc commands. That is 8 batches, 435 lines (`make_fx_library.py`, `fx_library.py`).
+- Client behaviour seen:
+  - a named playfxstate state hangs the client;
+  - `playfx,adv_ef_flower_wipe` stops the next line;
+  - `cardout` destroys playfxstate effects;
+  - `profileset,off` left sepia on;
+  - no wipe draws in the tutorial-mode client (the recordings do show sweep wipes);
+  - a second section after `AdventureFinish` blocks.
+- Line timing joins pieces split by text reflow. Every capture now gives exactly its expected line count (s1002_r1:
+  155/155, was 181).
+- Matching recordings by residual image sequences at the matcher's own onsets. D4's global features do not transfer
+  (0 cut-ins). Held-out validation: item cut-ins 47/51 lines, with 8% of plain card changes called an effect (thr 0.5,
+  margin 0.05). くりあ 11/11; straightbet 29/40 at margin 0.1. Black fog 0/14: a slow fade needs a level-difference
+  matcher.
+- Found: ch001_s1007:216 shows an item002 cut-in with no command. `se: cutin_item01` on lines without a cut-in command
+  gives 12 such candidates in chapter 1.
+- Each scan re-decodes every recording (20–30 min). The next step is a decode-once proxy, then review sheets ranked
+  per class (completion plan, "Iteration cost of the effect matcher").
+
 ### Command channel survey (D4 step 0, 2026-11-12, `docs/notes/d4-event-survey.md`)
 
 Per-frame signals over all 43 recordings (8,257 line sightings, nothing written to scenario data), thresholds read off histograms. Found: the 分岐発生 banner on 30 of 30 route-choice lines (setjunction; template, agreement between sightings 0.55); black fades of the whole screen including the UI bar, 0.7 s or more, on 116 sightings (84% of lines that precede an anime clip); white fades only in the straightbet client (34 of 35; never in くりあ, so not the script); strips-luminance flashes with fx (white flash plus magenta slash, ice barrier) on 373 sightings, agreement 0.6; no red, blue or yellow wipes; no sepia/negative profile seen. Not found: a quake. The large synchronous card-and-background oscillations (35 sightings) sit on the widest characters (ricardo01, rom01), so the strips are not a still reference; a rendered background is needed, on くりあ ×1 or the 60 fps originals. The bubble is at the top of the panel; the default card change dims the whole panel (UI included) to black for about 0.1 s at ×5 and 0.4-1 s at ×1 and is on 70% of lines. Auto-mode interval = 0.101 s x characters + 2.12 s (MAD 0.44); residuals are dominated by scene ends and clips.

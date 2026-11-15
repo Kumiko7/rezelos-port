@@ -20,9 +20,10 @@ Cases (names from the asset list and fx_inventory.py; command grammar from docs/
                    playfx, then playfxstate with states 0 / 1 / 2, then cardout (lensflare01: lensflare on / off)
   quake            every quake mode x scale x direction, the defaults, loop on/off
   wipe             wipeout/wipein: default, every fade_color texture, duration argument 250/1000/3000, prefabs
-  profile          profileset for each of the 11 pps profiles, then off
   cutin            three item cut-ins (timing)
   misc             cardout alone, setjunction, stopbgm
+  wipe_bg          wipes with a background change, and the change without a wipe
+  profile          profileset for each of the 8 pps profiles, then off, then default (last: a profile can stay on)
 
 usage: make_fx_library.py [--lines N]   -> archive/calibration/library/batch_NN.json (a section) and
                                            batch_NN.cases.json ({scenario_id: case})
@@ -33,7 +34,10 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 OUT = os.path.join(ROOT, 'archive', 'calibration', 'library')
 AB = os.path.join(ROOT, 'archive', 'files', 'AssetBundle', 'ab_list.txt')
 BG, BGM, CHAR = 'adv_bg012a_street', 'bgm_adv_every01_cd2_04', 'subaru01'
+BG2 = 'adv_bg010a_backstreet'
 FIRST_SECTION = 9100
+# cases re-captured after lib_b07 (profile left on) start their own batch, so batches 00-06 keep what was captured
+BREAK_BEFORE = {'cutin'}
 # animator-driven prefabs (fx_inventory.py: an Animator controller, no ParticleAutoDestroy) and a second state name each
 STATEFUL = {'adv_ef_black_fade': 'ADV_ef_black_fade1', 'adv_ef_black_fog': 'ADV_ef_black_fog_b',
             'adv_ef_on_fire_parmanent01': 'ADV_ef_black_fog_b', 'adv_ef_shuchusen': 'ADV_ef_black_fog_b',
@@ -121,11 +125,6 @@ def cases():
           held('wipeout only', cmd0='wipeout', ms=1500), held('after wipeout only', cmd0='wipein', ms=1500),
           held('wipeout off', cmd0='wipeout,off', ms=1500)]
     out.append(('wipe', case('wipe', w)))
-    profiles = sorted(l.split('\t')[0][len('pps_profile_'):].rsplit('.', 1)[0]
-                      for l in open(AB, encoding='utf-8').read().splitlines()[1:] if l.startswith('pps_profile_'))
-    pr = [held(f'profileset {p}', cmd0=f'profileset,{p}', ms=1500) for p in profiles]
-    pr.append(held('profileset off', cmd0='profileset,off', ms=1500))
-    out.append(('profile', case('profile', pr)))
     out.append(('cutin', case('cutin', [held(f'cutin item{n}', ms=3000, se='cutin_item01',
                                               command=['', '', f'playfx,adv_cutin_item{n}<br>wait,3000'])
                                          for n in ('002', '006', '017')])))
@@ -134,6 +133,23 @@ def cases():
                                       held('setjunction', ms=2000, command=['', '', 'setjunction<br>wait,2000']),
                                       held('after setjunction', ms=1500),
                                       held('stopbgm', cmd0='stopbgm', ms=1500)])))
+    # wipes with a scene change, as the story uses them (lib_b06: on an unchanged scene no wipe variant showed anything)
+    out.append(('wipe_bg', case('wipe_bg', [
+        held('bg change, no wipe', ms=1500, bg_picture=BG2),
+        held('bg back, no wipe', ms=1500),
+        held('wipeout + bg change', cmd0='wipeout', cmd1='wipein', ms=1500, bg_picture=BG2),
+        held('wipeout fade_color_black + bg back', cmd0='wipeout,,fade_color_black,1000',
+             cmd1='wipein,,fade_color_black,1000', ms=1500),
+        held('wipeout flower_wipe + bg change', cmd0='wipeout,adv_ef_flower_wipe,fade_color_black', cmd1='wipein',
+             ms=1500, bg_picture=BG2),
+        held('wipe bg back', cmd0='wipeout', cmd1='wipein', ms=1500)])))
+    # last: a profile stays on (lib_b07: 'profileset,off' did not clear sepia; the cut-in case after it was graded)
+    profiles = sorted({l.split('	')[0][len('pps_profile_'):].rsplit('.', 1)[0]
+                       for l in open(AB, encoding='utf-8').read().splitlines()[1:]
+                       if l.startswith('pps_profile_') and l.split('	')[0].endswith('.asset')} - {'default'})
+    pr = [held(f'profileset {p}', cmd0=f'profileset,{p}', ms=1500) for p in profiles]
+    pr += [held('profileset off', cmd0='profileset,off', ms=1500), held('profileset default', cmd0='profileset,default', ms=1500)]
+    out.append(('profile', case('profile', pr)))
     return out
 
 
@@ -147,7 +163,7 @@ def main():
             os.remove(os.path.join(OUT, f))
     batches, cur = [], []
     for name, lines in cases():
-        if cur and sum(len(l) for _, l in cur) + len(lines) > a.lines:
+        if cur and (sum(len(l) for _, l in cur) + len(lines) > a.lines or name in BREAK_BEFORE):
             batches.append(cur)
             cur = []
         cur.append((name, lines))

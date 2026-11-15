@@ -28,7 +28,8 @@ LAG = 3                        # frames back that ink is compared with (~0.1 s a
 REMOVED = 40                   # ink pixels (at 1/SCALE) gone that make a boundary
 MERGE = 0.5                    # seconds: boundaries closer than this are one
 CONTINUE = 0.7                # ink kept across a boundary (share of the settled text): a reflow, not a new line
-MIN_LINE = 1.0                 # seconds: a shorter piece between boundaries belongs to the next line
+MIN_LINE = 0.85                # seconds: a shorter piece belongs to the next line (box animating in: <= 0.80 s over 65
+                               # pieces in s1002_r1; the shortest real line, 'cardout' with no wait: 0.87 s, lib_b07)
 
 
 def expected_path(cfg):
@@ -109,6 +110,11 @@ def segment(ts, counts, removed):
         if counts[a:e + 1].max(initial=0) == 0:      # no text at all between two boundaries (a box animation)
             continue
         lines.append({'start': float(ts[a]), 'end': float(ts[e]), 'ink': int(counts[a:e + 1].max())})
+    return lines
+
+
+def carry_short(lines):
+    """Pieces shorter than MIN_LINE go to the next line."""
     # a piece shorter than MIN_LINE is the box or bubble animating in (or a title card): part of the next line
     out = []
     for k, l in enumerate(lines):
@@ -144,7 +150,9 @@ def main():
     meta = client_frames.load_meta(cap_dir)
     path = expected_path(meta['play'])
     ts, counts, removed = box_signal(cap_dir, meta)
-    found = continuations(segment(ts, counts, removed), ts, counts)
+    # reflow joins first: a reflow's tail can be shorter than MIN_LINE and belongs to the line before, not the next
+    # (lib_b04: 'adv_ef_on_fire_parmanent01 cardout' wrapped 0.8 s before its line ended)
+    found = carry_short(continuations(segment(ts, counts, removed), ts, counts))
     # what starts after the section's end (AdventureFinish, logged in whole seconds) is the empty scene left behind
     end = finished_at(meta) - 3
     after = [f for f in found if f['start'] > end - 1]
