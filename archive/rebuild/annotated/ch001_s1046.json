@@ -4895,7 +4895,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_ef_flash02"
     ],
     "branch_list": [
       {
@@ -4952,9 +4952,58 @@
           "of": 14
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "elsa01",
       "card_score": 0.805,
-      "card_idle": true
+      "card_idle": true,
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "whole-panel white flash on 1 sighting(s), +0.7 s from the line's text (earliest); reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_flash_review.json",
+            "onsets": [
+              {
+                "sighting": "sb_2PaYCjjCuDM|226.000",
+                "start": 0.733,
+                "lead": 0.475,
+                "levels": {
+                  "top": [
+                    69,
+                    224
+                  ],
+                  "bubble": [
+                    180,
+                    232
+                  ],
+                  "ui": [
+                    54,
+                    212
+                  ],
+                  "mid": [
+                    53,
+                    238
+                  ],
+                  "edge": [
+                    25,
+                    237
+                  ]
+                },
+                "whole_panel": true
+              }
+            ],
+            "timing": "no wait written; the flash comes this long after the text in the recordings"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {

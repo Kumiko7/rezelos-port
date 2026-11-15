@@ -344,7 +344,9 @@ server's id even when it was not one of the tied outfits, which showed Subaru in
   lines with short white runs in all. Of the level matcher's 70 darkenings, 5 are fog (4 lines), the rest scene and card
   changes. The fog labels: 3 of 12 runs start one line late, 1 is wrong (s1029:210), 5 are continuations of a fog whose
   middle lines lack the label. Sound names: julius01_special01 → juliusspecial01, magic_shion01 → shion_magic,
-  explosion_l01 → smoke01, weapon_pose01/clash01 → zangeki01/02 on a white panel. Nothing but the cut-ins applied.
+  explosion_l01 → smoke01, weapon_pose01/clash01 → zangeki01/02 on a white panel. Applied the same day through
+  `review_commands.py` (classes `playfx_flash`, 20 lines, confidence medium; `playfx_effect`, 7 lines, low): slot 1 when
+  the effect starts before the text, else slot 2, no `wait` written. Only `command` moved, on those 27 lines.
 - `apply_detections.py` on a line that gets its first command writes `_src.data_command` in a different key position
   than the next run does: the second run reorders `_src` keys (same JSON value), the third changes nothing. The
   published scenario files are identical from the first run.
@@ -357,7 +359,7 @@ server's id even when it was not one of the tied outfits, which showed Subaru in
   runs show no fog entering. A before/after level matcher that searches for the split (`fx_level.py`) gets fog 4/16
   sightings with 2/500 card changes; levels cannot tell the fog from `black_fade` or the tutorial dimmers. It calls
   75 darkenings over all lines, the review queue.
-- Whole-panel white flashes (UI included) appear in both sources and match `fx_flash02`; not reviewed.
+- Whole-panel white flashes (UI included) appear in both sources and are `adv_ef_flash02` (reviewed 2026-11-16, see "Effect library from the real client").
 
 ### Command channel survey (D4 step 0, 2026-11-12, `docs/notes/d4-event-survey.md`)
 

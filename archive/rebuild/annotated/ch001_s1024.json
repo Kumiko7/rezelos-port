@@ -4811,7 +4811,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_ef_flash02"
     ],
     "branch_list": [
       {
@@ -4860,7 +4860,56 @@
           "votes": 9,
           "of": 9
         }
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "whole-panel white flash on 1 sighting(s), +3.6 s from the line's text (earliest); reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_flash_review.json",
+            "onsets": [
+              {
+                "sighting": "sb_xxjYXiJRYjQ|202.333",
+                "start": 3.6,
+                "lead": 0.482,
+                "levels": {
+                  "top": [
+                    68,
+                    224
+                  ],
+                  "bubble": [
+                    177,
+                    229
+                  ],
+                  "ui": [
+                    61,
+                    210
+                  ],
+                  "mid": [
+                    48,
+                    238
+                  ],
+                  "edge": [
+                    38,
+                    237
+                  ]
+                },
+                "whole_panel": true
+              }
+            ],
+            "timing": "no wait written; the flash comes this long after the text in the recordings"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -5185,7 +5234,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_ef_zangeki01"
     ],
     "branch_list": [
       {
@@ -5233,9 +5282,29 @@
           "of": 7
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "elsa01",
       "card_score": 0.736,
-      "card_motion": "ac_elsa01_act_unazuku"
+      "card_motion": "ac_elsa01_act_unazuku",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_zangeki01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "adv_ef_zangeki01 seen on the sheet (a magenta slash on a white panel: the library zangeki01 shape; the white panel suggests a flash with it); matcher fx_protect01 0.59 lead +0.28, onset +3.3 s; se weapon_pose01; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_sound_review.json",
+            "sighting": "sb_xxjYXiJRYjQ|227.500",
+            "start": 3.3
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -7179,7 +7248,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_flash02",
       ""
     ],
     "branch_list": [
@@ -7233,8 +7302,57 @@
       },
       "data_character": "subaru01\nmimi01",
       "empty_settled": true,
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": null,
-      "card_score": 0.552
+      "card_score": 0.552,
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "whole-panel white flash on 1 sighting(s), +0.0 s from the line's text (earliest); reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_flash_review.json",
+            "onsets": [
+              {
+                "sighting": "sb_xxjYXiJRYjQ|341.500",
+                "start": 0.033,
+                "lead": 0.502,
+                "levels": {
+                  "top": [
+                    68,
+                    224
+                  ],
+                  "bubble": [
+                    30,
+                    147
+                  ],
+                  "ui": [
+                    60,
+                    212
+                  ],
+                  "mid": [
+                    21,
+                    238
+                  ],
+                  "edge": [
+                    22,
+                    237
+                  ]
+                },
+                "whole_panel": true
+              }
+            ],
+            "timing": "no wait written; the flash comes this long after the text in the recordings"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {

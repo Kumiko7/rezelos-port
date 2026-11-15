@@ -377,7 +377,7 @@
     "msg_character": "エルサ",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_zangeki01",
       ""
     ],
     "branch_list": [
@@ -427,8 +427,28 @@
       },
       "data_character": "elsa01",
       "empty_settled": true,
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": null,
-      "card_score": 0.689
+      "card_score": 0.689,
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_zangeki01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "adv_ef_zangeki01 seen on the sheet (a pink streak on a white panel, then magenta particles: zangeki01 shape; the white panel suggests a flash with it); matcher fx_protect01 0.60 lead +0.22, onset -0.2 s; se weapon_pose01; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_sound_review.json",
+            "sighting": "sb_SLgQTllNu5o|20.000",
+            "start": -0.2
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -535,7 +555,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_zangeki02",
       ""
     ],
     "branch_list": [
@@ -588,8 +608,28 @@
           "of": 5
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": null,
-      "card_score": 0.689
+      "card_score": 0.689,
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_zangeki02",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "adv_ef_zangeki02 seen on the sheet (a pale crescent on a white panel, then blue particles: the library zangeki02 shape (cyan arc and particles). The panel is white, which zangeki02 alone does not do: a white flash with it is likely); matcher fx_protect01 0.64 lead +0.46, onset -0.1 s; se weapon_clash01; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_sound_review.json",
+            "sighting": "sb_SLgQTllNu5o|26.000",
+            "start": -0.067
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -1536,7 +1576,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_ef_flash02"
     ],
     "branch_list": [
       {
@@ -1588,9 +1628,58 @@
           "of": 14
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "wilhelm01",
       "card_score": 0.784,
-      "card_idle": true
+      "card_idle": true,
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "whole-panel white flash on 1 sighting(s), +3.8 s from the line's text (earliest); reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_flash_review.json",
+            "onsets": [
+              {
+                "sighting": "sb_SLgQTllNu5o|71.167",
+                "start": 3.833,
+                "lead": 0.355,
+                "levels": {
+                  "top": [
+                    72,
+                    224
+                  ],
+                  "bubble": [
+                    30,
+                    238
+                  ],
+                  "ui": [
+                    58,
+                    212
+                  ],
+                  "mid": [
+                    23,
+                    238
+                  ],
+                  "edge": [
+                    26,
+                    237
+                  ]
+                },
+                "whole_panel": true
+              }
+            ],
+            "timing": "no wait written; the flash comes this long after the text in the recordings"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -3767,7 +3856,7 @@
     "msg_character": "エルザ",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_smoke01",
       ""
     ],
     "branch_list": [
@@ -3822,9 +3911,29 @@
           "of": 14
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "elsa01",
       "card_score": 0.752,
-      "card_motion": "ac_elsa01_act_unazuku"
+      "card_motion": "ac_elsa01_act_unazuku",
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_smoke01",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "adv_ef_smoke01 seen on the sheet (a grey cloud covers the whole panel and clears in about 0.6 s, as the library smoke01 (cl_lib_b03 197.3 s); not electric_shock01_l (a yellow glow in the library). se explosion_l01); matcher fx_electric_shock01_l 0.84 lead +0.30, onset -0.1 s; se explosion_l01; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_sound_review.json",
+            "sighting": "sb_SLgQTllNu5o|203.833",
+            "start": -0.1
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {

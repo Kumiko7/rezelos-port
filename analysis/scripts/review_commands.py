@@ -1,0 +1,87 @@
+"""Reviewed effect commands -> archive/detect/commands.json (D4, 2026-11-16).
+
+The fx_review.py overlays carry a verdict per line. This writes the accepted ones as command entries, replacing the
+classes it owns on every run (detect_commands.py and detect_cutin.py own the others; run this after them):
+
+  fx_flash_review.json  verdict flash02                  -> class playfx_flash,  playfx,adv_ef_flash02
+  fx_sound_review.json  verdict accepted / fx_<name>     -> class playfx_effect, playfx,adv_ef_<name>
+                        (lines whose command a flash entry already gives are skipped)
+
+Slot: the client runs command[1] after the card comes in and before the text, command[2] after the text panel is set
+(docs/client-spec.md section 2). An effect whose onset is before t + SLOT2_FROM (t = the line's text) goes to slot 1,
+later ones to slot 2. The delay inside the line (often 1-8 s after the text) is kept in the evidence; no `wait` is
+written, as for the cut-ins.
+
+Confidence: flash02 entries are 'medium' when the whole panel whitened (top bar and UI bar included: only flash02 does
+that in the client's library), else 'low'; other effects 'low' (a sheet verdict with no independent check).
+
+usage: review_commands.py
+"""
+import collections, json, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import detect_fx  # noqa: E402
+
+D = detect_fx.DETECT
+OWN = ('playfx_flash', 'playfx_effect')
+SLOT2_FROM = 0.3
+
+
+def entry(cls, command, slot, conf, evidence):
+    return dict(slot=slot, command=command, **{'class': cls}, evidence=evidence, confidence=conf, apply=True)
+
+
+def main():
+    path = os.path.join(D, 'commands.json')
+    ov = json.load(open(path, encoding='utf-8'))
+    for l in list(ov['lines']):                            # a re-run replaces its own entries
+        ov['lines'][l]['commands'] = [c for c in ov['lines'][l]['commands'] if c['class'] not in OWN]
+        if not ov['lines'][l]['commands']:
+            del ov['lines'][l]
+    add = {}
+    fl = json.load(open(os.path.join(D, 'fx_flash_review.json'), encoding='utf-8'))['lines']
+    for lk, v in fl.items():
+        acc = [o for o in v['evidence']['onsets'] if o['review'] and o['review']['verdict'] == 'flash02']
+        if not acc:
+            continue
+        first = min(acc, key=lambda o: o['start'])
+        whole = all(o['whole_panel'] for o in acc)
+        add[lk] = (v, entry('playfx_flash', 'playfx,adv_ef_flash02', 1 if first['start'] < SLOT2_FROM else 2,
+                            'medium' if whole else 'low',
+                            dict(note=f"whole-panel white flash on {len(acc)} sighting(s), {first['start']:+.1f} s from the "
+                                      f"line's text (earliest); reviewed: {first['review']['by']}",
+                                 overlay='archive/detect/fx_flash_review.json',
+                                 onsets=[dict(sighting=o['sighting'], start=o['start'], lead=o['lead'], levels=o['levels'],
+                                              whole_panel=o['whole_panel']) for o in acc],
+                                 timing='no wait written; the flash comes this long after the text in the recordings')))
+    so = json.load(open(os.path.join(D, 'fx_sound_review.json'), encoding='utf-8'))['lines']
+    skipped = []
+    for lk, v in so.items():
+        if not v['command']:
+            continue
+        if lk in add and add[lk][1]['command'] == v['command']:
+            skipped.append(lk)
+            continue
+        e = v['evidence']
+        add[lk + '#se'] = (v, entry('playfx_effect', v['command'], 1 if e['start'] < SLOT2_FROM else 2, 'low',
+                                    dict(note=f"{v['command'].split(',')[1]} seen on the sheet ({v['review']['reason']}); "
+                                              f"matcher {e['top'][0][0]} {e['score']:.2f} lead {e['lead']:+.2f}, onset "
+                                              f"{e['start']:+.1f} s; se {v['se']}; reviewed: {v['review']['by']}",
+                                         overlay='archive/detect/fx_sound_review.json', sighting=e['sighting'],
+                                         start=e['start'])))
+    n = collections.Counter()
+    for k, (v, c) in add.items():
+        lk = k.split('#')[0]
+        e = ov['lines'].setdefault(lk, dict(scenario_id=v['scenario_id'], section=v['section'], commands=[]))
+        if e['scenario_id'] != v['scenario_id']:
+            sys.exit(f'{lk}: commands.json has scenario {e["scenario_id"]}, the review {v["scenario_id"]}')
+        e['commands'].append(c)
+        n[(c['class'], c['slot'], c['confidence'])] += 1
+    ov['meta']['review_commands'] = dict(script='analysis/scripts/review_commands.py', classes=list(OWN),
+                                         lines=len(add), skipped_same_as_flash=skipped)
+    json.dump(ov, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('entries', sum(n.values()), dict(n), 'skipped (flash already gives them)', skipped)
+
+
+if __name__ == '__main__':
+    main()
