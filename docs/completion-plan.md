@@ -2,6 +2,34 @@
 
 Written 2026-11-10. Based on the previous session's transcript ("Download first scenario to archive", 2026-10-27 to 11-05), `docs/findings.md`, and an audit of the repository at commit `affdf3a`. Nothing in this plan is implemented yet.
 
+## Status (2026-11-15)
+
+Per package: what happened and where the plan has not held. Notes in `docs/notes/`.
+
+| Package | State | Note |
+| --- | --- | --- |
+| F1 CLAUDE.md | done | |
+| F2 overlays / reproducible apply | mostly | Overlays keyed by `(video, t)`; one `apply_detections.py` run reproduces the published data (2026-11-15). "Rebuild twice, identical" not tested |
+| F3 driver, F4 frame store, F5 parallel runner | not started | Comparison runs one section at a time (~1.5 s/line); full chapter about 3 h |
+| F6 golden set | **not started** | Every precision figure so far comes from samples read by a model: candidates, not evidence (see below) |
+| F7 decompile, S1 spec | done / partial | `docs/client-spec.md`; open: `quote_voice`, `position`, wipe units, prefab constants |
+| S0 searches | done | No original scenario data anywhere; fan wiki gave chapter 1 choices and stats |
+| S2 constants from prefabs | not started | |
+| S3 effect inventory | done | 80 prefabs dumped |
+| S4 / S5 real client | **not started** | Needs BlueStacks running (user) |
+| D1 structure | done | hard errors 19 -> 2 (both checker false positives) |
+| D2 text | **short of target** | 69% verified, 1,045 lines corrected, 846 unresolved (424 dakuten ambiguity). The 99.5% automatic target is not reachable from the recordings alone |
+| D3 choices, D8 rewards/faces | done for chapter 1 | wiki points with signs confirmed by the arrow detector; faces by the client rule |
+| D4 commands | **partial, approach failed for most** | setjunction 24, wipes 8, item cut-ins 37. The residual method is swamped by card changes; quakes and profiles not separable from the ×5 footage |
+| D5 characters, outfits | in progress | outfits per scene, empty screens (`d5-outfits.md`) |
+| D6 motions, D7 audio, D9 gaps, V1–V4 | not started | |
+
+Where the plan should be rethought (reported to the user 2026-11-15):
+
+1. **Golden set before more detectors.** Precision claims rest on a model reading contact sheets. A 300-line human-labelled set (F6) is what the plan's "done when" checks need.
+2. **The real client is the only route to several "done when" bars.** Unresolved text (dakuten in the くりあ footage), command parameters, effects at ×5, quakes and `wait` cannot be settled from the recordings. S4/S5 would let the client render our data and be compared frame by frame.
+3. **D2's 99.5% and D4's "no residual cluster" bars** need either the real client or human review; from the recordings alone they cannot be met.
+
 Read `docs/findings.md` first. This plan does not repeat it; it says what is left, in what order, and how to check each piece.
 
 ## 1. Summary

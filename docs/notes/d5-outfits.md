@@ -78,23 +78,22 @@ Backup: `archive/backup/d5_before_outfits/`. `check_structure.py`: hard errors 2
 
 ## Measured (viewer against the recordings, `compare_<s>_d5.json`)
 
-Scene check, lines passing / mean. Measured after the outfit rule, before the empty-screen rule (98 lines, not yet compared).
+Scene check, lines passing / mean, after both rules (a first run was confounded by a stray placement refit, reverted).
 
-| Section | Reference | Before (2026-11-13) | After outfits |
+| Section | Reference | Before (2026-11-13) | After |
 | --- | --- | --- | --- |
 | 1016 | straightbet | 12/79, 0.47 | 30/79, 0.63 |
-| 1017 | straightbet | 32/89, 0.64 | 55/89, 0.72 |
-| 1015 | straightbet | 50/172, 0.56 | 56/172, 0.60 |
-| 1003 | straightbet | 12/50, 0.60 | 11/50, 0.59 |
-| 1025 | くりあ | 140/156, 0.81 | 133/156, 0.81 |
-| 1019 | くりあ | 142/147, 0.84 | 140/147, 0.83 |
+| 1017 | straightbet | 32/89, 0.64 | 55/89, 0.73 |
+| 1015 | straightbet | 50/172, 0.56 | 55/172, 0.60 |
+| 1003 | straightbet | 12/50, 0.60 | 12/50, 0.60 |
+| 1025 | くりあ | 140/156, 0.81 | 140/156, 0.81 |
+| 1019 | くりあ | 142/147, 0.84 | 142/147, 0.84 |
 
-The くりあ dips are threshold noise: of the 9 lines that flipped from pass to warn in 1025 and 1019, 4 had no data change
-(1019/61, 62, 1025/103, 141, a few hundredths around 0.7), and 4 are Felt lines in 1025 whose off-screen Subaru became
-subaru_tshirt01 (0.71 -> 0.68, Felt correctly on screen). 1003 had 5 lines improve and 2 drop.
+No section got worse. The straightbet sections stay low mainly because of their 1.11x framing (`v-baseline-triage.md`).
 
 ## Open
 
 - Elsa's mantle and Wilhelm's sword variant are applied but were not seen on screen in the samples.
 - Felt's cloak (felt_beast01) is in a look-alike group with felt01, so it is never applied; the triage saw one line.
-- The framing fitter (`run.mjs framing`, `framing_fit.js`) hung in its first test before writing anything; not debugged.
+- The framing fitter (`run.mjs framing`, `framing_fit.js`) has not run yet: the first attempt ran card detection instead (`run.mjs` sent every
+  non-compare mode as `detect`, fixed), which refit placement; that was reverted from git.

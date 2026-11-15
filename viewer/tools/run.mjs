@@ -58,7 +58,7 @@ async function main() {
     page.on('console', m => { if (['warning', 'error'].includes(m.type())) console.log(`[page ${m.type()}] ${m.text()}`); });
     page.on('pageerror', e => console.log(`[page error] ${e.message}`));
     const extra = opt('--query', '');       // e.g. --query "ref=sb&tag=sb": the viewer's compare options
-    const query = mode === 'compare' ? `compare=${what}${extra ? '&' + extra : ''}` : `detect&${what || ''}`;
+    const query = mode === 'compare' ? `compare=${what}${extra ? '&' + extra : ''}` : `${mode}&${what || ''}`;
     await page.goto(`http://localhost:${port}/?${query}`);
     const start = Date.now();
     let last = '', lastChange = Date.now(), stalled = false;
