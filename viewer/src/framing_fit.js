@@ -7,7 +7,7 @@
 // the score at that z and at 1, and the medians per background (a table that varies with the background
 // would show a background-dependent rule). Writes archive/detect/framing.json.
 import * as PIXI from 'pixi.js';
-import { Stage, W, H } from './stage.js';
+import { Stage, W, H, KR_FRAME } from './stage.js';
 import { Recording, vec, dot, SW, SH, AT } from './detect.js';
 
 const STRIPS = [[0.08, 0.3, 0.24, 0.9], [0.76, 0.3, 0.92, 0.9]];
@@ -19,6 +19,7 @@ const quant = (a, q) => { const s = [...a].sort((x, y) => x - y); return s.lengt
 
 export async function run(app, status) {
   const stage = new Stage(app);
+  stage.setFraming(KR_FRAME);                     // fitted on, and matched against, the recordings: their framing
   await new Promise(r => setTimeout(r, 500));
   stage.root.scale.set(SW / W, SH / H);
   const rt = PIXI.RenderTexture.create({ width: SW, height: SH });

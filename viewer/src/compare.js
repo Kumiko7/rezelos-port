@@ -6,6 +6,7 @@
 // measures where a motion happens to be), along with text, speaker and on-screen
 // duration.
 import { after } from './clock.js';
+import { CLIENT_FRAME, KR_FRAME } from './stage.js';
 
 const $ = s => document.querySelector(s);
 
@@ -165,6 +166,9 @@ export class Compare {
     const ref = await this.reference(this.recording);
     $('#summary').textContent = `Reference: ${this.recording} · ${lines.length} lines`;
     const p = this.player;
+    // real-client captures (cl_*) are framed as the client frames the scene; the recordings as the viewer was fitted
+    // to them (くりあ; straightbet's own zoom is measured by row.fit)
+    p.stage.setFraming(this.recording.startsWith('cl_') ? CLIENT_FRAME : KR_FRAME);
     p.chooser = (l, b) => this.chooser(l, b);
     p.setAuto(true);
     p.setSpeed(true);

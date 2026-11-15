@@ -79,3 +79,19 @@ text 20/20, speaker 20/20, timing 19/20, bubble 17/20, scene 2/20 (mean 0.35). D
   50%, 73%. Four: the fourth (felt01 in slot 4) is not visible. The viewer draws one.
 - Empty `character` hides every card (C13, C14, C18, C20). The viewer keeps the last one.
 - The tutorial-mode client hides MENU; the viewer shows it.
+
+### Viewer change after `cards` (2026-11-15)
+
+The `UI_CharaPosition` Animator clips (Chara1/2/3) give the slot layout (stage.js `SLOTS`). Fitted on 9901 lines 5-11:
+ppu 270, pivot at the panel centre, background zoom 1/0.9, card zoom 1. Result: scene 20/20 (mean 0.88, from 0.35),
+bubble 20/20 (0.95). The hold-out two-card lines 17 and 19 score 0.84 and 0.80. Compares against recordings keep the
+old framing (`KR_FRAME`); 1003 vs its recordings is unchanged. Rebuilt lines still use detected cards: the data fix
+(`character` = the shown card) is next.
+
+### Open
+
+- `s1002_r1` (gap-free capture): `client_lines` finds 181 segments for 155 lines. Long 3-row lines get split
+  mid-typing: the box re-lays out its text, so ink "disappears" (e.g. segments 37/38, 61/62). Needs a rule that a
+  boundary must also clear most of the ink (or a check that the following text keeps the earlier prefix).
+- Calibration sets `motions`, `text`, `flow`, `extra` are not captured yet.
+- Timing on `cards`: the viewer runs ~0.2 s long per line; on a background change the client runs 0.5-0.8 s longer.

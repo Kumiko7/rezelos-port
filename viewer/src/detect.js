@@ -11,7 +11,7 @@
 // fitted on lines it speaks: the game places characters individually.
 // Results go to archive/detect/{placement,cards}.json (POST /__save, vite dev server).
 import * as PIXI from 'pixi.js';
-import { Stage, W, H, family } from './stage.js';
+import { Stage, W, H, family, KR_FRAME } from './stage.js';
 import { loadMotion } from './live2d_motion.js';
 
 export const PANEL = { x: 552, w: 814, h: 1080 };
@@ -120,6 +120,7 @@ export async function run(app, status) {
 
   // an offscreen copy of the scene layers, rendered at compare size
   const stage = new Stage(app);
+  stage.setFraming(KR_FRAME);                     // fitted on, and matched against, the recordings: their framing
   await new Promise(r => setTimeout(r, 500));      // let it load any saved placement before we fit over it
   stage.root.scale.set(SW / W, SH / H);
   const rt = PIXI.RenderTexture.create({ width: SW, height: SH });

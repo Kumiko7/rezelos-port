@@ -24,6 +24,26 @@ export const family = id => (NPC.test(id) ? id.replace(/\d+$/, '') : id.match(/^
 // px tall with its top edge at `top`.
 const CARD = { centerX: W / 2, top: 155, height: 3276 };
 
+// Character slots, read from the client: ui_charaposition.prefab's Animator (controller CharaPosition) has one constant
+// clip per cast size setting Pos1-Pos5 (curve path hashes = CRC32 of the names). Chara1: Pos1 at x 0. Chara2: Pos1 and
+// Pos2 at x -0.8 / +0.8, scale 0.6. Chara3: Pos1-Pos3 at x -1 / 0 / +1, scale 0.5. Every other slot is parked at x 15-27,
+// off screen; there is no Chara4, so a fourth entry is never seen (calibration 9901 C11). ADVUtil.SetLive2D puts entry i
+// on Pos<i+1>. [x in world units, scale] per slot.
+const SLOTS = [null, [[0, 1]], [[-0.8, 0.6], [0.8, 0.6]], [[-1, 0.5], [0, 0.5], [1, 0.5]]];
+// How the client's world maps onto the panel, fitted against real-client captures of calibration 9901 (S4, 2026-11-15;
+// headless compare, scene correlation):
+// bg / card - zoom of the background and of the characters about the panel centre, relative to the viewer's own
+//   placement (fitted earlier on the くりあ recordings, an older client). The background-only line: 0.99 at 1/0.9, 0.64
+//   at 1. Single cards: 0.92 / 0.96 (Subaru, Reinhard) at card zoom 1, so only the background zooms
+// ppu - panel pixels per world unit (slot offsets); pivotY - the panel row a slot's scale is taken about. Grid on the
+//   2- and 3-card lines 5-11: ppu 230/260/290 x pivot 600/720/840, then 250/265/275 x 690/720/750; best 265-275 at
+//   720 (mean 0.836 vs 0.68 at the first guess), the panel centre
+// (query parameters override them, for fitting: ?bgzoom=&cardzoom=&ppu=&pivot=)
+const Q = new URLSearchParams(typeof location === 'undefined' ? '' : location.search);
+const num = (k, d) => (Q.has(k) ? +Q.get(k) : d);
+export const CLIENT_FRAME = { bg: num('bgzoom', 1 / 0.9), card: num('cardzoom', 1), ppu: num('ppu', 270), pivotY: num('pivot', H / 2) };
+export const KR_FRAME = { ...CLIENT_FRAME, bg: 1, card: 1 };
+
 // Scene lighting, as the game's Live2D shader (Stella/Live2D Cubism/Rigel-Unlit) does it
 // with the background's ADVLightingScriptableObject (clut/index.json). Backgrounds are not
 // lit: their sprite shader reads none of the light, and unlit they match the recordings'
@@ -92,7 +112,10 @@ export class Stage {
     this.cardLayer.filters = [this.cardFilter];
     this.bgName = null;
     this.models = new Map();      // character id -> Live2DModel (cached)
-    this.current = null;          // { id, model }
+    this.current = null;          // { id, model }: the first card on screen
+    this.cast = [];               // every card on screen: { id, model, slot }
+    this.castKey = '';
+    this.setFraming(CLIENT_FRAME);
     this.loops = {};
     fetch('/bgm/loops.json').then(r => r.json()).then(l => { this.loops = l; });
     this.timeScale = 1;
@@ -193,20 +216,34 @@ export class Stage {
 
   get animator() { return this.current?.model?.animator; }
 
-  async setCharacter(id) {
-    if (!id) {
-      this.cardLayer.removeChildren();
-      this.current = null;
-      return;
+  // The scene's framing: the client's (CLIENT_FRAME, default) or the くりあ recordings' (KR_FRAME). The background and
+  // its effects zoom with frame.bg, the characters with frame.card, both about the panel centre.
+  setFraming(frame) {
+    this.frame = frame;
+    for (const [layer, z] of [[this.bgLayer, frame.bg], [this.effectLayer, frame.bg], [this.cardLayer, frame.card]]) {
+      layer.pivot.set(W / 2, H / 2);
+      layer.position.set(W / 2, H / 2);
+      layer.scale.set(z);
     }
-    if (this.current?.id === id) return;
+    for (const c of this.cast) this.place(c.model, c.id, c.slot, this.cast.length);
+  }
+
+  // ids: one id, a list (the line's `character` entries, as the client shows them all), or null for nobody
+  async setCharacter(ids) {
+    ids = (Array.isArray(ids) ? ids : [ids]).filter(Boolean);
+    const key = ids.join('\n');
+    if (key === this.castKey) return;
     await this.ready;
-    const m = await this.model(id);
+    const models = await Promise.all(ids.map(id => this.model(id)));
     this.cardLayer.removeChildren();
-    this.current = m ? { id, model: m } : null;
-    if (!m) return;
-    this.place(m, id);
-    this.cardLayer.addChild(m);
+    this.castKey = key;
+    this.cast = ids.map((id, slot) => ({ id, model: models[slot], slot })).filter(c => c.model);
+    this.current = this.cast[0] || null;
+    for (const c of this.cast) {
+      if (c.slot >= 3) continue;                       // Pos4/Pos5: parked off screen
+      this.place(c.model, c.id, c.slot, ids.length);
+      this.cardLayer.addChild(c.model);
+    }
   }
 
   // A fresh instance of a model. After many renders an instance can silently stop updating
@@ -214,7 +251,7 @@ export class Stage {
   async reloadCharacter(id) {
     const old = this.models.get(id);
     this.models.delete(id);
-    if (this.current?.id === id) { this.cardLayer.removeChildren(); this.current = null; }
+    if (this.current?.id === id) { this.cardLayer.removeChildren(); this.current = null; this.cast = []; this.castKey = ''; }
     (await old)?.destroy({ children: true });      // textures stay cached for the new instance
     await this.setCharacter(id);
   }
@@ -223,7 +260,9 @@ export class Stage {
   // and the screen dissolve into the blurred background (2 frames), that holds for
   // ~0.3 s, then the new card fades in as the blur clears (~0.13 s). Game time.
   async swapCharacter(id) {
-    if ((this.current?.id ?? null) === (id ?? null)) return;
+    const key = (Array.isArray(id) ? id : [id]).filter(Boolean).join('\n');
+    if (key === this.castKey) return;
+    if (Array.isArray(id) && !id.length) id = null;
     const blur = new PIXI.filters.BlurFilter(0, 4);
     this.bgLayer.filters = [blur];
     const tween = (ms, f) => new Promise(resolve => {
@@ -314,22 +353,32 @@ export class Stage {
     });
   }
 
-  place(m = this.current?.model, id = this.current?.id) {
+  // a model in slot `slot` of an n-card cast: its single-card placement, scaled by the slot's scale about
+  // (panel centre, pivotY) and moved by the slot's x offset
+  place(m = this.current?.model, id = this.current?.id, slot = 0, n = 1) {
     if (!m) return;
     const c = this.placement[family(id)] || this.card;
-    const k = c.height / m.internalModel.originalHeight;
-    m.scale.set(k);
+    const [x, s] = SLOTS[Math.min(Math.max(n, 1), 3)][slot] || [16, 1];
+    const f = this.frame;
+    m.scale.set(c.height / m.internalModel.originalHeight * s);
     m.anchor.set(0.5, 0);
-    m.position.set(c.centerX, c.top);
+    m.position.set(W / 2 + (c.centerX - W / 2) * s + x * f.ppu, f.pivotY + (c.top - f.pivotY) * s);
+  }
+
+  // the card a motion belongs to (AC_<id>_...), else the first one
+  cardFor(name) {
+    const low = (name || '').trim().toLowerCase();
+    return this.cast.find(c => low.startsWith(`ac_${c.id.toLowerCase()}_`)) || this.current;
   }
 
   playMotion(name) {
-    if (name) this.animator?.play(name.trim());
+    if (name) this.cardFor(name)?.model?.animator?.play(name.trim());
   }
 
   // unvoiced speech: LipMotion.PlayForText talks for max(chars*0.1, 0.5)s of game time
-  talkText(chars) {
-    this.animator?.startTalk(Math.max(chars * 0.1, 0.5));
+  talkText(chars, id = null) {
+    const c = id ? this.cast.find(x => x.id === id) : this.current;
+    c?.model?.animator?.startTalk(Math.max(chars * 0.1, 0.5));
   }
 
   // ---- anime clips -----------------------------------------------------------

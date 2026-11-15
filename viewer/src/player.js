@@ -233,6 +233,9 @@ export class Player extends EventTarget {
     // the points bar as the recording shows it at this line (detect_points.py)
     if (line._src?.points) this.setPoints(line._src.points);
     const seen = line._src && 'card' in line._src;
+    // rebuilt from the recordings (_src): the card comes from detection or the speaker; other lines (server data, and
+    // calibration sections whose _src points at a real-client capture: kind 'client') show `character` as the client does
+    const rebuilt = !!line._src && line._src.kind !== 'client';
     if (st.bgName?.startsWith('adv_pic_')) {
       // an anime picture fills the scene: no character card over it
       await this.swapping;
@@ -247,6 +250,15 @@ export class Player extends EventTarget {
       if (line._src.card_motion) st.playMotion('AC_' + line._src.card_motion.slice(3));
       // card_idle: the idle motion starts on this line (detection's idle candidate is exactly that)
       else if (line._src.card && (line._src.card_idle || line._src.card !== before)) st.playMotion(`AC_${line._src.card}__default`);
+    } else if (!rebuilt) {
+      // server data and calibration lines, as the client plays them: every `character` entry is on screen (up to three
+      // in view, ADVUtil.SetLive2D / CharaPosition), none hides them all (View.ShowLive2D); `motion` entries go to the
+      // entries in order
+      const ids = chars.map(c => c.split(':')[0].trim().toLowerCase());
+      await this.swapping;
+      this.swapping = null;
+      await st.swapCharacter(ids);
+      ids.forEach((id, i) => { if (motions[i]?.trim()) st.playMotion(motions[i]); });
     } else {
       // the card shows the speaking character; narration and unknown speakers keep the current one
       if (speaker) await st.swapCharacter(speaker);
@@ -279,7 +291,11 @@ export class Player extends EventTarget {
     const fullVoice = false;
     const voiceDone = voices.length ? st.playVoice(voices[0]) : Promise.resolve(0);
     // the shown character mouths unvoiced lines it speaks (LipMotion.PlayForText)
-    if (!voices.length && speaker && st.current && family(speaker) === family(st.current.id)) st.talkText(body.text.length);
+    if (!rebuilt) {
+      // talk_chara: a 1 in entry i makes card i mouth the line (ADVUtil.PlayLipMotion)
+      const talk = (line.talk_chara || '').split('\n');
+      if (!voices.length) st.cast.forEach((c, i) => { if (talk[i]?.trim() === '1') st.talkText(body.text.length, c.id); });
+    } else if (!voices.length && speaker && st.current && family(speaker) === family(st.current.id)) st.talkText(body.text.length);
 
     // typewriter: TextSpeed*10 chars/s (full voice: middle*7), scaled by the speed mode
     const T = this.B.text;
