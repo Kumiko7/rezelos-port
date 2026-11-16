@@ -298,6 +298,11 @@ export class Compare {
         f[k] = +corr(grayRegion(cv, cv.width, cv.height, reg), grayRegion(frame, PANEL.w, PANEL.h, reg)).toFixed(2);
         sums[k] = (sums[k] || 0) + f[k];
       }
+      // the scene's brightness on both sides (0-255): in dark scenes (the black fog closing in) the correlation is noise
+      // on a near-uniform frame, the level is what can be compared (V4)
+      const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+      f.level = [grayRegion(cv, cv.width, cv.height, REGIONS.scene), grayRegion(frame, PANEL.w, PANEL.h, REGIONS.scene)]
+        .map(a => +mean(a).toFixed(1));
       const mine = grayRegion(cv, cv.width, cv.height, FIT_VIEWER);
       f.fit = Object.fromEntries(FIT_ZOOMS.map(z => [+z.toFixed(3), +corr(mine, grayRegion(frame, PANEL.w, PANEL.h, zoomed(FIT_VIEWER, z))).toFixed(2)]));
       // &keep=1: the card region of both, small, as data URLs (V3: looking at poses side by side)

@@ -7953,7 +7953,8 @@
             "overlay": "archive/detect/fog.json",
             "episode": 0,
             "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
-            "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+            "state": "0: first line of the episode: a fresh trigger 1 does not close the fog (the centre is already dark here: not reproduced)",
+            "state_source": "archive/detect/fog_states.json"
           },
           "source": "archive/detect/commands.json"
         }
@@ -8076,7 +8077,8 @@
             "overlay": "archive/detect/fog.json",
             "episode": 0,
             "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
-            "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+            "state": "0: centre at 0.66 of the base: open (state 0)",
+            "state_source": "archive/detect/fog_states.json"
           },
           "source": "archive/detect/commands.json"
         }
@@ -8103,7 +8105,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "playfxstate,adv_ef_black_fog,0",
+      "playfxstate,adv_ef_black_fog,1",
       "playfx,adv_ef_zangeki01<br>quake,cardquake"
     ],
     "branch_list": [
@@ -8184,7 +8186,7 @@
       "commands": [
         {
           "slot": 1,
-          "command": "playfxstate,adv_ef_black_fog,0",
+          "command": "playfxstate,adv_ef_black_fog,1",
           "class": "playfx_fog",
           "confidence": "medium",
           "evidence": {
@@ -8192,7 +8194,8 @@
             "overlay": "archive/detect/fog.json",
             "episode": 0,
             "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
-            "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+            "state": "1: centre at 0.01 of the base: closed over the centre (state 1)",
+            "state_source": "archive/detect/fog_states.json"
           },
           "source": "archive/detect/commands.json"
         },
@@ -8266,7 +8269,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "playfxstate,adv_ef_black_fog,0",
+      "playfxstate,adv_ef_black_fog,1",
       ""
     ],
     "branch_list": [
@@ -8351,7 +8354,7 @@
       "commands": [
         {
           "slot": 1,
-          "command": "playfxstate,adv_ef_black_fog,0",
+          "command": "playfxstate,adv_ef_black_fog,1",
           "class": "playfx_fog",
           "confidence": "medium",
           "evidence": {
@@ -8359,7 +8362,8 @@
             "overlay": "archive/detect/fog.json",
             "episode": 0,
             "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
-            "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+            "state": "1: centre at 0.00: still closed (the client reopens slowly; open needs >= 0.8)",
+            "state_source": "archive/detect/fog_states.json"
           },
           "source": "archive/detect/commands.json"
         }
@@ -8386,7 +8390,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "playfxstate,adv_ef_black_fog,0",
+      "playfxstate,adv_ef_black_fog,1",
       ""
     ],
     "branch_list": [
@@ -8470,7 +8474,7 @@
       "commands": [
         {
           "slot": 1,
-          "command": "playfxstate,adv_ef_black_fog,0",
+          "command": "playfxstate,adv_ef_black_fog,1",
           "class": "playfx_fog",
           "confidence": "medium",
           "evidence": {
@@ -8478,7 +8482,8 @@
             "overlay": "archive/detect/fog.json",
             "episode": 0,
             "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
-            "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+            "state": "1: centre at 0.00: still closed (the client reopens slowly; open needs >= 0.8)",
+            "state_source": "archive/detect/fog_states.json"
           },
           "source": "archive/detect/commands.json"
         }

@@ -339,5 +339,21 @@ export class BackgroundFx {
     for (const s of this.systems) s.update(dt);
   }
 
+  // switch the running effect to another Animator state: its constant values apply to what is emitted from now on, the
+  // particles already out keep theirs (the client's black fog: 0 -> 1 closes in over about 4 s, 0 -> 2 stops the emission
+  // and the fog lifts; probe_state2, 2026-11-16)
+  setState(def, state) {
+    const sets = state && Object.entries(def.states || {}).find(([k]) => k === state || k.endsWith('_' + state))?.[1];
+    for (const { system, field, value } of sets || []) {
+      const sys = this.systems.find(x => x.def.name === system);
+      if (!sys) continue;
+      if (!sys.ownDef) { sys.def = structuredClone(sys.def); sys.ownDef = true; }
+      const keys = field.split('.');
+      const at = keys.slice(0, -1).reduce((o, k) => o?.[k], sys.def);
+      if (at) at[keys.at(-1)] = value;
+      if (field.startsWith('emission.rateOverTime')) sys.rate = minMax(sys.def.emission.rateOverTime);
+    }
+  }
+
   destroy() { this.view.destroy({ children: true }); }
 }

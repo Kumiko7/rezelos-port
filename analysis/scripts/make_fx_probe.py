@@ -8,7 +8,7 @@ the real client (client_capture.py) like the effect library.
 
 Line texts carry the probe step, so a frame can be read by eye.
 
-usage: make_fx_probe.py   -> archive/calibration/probe/probe_<name>.json (section 92NN)
+usage: make_fx_probe.py [name ...]   -> archive/calibration/probe/probe_<name>.json (section 92NN)
 """
 import json, os, sys
 
@@ -96,9 +96,59 @@ def start():
     ]
 
 
+def state():
+    """V4: how dark does each fog state get when held over several lines? probe_keep showed trigger 0 (state _a) levelling
+    off at about 0.72 of the picture and trigger 1 (_b) going near black within 5 s; the recordings' fog lines reach black,
+    and the data had trigger 0 on all of them. Trigger 2 (_c) was never captured."""
+    h = M.held
+    st = f'playfxstate,{FOG}'
+    return [
+        h('state base', ms=1500),
+        h('S0 playfxstate 0', cmd1=f'{st},0', ms=4000),
+        h('S0 next: playfxstate 0', cmd1=f'{st},0', ms=4000),
+        h('S0 next: playfxstate 0', cmd1=f'{st},0', ms=4000),
+        h('S0 next: plain', ms=2000),
+        h('S1 playfxstate 1 fresh', cmd1=f'{st},1', ms=4000),
+        h('S1 next: playfxstate 1', cmd1=f'{st},1', ms=4000),
+        h('S1 next: playfxstate 1', cmd1=f'{st},1', ms=4000),
+        h('S1 next: plain', ms=2000),
+        h('S2 playfxstate 2 fresh', cmd1=f'{st},2', ms=4000),
+        h('S2 next: playfxstate 2', cmd1=f'{st},2', ms=4000),
+        h('S2 next: playfxstate 2', cmd1=f'{st},2', ms=4000),
+        h('S2 next: plain', ms=2000),
+        h('S02 playfxstate 0', cmd1=f'{st},0', ms=3000),
+        h('S02 next: playfxstate 2', cmd1=f'{st},2', ms=4000),
+        h('S02 next: playfxstate 2', cmd1=f'{st},2', ms=4000),
+        h('S02 next: plain', ms=2000),
+    ]
+
+
+def state2():
+    """V4: probe_state's fresh trigger 1 (three lines) never closed the fog, while probe_keep's 0, 0, 0, 1 did: does the
+    close need a state-0 fog first, and does it keep closing over the following trigger-1 lines?"""
+    h = M.held
+    st = f'playfxstate,{FOG}'
+    return [
+        h('state2 base', ms=1500),
+        h('T 0 fresh', cmd1=f'{st},0', ms=4000),
+        h('T next: 1', cmd1=f'{st},1', ms=4000),
+        h('T next: 1', cmd1=f'{st},1', ms=4000),
+        h('T next: 1', cmd1=f'{st},1', ms=4000),
+        h('T next: plain', ms=2000),
+        h('U 0 fresh', cmd1=f'{st},0', ms=4000),
+        h('U next: 0', cmd1=f'{st},0', ms=4000),
+        h('U next: 1', cmd1=f'{st},1', ms=4000),
+        h('U next: 0 again', cmd1=f'{st},0', ms=4000),
+        h('U next: plain', ms=2000),
+    ]
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for i, (name, f) in enumerate((('fog', fog), ('flash', flash), ('keep', keep), ('start', start))):
+    for i, (name, f) in enumerate((('fog', fog), ('flash', flash), ('keep', keep), ('start', start), ('state', state),
+                                          ('state2', state2))):
+        if sys.argv[1:] and name not in sys.argv[1:]:
+            continue
         lines = M.chain(9200 + i, f())
         lines[0]['bg_music'] = M.BGM
         p = os.path.join(OUT, f'probe_{name}.json')

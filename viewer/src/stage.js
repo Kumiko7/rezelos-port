@@ -11,6 +11,10 @@ Live2DModel.registerTicker(PIXI.Ticker);
 // The canvas scaler matches width (1080); the recordings show a 3:4 screen, so
 // the panel is 1080x1440 (814x1080 in the recordings, scale 1080/814).
 export const W = 1080, H = 1440;
+// the black fog's size against the real client (probe_state2, 2026-11-16): fitted on state 0's plateau (client 90 of
+// 125 in the scene region, street + subaru01: 5.4 gave 100, 6.2 gave 86), checked on state 1 (client about 18: 6.0 gives
+// about 35, so the client's state 1 closes harder than the size explains; docs/notes/v4-fog.md)
+const FOG_UNITS = 6.0;
 const EFFECT_UNITS = 5.4;       // screen effects: world units to the screen's height (fitted: black fog vs the recordings)
 export const REC = W / 814;
 export const BG_SCALE = 920 / 814;
@@ -157,16 +161,32 @@ export class Stage {
   // They are laid out in world units, EFFECT_UNITS to the screen's height, centred.
   // One keeps running while consecutive lines use it.
   // name: 'adv_ef_black_fog' or with an Animator state, 'adv_ef_black_fog:b'.
+  // name: '<prefab>' or '<prefab>:<state letter>' (playfxstate). As in the client (probe_state, probe_state2, 2026-11-16): an
+  // effect created by playfxstate starts in its default state whatever the trigger (a fresh trigger 1 never closed the fog,
+  // nor did repeating it); a different trigger on a later line switches the running effect (0 -> 1 closes the black fog,
+  // 0 -> 2 lifts it, 1 -> 0 reopens it slowly); the same trigger again changes nothing.
   async setEffect(name) {
+    const [prefab, state] = (name || '').split(':');
+    const [curPrefab] = (this.effectName || '').split(':');
+    if (name && prefab === curPrefab) {
+      if (state && state !== this.effectState) {
+        this.effectState = state;
+        this.effectName = name;
+        const def = await this.effectDef;
+        if (def && this.effect && this.effectName === name) this.effect.setState(def, state);
+      }
+      return;
+    }
     if ((name || null) === (this.effectName || null)) return;
     this.effectName = name;
+    this.effectState = state || null;
     this.effect?.destroy();
     this.effect = null;
     if (!name) return;
-    const [prefab, state] = name.split(':');
-    const def = await fetch(`/bgfx/${prefab}.json`).then(r => r.json()).catch(() => null);
+    this.effectDef = fetch(`/bgfx/${prefab}.json`).then(r => r.json()).catch(() => null);
+    const def = await this.effectDef;
     if (!def || name !== this.effectName) return;
-    this.effect = new BackgroundFx(def, H / this.effectUnits, [0, 0, W, H], state);
+    this.effect = new BackgroundFx(def, H / (prefab === 'adv_ef_black_fog' ? FOG_UNITS : this.effectUnits), [0, 0, W, H]);
     this.effectLayer.addChild(this.effect.view);
   }
 

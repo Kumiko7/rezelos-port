@@ -6,7 +6,8 @@ classes it owns on every run (detect_commands.py and detect_cutin.py own the oth
   fx_flash_review.json  verdict flash02                  -> class playfx_flash,  playfx,adv_ef_flash02
   fx_sound_review.json  verdict accepted / fx_<name>     -> class playfx_effect, playfx,adv_ef_<name>
                         (lines whose command a flash entry already gives are skipped)
-  fog.json              every line of a reviewed fog episode -> class playfx_fog, playfxstate,adv_ef_black_fog,0
+  fog.json              every line of a reviewed fog episode -> class playfx_fog, playfxstate,adv_ef_black_fog,<n>
+                        (n from fog_states.json: 0 on an episode's first line, 1 where the fog has closed)
                         (the client keeps the fog only across lines that repeat it: make_fx_probe.py keep / start)
   fx_white_review.json  verdict flash02 / fx_<name>, several joined by '+' (the flash02 sweep; commands the two
                         reviews above already give are skipped)
@@ -98,16 +99,19 @@ def main():
                           f"line's text; reviewed: {v['review']['by']}", overlay='archive/detect/fx_white_review.json',
                      runs=v['evidence']['runs'])))
     fog = json.load(open(os.path.join(D, 'fog.json'), encoding='utf-8'))['lines']
+    states = json.load(open(os.path.join(D, 'fog_states.json'), encoding='utf-8'))['lines']    # fog_states.py (V4)
     for lk, v in fog.items():
         if v['fog']:
-            add[lk + '#fog'] = (v, entry('playfx_fog', FOG_CMD, 1, 'medium', dict(
+            st = states.get(lk) or {}
+            n = st.get('state') if st.get('state') is not None else 0
+            add[lk + '#fog'] = (v, entry('playfx_fog', f'{FOG_CMD[:-1]}{n}', 1, 'medium', dict(
                 note=('black fog enters on this line' if v['onset'] else 'black fog continues on this line') +
                      f": {v['reason']}", overlay='archive/detect/fog.json', episode=v['episode'],
                 client='probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds '
                        'over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; '
                        'the first line without it clears the fog at once',
-                state='0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) '
-                      'and state 1 (0.01) in the client; not established')))
+                state=f"{n}: {st.get('reason', 'no measurement (fog_states.py): 0')}",
+                state_source='archive/detect/fog_states.json')))
     qk = json.load(open(os.path.join(D, 'quake_review.json'), encoding='utf-8'))
     cal = qk['meta']['calibration']
     for lk, v in qk['lines'].items():

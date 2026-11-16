@@ -366,6 +366,14 @@ server's id even when it was not one of the tied outfits, which showed Subaru in
     the emulator's 0.43 s cut-in load and one bare wipe.
   - **Measuring at ×5** adds about 0.2 s per line (every awaited frame is 5 frames of game time); `compare --query play=1`
     measures at ×1.
+- V4 (2026-11-16, docs/notes/v4-fog.md): the black fog's triggers in the real client are 0 (vignette to about 0.72, centre
+  untouched), 1 after 0 (closes over the centre, card included, to about 0.1-0.2 within the line) and 2 after 0 (lifts). A
+  fresh 1 builds like 0; the same trigger again changes nothing.
+  - The data had 0 on every fog line; the recordings' centres show state 1 on most of them. fog_states.py sets 1 on 60
+    lines.
+  - The viewer switches the running effect's state instead of rebuilding it.
+  - Fog lines' level residual is now in line with other lines.
+  - Dark night backgrounds render about 15 levels too bright in the viewer (open).
 - Matching recordings by residual image sequences at the matcher's own onsets. D4's global features do not transfer
   (0 cut-ins). Held-out validation: item cut-ins 47/51 lines, with 8% of plain card changes called an effect (thr 0.5,
   margin 0.05). くりあ 11/11; straightbet 29/40 at margin 0.1. Black fog 0/14: a slow fade needs a level-difference

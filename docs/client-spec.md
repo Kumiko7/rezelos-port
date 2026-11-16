@@ -133,6 +133,7 @@ Constants in code:
 | --- | --- | --- |
 | `wait` command unit | milliseconds (`Convert.ToInt32` / 1000f), skipped in speed mode | `Wait` 0x1706a20 |
 | `stopbgm` fade | 1.0 s | `StopBGM` 0x1706e94 |
+| Black fog states | `adv_ef_black_fog` controller: triggers "0"/"1"/"2" -> states _a/_b/_c, constant particle values (_b larger, longer, inward: closes; _c emission 0: lifts). Real client (probe_state, probe_state2): a fog created by playfxstate starts in _a whatever the trigger; a later different trigger switches it (0 -> 1 closes to about 0.13 within the line, 0 -> 2 lifts, 1 -> 0 reopens slowly); the same trigger again changes nothing (docs/notes/v4-fog.md) | C (asset); real client |
 | Line to line | Real client, last settled frame to the next first ink: no cards 0.37 s; same cast 0.50 s; card in / out / change, or background change, 0.95-1.07 s (dim and blur, hold, the new picture back) (docs/notes/v2-client-calibration.md) | real client |
 | Item cut-in | `CutinManager.AUTO_OUT_TIME` = 3 (dump.cs). Real client: in clip 0.833 s + 3 s, then the command ends and the line advances; the cut-in goes with the line (no out clip seen) | C (constant); real client |
 | Auto-mode wait | `ADVPlayer.GetWaitTimeAutoMode` (0x124cf1c): `base = ADVUtil.CalcWaitTimeAutoMode(scenario)` (0x1ded1f8; about 0.1 s x serif character count, adjusted by the text-speed option; remaining terms not decoded, I); not full voice: `base <= 0 ? 2*margin : base + margin`; full voice (`voice` contains `advs_`): `margin` only | C structure, I for `base` |
