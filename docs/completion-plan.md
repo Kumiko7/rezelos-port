@@ -17,7 +17,7 @@ Per package: what happened and where the plan has not held. Notes in `docs/notes
 |S2 constants from prefabs|not started||
 |S3 effect inventory|done|80 prefabs dumped|
 |S4 / S5 real client|**in progress**|2026-11-15: the sim server is gone; a local stand-in server (`rz\_local\_server.py`) boots the real client into the ADV player, which plays any scenario file we serve (`play.json`). Captures, line timing, client-vs-recording and client-vs-viewer comparison: `docs/notes/s4-client-capture.md`. Calibration sections 9901-9905 (`make\_calibration.py`) Effect library: every effect the client has, captured in 8 batches (`docs/notes/s4-fx-library.md`); recording matcher finds item cut-ins on 46/51 lines with 8% false calls on plain card changes. Decode-once proxies (scan 5 min, dev-set validate 20 s), ranked review: 19 cut-in lines lacking their command found (overlays, not applied); level matcher for fog 4/16 at 2/500. Next: review the 75 darkenings and the flashes, apply the cut-ins, time-compressed templates for x5|
-|D1 structure|done|hard errors 19 -> 2 (both checker false positives)|
+|D1 structure|done; **line set short by about 243 lines**|hard errors 19 -> 2 (both checker false positives). 2026-11-16: lines whose body is only dashes, dots and punctuation (`――――。`, `…………`, `――ッ！`) were read as a speaker tab alone and never became lines: 246 runs in 222 gaps of 32 chapter-1 sections, read by `read_unread_lines.py` (validated 62/70, the misses not reader errors) into `archive/detect/unread_lines.json`. Not applied: it needs a line-set rebuild (`docs/notes/d1-unread-lines.md`)|
 |D2 text|**short of target**|69% verified, 1,045 lines corrected, 846 unresolved (424 dakuten ambiguity). The 99.5% automatic target is not reachable from the recordings alone|
 |D3 choices, D8 rewards/faces|done for chapter 1|wiki points with signs confirmed by the arrow detector; faces by the client rule|
 |D4 commands|**every type has a detector; golden-set precision waits on F6**|Applied: setjunction 24, wipes 8, item cut-ins 56, flash02 51, other playfx 63 (zangeki01/02, protect01, iceshield01, smoke01, ...), black fog on 69 lines (playfxstate), quake,cardquake on 262 lines (2026-11-16, `detect_quake.py`). Looked for and not found in chapters 0-1: mid-line cardout, profileset (heartbeat pulse, sepia, negative; the subtle profiles are within 5%), lensflare (draws nothing in the client); wait (the client rule is known, the x1 residual tail is index gaps). Held: loop quakes, 8 flash02 at a line change, 1 vignette (`docs/notes/d4-quake-cardout-profile-wait.md`). Precision is recorded against the library and real-client negatives, not a golden set|
@@ -69,7 +69,7 @@ The plan has six phases: foundations (tooling), client specification (reverse en
 |Lines|6,474||
 |Seen only in straightbet recordings|4,936 (76%)|No auto-mode timing reference; OCR ran on frames downscaled from 1080×1440 to 814×1080|
 |Seen in exactly one sighting|4,864 (75%)|No second witness for the text|
-|No sighting at all|16|Presumably the lines restored from server data (dash-only bubbles, battle triggers); unverified|
+|No sighting at all|16|Presumably the lines restored from server data (dash-only bubbles, battle triggers); unverified. 2026-11-16: the screen disagrees with 6 of these restores' text (`――――。` shown, `――` published)|
 |Lines with unbalanced 「」|136|Stray or dropped brackets (`ん？　「それが何だってんだよ`)|
 |Lines with 一 where ー is likely|26|`冗談じゃね一つつの！`|
 |Lines with a choice (2+ branches)|311||
