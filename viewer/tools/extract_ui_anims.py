@@ -15,7 +15,8 @@ EXTRACT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'extrac
 FPS = 60
 TYPES = {1: 'GameObject', 4: 'Transform', 114: 'MonoBehaviour', 224: 'RectTransform', 225: 'CanvasGroup'}
 PROPS = ['m_Alpha', 'm_IsActive', 'm_Enabled', 'm_FillAmount', 'm_fontSize', 'm_characterSpacing', 'm_wordSpacing',
-         'm_lineSpacing', 'm_fontSizeBase', 'mQuakePower', 'mQuakeSpeed', 'power', 'speed', 'm_UVRect.x', 'm_UVRect.y']
+         'm_lineSpacing', 'm_fontSizeBase', 'mQuakePower', 'mQuakeSpeed', 'power', 'speed', 'm_UVRect.x', 'm_UVRect.y',
+         'QuakeParam', 'QuakeParamSub', 'TouchParam']  # CardQuakeController / CardBehaviour (CardQuake_* clips)
 for base in ('m_LocalScale', 'm_LocalPosition', 'm_AnchoredPosition', 'm_SizeDelta', 'm_AnchorMin', 'm_AnchorMax',
              'm_Pivot', 'localEulerAnglesRaw', 'm_LocalEulerAnglesHint', 'm_Color', 'm_LocalRotation', 'm_fontColor',
              'm_faceColor', 'm_UVRect'):

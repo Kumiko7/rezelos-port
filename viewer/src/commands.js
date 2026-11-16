@@ -7,8 +7,10 @@
 // command runs (the client's behaviour for an unknown name is not established; ignoring it is the safe reading).
 //
 // Slots (Director): 0 after the line's background / music / sound / characters are set and before the card comes in,
-// 1 after the card is in and before the text, 2 after the text is set and before the wait for the player. Nothing runs
-// when a line is left. The player calls run(line, slot) at those moments.
+// 1 after the card is in and before the text, 2 when the text has finished typing and before the wait for the player.
+// Nothing runs when a line is left. The player calls run(line, slot) at those moments. Slot 2 starts when the typing
+// ends: the client's slot-2 cut-in in cl_lib_b00 (cutin|2) shows at 1.37 s on a 13-character line, and a slot-2
+// `wait,N` makes the auto interval 0.101 x chars + N + 0.05 s on 178 library lines (docs/notes/v1-effects.md).
 import * as PIXI from 'pixi.js';
 import { everyTick, sleep } from './clock.js';
 import { W, H, REC } from './stage.js';
@@ -39,9 +41,14 @@ const EDGE = 0.18;
 // ADV_cutin_in clip slides it in from x = -4 units to 0 in 0.5 s (cubic coefficients extracted by tools/extract_cutin.py, public/cutin/).
 // Size and unit are fitted on 43 recordings of 7 items (the picture is centred, 0.40-0.44 of its 1024 px at 1/4 of the 814 px panel): the picture is
 // 450 recording px wide and one world unit is 225 recording px. It stays until the next line starts (the recordings show it to the window's end);
-// the out clip is not played because no playfxstate was found.
+// the out clip is not played because no playfxstate was found. It is drawn when the command runs: the recordings show the picture about 1.5 s
+// after the typing ends, which the client does only with a `wait` before the command (the published data has none yet).
 const CUTIN_PX = 450 * REC, CUTIN_UNIT = 225 * REC;
-const CUTIN_DELAY_PER_CHAR = 0.108, CUTIN_DELAY = 1.5;
+
+// playfxstate,<fx>,<n>: CommandUtil.PlayAnimFXState fires the Animator trigger named "<n>" (Int32.Parse, numeric only). The black fog's
+// controller has the states ADV_ef_black_fog_a, _b, _c; trigger n is taken to lead to the n-th (a for 0: the recordings' fog matches the a
+// clip). Inferred, not read from the controller's transitions.
+const fxState = n => String.fromCharCode(97 + Math.max(0, Math.min(25, n | 0)));
 
 function cubicAt(keys, t) {
   let k = keys[0];
@@ -91,21 +98,19 @@ export class CommandRunner {
     this.cutin = null;
   }
 
-  // playfx,<name>[,x,y,z]: only the item cut-ins (adv_cutin_item<NNN>) are drawn; other prefabs are not implemented (ignored)
-  async playfx(args, line) {
+  // playfx,<name>[,x,y,z]: item cut-ins (adv_cutin_item<NNN>), the black fog (stage.setEffect: it lasts this line, as playfxstate
+  // keeps it) and the one-shot prefabs extracted to bgfx/ (stage.playFx). Other names are ignored. The command does not block.
+  // The x, y, z offsets are not applied (no line uses them).
+  async playfx(args) {
     const name = (args[1] || '').trim();
-    if (!/^adv_cutin_item\d+$/.test(name)) return;
-    // the recordings (x1) show the picture 0.108 s per character + 1.5 s after the line's key time (fitted on 5 lines, 2 more within 0.1 s):
-    // after the typing, so something in the slot waits (not read from the client); the command does not block the line
-    const chars = [...(line?.msg_text || '').replace(/\s/g, '')].length;
-    const token = this.player.token, epoch = this.epoch;
-    await sleep((CUTIN_DELAY_PER_CHAR * chars + CUTIN_DELAY) * 1000 / (this.player.timeScale || 1));
-    if (token !== this.player.token || epoch !== this.epoch) return;           // the line was left
+    if (/^adv_ef_black_fog$/.test(name)) { this.player.stage.setEffect(name); return; }
+    if (!/^adv_cutin_item\d+$/.test(name)) { this.player.stage.playFx(name); return; }
+    const epoch = this.epoch;
     const [anim, tex] = await Promise.all([
       fetch('/cutin/adv_cutin_item.json').then(r => r.json()),
       PIXI.Texture.fromURL(`/cutin/${name}.png`).catch(() => null),
     ]);
-    if (!tex) return;
+    if (!tex || epoch !== this.epoch) return;                                  // the line was left while loading
     this.cutin?.destroy({ children: true });
     const sp = new PIXI.Sprite(tex);
     sp.anchor.set(0.5);
@@ -129,7 +134,19 @@ export class CommandRunner {
       stopbgm: () => { this.player.stage.stopBgm(); },
       stopse: () => { this.player.stage.stopSe(); },
       setjunction: () => { this.junction = true; },
-      playfx: (args, line) => this.playfx(args, line),
+      playfx: args => this.playfx(args),
+      // the fog: a line that repeats playfxstate keeps it; the player clears it on the first line without (probe_fog, probe_keep)
+      playfxstate: args => {
+        const name = (args[1] || '').trim(), n = parseInt(args[2], 10);
+        if (/^adv_ef_black_fog$/.test(name) && Number.isFinite(n)) this.player.stage.setEffect(`${name}:${fxState(n)}`);
+      },
+      quake: args => { this.player.stage.quake(args[1], args[2], args[3]); },
+      // wait,<ms> (library lines: wait,1500 is 1.5 s); the client skips it in speed mode (docs/findings.md, client behaviour)
+      wait: async args => {
+        const ms = parseInt(args[1], 10);
+        if (!(ms > 0) || this.player.speed) return;
+        await sleep(ms);
+      },
       wipeout: args => this.doWipe(true, args),
       wipein: args => this.doWipe(false, args),
     };

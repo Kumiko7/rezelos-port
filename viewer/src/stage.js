@@ -4,6 +4,7 @@ import * as PIXI from 'pixi.js';
 import { Live2DModel } from 'pixi-live2d-display/cubism4';
 import { Animator } from './live2d_motion.js';
 import { BackgroundFx } from './bgfx.js';
+import { FxEffect, loadFx } from './fx.js';
 
 Live2DModel.registerTicker(PIXI.Ticker);
 
@@ -13,6 +14,14 @@ export const W = 1080, H = 1440;
 const EFFECT_UNITS = 5.4;       // screen effects: world units to the screen's height (fitted: black fog vs the recordings)
 export const REC = W / 814;
 export const BG_SCALE = 920 / 814;
+
+// quake,<mode>[,S|M|L[,H|V]] (CommandUtil.Quake, CardQuakeController; docs/client-spec.md sections 1 and 7): the
+// controller's Animator plays a clip (ui/anims/CardQuake_*.json, tools/extract_ui_anims.py) that drives QuakeParam and
+// QuakeParamSub; LateUpdate moves the card view (background, card and effects; the UI stays) by
+// H: (QuakeParam * MagnitudeH, QuakeParamSub * MagnitudeV) * scale, V: (QuakeParamSub * MagnitudeH, QuakeParam * MagnitudeV) * scale
+// in canvas units (the canvas matches width 1080: stage units). Values from adv_in_game_ui.prefab.
+const QUAKE = { magH: 100, magV: 60, scale: { s: 0.6, m: 1.0, l: 1.5 },
+                clip: { cardquake: 'normal', cardquakemiddle: 'middle', cardquakeloopon: 'loop_in', cardquakeloopoff: 'loop_out' } };
 
 // character family of a model id: outfits share one (emilia_hood01 -> emilia); generic
 // NPCs are their own (citizen_girl01 -> citizen_girl)
@@ -100,6 +109,12 @@ export class Stage {
     this.cardLayer = new PIXI.Container();
     this.movieLayer = new PIXI.Container();
     this.effectLayer = new PIXI.Container();      // screen effects over the scene, under the UI
+    this.oneShots = new Set();                    // playfx effects running (FxEffect)
+    this.quakeOffset = [0, 0];
+    this.quakeClips = {};
+    for (const c of ['normal', 'middle', 'loop_in', 'loop', 'loop_out']) {
+      fetch(`/ui/anims/CardQuake_${c}.json`).then(r => r.json()).then(a => { this.quakeClips[c] = a; }).catch(() => {});
+    }
     this.effectUnits = EFFECT_UNITS;
     this.root.addChild(this.bgLayer, this.cardLayer, this.effectLayer, this.movieLayer);
     // every uniform must exist before the first render: Pixi binds the sampler set it sees then
@@ -126,10 +141,14 @@ export class Stage {
     const json = url => fetch(url).then(r => r.json()).catch(() => ({}));
     this.ready = Promise.all([json('/live2d/placement.json'), json('/clut/index.json'), json('/bgfx/index.json')])
       .then(([p, l, fx]) => { this.placement = p; this.lighting = l; this.fxNames = new Set(fx); this.setLighting(null); });
-    // background effects run on game time (the shared ticker carries the speed mode)
+    // background effects run on game time (the shared ticker carries the speed mode); playfx effects and quakes on
+    // real time: the x5 recordings show a quake as long as at x1 (about 9 frames), so Unity's clock is not scaled
     PIXI.Ticker.shared.add(() => {
-      this.fx?.update(PIXI.Ticker.shared.deltaMS / 1000);
-      this.effect?.update(PIXI.Ticker.shared.deltaMS / 1000);
+      const t = PIXI.Ticker.shared, real = t.deltaMS / (t.speed || 1) / 1000;
+      this.fx?.update(t.deltaMS / 1000);
+      this.effect?.update(t.deltaMS / 1000);
+      for (const e of this.oneShots) if (!e.update(real)) { e.destroy(); this.oneShots.delete(e); }
+      this.updateQuake(real);
     });
   }
 
@@ -149,6 +168,74 @@ export class Stage {
     if (!def || name !== this.effectName) return;
     this.effect = new BackgroundFx(def, H / this.effectUnits, [0, 0, W, H], state);
     this.effectLayer.addChild(this.effect.view);
+  }
+
+  // playfx,<prefab>: a one-shot effect (fx.js), centred on the card view; it runs until its systems are done. All of them,
+  // flash02 included, are drawn under the UI: in cl_lib_b01 the buttons and the next bubble stay drawn over flash02's white
+  // (the bubble is translucent, which is why a flash also brightens it in the recordings)
+  async playFx(name) {
+    const fx = await loadFx(name);
+    if (!fx) return;
+    const e = new FxEffect(fx.def, H / this.effectUnits, [W / 2, H / 2], fx.meshes);
+    this.effectLayer.addChild(e.view);
+    this.oneShots.add(e);
+  }
+
+  clearFx() {
+    for (const e of this.oneShots) e.destroy();
+    this.oneShots.clear();
+  }
+
+  // ---- quake -----------------------------------------------------------------
+  // mode: cardquake / cardquakemiddle / cardquakeloopon / cardquakeloopoff; scale S/M/L (default M); direction H/V
+  // (default V for cardquakemiddle, else H): CommandUtil.GetDefaultScale / GetDefaultDirection
+  quake(mode, scale, dir) {
+    const clip = QUAKE.clip[(mode || '').trim().toLowerCase()];
+    if (!clip) return;
+    const k = QUAKE.scale[(scale || '').trim().toLowerCase()] ?? QUAKE.scale.m;
+    dir = (dir || '').trim().toLowerCase() || (clip === 'middle' ? 'v' : 'h');
+    if (clip === 'loop_out' && !this.quakeState) return;
+    this.quakeState = { clip, t: 0, k, dir };      // PlayQuake: params zeroed, the trigger's clip from its start
+  }
+
+  updateQuake(dt) {
+    const q = this.quakeState;
+    if (!q) return;
+    let a = this.quakeClips[q.clip];
+    if (!a) return;                                 // still loading
+    q.t += dt;
+    if (q.t >= a.duration) {
+      if (q.clip === 'loop_in' || q.clip === 'loop') {   // loop_in runs into the loop until cardquakeloopoff
+        q.t = q.clip === 'loop' ? q.t % a.duration : q.t - a.duration;
+        q.clip = 'loop';
+        a = this.quakeClips.loop;
+        if (!a) return;
+      } else {
+        this.quakeState = null;
+        this.setQuakeOffset(0, 0);
+        return;
+      }
+    }
+    const at = attr => {
+      const v = a.curves.find(c => c.attr === attr)?.values;
+      if (!v?.length) return 0;
+      const f = Math.min(v.length - 1, q.t * a.fps), i = Math.floor(f), j = Math.min(v.length - 1, i + 1);
+      return v[i] + (v[j] - v[i]) * (f - i);
+    };
+    const p = at('QuakeParam'), sub = at('QuakeParamSub');
+    const [x, y] = q.dir === 'v' ? [sub, p] : [p, sub];
+    this.setQuakeOffset(x * QUAKE.magH * q.k, y * QUAKE.magV * q.k);
+  }
+
+  // anchoredPosition offset of the card view (y up)
+  setQuakeOffset(dx, dy) {
+    this.quakeOffset = [dx, dy];
+    for (const layer of [this.bgLayer, this.cardLayer, this.effectLayer]) layer.position.set(W / 2 + dx, H / 2 - dy);
+  }
+
+  stopQuake() {
+    this.quakeState = null;
+    this.setQuakeOffset(0, 0);
   }
 
   // ---- background ----------------------------------------------------------
@@ -222,7 +309,7 @@ export class Stage {
     this.frame = frame;
     for (const [layer, z] of [[this.bgLayer, frame.bg], [this.effectLayer, frame.bg], [this.cardLayer, frame.card]]) {
       layer.pivot.set(W / 2, H / 2);
-      layer.position.set(W / 2, H / 2);
+      layer.position.set(W / 2 + this.quakeOffset[0], H / 2 - this.quakeOffset[1]);
       layer.scale.set(z);
     }
     for (const c of this.cast) this.place(c.model, c.id, c.slot, this.cast.length);

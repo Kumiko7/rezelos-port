@@ -11,9 +11,14 @@ and every shader quad's material (keywords, floats, colours, textures).
   bgfx/index.json  [bg names]
   bgfx/tex/<texture>.png
 
-Screen effects (adv_ef_*.prefab, e.g. the black fog over a dying Subaru) are
-dumped the same way when named, with their Animator states (clips that set the
-particle systems to constant values) as {states: {clip: [{system, field, value}]}}.
+Screen effects (adv_ef_*.prefab, e.g. the black fog over a dying Subaru, and the
+playfx one-shots: flash02, zangeki01/02, protect01...) are dumped the same way
+when named, with their Animator states (clips that set the particle systems to
+constant values) as {states: {clip: [{system, field, value}]}}. Their materials
+and textures live in shared bundles (ef_adv_01.png...): they are resolved through
+the prefab bundle's dependencies. Per system also: `group`, the order of the
+nearest SortingGroup above it (1001 in front of the card, 2 behind), and for mesh
+particles (renderMode 4) the mesh's name.
 
 usage: extract_bg_fx.py <assets_dir> <out_dir> [bg / effect names...]
 """
@@ -25,10 +30,12 @@ MODULES = ('ShapeModule', 'EmissionModule', 'SizeModule', 'RotationModule', 'Col
 
 
 def clean(v):
-    """Typetree values as plain JSON: curves as [[time, value, inSlope, outSlope]...], no PPtrs."""
+    """Typetree values as plain JSON: curves as [[time, value, inSlope, outSlope]...] (an infinite slope, Unity's
+    stepped key, as null), no PPtrs."""
     if isinstance(v, dict):
         if 'm_Curve' in v:
-            return [[k['time'], k['value'], k['inSlope'], k['outSlope']] for k in v['m_Curve']]
+            slope = lambda x: round(x, 5) if math.isfinite(x) else None
+            return [[k['time'], k['value'], slope(k['inSlope']), slope(k['outSlope'])] for k in v['m_Curve']]
         if set(v) >= {'m_FileID', 'm_PathID'}:
             return None
         return {k: clean(x) for k, x in v.items()}
@@ -121,6 +128,69 @@ def animator_states(env, objs, systems, paths):
     return states
 
 
+class Resolver:
+    """PPtrs of a prefab bundle, local or in a dependency bundle (fx_inventory.Bundles)."""
+
+    def __init__(self, assets, name, objs):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from fx_inventory import Bundles                # it imports this module: import here
+        self.objs = objs
+        self.B = Bundles(assets)
+        self.B.load(name)
+
+    def __call__(self, obj, ptr):
+        if not ptr or not ptr.get('m_PathID'):
+            return None
+        if ptr['m_FileID'] == 0:
+            return self.objs.get(ptr['m_PathID'])
+        return self.B.resolve(obj.assets_file, ptr)
+
+
+def save_mesh(obj, path):
+    """A particle mesh as {v: [x, y, z, ...], uv: [u, v, ...], i: [triangle indices]} (from UnityPy's OBJ export;
+    the export mirrors x, which is undone here so that v is in Unity's space)."""
+    if os.path.exists(path):
+        return
+    vs, vts, idx, verts, uvs = [], [], [], [], []
+    seen = {}
+    for line in obj.read().export().splitlines():
+        a = line.split()
+        if not a:
+            continue
+        if a[0] == 'v':
+            vs.append([-float(a[1]), float(a[2]), float(a[3])])
+        elif a[0] == 'vt':
+            vts.append([float(a[1]), float(a[2])])
+        elif a[0] == 'f':
+            face = []
+            for corner in a[1:]:
+                k = corner.split('/')
+                key = (int(k[0]), int(k[1]) if len(k) > 1 and k[1] else int(k[0]))
+                if key not in seen:
+                    seen[key] = len(verts)
+                    verts.append(vs[key[0] - 1])
+                    uvs.append(vts[key[1] - 1] if vts else [0, 0])
+                face.append(seen[key])
+            for j in range(1, len(face) - 1):
+                idx += [face[0], face[j + 1], face[j]]       # mirrored x: restore the winding
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump({'v': [round(c, 5) for v in verts for c in v], 'uv': [round(c, 5) for t in uvs for c in t], 'i': idx},
+              open(path, 'w'))
+
+
+def sorting_group(objs, tf_id):
+    """The order of the nearest SortingGroup on a Transform's GameObject or above it (None without one)."""
+    while tf_id:
+        t = objs[tf_id].read_typetree()
+        go = objs[t['m_GameObject']['m_PathID']].read_typetree()
+        for c in go['m_Component']:
+            o = objs.get(c['component']['m_PathID'])
+            if o is not None and o.type.name == 'SortingGroup':
+                return o.read_typetree().get('m_SortingOrder', 0)
+        tf_id = t['m_Father']['m_PathID']
+    return None
+
+
 def main():
     assets, out = sys.argv[1], sys.argv[2]
     if not sys.argv[3:]:                               # a full run starts clean
@@ -135,6 +205,7 @@ def main():
         # an effect prefab keeps its textures in a companion bundle (adv_ef_black_fog.psd)
         env = UnityPy.load(*[f for f in (path, os.path.join(assets, bg + '.psd')) if os.path.exists(f)])
         objs = {o.path_id: o for o in env.objects}
+        resolve = Resolver(assets, bg + '.prefab', objs)
         root_scale = (1.0, 4 / 3, 1.0)
         systems, paths = [], {}
         for o in env.objects:
@@ -152,14 +223,24 @@ def main():
                 r = {'renderMode': rt['m_RenderMode'], 'sortingOrder': rt.get('m_SortingOrder', 0),
                      'sortingFudge': rt.get('m_SortingFudge', 0), 'maxParticleSize': rt.get('m_MaxParticleSize', 0.5),
                      'lengthScale': rt.get('m_LengthScale', 2), 'velocityScale': rt.get('m_VelocityScale', 0)}
-                mat = objs.get(rt['m_Materials'][0]['m_PathID']) if rt['m_Materials'] else None
+                r['alignment'] = rt.get('m_RenderAlignment', 0)   # 0 view, 1 world, 2 local, 3 facing, 4 velocity
+                r['pivot'] = rt.get('m_Pivot')
+                if rt['m_RenderMode'] == 4 and rt.get('m_Mesh'):
+                    mesh = resolve(rend, rt['m_Mesh'])
+                    if mesh:
+                        r['mesh'] = mesh.peek_name()
+                        save_mesh(mesh, os.path.join(out, 'mesh', r['mesh'] + '.json'))
+                mat = resolve(rend, rt['m_Materials'][0]) if rt['m_Materials'] else None
                 if mat:
                     md = mat.read_typetree()
                     r['material'] = md['m_Name']
-                    sh = objs.get(md['m_Shader']['m_PathID'])
-                    r['shader'] = sh.read().m_ParsedForm.m_Name if sh else None
+                    sh = resolve(mat, md['m_Shader'])
+                    try:
+                        r['shader'] = sh.read().m_ParsedForm.m_Name if sh else None
+                    except Exception:
+                        r['shader'] = sh.peek_name()
                     for name, env_ in md['m_SavedProperties']['m_TexEnvs']:
-                        t = objs.get(env_['m_Texture']['m_PathID'])
+                        t = resolve(mat, env_['m_Texture'])
                         if name == '_MainTex' and t:
                             tex = t.read()
                             tex.image.save(os.path.join(out, 'tex', tex.m_Name + '.png'))
@@ -172,7 +253,7 @@ def main():
                  'length': ps['lengthInSec'], 'looping': ps['looping'], 'prewarm': ps['prewarm'],
                  'playOnAwake': ps['playOnAwake'], 'simulationSpeed': ps['simulationSpeed'], 'scalingMode': ps['scalingMode'],
                  'startDelay': clean(ps['startDelay']), 'randomSeed': ps['randomSeed'], 'autoRandomSeed': ps['autoRandomSeed'],
-                 'main': clean(ps['InitialModule']), 'renderer': clean(r)}
+                 'main': clean(ps['InitialModule']), 'renderer': clean(r), 'group': sorting_group(objs, tf.path_id)}
             for m in MODULES:
                 if ps[m].get('enabled'):
                     s[m[0].lower() + m[1:-6]] = clean(ps[m])

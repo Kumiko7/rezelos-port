@@ -152,6 +152,8 @@ export class Player extends EventTarget {
     this.stage.playVoice(null);
     this.stage.stopMovie();
     this.stage.setEffect(null);
+    this.stage.clearFx();
+    this.stage.stopQuake();
     this.stage.stopSe();
     this.cmds.coverAll(false);
     this.cmds.reset();
@@ -217,6 +219,8 @@ export class Player extends EventTarget {
     // the line's setup and before the card. The card view (background + character) only changes with the card, so a wipe-out in
     // this slot covers the previous picture, and the background is set under it.
     this.cmds.reset();
+    // the black fog lasts while every line repeats playfxstate: the first line without it clears it (probe_fog, probe_keep)
+    if (!hasCommand(line, 'playfxstate')) st.setEffect(null);
     await this.cmds.run(line, 0, token);
     if (token !== this.token) return null;
     this.heldPanel?.show(false);                  // the previous line's bubble stayed up while the picture wiped out
@@ -224,7 +228,6 @@ export class Player extends EventTarget {
     if (line.bg_picture) await st.setBackground(line.bg_picture);
     if (line.se) st.playSe(line.se);
     if (line.bg_music) st.playBgm(line.bg_music);
-    st.setEffect(line._src?.effect || null);         // a screen effect seen in the recording (detect_bg.py)
     if (line.video) return this.showMovie(line, token);
 
     const chars = line.character.split('\n').map(s => s.trim()).filter(Boolean);
@@ -305,7 +308,6 @@ export class Player extends EventTarget {
     const lineStart = performance.now();
     // the moment the recordings date a line by (its bubble appears and typing starts)
     this.dispatchEvent(new CustomEvent('textStart', { detail: { line, t: lineStart } }));
-    const slot2 = this.cmds.run(line, 2, token);  // command[2]: runs while the text types, before the wait for the player (setjunction)
     if (this.textOption === 2 && !fullVoice) body.text.reveal(Infinity);
     else {
       body.text.reveal(0);
@@ -321,7 +323,8 @@ export class Player extends EventTarget {
       this.wake = null;
       body.text.reveal(Infinity);
     }
-    await slot2;
+    // command[2]: once the text has typed (or was tapped through), before the wait for the player (commands.js)
+    await this.cmds.run(line, 2, token);
     if (token !== this.token) return null;
     arrow?.show(true);
 
@@ -340,6 +343,9 @@ export class Player extends EventTarget {
       if (fullVoice) {
         if (this.auto) await voiceDone;
         waitMs = this.auto ? this.B.auto.wait_talking_margin * 1000 / this.timeScale : null;
+      } else if (hasCommand(line, 'wait', 2) && !this.speed) {
+        // a slot-2 wait replaces the auto margin: the library's wait lines advance 0.05 s after it (0.101 x chars + N + 0.05 s)
+        waitMs = 50 / this.timeScale;
       } else {
         const base = len * 0.1 / (this.textOption === 0 ? T.text_speed_middle : 1);
         const total = (base > 0 ? base + this.B.auto.wait_talking_margin : 2 * this.B.auto.wait_talking_margin) * 1000;

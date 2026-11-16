@@ -13,13 +13,14 @@ import * as PIXI from 'pixi.js';
 
 const rand = (a, b) => a + Math.random() * (b - a);
 
-// AnimationCurve: Hermite between keys [time, value, inSlope, outSlope]
-function evalCurve(keys, t) {
+// AnimationCurve: Hermite between keys [time, value, inSlope, outSlope]; a null (infinite) slope is a step
+export function evalCurve(keys, t) {
   if (!keys?.length) return 0;
   if (t <= keys[0][0]) return keys[0][1];
   for (let i = 0; i < keys.length - 1; i++) {
     const [t0, v0, , o0] = keys[i], [t1, v1, i1] = keys[i + 1];
     if (t > t1) continue;
+    if (o0 == null || i1 == null) return t < t1 ? v0 : v1;
     const dt = t1 - t0, s = (t - t0) / dt, s2 = s * s, s3 = s2 * s;
     return (2 * s3 - 3 * s2 + 1) * v0 + (s3 - 2 * s2 + s) * o0 * dt + (-2 * s3 + 3 * s2) * v1 + (s3 - s2) * i1 * dt;
   }
@@ -28,7 +29,7 @@ function evalCurve(keys, t) {
 
 // MinMaxCurve: 0 constant, 1 curve, 2 random between curves, 3 random between constants.
 // `r` is the particle's random number for this property, `t` its normalised age.
-function minMax(c, t = 0, r = Math.random()) {
+export function minMax(c, t = 0, r = Math.random()) {
   if (!c) return 0;
   switch (c.minMaxState || 0) {
     case 1: return evalCurve(c.maxCurve, t) * c.scalar;
@@ -61,7 +62,7 @@ function evalGradient(g, t) {
 }
 
 // MinMaxGradient: 0 colour, 1 gradient, 2 random between colours, 3 random between gradients, 4 random colour from gradient
-function minMaxColor(c, t, r) {
+export function minMaxColor(c, t, r) {
   const rgba = o => [o.r || 0, o.g || 0, o.b || 0, o.a || 0];
   switch (c?.minMaxState || 0) {
     case 1: return evalGradient(c.maxGradient, t);

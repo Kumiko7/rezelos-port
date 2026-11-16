@@ -277,6 +277,11 @@ D1 first (it changes line sets). D2, D3 next (text feeds nothing downstream visu
 |ID|Package|Steps|Done when|Size|
 |-|-|-|-|-|
 |V1|Commands and effects in the player|Implement every command per the spec; effects via the existing particle simulator (`bgfx.js`); PPS profiles as filters; wipes; quakes; lens flare|Calibration captures (S5) match within tolerance per effect; without S5, matches the recordings on the lines D4 found|L|
+
+V1 status (2026-11-16, `docs/notes/v1-effects.md`):
+- **Done:** every command in the published data plays: quake, the nine playfx prefabs (checked frame by frame against the client library), the fog by `playfxstate`, and `wait`. Slot 2 now starts when the typing ends, as the client does.
+- **Open:** explosion01's smoke order; prefab wipe shapes; PPS profiles (none in the data); `playfx` offsets.
+- **Data follow-up:** the waits before slot-2 effects.
 |V2|Calibrate against the client|Replace fitted placement, viewport, card curves with values from S2 / S4; fix what the stage-1 diff lists|Stage-1 diff under tolerance on the 3 sections|M|
 |V3|Continuity|Previous motion's loop carrying across lines, idle, blink, lip-sync, per S1/S4|Motion strips on the golden set match|M|
 |V4|Fog and dark scenes|Re-examine fog with the PPS profile and decompiled `playfxstate` in hand|Fog lines' residual in line with other lines|S|
