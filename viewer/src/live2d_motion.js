@@ -1,12 +1,25 @@
 // Layered Live2D animation matching the game's Unity setup:
-//   act layer   - the scenario's motion (AC_<id>_act_*) played once, then its _w loop
-//                 (the game appends "_w"; the recordings show the _w pose a second in)
+//   act layer   - the scenario's motion (AC_<id>_act_*) played once, then its _w loop. The client's AnimatorController
+//                 (ac_<id>.prefab, AC_<id>_ver2; V3, 2026-11-16): layer 0 'motion' starts in act_normal_w; every act is
+//                 entered from Any State with a 0.25 s fixed crossfade; an act leaves at exit time 0.9 with a 0.1 s blend
+//                 for the state the controller names (usually act_<x>_w; act_unazuku -> act_normal_w: motion_graph.json).
+//                 A model shown again starts over in act_normal_w (Animator: keep state on disable is off).
 //   talk layer  - face_talk_* while the character speaks (LipMotion)
 //   lip sync    - voice RMS, multiplied onto ParamMouthOpenY (CubismMouthController, Multiply)
 //   eye blink   - CubismAutoEyeBlinkInput (mean 2.5s, deviation 2.0s, timescale 10), Multiply
 // pixi-live2d-display is used only to render; its own motion/breath are bypassed.
 
 const motionCache = new Map();
+const ACT_FADE = 0.25, ACT_EXIT = 0.9, LOOP_FADE = 0.1;   // AC_<id>_ver2: Any State -> act, act -> act_w (fixed durations)
+// per model: the controller's layer-0 graph (default state, each state's exit: [destination, exit time, blend])
+let GRAPH = null;
+const loadGraph = () => (GRAPH ??= fetch('/live2d/motion_graph.json').then(r => r.json()).catch(() => ({})));
+// the state after motion `name` of model `id`: [state, exit time, blend], or null for a loop
+export async function nextState(id, name) {
+  const g = (await loadGraph())[id];
+  const state = name.replace(new RegExp(`^AC_${id}_`, 'i'), '').toLowerCase();
+  return g?.next?.[state] ?? (state.endsWith('_w') ? null : [state + '_w', ACT_EXIT, LOOP_FADE]);
+}
 
 // null: no such motion (a 404, or the dev server's index.html for a missing file);
 // undefined: the request failed (a busy server during a long detection run)
@@ -151,7 +164,8 @@ export class Animator {
     this.model = model;
     this.id = id;
     this.core = model.internalModel.coreModel;
-    this.act = null; this.actT = 0;
+    this.act = null; this.actT = 0; this.fade = null; this.seq = 0;
+    this.instant = false;            // detection renders: no transitions (the act, then its loop at the act's end)
     this.talk = null; this.talkT = 0; this.talkUntil = 0;
     this.lip = new LipSync();
     this.blink = new EyeBlink();
@@ -170,9 +184,27 @@ export class Animator {
     this.last = performance.now();
   }
 
-  async play(name) {
-    const [m, w] = await Promise.all([this.motion(name), name.endsWith('_w') ? null : this.motion(name + '_w')]);
-    if (m) { this.act = m; this.actNext = w; this.actT = 0; }
+  // fade: seconds of crossfade from the current pose (the controller's Any State transitions: 0.25 s); 0 sets it at once
+  async play(name, fade = ACT_FADE) {
+    const seq = ++this.seq;
+    // the state the controller goes to after this one (tools/extract_motion_graph.py); without a graph entry, <name>_w
+    const exit = await nextState(this.id, name);
+    const [m, w, idle] = await Promise.all([this.motion(name), exit ? this.motion(`AC_${this.id}_${exit[0]}`) : null,
+      this.act ? null : this.motion(`AC_${this.id}_act_normal_w`)]);
+    if (!m || seq !== this.seq) return;                // a later play / idle (or a direct set: seq++) wins
+    if (!this.act && idle) { this.act = idle; this.actT = 0; }     // a card that just came on: from its default state
+    this.fade = this.act && fade > 0 ? { m: this.act, t: this.actT, el: 0, dur: fade } : null;
+    this.act = m; this.actNext = w; this.actT = 0;
+    this.actExit = exit ? exit[1] : ACT_EXIT; this.actBlend = exit ? exit[2] : LOOP_FADE;
+  }
+
+  // the controller's default state: the idle loop (act_normal_w), set without a fade
+  async idle() {
+    const seq = ++this.seq;
+    this.act = null; this.actNext = null; this.fade = null;      // what it played when last shown is gone
+    const m = await this.motion(`AC_${this.id}_act_normal_w`);
+    if (m && seq === this.seq) { this.act = m; this.actNext = null; this.actT = 0; this.fade = null; }
+    return !!m;
   }
 
   motion(name) { return loadMotion(`/live2d/${this.id}/motions/${name}.motion3.json`); }
@@ -208,12 +240,26 @@ export class Animator {
     };
     if (this.act) {
       this.actT += dt;
-      if (this.actNext && this.actT >= this.act.duration) {      // gesture done: on to its loop
-        this.actT -= this.act.duration;
+      const exit = this.instant ? 1 : (this.actExit ?? ACT_EXIT);
+      if (this.actNext && this.actT >= this.act.duration * exit) {      // gesture (nearly) done: on to the next state
+        this.fade = this.instant ? null : { m: this.act, t: this.actT, el: 0, dur: this.actBlend ?? LOOP_FADE };
+        this.actT -= this.act.duration * exit;
         this.act = this.actNext;
         this.actNext = null;
       }
-      apply(this.act.sample(this.actT));
+      if (this.fade) {
+        // a transition: both states advance; the pose is the old one's, moved towards the new one's by the elapsed share
+        const f = this.fade;
+        f.t += dt; f.el += dt;
+        apply(f.m.sample(f.t));
+        const pv = this.P.values.slice(), po = this.parts.opacities.slice();
+        this.P.values.set(this.P.defaultValues);
+        apply(this.act.sample(this.actT));
+        const w = Math.min(1, f.el / f.dur);
+        for (let i = 0; i < pv.length; i++) this.P.values[i] = pv[i] + (this.P.values[i] - pv[i]) * w;
+        for (let i = 0; i < po.length; i++) this.parts.opacities[i] = po[i] + (this.parts.opacities[i] - po[i]) * w;
+        if (w >= 1) this.fade = null;
+      } else apply(this.act.sample(this.actT));
     }
     if (this.talk) {
       this.talkT += dt;

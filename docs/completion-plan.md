@@ -25,7 +25,8 @@ Per package: what happened and where the plan has not held. Notes in `docs/notes
 |V1 commands in the player|done (2026-11-16)|follow-ups: client wipes (`wipe_side_l`), slot-2 waits on 18 lines, explosion01 order (`docs/notes/v1-followups.md`)|
 |V4 fog|mostly done|controller mapping read; viewer fog has the client's shape, builds about 0.1-0.2 lighter in the first seconds|
 |V2|done (timing)|Line-to-line timing against real-client captures of cal_cards / cal_text / cal_flow at ×1: 17/18, 10/15 and 9/14 intervals within 0.1 s; slot-2 advance rule, cut-in hold, background dissolve; docs/notes/v2-client-calibration.md. Placement / viewport not redone here|
-|D6 motions, D7 audio, D9 gaps, V3|not started||
+|V3|done (layer 0)|Motion graph from each model's AnimatorController (default idle loop, 0.25 s act crossfade, exits at 0.9 to the named state); checked on real-client captures cal_motions / cal_cont and two recorded sections; docs/notes/v3-motion-continuity.md. Face/talk layers and blinks not modelled|
+|D6 motions, D7 audio, D9 gaps|not started||
 
 Where the plan should be rethought (reported to the user 2026-11-15):
 

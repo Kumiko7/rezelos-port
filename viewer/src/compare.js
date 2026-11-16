@@ -14,6 +14,9 @@ const $ = s => document.querySelector(s);
 const REGIONS = {
   scene: [0.0, 0.36, 1.0, 0.86],     // background + character
   bubble: [0.0, 0.07, 1.0, 0.34],    // speech bubble
+  // the centre card alone (V3: pose, expression, blink and mouth; the scene region is mostly background)
+  card: [0.3, 0.32, 0.8, 0.88],
+  face: [0.38, 0.33, 0.72, 0.62],
 };
 // Framing of the recordings' scene (background + character; the UI keeps its place). Some straightbet
 // videos show the scene 1/0.9 larger about the panel centre than the viewer and the くりあ set
@@ -297,6 +300,14 @@ export class Compare {
       }
       const mine = grayRegion(cv, cv.width, cv.height, FIT_VIEWER);
       f.fit = Object.fromEntries(FIT_ZOOMS.map(z => [+z.toFixed(3), +corr(mine, grayRegion(frame, PANEL.w, PANEL.h, zoomed(FIT_VIEWER, z))).toFixed(2)]));
+      // &keep=1: the card region of both, small, as data URLs (V3: looking at poses side by side)
+      if (QUERY.get('keep')) f.img = [cv, frame].map((c, i) => {
+        const [x0, y0, x1, y1] = REGIONS.card, w = i ? PANEL.w : c.width, h = i ? PANEL.h : c.height;
+        const k = document.createElement('canvas');
+        k.width = 125; k.height = 140;
+        k.getContext('2d').drawImage(c, x0 * w, y0 * h, (x1 - x0) * w, (y1 - y0) * h, 0, 0, 125, 140);
+        return k.toDataURL('image/jpeg', 0.8);
+      });
       frames.push(f);
       if (!thumbs || at === AT) thumbs = [this.thumb(cv), this.thumb(frame)];
     }

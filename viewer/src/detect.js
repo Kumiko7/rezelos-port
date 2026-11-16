@@ -12,7 +12,7 @@
 // Results go to archive/detect/{placement,cards}.json (POST /__save, vite dev server).
 import * as PIXI from 'pixi.js';
 import { Stage, W, H, family, KR_FRAME } from './stage.js';
-import { loadMotion } from './live2d_motion.js';
+import { loadMotion, nextState } from './live2d_motion.js';
 
 export const PANEL = { x: 552, w: 814, h: 1080 };
 export const SW = 204, SH = 272;                       // compare size: the panel at 1/4
@@ -131,11 +131,13 @@ export async function run(app, status) {
     const a = stage.animator;
     if (a) {
       a.timeScale = 0;                 // dt = 0: the pose is the motion sampled at actT
+      a.instant = true; a.fade = null; a.seq++;      // no transitions; a pending play / idle does not land
       a.talk = null;
       a.blink.phase = -1; a.blink.wait = 1e9;
-      // a motion started on the line plays once, then its _w loop (Animator.play)
+      // a motion started on the line plays once, then the state the controller names (usually its _w loop; Animator.play)
       a.act = motion ? await loadMotion(motionUrl(id, motion)) : null;
-      a.actNext = motion && !motion.endsWith('_w') ? await loadMotion(motionUrl(id, motion + '_w')) : null;
+      const next = motion ? await nextState(id, motion) : null;
+      a.actNext = next ? await loadMotion(`/live2d/${id}/motions/AC_${id}_${next[0]}.motion3.json`) : null;
       if (strict && motion && !a.act) { console.warn('motion failed to load', motion); return null; }
       a.actT = mt;
       // the model only re-evaluates its pose on render when the ticker has given it time

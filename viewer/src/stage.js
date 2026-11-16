@@ -324,7 +324,10 @@ export class Stage {
     const models = await Promise.all(ids.map(id => this.model(id)));
     this.cardLayer.removeChildren();
     this.castKey = key;
+    const before = new Set((this.cast || []).map(c => c.id));
     this.cast = ids.map((id, slot) => ({ id, model: models[slot], slot })).filter(c => c.model);
+    // a card that comes on starts in the controller's default state, the idle loop; one that stays keeps its motion
+    for (const c of this.cast) if (!before.has(c.id)) c.model.animator?.idle();
     this.current = this.cast[0] || null;
     for (const c of this.cast) {
       if (c.slot >= 3) continue;                       // Pos4/Pos5: parked off screen

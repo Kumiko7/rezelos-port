@@ -14,6 +14,7 @@ uses (quake, profileset, other playfx, lensflare); they matter only if data gain
   text     narration/speech at fixed lengths (auto-mode timing), 1-3 rows, speaker names, system text
   flow     se, loop se + stopse, bgm change, stopbgm, wipes, setjunction, item cut-ins, movie, black bg
   extra    quake modes, profileset, lensflare, a few adv_ef_* prefabs
+  cont     motion continuity: an act's aftermath on lines without motion, lip on/off, long idle lines, acts cut short
 
 usage: make_calibration.py [set ...]      -> archive/calibration/cal_<set>.json
 """
@@ -23,7 +24,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 OUT = os.path.join(ROOT, 'archive', 'calibration')
 AB = os.path.join(ROOT, 'archive', 'files', 'AssetBundle', 'ab_list.txt')
 BG, BG2, BGM, BGM2 = 'adv_bg012a_street', 'adv_bg003a_castletown', 'bgm_adv_every01_cd2_04', 'bgm_adv_fuon01_cd2_03'
-SETS = ['cards', 'motions', 'text', 'flow', 'extra']
+SETS = ['cards', 'motions', 'text', 'flow', 'extra', 'cont']
 NAMES = {'subaru01': 'スバル', 'emilia01': 'エミリア', 'ram01': 'ラム', 'felt01': 'フェルト'}
 FILL = 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん'
 
@@ -158,6 +159,22 @@ def make(name, names):
         lines += [L(f'X playfx {f}', command=['', f'playfx,{f}', '']) for f in fx[:6]]
         lines.append(L('X 終わり'))
         return lines
+    if name == 'cont':
+        # motion continuity (V3): what an act leaves behind on the next lines (no motion, lip on/off), idle and blink over
+        # long lines, an act cut short by the next line, a new act interrupting, the lip moving between two cards
+        return [
+            L(sized('K01 act_egao lip', 30, 2), [S], [ac(S, 'act_egao')], [1], 'スバル'),
+            L(sized('K02 none lip', 24, 2), [S], [''], [1], 'スバル'),
+            L(sized('K03 none nolip', 48, 3), [S], [''], [0], 'スバル'),
+            L(sized('K04 act_bikkuri nolip', 16), [S], [ac(S, 'act_bikkuri')], [0], 'スバル'),
+            L(sized('K05 ikaru', 10), [S], [ac(S, 'act_ikaru')], [1], 'スバル'),
+            L(sized('K06 act_unazuku lip', 20), [S], [ac(S, 'act_unazuku')], [1], 'スバル'),
+            L(sized('K07 narration card', 24, 2), [S]),
+            L(sized('K08 none lip long', 48, 3), [S], [''], [1], 'スバル'),
+            L(sized('K09 two oioi', 24, 2), [S, E], [ac(S, 'act_oioi'), ''], [1, 0], 'スバル'),
+            L(sized('K10 two lip E', 24, 2), [S, E], ['', ''], [0, 1], 'エミリア'),
+            L('K11 終わり'),
+        ]
     raise SystemExit(f'unknown set {name}')
 
 
