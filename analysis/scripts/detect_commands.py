@@ -452,8 +452,15 @@ def build_overlay(lines, jn, wp):
                   prefab_note='not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab',
                   sightings=[dict(video=s['video'], tB=s['tB'], run=s['run'], kind=s.get('kind'), bubble_held=s.get('bubble_held'), out_len=s.get('out_len'), in_len=s.get('in_len'),
                                   start_vs_wait=s.get('start_vs_wait'), type=(s.get('wipe') or {}).get('type')) for s in mids])
+        # the recordings' sweep (black in from the right, out to the right) is the client's built-in wipe_side_l (client probe
+        # probe_wipe W7, 2026-11-16); a bare wipeout draws nothing in the client. Other looks keep the bare command.
+        prefab = 'wipe_side_l' if types and types.most_common(1)[0][0] == 'sweep' else ''
+        if prefab:
+            ev['prefab'] = prefab
+            ev['prefab_note'] = 'wipe_side_l: the sweep matches the client built-in transition (probe_wipe W7, docs/findings.md, Wipes)'
         for slot, name in ((0, 'wipeout'), (1, 'wipein')):
-            e['commands'].append(dict(slot=slot, command=name, **{'class': 'wipe_mid'}, evidence=ev, confidence=conf, apply=bool(ok)))
+            e['commands'].append(dict(slot=slot, command=f'{name},{prefab}' if prefab else name, **{'class': 'wipe_mid'}, evidence=ev,
+                                      confidence=conf, apply=bool(ok)))
     return dict(meta=dict(script='analysis/scripts/detect_commands.py', params=dict(BANNER_FRAMES=BANNER_FRAMES, BANNER_CORR=BANNER_CORR,
                                                                                    WIPE_MIN=WIPE_MIN), key='_src.video|_src.t of the line the command belongs to'),
                 lines=out)
@@ -485,7 +492,7 @@ def report(raw, overlay):
     print('  mid black runs >= 0.7 s by what they are', dict(kd))
     for f in ('k', 'sb'):
         print('  runs', f, list(zip(W['run_hist'][f]['edges'], W['run_hist'][f]['counts'])))
-    print('== overlay', {c: sum(1 for e in overlay['lines'].values() for x in e['commands'] if x['command'] == c and x['apply']) for c in ('setjunction', 'wipeout', 'wipein')},
+    print('== overlay', {c: sum(1 for e in overlay['lines'].values() for x in e['commands'] if x['command'] == c and x['apply']) for c in ('setjunction', 'wipeout', 'wipein', 'wipeout,wipe_side_l', 'wipein,wipe_side_l')},
           'applied; total entries', sum(len(e['commands']) for e in overlay['lines'].values()))
 
 

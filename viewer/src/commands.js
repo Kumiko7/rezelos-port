@@ -30,12 +30,13 @@ export function hasCommand(line, name, slot = null) {
 const FADE_COLORS = { fade_color_black: 0x000000, fade_color_white: 0xffffff, fade_color_red: 0xea1919,
                       fade_color_blue: 0x1c86f3, fade_color_yellow: 0xf7d415 };
 
-// Fitted, not read from the client (the unit of args[3] is unknown): the wipe-out takes 0.51 s (x1 recordings 02 and 01:
-// 0.57, 0.53, 0.53, 0.57 s of ramp, mean of the first three on 02 = 0.54) and the wipe-in 0.51 s; straightbet's x5
-// recordings show 0.57 s for both, so the clock is not scaled by the speed mode. See docs/notes/d4-junction-wipes.md.
-export const WIPE_SECONDS = 0.55;
-// the edge of the wipe is soft: the streaks of the recordings spread over about this share of the width
-const EDGE = 0.18;
+// The client's built-in side wipes (tools/extract_wipes.py -> public/ui/wipes.json): WipeAPI draws Resources/Prefabs/Transition/<name>, a
+// full-screen image of the fade colour cut by a rule texture, cover(x) = clamp((rule(x) - 1 + p * (1 + 1/scale)) * scale, 0, 1). p runs
+// 0 -> 1 over 0.65 s on wipeout and back on wipein (the curve is the client capture probe_wipe's). The recordings' mid-scene sweeps (in from
+// the right, back out from the left, about 0.55 s of ramp) are this wipe_side_l. docs/client-spec.md, wipeout.
+let WIPES = null;
+const loadWipes = () => (WIPES ??= fetch('/ui/wipes.json').then(r => r.json()).catch(() => ({})));
+const STRIPS = 135;                                   // columns drawn per frame (8 px at 1080)
 
 // Item cut-in: playfx,adv_cutin_item<NNN> (docs/notes/d4-effects.md). The picture is the item's own PNG on the prefab's Quad; the prefab's
 // ADV_cutin_in clip slides it in from x = -4 units to 0 in 0.5 s (cubic coefficients extracted by tools/extract_cutin.py, public/cutin/).
@@ -46,8 +47,8 @@ const EDGE = 0.18;
 const CUTIN_PX = 450 * REC, CUTIN_UNIT = 225 * REC;
 
 // playfxstate,<fx>,<n>: CommandUtil.PlayAnimFXState fires the Animator trigger named "<n>" (Int32.Parse, numeric only). The black fog's
-// controller has the states ADV_ef_black_fog_a, _b, _c; trigger n is taken to lead to the n-th (a for 0: the recordings' fog matches the a
-// clip). Inferred, not read from the controller's transitions.
+// controller (adv_ef_black_fog.prefab) has Any State transitions on triggers "0" -> ADV_ef_black_fog_a (0.25 s blend), "1" -> _b
+// (0.019 s), "2" -> _c (0.005 s); the default state is _a.
 const fxState = n => String.fromCharCode(97 + Math.max(0, Math.min(25, n | 0)));
 
 function cubicAt(keys, t) {
@@ -152,44 +153,52 @@ export class CommandRunner {
     };
   }
 
-  // wipeout,<prefab>,<texture>,<n> / wipein: empty arguments fall back to what the previous wipe set; "off" clears.
-  // The prefab (wipe_adv_effect, adv_ef_flower_wipe, adv_ef_black_fade...) is not drawn: the recordings' wipes are not matched to
-  // a prefab, so every wipe is the fitted sweep in the texture's colour; n is parsed and ignored.
+  // wipeout,<prefab>,<texture>,<n> / wipein: empty arguments fall back to what the previous wipe set; "off" clears. As in the client
+  // (CommandUtil.Wipe): a side wipe (wipe_side_l / _r) is drawn from its rule; wipe_adv_effect plays the bundle prefab named in the
+  // texture field through WipeMediator (adv_ef_flower_wipe; not drawn here, the data has none); any other or empty name draws nothing
+  // and the line goes on at once (bare `wipeout` shows nothing in the real client). n is parsed by the client and ignored here.
   async doWipe(out, args) {
     const a = args.map(x => x.trim());
     if (a[1] === 'off') { this.setCover(0); this.ensureLayer().visible = false; return; }
     if (a[1]) this.wipe.prefab = a[1];
     if (a[2]) this.wipe.texture = a[2];
-    const color = FADE_COLORS[(this.wipe.texture || 'fade_color_black').replace(/\.png$/, '')] ?? 0x000000;
-    this.color = color;
+    const wipes = await loadWipes();
+    const rule = wipes[this.wipe.prefab];
+    if (!rule) return;
+    this.rule = rule;
+    this.color = FADE_COLORS[(this.wipe.texture || 'fade_color_black').replace(/\.png$/, '')] ?? 0x000000;
     const layer = this.ensureLayer();
     layer.visible = true;
-    const ms = WIPE_SECONDS * 1000;
+    const P = wipes.p, dur = P[P.length - 1][0];
+    const pAt = s => {                                // the capture's p curve, linear between its frames
+      let i = 1;
+      while (i < P.length - 1 && P[i][0] < s) i++;
+      const [s0, p0] = P[i - 1], [s1, p1] = P[i];
+      return p0 + (p1 - p0) * Math.max(0, Math.min(1, (s - s0) / (s1 - s0)));
+    };
     await new Promise(resolve => {
       const t0 = performance.now();
       everyTick(() => {
-        const k = Math.min(1, (performance.now() - t0) / ms);
-        this.setCover(out ? k : 1 - k);
-        if (k >= 1) { resolve(); return false; }
+        const s = Math.min(dur, (performance.now() - t0) / 1000);
+        this.setCover(out ? pAt(s) : pAt(dur - s));
+        if (s >= dur) { resolve(); return false; }
       });
     });
-    if (!out) layer.visible = false;
+    if (!out) { this.setCover(0); layer.visible = false; }
   }
 
-  // cover: 0..1. The colour holds [e + soft, W] and a soft ramp [e, e + soft], with e = W - cover * (W + soft): as the cover grows the
-  // edge sweeps from the right edge to the left (wipe-out), as it falls it sweeps back from the left (wipe-in), as in the recordings.
-  setCover(cover) {
+  // p: the wipe's progress 0..1 (1 = covered). Columns of the rule are drawn with their cover as alpha.
+  setCover(p) {
     const g = this.cover;
     g.clear();
-    if (cover <= 0) return;
+    if (p <= 0) return;
     const color = this.color ?? 0;
-    if (cover >= 1) { g.beginFill(color).drawRect(0, 0, W, H).endFill(); return; }
-    const soft = EDGE * W, e = W - cover * (W + soft), steps = 12;
-    if (e + soft < W) g.beginFill(color).drawRect(Math.max(0, e + soft), 0, W - Math.max(0, e + soft), H).endFill();
-    for (let i = 0; i < steps; i++) {
-      const x0 = e + soft * (i / steps), w = soft / steps + 1;
-      if (x0 + w <= 0 || x0 >= W) continue;
-      g.beginFill(color, (i + 1) / (steps + 1)).drawRect(x0, 0, w, H).endFill();
+    if (p >= 1 || !this.rule) { g.beginFill(color).drawRect(0, 0, W, H).endFill(); return; }
+    const { rule, scale } = this.rule, n = rule.length, w = W / STRIPS;
+    for (let i = 0; i < STRIPS; i++) {
+      const r = rule[Math.min(n - 1, Math.floor((i + 0.5) / STRIPS * n))];
+      const c = Math.max(0, Math.min(1, (r - 1 + p * (1 + 1 / scale)) * scale));
+      if (c > 0.003) g.beginFill(color, c).drawRect(i * w, 0, w + 0.5, H).endFill();
     }
   }
 

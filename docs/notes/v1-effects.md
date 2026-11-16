@@ -142,8 +142,9 @@ The comparison samples each line once, so it hardly sees short effects. The fram
 ## The black fog
 
 `playfxstate,adv_ef_black_fog,<n>` fires the Animator trigger `"<n>"` (`PlayAnimFXState`). The viewer takes trigger n
-to the n-th state: 0 → `ADV_ef_black_fog_a`, the state whose fog matches the recordings. This mapping is inferred; the
-controller's transitions were not read.
+to the n-th state: 0 → `ADV_ef_black_fog_a`, the state whose fog matches the recordings. The controller confirms it
+(read 2026-11-16): Any State transitions on triggers "0" → `_a` (0.25 s), "1" → `_b` (0.019 s), "2" → `_c` (0.005 s);
+default state `_a`.
 
 A line without `playfxstate` clears the fog at the line change (`probe_fog`, `probe_keep`).
 

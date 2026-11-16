@@ -16,6 +16,7 @@
                                      every edit class has a measured precision of 95% or more (apply: true); the old text,
                                      the edit classes and the evidence level go to _src.text_fix. Lines whose text is not the
                                      one the overlay was made against are left alone (stale)
+  archive/detect/slot2_waits.json (slot2_waits.py) -> wait,<before> / wait,<after> around command[2] (after commands.json)
   archive/detect/commands.json   (detect_commands.py) -> command[slot] of the line (setjunction, wipeout, wipein) where the
                                      overlay says apply: true. Joined with <br> after what the slot already holds (stopbgm,
                                      stopse stay); each applied command goes to _src.commands (slot, command, class,
@@ -476,6 +477,31 @@ def apply_commands(lines, overlay, stats):
             stats[c['command']] += 1
 
 
+def apply_slot2_waits(lines, overlay, stats):
+    """archive/detect/slot2_waits.json (slot2_waits.py): a line whose slot-2 effects come later than the typing in the x1
+    recordings gets command[2] = wait,<before><br>...<br>wait,<after>. Keyed like commands.json; stale scenario ids are skipped."""
+    for x in lines:
+        src = x.get('_src') or {}
+        e = overlay.get(f"{src.get('video')}|{src.get('t')}")
+        if not e or 'before_ms' not in e:
+            continue
+        if e['scenario_id'] != x['scenario_id']:
+            stats['stale'] += 1
+            continue
+        toks = cell_tokens(x['command'][2])
+        if not toks:
+            continue
+        src.setdefault('data_command', list(x['command']))
+        add = [('before', f"wait,{e['before_ms']}")] + ([('after', f"wait,{e['after_ms']}")] if e['after_ms'] else [])
+        toks = [add[0][1]] + toks + ([add[1][1]] if len(add) > 1 else [])
+        x['command'][2] = '<br>'.join(toks)
+        for pos, cmd in add:
+            src.setdefault('commands', []).append({'slot': 2, 'command': cmd, 'class': 'wait_slot2', 'position': pos,
+                                                  'confidence': 'medium', 'evidence': {k: e[k] for k in ('sightings', 'after_note')},
+                                                  'source': 'archive/detect/slot2_waits.json'})
+            stats['wait_slot2'] += 1
+
+
 def main():
     global ANN, DETECT
     scenario, scratch = os.path.join(ARCHIVE, 'scenario'), False
@@ -501,6 +527,7 @@ def main():
     text_fix = (load('text_fix.json') or {}).get('lines', {})
     text_stats = collections.Counter()
     cmd_overlay = (load('commands.json') or {}).get('lines', {})
+    waits_overlay = (load('slot2_waits.json') or {}).get('lines', {})
     fog = (load('fog.json') or {}).get('lines', {})
     cmd_stats = collections.Counter()
     speaker_fam = speaker_families(cards)
@@ -655,6 +682,7 @@ def main():
         n_se = apply_sfx(lines, sfx)
         apply_text(lines, text_fix, text_stats)
         apply_commands(lines, cmd_overlay, cmd_stats)
+        apply_slot2_waits(lines, waits_overlay, cmd_stats)
         json.dump(lines, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
         for x in lines:
             x.pop('_src', None)

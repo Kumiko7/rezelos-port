@@ -22,7 +22,9 @@ Per package: what happened and where the plan has not held. Notes in `docs/notes
 |D3 choices, D8 rewards/faces|done for chapter 1|wiki points with signs confirmed by the arrow detector; faces by the client rule|
 |D4 commands|**every type has a detector; golden-set precision waits on F6**|Applied: setjunction 24, wipes 8, item cut-ins 56, flash02 51, other playfx 63 (zangeki01/02, protect01, iceshield01, smoke01, ...), black fog on 69 lines (playfxstate), quake,cardquake on 262 lines (2026-11-16, `detect_quake.py`). Looked for and not found in chapters 0-1: mid-line cardout, profileset (heartbeat pulse, sepia, negative; the subtle profiles are within 5%), lensflare (draws nothing in the client); wait (the client rule is known, the x1 residual tail is index gaps). Held: loop quakes, 8 flash02 at a line change, 1 vignette (`docs/notes/d4-quake-cardout-profile-wait.md`). Precision is recorded against the library and real-client negatives, not a golden set|
 |D5 characters, outfits|in progress|outfits per scene, empty screens (`d5-outfits.md`). 2026-11-15: the real client shows every `character` entry side by side, the recordings one card: `character` must become the shown card (4,277 ch001 lines list 2-3), with the viewer rendering the list as the client does (S4 `cards` calibration)|
-|D6 motions, D7 audio, D9 gaps, V1–V4|not started||
+|V1 commands in the player|done (2026-11-16)|follow-ups: client wipes (`wipe_side_l`), slot-2 waits on 18 lines, explosion01 order (`docs/notes/v1-followups.md`)|
+|V4 fog|mostly done|controller mapping read; viewer fog has the client's shape, builds about 0.1-0.2 lighter in the first seconds|
+|D6 motions, D7 audio, D9 gaps, V2, V3|not started||
 
 Where the plan should be rethought (reported to the user 2026-11-15):
 
