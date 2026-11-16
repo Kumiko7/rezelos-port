@@ -344,6 +344,21 @@ server's id even when it was not one of the tied outfits, which showed Subaru in
   - a second section after `AdventureFinish` blocks.
 - Line timing joins pieces split by text reflow. Every capture now gives exactly its expected line count (s1002_r1:
   155/155, was 181).
+- V2 (2026-11-16, docs/notes/v2-client-calibration.md):
+  - **Line dating.** Client lines are dated by their first ink, not by the end of the boundary, which on card or background
+    changes came up to 0.9 s early. A capture that starts inside a line or stalls (a movie that never loads waits on SKIP)
+    is aligned by duration. The cal_text "long speech lines" were a one-line misalignment.
+  - **Line to line**, from the last settled frame to the next first ink:
+    - no cards: 0.37 s;
+    - same cast: 0.50 s;
+    - any card or background change: 0.95–1.07 s, as one dim-and-blur dissolve.
+  - **Slot 2.** `wait`, `cardout` and an item cut-in advance the line 0.05 s after the slot ends. Any other slot-2 command
+    only delays the auto wait (`setjunction`: +0.27 s, its telop entry clip).
+  - **Item cut-in.** It holds in clip 0.833 s + `CutinManager.AUTO_OUT_TIME` 3 s.
+  - **Viewer at ×1**, start to start against the client: 9901 17/18 within 0.1 s, 9903 10/15, 9904 9/14. The misses are
+    the emulator's 0.43 s cut-in load and one bare wipe.
+  - **Measuring at ×5** adds about 0.2 s per line (every awaited frame is 5 frames of game time); `compare --query play=1`
+    measures at ×1.
 - Matching recordings by residual image sequences at the matcher's own onsets. D4's global features do not transfer
   (0 cut-ins). Held-out validation: item cut-ins 47/51 lines, with 8% of plain card changes called an effect (thr 0.5,
   margin 0.05). くりあ 11/11; straightbet 29/40 at margin 0.1. Black fog 0/14: a slow fade needs a level-difference

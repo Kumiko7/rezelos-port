@@ -1,9 +1,11 @@
 """Make a real-client capture usable as the viewer's comparison reference (S4/V*, 2026-11-15).
 
-After client_capture.py and client_lines.py (whose found line count must equal the expected path), this writes:
+After client_capture.py and client_lines.py (whose found line count must equal the expected path, less the lines lost
+before a late capture start and after a stall; the partial first line is left out), this writes:
   archive/recordings/cl_<name>.mp4                  the capture in recording geometry (client_as_recording.py)
   archive/calibration/reference/cl_<name>.json      the reference timeline (viewer/public/data/reference format):
-                                                    one entry per line, t = line start, end = last settled frame,
+                                                    one entry per line, t = line start (its first ink, else the
+                                                    boundary), end = last settled frame,
                                                     text and speaker from the served scenario
   archive/calibration/annotated/<cal file>          for a calibration scenario: its lines with _src {video, t}
 build_data.py copies both into the viewer's data; then `run.mjs compare 9901` compares the viewer with the client.
@@ -22,8 +24,8 @@ def main():
     cap_dir = os.path.join(CAPS, name)
     meta = json.load(open(os.path.join(cap_dir, 'meta.json'), encoding='utf-8'))
     lines = json.load(open(os.path.join(cap_dir, 'lines.json'), encoding='utf-8'))
-    path, found = lines['expected_path'], lines['found']
-    if len(path) != len(found):
+    path, found = lines['expected_path'][lines.get('skipped', 0):], lines['found']
+    if len(found) > len(path) or (len(found) < len(path) and not lines.get('stalled')):
         sys.exit(f'{len(found)} lines found for {len(path)} expected: fix the segmentation first (client_lines.py)')
     scen = meta['play']['scenario']
     data = json.load(open(os.path.join(ROOT, scen), encoding='utf-8'))
@@ -31,13 +33,13 @@ def main():
     video = f'cl_{name}'
     os.makedirs(os.path.join(CAL, 'reference'), exist_ok=True)
     ref = {'video': video, 'cards': [],
-           'lines': [{'t': round(f['start'], 3), 'end': round(f['end'], 3), 'name': by_id[sid]['msg_character'],
+           'lines': [{'t': round(f.get('first_ink', f['start']), 3), 'end': round(f['end'], 3), 'name': by_id[sid]['msg_character'],
                       'text': by_id[sid]['msg_text'].replace('\n', ''), 'box': [0, 0], 'extras': [], 'scenario_id': sid}
-                     for sid, f in zip(path, found)]}
+                     for sid, f in zip(path, found) if not f.get('partial')]}
     json.dump(ref, open(os.path.join(CAL, 'reference', video + '.json'), 'w', encoding='utf-8'), ensure_ascii=False,
               indent=1)
     if os.path.normpath(os.path.dirname(os.path.join(ROOT, scen))) == os.path.normpath(CAL):
-        t = {sid: f['start'] for sid, f in zip(path, found)}
+        t = {sid: f.get('first_ink', f['start']) for sid, f in zip(path, found) if not f.get('partial')}
         for x in data:
             if x['scenario_id'] in t:
                 x['_src'] = {'video': video, 't': round(t[x['scenario_id']], 3), 'kind': 'client'}

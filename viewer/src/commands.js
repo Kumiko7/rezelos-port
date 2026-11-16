@@ -3,7 +3,7 @@
 // Tokenising (CommandUtil.ExecCommand): the string is lower-cased, "<br>" becomes a newline, every double quote is deleted,
 // it is split on newlines into commands and each command on commas; args[0] is the name (not trimmed, so " wait" does not
 // match), the arguments are trimmed where they are parsed. Commands of one slot run one after the other, a blocking one
-// (wipeout, wipein, wait, tap, cardout) holds the rest and the phase. A name without a handler is ignored and the next
+// (wipeout, wipein, wait, tap, cardout, an item cut-in) holds the rest and the phase. A name without a handler is ignored and the next
 // command runs (the client's behaviour for an unknown name is not established; ignoring it is the safe reading).
 //
 // Slots (Director): 0 after the line's background / music / sound / characters are set and before the card comes in,
@@ -45,6 +45,7 @@ const STRIPS = 135;                                   // columns drawn per frame
 // the out clip is not played because no playfxstate was found. It is drawn when the command runs: the recordings show the picture about 1.5 s
 // after the typing ends, which the client does only with a `wait` before the command (the published data has none yet).
 const CUTIN_PX = 450 * REC, CUTIN_UNIT = 225 * REC;
+const CUTIN_AUTO_OUT = 3;                         // CutinManager.AUTO_OUT_TIME (dump.cs)
 
 // playfxstate,<fx>,<n>: CommandUtil.PlayAnimFXState fires the Animator trigger named "<n>" (Int32.Parse, numeric only). The black fog's
 // controller (adv_ef_black_fog.prefab) has Any State transitions on triggers "0" -> ADV_ef_black_fog_a (0.25 s blend), "1" -> _b
@@ -100,7 +101,10 @@ export class CommandRunner {
   }
 
   // playfx,<name>[,x,y,z]: item cut-ins (adv_cutin_item<NNN>), the black fog (stage.setEffect: it lasts this line, as playfxstate
-  // keeps it) and the one-shot prefabs extracted to bgfx/ (stage.playFx). Other names are ignored. The command does not block.
+  // keeps it) and the one-shot prefabs extracted to bgfx/ (stage.playFx). Other names are ignored and do not block.
+  // A cut-in blocks: CutinManager holds the command for AUTO_OUT_TIME (3 s) after its in clip, and the line advances when it
+  // ends, the cut-in going with the line (real client, cal_flow F14/F15: slid in 44.78 s, gone 48.63 s; library batch 07:
+  // cut-in + wait,3000 runs typing + 7.1 s) (docs/notes/v2-client-calibration.md).
   // The x, y, z offsets are not applied (no line uses them).
   async playfx(args) {
     const name = (args[1] || '').trim();
@@ -121,20 +125,22 @@ export class CommandRunner {
     holder.position.set(W / 2 - CUTIN_UNIT * 4, H / 2);
     this.player.stage.effectLayer.addChild(holder);
     this.cutin = holder;
-    const keys = anim.clips.ADV_cutin_in.x, t0 = performance.now();
+    const keys = anim.clips.ADV_cutin_in.x, t0 = performance.now(), scale = this.player.timeScale;
     everyTick(() => {
       if (this.cutin !== holder || holder.destroyed) return false;
-      const t = (performance.now() - t0) / 1000;
+      const t = (performance.now() - t0) / 1000 * scale;
       holder.x = W / 2 + cubicAt(keys, Math.min(t, anim.clips.ADV_cutin_in.length)) * CUTIN_UNIT;
       return t < anim.clips.ADV_cutin_in.length;
     });
+    await sleep((anim.clips.ADV_cutin_in.length + CUTIN_AUTO_OUT) * 1000 / scale);
   }
 
   get handlers() {
     return {
       stopbgm: () => { this.player.stage.stopBgm(); },
       stopse: () => { this.player.stage.stopSe(); },
-      setjunction: () => { this.junction = true; },
+      // the telop's entry clip (adv_appearance_branch_entry, 0.267 s) holds the slot: cal_flow F12 ran typing + 1.72 s
+      setjunction: () => { this.junction = true; return sleep(267 / this.player.timeScale); },
       playfx: args => this.playfx(args),
       // the fog: a line that repeats playfxstate keeps it; the player clears it on the first line without (probe_fog, probe_keep)
       playfxstate: args => {

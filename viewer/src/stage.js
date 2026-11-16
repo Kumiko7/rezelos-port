@@ -346,9 +346,16 @@ export class Stage {
   // Switching characters, as in the recordings (02 11:51.7, ton01 -> emilia01): the old card
   // and the screen dissolve into the blurred background (2 frames), that holds for
   // ~0.3 s, then the new card fades in as the blur clears (~0.13 s). Game time.
+  // A background change set with deferBackground() is made inside the same dissolve, forcing it when the cast stays: the client
+  // dims and blurs the picture, holds, then brings the new background back with the cards (cal_cards 13->14, 15->16: 0.9-1.1 s
+  // from line to line against 0.4-0.5 s without the change).
+  deferBackground(name) { this.pendingBg = name; }
+
   async swapCharacter(id) {
     const key = (Array.isArray(id) ? id : [id]).filter(Boolean).join('\n');
-    if (key === this.castKey) return;
+    const bg = this.pendingBg;
+    this.pendingBg = null;
+    if (key === this.castKey && !bg) return;
     if (Array.isArray(id) && !id.length) id = null;
     const blur = new PIXI.filters.BlurFilter(0, 4);
     this.bgLayer.filters = [blur];
@@ -363,7 +370,9 @@ export class Stage {
     });
     const BLUR = 24;
     await tween(67, k => { blur.blur = BLUR * k; this.cardLayer.alpha = 1 - k; });
-    await Promise.all([tween(300, () => {}), id ? this.model(id) : null]);
+    await Promise.all([tween(300, () => {}), bg ? this.setBackground(bg) : null,
+      ...(Array.isArray(id) ? id : [id]).filter(Boolean).map(i => this.model(i))]);
+    if (key === this.castKey) this.castKey = null;                  // a forced dissolve sets the same cast again
     await this.setCharacter(id);
     await tween(133, k => { blur.blur = BLUR * (1 - k); this.cardLayer.alpha = k; });
     this.bgLayer.filters = [];

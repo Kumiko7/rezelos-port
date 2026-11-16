@@ -28,6 +28,7 @@ LAG = 3                        # frames back that ink is compared with (~0.1 s a
 REMOVED = 40                   # ink pixels (at 1/SCALE) gone that make a boundary
 MERGE = 0.5                    # seconds: boundaries closer than this are one
 CONTINUE = 0.7                # ink kept across a boundary (share of the settled text): a reflow, not a new line
+STALL = 60                     # seconds: a piece this long is a line the client never left (the capture ran out on it)
 MIN_LINE = 0.85                # seconds: a shorter piece belongs to the next line (box animating in: <= 0.80 s over 65
                                # pieces in s1002_r1; the shortest real line, 'cardout' with no wait: 0.87 s, lib_b07)
 
@@ -60,6 +61,15 @@ def expected_path(cfg):
     return path
 
 
+def expected_texts(cfg):
+    """Character counts (no whitespace) of the expected lines, in path order."""
+    import re
+    if cfg.get('queue'):
+        return [n for f in cfg['queue'] for n in expected_texts(dict(cfg, queue=None, scenario=f))]
+    lines = {x['scenario_id']: x for x in json.load(open(os.path.join(ROOT, cfg['scenario']), encoding='utf-8'))}
+    return [len(re.sub(r'\s', '', lines[sid].get('msg_text') or '')) for sid in expected_path(cfg)]
+
+
 def ink(fr):
     y0, y1, x0, x1 = TEXT
     g = cv2.cvtColor(fr[y0:y1, x0:x1], cv2.COLOR_BGR2GRAY)
@@ -77,8 +87,9 @@ def finished_at(meta):
     return time.mktime(time.strptime(fin[-1]['time'], '%Y-%m-%d %H:%M:%S')) - meta['started'] + 3 if fin else 1e9
 
 
-def box_signal(cap_dir, meta):
-    """Per frame: capture time, ink pixel count, ink pixels removed since LAG frames before."""
+def box_signal(cap_dir, meta, masks=None):
+    """Per frame: capture time, ink pixel count, ink pixels removed since LAG frames before (and, given a list, each
+    frame's ink mask, bit-packed)."""
     ts, counts, removed = [], [], []
     hist = []
     kernel = np.ones((3, 3), np.uint8)
@@ -89,6 +100,8 @@ def box_signal(cap_dir, meta):
         hist = (hist + [m])[-LAG:]
         counts.append(int(m.sum()))
         ts.append(t)
+        if masks is not None:
+            masks.append(np.packbits(m))
     return np.array(ts), np.array(counts), np.array(removed)
 
 
@@ -111,6 +124,31 @@ def segment(ts, counts, removed):
             continue
         lines.append({'start': float(ts[a]), 'end': float(ts[e]), 'ink': int(counts[a:e + 1].max())})
     return lines
+
+
+def first_ink(found, ts, masks, shape):
+    """A line's first ink (V2, 2026-11-16): the boundary dates a line from the end of the old text's removal, which on a card
+    or background change comes well before the new box (blur and dimming read as ink removed and added). The first ink is
+    the first frame after the previous line's end where ink matching the line's settled text (its mask 0.1 s before the
+    end, dilated) is present, with little ink elsewhere (no background texture read as ink), after a frame with less."""
+    kernel = np.ones((3, 3), np.uint8)
+    unpack = lambda i: np.unpackbits(masks[i])[:shape[0] * shape[1]].reshape(shape).astype(bool)
+    for k, l in enumerate(found):
+        if l.get('partial'):
+            continue
+        ie = max(0, int(np.searchsorted(ts, l['end'] - 0.1)))
+        final = cv2.dilate(unpack(ie).astype(np.uint8), kernel) > 0
+        need = max(6, int(0.02 * final.sum()))
+        i0 = int(np.searchsorted(ts, found[k - 1]['end'])) + 1 if k else 0
+        low = False
+        for i in range(i0, ie):
+            m = unpack(i)
+            on, off = int((m & final).sum()), int((m & ~final).sum())
+            if on < need:
+                low = True
+            elif low and off <= max(20, 0.3 * on):
+                l['first_ink'] = float(ts[i])
+                break
 
 
 def carry_short(lines):
@@ -149,7 +187,8 @@ def main():
     cap_dir = os.path.join(CAPS, name)
     meta = client_frames.load_meta(cap_dir)
     path = expected_path(meta['play'])
-    ts, counts, removed = box_signal(cap_dir, meta)
+    masks = []
+    ts, counts, removed = box_signal(cap_dir, meta, masks)
     # reflow joins first: a reflow's tail can be shorter than MIN_LINE and belongs to the line before, not the next
     # (lib_b04: 'adv_ef_on_fire_parmanent01 cardout' wrapped 0.8 s before its line ended)
     found = carry_short(continuations(segment(ts, counts, removed), ts, counts))
@@ -159,13 +198,37 @@ def main():
     found = [f for f in found if f['start'] <= end - 1]
     if after:
         print('dropped', len(after), 'segment(s) after the section end at', round(end, 1))
+    # a capture that starts with a line already on screen (the boot took longer than the first lines) has lost the lines
+    # before it: the first piece is marked partial (its start is the capture's start). A line the client never leaves (a
+    # movie that does not load waits on its SKIP button) ends the capture: pieces from there on are dropped. The path is
+    # then aligned by duration: the offset whose expected in-line times (0.1 s x characters + 1.5) fit the pieces best.
+    if found and len(ts) and found[0]['start'] <= float(ts[0]) + 0.05:
+        found[0]['partial'] = True
+    texts = expected_texts(meta['play'])
+    stall = next((k for k, f in enumerate(found) if f['end'] - f['start'] > STALL), None)
+    if stall is not None:
+        print('stalled: piece', stall, 'lasts', round(found[stall]['end'] - found[stall]['start']), 's; it and',
+              len(found) - stall - 1, 'later piece(s) dropped')
+        found = found[:stall]
+    def cost(off):
+        return sum(min(2.0, abs(f['end'] - f['start'] - (0.1 * texts[off + k] + 1.5)))
+                   for k, f in enumerate(found) if not f.get('partial') and off + k < len(texts))
+    offsets = range(0, max(0, len(path) - len(found)) + 1)
+    skipped = min(offsets, key=cost)
+    if len(offsets) > 1:
+        print('alignment: offset', skipped, 'of', list(offsets), 'costs', [round(cost(o), 1) for o in offsets])
+    y0, y1, x0, x1 = TEXT
+    first_ink(found, ts, masks, ((y1 - y0) // SCALE, (x1 - x0) // SCALE))
+    late = [round(f['first_ink'] - f['start'], 2) for f in found if 'first_ink' in f]
+    print('first ink found for', len(late), 'of', len(found), 'lines; first ink - start, histogram',
+          np.histogram(late, bins=[-5, -0.2, -0.05, 0.05, 0.2, 0.5, 1, 5])[0].tolist() if late else [])
     print('joined', sum(f.get('joined', 0) for f in found), 'piece(s) to the line before (box never emptied)')
     hist = np.histogram(removed, bins=[0, 5, 10, 20, 40, 80, 160, 320, 640, 10**6])
     print('frames', len(ts), 'duration', round(float(ts[-1] - ts[0]), 1) if len(ts) else 0)
     print('ink removed per frame, histogram', list(zip(hist[1][:-1].tolist(), hist[0].tolist())))
-    print('lines expected', len(path), 'found', len(found))
+    print('lines expected', len(path), 'found', len(found), f'(+{skipped} before the capture)' if skipped else '')
     np.savez_compressed(os.path.join(cap_dir, 'ink.npz'), ts=ts, counts=counts, removed=removed)
-    json.dump({'expected_path': path, 'found': found, 'params': {'text': TEXT, 'scale': SCALE, 'lag': LAG,
+    json.dump({'expected_path': path, 'skipped': skipped, 'stalled': stall is not None, 'found': found, 'params': {'text': TEXT, 'scale': SCALE, 'lag': LAG,
                                                                  'removed': REMOVED, 'merge': MERGE}},
               open(os.path.join(cap_dir, 'lines.json'), 'w', encoding='utf-8'), indent=1)
 

@@ -9,9 +9,10 @@ needs  command[2] = wait,<before><br><effects><br>wait,<after>.
 Per line with slot-2 effect entries in commands.json, from its x1 sightings only (speed mode skips waits; the x5 sightings are
 tapped through, so their delays are the player's):
   before = median(onset - typing), typing = 0.1 s x characters; onset = the earliest slot-2 effect's start after the key t
-  after  = median(T - typing) - before - 0.05 - OVERHEAD, T = the next line's key t - this line's key t, where the next sighting
+  after  = median(T - typing) - before - hold - 0.05 - OVERHEAD, T = the next line's key t - this line's key t, where the next sighting
            in the video is a successor of this line; the client advances 0.05 s after the slot ends (a slot-2 wait replaces the
-           auto margin) and OVERHEAD is what plain x1 lines show beyond the client's auto wait (typing + 1.5 s): 2.22 - 1.5
+           auto margin) and OVERHEAD is what plain x1 lines show beyond the client's auto wait (typing + 1.5 s): 2.22 - 1.5;
+           hold is what the effect holds by itself (an item cut-in: 3.83 s)
 A sighting counts only when the bubble is up just before the onset (body area mean grey >= BUBBLE_MIN); an effect that comes
 after the bubble has gone belongs to the next line's start (e.g. 07_ 1565.1 zangeki01 after line 1558.5) and is listed in
 'not_on_this_line' for review. Values are rounded to 100 ms; an `after` under 100 ms is not written.
@@ -32,6 +33,9 @@ STEP = 0.05                  # the client advances this long after a slot-2 wait
 PANEL_X, BODY = 552, (140, 215, 175, 640)
 BUBBLE_MIN = 150
 AFTER_MAX = 4.0             # a longer remainder is taken to hold something else (choice, clip) and is not written
+# what a slot-2 command holds by itself: an item cut-in blocks its in clip (0.833 s) + CutinManager.AUTO_OUT_TIME (3 s)
+# (real client, cal_flow F14/F15 and library batch 07, 2026-11-16); the line advances when it ends
+HOLD = {'adv_cutin_item': 0.833 + 3.0}
 
 
 def chars(line):
@@ -109,7 +113,22 @@ def main():
             continue
         before = round(statistics.median(r['delay'] for r in rec['sightings']), 1)
         Ts = [r['T'] for r in rec['sightings'] if 'T' in r]
-        after = round(statistics.median(Ts) - typing - before - STEP - OVERHEAD, 1) if Ts else None
+        hold = max((v for k, v in HOLD.items() for c in rec['commands'] if k in c), default=0.0)
+        rec['hold_s'] = hold
+        after = round(statistics.median(Ts) - typing - before - hold - STEP - OVERHEAD, 1) if Ts else None
+        # a held effect: when the bubble is already down as the hold ends, the line ended with it and the rest of T belongs
+        # to the next line's start (07_ 1558.5: cut-in up 2.0-5.1 s, bubble gone 5.2 s, next line 9.5 s)
+        if hold and after and after > 0:
+            ends = []
+            for r in rec['sightings']:
+                video, t = r['sighting'].split('|')[0], float(r['sighting'].split('|')[1])
+                at = min(r['start'] + hold + 0.3, r.get('T', 99) - 0.3)
+                g = grey(video, t + at, caps)
+                r['bubble_after_hold'] = None if g is None else round(g)
+                ends.append(g is not None and g < BUBBLE_MIN)
+            if all(ends):
+                after = 0.0
+                rec['after_note_hold'] = 'bubble down when the hold ends: no wait after'
         rec['before_ms'] = int(before * 1000)
         rec['after_ms'] = int(after * 1000) if after and 0.1 <= after <= AFTER_MAX else 0
         rec['after_note'] = ('measured' if not after or after <= AFTER_MAX else

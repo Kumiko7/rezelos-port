@@ -4,13 +4,22 @@ import * as PIXI from 'pixi.js';
 import { after, sleep, everyTick } from './clock.js';
 import { instantiate, TMPText, animate } from './unityui.js';
 import { W, H, REC, family } from './stage.js';
-import { CommandRunner, hasCommand } from './commands.js';
+import { CommandRunner, hasCommand, parseCommand } from './commands.js';
 
 // a dialogue choice, measured from the line going out (02 10:02.0): press 1.8 s before,
 // select (handle past the collider) 1.5 s, decide 1.2 s; the screen then stays blurred
 // and empty for CHOICE_HOLD until the next line's card comes in (02 10:04.0)
 const CHOICE_TIMES = { press: 1.8, select: 1.5, decide: 1.2 };
 const CHOICE_HOLD = 1.9;
+// Card_Init step (ADVPlayer.CardIn) before command[1], on every line. Real client (calibration captures, 2026-11-16; from a line's last
+// settled frame to the next line's first ink): no cards on either line 0.37 s (the bubble's 0.167 s out clip, then 0.2 s);
+// same cast 0.50 s; a card change (in, out or another cast) 0.95-1.0 s: blur in 0.1 s, hold 0.35 s, the new card in as the
+// blur clears 0.17 s, then 0.3 s to the text. The viewer's card swap is 0.5 s; this hold is the rest. Fitted on 9901 (cards),
+// checked on 9903 (text) and 9904 (flow) (docs/notes/v2-client-calibration.md, analysis/scripts/v2_intervals.py).
+const CARD_IN = 0.2;
+// command[2] commands that advance the line when they end (no auto wait): wait, cardout, an item cut-in
+const advances = line => hasCommand(line, 'wait', 2) || hasCommand(line, 'cardout', 2)
+  || parseCommand(line.command?.[2]).some(a => a[0] === 'playfx' && /^adv_cutin_item\d+$/.test((a[1] || '').trim()));
 // a choice no recording timed (server-only sections): open this long before pressing
 const CHOICE_DEFAULT = 3;
 // the slider (GUI units): slide area width and height; an option's collider starts 340
@@ -225,7 +234,10 @@ export class Player extends EventTarget {
     if (token !== this.token) return null;
     this.heldPanel?.show(false);                  // the previous line's bubble stayed up while the picture wiped out
     this.heldPanel = null;
-    if (line.bg_picture) await st.setBackground(line.bg_picture);
+    // a background change after the first is made in the card dissolve (stage.swapCharacter), as the client does; while a card
+    // swap from the previous line is still running, or for a clip, it is set at once
+    if (line.bg_picture && st.bgName && line.bg_picture !== st.bgName && !this.swapping && !line.video) st.deferBackground(line.bg_picture);
+    else if (line.bg_picture) await st.setBackground(line.bg_picture);
     if (line.se) st.playSe(line.se);
     if (line.bg_music) st.playBgm(line.bg_music);
     if (line.video) return this.showMovie(line, token);
@@ -239,7 +251,7 @@ export class Player extends EventTarget {
     // rebuilt from the recordings (_src): the card comes from detection or the speaker; other lines (server data, and
     // calibration sections whose _src points at a real-client capture: kind 'client') show `character` as the client does
     const rebuilt = !!line._src && line._src.kind !== 'client';
-    if (st.bgName?.startsWith('adv_pic_')) {
+    if ((st.pendingBg || st.bgName)?.startsWith('adv_pic_')) {
       // an anime picture fills the scene: no character card over it
       await this.swapping;
       this.swapping = null;
@@ -271,6 +283,9 @@ export class Player extends EventTarget {
       if (motion) st.playMotion(motion);
     }
 
+    if (st.pendingBg) await st.swapCharacter(st.cast.map(c => c.id));     // no branch above swapped: the dissolve for the background
+    await sleep(CARD_IN * 1000 / this.timeScale);
+    if (token !== this.token) return null;
     await this.cmds.run(line, 1, token);          // command[1]: the card is in, the text is not (wipein)
     if (token !== this.token) return null;
     const panel = line.msg_character ? this.panels.chara : this.panels.system;
@@ -315,7 +330,8 @@ export class Player extends EventTarget {
       let skipped = false;
       this.wake = () => { skipped = true; };
       while (token === this.token && !skipped) {
-        const n = Math.floor((performance.now() - start) / 1000 * cps * this.timeScale);
+        // the first character shows with the bubble's entry (client: ink 0.03-0.05 s into the entry clip)
+        const n = 1 + Math.floor((performance.now() - start) / 1000 * cps * this.timeScale);
         body.text.reveal(n);
         if (n >= len) break;
         await sleep(16);
@@ -343,13 +359,17 @@ export class Player extends EventTarget {
       if (fullVoice) {
         if (this.auto) await voiceDone;
         waitMs = this.auto ? this.B.auto.wait_talking_margin * 1000 / this.timeScale : null;
-      } else if (hasCommand(line, 'wait', 2) && !this.speed) {
-        // a slot-2 wait replaces the auto margin: the library's wait lines advance 0.05 s after it (0.101 x chars + N + 0.05 s)
+      } else if (advances(line) && !this.speed) {
+        // wait, cardout and an item cut-in in command[2] advance the line themselves, 0.05 s after the slot ends (real client:
+        // wait,N lines run 0.101 x chars + N + 0.05 s; a lone cardout typing + 0.3 s; a lone cut-in typing + 4.3 s, 2026-11-16)
         waitMs = 50 / this.timeScale;
       } else {
+        // the auto wait (base + margin from the line's start), and at least the margin after command[2] has ended: a command
+        // that holds the slot without advancing delays it (cal_flow F12: setjunction's 0.27 s telop entry, typing + 1.72 s)
         const base = len * 0.1 / (this.textOption === 0 ? T.text_speed_middle : 1);
-        const total = (base > 0 ? base + this.B.auto.wait_talking_margin : 2 * this.B.auto.wait_talking_margin) * 1000;
-        waitMs = Math.max(0, total / this.timeScale - (performance.now() - lineStart));
+        const margin = this.B.auto.wait_talking_margin;
+        const total = (base > 0 ? base + margin : 2 * margin) * 1000;
+        waitMs = Math.max(total / this.timeScale - (performance.now() - lineStart), margin * 1000 / this.timeScale);
       }
       if (token !== this.token) return null;
       await this.waitAdvance(waitMs);

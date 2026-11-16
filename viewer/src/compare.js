@@ -36,6 +36,8 @@ const OFFSETS = (new URLSearchParams(location.search).get('frames') || '0.5,1,1.
 const QUERY = new URLSearchParams(location.search);
 const PREFER = QUERY.get('ref');
 const MSCALE = QUERY.get('mscale') || 'auto';
+// &play=1: play at x1 instead of the speed mode (V2 timing: at x5 every frame the player awaits costs 5 frames of game time)
+const PLAY_X1 = QUERY.get('play') === '1';
 const SPEEDUP = { sb_: 5 };
 const speedOf = video => (MSCALE === 'auto' ? Object.entries(SPEEDUP).find(([k]) => (video || '').startsWith(k))?.[1] : null) || 1;
 const isSb = video => (video || '').startsWith('sb_');
@@ -171,14 +173,19 @@ export class Compare {
     p.stage.setFraming(this.recording.startsWith('cl_') ? CLIENT_FRAME : KR_FRAME);
     p.chooser = (l, b) => this.chooser(l, b);
     p.setAuto(true);
-    p.setSpeed(true);
+    p.setSpeed(!PLAY_X1);
     p.afterLine = d => this.check(d, ref);
     // capture the viewer 1 s of game time into each line, the moment compared with the recording
     this.shots = new Map();
     this.textStart = new Map();
+    this.runStart = null;
+    this.playStart = new Map();
+    this.checkMs = 0;
     this.onLine = e => {
       const id = e.detail.line.scenario_id;
       this.textStart.set(id, performance.now());
+      this.runStart ??= performance.now();
+      this.playStart.set(id, performance.now() - this.checkMs);   // less the time the player waited on checks
       this.currentId = id;
       const shots = new Map();                       // offset (s) -> canvas
       this.shots.set(id, shots);
@@ -216,10 +223,12 @@ export class Compare {
 
   // (an exception here would end the player's loop without 'finished' and hang a batch: it becomes a row)
   async check(detail, ref) {
+    const t0 = performance.now();
     try { await this.checkLine(detail, ref); } catch (e) {
       console.error(`compare: line ${detail.line.scenario_id}: ${e.stack || e}`);
       this.add({ n: detail.n, id: detail.line.scenario_id, text: detail.line.msg_text, name: detail.line.msg_character, checks: { error: { level: 'bad', note: String(e) } } });
     }
+    this.checkMs += performance.now() - t0;
   }
 
   async checkLine({ line, n, elapsed }, ref) {
@@ -247,6 +256,10 @@ export class Compare {
     // 1/6 s); what follows a line (title cards, clips, card switches) is not its time.
     // Anime clips: from the clip start to the next text on screen.
     const started = this.textStart.get(line.scenario_id);
+    // the text start in game seconds from the run's first line: start-to-start intervals against the reference (V2)
+    const played = this.playStart.get(line.scenario_id);
+    if (played != null) row.start = +((played - this.runStart) * this.player.timeScale / 1000).toFixed(3);
+    row.refStart = u.t;
     // a clip plays at its own speed in the speed mode too (straightbet's x5 recordings: 25.3 s
     // of 10203 up 28.5 s), so its time is not scaled
     const gameMs = line.video ? elapsed : (started == null ? elapsed : performance.now() - started) * this.player.timeScale;
