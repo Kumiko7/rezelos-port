@@ -431,6 +431,8 @@ def to_scenario(sec, g, srv, report):
             x['_src'] = {'video': it['video'], 't': it['start'], 'ocr': it['text'], 'scene': it.get('scene'),
                          'server_match': round(hit[1], 1) if hit else None,
                          'server_text': donor['msg_text'] if donor else None}
+            if it.get('unread'):        # the body was read by read_unread_lines.py, not the OCR (segment_ocr --unread)
+                x['_src']['unread'] = it['unread']
             if len(it.get('copies', [])) > 1:
                 x['_src']['copies'] = [{'video': c['video'], 't': c['t'], 'next': newid.get(c['next'])}
                                        for c in it['copies']]

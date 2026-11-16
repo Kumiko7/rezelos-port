@@ -87,7 +87,70 @@ About 13 readings look odd and need review (`――。はいっ！`, `！？…�
 
 The key is `(video, start)`. Nothing is applied yet.
 
-## Not done: putting the lines into the rebuild
+## Putting the lines into the rebuild (2026-11-16)
+
+Backup: `archive/backup/before_unread_20261116` (ocr_units, scenario_build, scenario, rebuild/annotated, detect, build_report).
+
+**Segmentation.** `segment_ocr.py --unread archive/detect/unread_lines.json` gives the reading to every sample of a read
+run (categories missing and sighting, with a text) whose lines include the run's name. That test matches the tab
+directly: `split_name` missed it in 5 runs, under the points HUD or where the tab reads tall. The unit carries `unread`
+(the run's key) and `build_sections` copies it into `_src.unread`.
+- 259 of the 260 runs became units. The 260th is the second half of one line (02 58.8–61.5 s, split by one OCR glitch
+  at 60.17); the frames show one bubble throughout.
+- Four of them extend a one-sample unit that had caught the body typing.
+- Everything else is unchanged, except that a name no longer leaks from a dash-only bubble onto the next unit (24
+  units; a location caption had become ラム's), and 6 one-sample units of a run's last frame merge into it.
+- One reading was wrong: `――――C` (sb__Stle9Fw5-c 219.8). The frames show `――――っ`, so
+  `analysis/overrides/unread_text.json` corrects it. It was the only Latin reading of the 283, and `build_sections` had
+  dropped it as junk.
+
+**Build.** 6477 → 6723 lines (+246; 32 sections). 245 lines carry `_src.unread`; the rest of the units became second
+sightings of existing lines.
+- `apply_voices`: heard 1000 → 1009, unplaced 145 → 136.
+- 4 server-restored invisible lines (ch000:17, 1028:24/82/142) are now seen in the recordings.
+- `minor_choices`: 256 choices, as before.
+
+**Overlays that carry scenario ids.**
+- `rekey_detections.py` for faces, cards and bg: 4 records dropped, the four invisible lines above.
+- A new `rekey_line_overlays.py` for the line-keyed review overlays (`fx_flash_review`, `fx_foglabel_review`,
+  `fx_level_review`, `fx_rank_cutin`, `fx_se_cutin`, `fx_sound_review`, `fx_white_review`): 229 ids re-keyed, none
+  lost.
+- `apply_detections` had skipped them as stale (411 command entries) and `review_commands` stopped on the mismatch.
+- `fog_episodes.py` named its episodes by scenario-id ranges, which moved: the 1028 episode slid 4 lines early. Episodes
+  are now named by line key; lines a rebuild adds inside join the episode (1009 gains 2, 1029 gains 1).
+
+**Detection for the new lines.**
+- `detect_bg` over all sections: 6439 old lines keep their background. 1002:102/104 now follow the new line 103 (盗品蔵,
+  0.94) instead of a 0.24-score ground.
+- Commands: `detect_commands`, `detect_cutin commands`, `fog_episodes`, `fog_states`, `detect_quake review`,
+  `review_commands`, `slot2_waits`.
+- Six quake events now fall in the windows of new lines without a verdict, so `check_detect` failed. Their
+  frame-to-frame horizontal shift (phase correlation) repeats the accepted quakes' zigzag (+25 −51 +52 −19 px, or
+  +42 −55 +43 −14): all six accepted (`archive/detect/quake_verdicts_unread_20261116.json`). That makes 268 quake lines.
+- Text: `verify_text.py run --keys` on the 249 lines without a record (no old line's text changed): 215 verified, 14
+  corrected, 20 unresolved (dash- and dot-only bubbles). `text_fix.py build` with the table in `text_fix.json`'s meta
+  applies all 14, at evidence B (`ッ`/`ぁ`/`っ` small kana, `！` after `――ッ`). Both are merged into
+  `text_verify.json` / `text_fix.json`.
+- Cards: a full run with the motion graph (V3), `placement=keep`. A test on 1026 kept all 82 confident cards and 81 of
+  82 motions.
+  - The full run (`cards_unread_all.json`, log `cards_unread_all.log`) passes `check_detect`. It became `cards.json`,
+    with the calibration sections dropped.
+  - Old lines: 18 confident cards changed, and each was checked against the frames. All 18 are corrections of earlier
+    errors (julius_jersey01, elsa01 and subaru01 where another card had been chosen). 117 motions changed on lines whose
+    card stayed: the motion graph now renders a motion's next state.
+- `fog_states` again after the cards were applied (it reads each line's card), then `review_commands` and
+  `apply_detections`.
+
+**Result.** `diff_fields.py --renumbered` (a new option: lines matched by sighting alone, ids compared through the old →
+new map) against the backup: 6449 lines matched, 250 added, 4 removed (the four invisible server lines, now seen).
+- Fields moved on matched lines: `se`, `bg_music`, `voice` and quake commands that the recordings place on a new line
+  next to them; the cards and motions above; fog states.
+- 1029's music change was checked against the bgm segments: comical02 plays straight through in 06_.
+- 1028's voices are now split correctly between Ram and Subaru.
+- `check_structure`: hard errors stay at 2 (both checker false positives).
+- A second and a third `apply_detections` run change nothing; the scenario files are byte-identical.
+
+## The original plan
 
 This changes the line set: about 243 lines are added across 32 chapter-1 sections. The plan:
 

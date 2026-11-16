@@ -598,7 +598,7 @@ def main():
                 continue
             if e['fog']:
                 src['effect'] = FOG
-                if x['bg_picture'] != e['bg']:
+                if e.get('bg') and x['bg_picture'] != e['bg']:      # bg None: a black lead-in line keeps its black
                     src.setdefault('data_bg', x['bg_picture'])
                     x['bg_picture'] = e['bg']
                     n_bg += 1

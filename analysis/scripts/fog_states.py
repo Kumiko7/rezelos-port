@@ -31,21 +31,41 @@ D = os.path.join(ROOT, 'archive', 'detect')
 PANEL_X = 552
 CENTRE = (int(0.45 * 1080), int(0.62 * 1080), 300, 520)     # y0, y1, x0, x1 in the panel
 AT = (0.3, 1.0, 2.0)
+LATER = (3.0, 4.0, 5.0, 6.0)       # tried when the first moments are black
+SCENE_ROWS = (300, 900)
+BLACK = 20             # scene rows' mean at or under this (screen grey): a black screen (black is 11-16 on the screen; a few
+                       # sparkles on black reach 18)
 CLOSED = 0.6
 OPEN = 0.8             # after a closed line, the centre must be this bright to count as open again (state 0: 0.94-1.0)
 BASE_MIN = 15          # a base darker than this (black screen, a fade) is not a base
 LOOKBACK = 15          # lines before the episode searched for a base
 
 
-def centre(caps, video, t):
+def screen(video, g):
+    """くりあ's uploads (01_-08_) hold full-range values flagged as limited range: decoded, their tone is expanded
+    ((y - 16) * 255 / 219; bg_tone, 2026-11-16, all 8 videos). Ratios are taken on the screen's grey, mapped back here."""
+    return g * 219 / 255 + 16 if video[:1] == '0' and video[2:3] == '_' else g
+
+
+def centre(caps, video, t, skip_black=False):
+    """The centre's grey (median over AT). skip_black (an episode's first line): the first len(AT) moments of AT + LATER
+    where the scene is up. Such a line can open on a black screen (the scene coming in from black: 1028:180 is black for
+    6 s, 1025:129 follows a black line), which read as a fog already closed. Not on later lines: a closed fog is near
+    black too (the client's centre at 7-14)."""
     cap = caps.setdefault(video, cv2.VideoCapture(os.path.join(ROOT, 'archive', 'recordings', video + '.mp4')))
     vals = []
-    for d in AT:
+    for d in AT + (LATER if skip_black else ()):
         cap.set(cv2.CAP_PROP_POS_MSEC, (t + d) * 1000)
         ok, f = cap.read()
-        if ok:
-            y0, y1, x0, x1 = CENTRE
-            vals.append(float(cv2.cvtColor(f[y0:y1, PANEL_X + x0:PANEL_X + x1], cv2.COLOR_BGR2GRAY).mean()))
+        if not ok:
+            continue
+        g = cv2.cvtColor(f[:, PANEL_X:PANEL_X + 814], cv2.COLOR_BGR2GRAY)
+        if skip_black and screen(video, float(g[SCENE_ROWS[0]:SCENE_ROWS[1]].mean())) <= BLACK:
+            continue
+        y0, y1, x0, x1 = CENTRE
+        vals.append(float(g[y0:y1, x0:x1].mean()))
+        if len(vals) == len(AT):
+            break
     return statistics.median(vals) if vals else None
 
 
@@ -75,14 +95,15 @@ def main():
         prev = None
         for n, (s, lk) in enumerate(items):
             src = lines[s].get('_src') or {}
-            g = centre(caps, src['video'], src['t'])
+            g = centre(caps, src['video'], src['t'], skip_black=n == 0)
             base, conf = bases.get((src['video'], src.get('card'))), 'medium'
             if not base:                            # the nearest base of this video with another card: weaker
                 near = [v for (vid, _), v in bases.items() if vid == src['video']]
                 base, conf = (max(near), 'low') if near else (None, None)
             rec = dict(section=sec, scenario_id=s, episode=ep, card=src.get('card'), centre=round(g, 1) if g is not None else None,
                        base=base, first=n == 0, confidence=conf)
-            r = g / base[1] if g is not None and base else None
+            # bases come from the same video as the line, or (confidence low) another line of that video
+            r = screen(src['video'], g) / screen(src['video'], base[1]) if g is not None and base else None
             if r is not None:
                 rec['ratio'] = round(r, 2)
             if n == 0:

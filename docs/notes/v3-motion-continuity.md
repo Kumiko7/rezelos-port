@@ -70,4 +70,4 @@ Nothing here is fitted: the values are the controller's.
 
 - **The face and talk layers.** The viewer applies `face_talk_normal`'s mouth over the act, as before. The talk layer's weight and blend (0.25 s Any State) were not modelled, and neither was the face layer.
 - **Blinks** keep the viewer's random timer (`CubismAutoEyeBlinkInput`, mean 2.5 s). Their phase cannot match a capture.
-- **Card detection.** It now renders the graph's next state. Re-running detection, which would move `_src.card_motion` on lines with motions such as `act_unazuku`, is not done here.
+- ~~**Card detection.**~~ Re-run with the motion graph during the D1 rebuild (2026-11-16, `docs/notes/d1-unread-lines.md`). 117 motions changed on lines whose card stayed, and 18 confident cards changed, all corrections.

@@ -4,9 +4,13 @@ A unit is one dialogue line as shown on screen: it types out over several
 samples, holds, then is replaced. For each unit we keep the speaker name (the
 small tab above the body), the final body text, and start/end times.
 
-usage: segment_ocr.py <ocr.jsonl> <out.json>
+Lines whose body is only dashes and dots come back from the OCR as the tab alone; with --unread, the readings of
+read_unread_lines.py (archive/detect/unread_lines.json, categories missing and sighting) fill those samples, and the
+unit carries `unread` (the run's key) (D1, 2026-11-16).
+
+usage: segment_ocr.py <ocr.jsonl> <out.json> [--unread archive/detect/unread_lines.json]
 """
-import json, re, sys
+import json, os, re, sys
 from difflib import SequenceMatcher
 
 TOP_HUD = 70          # branch-points bar / home HUD live above this
@@ -106,19 +110,29 @@ def finalize(u):
     return u
 
 
-def segment(rows):
+def segment(rows, reads=()):
+    """reads: (start, end, text, key, name) of name-only runs read by read_unread_lines.py: their samples get the reading as
+    their body (a line of dashes and dots the OCR returns empty), so the run becomes a unit."""
     units, cur, pending_name = [], None, ''
     for r in rows:
         name, body, extras = split_name(r['lines'])
         text = norm(''.join(l['text'] for l in body))
-        if not text and name:
+        # inside a read run every sample is the tab alone (that is how the run was found); match the run's name among
+        # the sample's lines, since split_name misses the tab under the points HUD or when it reads tall (5 runs)
+        read = next((x for x in reads if x[0] - 0.01 <= r['t'] <= x[1] + 0.01
+                     and any(norm(l['text']) == x[4] for l in r['lines'])), None)
+        if read:
+            name, body, extras, text = read[4], [], [], norm(read[2].replace('\n', ''))
+        elif not text and name:
             pending_name = name          # bubble tab visible, body not typed yet
             continue
         name = name or pending_name
         ex = [(norm(l['text']), l['box'][0], l['box'][1]) for l in extras]
-        shown = '\n'.join(norm(l['text']) for l in body)   # bubble line breaks kept
+        shown = '\n'.join(norm(l['text']) for l in body) if not read else norm(read[2])   # bubble line breaks kept
         if cur and same_unit(cur['texts'][-1].replace('\n', ''), text) and r['t'] - cur['end'] <= 0.5:
             cur['texts'].append(shown); cur['names'].append(name); cur['end'] = r['t']; cur['extras'] += ex
+            if read:
+                cur.setdefault('unread', read[3])     # the body was caught typing, then read no more
             continue
         if cur:
             units.append(finalize(cur))
@@ -126,15 +140,37 @@ def segment(rows):
         if text:
             pending_name = ''
             cur = {'start': r['t'], 'end': r['t'], 'texts': [shown], 'names': [name], 'extras': ex,
-                   'box': [min(l['box'][0] for l in body), min(l['box'][1] for l in body)]}
+                   'box': [min(l['box'][0] for l in body), min(l['box'][1] for l in body)] if body else [183, 150]}
+            if read:
+                cur['unread'] = read[3]
     if cur:
         units.append(finalize(cur))
     return units
 
 
+READ_CATEGORIES = ('missing', 'sighting')       # find_unread_lines.py: a line not in the data / a sighting it lacks
+
+
+OVERRIDES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'overrides', 'unread_text.json')
+
+
+def load_reads(path, video):
+    runs = json.load(open(path, encoding='utf-8'))['runs']
+    fix = {k: v['text'] for k, v in json.load(open(OVERRIDES, encoding='utf-8')).items() if not k.startswith('_')}
+    out = []
+    for x in runs:
+        key = f"{x['video']}|{x['start']}"
+        if x['video'] == video and x['category'] in READ_CATEGORIES and x.get('text'):
+            out.append((x['start'], x['end'], fix.get(key, x['text']), key, norm(x['name'])))
+    return out
+
+
 def main():
     rows = [json.loads(l) for l in open(sys.argv[1], encoding='utf-8')]
-    units = segment(rows)
+    reads = []
+    if '--unread' in sys.argv:
+        reads = load_reads(sys.argv[sys.argv.index('--unread') + 1], os.path.basename(sys.argv[1])[:-len('.jsonl')])
+    units = segment(rows, reads)
     json.dump(units, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(len(units), 'units')
 
