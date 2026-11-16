@@ -502,7 +502,7 @@
     "msg_character": "???",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -550,9 +550,32 @@
           "of": 41
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru01",
       "card_score": 0.71,
-      "card_motion": "ac_subaru01_act_syosou"
+      "card_motion": "ac_subaru01_act_syosou",
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 11.0) -0.2 s from the line's text on 01_72eR71cgL-o|31.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "01_72eR71cgL-o|30.77"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -863,7 +886,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -910,9 +933,32 @@
           "of": 41
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru01",
       "card_score": 0.818,
-      "card_motion": "ac_subaru01_act_nayamu"
+      "card_motion": "ac_subaru01_act_nayamu",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 12.5) +5.4 s from the line's text on 01_72eR71cgL-o|54.833; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "01_72eR71cgL-o|60.20"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -1327,8 +1373,8 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
-      "playfx,adv_ef_shion_magic"
+      "quake,cardquake",
+      "playfx,adv_ef_shion_magic<br>quake,cardquake"
     ],
     "branch_list": [
       {
@@ -1386,6 +1432,25 @@
       "card_motion": "ac_subaru01_act_bikkuri",
       "commands": [
         {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 16.7) -0.3 s from the line's text on 01_72eR71cgL-o|93.333; 4 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "01_72eR71cgL-o|93.07",
+              "01_72eR71cgL-o|93.33",
+              "01_72eR71cgL-o|98.07",
+              "01_72eR71cgL-o|98.27"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
           "slot": 2,
           "command": "playfx,adv_ef_shion_magic",
           "class": "playfx_effect",
@@ -1395,6 +1460,25 @@
             "overlay": "archive/detect/fx_sound_review.json",
             "sighting": "01_72eR71cgL-o|93.333",
             "start": 2.467
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.0) +4.7 s from the line's text on 01_72eR71cgL-o|93.333; 4 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "01_72eR71cgL-o|93.07",
+              "01_72eR71cgL-o|93.33",
+              "01_72eR71cgL-o|98.07",
+              "01_72eR71cgL-o|98.27"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
           },
           "source": "archive/detect/commands.json"
         }
@@ -5456,7 +5540,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -5509,9 +5593,32 @@
           "of": 36
         }
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
       "card": "subaru01",
       "card_score": 0.785,
-      "card_motion": "ac_subaru01_act_hohoemu"
+      "card_motion": "ac_subaru01_act_hohoemu",
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 10.0) +0.0 s from the line's text on 01_72eR71cgL-o|407.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "01_72eR71cgL-o|407.00"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {

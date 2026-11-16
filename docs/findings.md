@@ -364,6 +364,25 @@ server's id even when it was not one of the tied outfits, which showed Subaru in
   label on every episode line and the scene background where the background step had read plain black (9 lines);
   s1029:210 lost its wrong label. State 0 is a choice: the recordings darken the sides to about 0.12 of their
   brightness, between the client's state 0 (0.33) and state 1 (0.01).
+- **Quakes, cardout, profiles, lens flare, wait (2026-11-16, `docs/notes/d4-quake-cardout-profile-wait.md`).**
+  - **Quake.** In the client, `cardquake` shakes the whole picture, background included, in a damped horizontal
+    oscillation of about 0.3 s. So the event survey's `shake_x` (card and background together) were quakes.
+  - **Detector** (`detect_quake.py`): 30 fps phase correlation. On the library, 39 of 40 events are on quake lines (the
+    other is a cut-in slide) and 13 of 14 one-shot quakes are found. 0 events on the real client playing s1002 without
+    quakes, and 0 on the 39 card motions.
+  - **Applied.** Of 555 events in line windows, 466 were accepted on kymograph sheets. That puts `quake,cardquake` on
+    262 lines (201 slot 1, 71 slot 2; 204 lines seen only in straightbet; size left at the default M,H). Only
+    `command` moved. Of the other sightings of multi-sighting quake lines, 75% show the quake too.
+  - **Held.** The loop quake (a smooth 1 s wobble) and three sustained jitters are held.
+  - **cardout.** A narration line takes the card off by itself (probe). On 1,258 x1 card lines the card is still there
+    1.5 s after its text, so no mid-line `cardout` is seen.
+  - **profileset.** The library's battle/day/echidna/evening are within 5% of the base picture. The heartbeat pulse
+    (dims 13% every 2.0 s) is found in the library and absent from the x1 recordings; sepia and negative are absent too.
+  - **lensflare.** `lensflare01` draws nothing visible in the client.
+  - **wait.** In the client a slot-2 `wait,N` replaces the auto-mode margin: interval = 0.101 × chars + N + 0.05 s
+    (library lines with N = 1.5 / 3.0 sit at −0.57 / +0.93 s from the plain model). The x1 tail above +1 s on plain
+    line pairs is mostly lines missing from the sighting index, black screens and scene charts, so no wait is written.
+  None of cardout, profileset, lensflare or wait is written.
 - `apply_detections.py` on a line that gets its first command writes `_src.data_command` in a different key position
   than the next run does: the second run reorders `_src` keys (same JSON value), the third changes nothing. The
   published scenario files are identical from the first run.
@@ -393,7 +412,7 @@ Run Python scripts with `python -I` (isolated: a script folder must never shadow
 5. `apply_detections.py`, then `viewer/tools/build_data.py`, **before** card detection. Characters are rendered with their background's lighting, so cards detected over the server's backgrounds score 0–20% confident instead of ~95% (a 2026-11-04 run).
 6. Card detection: `node viewer/tools/run.mjs detect "<query>"` (query: `files=…&out=…` for some sections, `placement=<families>` to refit placement, `cards=keep` for motions only). It ends with `check_detect.py`, which fails the run when the results look broken: one motion on most lines, motions that rendered alike, or under 30% confident cards. Never apply results that failed it.
 6b. Text: `verify_text.py run archive/detect/text_verify.json --native --workers 10` (about 45 minutes, CPU only), `text_fix.py build archive/detect/text_verify.json <precision.json> archive/detect/text_fix.json --workers 10` (precision table in `docs/notes/d2-text-fixes.md`; `--hold 'video|t=reason'` keeps a line out), `text_fix.py sheets archive/detect/text_fix.json archive/detect/text_review`. `apply_detections.py` applies `text_fix.json`. Redo it after any change of the line set (the overlay is keyed by `_src.video`/`t` and applies only to the text it was made against).
-7. `reconcile_choices.py --arrows archive/detect/arrows.json` (writes `archive/detect/choices_wiki.json` from the wiki list, the arrows and the points), then `detect_commands.py detect` (needs the survey tracks; writes `commands_detect.json` and `commands.json`; `check_detect.py` checks it), then `apply_detections.py` (applies its `apply` / `apply_label` options, derives the faces, writes the commands) and `viewer/tools/build_data.py` again. Since 2026-11-15 one `apply_detections.py` run reproduces the published data from the build and the overlays (a second run changes nothing); `transplant_metadata.py` is retired.
+7. `reconcile_choices.py --arrows archive/detect/arrows.json` (writes `archive/detect/choices_wiki.json` from the wiki list, the arrows and the points), then `detect_commands.py detect` (needs the survey tracks; writes `commands_detect.json` and `commands.json`; `check_detect.py` checks it), then the reviewed commands in this order: `detect_cutin.py commands`, `fog_episodes.py`, `detect_quake.py review` (after `detect_quake.py scan`; the verdicts live in `quake_review.json` and are kept on a re-run), `review_commands.py` (flash, sound, white-sweep, fog and quake overlays into `commands.json`). Then `apply_detections.py` (applies its `apply` / `apply_label` options, derives the faces, writes the commands) and `viewer/tools/build_data.py` again. Since 2026-11-15 one `apply_detections.py` run reproduces the published data from the build and the overlays (a second run changes nothing); `transplant_metadata.py` is retired.
 
 After a rebuild that changes the line set (2026-11-12, D1): `finalize_rebuild.py` drops all detection edits, so keep `archive/backup/annotated_before_*`, run `rekey_detections.py` on `faces.json`, `cards.json` and `bg.json` (they carry scenario ids), `apply_detections.py`, then `build_data.py`. `apply_voices.py` needs the system Python (`pykakasi`).
 8. Check the affected scenes: `node viewer/tools/run.mjs compare <section>@<scene>,…`

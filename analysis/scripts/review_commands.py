@@ -10,6 +10,8 @@ classes it owns on every run (detect_commands.py and detect_cutin.py own the oth
                         (the client keeps the fog only across lines that repeat it: make_fx_probe.py keep / start)
   fx_white_review.json  verdict flash02 / fx_<name>, several joined by '+' (the flash02 sweep; commands the two
                         reviews above already give are skipped)
+  quake_review.json     accepted quake events (detect_quake.py)  -> class quake, quake,cardquake; a second quake on
+                        the same sighting (more than 0.5 s after the first) goes to slot 2 when the first is in slot 1
 
 Slot: the client runs command[1] after the card comes in and before the text, command[2] after the text panel is set
 (docs/client-spec.md section 2). An effect whose onset is before t + SLOT2_FROM (t = the line's text) goes to slot 1,
@@ -27,7 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import detect_fx  # noqa: E402
 
 D = detect_fx.DETECT
-OWN = ('playfx_flash', 'playfx_effect', 'playfx_fog')
+OWN = ('playfx_flash', 'playfx_effect', 'playfx_fog', 'quake')
 SLOT2_FROM = 0.3
 FOG_CMD = 'playfxstate,adv_ef_black_fog,0'
 
@@ -106,6 +108,31 @@ def main():
                        'the first line without it clears the fog at once',
                 state='0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) '
                       'and state 1 (0.01) in the client; not established')))
+    qk = json.load(open(os.path.join(D, 'quake_review.json'), encoding='utf-8'))
+    cal = qk['meta']['calibration']
+    for lk, v in qk['lines'].items():
+        if not v['command']:
+            continue
+        acc = [e for e in v['events'] if (e['review'] or {}).get('verdict') == 'accept']
+        by_s = collections.defaultdict(list)
+        for e in acc:
+            by_s[e['sighting']].append(e)
+        sk, evs = max(by_s.items(), key=lambda x: (len(x[1]), -x[1][0]['t']))
+        evs.sort(key=lambda e: e['t'])
+        quakes = [evs[0]]
+        for e in evs[1:]:
+            if e['t'] - quakes[-1]['t'] > 0.5:
+                quakes.append(e)
+        slots = [1 if quakes[0]['start'] < SLOT2_FROM else 2] + ([2] if len(quakes) > 1 and quakes[0]['start'] < SLOT2_FROM else [])
+        for j, (q, slot) in enumerate(zip(quakes, slots)):
+            add[f'{lk}#quake{j}'] = (v, entry('quake', v['command'], slot, 'medium', dict(
+                note=f"card quake (horizontal, {q['nframes']} frames, peak-to-peak {q['p2p']}) {q['start']:+.1f} s from the "
+                     f"line's text on {q['sighting']}; {len(acc)} accepted event(s) on {len(by_s)} sighting(s); reviewed: "
+                     f"{q['review']['by']}", overlay='archive/detect/quake_review.json',
+                events=[e['event'] for e in acc],
+                size='defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting',
+                calibration=f"library {cal['on_quake_lines']}/{cal['library_events']} events on quake lines; client "
+                            f"without quakes: {cal['client_without_quakes']}")))
     n = collections.Counter()
     for k, (v, c) in add.items():
         lk = k.split('#')[0]

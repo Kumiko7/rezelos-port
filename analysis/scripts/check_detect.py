@@ -15,10 +15,15 @@ candidate the same score and the first one wins (2026-11: 'bikkuri' on 1,142 of
             black runs are bimodal (the 0.5-0.7 s bin is smaller than the 0.7-1.0 s bin), at least MIN_WIPES applied
   playfx  - (detect_cutin.py) item cut-ins: a clean gap in the picture-match scores, no ambiguous matches, a small share of the
             sightings, at least MIN_CUTIN_ITEMS different items, none on the black-fog sightings
+  quake   - (detect_quake.py) the stored calibration: at least MIN_QUAKE_LIB of the library events on quake lines, at least
+            MIN_QUAKE_ONESHOT of the 14 one-shot quake lines found, 0 events on the client captures without quakes; the
+            review: every event inside a line window has a verdict, accepted events at most MAX_QUAKE_LINE_SHARE of the
+            lines, every line with a command in commands.json (class quake) and no other
   arrows  - (detect_arrows.py) frames with an up and a down arrow on one stat must be 0; histogram of the
             patterns of the sightings; at least MIN_ARROW_SIGHTS of the sightings must show an arrow
 
 usage: check_detect.py [cards.json] [--bg bg.json] [--points points.json] [--arrows arrows.json] [--commands commands_detect.json]
+                       [--quake quake_review.json]
 exit status 1 when any check fails.
 """
 import collections, json, os, re, sys
@@ -166,6 +171,34 @@ def check_playfx(cut, events):
     return ok
 
 
+MIN_QUAKE_LIB = 0.9          # share of the library events that sit on quake lines (2026-11-16: 39/40, the other a cut-in)
+MIN_QUAKE_ONESHOT = 12       # of the 14 one-shot quake lines (2026-11-16: 13, S,V missed)
+MAX_QUAKE_LINE_SHARE = 0.08  # lines with an accepted quake among all rebuilt lines (2026-11-16: 262 of 6452)
+
+
+def check_quake(ov, commands):
+    cal = ov['meta']['calibration']
+    lib = cal['on_quake_lines'] / max(cal['library_events'], 1)
+    neg = sum(cal['client_without_quakes'].values())
+    events = [e for v in ov['lines'].values() for e in v['events']]
+    none = sum(1 for e in events if not e['review'])
+    acc = {k for k, v in ov['lines'].items() if v['command']}
+    n_lines = sum(1 for f in os.listdir(os.path.join(ARCHIVE, 'rebuild', 'annotated')) if f.endswith('.json') and 'videos' not in f
+                  for x in json.load(open(os.path.join(ARCHIVE, 'rebuild', 'annotated', f), encoding='utf-8')))
+    have = {k for k, v in (commands or {}).get('lines', {}).items() if any(c['class'] == 'quake' for c in v['commands'])}
+    ok = True
+    for name, bad, msg in (
+            ('library', lib < MIN_QUAKE_LIB, f"{cal['on_quake_lines']}/{cal['library_events']} library events on quake lines (>= {MIN_QUAKE_LIB:.0%}); false: {cal['false']}"),
+            ('one-shot', cal['one_shot_found'] < MIN_QUAKE_ONESHOT, f"{cal['one_shot_found']}/{cal['one_shot_quake_lines']} one-shot library quakes found (>= {MIN_QUAKE_ONESHOT}); missed {cal['missed']}"),
+            ('negatives', neg > 0, f"{neg} events on client captures without quakes {cal['client_without_quakes']}"),
+            ('verdicts', none > 0, f'{none} of {len(events)} events in line windows without a verdict; {ov["meta"]["verdicts"]}'),
+            ('share', len(acc) > MAX_QUAKE_LINE_SHARE * n_lines, f'{len(acc)} of {n_lines} lines with a quake (max {MAX_QUAKE_LINE_SHARE:.0%})'),
+            ('applied', acc != have, f'{len(acc & have)} lines in both the review and commands.json; only review {len(acc - have)}, only commands {len(have - acc)}')):
+        ok &= not bad
+        print(f"{'FAIL' if bad else 'ok  '} quake {name}: {msg}")
+    return ok
+
+
 def main():
     args = sys.argv[1:]
     opt = lambda k, d: args[args.index(k) + 1] if k in args else d
@@ -188,6 +221,9 @@ def main():
     fxev = load(os.path.join(ARCHIVE, 'detect', 'fx_events.json'))
     if cut and fxev:
         print('== playfx'); ok &= check_playfx(cut, fxev)
+    quake = load(opt('--quake', os.path.join(ARCHIVE, 'detect', 'quake_review.json')))
+    if quake:
+        print('== quake'); ok &= check_quake(quake, load(os.path.join(ARCHIVE, 'detect', 'commands.json')))
     arrows = load(opt('--arrows', os.path.join(ARCHIVE, 'detect', 'arrows.json')))
     if arrows:
         print('== arrows'); ok &= check_arrows(arrows)
