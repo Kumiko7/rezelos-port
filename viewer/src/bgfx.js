@@ -176,7 +176,10 @@ class System {
       if (p.age >= p.life) { p.sp.destroy(); return false; }
       p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.spin * dt;
       if (d.noise) {
-        const [nx, ny] = this.noise(p.x, p.y), k = minMax(d.noise.strength) * (d.noise.positionAmount ?? 1) * dt;
+        // positionAmount and scrollSpeed are MinMaxCurves: multiplied as objects they made every position NaN, so a system
+        // with a noise module was never drawn (the black fog's main system, until 2026-11-16)
+        const amount = d.noise.positionAmount == null ? 1 : minMax(d.noise.positionAmount);
+        const [nx, ny] = this.noise(p.x, p.y), k = minMax(d.noise.strength) * amount * dt;
         p.x += nx * k; p.y += ny * k;
       }
       if (draw) this.draw(p);
@@ -187,7 +190,7 @@ class System {
   // Noise module: a smooth field in [-1, 1] over position (frequency) and time (scrollSpeed),
   // moving particles at up to `strength` units/s (a stand-in for Unity's curl noise)
   noise(x, y) {
-    const n = this.def.noise, f = n.frequency ?? 1, t = this.time * (n.scrollSpeed || 0), [a, b] = this.noisePhase;
+    const n = this.def.noise, f = n.frequency ?? 1, t = this.time * (n.scrollSpeed ? minMax(n.scrollSpeed) : 0), [a, b] = this.noisePhase;
     x *= f; y *= f;
     return [Math.sin(1.7 * x + 0.9 * y + a + t) * Math.cos(1.3 * y - 0.6 * x + b),
             Math.sin(1.5 * y - 0.8 * x + b + t) * Math.cos(1.1 * x + 0.7 * y + a)];

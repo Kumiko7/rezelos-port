@@ -11,11 +11,11 @@ Live2DModel.registerTicker(PIXI.Ticker);
 // The canvas scaler matches width (1080); the recordings show a 3:4 screen, so
 // the panel is 1080x1440 (814x1080 in the recordings, scale 1080/814).
 export const W = 1080, H = 1440;
-// the black fog's size against the real client (probe_state2, 2026-11-16): fitted on state 0's plateau (client 90 of
-// 125 in the scene region, street + subaru01: 5.4 gave 100, 6.2 gave 86), checked on state 1 (client about 18: 6.0 gives
-// about 35, so the client's state 1 closes harder than the size explains; docs/notes/v4-fog.md)
-const FOG_UNITS = 6.0;
-const EFFECT_UNITS = 5.4;       // screen effects: world units to the screen's height (fitted: black fog vs the recordings)
+// Screen effects (background prefabs such as the black fog): world units to the screen's height, one value for all of
+// them. Fitted on the black fog against the real client (probe_state2, 2026-11-16, after the noise fix in bgfx.js): no
+// size fits both of its states (state 0 wants about 5.0, state 1 about 5.4-6); 5.4 is state 1's, which 65 of the 73
+// fog lines use (four runs pooled: state 1 +0.6 levels, state 0 11 too dark). docs/notes/v4-fog.md
+const EFFECT_UNITS = 5.4;
 export const REC = W / 814;
 export const BG_SCALE = 920 / 814;
 
@@ -186,7 +186,7 @@ export class Stage {
     this.effectDef = fetch(`/bgfx/${prefab}.json`).then(r => r.json()).catch(() => null);
     const def = await this.effectDef;
     if (!def || name !== this.effectName) return;
-    this.effect = new BackgroundFx(def, H / (prefab === 'adv_ef_black_fog' ? FOG_UNITS : this.effectUnits), [0, 0, W, H]);
+    this.effect = new BackgroundFx(def, H / this.effectUnits, [0, 0, W, H]);
     this.effectLayer.addChild(this.effect.view);
   }
 

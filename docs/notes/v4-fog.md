@@ -43,9 +43,29 @@ The data had trigger 0 on all 69 fog lines (`review_commands.py`, state "not est
   - A fog created by `playfxstate` starts in the default state.
   - A different trigger on a later line switches the running effect: new particles take the state's values and existing ones keep theirs. It no longer rebuilds the effect.
   - The same trigger again does nothing.
-- **Fog size:** `FOG_UNITS` = 6.0 for the fog only; other screen effects keep 5.4.
-  - Fitted on the client's state-0 plateau: 5.4 gave 100, 6.2 gave 86, client 90.
-  - Checked on state 1: 6.0 gives about 35 against the client's about 18. The client's state 1 closes harder than the size explains, and that gap is open.
+- **Fog size (first fit, superseded):** `FOG_UNITS` = 6.0 for the fog only. It was fitted on the client's state-0 plateau (5.4 gave 100, 6.2 gave 86, client 90) and left state 1 at about 35 against the client's about 18. Both numbers came from a fog whose main system was never drawn (next section).
+
+## The noise bug and the refit (2026-11-16)
+
+- **Bug:** `bgfx.js` multiplied the noise module's `positionAmount` and `scrollSpeed` as numbers, but they are MinMaxCurve objects. Every particle position of a system with a noise module became NaN, so the fog's main system ("Particle System", a donut with noise) was never drawn. Only "around" (a donut without noise) was drawn, and every fit before this one was a fit of that half fog.
+  - Fixed: both go through `minMax`, as `fx.js` already did. Only the black fog is affected: the other three prefabs with a noise module (`adv_ef_juliusspecial01`, `adv_ef_zangeki01/02`) are only played by `playfx`, through `fx.js`.
+- **Probe:** section 9205 (`archive/calibration/cal_fogstate.json`) replays `probe_state2` against its client capture `cl_probe_state2`. `analysis/scripts/fog_series.py <tags> [--pool]` prints the viewer/client scene level per line and moment, and the absolute and signed mean by state.
+- **The fog is random:** four runs of the same code gave state 0 at −5.4 to −16.2 levels (viewer − client). Single-run differences under about 10 levels mean nothing. `--pool` averages runs.
+- **Size scan** (one run each, signed mean viewer − client):
+
+  | world units / screen height | state 0 | state 1 |
+  | --- | --- | --- |
+  | 4.6 | +2.5 | +28.4 |
+  | 5.0 | +1.7 | +21.4 |
+  | 5.4 | −5.4 | +9.0 |
+  | 7 | −23.9 | −11.0 |
+  | 9 | −42.7 | −18.2 |
+
+  A smaller fog (more units) darkens the centre: it is a black ring closing inward. No size fits both states: state 0 wants about 5.0 and state 1 about 5.4–6.
+- **Chosen: 5.4, the value the other screen effects use** (one `EFFECT_UNITS` in `stage.js`; `FOG_UNITS` is gone).
+  - Fitted on state 1, because 65 of the 73 published fog lines are in state 1. Four runs pooled give state 1 +0.6 on average.
+  - Checked on state 0: −11.2 pooled, so the 8 state-0 lines are too dark.
+- **Tried after the fix, not kept:** noise strength divided by frequency under damping (`noisedamp`), and the emission direction through the shape scale (`shapedir`). Both put state 0 at −25 to −27. They and the earlier `noisek` / `donut=radial` flags were removed from `bgfx.js`.
 
 ## Result (×1, mean |viewer − recording| scene level per line)
 
@@ -55,8 +75,28 @@ The data had trigger 0 on all 69 fog lines (`review_commands.py`, state "not est
 | 1028:170-190 | 20.9 → 9.8 (12 lines) | 11.9 |
 | 1009:78-88 | 18.2 → 12.9 (5 lines) | 11.2 |
 
+After the noise fix, with the くりあ tone mapped back (2026-11-16, tag `v4c`). Before = the `v4b` runs above, re-read with the tone mapping. Frames where either side shows a white flash (over 200) are left out: one moment each on 1025:133 (`flash02`) and 1009:87 (`zangeki01`) catches the viewer's flash and the recording's fog.
+
+| Section | Fog lines, before → after | Other lines (before, tone mapped) |
+| --- | --- | --- |
+| 1025 | 10.0 → 7.5 (12 lines) | 3.6 |
+| 1028 | 7.8 → 7.3 (13) | 2.9 |
+| 1009 | 8.4 → 5.9 (7) | 4.8 |
+
+The viewer is darker than the recordings on most fog lines (−5 to −12 levels), as on the probe's state 0. The other lines' 3–5 confirm the tone finding: unmapped they read 6–12.
+
 ## Open
 
-- **State 1 in the viewer** stays lighter than the client (about 35 against about 18 on the probe).
-- **Dark night backgrounds** (stealshop c, ruins) render about 15 levels brighter in the viewer than in the recordings, without any fog (viewer 36–44 against 20–30). Bright scenes match (125 / 123). That is the "other lines" residual above, and it is a background lighting question, not the fog.
-- **The four dark first lines** (1009:82, 1028:176, 1025:129, 1026:88).
+- **State 1's movement** (after the noise fix, 2026-11-16). On average state 1 now matches the client. But the client closes the centre to about 7 and then partly reopens it (7 → 27 in a few seconds), while the viewer holds flat at about 30. The particle dynamics differ (noise, size over lifetime, or the state switch), not the size.
+- **State 0 is about 11 levels too dark** at the chosen size (8 published lines).
+- ~~Dark night backgrounds~~ (2026-11-16): the くりあ recordings' tone, not the viewer.
+  - Their uploads hold full-range values under a limited-range flag, so decoded the darks come out about 15 under the texture: (x − 16) · 255/219, the same in all 8 videos.
+  - straightbet and the client captures follow the texture.
+  - `compare.js` and `fog_states.py` now map 0N_ levels back (`docs/findings.md`, V4).
+  - The "other lines" residual of 1025 / 1028 above was measured against 08_ / 07_ unmapped.
+- **The four dark first lines** (2026-11-16). These were 1009:82, 1028:176, 1025:129 and 1026:88 in the line set of the time; they are now 85, 180, 129 and 94. Each opens on black or near-black frames, and `fog_states` measured those:
+  - **1028:180** is black for its first 6 s, and the scene comes up with the fog already built. A fresh trigger 0 has those 6 s to build behind the black.
+  - **1009:85** opens on the near-black frames of the two lines before it. Its card comes in at +5.5 s at the base's level, so the fog there is open.
+  - **1025:129** shows the sides fully black 0.2 s in, after an all-black line 128. A fresh fog needs about 4 s, so the trigger is on 128. The episode now starts there (`fog_episodes.py`), and 129 takes its measured state.
+  - **1026:94** shows the same, after 11 s of black at the end of 93. 93's visible part has no fog, so the data has no line to put the trigger on. It stays at 0.
+  - `fog_states.py` now measures an episode's first line at its first moments with the scene up (black frames skipped). It does not do this on later lines, where a closed fog is near black too.

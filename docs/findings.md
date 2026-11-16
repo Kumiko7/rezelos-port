@@ -319,7 +319,7 @@ Remaining gaps:
 
 - **Motions (fixed 2026-11-04).** Until then motion detection was mostly broken: a motion that once failed to load during a long run was cached as missing, scored as the unposed model, and the first motion in the list (`bikkuri`, a startle) won the tie, on 1,142 of 1,366 lines in the v4 detection. Two causes, both fixed: failed requests were cached (now retried and never cached; a motion that does not load is skipped), and a Live2D model instance can silently stop updating its drawn pose after many renders (detection now loads a fresh instance per line, with a per-line check that different motions render differently). Clean motions are applied; a motion that confirms the scenario's own is now played too, and a detected "no new motion" starts the idle motion, as detection assumed. On 1010, 1025 and 1029 (4 moments per line) this took lines with a clear scene match from 384 to 410 of 458.
 - **Pose and expression within a line.** Beyond which motion: the motion phase, blinks and mouth differ. Picking a phase per line gains only ~0.03, and "no new motion" (idle) is often right but has to keep the previous loop playing rather than restart the idle motion.
-- **Fog density.** The recordings' fog leaves the middle much darker than the particle simulation does; nothing in the effect's data explains it.
+- **Fog density.** The recordings' fog leaves the middle much darker than the particle simulation does; nothing in the effect's data explains it. (2026-11-16: largely the fog's main system not being drawn (noise NaN, V4) and state 1 missing from the data. What is left: fog lines 6–8 levels from the recordings against 3–5 elsewhere.)
 - **Dark scenes** (the prologue forest) correlate poorly because there is little contrast to compare.
 - **Choices:** the face suffixes `_01` (selecting) and `_03` (IF route) are not drawn (only `_02`; the faces come from `gain_points`, 204 options now have the wiki's values), the handle's glow, the points-bar sparkle after a choice and the Connecting mark are not reproduced; the card's shrink and fall are fitted to the recordings, not decoded from `CardBehaviour`; reply voices are unknown.
 - **Branching sections** are only partly covered by a full run (it follows one route).
@@ -373,7 +373,17 @@ server's id even when it was not one of the tied outfits, which showed Subaru in
     lines.
   - The viewer switches the running effect's state instead of rebuilding it.
   - Fog lines' level residual is now in line with other lines.
-  - Dark night backgrounds render about 15 levels too bright in the viewer (open).
+  - "Dark night backgrounds render about 15 levels too bright" was the recordings, not the viewer (2026-11-16). くりあ's uploads (01_–08_) hold full-range values flagged as limited range (bt709, range tv, like every recording), so decoded they come out expanded: y = (x − 16) · 255/219.
+    - **Evidence:** background texture against recording, per pixel over the side strips of 1455 confidently detected lines. In くりあ a texture at 24 reads 7, 40 reads 26 and 232 reads 245, the same in all 8 videos within about 3 levels. straightbet follows the texture within 1–3 levels, and so do the client captures (0.94x + 3). An example is V4's 1009:78 against 05_: the viewer read 39.5 and the recording 26.4, which maps back to 38.7.
+    - **Consequence:** the dark stealshop / ruins lines measured against 07_ / 08_ read 15 under the viewer, which draws the textures unlit, as the client does.
+    - **Changes:** `compare.js` maps a 0N_ frame's absolute level back (`screenLevel`), and `fog_states.py` takes its ratios on the mapped grey. Correlations are not affected: an affine tone change cancels in a mean-free unit vector.
+    - **Not redone:** the lighting viewport fit (`VIEWPORT`), which used absolute card colours from both sources.
+  - **The fog's main system was never drawn until 2026-11-16.** `bgfx.js` multiplied the noise module's `positionAmount` and `scrollSpeed` (MinMaxCurve objects) as numbers, so every particle of a system with a noise module had a NaN position. Of the fog's two donuts, only "around" was drawn. Every earlier fog fit (`FOG_UNITS` 6.0, `EFFECT_UNITS` 5.4) was a fit of that half fog. Only the fog was affected: `fx.js`, which plays the other noise prefabs, read the curves correctly.
+    - **Refit on the client probe** (section 9205, `cal_fogstate` against `cl_probe_state2`; `fog_series.py`): no size fits both states. State 0 wants about 5.0 world units to the screen's height, state 1 about 5.4–6.
+    - **The fog is random:** four runs of the same code differ by up to 11 levels on state 0. Fits pool runs (`fog_series.py --pool`).
+    - **Chosen:** 5.4, shared with the other screen effects (`FOG_UNITS` removed). State 1 holds 65 of the 73 published fog lines, and on it the pooled bias is +0.6. State 0 is 11 too dark.
+    - **The difference that is left is in the dynamics:** the client closes state 1 to about 7 and partly reopens it, while the viewer holds about 30.
+    - **Against the recordings** (fog lines, tone mapped): 1025 10.0 → 7.5, 1028 7.8 → 7.3, 1009 8.4 → 5.9 levels, with other lines at 3–5 (`docs/notes/v4-fog.md`).
 - Matching recordings by residual image sequences at the matcher's own onsets. D4's global features do not transfer
   (0 cut-ins). Held-out validation: item cut-ins 47/51 lines, with 8% of plain card changes called an effect (thr 0.5,
   margin 0.05). くりあ 11/11; straightbet 29/40 at margin 0.1. Black fog 0/14: a slow fade needs a level-difference
@@ -463,6 +473,13 @@ Run Python scripts with `python -I` (isolated: a script folder must never shadow
 7. `reconcile_choices.py --arrows archive/detect/arrows.json` (writes `archive/detect/choices_wiki.json` from the wiki list, the arrows and the points), then `detect_commands.py detect` (needs the survey tracks; writes `commands_detect.json` and `commands.json`; `check_detect.py` checks it), then the reviewed commands in this order: `detect_cutin.py commands`, `fog_episodes.py`, `detect_quake.py review` (after `detect_quake.py scan`; the verdicts live in `quake_review.json` and are kept on a re-run), `review_commands.py` (flash, sound, white-sweep, fog and quake overlays into `commands.json`). Then `apply_detections.py` (applies its `apply` / `apply_label` options, derives the faces, writes the commands) and `viewer/tools/build_data.py` again. Since 2026-11-15 one `apply_detections.py` run reproduces the published data from the build and the overlays (a second run changes nothing); `transplant_metadata.py` is retired.
 
 After a rebuild that changes the line set (2026-11-12, D1): `finalize_rebuild.py` drops all detection edits, so keep `archive/backup/annotated_before_*`, run `rekey_detections.py` on `faces.json`, `cards.json` and `bg.json` (they carry scenario ids), `apply_detections.py`, then `build_data.py`. `apply_voices.py` needs the system Python (`pykakasi`).
+Since 2026-11-16, the following also apply:
+- `segment_ocr.py` takes `--unread archive/detect/unread_lines.json`, for the dash- and dot-only lines (`docs/notes/d1-unread-lines.md`).
+- The line-keyed review overlays carry the scenario id they were made for, so after the rebuild run `rekey_line_overlays.py archive/detect/fx_*_review.json archive/detect/fx_rank_cutin.json archive/detect/fx_se_cutin.json`. Do it before step 7, or `apply_detections` skips their commands as stale and `review_commands.py` stops.
+- `fog_episodes.py` names its episodes by line key.
+- Lines that are new to a quake window need verdicts (`detect_quake.py review --unreviewed`, then `--verdicts`), or `check_detect` fails.
+- New lines need `verify_text.py run --keys` and `text_fix.py build`.
+- `fog_states.py` reads each line's card, so it runs after card detection is applied, then `review_commands.py` and `apply_detections.py` again.
 8. Check the affected scenes: `node viewer/tools/run.mjs compare <section>@<scene>,…`
 
 The project is a git repository: code, docs, the scenario archive, the rebuild and the current detection results are tracked; game files, recordings, caches and generated viewer data are ignored (`.gitignore`).

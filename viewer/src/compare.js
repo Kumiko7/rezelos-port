@@ -44,6 +44,10 @@ const PLAY_X1 = QUERY.get('play') === '1';
 const SPEEDUP = { sb_: 5 };
 const speedOf = video => (MSCALE === 'auto' ? Object.entries(SPEEDUP).find(([k]) => (video || '').startsWith(k))?.[1] : null) || 1;
 const isSb = video => (video || '').startsWith('sb_');
+// くりあ's uploads (01_-08_) hold full-range values flagged as limited range, so decoded they come out expanded,
+// (y - 16) * 255 / 219: dark backgrounds read about 15 levels under the texture (bg_tone, 2026-11-16, all 8 videos);
+// straightbet's and the client captures follow the texture. Absolute levels of a 0N_ frame are mapped back.
+const screenLevel = (video, v) => (/^0\d_/.test(video || '') ? v * 219 / 255 + 16 : v);
 const sightings = line => [line._src, ...(line._src?.copies || [])].filter(s => s?.video);
 const FLAT_VARIANCE = 9;                        // grey levels squared: below this a region is plain
 
@@ -302,7 +306,7 @@ export class Compare {
       // on a near-uniform frame, the level is what can be compared (V4)
       const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
       f.level = [grayRegion(cv, cv.width, cv.height, REGIONS.scene), grayRegion(frame, PANEL.w, PANEL.h, REGIONS.scene)]
-        .map(a => +mean(a).toFixed(1));
+        .map((a, i) => +(i ? screenLevel(src.video, mean(a)) : mean(a)).toFixed(1));
       const mine = grayRegion(cv, cv.width, cv.height, FIT_VIEWER);
       f.fit = Object.fromEntries(FIT_ZOOMS.map(z => [+z.toFixed(3), +corr(mine, grayRegion(frame, PANEL.w, PANEL.h, zoomed(FIT_VIEWER, z))).toFixed(2)]));
       // &keep=1: the card region of both, small, as data URLs (V3: looking at poses side by side)
