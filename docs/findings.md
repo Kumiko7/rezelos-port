@@ -357,6 +357,13 @@ server's id even when it was not one of the tied outfits, which showed Subaru in
   applied), 6 other or unclear. Applied through `review_commands.py`: 80 more lines (only `command` moved). Chapter 1
   now has 170 playfx commands on 162 lines: cut-ins 56, flash02 51, zangeki01 31, protect01 13, zangeki02 8, iceshield01 6,
   smoke01 2, juliusspecial01, shion_magic, explosion01.
+- **Black fog in the client lasts only while every line repeats it** (probes 2026-11-16, `docs/client-spec.md`
+  `playfxstate`): `playfxstate,adv_ef_black_fog,0` on a line starts or keeps it, the first line without it clears it.
+  Six reviewed fog episodes in the Elsa fight (`fog_episodes.py`, `fog.json`: 69 lines, onset one line before the old
+  label in three) now carry `playfxstate,adv_ef_black_fog,0` in slot 1 on every line (class `playfx_fog`), the fog
+  label on every episode line and the scene background where the background step had read plain black (9 lines);
+  s1029:210 lost its wrong label. State 0 is a choice: the recordings darken the sides to about 0.12 of their
+  brightness, between the client's state 0 (0.33) and state 1 (0.01).
 - `apply_detections.py` on a line that gets its first command writes `_src.data_command` in a different key position
   than the next run does: the second run reorders `_src` keys (same JSON value), the third changes nothing. The
   published scenario files are identical from the first run.

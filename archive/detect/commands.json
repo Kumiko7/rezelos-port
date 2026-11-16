@@ -30,9 +30,10 @@
    "script": "analysis/scripts/review_commands.py",
    "classes": [
     "playfx_flash",
-    "playfx_effect"
+    "playfx_effect",
+    "playfx_fog"
    ],
-   "lines": 114,
+   "lines": 183,
    "skipped_same_as_flash": [
     "07_E4zK5O4jaoc|1531.0",
     "08_WvmNEhkuZVs|1070.167"
@@ -3945,6 +3946,20 @@
      },
      "confidence": "medium",
      "apply": true
+    },
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: comes in from black with the scene on 129 (127-128 are black); 140 is black (middle grey 3)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 2,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
     }
    ]
   },
@@ -4086,6 +4101,20 @@
        }
       ],
       "timing": "no wait written; the flash comes this long after the text in the recordings"
+     },
+     "confidence": "medium",
+     "apply": true
+    },
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: comes in from black with the scene on 129 (127-128 are black); 140 is black (middle grey 3)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 2,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
      },
      "confidence": "medium",
      "apply": true
@@ -4278,6 +4307,20 @@
        }
       ],
       "timing": "no wait written; the flash comes this long after the text in the recordings"
+     },
+     "confidence": "medium",
+     "apply": true
+    },
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: returns from a 4 s black with the fog on 88; 89 and 99 keep black sides; a new scene on 102",
+      "overlay": "archive/detect/fog.json",
+      "episode": 3,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
      },
      "confidence": "medium",
      "apply": true
@@ -4895,6 +4938,20 @@
      },
      "confidence": "low",
      "apply": true
+    },
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 82 (level event sb_5fbYcBgnE9Q|512.1; 05_ shows it 3 s before 83); a clip follows 86",
+      "overlay": "archive/detect/fog.json",
+      "episode": 0,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
     }
    ]
   },
@@ -5475,6 +5532,20 @@
      },
      "confidence": "low",
      "apply": true
+    },
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: comes in from black with the scene on 129 (127-128 are black); 140 is black (middle grey 3)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 2,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
     }
    ]
   },
@@ -5690,6 +5761,20 @@
       ]
      },
      "confidence": "low",
+     "apply": true
+    },
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: returns from a 4 s black with the fog on 88; 89 and 99 keep black sides; a new scene on 102",
+      "overlay": "archive/detect/fog.json",
+      "episode": 3,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
      "apply": true
     }
    ]
@@ -7079,6 +7164,1266 @@
         "peak": 211.7
        }
       ]
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "05_XBX05ziMNiU|480.0": {
+   "scenario_id": 82,
+   "section": "ch001_s1009.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog enters on this line: enters on 82 (level event sb_5fbYcBgnE9Q|512.1; 05_ shows it 3 s before 83); a clip follows 86",
+      "overlay": "archive/detect/fog.json",
+      "episode": 0,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "05_XBX05ziMNiU|486.833": {
+   "scenario_id": 83,
+   "section": "ch001_s1009.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 82 (level event sb_5fbYcBgnE9Q|512.1; 05_ shows it 3 s before 83); a clip follows 86",
+      "overlay": "archive/detect/fog.json",
+      "episode": 0,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "05_XBX05ziMNiU|500.0": {
+   "scenario_id": 85,
+   "section": "ch001_s1009.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 82 (level event sb_5fbYcBgnE9Q|512.1; 05_ shows it 3 s before 83); a clip follows 86",
+      "overlay": "archive/detect/fog.json",
+      "episode": 0,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "05_XBX05ziMNiU|504.833": {
+   "scenario_id": 86,
+   "section": "ch001_s1009.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 82 (level event sb_5fbYcBgnE9Q|512.1; 05_ shows it 3 s before 83); a clip follows 86",
+      "overlay": "archive/detect/fog.json",
+      "episode": 0,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|437.667": {
+   "scenario_id": 123,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog enters on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|442.333": {
+   "scenario_id": 124,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|446.333": {
+   "scenario_id": 125,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|449.667": {
+   "scenario_id": 126,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|454.333": {
+   "scenario_id": 127,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|460.5": {
+   "scenario_id": 128,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|462.333": {
+   "scenario_id": 129,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|466.167": {
+   "scenario_id": 130,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|469.333": {
+   "scenario_id": 131,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|471.667": {
+   "scenario_id": 132,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|475.0": {
+   "scenario_id": 133,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|477.667": {
+   "scenario_id": 134,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|479.333": {
+   "scenario_id": 135,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|481.5": {
+   "scenario_id": 136,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|484.833": {
+   "scenario_id": 137,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|487.5": {
+   "scenario_id": 138,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|491.333": {
+   "scenario_id": 139,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_xxjYXiJRYjQ|498.333": {
+   "scenario_id": 140,
+   "section": "ch001_s1024.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 123 (level event sb_xxjYXiJRYjQ|439.5); 128-129 and 132-134 keep black sides; 140 still shows the card faintly (middle grey 8)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 1,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "08_WvmNEhkuZVs|1263.167": {
+   "scenario_id": 129,
+   "section": "ch001_s1025.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog enters on this line: comes in from black with the scene on 129 (127-128 are black); 140 is black (middle grey 3)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 2,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "08_WvmNEhkuZVs|1264.167": {
+   "scenario_id": 130,
+   "section": "ch001_s1025.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: comes in from black with the scene on 129 (127-128 are black); 140 is black (middle grey 3)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 2,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "08_WvmNEhkuZVs|1275.333": {
+   "scenario_id": 132,
+   "section": "ch001_s1025.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: comes in from black with the scene on 129 (127-128 are black); 140 is black (middle grey 3)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 2,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "08_WvmNEhkuZVs|1296.333": {
+   "scenario_id": 135,
+   "section": "ch001_s1025.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: comes in from black with the scene on 129 (127-128 are black); 140 is black (middle grey 3)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 2,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "08_WvmNEhkuZVs|1303.5": {
+   "scenario_id": 136,
+   "section": "ch001_s1025.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: comes in from black with the scene on 129 (127-128 are black); 140 is black (middle grey 3)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 2,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "08_WvmNEhkuZVs|1316.5": {
+   "scenario_id": 137,
+   "section": "ch001_s1025.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: comes in from black with the scene on 129 (127-128 are black); 140 is black (middle grey 3)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 2,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "08_WvmNEhkuZVs|1321.0": {
+   "scenario_id": 138,
+   "section": "ch001_s1025.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: comes in from black with the scene on 129 (127-128 are black); 140 is black (middle grey 3)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 2,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "08_WvmNEhkuZVs|1321.667": {
+   "scenario_id": 139,
+   "section": "ch001_s1025.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: comes in from black with the scene on 129 (127-128 are black); 140 is black (middle grey 3)",
+      "overlay": "archive/detect/fog.json",
+      "episode": 2,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_byZulHjXgp4|555.5": {
+   "scenario_id": 88,
+   "section": "ch001_s1026.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog enters on this line: returns from a 4 s black with the fog on 88; 89 and 99 keep black sides; a new scene on 102",
+      "overlay": "archive/detect/fog.json",
+      "episode": 3,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_byZulHjXgp4|559.167": {
+   "scenario_id": 89,
+   "section": "ch001_s1026.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: returns from a 4 s black with the fog on 88; 89 and 99 keep black sides; a new scene on 102",
+      "overlay": "archive/detect/fog.json",
+      "episode": 3,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_byZulHjXgp4|561.0": {
+   "scenario_id": 90,
+   "section": "ch001_s1026.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: returns from a 4 s black with the fog on 88; 89 and 99 keep black sides; a new scene on 102",
+      "overlay": "archive/detect/fog.json",
+      "episode": 3,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_byZulHjXgp4|565.667": {
+   "scenario_id": 91,
+   "section": "ch001_s1026.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: returns from a 4 s black with the fog on 88; 89 and 99 keep black sides; a new scene on 102",
+      "overlay": "archive/detect/fog.json",
+      "episode": 3,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_byZulHjXgp4|576.667": {
+   "scenario_id": 94,
+   "section": "ch001_s1026.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: returns from a 4 s black with the fog on 88; 89 and 99 keep black sides; a new scene on 102",
+      "overlay": "archive/detect/fog.json",
+      "episode": 3,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_byZulHjXgp4|578.5": {
+   "scenario_id": 95,
+   "section": "ch001_s1026.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: returns from a 4 s black with the fog on 88; 89 and 99 keep black sides; a new scene on 102",
+      "overlay": "archive/detect/fog.json",
+      "episode": 3,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_byZulHjXgp4|585.167": {
+   "scenario_id": 96,
+   "section": "ch001_s1026.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: returns from a 4 s black with the fog on 88; 89 and 99 keep black sides; a new scene on 102",
+      "overlay": "archive/detect/fog.json",
+      "episode": 3,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_byZulHjXgp4|587.5": {
+   "scenario_id": 97,
+   "section": "ch001_s1026.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: returns from a 4 s black with the fog on 88; 89 and 99 keep black sides; a new scene on 102",
+      "overlay": "archive/detect/fog.json",
+      "episode": 3,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_byZulHjXgp4|592.833": {
+   "scenario_id": 98,
+   "section": "ch001_s1026.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: returns from a 4 s black with the fog on 88; 89 and 99 keep black sides; a new scene on 102",
+      "overlay": "archive/detect/fog.json",
+      "episode": 3,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_byZulHjXgp4|596.0": {
+   "scenario_id": 99,
+   "section": "ch001_s1026.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: returns from a 4 s black with the fog on 88; 89 and 99 keep black sides; a new scene on 102",
+      "overlay": "archive/detect/fog.json",
+      "episode": 3,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_byZulHjXgp4|597.5": {
+   "scenario_id": 100,
+   "section": "ch001_s1026.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: returns from a 4 s black with the fog on 88; 89 and 99 keep black sides; a new scene on 102",
+      "overlay": "archive/detect/fog.json",
+      "episode": 3,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_byZulHjXgp4|608.0": {
+   "scenario_id": 101,
+   "section": "ch001_s1026.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: returns from a 4 s black with the fog on 88; 89 and 99 keep black sides; a new scene on 102",
+      "overlay": "archive/detect/fog.json",
+      "episode": 3,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "07_E4zK5O4jaoc|1751.0": {
+   "scenario_id": 176,
+   "section": "ch001_s1028.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog enters on this line: the ruins darken from the sides on 176 (label and level event agree); 189 is black (middle grey 3), a new scene on 190",
+      "overlay": "archive/detect/fog.json",
+      "episode": 4,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "07_E4zK5O4jaoc|1757.5": {
+   "scenario_id": 177,
+   "section": "ch001_s1028.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: the ruins darken from the sides on 176 (label and level event agree); 189 is black (middle grey 3), a new scene on 190",
+      "overlay": "archive/detect/fog.json",
+      "episode": 4,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "07_E4zK5O4jaoc|1768.167": {
+   "scenario_id": 178,
+   "section": "ch001_s1028.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: the ruins darken from the sides on 176 (label and level event agree); 189 is black (middle grey 3), a new scene on 190",
+      "overlay": "archive/detect/fog.json",
+      "episode": 4,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "07_E4zK5O4jaoc|1775.333": {
+   "scenario_id": 179,
+   "section": "ch001_s1028.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: the ruins darken from the sides on 176 (label and level event agree); 189 is black (middle grey 3), a new scene on 190",
+      "overlay": "archive/detect/fog.json",
+      "episode": 4,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "07_E4zK5O4jaoc|1778.333": {
+   "scenario_id": 180,
+   "section": "ch001_s1028.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: the ruins darken from the sides on 176 (label and level event agree); 189 is black (middle grey 3), a new scene on 190",
+      "overlay": "archive/detect/fog.json",
+      "episode": 4,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "07_E4zK5O4jaoc|1782.667": {
+   "scenario_id": 181,
+   "section": "ch001_s1028.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: the ruins darken from the sides on 176 (label and level event agree); 189 is black (middle grey 3), a new scene on 190",
+      "overlay": "archive/detect/fog.json",
+      "episode": 4,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "07_E4zK5O4jaoc|1788.167": {
+   "scenario_id": 182,
+   "section": "ch001_s1028.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: the ruins darken from the sides on 176 (label and level event agree); 189 is black (middle grey 3), a new scene on 190",
+      "overlay": "archive/detect/fog.json",
+      "episode": 4,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "07_E4zK5O4jaoc|1793.0": {
+   "scenario_id": 183,
+   "section": "ch001_s1028.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: the ruins darken from the sides on 176 (label and level event agree); 189 is black (middle grey 3), a new scene on 190",
+      "overlay": "archive/detect/fog.json",
+      "episode": 4,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "07_E4zK5O4jaoc|1801.0": {
+   "scenario_id": 184,
+   "section": "ch001_s1028.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: the ruins darken from the sides on 176 (label and level event agree); 189 is black (middle grey 3), a new scene on 190",
+      "overlay": "archive/detect/fog.json",
+      "episode": 4,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "07_E4zK5O4jaoc|1806.167": {
+   "scenario_id": 185,
+   "section": "ch001_s1028.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: the ruins darken from the sides on 176 (label and level event agree); 189 is black (middle grey 3), a new scene on 190",
+      "overlay": "archive/detect/fog.json",
+      "episode": 4,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "07_E4zK5O4jaoc|1814.167": {
+   "scenario_id": 186,
+   "section": "ch001_s1028.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: the ruins darken from the sides on 176 (label and level event agree); 189 is black (middle grey 3), a new scene on 190",
+      "overlay": "archive/detect/fog.json",
+      "episode": 4,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "07_E4zK5O4jaoc|1818.0": {
+   "scenario_id": 187,
+   "section": "ch001_s1028.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: the ruins darken from the sides on 176 (label and level event agree); 189 is black (middle grey 3), a new scene on 190",
+      "overlay": "archive/detect/fog.json",
+      "episode": 4,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "07_E4zK5O4jaoc|1820.667": {
+   "scenario_id": 188,
+   "section": "ch001_s1028.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: the ruins darken from the sides on 176 (label and level event agree); 189 is black (middle grey 3), a new scene on 190",
+      "overlay": "archive/detect/fog.json",
+      "episode": 4,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "06_aoO02XVDRhw|954.833": {
+   "scenario_id": 75,
+   "section": "ch001_s1029.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog enters on this line: enters on 75 (level events 06_ 958.9, sb_dPJL3kF3aGI 593.9); 82 is a clip. 99 is played inside this episode in the recordings (its sighting 610.7 s lies between 76 at 595.7 s and the clip) and shows the fog",
+      "overlay": "archive/detect/fog.json",
+      "episode": 5,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "06_aoO02XVDRhw|961.167": {
+   "scenario_id": 76,
+   "section": "ch001_s1029.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 75 (level events 06_ 958.9, sb_dPJL3kF3aGI 593.9); 82 is a clip. 99 is played inside this episode in the recordings (its sighting 610.7 s lies between 76 at 595.7 s and the clip) and shows the fog",
+      "overlay": "archive/detect/fog.json",
+      "episode": 5,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "06_aoO02XVDRhw|964.833": {
+   "scenario_id": 77,
+   "section": "ch001_s1029.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 75 (level events 06_ 958.9, sb_dPJL3kF3aGI 593.9); 82 is a clip. 99 is played inside this episode in the recordings (its sighting 610.7 s lies between 76 at 595.7 s and the clip) and shows the fog",
+      "overlay": "archive/detect/fog.json",
+      "episode": 5,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "06_aoO02XVDRhw|970.667": {
+   "scenario_id": 78,
+   "section": "ch001_s1029.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 75 (level events 06_ 958.9, sb_dPJL3kF3aGI 593.9); 82 is a clip. 99 is played inside this episode in the recordings (its sighting 610.7 s lies between 76 at 595.7 s and the clip) and shows the fog",
+      "overlay": "archive/detect/fog.json",
+      "episode": 5,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "06_aoO02XVDRhw|976.333": {
+   "scenario_id": 79,
+   "section": "ch001_s1029.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 75 (level events 06_ 958.9, sb_dPJL3kF3aGI 593.9); 82 is a clip. 99 is played inside this episode in the recordings (its sighting 610.7 s lies between 76 at 595.7 s and the clip) and shows the fog",
+      "overlay": "archive/detect/fog.json",
+      "episode": 5,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "06_aoO02XVDRhw|982.5": {
+   "scenario_id": 80,
+   "section": "ch001_s1029.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 75 (level events 06_ 958.9, sb_dPJL3kF3aGI 593.9); 82 is a clip. 99 is played inside this episode in the recordings (its sighting 610.7 s lies between 76 at 595.7 s and the clip) and shows the fog",
+      "overlay": "archive/detect/fog.json",
+      "episode": 5,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "06_aoO02XVDRhw|985.5": {
+   "scenario_id": 81,
+   "section": "ch001_s1029.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 75 (level events 06_ 958.9, sb_dPJL3kF3aGI 593.9); 82 is a clip. 99 is played inside this episode in the recordings (its sighting 610.7 s lies between 76 at 595.7 s and the clip) and shows the fog",
+      "overlay": "archive/detect/fog.json",
+      "episode": 5,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
+     },
+     "confidence": "medium",
+     "apply": true
+    }
+   ]
+  },
+  "sb_dPJL3kF3aGI|610.667": {
+   "scenario_id": 99,
+   "section": "ch001_s1029.json",
+   "commands": [
+    {
+     "slot": 1,
+     "command": "playfxstate,adv_ef_black_fog,0",
+     "class": "playfx_fog",
+     "evidence": {
+      "note": "black fog continues on this line: enters on 75 (level events 06_ 958.9, sb_dPJL3kF3aGI 593.9); 82 is a clip. 99 is played inside this episode in the recordings (its sighting 610.7 s lies between 76 at 595.7 s and the clip) and shows the fog",
+      "overlay": "archive/detect/fog.json",
+      "episode": 5,
+      "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+      "state": "0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) and state 1 (0.01) in the client; not established"
      },
      "confidence": "medium",
      "apply": true

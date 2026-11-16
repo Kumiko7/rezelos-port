@@ -355,3 +355,91 @@ unsettled vignette). Labels: 3 late, 1 wrong, 5 continuations hiding unlabelled 
 3. Fog labels: move the three late starts one line earlier and fill the continuations (lines inside a fog), drop
    s1029:210; the state number (0/1/2) is still open.
 4. Fix s1026:34's `_src.t` (its main sighting is a misaligned copy).
+
+(Items 1-3 are done the same day: see the next section.)
+
+## Applying the effects, the flash02 sweep, fog episodes (2026-11-16, same session, continued)
+
+### Applied effects (`review_commands.py`)
+
+The user's instruction was to apply and fix discrepancies later, so reviewed effects are applied with their confidence
+recorded instead of waiting for a human look. `review_commands.py` writes the accepted verdicts of
+`fx_flash_review.json`, `fx_sound_review.json` and `fx_white_review.json` into `commands.json` (classes
+`playfx_flash` and `playfx_effect`; it replaces its own classes on every run, so it runs after `detect_commands.py`
+and `detect_cutin.py`). Slot 1 when the effect starts before the line's text (onset < 0.3 s), else slot 2; no `wait`
+is written (as for the cut-ins), the measured delay stays in the evidence. Confidence: flash02 `medium` (the whole
+panel whitened, top and UI bars included, which only flash02 does in the client's library), other effects `low`.
+
+### The flash02 sweep (`fx_review.py whites`, `fx_white_review.json`)
+
+Whole-panel white in the proxies: every region (top bar, bubble, UI bar, middle, sides) >= 200 grey for at most 5
+frames at 15 fps after a darker picture (median < 150), inside [t - 0.3, t + dur + 0.2] of a non-movie sighting. 424
+white runs in all (histogram printed by the command: 129 runs of 8+ frames are fades, title cards and battle screens);
+36 short runs fall outside any line; 157 lines remain. The 21 lines already reviewed came back with the same verdict.
+
+| verdict | lines |
+| --- | --- |
+| flash02 | 50 |
+| zangeki01 (magenta slash) | 29 |
+| zangeki02 (cyan arc) | 7 |
+| protect01 ("yellow beam") | 7, plus 6 with iceshield01 |
+| zangeki01 + zangeki02 | 1 |
+| explosion01 | 1 |
+| title transition (straightbet client, not script) | 30 |
+| battle start or battle special (not script) | 12 |
+| flash02 at line change (not applied) | 8 |
+| other / unclear | 6 |
+
+Two corrections on the way:
+- **The slash's first frame whitens (or darkens) the whole panel.** The same zangeki01 comes over a dark panel in some
+  sightings and over a white one in others, for one frame. So the slash lines need no separate flash02 (the earlier
+  guess in the sound review).
+- **The "yellow beam" is `adv_ef_protect01`.** Frame by frame against `cl_lib_b02` 288.9 s: a yellow vertical beam,
+  a black frame with a dark blast, gold sparks. Two of its lines carry `weapon_clash01`. The residual matcher had
+  called one of them protect01 too.
+
+"flash02 at line change": in the x1 recordings 8 lines show white for 1-2 frames, then black at once and the next
+card. That fits a flash fired as the line changes, cut by the card-change dim, but which line and slot is not settled
+from video (a client probe follows).
+
+After the sweep chapter 1 has 170 playfx commands on 162 lines: cut-ins 56, flash02 51, zangeki01 31, protect01 13,
+zangeki02 8, iceshield01 6, smoke01 2, juliusspecial01, shion_magic, explosion01.
+
+### Fog episodes (`fog_episodes.py`, `fog.json`)
+
+A per-line sheet of every line from two before each labelled fog run to two after shows six episodes in the Elsa
+fight (stealshop backgrounds). Each starts on its onset line and lasts until the scene ends (black screen, clip or a
+new scene); lines inside an episode where the card fills the middle had lost the label (the sides stay black, edge
+grey 0-11 against 20-25 before the fog), and 9 of them had been read as the plain black background.
+
+| section | fog lines | onset |
+| --- | --- | --- |
+| s1009 | 82-86 | 82 (label on 83) |
+| s1024 | 123-140 | 123 (label on 124) |
+| s1025 | 129-139 | 129, from black |
+| s1026 | 88-101 | 88, from black |
+| s1028 | 176-188 | 176 |
+| s1029 | 75-81, 99 | 75 (label on 76); 99 is played inside this episode in the recordings |
+
+`fog.json` lists every episode line (69) with the episode's scene background, and s1029:210 as no fog.
+`apply_detections.py` applies it after the background step: the fog label (`_src.effect`) and the scene background
+on every episode line, no fog on s1029:210. Diff: `_src.effect` on 13 lines (12 gained, 1 removed), `bg_picture` on 9
+(black to the episode's stealshop).
+
+Client probes (`make_fx_probe.py`, sections 9200-9203, captures `probe_fog`, `probe_keep`, `probe_start`; side
+brightness per line on the street background, 105 without fog):
+
+| lines | sides |
+| --- | --- |
+| `playfx` fog, then a plain line | 105 → 54 (builds over ~4 s), then 105 at once |
+| `playfx` + `playfxstate 0` in one line, then a plain line | → 39, then 105 |
+| `playfx`, then `playfxstate 0` ×2, slot-0 `playfxstate 0`, `playfxstate 1`, then `wait,100` only | 54; 105 → 44 (rebuilt); 40 kept; 35 kept; 1; 105 |
+| `playfx`, then `playfx flash02` | 54, then 105 (cleared) |
+| `playfx`, then `playfx` fog again | 54, then 105 → 40 (rebuilt) |
+| `playfxstate 0` alone on a fresh line, then `playfxstate 0`, then plain | 105 → 40; 36 kept; 105 |
+| `playfx` + `playfxstate 0`, then `playfxstate 0` with the same card, a card change, narration, then plain | 40; 37; 35; 30 (kept); 105 |
+
+So a fog lasts while every line repeats `playfxstate`. The episodes got `playfxstate,adv_ef_black_fog,0` in slot 1 on
+every line (`review_commands.py`, class `playfx_fog`, confidence medium). The same probe answered the flash question:
+flash02 in slot 0 of a line whose card changes shows nothing, so the 8 "flash02 at line change" lines are not that;
+they stay unapplied.

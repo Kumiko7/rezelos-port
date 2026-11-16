@@ -1,6 +1,8 @@
 """Apply what was detected from the recordings to the rebuilt sections.
 
   archive/detect/bg.json         (detect_bg.py)    -> bg_picture, _src.effect (black fog)
+  archive/detect/fog.json        (fog_episodes.py) -> reviewed fog episodes: _src.effect and the scene's bg_picture on
+                                                      their lines, no fog where the label was wrong (after bg.json)
   archive/detect/cards.json      (viewer ?detect)  -> who is on screen, outfit, act motion
   archive/detect/placement.json  (viewer ?detect)  -> viewer/public/live2d/placement.json
   archive/detect/points.json     (detect_points.py) -> _src.points, the bar's values per line
@@ -499,6 +501,7 @@ def main():
     text_fix = (load('text_fix.json') or {}).get('lines', {})
     text_stats = collections.Counter()
     cmd_overlay = (load('commands.json') or {}).get('lines', {})
+    fog = (load('fog.json') or {}).get('lines', {})
     cmd_stats = collections.Counter()
     speaker_fam = speaker_families(cards)
     groups = outfit_groups(cards)
@@ -559,6 +562,22 @@ def main():
             if x['bg_picture'] != best:
                 x['bg_picture'] = best
                 n_bg += 1
+        # reviewed fog episodes (fog_episodes.py): the fog on every line of an episode, with the scene's background
+        # (the background step reads a fog line whose card fills the middle as plain black); no fog where it was wrong
+        for x in lines:
+            src = x.get('_src') or {}
+            e = fog.get(f"{src.get('video')}|{src.get('t')}") if src.get('t') is not None else None
+            if not e or e['scenario_id'] != x['scenario_id']:
+                continue
+            if e['fog']:
+                src['effect'] = FOG
+                if x['bg_picture'] != e['bg']:
+                    src.setdefault('data_bg', x['bg_picture'])
+                    x['bg_picture'] = e['bg']
+                    n_bg += 1
+            else:
+                src.pop('effect', None)
+            src['fog_source'] = 'archive/detect/fog.json'
         votes = collections.defaultdict(collections.Counter)    # (scene, family) -> outfit -> confident lines
         for r in cards.get(name, []):
             x = line_of(r)

@@ -6,6 +6,8 @@ classes it owns on every run (detect_commands.py and detect_cutin.py own the oth
   fx_flash_review.json  verdict flash02                  -> class playfx_flash,  playfx,adv_ef_flash02
   fx_sound_review.json  verdict accepted / fx_<name>     -> class playfx_effect, playfx,adv_ef_<name>
                         (lines whose command a flash entry already gives are skipped)
+  fog.json              every line of a reviewed fog episode -> class playfx_fog, playfxstate,adv_ef_black_fog,0
+                        (the client keeps the fog only across lines that repeat it: make_fx_probe.py keep / start)
   fx_white_review.json  verdict flash02 / fx_<name>, several joined by '+' (the flash02 sweep; commands the two
                         reviews above already give are skipped)
 
@@ -25,8 +27,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import detect_fx  # noqa: E402
 
 D = detect_fx.DETECT
-OWN = ('playfx_flash', 'playfx_effect')
+OWN = ('playfx_flash', 'playfx_effect', 'playfx_fog')
 SLOT2_FROM = 0.3
+FOG_CMD = 'playfxstate,adv_ef_black_fog,0'
 
 
 def entry(cls, command, slot, conf, evidence):
@@ -92,6 +95,17 @@ def main():
                 dict(note=f"{tok} on the sweep sheet ({v['review']['reason']}); white run {run['start']:+.1f} s from the "
                           f"line's text; reviewed: {v['review']['by']}", overlay='archive/detect/fx_white_review.json',
                      runs=v['evidence']['runs'])))
+    fog = json.load(open(os.path.join(D, 'fog.json'), encoding='utf-8'))['lines']
+    for lk, v in fog.items():
+        if v['fog']:
+            add[lk + '#fog'] = (v, entry('playfx_fog', FOG_CMD, 1, 'medium', dict(
+                note=('black fog enters on this line' if v['onset'] else 'black fog continues on this line') +
+                     f": {v['reason']}", overlay='archive/detect/fog.json', episode=v['episode'],
+                client='probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds '
+                       'over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; '
+                       'the first line without it clears the fog at once',
+                state='0: the recordings darken the sides to about 0.12 of their brightness, between state 0 (0.33) '
+                      'and state 1 (0.01) in the client; not established')))
     n = collections.Counter()
     for k, (v, c) in add.items():
         lk = k.split('#')[0]
