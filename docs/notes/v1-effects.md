@@ -121,7 +121,7 @@ real client:
 | iceshield01 | pale snowflake shields in a cross, dissolving after 1.1-1.3 s | same, dissolving at 1.4-1.5 s; the shields render black without the dissolve stand-in |
 | juliusspecial01 | purple sphere, coloured rings, then a long white-out | same |
 | shion_magic | cyan wash, hexagon shields, shatter at 1.34 s | same, shatter at about 1.4 s |
-| explosion01 | yellow wash, yellow-green puffs ringed by **black** smoke | the black smoke is drawn under the yellow (sorting fudge −10 against −30), so the picture is lighter. Not resolved; it is 1 line |
+| explosion01 | yellow wash, yellow-green puffs ringed by **black** smoke | same since 2026-11-16: the client draws the wash under the black smoke and the puffs over it, against the asset fudges (wash −30, smoke −10, puffs −20). `analysis/overrides/fx_draw_order.json` sets the wash's fudge to 0 (from `cl_lib_b00` 243.27-243.60 s); viewer: wash 0.13-0.20 s, dark balls at 0.23 s, puffs 0.27-0.5 s, dark smoke to 0.8 s. Why the engine orders them so is not read |
 
 **flash02 is under the UI.** In `cl_lib_b01` the LOG and SKIP buttons, and the next line's bubble, stay drawn over
 the white. The earlier note that flash02 whitens the bubble and bars reads correctly as the translucent bubble
@@ -198,7 +198,6 @@ None of these are in the published data.
 
 ## Not done
 
-- explosion01's smoke order (above).
 - The x, y, z offsets of `playfx` (no line uses them).
 - `playfxstate` on effects other than the fog.
 - Stretched billboards (shion_magic, 3 systems) are drawn as billboards. Sub-emitters are not simulated: the child

@@ -191,6 +191,9 @@ def sorting_group(objs, tf_id):
     return None
 
 
+ORDER_OVERRIDES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'analysis', 'overrides', 'fx_draw_order.json')
+
+
 def main():
     assets, out = sys.argv[1], sys.argv[2]
     if not sys.argv[3:]:                               # a full run starts clean
@@ -198,6 +201,7 @@ def main():
             os.remove(p)
     os.makedirs(os.path.join(out, 'tex'), exist_ok=True)
     names = sys.argv[3:] or [os.path.basename(p)[:-7] for p in glob.glob(os.path.join(assets, 'adv_bg*.prefab'))]
+    order_fix = json.load(open(ORDER_OVERRIDES, encoding='utf-8')) if os.path.exists(ORDER_OVERRIDES) else {}
     for bg in names:
         path = os.path.join(assets, bg + '.prefab')
         if not os.path.exists(path):
@@ -234,6 +238,7 @@ def main():
                 if mat:
                     md = mat.read_typetree()
                     r['material'] = md['m_Name']
+                    r['queue'] = md.get('m_CustomRenderQueue', -1)   # -1: the shader's own queue
                     sh = resolve(mat, md['m_Shader'])
                     try:
                         r['shader'] = sh.read().m_ParsedForm.m_Name if sh else None
@@ -291,6 +296,11 @@ def main():
                           'textures': textures})
         if not systems and not quads:
             continue
+        for s_ in systems:                                  # analysis/overrides/fx_draw_order.json (client captures)
+            fix = order_fix.get(bg, {}).get(s_['name'])
+            if fix:
+                s_['renderer']['sortingFudgeAsset'] = s_['renderer'].get('sortingFudge')
+                s_['renderer']['sortingFudge'] = fix['sortingFudge']
         fx = {'quad': root_scale, 'systems': systems, 'quads': quads}
         states = animator_states(env, objs, systems, paths)
         if states:

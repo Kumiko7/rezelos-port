@@ -1,0 +1,6 @@
+{
+  "_doc": "Draw order of an effect's particle systems where the client capture contradicts the asset's sorting fudge rule (fx.js: sorting order, then fudge, lower drawn on top). Value: the sortingFudge the viewer uses for that system name; the asset value is kept as sortingFudgeAsset. Applied by viewer/tools/extract_bg_fx.py.",
+  "adv_ef_explosion01": {
+    "Yellow": {"sortingFudge": 0, "reason": "cl_lib_b00 243.27-243.60 s (explosion01 base): the black smoke (Tr, fudge -10) is drawn over the yellow wash (Ad, fudge -30), pure black balls on a pale yellow screen at 243.30, and the yellow-green puffs (Ad, -20) stay bright over the smoke. With the asset fudges the viewer drew the wash over everything. Why the client orders them so is not read from the engine."}
+  }
+}
