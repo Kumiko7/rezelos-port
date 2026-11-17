@@ -178,6 +178,62 @@ The server data has no `se` on any line, and its ADV commands (`se`, `stopse`) w
 - Confirmation lifts cross-source agreement from 48% to 79% (straightbet hits found within one line in the originals). The rest are options the two players took differently, or effects the originals have under music.
 - `apply_detections.py` sets `se` on the line where an effect starts, and `stopse` where a `*_loop` effect (ambience, a carriage) was last heard. Originals decide for the lines they show. Interface sounds (`point_get2` and the like) are left out. The viewer plays them (`convert_media.py se`).
 
+### Audio residual, voice cues, grunts, `quote_voice` (D7, 2026-11-17, `docs/notes/d7-audio.md`)
+
+**Mixer** (`audio_cache.py`, `audio_mix.py`):
+
+- Every recording and source is decoded once to a 64-band log-mel cache (`archive/audio_cache/`,
+  git-ignored).
+- Per recording, the timeline the data predicts is mixed in the power domain at the recording's own
+  line times: music with loop points and 1 s crossfades, effects, story voices (straightbet), voice
+  cues, anime clips. Each source is aligned; gains are robust medians plus one EQ curve per recording.
+- Correctly placed tracks all get one gain per recording, and story voices and cues share one gain
+  (0.42-0.47) everywhere: one volume per bus. Music is therefore one gain per recording, following
+  the level per 20 s chunk.
+- Tracks can jump position inside a run (04 every02 12 s behind after 190 s; 02 comical01 silent
+  59.5-99.5 s while its position runs on). The mixer re-anchors per 20 s chunk on strong evidence.
+
+**Voice cues: a data layer the server never had.**
+
+- The くりあ recordings play a short character cue at most spoken lines' start (residual +26 dB at
+  0.26 s). Straightbet plays one on spoken lines without a story voice.
+- They are the 87 `vo_adv_<bank>` cue sheets (3,404 `advg_*` / `advk_*` cues, decoded into
+  `archive/voice/vo_adv/`).
+- The client plays them from the line's `voice` field: no `advs_` -> `PlayNormalVoice` ->
+  `PlayVoiceFromScript`, cue sheet `vo_adv_` + the second `_` part. The server data has none (all
+  7,040 voices are `advs_`).
+- `detect_barks.py` matches the speaker's bank on the residual. Two sightings of one line name the
+  same cue on 89% of くりあ/straightbet pairs at correlation >= 0.8 (97% straightbet/straightbet;
+  chance 8%).
+- `voice_cues.json` gives 2,091 lines a cue (not applied yet). 81 story-voiced lines got a cue only in
+  the older client.
+
+**Grunts.** `locate_grunts.py` searches unplaced story clips on the straightbet residual between their
+sequence neighbours (blind precision 0.95 on 22 fingerprint-placed short clips). Of the 136 unplaced:
+
+- 22 placed (`voice_grunts.json`).
+- 69 too short to tell from the residual.
+- 43 whose own line is missing from the build (heard while a voiced line is on screen, or
+  sentence-length clips matching no line): input for D9.
+- 2 whose matching line the recordings never voice.
+
+**`quote_voice`: never played.**
+
+- The client has no reader for it.
+- The server leaves it empty on all 322 options.
+- None of the 15 reply clips is heard where six straightbet recordings replay both options (residual
+  z <= 4, no fingerprint hit).
+
+So it stays empty. The 15 published values should be cleared.
+
+**Effects on the residual: negative result.** Log-mel correlation does not identify generic impact
+sounds (cross-recording agreement 2-70%), so `detect_sfx.py` stays.
+
+**Criterion: not met.** The plan wants 95% of くりあ line spans under the residual threshold (median
+|dB| <= 4 on 0.25 s x 4-band cells; the wrong-track control passes 2-18%). 53.5% pass (839 of
+1,568); straightbet 70.6%. The largest failure cluster is music level inside 04 and 07 (323 of 482
+"mix louder" spans).
+
 ### Option effects
 
 - **Faces (changed 2026-11-12, D3):** the face icon follows the client's rule from `gain_points` (`ADVChoice.GetSelectIconName`: largest |value|, ties to the lowest index, >= 1 up else down; all zero is `int_down`; `_02` at rest). `detect_faces.py`'s readings are not used any more: against the wiki's points they agree on 35 of 132 options, the same as shuffled pairs (34), and against bar-confirmed gains on 8 of 38. `archive/detect/faces.json` stays on disk, unused. `apply_detections.py` writes `_src.choice.faces` from `gain_points`; the viewer's `faceOf` does the same (it used to return nothing for an all-zero option and fall back to the detected face).
