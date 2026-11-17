@@ -1,4 +1,4 @@
-# D7 audio: timeline mixer, residual, voice cues, grunts, effects, `quote_voice` (2026-11-17)
+# D7 audio: timeline mixer, residual, voice cues, grunts, effects, `quote_voice` (2026-11-17, continued 2026-11-18)
 
 Work package D7 of `docs/completion-plan.md` (section 4.6). CPU only. Nothing in `archive/scenario` or
 `archive/scenario_build` changed yet: every result is an overlay under `archive/detect/`, waiting for
@@ -160,7 +160,7 @@ data, but the recording there is 100x off that effect and correlates 0.92 with `
 Left open: landmark fingerprints (`detect_sfx.py`) run on a residual *waveform*. That needs a
 waveform-domain mix with phase, which this mixer does not keep.
 
-## Residual report and the criterion: not met (53.5% of くりあ line spans)
+## Residual report and the criterion: not met (79.9% of くりあ line spans)
 
 How a span is judged (`audio_report.py`):
 
@@ -171,55 +171,81 @@ How a span is judged (`audio_report.py`):
   one. Wrong-track medians are 0.54-0.84 against 0.37-0.40 for the data, because gains fitted by
   median leave half the cells under the mix by construction.
 - **Threshold:** set on 02 and 05 with the wrong-track control (`audio_report.py control`: every music
-  event swapped for another track), then checked on 07 and 04.
+  event swapped for another track), then checked on the other six.
+
+With the final mixer:
 
 | Recording | Data passes at 4 dB | Wrong tracks pass |
 | --- | --- | --- |
+| 01 | 83% | 12% |
 | 02 | 79% | 13% |
-| 05 | 59% | 10% |
-| 07 | 45% | 18% |
-| 04 | 12% | 2% |
+| 05 | 77% | 18% |
+| 07 | 79% | 24% |
+| 08 | 76% | 21% |
 
-Result over all recordings (`archive/detect/audio_residual_summary.json`):
+Result over all recordings (`archive/detect/audio_residual_summary.json`; the pending voice cues and
+grunts are mixed in as if applied):
 
 | | Line spans | Pass |
 | --- | --- | --- |
-| くりあ (01-08) | 1,568 | **839 (53.5%)** |
-| straightbet | 6,948 | 4,904 (70.6%) |
+| くりあ (01-08) | 1,568 | **1,252 (79.9%)** |
+| straightbet | 6,948 | 5,214 (75.0%) |
 
-Per くりあ recording: 01 46%, 02 79%, 03 57%, 04 12%, 05 64%, 06 65%, 07 45%, 08 69%.
+Per くりあ recording: 01 84%, 02 81%, 03 81%, 04 87%, 05 77%, 06 77%, 07 79%, 08 76%.
 
-The plan's bar is 95%, so the criterion is **not met**. The failing くりあ spans fall into these
-clusters:
+Mixer fixes that moved the くりあ share from 53.5% (all are about playback, not data):
 
-| Cluster | Spans | Where, and what it is |
+1. **Effect gain fallback.** It was 1.0, which played effects 10-30x too loud where a recording has
+   too few well-aligned effects. It is now the median of fitted gains: くりあ 0.12, straightbet 0.074.
+2. **Loops end by the next scene card.** Every loop the data never stops goes silent before the next
+   card in the recordings (07 crowd01_loop: data until 901 s, last heard 231 s, card 242 s). Whether
+   the original data had a `stopse` there or the client stops loops on leaving a scene is open.
+   Fixes 1 and 2 together: 74.7%.
+3. **Per-track gain where the shape is confirmed.** A track with instance correlation >= 0.8 keeps
+   its own gain. Across all recordings most tracks sit within 0.5 dB of the shared music gain, but
+   comical03, every07 and only03 play about +10 dB and every05 -14 dB, though their decoded files are
+   mastered like the rest: a per-cue volume in the BGM cue sheets, not read yet. Now 77.9%.
+4. **Exact jump frames.** A position jump (re-anchor) is placed at the frame that fits best inside the
+   chunk, not at the chunk boundary. Now 79.9%.
+
+The plan's bar is 95%, so the criterion is **not met**. The 316 failing くりあ spans:
+
+| Cluster | Spans | What it is |
 | --- | --- | --- |
-| mix louder than the recording | 482 | 04: 159, 07: 164, 03: 49, 08: 46. Mostly the music *level* inside a recording: 04's BGM drops about 20 dB from 290 s to 586 s with its shape intact (chunk correlation 0.8). Following the gain per 20 s chunk recovers part of it, not all; a chunk mixing two levels still fails. The rest are tracks the data starts at the wrong line, or effects the recording lacks (02 652.8 s `kick_hits01`) |
-| recording louder than the mix | 124 | 01: 37, 05: 21, 06: 17, 08: 16. Sound the data does not have: effects the fingerprints missed, cues on lines with no bank mapping or below the decision bar, interface sounds |
-| partly unexplained | 109 | short sounds on top of a right mix: effects, cues, choice and tap sounds |
+| mix louder than the recording | 117 | Mostly music the recording has stopped or faded while the data keeps it (08 kinpaku01 1177-1231 s), or a track the data starts on a different line. Also effects the recording lacks (02 652.8 s `kick_hits01`; the residual hears `thump01`) and `stopse` placed too early (04 25 s, 98 s, 192 s: the crowd goes on) |
+| recording louder than the mix | 96 | Sound the data does not have: fight lines without their effects (02 273 s, 659 s), scene-start lines with a location caption, cues below the decision bar |
+| partly unexplained | 90 | Short sounds on top of a right mix: effects, cues, interface sounds |
 | sound where the data plays no music | 11 | 06: 10. Music the data stops too early, or never starts |
-| mix plays where the recording is silent | 3 | music not stopped |
+| mix plays where the recording is silent | 2 | Music not stopped |
+
+Failures are spread thin: the biggest single music run accounts for 20 spans (04 every02 8-586 s); most
+runs account for 4-10. So no further mixer rule closes the gap. What is left is mostly data, and
+changing published data goes through `apply_detections.py`.
 
 Things the mixer learned about playback rather than data:
 
 - **Tracks resume or jump.** 04's every02 runs 12 s behind the model after 190 s, then follows the
   loop points exactly. 02's comical01 starts 2 s before its line and is digitally silent 59.5-99.5 s
   while its position keeps running (back in place at 120 s, correlation 0.95). The mixer re-anchors
-  the position per 20 s chunk when the free fit reaches correlation 0.5 and beats continuing by 0.15
+  per 20 s chunk when the free fit reaches correlation 0.5 and beats continuing by 0.15
   (`reanchors` in the report).
+- **Music level changes inside a recording.** 04's BGM drops about 20 dB from 290 s to 586 s with its
+  shape intact. The music gain follows per 20 s chunk, bounded 0.01-3x the shared gain.
 - **BGM starts are `reset` mostly.** Most instances align as "starts within -5..+3 s of its line".
   Some align better as resumed tracks (`mode: free`, e.g. 02 battle02 at 212 s at position 114 s). The
   client's `Sound.Player.Play(reset=False)` resume rule is still not read (S1 open item 7).
 
-What would move the criterion, roughly in order of span count:
+What would move the criterion further, roughly in order of span count:
 
-1. Music level changes inside 04 and 07: a gain curve that can change inside a chunk, or a check of
-   what changes the volume there (the player's settings or the client).
-2. Applying the voice cues. The report already mixes them as pending; that alone took 02's median
-   span residual from 0.84 to 0.40 unexplained power.
-3. Effects: a waveform-domain residual for `detect_sfx.py`.
-4. Interface sounds (choice taps, menu) as a source class: the cue sheets `locked/skip/entry` that
-   `ADVChoice` plays.
+1. **Music stops and starts** (data): a stop or start candidate wherever the recording's music level
+   falls away from a right track, or a different track begins. Then apply through
+   `apply_detections.py`.
+2. **Effect timing** (data): move `stopse` to where the loop is last heard. Replace effects the
+   residual contradicts.
+3. **Missing effects on fight lines** (data). This needs a working effect detector on the residual: a
+   waveform-domain mix for `detect_sfx.py`.
+4. **Interface sounds** as a source class: the cue sheets `locked/skip/entry` that `ADVChoice` plays.
+5. **Per-cue BGM volumes** read from the ACBs, to replace the per-track fitted gain.
 
 ## To apply (needs the owner of `apply_detections.py` / `apply_voices.py`)
 

@@ -230,9 +230,16 @@ So it stays empty. The 15 published values should be cleared.
 sounds (cross-recording agreement 2-70%), so `detect_sfx.py` stays.
 
 **Criterion: not met.** The plan wants 95% of くりあ line spans under the residual threshold (median
-|dB| <= 4 on 0.25 s x 4-band cells; the wrong-track control passes 2-18%). 53.5% pass (839 of
-1,568); straightbet 70.6%. The largest failure cluster is music level inside 04 and 07 (323 of 482
-"mix louder" spans).
+|dB| <= 4 on 0.25 s x 4-band cells; the wrong-track control passes 12-24%). 79.9% pass (1,252 of
+1,568); straightbet 75.0%. The share rose from 53.5% through playback rules in the mixer:
+
+- effect gain from fitted values (a 1.0 fallback was 10-30x too loud);
+- looping effects end by the next scene card (the data never stops some of them, and they go silent
+  before the card in every recording);
+- per-track BGM gain where the shape is confirmed (comical03, every07, only03 play about +10 dB);
+- exact jump frames.
+
+The rest is spread thin and mostly data: music stops, `stopse` timing, missing fight effects.
 
 ### Option effects
 

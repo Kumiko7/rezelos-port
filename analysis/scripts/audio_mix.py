@@ -393,8 +393,22 @@ class Mix:
                     cont = _pearson(R, np.where(ii[:, None] >= 0, Tdb[np.maximum(ii, 0)], FLOOR))
                     fr = align_bgm(Xdb, e['name'], c, c + ch)
                     if fr.get('free_corr') is not None and fr['free_corr'] >= JUMP_CORR and fr['free_corr'] > cont + JUMP_GAIN:
-                        q[k:] = f[k:] - c + fr['free_q0']
-                        reanchors.append([round(c / FPS, 2), round(fr['free_q0'] / FPS, 2), round(cont, 2), fr['free_corr']])
+                        # the jump happened somewhere in the chunk before c: the switch frame that fits
+                        # best (old position before it, new after), by per-frame correlation over bands
+                        k0 = max(0, k - ch)
+                        newq = f[k0:k + ch] - c + fr['free_q0']
+                        R2 = np.maximum(Xdb[f[k0]:f[k0] + len(newq)], FLOOR)
+                        def frame_corr(qq):
+                            ii = track_index(qq, la, lb)
+                            T = np.where(ii[:, None] >= 0, Tdb[np.maximum(ii, 0)], FLOOR)
+                            A, B = R2 - R2.mean(1, keepdims=True), T - T.mean(1, keepdims=True)
+                            return (A * B).sum(1) / (np.linalg.norm(A, axis=1) * np.linalg.norm(B, axis=1) + 1e-9)
+                        co, cn = frame_corr(q[k0:k + ch]), frame_corr(newq)
+                        gain_at = np.concatenate([[0], np.cumsum(cn - co)])     # switching at j adds sum(cn - co)[j:]
+                        j = int(np.argmax(gain_at[-1] - gain_at[:-1]))
+                        sw = k0 + j
+                        q[sw:] = f[sw:] - c + fr['free_q0']
+                        reanchors.append([round(f[sw] / FPS, 2), round(fr['free_q0'] / FPS, 2), round(cont, 2), fr['free_corr']])
             idx = track_index(q, la, lb)
             env = np.ones(len(f), np.float32)
             if al['mode'] != 'free':
