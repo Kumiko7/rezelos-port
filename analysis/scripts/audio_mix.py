@@ -269,6 +269,7 @@ CELL_T, CELL_B, CELL_FLOOR = 0.25, 4, -30.0   # judged cells: 0.25 s x 4 mel ban
 CHUNK = 20.0           # s: music position re-checked per chunk (jumps: upload edits, resumed tracks)
 JUMP_CORR, JUMP_GAIN = 0.5, 0.15   # a chunk re-anchors when its free fit reaches JUMP_CORR and beats continuing by JUMP_GAIN
 GAIN_RANGE = (0.01, 3.0)   # music gain per chunk, relative to the recording's shared music gain
+TRACK_OWN = 0.8        # music alignment corr from which a track keeps its own fitted gain
 MUSIC_GOOD = 0.6       # music alignment corr above which a track informs the shared music gain
 SE_GOOD = 0.5          # effect alignment corr above which an effect event informs the effect gain
 SE_GAIN = {'kuria': 0.12, 'sb': 0.074}   # effect gain where a recording has too few well-aligned effects: the median
@@ -498,7 +499,12 @@ class Mix:
             shared = float(np.median(good if good else [self.gain[c] for c in mus]))
             self.track_gain = {c: self.gain[c] for c in mus}
             for c in mus:
-                self.gain[c] = shared
+                best = max((e.get('corr') or 0 for e in self.placed if e['kind'] == 'bgm' and e.get('col') == c), default=0)
+                # a track whose shape the recording confirms keeps its own gain: most tracks sit within
+                # 0.5 dB of the shared gain, but some play about 10 dB off it (01 comical03 +10, every07,
+                # only03; every05 -14), though their decoded files are mastered like the rest (a cue
+                # volume in the BGM cue sheets, not read yet). A wrong track aligns poorly and gets the shared gain
+                self.gain[c] = self.track_gain[c] if best >= TRACK_OWN else shared
         self.M = sum(self.gain[c] * self.layers[c] for c in cols) * self.eq
         # the music volume can change inside a recording (04: about 20 dB down from 290 to 586 s, with the
         # track's shape intact, chunk corr 0.8): the music gain follows per CHUNK s, a median over the
@@ -506,7 +512,7 @@ class Mix:
         # still have to be right: the wrong-track control fails as before (D7 note)
         self.music_curve = None
         if mus:
-            Mu = sum(self.layers[c] for c in mus) * self.eq * shared
+            Mu = sum(self.gain[c] * self.layers[c] for c in mus) * self.eq
             other = self.M - Mu
             curve = np.ones(self.n, np.float32)
             ch = int(CHUNK * FPS)
