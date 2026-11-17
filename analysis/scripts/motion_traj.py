@@ -425,8 +425,75 @@ def evalsets(paths, variants=('v0', 'w', 'd', 'dw'), leads=(0, 0.005, 0.01, 0.01
             print(f'  lead {L:.3f}: ' + ' | '.join(row))
 
 
+def choice_lines():
+    """(file, scenario id) of the lines that end in a choice (more than one branch): their overlay covers the card's
+    lower half early at x5."""
+    out = set()
+    for f in glob.glob(os.path.join(DATA, 'scenario', 'ch*_s*.json')):
+        if f.endswith('.videos.json'):
+            continue
+        for x in json.load(open(f, encoding='utf-8')):
+            if len(x.get('branch_list') or []) > 1:
+                out.add((os.path.basename(f), x['scenario_id']))
+    return out
+
+
+def redecide(e, v, drop_ui, choices):
+    """A sighting's decision from its per-moment scores (km), optionally without the late moments of a choice line (only
+    the first 3 kept: game 0.3-0.8 s)."""
+    km = e['v'][v]['km']
+    keep = None
+    if drop_ui and (e.get('file'), e.get('sid')) in choices:
+        keep = 3
+    hyps = {h: (sum(pm[:keep]) / len(pm[:keep])) for h, pm in km.items() if pm[:keep]}
+    order = sorted(hyps.items(), key=lambda kv: -kv[1])
+    best = order[0][0]
+    other = next((x for k, x in order[1:] if cls(k) != cls(best)), -2)
+    return best, order[0][1] - other
+
+
+def evalnoise(paths, coverages=(0.4, 0.5, 0.6, 0.7, 0.8)):
+    """The noise-reduction variants (motion_run.js set mode) at matched coverage. For each target share of confident
+    sightings, per speed the lead threshold reaching it on the tuning half (cross0) is taken; then reported: cross0 and
+    held-out (cross1) agreement of the lines whose two sightings are both confident, the coverage reached on cross1, and
+    the real-client truth at those thresholds (x1 captures, mlong_x5)."""
+    E = [e for p in paths for q in sorted(glob.glob(p)) if not q.endswith('.timing.json')
+         for e in json.load(open(q, encoding='utf-8'))['entries'] if e.get('v')]
+    choices = choice_lines()
+    variants = os.environ.get('VARIANTS', 'v0,b,cn,n,a,all').split(',')
+    print(len(E), 'sightings;', sum((e.get('file'), e.get('sid')) in choices for e in E), 'on choice lines')
+    for v in variants:
+        for drop in (False, True):
+            D = {id(e): redecide(e, v, drop, choices) for e in E}
+            sp = lambda e: 5 if e['video'].startswith('sb_') or e['video'].endswith('_x5') else 1
+            print(f"== {v}{' +u' if drop else ''}")
+            for c in coverages:
+                th = {}
+                for speed in (1, 5):
+                    leads = sorted((D[id(e)][1] for e in E if e.get('set') == 'cross0' and sp(e) == speed), reverse=True)
+                    th[speed] = leads[min(len(leads) - 1, int(c * len(leads)))]
+                row = [f'cov {c:.1f} (L x1 {th[1]:.4f} x5 {th[5]:.4f})']
+                for half in ('cross0', 'cross1'):
+                    pairs = collections.defaultdict(dict)
+                    for e in E:
+                        if e.get('set') == half:
+                            pairs[(e['file'], e['sid'])][e['side']] = D[id(e)]
+                    P = [p for p in pairs.values() if len(p) == 2]
+                    cc = [p for p in P if p['kr'][1] >= th[1] and p['sb'][1] >= th[5]]
+                    ok = sum(cls(p['kr'][0]) == cls(p['sb'][0]) for p in cc)
+                    cov = (sum(p['kr'][1] >= th[1] for p in P) + sum(p['sb'][1] >= th[5] for p in P)) / (2 * max(1, len(P)))
+                    row.append(f'{half} {ok}/{len(cc)} cov {cov:.2f}')
+                for name, pick in (('x1', lambda e: e.get('truth') and e['set'] != 'mlong_x5'), ('x5', lambda e: e.get('set') == 'mlong_x5')):
+                    T = [e for e in E if pick(e)]
+                    cc = [e for e in T if D[id(e)][1] >= th[sp(e)]]
+                    row.append(f"{name} {sum(cls(D[id(e)][0]) == cls(e['truth']) for e in cc)}/{len(cc)} of {len(T)}")
+                print('  ' + ' | '.join(row))
+
+
 def main():
     cmd = sys.argv[1]
+    if cmd == 'evalnoise':
+        return evalnoise(sys.argv[2:])
     if cmd == 'evalsets':
         return evalsets(sys.argv[2:])
     if cmd == 'check':

@@ -277,7 +277,9 @@ export class Animator {
     const b = this.blink.update(dt);
     for (const id of ['ParamEyeLOpen', 'ParamEyeROpen']) {
       const i = this.pIndex.get(id);
-      if (i != null) V[i] *= b;
+      if (i != null) V[i] *= b * (this.override?.eye ?? 1);
     }
+    // detection (D6 noise pass): the eyes and mouth as unknowns, {eye: 0..1 multiplier, mouth: minimum opening}
+    if (mi != null && this.override?.mouth != null) V[mi] = Math.max(V[mi], this.override.mouth);
   }
 }

@@ -274,6 +274,92 @@ Viewer comparison against `d6pre`, mean card correlation per moment at 0.5 / 1 /
 | 1042:1-40 | .678 .637 .640 .651 | 5 / 5 |
 | 1013:100-140 | .617 .607 .627 .618 | 3 / 1 |
 
+## Noise compensation (2026-11-17, third pass)
+
+### Variants
+
+The idea tested: reduce what differs between recordings and renders, so that the right motion stands out. Variants in
+`motion_run.js` set mode, compared at matched coverage (`motion_traj.py evalnoise`: per speed, the threshold reaching a
+target share of confident sightings on the tuning half):
+- `b`: frame and render both blurred (5×5 box at compare size), against compression;
+- `cn`: each colour channel normalised on its own, against per-recording tone and white balance;
+- `n`: each candidate also rendered with the eyes closed and the mouth open, the best state per moment, against blinks
+  and lip-sync;
+- `a`: the recording's crop aligned per sighting, shift ±11 px and zoom ±3%;
+- `all`: everything together;
+- `+u`: the late moments of choice lines dropped (choice overlay).
+
+### First half of the evaluation set
+
+482 sightings, tuning half only; the run was stopped there. At 60% coverage:
+
+| Variant | Tuning-half agreement | Real-client ×1 | Real-client ×5 |
+| --- | --- | --- | --- |
+| `v0` | 54/63 | 45/46 | 25/25 |
+| `b` | 57/67 | 44/45 | 20/20 |
+| `cn` | 55/62 | 46/47 | 26/26 |
+| `n` | 54/63 | 45/46 | 22/23 |
+| `a` | 49/60 | 53/55 | 26/27 |
+| `all` | 49/58 | 43/44 | 20/20 |
+
+`+u` changed nothing beyond a line or two. Blur, channel normalisation and eye/mouth states are within noise of the plain
+score: they are not adopted.
+
+### The alignment, per recording
+
+Medians of the per-sighting shifts, in panel pixels:
+- the real-client captures: 0 (spread ≤ 1 px), the check that the method is sound;
+- くりあ 03, 04, 02: near 0;
+- several straightbet videos: −3;
+- くりあ 06, 07, 08 and straightbet `sb_a6Bp…`, `sb_dPJL…`: −11 vertically, at the edge of the search, often with a zoom
+  change.
+
+So framing differs per recording, partly beyond the per-line search's reach. That is why per-line alignment helped the
+clean captures and not story footage.
+
+### One calibration per recording
+
+`motions=traj&calib=fit` fits each recording's shift and zoom on 16 confident non-choice lines that are not in the
+evaluation set: a coarse-to-fine search (16 px down to 1 px; zoom ±4%), taking the median. It ran in 6.4 minutes and
+calibrated 43 recordings (`archive/detect/motion_calib.json`):
+- くりあ 01–05: within 2 px;
+- くりあ 06, 07, 08: −7 px vertically;
+- about half the straightbet videos: −8 to −12 px vertically with zoom 0.98–0.99;
+- the rest of straightbet: within 3 px;
+- spread within a recording typically 2–6 px; a few videos are noisy (horizontal spread ~20 px).
+
+Variant `c` scores with the calibrated crop. Both halves at matched coverage (`vs=v0,c`):
+
+| Coverage | Plain, tuning | Calibrated, tuning | Plain, held-out | Calibrated, held-out |
+| --- | --- | --- | --- | --- |
+| 0.4 | 34/38 | 40/43 | 36/38 | 46/49 |
+| 0.5 | 61/66 | 62/67 | 66/70 | 64/68 |
+| 0.6 | 78/91 | 77/89 | 80/86 | 74/84 |
+| 0.7 | 93/116 | 98/115 | 95/107 | 94/112 |
+
+Real-client truth is the same for both (×1 46/47, ×5 25–26 at 0.6). Not adopted: no gain on the held-out half, slightly
+worse at 0.6–0.7.
+
+### Why compensation does not help
+
+The real-client captures settle it:
+- they need no alignment (offset 0);
+- they have the least compression and no second client;
+- their errors are still near-ties: the true motion ranks 2nd by under 0.005, and every hypothesis scores ~0.8.
+
+So the limit is not recording noise. Two causes remain:
+- **The motions are alike.** Several acts look nearly the same over the first seconds.
+- **The renderer differs from the client.** The talk layer, the face and cheek layers, and lighting details differ from
+  what the client draws.
+
+Compensating the recordings cannot separate what the renders themselves do not separate. What could:
+- **Renderer fidelity:** the client's talk layer and the cheek layer;
+- **More frames over the motion:** at ×1 the line lasts long enough for later moments;
+- **Region-specific matching:** where two acts differ (an arm against a head tilt).
+
+The tooling stays in place: the variants in `motion_run.js` (`vs=`), the calibration (`calib=fit` / `calib=use`), and
+`motion_traj.py evalnoise`.
+
 ## Done-when
 
 "Golden agreement ≥ 95%" cannot be scored: F6 (the golden set) does not exist. In its place:

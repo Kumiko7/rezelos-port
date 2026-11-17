@@ -82,6 +82,16 @@ export class Recording {
     return px;
   }
 
+  // the stored frame itself, to crop again with a shift / zoom (D6 alignment); the caller closes it. Null when not stored.
+  async stored(name, t) {
+    const s = await storedFrame(name, t);
+    if (s) this.n = (this.n || 0) + 1;
+    return s;
+  }
+
+  // the panel crop of a stored frame, shifted by (sx, sy) panel pixels and zoomed by z about the panel centre
+  crop(s, z = 1, sx = 0, sy = 0) { return this.grab(z, s.img, s.dx + sx, s.dy + sy); }
+
   async seek(name, t) {
     const v = this.video;
     if (this.name !== name) {

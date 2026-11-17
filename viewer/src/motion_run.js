@@ -5,16 +5,21 @@
 //   carry    the previous line's decision continuing (same card, the line before in the same recording: elapsed game
 //            time); after an idle line, the idle score
 //   loop     every act's loop at its best phase, only where the previous line is unknown
-// Scoring variants, all from the same renders (each kept, so the choice is made offline in motion_traj.py):
-//   v0  mean correlation of the face and the card region (the first production design)
-//   w   card region at half resolution, each pixel weighted by how much the candidates' renders differ there at that
-//       moment (their standard deviation): the static body, which every candidate shares, stops dominating
-//   d   correlation of the deviations from the candidates' mean render at that moment (frame - mean, render - mean)
-//   dw  d with the weights of w
+// Scoring variants, all from the same renders (each kept, so the choice is made offline in motion_traj.py). Each
+// moment's score is the mean correlation of the face and the card region of the recording and the render:
+//   v0   as rendered (the production design)
+//   b    both images blurred (5x5 box at compare size) first: compression smears fine detail, poses differ coarser
+//   cn   each colour channel normalised on its own: a per-recording gain per channel (tone, white balance) cancels
+//   n    eyes and mouth as unknowns: each candidate also rendered with the eyes closed and the mouth open (4 states),
+//        the best state per moment (blinks and lip-sync have no phase we could know)
+//   a    the recording's crop aligned once per sighting (shift and zoom, coordinate search on the best act's score)
+//   all  b + cn + n + a
+// (The pixel-weighted and mean-deviation scores of the first coverage pass gave nothing on story footage and are gone.)
 // Modes:
 //   files (default)  rebuilt sections in scenario order: the line's reference sighting, or every sighting of the line
 //                    (&sightings=all; the previous line per recording comes from that recording's timeline)
-//   &set=<json>      the entries of /data/<json> (motion_traj.py set ...), in sequences (entry.run, else the video)
+//   &set=<json>      the entries of /data/<json> (motion_traj.py set ...), in sequences (entry.run, else the video);
+//                    every variant, with each hypothesis's per-moment scores (`km`)
 // Output archive/detect/<out>: files: {file: [{scenario_id, card, sightings: [{video, t, v: {variant: {best, lead,
 // hyps}}}]}]}; set: {entries: [{...entry, v: {...}}]}.
 import { vec, dot, CARD_REGION, FACE_REGION, SW, SH } from './detect.js';
@@ -23,8 +28,8 @@ import { frameStats } from './frames.js';
 import { CLIENT_FRAME, KR_FRAME } from './stage.js';
 
 const NONE = ['carry', 'idle', 'loop'];
-export const VARIANTS = ['v0', 'w', 'd', 'dw'];
 const cls = k => (NONE.includes(k) ? 'none' : k);
+const STATES = [{}, { eye: 0 }, { mouth: 0.6 }, { eye: 0, mouth: 0.6 }];   // nuisance states of eyes and mouth (n, all)
 
 // the best hypothesis and its lead over the best one of another class ('none': carry, idle and loop are one class)
 export function decide(hyps) {
@@ -34,41 +39,62 @@ export function decide(hyps) {
   return { best, lead: top - (other ? other[1] : -2), order };
 }
 
-// the card region at half resolution, raw RGB (for the weighted and deviation scores). Computed on first use: this
-// module and detect.js import each other, so detect.js's constants are not set yet while this one loads.
-let X0, Y0, HW, HH, L;
-function geom() {
-  if (L) return;
-  const [x0, y0, x1, y1] = CARD_REGION.map((f, i) => Math.round(f * (i % 2 ? SH : SW)));
-  X0 = x0; Y0 = y0; HW = (x1 - x0) >> 1; HH = (y1 - y0) >> 1; L = HW * HH * 3;
-}
-function half(px) {
-  geom();
-  const v = new Float32Array(L);
-  let k = 0;
-  for (let y = 0; y < HH; y++) {
-    for (let x = 0; x < HW; x++) {
-      const i0 = ((Y0 + 2 * y) * SW + X0 + 2 * x) * 4, i1 = i0 + SW * 4;
-      for (let c = 0; c < 3; c++) v[k++] = (px[i0 + c] + px[i0 + 4 + c] + px[i1 + c] + px[i1 + 4 + c]) / 4;
+// a 5x5 box blur of an RGBA buffer at compare size (separable)
+function blur(px) {
+  const a = new Float32Array(SW * SH * 4), out = new Uint8ClampedArray(SW * SH * 4);
+  for (let y = 0; y < SH; y++) {
+    for (let x = 0; x < SW; x++) {
+      for (let c = 0; c < 3; c++) {
+        let s = 0, n = 0;
+        for (let d = -2; d <= 2; d++) { const xx = x + d; if (xx >= 0 && xx < SW) { s += px[(y * SW + xx) * 4 + c]; n++; } }
+        a[(y * SW + x) * 4 + c] = s / n;
+      }
     }
   }
+  for (let y = 0; y < SH; y++) {
+    for (let x = 0; x < SW; x++) {
+      for (let c = 0; c < 3; c++) {
+        let s = 0, n = 0;
+        for (let d = -2; d <= 2; d++) { const yy = y + d; if (yy >= 0 && yy < SH) { s += a[(yy * SW + x) * 4 + c]; n++; } }
+        out[(y * SW + x) * 4 + c] = s / n;
+      }
+      out[(y * SW + x) * 4 + 3] = 255;
+    }
+  }
+  return out;
+}
+// vec() with each colour channel normalised on its own (then scaled so a dot product stays within -1..1)
+function vecCN(px, region) {
+  const v = vec(px, region);
+  const n = [0, 0, 0];
+  for (let i = 0; i < v.length; i++) n[i % 3] += v[i] * v[i];
+  for (let c = 0; c < 3; c++) n[c] = Math.sqrt(n[c] * 3) || 1;
+  for (let i = 0; i < v.length; i++) v[i] /= n[i % 3];
   return v;
 }
-function centred(v) {
-  const m = [0, 0, 0], o = new Float32Array(v.length);
-  for (let i = 0; i < v.length; i++) m[i % 3] += v[i];
-  for (let c = 0; c < 3; c++) m[c] /= v.length / 3;
-  for (let i = 0; i < v.length; i++) o[i] = v[i] - m[i % 3];
-  return o;
+// the features of one image, per kind: plain, blurred, channel-normalised, both
+function feats(px, kinds) {
+  const out = {};
+  const b = kinds.some(k => k === 'b' || k === 'bcn') ? blur(px) : null;
+  for (const k of kinds) {
+    const src = k === 'b' || k === 'bcn' ? b : px;
+    const f = k === 'cn' || k === 'bcn' ? vecCN : vec;
+    out[k] = [f(src, FACE_REGION), f(src, CARD_REGION)];
+  }
+  return out;
 }
-function wcorr(a, b, w) {
-  let ab = 0, aa = 0, bb = 0;
-  for (let i = 0; i < a.length; i++) { const wi = w ? w[i] : 1; ab += wi * a[i] * b[i]; aa += wi * a[i] * a[i]; bb += wi * b[i] * b[i]; }
-  return aa > 0 && bb > 0 ? ab / Math.sqrt(aa * bb) : 0;
-}
+const sim = (t, r) => (dot(t[0], r[0]) + dot(t[1], r[1])) / 2;
 
 export async function motionTraj({ app, stage, rt, rec, models, status, runT0 }) {
   const params = new URLSearchParams(location.search);
+  const evalMode = !!params.get('set');
+  // the per-recording calibration (archive/detect/motion_calib.json, copied to /data/): the crop shift and zoom fitted on
+  // many lines of each recording (&calib=fit below). Production applies it when &calib=use; evaluation adds variant c.
+  const calib = params.get('calib') === 'use' || evalMode
+    ? await fetch('/data/motion_calib.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})) : {};
+  const VARIANTS = params.get('vs') ? params.get('vs').split(',')
+    : evalMode ? ['v0', 'b', 'cn', 'n', 'a', 'all', ...(Object.keys(calib).length ? ['c'] : [])] : [params.get('calib') === 'use' ? 'c' : 'v0'];
+  const need = k => VARIANTS.includes(k);
   const refs = new Map();
   const timeline = video => {
     if (!refs.has(video)) {
@@ -78,13 +104,21 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
     return refs.get(video);
   };
   let renders = 0;
+  // one render's features: the plain pose (every kind), and in evaluation the eye / mouth states (v0 and bcn kinds)
   const render = (a, segs, g) => {
     poseAt(a, segs, g);
-    stage.current.model.update(1);
-    app.renderer.render(stage.root, { renderTexture: rt });
-    renders++;
-    const px = app.renderer.extract.pixels(rt);
-    return { f: vec(px, FACE_REGION), c: vec(px, CARD_REGION), h: half(px) };
+    const shot = (o, kinds) => {
+      a.override = o;
+      stage.current.model.update(1);
+      app.renderer.render(stage.root, { renderTexture: rt });
+      renders++;
+      return feats(app.renderer.extract.pixels(rt), kinds);
+    };
+    const kinds = ['v0', ...(need('b') ? ['b'] : []), ...(need('cn') ? ['cn'] : []), ...(need('all') ? ['bcn'] : [])];
+    const base = shot(null, kinds);
+    const states = need('n') || need('all') ? [base, ...STATES.slice(1).map(o => shot(o, ['v0', 'bcn']))] : [base];
+    a.override = null;
+    return { base, states };
   };
 
   // one sighting: {video, t, end, card, bg}; prev[variant] = {t, t0, card, state} of the line before in this recording
@@ -96,97 +130,121 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
     if (!ms.length) return null;
     const g = ms.map(m => m.g + offsetOf(s.video));
     const K = g.length;
-    const targets = [];
-    for (const m of ms) {
-      const px = await rec.frame(s.video, m.r);
-      targets.push({ f: vec(px, FACE_REGION), c: vec(px, CARD_REGION), h: half(px) });
-    }
     // the scene's framing: straightbet's client and the real client zoom the background 1/0.9 (CLIENT_FRAME), the
     // くりあ recordings' older client does not (KR_FRAME); cards keep their size in both (stage.js, S4 9901 fit).
     // &framing=kr renders every sighting in KR_FRAME, as detection did before.
     const frame = params.get('framing') !== 'kr' && (speed === 5 || /^cl_/.test(s.video)) ? CLIENT_FRAME : KR_FRAME;
     if (stage.frame !== frame) stage.setFraming(frame);
+    // the recording: stored frames are kept to crop again for the alignment
+    const shots = [];
+    for (const m of ms) shots.push(await rec.stored(s.video, m.r));
+    const plain = [];
+    for (const [k, m] of ms.entries()) plain.push(shots[k] ? rec.crop(shots[k]) : await rec.frame(s.video, m.r));
+    const T = plain.map(px => feats(px, ['v0', ...(need('b') ? ['b'] : []), ...(need('cn') ? ['cn'] : []), ...(need('all') ? ['bcn'] : [])]));
+    // the recording's calibrated crop (variant c)
+    const cal = calib[s.video];
+    const TC = need('c') ? shots.map((sh, k) => (sh && cal ? feats(rec.crop(sh, cal.z, cal.sx, cal.sy), ['v0']) : T[k])) : null;
     if (s.bg) await stage.setBackground(s.bg);
     await stage.reloadCharacter(id);              // a fresh instance per sighting (Stage.reloadCharacter)
     stage.place();
     const a = stage.animator;
     a.timeScale = 0; a.instant = true; a.seq++; a.talk = null; a.blink.phase = -1; a.blink.wait = 1e9;
-    // renders: every act at every moment, the idle loop on its phase grid
     const chains = {}, actR = {};
     for (const m of models[id].filter(m => m.includes('_act_') && !m.endsWith('_w'))) {
       const st = m.replace(new RegExp(`^ac_${id}_`), '');
       const segs = await chain(id, st);
       if (segs) { chains[st] = segs; actR[st] = g.map(gg => render(a, segs, gg)); }
     }
-    if (!Object.keys(chains).length) return null;
+    if (!Object.keys(chains).length) { shots.forEach(x => x?.img.close()); return null; }
+    // alignment (a, all): shift / zoom of the recording's crop that maximises the best act's mean v0 score
+    let TA = T;
+    if ((need('a') || need('all')) && shots.every(Boolean)) {
+      const bestAct = TT => Math.max(...Object.values(actR).map(R => R.reduce((s2, r, k) => s2 + sim(TT[k].v0, r.base.v0), 0) / K));
+      let cur = { sx: 0, sy: 0, z: 1 }, curS = bestAct(T);
+      const tryA = c => {
+        const TT = shots.map(sh => feats(rec.crop(sh, c.z, c.sx, c.sy), ['v0', 'bcn']));
+        const sc = bestAct(TT);
+        if (sc > curS) { curS = sc; cur = c; TA = TT; }
+      };
+      for (const step of [8, 3]) {
+        for (const d of [-step, step]) tryA({ ...cur, sx: cur.sx + d });
+        for (const d of [-step, step]) tryA({ ...cur, sy: cur.sy + d });
+      }
+      for (const z of [0.97, 1.03]) tryA({ ...cur, z: cur.z * z });
+      s.align = cur;
+    }
+    shots.forEach(x => x?.img.close());
+    // all variants' scores of one render at moment k
+    const sims = (r, k) => {
+      const out = { v0: sim(T[k].v0, r.base.v0) };
+      if (need('b')) out.b = sim(T[k].b, r.base.b);
+      if (need('cn')) out.cn = sim(T[k].cn, r.base.cn);
+      if (need('n')) out.n = Math.max(...r.states.map(st => sim(T[k].v0, st.v0)));
+      if (need('a')) out.a = sim(TA[k].v0, r.base.v0);
+      if (need('all')) out.all = Math.max(...r.states.map(st => sim(TA[k].bcn, st.bcn)));
+      if (need('c')) out.c = sim(TC[k].v0, r.base.v0);
+      return out;
+    };
+    const perMoment = R => R.map((r, k) => sims(r, k));                 // [k] -> {variant: score}
+    const meanOf = (pm, v) => pm.reduce((x, m) => x + m[v], 0) / pm.length;
+    // a loop at its best phase per variant: per-moment scores at that phase
     const grid = async st => {
       const segs = await chain(id, st);
       if (segs?.length !== 1) return null;
       const dur = segs[0].m.duration, n = Math.max(1, Math.round(dur / LOOP_STEP)), d = dur / n;
       return { d, R: Array.from({ length: n }, (_, j) => render(a, segs, j * d)) };
     };
-    const idle = await grid('act_normal_w');
-    // per moment: the candidates' mean render and spread (acts at that moment, the idle grid)
-    const stats = [];
-    for (let k = 0; k < K; k++) {
-      const set = [...Object.values(actR).map(r => r[k].h), ...(idle ? idle.R.map(r => r.h) : [])];
-      const mean = new Float32Array(L), sd = new Float32Array(L);
-      for (const v of set) for (let i = 0; i < L; i++) mean[i] += v[i] / set.length;
-      for (const v of set) for (let i = 0; i < L; i++) sd[i] += (v[i] - mean[i]) ** 2 / set.length;
-      let tot = 0;
-      for (let i = 0; i < L; i++) { sd[i] = Math.sqrt(sd[i]); tot += sd[i]; }
-      for (let i = 0; i < L; i++) sd[i] /= tot / L || 1;
-      const tc = centred(targets[k].h);
-      const dev = centred(targets[k].h.map((v, i) => v - mean[i]));
-      stats.push({ mean, w: sd, tc, dev });
-    }
-    // all variants' scores of one render at moment k
-    const sims = (r, k) => {
-      const st = stats[k];
-      const rd = centred(r.h.map((v, i) => v - st.mean[i]));
-      return {
-        v0: (dot(targets[k].f, r.f) + dot(targets[k].c, r.c)) / 2,
-        w: wcorr(st.tc, centred(r.h), st.w),
-        d: wcorr(st.dev, rd, null),
-        dw: wcorr(st.dev, rd, st.w),
-      };
-    };
-    const mean = list => Object.fromEntries(VARIANTS.map(v => [v, list.reduce((s, x) => s + x[v], 0) / list.length]));
-    const loopScore = lp => {
+    const loopPM = lp => {
       const S = lp.R.map(r => g.map((_, k) => sims(r, k)));
-      const n = lp.R.length, best = Object.fromEntries(VARIANTS.map(v => [v, -2]));
-      for (let p = 0; p < n; p++) {
-        const m = mean(g.map((gg, k) => S[(p + Math.round(gg / lp.d)) % n][k]));
-        for (const v of VARIANTS) best[v] = Math.max(best[v], m[v]);
+      const n = lp.R.length, out = {};
+      for (const v of VARIANTS) {
+        let best = null;
+        for (let p = 0; p < n; p++) {
+          const pm = g.map((gg, k) => S[(p + Math.round(gg / lp.d)) % n][k][v]);
+          const m = pm.reduce((x, y) => x + y, 0) / K;
+          if (!best || m > best.m) best = { m, pm };
+        }
+        out[v] = best.pm;
       }
-      return best;
+      return out;
     };
-    const base = {};                                    // hypothesis -> {variant: score}
-    for (const [st, R] of Object.entries(actR)) base[st] = mean(R.map((r, k) => sims(r, k)));
-    if (idle) base.idle = loopScore(idle);
+    const base = {};                                    // hypothesis -> {variant: [per-moment scores]}
+    for (const [st, R] of Object.entries(actR)) {
+      const pm = perMoment(R);
+      base[st] = Object.fromEntries(VARIANTS.map(v => [v, pm.map(m => m[v])]));
+    }
+    const idle = await grid('act_normal_w');
+    if (idle) base.idle = loopPM(idle);
     let loopAll = null;
     const out = {};
     for (const v of VARIANTS) {
-      const hyps = Object.fromEntries(Object.entries(base).map(([h, sc]) => [h, sc[v]]));
+      const km = Object.fromEntries(Object.entries(base).map(([h, sc]) => [h, sc[v]]));
       const p = prev?.[v];
-      if (p && p.card === id && p.state === 'idle') hyps.carry = hyps.idle;
+      if (p && p.card === id && p.state === 'idle') km.carry = km.idle;
       else if (p && p.card === id && p.state && chains[p.state]) {
         const el = (s.t - p.t0) * speed;
-        hyps.carry = mean(g.map((gg, k) => sims(render(a, chains[p.state], el + gg), k)))[v];
+        km.carry = g.map((gg, k) => sims(render(a, chains[p.state], el + gg), k)[v]);
       } else if (!p || (p.card === id && !p.state)) {
         // the previous line is unknown (or a loop of unknown phase): any act's loop at its best phase
         if (!loopAll) {
-          loopAll = Object.fromEntries(VARIANTS.map(x => [x, -2]));
+          loopAll = Object.fromEntries(VARIANTS.map(x => [x, null]));
           for (const st of new Set(Object.values(chains).map(c => c[c.length - 1].state))) {
             const lp = st === 'act_normal_w' ? idle : await grid(st);
-            if (lp) { const b = loopScore(lp); for (const x of VARIANTS) loopAll[x] = Math.max(loopAll[x], b[x]); }
+            if (!lp) continue;
+            const b = loopPM(lp);
+            for (const x of VARIANTS) {
+              const m = b[x].reduce((q, y) => q + y, 0) / K;
+              if (!loopAll[x] || m > loopAll[x].m) loopAll[x] = { m, pm: b[x] };
+            }
           }
         }
-        if (loopAll[v] > -2) hyps.loop = loopAll[v];
+        if (loopAll[v]) km.loop = loopAll[v].pm;
       }
       // (a different card on the line before: this one has just come on, so only its idle loop stands for "no new act")
+      const hyps = Object.fromEntries(Object.entries(km).map(([h, pm]) => [h, pm.reduce((x, y) => x + y, 0) / K]));
       const { best, lead, order } = decide(hyps);
       out[v] = { best, lead: +lead.toFixed(4), hyps: Object.fromEntries(order.map(([k, x]) => [k, +x.toFixed(4)])) };
+      if (evalMode) out[v].km = Object.fromEntries(Object.entries(km).map(([h, pm]) => [h, pm.map(x => +x.toFixed(4))]));
     }
     return out;
   }
@@ -203,7 +261,91 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
 
   const name = params.get('out') || 'motions_d6.json';
   const save = body => fetch(`/__save?name=${name}`, { method: 'POST', body: JSON.stringify(body) });
-  if (params.get('set')) {
+  if (params.get('calib') === 'fit') {
+    // per recording: up to CAL_N lines with a confident card (no choice lines, none of the evaluation set's lines), each
+    // line's best shift / zoom of the recording's crop for its best candidate (acts at the moments, the idle loop at four
+    // phases), coarse to fine; the recording's calibration is the median. Output {video: {sx, sy, z, n, spread, fits}}.
+    const CAL_N = +(params.get('n') || 16);
+    const exclude = new Set((await fetch('/data/mtraj_eval.json').then(r => r.json()).catch(() => []))
+      .map(e => `${e.video}|${e.t.toFixed(2)}`));
+    const index = await (await fetch('/data/index.json')).json();
+    const files = index.flatMap(ch => ch.sections).filter(x => x.rebuilt && !x.file.startsWith('cal_')).map(x => x.file);
+    const byVideo = new Map();
+    for (const file of files) {
+      for (const x of await (await fetch(`/data/scenario/${file}`)).json()) {
+        const src = x._src || {};
+        if (!src.card || !models[src.card] || x.video || x.scenario_type === 4 || (src.card_score ?? 0) < 0.8) continue;
+        if ((x.branch_list || []).length > 1) continue;
+        for (const c of src.copies?.length ? src.copies : [{ video: src.video, t: src.t }]) {
+          if (exclude.has(`${c.video}|${c.t.toFixed(2)}`)) continue;
+          if (!byVideo.has(c.video)) byVideo.set(c.video, []);
+          byVideo.get(c.video).push({ video: c.video, t: c.t, card: src.card, bg: x.bg_picture });
+        }
+      }
+    }
+    const [k0, kn] = (params.get('shard') || '0/1').split('/').map(Number);
+    const videos = [...byVideo.keys()].sort().filter((_, i) => i % kn === k0);
+    const table = {};
+    for (const [vi, video] of videos.entries()) {
+      const all = byVideo.get(video).sort((p, q) => p.t - q.t);
+      const N = Math.min(CAL_N, all.length);
+      const pick = Array.from({ length: N }, (_, i) => all[Math.floor(i * all.length / N)]);
+      const fits = [];
+      for (const [li, s0] of pick.entries()) {
+        status(`calib ${vi + 1}/${videos.length} ${video} ${li + 1}/${pick.length}`);
+        const tl = (await timeline(video)).get(s0.t.toFixed(2));
+        const speed = speedOf(video);
+        const ms = moments(s0.t, tl?.end, speed);
+        if (ms.length < 3) continue;
+        const g = ms.map(m => m.g + offsetOf(video));
+        const shots = [];
+        for (const m of ms) shots.push(await rec.stored(video, m.r));
+        if (!shots.every(Boolean)) { shots.forEach(x => x?.img.close()); continue; }
+        const frame = params.get('framing') !== 'kr' && (speed === 5 || /^cl_/.test(video)) ? CLIENT_FRAME : KR_FRAME;
+        if (stage.frame !== frame) stage.setFraming(frame);
+        if (s0.bg) await stage.setBackground(s0.bg);
+        await stage.reloadCharacter(s0.card);
+        stage.place();
+        const a = stage.animator;
+        a.timeScale = 0; a.instant = true; a.seq++; a.talk = null; a.blink.phase = -1; a.blink.wait = 1e9;
+        const R = [];                                   // candidate renders: [hypothesis][moment] v0 features
+        for (const m of models[s0.card].filter(m => m.includes('_act_') && !m.endsWith('_w'))) {
+          const segs = await chain(s0.card, m.replace(new RegExp(`^ac_${s0.card}_`), ''));
+          if (segs) R.push(g.map(gg => render(a, segs, gg).base.v0));
+        }
+        const idleSegs = await chain(s0.card, 'act_normal_w');
+        if (idleSegs) {
+          const dur = idleSegs[0].m.duration;
+          for (const ph of [0, 0.25, 0.5, 0.75]) R.push(g.map(gg => render(a, idleSegs, (ph * dur + gg) % dur).base.v0));
+        }
+        if (!R.length) { shots.forEach(x => x.img.close()); continue; }
+        const scoreAt = c => {
+          const TT = shots.map(sh => feats(rec.crop(sh, c.z, c.sx, c.sy), ['v0']).v0);
+          return Math.max(...R.map(h => h.reduce((q, r, k) => q + sim(TT[k], r), 0) / h.length));
+        };
+        let cur = { sx: 0, sy: 0, z: 1 }, best = scoreAt(cur);
+        const tryC = c => { const v = scoreAt(c); if (v > best) { best = v; cur = c; return true; } return false; };
+        for (const step of [16, 8, 4, 2]) {
+          for (let it = 0; it < 3; it++) {
+            let moved = false;
+            for (const d of [-step, step]) moved = tryC({ ...cur, sx: cur.sx + d }) || moved;
+            for (const d of [-step, step]) moved = tryC({ ...cur, sy: cur.sy + d }) || moved;
+            if (!moved) break;
+          }
+        }
+        for (const zs of [0.04, 0.02, 0.01]) for (const d of [-zs, zs]) tryC({ ...cur, z: +(cur.z * (1 + d)).toFixed(4) });
+        for (const step of [2, 1]) for (const d of [-step, step]) { tryC({ ...cur, sx: cur.sx + d }); tryC({ ...cur, sy: cur.sy + d }); }
+        shots.forEach(x => x.img.close());
+        fits.push({ ...cur, score: +best.toFixed(4) });
+      }
+      if (fits.length < 4) continue;
+      const med = k => { const v = fits.map(f => f[k]).sort((p, q) => p - q); return v[v.length >> 1]; };
+      const sd = k => { const m = fits.reduce((q, f) => q + f[k], 0) / fits.length; return +Math.sqrt(fits.reduce((q, f) => q + (f[k] - m) ** 2, 0) / fits.length).toFixed(3); };
+      table[video] = { sx: med('sx'), sy: med('sy'), z: med('z'), n: fits.length, spread: [sd('sx'), sd('sy'), sd('z')], fits };
+      await save(table);
+    }
+    await save(table);
+  } else if (evalMode) {
     // evaluation sets: sequences of consecutive sightings (a run of a cross set, a calibration capture)
     const [k0, kn] = (params.get('shard') || '0/1').split('/').map(Number);
     const all = await (await fetch(`/data/${params.get('set')}`)).json();
@@ -216,10 +358,12 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
       let prev;
       for (const e of seq) {
         status(`motions set ${n + 1}/${mine.length}`);
-        const res = models[e.card] ? await score(e, prev) : null;
-        entries.push({ ...e, v: res });
+        const s = { ...e };
+        const res = models[e.card] ? await score(s, prev) : null;
+        entries.push({ ...e, align: s.align, v: res });
         prev = res ? next(res, e, prev) : undefined;
       }
+      if (n % 10 === 9) await save({ entries });
     }
     await save({ entries });
   } else {
