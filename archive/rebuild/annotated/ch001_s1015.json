@@ -138,7 +138,11 @@
       "card_score": 0.778,
       "data_bg_music": "",
       "data_se": "",
-      "se_heard": true
+      "se_heard": true,
+      "se_onset": {
+        "video": "sb__vjViVvXa2s",
+        "offset": 0.1
+      }
     }
   },
   {
@@ -402,7 +406,7 @@
     "character": "ferris_dress01",
     "character_image": "",
     "motion": "AC_ferris_dress01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_ferris,advk_ferris_yadana",
     "video": "",
     "talk_chara": "1",
     "msg_text": "さっきからうんうん唸っちゃって、\nなーにをそんなに考えることがあるわけ？",
@@ -470,6 +474,14 @@
           "votes": 9,
           "of": 9
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.896,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -566,7 +578,7 @@
     "character": "ferris_dress01",
     "character_image": "",
     "motion": "AC_ferris_dress01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_ferris,advk_ferris_akireru",
     "video": "",
     "talk_chara": "1",
     "msg_text": "声もかけたし、ノックもしたから。\n気付かにゃい方が悪いと思いまーす",
@@ -635,6 +647,14 @@
           "of": 9
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.976,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -652,7 +672,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_uru_kuzu",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_aratamete",
     "video": "",
     "talk_chara": "1",
     "msg_text": "そ、そうか。\nそりゃ悪かったな",
@@ -713,6 +733,14 @@
         1
       ],
       "shown": "card",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.899,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -901,7 +929,7 @@
     "character": "ferris_dress01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_ferris,advg_ferris_nattoku",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "ふーん。にゃるほど。\nそれなら、気分転換にお散歩でもする？\n屋敷の中庭とかなら問題ないでしょ",
@@ -970,6 +998,14 @@
           "of": 9
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.929,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -994,7 +1030,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kiduki",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "本当か？　正直ずっと部屋の中にいると\n息が詰まりそうだったんだよ",
@@ -1055,6 +1091,14 @@
       ],
       "shown": "card",
       "data_character": "subaru01\nferris01",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.901,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -1148,11 +1192,11 @@
     "position": "",
     "bg_picture": "adv_bg076a_roswaal",
     "bg_music": "",
-    "se": "morning_bird01",
+    "se": "",
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_syazai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "サンキュー、フェリス",
@@ -1160,7 +1204,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,2000<br>se,morning_bird01"
     ],
     "branch_list": [
       {
@@ -1213,9 +1257,57 @@
       ],
       "shown": "card",
       "data_character": "subaru01\nferris01",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.926,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
-      "se_heard": true
+      "se_heard": true,
+      "se_onset": {
+        "video": "sb__vjViVvXa2s",
+        "offset": 2.93
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "data_se_field": "morning_bird01",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "wait,2000",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb__vjViVvXa2s",
+              "offset": 2.93
+            },
+            "typing": 1.0
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,morning_bird01",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb__vjViVvXa2s",
+              "offset": 2.93
+            },
+            "typing": 1.0
+          },
+          "source": "archive/detect/sfx_hits.json"
+        }
+      ]
     }
   },
   {
@@ -1491,7 +1583,7 @@
     "character": "wilhelm01",
     "character_image": "",
     "motion": "AC_wilhelm01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_wilhelm,advk_wilhelm_kougeki03",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――！",
@@ -1554,6 +1646,14 @@
           "votes": 15,
           "of": 15
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.981,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -3202,7 +3302,11 @@
       },
       "data_bg_music": "",
       "data_se": "",
-      "se_heard": true
+      "se_heard": true,
+      "se_onset": {
+        "video": "sb__vjViVvXa2s",
+        "offset": -0.25
+      }
     }
   },
   {
@@ -3349,7 +3453,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_odoroku",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kiduki",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "そ、そういえば、さっき見ましたけど、\nすごかったですね、ヴィルヘルムさんの\n剣技！　ズバッ！　ズビズバッって感じで！",
@@ -3411,6 +3515,14 @@
       ],
       "shown": "card",
       "data_character": "wilhelm01\nsubaru01",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.865,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -3514,7 +3626,7 @@
     "character": "wilhelm01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_wilhelm,advg_wilhelm_kiduki",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "そんな大したものではありませんよ。\n私など、この歳まで剣を手放せずに、\n時を過ごしてしまっただけにすぎません",
@@ -3582,6 +3694,14 @@
           "votes": 15,
           "of": 15
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.823,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -3911,7 +4031,7 @@
     "character": "wilhelm01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_wilhelm,advg_wilhelm_doui",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "そうですな",
@@ -3991,6 +4111,14 @@
           "votes": 15,
           "of": 15
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.8,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -4095,7 +4223,7 @@
     "character": "crusch01",
     "character_image": "",
     "motion": "AC_crusch01_act_egao",
-    "voice": "",
+    "voice": "vo_adv_crusch,advg_crusch_kansin",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "――ほう。\nなかなか面白い組み合わせだな",
@@ -4164,6 +4292,14 @@
           "of": 11
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.841,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -4181,7 +4317,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_kangaeru",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kiduki",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "クルシュさん！\nさすが！　いいところに！",
@@ -4243,6 +4379,14 @@
       ],
       "shown": "card",
       "data_character": "wilhelm01\nsubaru01",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.931,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -4347,7 +4491,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_aratamete",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "いやいや、こっちの話こっちの話。\nささ、どうぞ、こちらへ！",
@@ -4409,6 +4553,14 @@
       "data_motion": "\nAC_subaru01_act_unazuku",
       "shown": "card",
       "data_character": "wilhelm01\nsubaru01",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.957,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "music": "bgm_adv_every02_cd2_07",
       "data_se": ""
@@ -4427,7 +4579,7 @@
     "character": "crusch01",
     "character_image": "",
     "motion": "AC_crusch01_act_bikkuri",
-    "voice": "",
+    "voice": "vo_adv_crusch,advg_crusch_aiduchi",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ふ。そうか？\nおかしな男だな、卿は",
@@ -4495,6 +4647,14 @@
           "votes": 11,
           "of": 11
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.94,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": ""
@@ -4777,7 +4937,7 @@
     "character": "crusch01",
     "character_image": "",
     "motion": "AC_crusch01_act_ikaru",
-    "voice": "",
+    "voice": "vo_adv_crusch,advg_crusch_tamerai",
     "video": "",
     "talk_chara": "1\n0",
     "msg_text": "それで、具合はどうだ、ナツキ・スバル。\n出歩けるようになったようだが",
@@ -4846,6 +5006,14 @@
           "of": 11
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.899,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -4863,7 +5031,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_syosou",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kansya",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "おかげさまでこの通り、\n元気な優良男児に戻ったぜ！",
@@ -4925,6 +5093,14 @@
       ],
       "shown": "card",
       "data_character": "subaru01\ncrusch01",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.896,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -5035,7 +5211,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_ando",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "お見通しのご様子で……。\n何か手伝えることはないかって聞いたけど、\nそれも断られちまったし",
@@ -5097,6 +5273,14 @@
       ],
       "shown": "card",
       "data_character": "wilhelm01\nsubaru01",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.946,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -5121,7 +5305,7 @@
     "character": "crusch01",
     "character_image": "",
     "motion": "AC_crusch01_act_ikaru",
-    "voice": "",
+    "voice": "vo_adv_crusch,advg_crusch_nattoku",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "確かに先日は断ったが……ふむ。\nそうだな。何もさせてもらえないというのも\nかえって体を鈍らせるだけか",
@@ -5189,6 +5373,14 @@
           "votes": 11,
           "of": 11
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.941,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -5293,7 +5485,7 @@
     "character": "wilhelm01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_wilhelm,advg_wilhelm_kiduki",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "とはいえ、スバル殿も病み上がり。\nあまり負担をかけすぎるのも……",
@@ -5360,6 +5552,14 @@
           "votes": 15,
           "of": 15
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.909,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -5464,7 +5664,7 @@
     "character": "crusch01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_crusch,advk_crusch_aiduchi02",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "あぁ、暇を出している庭師に\n任せていたところか",
@@ -5531,6 +5731,14 @@
           "votes": 11,
           "of": 11
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.962,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -5735,7 +5943,7 @@
     "character": "crusch01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_crusch,advg_crusch_doui",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "そうだな。\n病み上がりには適当な運動にもなるだろう",
@@ -5803,6 +6011,14 @@
           "votes": 11,
           "of": 11
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.96,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -5993,7 +6209,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_kangaeru",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_yorokobi",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ああ、任せてくれ！\n世話になった分、きっちりと働いて、\n返させてもらうぜ！",
@@ -6055,6 +6271,14 @@
       ],
       "shown": "card",
       "data_character": "wilhelm01\nsubaru01",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.964,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -6214,7 +6438,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "AC_subaru_butler01_act_hohoemu",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_ando",
     "video": "",
     "talk_chara": "0",
     "msg_text": "……ふう。しばらく放置してたみたいだし、\nかなり雑草が生えてるな",
@@ -6283,6 +6507,14 @@
         }
       },
       "data_character": "subaru01",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.86,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -6380,7 +6612,7 @@
     "character": "wilhelm01",
     "character_image": "",
     "motion": "AC_wilhelm01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_wilhelm,advg_wilhelm_subaru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――朝から精が出ますな、スバル殿",
@@ -6449,6 +6681,14 @@
           "of": 15
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.918,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -6466,7 +6706,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kiduki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "あ、おはようございます。\nええと、ヴィルヘルムさんは……\n剣の稽古ですか？",
@@ -6535,6 +6775,14 @@
         }
       },
       "data_character": "subaru01",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.997,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -6552,7 +6800,7 @@
     "character": "wilhelm01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_wilhelm,advg_wilhelm_aiduchi",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "朝の日課なのです。\nスバル殿は草むしりですか",
@@ -6620,6 +6868,14 @@
           "votes": 15,
           "of": 15
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.96,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -6981,7 +7237,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "AC_subaru_butler01_act_shinken",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_warai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "うお、それはプレッシャーッスね。\nうし、頑張らせてもらいます",
@@ -7049,6 +7305,14 @@
           "votes": 12,
           "of": 12
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.826,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -7228,7 +7492,7 @@
     "character": "wilhelm01",
     "character_image": "",
     "motion": "AC_wilhelm01_act_ikaru",
-    "voice": "",
+    "voice": "vo_adv_wilhelm,advk_wilhelm_syazai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "おっと、これは失礼しました。\nつい、興味深くてですね",
@@ -7297,6 +7561,14 @@
           "of": 15
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.986,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -7314,7 +7586,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "AC_subaru_butler01_act_hohoemu",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_gimon",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "興味深い？\nってことは、ヴィルヘルムさんも\n園芸に興味があるとか",
@@ -7383,6 +7655,14 @@
           "of": 12
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.996,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -7400,7 +7680,7 @@
     "character": "ferris_dress01",
     "character_image": "",
     "motion": "AC_ferris_dress01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_ferris,advg_ferris_subaru",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "――やほー、スバルきゅん",
@@ -7468,6 +7748,14 @@
           "votes": 9,
           "of": 9
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.965,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -7571,7 +7859,7 @@
     "character": "crusch01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_crusch,advg_crusch_kansin",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "朝から張り切っているようだが、\nあまり無理をしすぎるなよ、\nナツキ・スバル",
@@ -7640,6 +7928,14 @@
           "of": 7
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.89,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -7665,7 +7961,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "AC_subaru_butler01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kantan",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "フェリス、それにクルシュさんも。\nま、せっかくもらった仕事なんだ。無理し\nすぎない程度に全力でやらせてもらうよ",
@@ -7729,6 +8025,14 @@
           "of": 12
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.938,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -7746,7 +8050,7 @@
     "character": "ferris_dress01",
     "character_image": "",
     "motion": "AC_ferris_dress01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_ferris,advg_ferris_kansin",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "へえ、嘘じゃないみたいだネ。\n雑草も頑張って抜いて、\n手順はわかってるみたいじゃにゃい",
@@ -7815,6 +8119,14 @@
           "of": 9
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.893,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -7832,7 +8144,7 @@
     "character": "crusch01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_crusch,advk_crusch_aiduchi02",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "うむ。昨日とは見違えているな",
@@ -7977,6 +8289,14 @@
         ],
         "faces": []
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.946,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -7994,7 +8314,7 @@
     "character": "wilhelm01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_wilhelm,advg_wilhelm_warai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "こう仰られていますが、\nスバル殿は熱心に臨まれておりましたよ",
@@ -8062,6 +8382,14 @@
           "votes": 15,
           "of": 15
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.939,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -8270,7 +8598,7 @@
     "character": "ferris_dress01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_ferris,advg_ferris_kantan",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "へえ、ヴィル爺がねえ……。\nヴィル爺も、もしかして興味あるの？",
@@ -8337,6 +8665,14 @@
           "votes": 9,
           "of": 9
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.85,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -8441,7 +8777,7 @@
     "character": "ferris_dress01",
     "character_image": "",
     "motion": "AC_ferris_dress01_act_ikaru",
-    "voice": "",
+    "voice": "vo_adv_ferris,advg_ferris_kansin",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "あらら、否定するかと思ったけど\n本当に興味あるんだ？",
@@ -8510,6 +8846,14 @@
           "of": 9
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.815,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -8527,7 +8871,7 @@
     "character": "crusch01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_crusch,advg_crusch_tamerai",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "……ならば、ヴィルヘルム。\n卿もナツキ・スバルと共に、\n花壇の手入れをしてみてはどうだ？",
@@ -8594,6 +8938,14 @@
           "votes": 7,
           "of": 7
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.857,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -8698,7 +9050,7 @@
     "character": "ferris_dress01",
     "character_image": "",
     "motion": "AC_ferris_dress01_act_tameiki",
-    "voice": "",
+    "voice": "vo_adv_ferris,advg_ferris_warai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "にゃはは。ヴィル爺は無趣味だから、\nちょうどいいかもネ",
@@ -8766,6 +9118,14 @@
           "votes": 9,
           "of": 9
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.888,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -8883,7 +9243,7 @@
     "character": "crusch01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_crusch,advg_crusch_kiduki",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "ならば、これは命令だ。\nナツキ・スバルと共に花壇の手入れをしろ",
@@ -8951,6 +9311,14 @@
           "votes": 7,
           "of": 7
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.861,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "music": "bgm_adv_comical03_cd2_08",
@@ -9049,7 +9417,7 @@
     "character": "crusch01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_crusch,advg_crusch_hikitomeru",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "聞け、ヴィルヘルム。\n私も伊達や酔狂で\nこのような話をしているわけではない",
@@ -9116,6 +9484,14 @@
           "votes": 7,
           "of": 7
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.971,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -9293,7 +9669,7 @@
     "character": "wilhelm01",
     "character_image": "",
     "motion": "AC_wilhelm01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_wilhelm,advg_wilhelm_tamerai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "それは……",
@@ -9362,6 +9738,14 @@
           "of": 15
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.926,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -9379,7 +9763,7 @@
     "character": "ferris_dress01",
     "character_image": "",
     "motion": "AC_ferris_dress01_act_ikaru",
-    "voice": "",
+    "voice": "vo_adv_ferris,advk_ferris_akireru",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "こーら、反論しにゃいの。\nクルシュ様のご命令だよ？　ヴィル爺、\nそれを断れる立場じゃないでしょ",
@@ -9447,6 +9831,14 @@
           "votes": 9,
           "of": 9
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.939,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -9643,7 +10035,7 @@
     "character": "crusch01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_crusch,advk_crusch_aiduchi02",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ああ、そうするといい。\nナツキ・スバル、話は聞いていたな？",
@@ -9712,6 +10104,14 @@
           "of": 7
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.959,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -9729,7 +10129,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "AC_subaru_butler01_act_hohoemu",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_aratamete",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "……シリアスな空気で、\n俺がめちゃくちゃ口が挟みづらかったんだ\nけども、ヴィルヘルムさんはそれでいいの？",
@@ -9797,6 +10197,14 @@
           "votes": 12,
           "of": 12
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.925,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -9915,7 +10323,7 @@
     "character": "crusch01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_crusch,advk_crusch_tanondazo",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "そういうことだ。\nヴィルヘルムと共によろしく頼むぞ",
@@ -9984,6 +10392,14 @@
           "of": 7
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.933,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -10001,7 +10417,7 @@
     "character": "ferris_dress01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_ferris,advk_ferris_ganbatte",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "スバルきゅん、ヴィル爺と仲良くネ",
@@ -10069,6 +10485,14 @@
           "votes": 9,
           "of": 9
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.923,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -10175,7 +10599,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "AC_subaru_butler01_act_shinken",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_kakugo",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ヴィルヘルムさん、\nよろしくお願いします！",
@@ -10244,6 +10668,14 @@
           "of": 12
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.927,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -10268,7 +10700,7 @@
     "character": "wilhelm01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_wilhelm,advg_wilhelm_aiduchi",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "ええ、こちらこそ。\nご迷惑をおかけします、スバル殿",
@@ -10336,6 +10768,14 @@
           "votes": 15,
           "of": 15
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.953,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -10505,7 +10945,7 @@
     "character": "subaru_butler02",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_ando",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ふいー、\nやっとこ土作りも終わりましたね",
@@ -10568,6 +11008,14 @@
           "of": 9
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.926,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -10585,7 +11033,7 @@
     "character": "wilhelm01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_wilhelm,advg_wilhelm_ando",
     "video": "",
     "talk_chara": "0",
     "msg_text": "花壇の手入れとは、\nかくも手間のかかるものなのですな",
@@ -10652,6 +11100,14 @@
           "votes": 11,
           "of": 11
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.864,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -10755,7 +11211,7 @@
     "character": "wilhelm01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_wilhelm,advg_wilhelm_kiduki",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ふむ、確かに指示されていませんな。\n確か花の種は物置にあったはず。\nいくつか持ってきてみましょう。",
@@ -10822,6 +11278,14 @@
           "votes": 11,
           "of": 11
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.993,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -10933,7 +11397,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kangaeru",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "朗報だけど、種の状態か……。\nこれだと、花の種類はさっぱりだな。\nヴィルヘルムさんはわかったり？",
@@ -11002,6 +11466,14 @@
           "of": 9
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.921,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -11019,7 +11491,7 @@
     "character": "wilhelm01",
     "character_image": "",
     "motion": "AC_wilhelm01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_wilhelm,advk_wilhelm_syazai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "生憎、花には疎いもので。\nましてや種の状態となりますと\nお手上げです",
@@ -11087,6 +11559,14 @@
           "votes": 11,
           "of": 11
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.897,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -12695,7 +13175,7 @@
           0,
           0
         ],
-        "quote_voice": "advs_subaru_001cru_010520",
+        "quote_voice": "",
         "type": 0,
         "msg_quote": "赤い花ってのはどうですか?\n咲いたらきっと鮮やかな花壇になりますよ",
         "msg_quote_subject": "赤い花の種",
@@ -12719,7 +13199,7 @@
           0,
           0
         ],
-        "quote_voice": "advs_subaru_001cru_010521",
+        "quote_voice": "",
         "type": 0,
         "msg_quote": "青い花が咲く種にしましょう」\nきっと落ち着いた雰囲気の花壇になりますよ",
         "msg_quote_subject": "青い花の種",
@@ -12833,6 +13313,10 @@
         ],
         "faces": []
       },
+      "data_quote_voice": [
+        "advs_subaru_001cru_010520",
+        "advs_subaru_001cru_010521"
+      ],
       "data_bg_music": "",
       "data_se": ""
     }
@@ -13364,7 +13848,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "AC_subaru_butler01_act_uru_kuzu",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kantan",
     "video": "",
     "talk_chara": "0",
     "msg_text": "おお！\n見てください、ヴィルヘルムさん！\n夢が出てますよ！",
@@ -13433,6 +13917,14 @@
         }
       },
       "data_character": "subaru01",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.815,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -13536,7 +14028,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "AC_subaru_butler01_act_egao",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_warai",
     "video": "",
     "talk_chara": "1\n0",
     "msg_text": "いやー、ちゃんと成果が跳ね返ってくると、\n頑張った甲斐がありましたね！",
@@ -13597,6 +14089,14 @@
           "of": 9
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.919,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -13621,7 +14121,7 @@
     "character": "wilhelm01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_wilhelm,advg_wilhelm_ando",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "そう、ですな。\n思っていたより、嬉しく感じるものです",
@@ -13689,6 +14189,14 @@
           "votes": 4,
           "of": 4
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.849,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -13788,7 +14296,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "AC_subaru_butler01_act_hohoemu",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_gimon",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ヴィルヘルムさん？　どうかしました？",
@@ -13857,6 +14365,14 @@
           "of": 9
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.925,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -13874,7 +14390,7 @@
     "character": "wilhelm01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_wilhelm,advg_wilhelm_kiduki",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "……いえ、何でもありません。では、\n今朝はこれくらいにしておきましょう。\n私も、剣の稽古へ戻ります",
@@ -13942,6 +14458,14 @@
           "votes": 4,
           "of": 4
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.927,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -14209,7 +14733,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "AC_subaru_butler01_act_shinken",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kiduki",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "おっと、おはよう、クルシュさん。\nそうだ！　聞いてくれよ。\n今朝、やっと芽が出てきてくれたんだよ",
@@ -14278,6 +14802,14 @@
           "of": 9
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.936,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -14295,7 +14827,7 @@
     "character": "crusch01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_crusch,advg_crusch_kansin",
     "video": "",
     "talk_chara": "1",
     "msg_text": "ほう……それは順調のようだな。\nそれで、ヴィルヘルムはどうだ？",
@@ -14363,6 +14895,14 @@
           "of": 8
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.944,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "music": "bgm_adv_every03_cd2_11",
       "data_se": ""
@@ -14381,7 +14921,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "AC_subaru_butler01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_aiduchi",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "ヴィルヘルムさんも喜んでたよ。\n最初は乗り気じゃなさそうだったけど、\nここんとこ満更じゃなさそうかな？",
@@ -14444,6 +14984,14 @@
           "votes": 9,
           "of": 9
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.953,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -14540,7 +15088,7 @@
     "character": "crusch01",
     "character_image": "",
     "motion": "AC_crusch01_act_egao",
-    "voice": "",
+    "voice": "vo_adv_crusch,advg_crusch_kangaeru",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ふむ、そうか……。\nそれはいい兆候だな",
@@ -14609,6 +15157,14 @@
           "of": 8
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.866,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -14626,7 +15182,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "AC_subaru_butler01_act_odoroku",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_gimon",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "はい？",
@@ -14689,6 +15245,14 @@
           "of": 9
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.905,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -14706,7 +15270,7 @@
     "character": "crusch01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_crusch,advg_crusch_fuman",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "いや、こちらの話だ",
@@ -14774,6 +15338,14 @@
           "votes": 8,
           "of": 8
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.948,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -15054,7 +15626,7 @@
     "character": "crusch01",
     "character_image": "",
     "motion": "AC_crusch01_act_egao",
-    "voice": "",
+    "voice": "vo_adv_crusch,advg_crusch_aiduchi",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "真面目なものだな。\nだが、卿の言い分は正しい。\n私も、少しばかり興が乗りすぎたな",
@@ -15122,6 +15694,14 @@
           "votes": 8,
           "of": 8
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.985,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -15252,7 +15832,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "AC_subaru_butler01_act_syosou",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_doui",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "ああ、了解。\n大げさだけど、命を預かる感覚だ。\n楽しみに待っててくれよな！",
@@ -15320,6 +15900,14 @@
           "votes": 9,
           "of": 9
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.814,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -15421,7 +16009,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kangaeru",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "しかし、庭師か……。\n異世界で食うに困らない立場、\nありがたい申し出なんだけども……",
@@ -15488,6 +16076,14 @@
           "votes": 9,
           "of": 9
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.966,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -15960,7 +16556,7 @@
     "character": "wilhelm01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_wilhelm,advg_wilhelm_warai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "なるほど、草刈りですか。\nあの手際であれば、そのお話も納得です",
@@ -16028,6 +16624,14 @@
           "votes": 15,
           "of": 15
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.8,
+        "video": "sb__vjViVvXa2s",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""

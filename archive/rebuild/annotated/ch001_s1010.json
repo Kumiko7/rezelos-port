@@ -225,7 +225,7 @@
     "character": "emilia02",
     "character_image": "",
     "motion": "AC_emilia02_act_uru",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_subaru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ねえ、スバル。\nあの子、迷子になってる気がしない？",
@@ -300,9 +300,21 @@
           "of": 28
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.758,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": "",
-      "se_heard": true
+      "se_heard": true,
+      "se_onset": {
+        "video": "04__mvM4cpWQ48",
+        "offset": 1.16
+      }
     }
   },
   {
@@ -318,13 +330,13 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_aratamete",
     "video": "",
     "talk_chara": "1",
     "msg_text": "迷子……あー、確かに。\nとはいえ、俺たちも現在進行形で、\n探し物をしてる真っ最中なんだけど……",
     "msg_character": "スバル",
     "command": [
-      "stopse",
+      "",
       "",
       ""
     ],
@@ -397,6 +409,14 @@
           "votes": 21,
           "of": 21
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.835,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -762,7 +782,7 @@
     "position": "",
     "bg_picture": "adv_bg013a_street",
     "bg_music": "",
-    "se": "crowd01_loop",
+    "se": "",
     "character": "subaru01",
     "character_image": "",
     "motion": "",
@@ -834,8 +854,7 @@
         }
       },
       "data_bg_music": "",
-      "data_se": "",
-      "se_heard": true
+      "data_se": ""
     }
   },
   {
@@ -1138,7 +1157,7 @@
     "position": "",
     "bg_picture": "adv_bg013a_street",
     "bg_music": "",
-    "se": "crowd01_loop",
+    "se": "",
     "character": "emilia02",
     "character_image": "",
     "motion": "AC_emilia02_act_normal03",
@@ -1224,8 +1243,7 @@
         }
       },
       "data_bg_music": "",
-      "data_se": "",
-      "se_heard": true
+      "data_se": ""
     }
   },
   {
@@ -1701,7 +1719,7 @@
     "msg_text": "えっと、その、泣かないで？\nお姉ちゃんはあなたに何もしたりしないから",
     "msg_character": "サテラ",
     "command": [
-      "stopse",
+      "",
       "",
       "setjunction"
     ],
@@ -1850,7 +1868,7 @@
       "data_bg_music": "",
       "data_se": "",
       "data_command": [
-        "stopse",
+        "",
         "",
         ""
       ],
@@ -1905,11 +1923,11 @@
     "position": "",
     "bg_picture": "adv_bg013a_street",
     "bg_music": "",
-    "se": "cutin_item01",
+    "se": "",
     "character": "emilia_nemaki01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_gimon",
     "video": "",
     "talk_chara": "0",
     "msg_text": "え？　ちょ、スバル、何を……",
@@ -1917,7 +1935,7 @@
     "command": [
       "",
       "",
-      "playfx,adv_cutin_item005"
+      "playfx,adv_cutin_item005<br>wait,1900<br>se,cutin_item01"
     ],
     "branch_list": [
       {
@@ -1989,9 +2007,21 @@
           "of": 28
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.837,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
+      "se_onset": {
+        "video": "04__mvM4cpWQ48",
+        "offset": 3.19
+      },
       "data_command": [
         "",
         "",
@@ -2029,8 +2059,37 @@
             "se": "cutin_item01"
           },
           "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "wait,1900",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "04__mvM4cpWQ48",
+              "offset": 3.19
+            },
+            "typing": 1.3
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,cutin_item01",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "04__mvM4cpWQ48",
+              "offset": 3.19
+            },
+            "typing": 1.3
+          },
+          "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "data_se_field": "cutin_item01"
     }
   },
   {
@@ -2235,7 +2294,7 @@
     "position": "",
     "bg_picture": "adv_bg013a_street",
     "bg_music": "",
-    "se": "crowd01_loop",
+    "se": "",
     "character": "subaru01",
     "character_image": "",
     "motion": "",
@@ -2313,8 +2372,7 @@
         }
       },
       "data_bg_music": "",
-      "data_se": "",
-      "se_heard": true
+      "data_se": ""
     }
   },
   {
@@ -2504,7 +2562,7 @@
     "character": "emilia01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_warai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "泣きやんでくれた……",
@@ -2584,6 +2642,14 @@
           "of": 28
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.903,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -2601,7 +2667,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_warai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "プレゼントしたげよう。\n貴重品だから大事にしてね",
@@ -2679,6 +2745,14 @@
           "votes": 21,
           "of": 21
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.806,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -2788,7 +2862,7 @@
     "character": "emilia_nemaki03",
     "character_image": "",
     "motion": "AC_emilia_nemaki03_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_aiduchi",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ちょっと、スバル……。\n今のってどうやったの？",
@@ -2869,6 +2943,14 @@
           "of": 28
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.833,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -2886,7 +2968,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kantan",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "お、興味津々だね。\nじゃ、無事徽章を取り戻せたら、\nネタばらしして差し上げよう",
@@ -2965,6 +3047,14 @@
           "votes": 21,
           "of": 21
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.931,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -3270,7 +3360,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_yorokobi",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "さてと、それじゃあ聞き込みを再開しようか",
@@ -3350,6 +3440,14 @@
           "of": 21
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.925,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -3367,7 +3465,7 @@
     "character": "emilia02",
     "character_image": "",
     "motion": "AC_emilia02_act_hohoemu03",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_aiduchi",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "そうね、いきましょうか",
@@ -3448,6 +3546,14 @@
           "of": 28
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.863,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -3465,7 +3571,7 @@
     "character": "emilia02",
     "character_image": "",
     "motion": "AC_emilia02_act_hohoemu",
-    "voice": "",
+    "voice": "vo_adv_emilia,advk_emilia_koekake",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ねえ、スバル",
@@ -3546,6 +3652,14 @@
           "of": 28
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.836,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -3563,7 +3677,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_gimon",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "うん？",
@@ -3643,6 +3757,14 @@
           "of": 21
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.898,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -3660,7 +3782,7 @@
     "character": "emilia01",
     "character_image": "",
     "motion": "AC_emilia01_act_shinken02",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_kansya",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "あの子のために、ありがとうね",
@@ -3741,6 +3863,14 @@
           "of": 28
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.899,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -3758,7 +3888,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_hohoemu",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_tamerai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "い、いや、大したことは何も……",
@@ -3839,6 +3969,14 @@
           "of": 21
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.865,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -3856,13 +3994,13 @@
     "character": "emilia01",
     "character_image": "",
     "motion": "AC_emilia01_act_shinken02",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_warai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "そんなことないわ。\n誰にでもできることじゃないもの",
     "msg_character": "サテラ",
     "command": [
-      "stopse",
+      "",
       "",
       ""
     ],
@@ -3937,6 +4075,14 @@
           "of": 28
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.855,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -3954,7 +4100,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_gimon",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "そ、そうかな？\nそれなら、まぁ、うん。",
@@ -4034,6 +4180,14 @@
           "of": 21
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.847,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -4051,7 +4205,7 @@
     "character": "emilia01",
     "character_image": "",
     "motion": "AC_emilia01_act_tameiki",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_kansya",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "そうよ。\nだからありがとう",
@@ -4126,6 +4280,14 @@
           "of": 28
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.88,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -4143,7 +4305,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_yorokobi",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "お、おう！\nほら、早くいこうぜ！",
@@ -4217,6 +4379,14 @@
           "of": 21
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.803,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -4234,7 +4404,7 @@
     "character": "emilia02",
     "character_image": "",
     "motion": "AC_emilia02_act_hohoemu03",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_warai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ふふっ。ええ、いきましょ",
@@ -4308,6 +4478,14 @@
           "votes": 28,
           "of": 28
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.879,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -4386,7 +4564,7 @@
     "position": "",
     "bg_picture": "adv_bg013a_street",
     "bg_music": "",
-    "se": "crowd01_loop",
+    "se": "",
     "character": "emilia02",
     "character_image": "",
     "motion": "",
@@ -4455,7 +4633,6 @@
       },
       "data_bg_music": "",
       "data_se": "",
-      "se_heard": true,
       "data_command": [
         "",
         "",
@@ -4498,7 +4675,7 @@
     "position": "",
     "bg_picture": "adv_bg013a_street",
     "bg_music": "",
-    "se": "cutin_item01",
+    "se": "",
     "character": "emilia02",
     "character_image": "",
     "motion": "",
@@ -4510,7 +4687,7 @@
     "command": [
       "",
       "",
-      "playfx,adv_cutin_item007"
+      "playfx,adv_cutin_item007<br>wait,1800<br>se,cutin_item01"
     ],
     "branch_list": [
       {
@@ -4561,6 +4738,10 @@
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
+      "se_onset": {
+        "video": "04__mvM4cpWQ48",
+        "offset": 4.02
+      },
       "data_command": [
         "",
         "",
@@ -4592,8 +4773,37 @@
             "se": "cutin_item01"
           },
           "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "wait,1800",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "04__mvM4cpWQ48",
+              "offset": 4.02
+            },
+            "typing": 2.2
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,cutin_item01",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "04__mvM4cpWQ48",
+              "offset": 4.02
+            },
+            "typing": 2.2
+          },
+          "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "data_se_field": "cutin_item01"
     }
   },
   {
@@ -5186,7 +5396,7 @@
     "position": "",
     "bg_picture": "adv_bg013a_street",
     "bg_music": "",
-    "se": "crowd01_loop",
+    "se": "",
     "character": "subaru01",
     "character_image": "",
     "motion": "",
@@ -5253,8 +5463,7 @@
         }
       },
       "data_bg_music": "",
-      "data_se": "",
-      "se_heard": true
+      "data_se": ""
     }
   },
   {
@@ -5606,7 +5815,7 @@
     "position": "",
     "bg_picture": "adv_bg013a_street",
     "bg_music": "",
-    "se": "scene_title",
+    "se": "",
     "character": "emilia01",
     "character_image": "",
     "motion": "AC_emilia01_act_shinken02",
@@ -5618,7 +5827,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,5700<br>se,scene_title"
     ],
     "branch_list": [
       {
@@ -5681,7 +5890,47 @@
       },
       "data_bg_music": "",
       "data_se": "",
-      "se_heard": true
+      "se_heard": true,
+      "se_onset": {
+        "video": "04__mvM4cpWQ48",
+        "offset": 8.15
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "data_se_field": "scene_title",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "wait,5700",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "04__mvM4cpWQ48",
+              "offset": 8.15
+            },
+            "typing": 2.5
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,scene_title",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "04__mvM4cpWQ48",
+              "offset": 8.15
+            },
+            "typing": 2.5
+          },
+          "source": "archive/detect/sfx_hits.json"
+        }
+      ]
     }
   },
   {
@@ -5703,7 +5952,7 @@
     "msg_text": "――迷子の少女にコンポタスナックをあげた\nあと、サテラと別れて大通りで聞き込みをす\nるスバル、その前に現れたのは……",
     "msg_character": "",
     "command": [
-      "",
+      "stopse",
       "",
       ""
     ],
@@ -6038,7 +6287,7 @@
     "position": "",
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
-    "se": "cutin_item01",
+    "se": "",
     "character": "subaru01",
     "character_image": "",
     "motion": "",
@@ -6050,7 +6299,7 @@
     "command": [
       "",
       "",
-      "playfx,adv_cutin_item007"
+      "playfx,adv_cutin_item007<br>wait,1900<br>se,cutin_item01"
     ],
     "branch_list": [
       {
@@ -6172,6 +6421,10 @@
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
+      "se_onset": {
+        "video": "04__mvM4cpWQ48",
+        "offset": 4.05
+      },
       "text_fix": {
         "old": "これはコンポタ………\nって言ってもわかんねえか",
         "classes": [
@@ -6213,8 +6466,37 @@
             "slot_note": "starts about 1.1 s after the typing ends at x1 (a preceding wait would explain it; not written); the recordings cut the picture off at the window end, so its length is not measured"
           },
           "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "wait,1900",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "04__mvM4cpWQ48",
+              "offset": 4.05
+            },
+            "typing": 2.1
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,cutin_item01",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "04__mvM4cpWQ48",
+              "offset": 4.05
+            },
+            "typing": 2.1
+          },
+          "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "data_se_field": "cutin_item01"
     }
   },
   {
@@ -6458,7 +6740,7 @@
     "character": "mimi01",
     "character_image": "",
     "motion": "AC_mimi01_act_tameiki",
-    "voice": "",
+    "voice": "vo_adv_mimi,advg_mimi_warai",
     "video": "",
     "talk_chara": "1",
     "msg_text": "ぽんこた！　ぽんこた！",
@@ -6526,6 +6808,14 @@
           "votes": 18,
           "of": 18
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.814,
+        "video": "04__mvM4cpWQ48",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -11732,7 +12022,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_tenkan",
     "video": "",
     "talk_chara": "1",
     "msg_text": "で、迷子問題を解決したはいいですが、\nだいぶ遠回りになった件について、\nお姉さんはどう釈明をなさるんでしょーか",
@@ -11806,6 +12096,14 @@
           "of": 23
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.948,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -11830,7 +12128,7 @@
     "character": "emilia_nemaki03",
     "character_image": "",
     "motion": "AC_emilia_nemaki03_act_hohoemu",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "簡単よ。これで私たちは気持ちよく、\n探し物の続きができるでしょ？",
@@ -11904,6 +12202,14 @@
           "votes": 27,
           "of": 27
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.967,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -12331,7 +12637,7 @@
     "character": "emilia_nemaki03",
     "character_image": "",
     "motion": "AC_emilia_nemaki03_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_emilia,advk_emilia_kougi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "それより……どうして、手伝ってくれたの？\nスバル、反対してたのに",
@@ -12411,6 +12717,14 @@
           "of": 27
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.816,
+        "video": "04__mvM4cpWQ48",
+        "sightings": 3,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -12428,7 +12742,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_aiduchi",
     "video": "",
     "talk_chara": "1",
     "msg_text": "特に深い理由なんてないよ。\n言ったろ？　一日一番",
@@ -12502,6 +12816,14 @@
           "of": 23
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.891,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -12519,7 +12841,7 @@
     "character": "emilia02",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_nattoku",
     "video": "",
     "talk_chara": "0",
     "msg_text": "じゃあ、女の子を助けてあげられたから、\nもう今日の一善は済んだんじゃない？",
@@ -12707,6 +13029,14 @@
           "magnitude_verified": false
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.891,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 3,
+        "agree": 2
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -12724,7 +13054,7 @@
     "character": "emilia_nemaki03",
     "character_image": "",
     "motion": "AC_emilia_nemaki03_act_bikkuri02",
-    "voice": "",
+    "voice": "vo_adv_emilia,advk_emilia_ozuozu",
     "video": "",
     "talk_chara": "0",
     "msg_text": "それって、一番初めの目的からどんどん\nズレちゃってるんじゃ……",
@@ -12799,6 +13129,14 @@
           "of": 27
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.826,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -12816,7 +13154,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_hagemasu",
     "video": "",
     "talk_chara": "1",
     "msg_text": "辻褄は合ってるからいいの！",
@@ -12889,6 +13227,14 @@
           "of": 23
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.895,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -12906,7 +13252,7 @@
     "character": "emilia_pink01",
     "character_image": "",
     "motion": "AC_emilia_pink01_act_hohoemu04",
-    "voice": "",
+    "voice": "vo_adv_emilia,advk_emilia_kakugo",
     "video": "",
     "talk_chara": "0",
     "msg_text": "わかったわ。\nスバルって……すごーく、\n損する性格してるのね",
@@ -12986,6 +13332,14 @@
           "of": 27
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.83,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 3,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -13003,7 +13357,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_shinken",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_kougi02_normal",
     "video": "",
     "talk_chara": "1",
     "msg_text": "他の誰でもなく\n君にだけは言われたくねぇな！",
@@ -13076,6 +13430,14 @@
           "votes": 23,
           "of": 23
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.85,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": "",
@@ -13200,7 +13562,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_kessin",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_akireru",
     "video": "",
     "talk_chara": "1",
     "msg_text": "だからなんで年下扱い？\n俺と君ってそこまで歳の差ないと思うぜ？",
@@ -13274,6 +13636,14 @@
           "of": 23
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.848,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -13291,7 +13661,7 @@
     "character": "emilia_nemaki01",
     "character_image": "",
     "motion": "AC_emilia_nemaki01_act_kangaeru",
-    "voice": "",
+    "voice": "vo_adv_emilia,advk_emilia_ozuozu",
     "video": "",
     "talk_chara": "0",
     "msg_text": "その予想、当てにならないと思う。\n……私、ハーフエルフだから",
@@ -13365,6 +13735,14 @@
           "votes": 27,
           "of": 27
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.827,
+        "video": "04__mvM4cpWQ48",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -13537,7 +13915,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_kangaeru",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_nattoku",
     "video": "",
     "talk_chara": "1",
     "msg_text": "……なるほどな。\nどうりで可愛いと思った。\nエルフが美人ってのはお約束だもんな",
@@ -13611,6 +13989,14 @@
           "of": 23
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.828,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": ""
     }
@@ -13628,7 +14014,7 @@
     "character": "emilia_nemaki01",
     "character_image": "",
     "motion": "AC_emilia_nemaki01_act_bikkuri",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_gimon",
     "video": "",
     "talk_chara": "1",
     "msg_text": "え……",
@@ -13692,6 +14078,14 @@
           "of": 27
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.885,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": ""
     }
@@ -13709,7 +14103,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_gimon",
     "video": "",
     "talk_chara": "1",
     "msg_text": "……ん？　どったの？",
@@ -13788,6 +14182,14 @@
           "of": 23
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.842,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": ""
     }
@@ -13805,7 +14207,7 @@
     "character": "emilia_nemaki03",
     "character_image": "",
     "motion": "AC_emilia_nemaki03_act_bikkuri",
-    "voice": "",
+    "voice": "vo_adv_emilia,advk_emilia_ozuozu",
     "video": "",
     "talk_chara": "0",
     "msg_text": "どうしたのっていうか……\nあの、ほら、私、ハーフエルフ……",
@@ -13880,6 +14282,14 @@
           "of": 27
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.84,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -13897,7 +14307,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_aiduchi",
     "video": "",
     "talk_chara": "1",
     "msg_text": "聞いたよ？",
@@ -13971,6 +14381,14 @@
           "of": 23
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.838,
+        "video": "04__mvM4cpWQ48",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -13988,7 +14406,7 @@
     "character": "emilia_nemaki03",
     "character_image": "",
     "motion": "AC_emilia_nemaki03_act_bikkuri",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_kiduki",
     "video": "",
     "talk_chara": "1",
     "msg_text": "――ぁ",
@@ -14062,6 +14480,14 @@
           "votes": 27,
           "of": 27
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.784,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": "",
@@ -14148,7 +14574,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_hikitomeru",
     "video": "",
     "talk_chara": "1",
     "msg_text": "痛っ……くはねぇけど、\n急になにすんの！？",
@@ -14221,6 +14647,14 @@
           "of": 23
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.847,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -14238,7 +14672,7 @@
     "character": "pack01",
     "character_image": "",
     "motion": "AC_pack01_act_hohoemu",
-    "voice": "",
+    "voice": "vo_adv_pack,advk_pack_syazai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "何となく、堪え難いむずむず感を\n形にしたくて",
@@ -14305,6 +14739,14 @@
       "shown": "card",
       "data_character": "subaru01\npack01",
       "data_motion": "\nAC_pack01_act_hohoemu",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.774,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -14322,7 +14764,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_shinken",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_akireru",
     "video": "",
     "talk_chara": "1\n0",
     "msg_text": "そんな理由じゃ殴られた側は\n納得いかねぇよ。\nプニプニだったから許すけど",
@@ -14396,6 +14838,14 @@
           "votes": 23,
           "of": 23
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.804,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -14605,7 +15055,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_kyoubi",
     "video": "",
     "talk_chara": "1\n0",
     "msg_text": "オタンコナスって、きょうび聞かねぇな。\nそして何故に俺は製倒されてるの？",
@@ -14678,6 +15128,14 @@
           "votes": 23,
           "of": 23
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.821,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -14788,7 +15246,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_kessin",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_hikitomeru",
     "video": "",
     "talk_chara": "1\n0",
     "msg_text": "あ、ちょっと待って。ノープランで\n動き回っても、いい結果はついてこないぜ",
@@ -14867,6 +15325,14 @@
           "of": 23
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.802,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": "",
       "data_command": [
@@ -14922,7 +15388,7 @@
     "character": "emilia_nemaki03",
     "character_image": "",
     "motion": "AC_emilia_nemaki03_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_hikitomeru",
     "video": "",
     "talk_chara": "1\n0",
     "msg_text": "現場って、徽章が盗まれた場所ってこと？\n百回もいってる時間はないんだけど……",
@@ -14997,6 +15463,14 @@
           "of": 27
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.923,
+        "video": "04__mvM4cpWQ48",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -15014,7 +15488,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_warai",
     "video": "",
     "talk_chara": "1\n0",
     "msg_text": "百回ってのはそんだけ大事って意味だよ。\n必要なら何度もいけって意味もあるけど……\nとにかく、今は少しでも情報が欲しいだろ？",
@@ -15089,6 +15563,14 @@
           "of": 23
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.77,
+        "video": "04__mvM4cpWQ48",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -15106,7 +15588,7 @@
     "character": "emilia_nemaki03",
     "character_image": "",
     "motion": "AC_emilia_nemaki03_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_fuman",
     "video": "",
     "talk_chara": "1\n0",
     "msg_text": "それはわかったけど……。\n現場に戻って、どうするの？",
@@ -15293,6 +15775,14 @@
           "magnitude_verified": false
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.779,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 3,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -15310,7 +15800,7 @@
     "character": "emilia02",
     "character_image": "",
     "motion": "AC_emilia02_act_hohoemu03",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_nattoku",
     "video": "",
     "talk_chara": "1\n0",
     "msg_text": "サデラ\n手掛かりとは言えないけど……\nこのままじゃ手詰まりなのは一緒たもんね。\nうん、一度現場に戻ってみましょう",
@@ -15384,6 +15874,14 @@
           "votes": 27,
           "of": 27
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.831,
+        "video": "04__mvM4cpWQ48",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -15752,7 +16250,7 @@
     "position": "",
     "bg_picture": "adv_bg018a_bridge",
     "bg_music": "",
-    "se": "scene_title",
+    "se": "",
     "character": "emilia_nemaki03",
     "character_image": "",
     "motion": "AC_emilia_nemaki03_act_bikkuri",
@@ -15764,7 +16262,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,6200<br>se,scene_title"
     ],
     "branch_list": [
       {
@@ -15821,7 +16319,47 @@
       },
       "data_bg_music": "",
       "data_se": "",
-      "se_heard": true
+      "se_heard": true,
+      "se_onset": {
+        "video": "04__mvM4cpWQ48",
+        "offset": 8.02
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "data_se_field": "scene_title",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "wait,6200",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "04__mvM4cpWQ48",
+              "offset": 8.02
+            },
+            "typing": 1.8
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,scene_title",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "04__mvM4cpWQ48",
+              "offset": 8.02
+            },
+            "typing": 1.8
+          },
+          "source": "archive/detect/sfx_hits.json"
+        }
+      ]
     }
   },
   {
@@ -15843,7 +16381,7 @@
     "msg_text": "――事件対応といえば交番。現代の常識を念\n頭に置いて、衛兵に話を聞きにいこうと詰所\nを訪れたスバルだったが……",
     "msg_character": "",
     "command": [
-      "",
+      "stopbgm",
       "",
       ""
     ],
@@ -15900,6 +16438,7 @@
       "data_character": "subaru01\npack01",
       "data_motion": "AC_subaru01_act_hohoemu\n",
       "data_bg_music": "",
+      "music": "stop",
       "data_se": ""
     }
   },
@@ -15916,7 +16455,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_aratamete",
     "video": "",
     "talk_chara": "0",
     "msg_text": "あのー、すいません。\n泥棒にあったんですけど、\n盗まれた物とか届けられてません？",
@@ -15983,6 +16522,14 @@
         2
       ],
       "shown": "card",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.929,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "music": "bgm_adv_every02_cd2_07",
       "data_se": ""
@@ -16427,7 +16974,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_hohoemu",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_gimon",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ん？　誰だ？",
@@ -16483,6 +17030,14 @@
       "shown": "card",
       "data_character": "subaru01\npack01",
       "data_motion": "AC_subaru01_act_hohoemu\n",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.813,
+        "video": "04__mvM4cpWQ48",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -17925,7 +18480,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_koekake",
     "video": "",
     "talk_chara": "0",
     "msg_text": "まさか現場がここだったとは……。\nつくづく縁のある場所だぜ",
@@ -18006,6 +18561,14 @@
           "of": 13
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.803,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -18023,7 +18586,7 @@
     "character": "kadomon01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_kadomon,advg_kadomon_kantan",
     "video": "",
     "talk_chara": "0",
     "msg_text": "なんだあ？\n客かと思ったらまたお前かよ、一文無し",
@@ -18102,6 +18665,14 @@
           "votes": 15,
           "of": 15
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.938,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -18225,7 +18796,7 @@
     "character": "emilia02",
     "character_image": "",
     "motion": "AC_emilia02_act_uru",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_hikitomeru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "あの、スバル？\n変に期待してくれてるんだけど……",
@@ -18305,6 +18876,14 @@
           "votes": 10,
           "of": 10
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.906,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -18421,7 +19000,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_odoroki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ええ！　あれ？　マジで？",
@@ -18501,6 +19080,14 @@
           "of": 13
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.813,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "data_command": [
@@ -18542,7 +19129,7 @@
     "character": "kadomon01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_kadomon,advg_kadomon_subaru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "で？　無一文が二人になっただけの状況で、\n何が言いたかったんだ、兄ちゃん？",
@@ -18613,6 +19200,14 @@
           "of": 15
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.856,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -18630,7 +19225,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_oioi",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_tamerai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "実は人を探してたんだけど、ちょっと\nお話聞かせてもらえないかなー、的な？",
@@ -18711,6 +19306,14 @@
           "of": 13
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.851,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -18728,7 +19331,7 @@
     "character": "kadomon01",
     "character_image": "",
     "motion": "AC_kadomon01_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_kadomon,advg_kadomon_odoroki",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "文無しに付き合ってらんねえって\n皮肉言ってんだよ！　帰った！　帰った！",
@@ -18808,6 +19411,14 @@
           "votes": 15,
           "of": 15
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.835,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -18999,7 +19610,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kiduki",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "おお？　さっきの迷子とお母さん！\nなんでまたこんなところに？\nここには心の狭い強面しかいないよ",
@@ -19078,6 +19689,14 @@
           "votes": 13,
           "of": 13
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.963,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -19186,7 +19805,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_katasukasi",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "主人？",
@@ -19267,6 +19886,14 @@
           "of": 13
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.913,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -19284,7 +19911,7 @@
     "character": "kadomon01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_kadomon,advg_kadomon_warai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "おー、よしよしー",
@@ -19363,6 +19990,14 @@
           "of": 15
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.791,
+        "video": "04__mvM4cpWQ48",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -19380,7 +20015,7 @@
     "character": "kadomon01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_kadomon,advg_kadomon_gimon",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "お前、この文無し二人と知り合いか？",
@@ -19458,6 +20093,14 @@
           "votes": 15,
           "of": 15
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.955,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -19841,7 +20484,7 @@
     "character": "kadomon01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_kadomon,advk_kadomon_syazai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "……すまなかったな。\n娘の恩人だ。礼がしたい。\n何でも聞いてくれ",
@@ -20018,6 +20661,14 @@
           "magnitude_verified": false
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.906,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 3,
+        "agree": 2
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -20035,7 +20686,7 @@
     "character": "kadomon01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_kadomon,advg_kadomon_odoroki",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "無一文と恩人じゃ、態度も変わるわ！\nお前の態度のでかさは変わらねえけどな！",
@@ -20115,6 +20766,14 @@
           "of": 15
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.994,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -20132,7 +20791,7 @@
     "character": "emilia01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_warai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ふふっ。ほらね。ちゃんとめぐりめぐって、\n私たちのためになったじゃない？",
@@ -20217,6 +20876,14 @@
           "of": 10
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.917,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 3,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -20241,7 +20908,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_warai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "だね。ま、結果オーライってことで。\nオッチャン、実はさっきも言ったけど、\n俺たちは人を捜してるんだ",
@@ -20321,6 +20988,14 @@
           "of": 13
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.858,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -20338,7 +21013,7 @@
     "character": "kadomon01",
     "character_image": "",
     "motion": "AC_kadomon01_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_kadomon,advk_kadomon_kougi",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "人捜しか……\nだが、この広い王都で、\n人捜しってのは難儀だぞ？",
@@ -20418,6 +21093,14 @@
           "votes": 15,
           "of": 15
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.827,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -20534,7 +21217,7 @@
     "character": "kadomon01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_kadomon,advk_kadomon_tenkan",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "で、どんな奴だ？\nなんか特徴は？",
@@ -20712,6 +21395,14 @@
           "magnitude_verified": false
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.824,
+        "video": "04__mvM4cpWQ48",
+        "sightings": 3,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -20826,7 +21517,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_zetsubou",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_akireru",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "頑張って描いたのに……。えっと\nそうだな、背は俺の顎下ぐらいで、\nあと、すばしっこい！",
@@ -20906,6 +21597,14 @@
           "votes": 13,
           "of": 13
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.912,
+        "video": "04__mvM4cpWQ48",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -21131,7 +21830,7 @@
     "character": "kadomon01",
     "character_image": "",
     "motion": "AC_kadomon01_act_tameiki",
-    "voice": "",
+    "voice": "vo_adv_kadomon,advg_kadomon_doui",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ああ。あいつを捜してるってことは、\n大方、何か盗られたってとこだろ？",
@@ -21212,6 +21911,14 @@
           "of": 15
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.949,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -21229,7 +21936,7 @@
     "character": "emilia02",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_aiduchi",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ええ、そうなんです。\nそれであの、その子が\n住んでいる場所とかわかれば",
@@ -21308,6 +22015,14 @@
           "votes": 10,
           "of": 10
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.907,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -21624,7 +22339,7 @@
     "character": "emilia02",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_hanron",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "危ない場所……ってこと？\nご忠告ありがとうございます。\nでも、諦められないものだから",
@@ -21703,6 +22418,14 @@
           "votes": 10,
           "of": 10
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.833,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -21798,7 +22521,7 @@
     "character": "kadomon01",
     "character_image": "",
     "motion": "AC_kadomon01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_kadomon,advg_kadomon_nattoku",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "なるほど、特徴としちゃ十分だ。\nあ、ちょっと待て、男と女どっちだ？",
@@ -21867,6 +22590,14 @@
           "of": 15
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.866,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -21884,7 +22615,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_oioi",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_aiduchi",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "悪ぃ、そこ重要だよな。女の子だよ",
@@ -21953,6 +22684,14 @@
           "of": 13
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.809,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -21977,7 +22716,7 @@
     "character": "kadomon01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_kadomon,advg_kadomon_warai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "よせよ。照れるじゃねえか。\n「顔に似合わず」は、余計なお世話だがな！",
@@ -22038,6 +22777,14 @@
           "votes": 15,
           "of": 15
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.804,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -22458,7 +23205,7 @@
     "character": "emilia_pink01",
     "character_image": "",
     "motion": "AC_emilia_pink01_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_fuman",
     "video": "",
     "talk_chara": "0",
     "msg_text": "だって、こんなことに\n巻き込んだりしたら……",
@@ -22521,6 +23268,14 @@
           "of": 27
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.844,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -22538,7 +23293,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_uru_kuzu",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_aiduchi",
     "video": "",
     "talk_chara": "1",
     "msg_text": "その話は終わったって思ってたんだけど！？\nあー、じゃあ、そうだ、徽章探しを\n手伝うのは、明日の分の前倒しだよ！",
@@ -22600,6 +23355,14 @@
           "of": 23
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.834,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "music": "bgm_adv_only02_cd2_25",
       "data_se": ""
@@ -22618,7 +23381,7 @@
     "character": "emilia_pink01",
     "character_image": "",
     "motion": "AC_emilia_pink01_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_emilia,advk_emilia_kougi",
     "video": "",
     "talk_chara": "1",
     "msg_text": "それって、褒めてくれてるの？",
@@ -22681,6 +23444,14 @@
           "of": 27
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.876,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -22698,7 +23469,7 @@
     "character": "emilia_nemaki01",
     "character_image": "",
     "motion": "AC_emilia_nemaki01_act_punpun02",
-    "voice": "",
+    "voice": "vo_adv_emilia,advk_emilia_kougi",
     "video": "",
     "talk_chara": "1",
     "msg_text": "なんだかそれ、すごーく嫌な言い方",
@@ -22760,6 +23531,14 @@
           "votes": 27,
           "of": 27
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.903,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -23275,7 +24054,7 @@
     "position": "",
     "bg_picture": "adv_bg013a_street",
     "bg_music": "",
-    "se": "cutin_item01",
+    "se": "",
     "character": "emilia02",
     "character_image": "",
     "motion": "",
@@ -23287,7 +24066,7 @@
     "command": [
       "",
       "",
-      "playfx,adv_cutin_item007"
+      "playfx,adv_cutin_item007<br>wait,2000<br>se,cutin_item01"
     ],
     "branch_list": [
       {
@@ -23336,6 +24115,10 @@
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
+      "se_onset": {
+        "video": "sb_2t1DbGJ84E4",
+        "offset": 3.01
+      },
       "data_command": [
         "",
         "",
@@ -23367,8 +24150,37 @@
             "se": "cutin_item01"
           },
           "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "wait,2000",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_2t1DbGJ84E4",
+              "offset": 3.01
+            },
+            "typing": 2.2
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,cutin_item01",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_2t1DbGJ84E4",
+              "offset": 3.01
+            },
+            "typing": 2.2
+          },
+          "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "data_se_field": "cutin_item01"
     }
   },
   {
@@ -23907,7 +24719,7 @@
     "position": "",
     "bg_picture": "adv_bg013a_street",
     "bg_music": "",
-    "se": "crowd01_loop",
+    "se": "",
     "character": "subaru01",
     "character_image": "",
     "motion": "",
@@ -23919,7 +24731,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,2000<br>se,crowd01_loop"
     ],
     "branch_list": [
       {
@@ -23975,7 +24787,47 @@
       },
       "data_bg_music": "",
       "data_se": "",
-      "se_heard": true
+      "se_heard": true,
+      "se_onset": {
+        "video": "sb_2t1DbGJ84E4",
+        "offset": 1.41
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "data_se_field": "crowd01_loop",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "wait,2000",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_2t1DbGJ84E4",
+              "offset": 1.41
+            },
+            "typing": 4.3
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,crowd01_loop",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_2t1DbGJ84E4",
+              "offset": 1.41
+            },
+            "typing": 4.3
+          },
+          "source": "archive/detect/sfx_hits.json"
+        }
+      ]
     }
   },
   {
@@ -23997,7 +24849,7 @@
     "msg_text": "わかったわ。\nねえ、スバル……",
     "msg_character": "サテラ",
     "command": [
-      "",
+      "stopse",
       "",
       ""
     ],
@@ -24143,7 +24995,7 @@
     "character": "emilia01",
     "character_image": "",
     "motion": "AC_emilia01_act_hohoemu",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_kansya",
     "video": "",
     "talk_chara": "0",
     "msg_text": "あの子のために、ありがとう。\nすごーく助かっちゃった",
@@ -24206,6 +25058,14 @@
           "of": 27
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.847,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -24223,7 +25083,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_odoroku",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_tamerai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "た、大したことは、してないから……",
@@ -24284,6 +25144,14 @@
           "votes": 23,
           "of": 23
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.826,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -24782,7 +25650,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_hikitomeru",
     "video": "",
     "talk_chara": "1\n0",
     "msg_text": "あ、ちょっと待って。ノープランで\n動き回っても、いい結果はついてこないぜ",
@@ -24848,6 +25716,14 @@
           "of": 13
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.82,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "data_command": [
@@ -24896,7 +25772,7 @@
     "character": "emilia_pink01",
     "character_image": "",
     "motion": "AC_emilia_pink01_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_emilia,advk_emilia_syazai",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ダメなの。ごめんなさい。……そもそも、\n衛兵には頼れない事情があるから。\n理由は言えないけど……",
@@ -24958,6 +25834,14 @@
           "votes": 10,
           "of": 10
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.832,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -25063,7 +25947,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_yorokobi",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "よし、じゃあ俺、ちょっと衛兵の\n詰め所的なところにいってくるから、\n君はここで待っててくれ",
@@ -25125,6 +26009,14 @@
           "votes": 13,
           "of": 13
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.806,
+        "video": "sb_2t1DbGJ84E4",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "music": "bgm_adv_every02_cd2_07",

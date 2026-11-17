@@ -141,7 +141,7 @@
     "character": "felt_beast01",
     "character_image": "",
     "motion": "AC_felt_beast01_act_uru",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_ando",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ふう……\nとりあえずは、やり過ごしたみてーだな",
@@ -204,6 +204,14 @@
           "of": 5
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.998,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -217,11 +225,11 @@
     "position": "",
     "bg_picture": "adv_bg011a_backstreet",
     "bg_music": "",
-    "se": "jump01",
+    "se": "",
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kangaeru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "にしたって、よくわからねぇ。\n検問も問題なく抜けてきたのに、\nいったいどうして……？",
@@ -229,7 +237,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,2000<br>se,jump01"
     ],
     "branch_list": [
       {
@@ -274,9 +282,57 @@
       "bg_score": 0.997,
       "shown": "speaker",
       "data_character": "",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.976,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
-      "se_heard": true
+      "se_heard": true,
+      "se_onset": {
+        "video": "sb_yeVhNXSE5Fo",
+        "offset": 0.85
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "data_se_field": "jump01",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "wait,2000",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_yeVhNXSE5Fo",
+              "offset": 0.85
+            },
+            "typing": 4.0
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,jump01",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_yeVhNXSE5Fo",
+              "offset": 0.85
+            },
+            "typing": 4.0
+          },
+          "source": "archive/detect/sfx_hits.json"
+        }
+      ]
     }
   },
   {
@@ -292,7 +348,7 @@
     "character": "subaru_tshirt01",
     "character_image": "",
     "motion": "AC_subaru_tshirt01_act_suneru",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_kangaeru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "手当たり次第に探し回ってんのかもな",
@@ -354,6 +410,14 @@
         1
       ],
       "shown": "card",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.997,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -451,7 +515,7 @@
     "character": "felt_beast01",
     "character_image": "",
     "motion": "AC_felt_beast01_act_uru",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_subaru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "で、兄ちゃん。\nこれからどうすんだ？",
@@ -514,6 +578,14 @@
           "of": 5
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.99,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -538,7 +610,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kangaeru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "そうだな……",
@@ -585,6 +657,14 @@
       "bg_score": 0.9,
       "shown": "speaker",
       "data_character": "",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.973,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -602,7 +682,7 @@
     "character": "subaru_tshirt01",
     "character_image": "",
     "motion": "AC_subaru_tshirt01_act_zityou",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ここまで捜索の手が伸びてる以上、\nこの街にも長居はできなくなったわけだ",
@@ -658,6 +738,14 @@
         1
       ],
       "shown": "card",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.888,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -682,7 +770,7 @@
     "character": "felt_beast01",
     "character_image": "",
     "motion": "AC_felt_beast01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_saisoku",
     "video": "",
     "talk_chara": "0",
     "msg_text": "つーことは……？",
@@ -835,6 +923,14 @@
         ],
         "faces": []
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.996,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -852,7 +948,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_bikkuri",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_akireru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "よく言うよ。\n顔がひきつってんぜ、兄ちゃん",
@@ -921,6 +1017,14 @@
           "of": 5
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.996,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -938,7 +1042,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_yorokobi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "とりあえず、一刻も早く\nこの街を離れるぞ",
@@ -1011,6 +1115,14 @@
         2
       ],
       "shown": "card",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.998,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -1024,7 +1136,7 @@
     "position": "",
     "bg_picture": "adv_bg011a_backstreet",
     "bg_music": "",
-    "se": "cloth_cape01",
+    "se": "",
     "character": "subaru01",
     "character_image": "",
     "motion": "",
@@ -1036,7 +1148,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,2000<br>se,cloth_cape01"
     ],
     "branch_list": [
       {
@@ -1085,7 +1197,47 @@
       "shown": "card",
       "data_bg_music": "",
       "data_se": "",
-      "se_heard": true
+      "se_heard": true,
+      "se_onset": {
+        "video": "sb_yeVhNXSE5Fo",
+        "offset": 2.57
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "data_se_field": "cloth_cape01",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "wait,2000",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_yeVhNXSE5Fo",
+              "offset": 2.57
+            },
+            "typing": 3.2
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,cloth_cape01",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_yeVhNXSE5Fo",
+              "offset": 2.57
+            },
+            "typing": 3.2
+          },
+          "source": "archive/detect/sfx_hits.json"
+        }
+      ]
     }
   },
   {
@@ -1101,7 +1253,7 @@
     "character": "subaru_winter_hunter01",
     "character_image": "",
     "motion": "AC_subaru_winter_hunter01_act_zityou",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_doui",
     "video": "",
     "talk_chara": "0",
     "msg_text": "了解……んじゃ、さっさといこーぜ",
@@ -1157,6 +1309,14 @@
         1
       ],
       "shown": "card",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.996,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -1319,7 +1479,7 @@
     "character": "felt_beast01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_ando",
     "video": "",
     "talk_chara": "0",
     "msg_text": "休む間もなく、ってヤツだったな。\n今度こそ、宿でも取って――、",
@@ -1373,6 +1533,14 @@
           "of": 5
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.998,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -1390,7 +1558,7 @@
     "character": "subaru_winter_hunter01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_odoroki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "あ、あいつ……！\n嘘だろ……！？",
@@ -1444,6 +1612,14 @@
         1
       ],
       "shown": "card",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.993,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "music": "bgm_adv_battle02_cd2_17",
       "data_se": "",
@@ -1486,7 +1662,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_bikkuri",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_gimon02",
     "video": "",
     "talk_chara": "0",
     "msg_text": "な、なんでこの街に！？\n俺たちは竜車で移動したんだぞ……！？",
@@ -1542,6 +1718,14 @@
         1
       ],
       "shown": "card",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.937,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -1632,7 +1816,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_unazuku02",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_kirare02",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ビビってる場合じゃねぇ！\nとにかく、ここからも逃げるんだ！",
@@ -1688,6 +1872,14 @@
         1
       ],
       "shown": "card",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.829,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1786,7 +1978,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_punpun",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_ikigire",
     "video": "",
     "talk_chara": "0",
     "msg_text": "はぁ、はぁ、はぁ……\nここまでくりゃあ……",
@@ -1842,6 +2034,14 @@
         1
       ],
       "shown": "card",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.894,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -1933,7 +2133,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kyoufu",
     "video": "",
     "talk_chara": "0",
     "msg_text": "なんでいるんだよ！？",
@@ -1980,6 +2180,14 @@
       "bg_score": 0.946,
       "shown": "speaker",
       "data_character": "",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.898,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -1997,7 +2205,7 @@
     "character": "felt_beast01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_damage",
     "video": "",
     "talk_chara": "0",
     "msg_text": "こうなりゃ次だ！　次！",
@@ -2050,6 +2258,14 @@
           "votes": 5,
           "of": 5
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.845,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -2204,7 +2420,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_unazuku02",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_zetubou",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ど、どこにいっても追いつかれる……。\nあいつ、化け物かよ……！",
@@ -2260,6 +2476,14 @@
         1
       ],
       "shown": "card",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.86,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -2277,7 +2501,7 @@
     "character": "felt_beast01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_douyou",
     "video": "",
     "talk_chara": "0",
     "msg_text": "こんなん、\n逃げ切れっこねーじゃねーか……！",
@@ -2330,6 +2554,14 @@
           "votes": 5,
           "of": 5
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.846,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -2479,7 +2711,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_ikigire",
     "video": "",
     "talk_chara": "0",
     "msg_text": "はぁ、はぁ……。\nどこまで逃げても、あいつが出てくる",
@@ -2540,6 +2772,14 @@
           "votes": 20,
           "of": 20
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.824,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -2638,7 +2878,7 @@
     "character": "felt_beast01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_subaru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "兄ちゃん、落ち着け。\n何言ってんのかわかんねーぞ……",
@@ -2685,6 +2925,14 @@
       "bg_score": 0.981,
       "shown": "speaker",
       "data_character": "",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.808,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -2989,7 +3237,7 @@
     "character": "elsa01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_elsa,advg_elza_odoroki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "あら。よく見たら、見覚えのある顔ね",
@@ -3050,6 +3298,14 @@
           "votes": 22,
           "of": 22
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.808,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -4014,7 +4270,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_odoroki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "はい？",
@@ -4068,6 +4324,14 @@
           "of": 20
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.859,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -4085,7 +4349,7 @@
     "character": "elsa01",
     "character_image": "",
     "motion": "AC_elsa01_act_ikaru",
-    "voice": "",
+    "voice": "vo_adv_elsa,advk_elza_koekake",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ねえ、どうかしら？",
@@ -4147,6 +4411,14 @@
           "votes": 22,
           "of": 22
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.847,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -4488,7 +4760,7 @@
     "character": "elsa01",
     "character_image": "",
     "motion": "AC_elsa01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_elsa,advg_elza_kiduki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "格安でと言ったでしょう？\n『剣聖』と剣を交わす機会だなんて、\n逃す方がもったいないわ",
@@ -4551,6 +4823,14 @@
           "of": 22
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.862,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -4568,7 +4848,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_odoroku",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_odoroki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "まさかの戦闘狂キャラ！？",
@@ -4631,6 +4911,14 @@
           "of": 20
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.864,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -4648,7 +4936,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_yorokobi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "いや、でも、とにかく！\nやってくれんならありがとう！\n頼んでいいか？",
@@ -4701,6 +4989,14 @@
           "votes": 20,
           "of": 20
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.801,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -5006,7 +5302,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_unazuku02",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_kougi02_normal",
     "video": "",
     "talk_chara": "0",
     "msg_text": "いや、気にするわ！\nお願いだから死なないでね！",
@@ -5068,6 +5364,14 @@
           "votes": 20,
           "of": 20
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.815,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -5237,7 +5541,7 @@
     "character": "elsa01",
     "character_image": "",
     "motion": "AC_elsa01_act_ikaru",
-    "voice": "",
+    "voice": "vo_adv_elsa,advg_elza_warai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――素敵。\nあなたの言った通りになったみたい",
@@ -5300,6 +5604,14 @@
           "of": 22
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.921,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -5317,7 +5629,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_gimon",
     "video": "",
     "talk_chara": "0",
     "msg_text": "へ？",
@@ -5370,6 +5682,14 @@
           "votes": 20,
           "of": 20
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.956,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -5558,11 +5878,11 @@
     "position": "",
     "bg_picture": "adv_bg139a_fromevillage",
     "bg_music": "",
-    "se": "cloth_cape01",
+    "se": "",
     "character": "felt_beast01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_kuyasii",
     "video": "",
     "talk_chara": "0",
     "msg_text": "やばっ！",
@@ -5570,7 +5890,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,2000<br>se,cloth_cape01"
     ],
     "branch_list": [
       {
@@ -5609,9 +5929,57 @@
       "bg_score": 0.755,
       "shown": "speaker",
       "data_character": "",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.922,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
-      "se_heard": true
+      "se_heard": true,
+      "se_onset": {
+        "video": "sb_yeVhNXSE5Fo",
+        "offset": 2.64
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "data_se_field": "cloth_cape01",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "wait,2000",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_yeVhNXSE5Fo",
+              "offset": 2.64
+            },
+            "typing": 0.4
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,cloth_cape01",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_yeVhNXSE5Fo",
+              "offset": 2.64
+            },
+            "typing": 0.4
+          },
+          "source": "archive/detect/sfx_hits.json"
+        }
+      ]
     }
   },
   {
@@ -5627,7 +5995,7 @@
     "character": "reinhard_formal01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_reinhard,advk_reinhard_syazai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "驚かせてすまない。\nただ、人を探していてね。\n聞きたいことがあるだけなんだ",
@@ -5688,6 +6056,14 @@
           "votes": 14,
           "of": 14
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.931,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -5822,7 +6198,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_bikkuri",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_tamerai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "い、いやぁ、わっかんねぇなぁ！\nどこにでもあるようなモブ顔だろ？\nそんな特徴のない顔見せられても……痛い！",
@@ -5884,6 +6260,14 @@
           "votes": 20,
           "of": 20
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.935,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -5983,6 +6367,10 @@
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
+      "se_onset": {
+        "video": "sb_yeVhNXSE5Fo",
+        "offset": -0.39
+      },
       "text_fix": {
         "old": "――ッ",
         "classes": [
@@ -6029,7 +6417,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_unazuku02",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_kougi03_serious",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ば、馬鹿、ただの方便だろ……。\nいきなり足を踏むんじゃねぇ……！",
@@ -6091,6 +6479,14 @@
           "votes": 20,
           "of": 20
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.939,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -6189,7 +6585,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_bikkuri",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_kougi02_normal",
     "video": "",
     "talk_chara": "0",
     "msg_text": "何でもない何でもない全然大丈夫！\nありがとう優しい騎士よ僕の友達！",
@@ -6252,6 +6648,14 @@
           "of": 20
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.933,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -6272,11 +6676,11 @@
     "position": "",
     "bg_picture": "adv_bg139a_fromevillage",
     "bg_music": "",
-    "se": "cutin_item01",
+    "se": "",
     "character": "reinhard_formal01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_reinhard,advk_reinhard_saisoku",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――？　それならいいんだ。\nでは、そちらの方はどうでしょう？",
@@ -6284,7 +6688,7 @@
     "command": [
       "",
       "",
-      "playfx,adv_cutin_item016"
+      "playfx,adv_cutin_item016<br>wait,2000<br>se,cutin_item01"
     ],
     "branch_list": [
       {
@@ -6400,9 +6804,21 @@
         ],
         "faces": []
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.936,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
+      "se_onset": {
+        "video": "sb_yeVhNXSE5Fo",
+        "offset": 2.71
+      },
       "data_command": [
         "",
         "",
@@ -6430,8 +6846,37 @@
             "slot_note": "starts about 1.1 s after the typing ends at x1 (a preceding wait would explain it; not written); the recordings cut the picture off at the window end, so its length is not measured"
           },
           "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "wait,2000",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_yeVhNXSE5Fo",
+              "offset": 2.71
+            },
+            "typing": 2.8
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,cutin_item01",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_yeVhNXSE5Fo",
+              "offset": 2.71
+            },
+            "typing": 2.8
+          },
+          "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "data_se_field": "cutin_item01"
     }
   },
   {
@@ -6447,7 +6892,7 @@
     "character": "felt_beast01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_gimon",
     "video": "",
     "talk_chara": "0",
     "msg_text": "あ、アタシか？",
@@ -6494,6 +6939,14 @@
       "bg_score": 0.922,
       "shown": "speaker",
       "data_character": "",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.955,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -6751,7 +7204,7 @@
     "character": "reinhard_formal01",
     "character_image": "",
     "motion": "AC_reinhard_formal01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_reinhard,advg_reinhard_kangaeru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "なるほど、病気。\n少しだけでも、譲歩できないかな",
@@ -6814,6 +7267,14 @@
           "of": 14
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.898,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -6831,7 +7292,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_tamerai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "そ、そう言われても無理なんだよ。\nそろそろいかせてもらえないか？",
@@ -6906,6 +7367,14 @@
           "of": 20
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.949,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -6923,7 +7392,7 @@
     "character": "reinhard_formal01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_reinhard,advg_reinhard_douyou",
     "video": "",
     "talk_chara": "0",
     "msg_text": "困ったな……\nどうにかならないかい？",
@@ -6986,6 +7455,14 @@
           "of": 14
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.843,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -7003,7 +7480,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_kessin",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_hitei",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ならない！\nさあ、わかっただろ。俺たちはー",
@@ -7066,6 +7543,14 @@
           "of": 20
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.928,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -7083,7 +7568,7 @@
     "character": "reinhard_formal01",
     "character_image": "",
     "motion": "AC_reinhard_formal01_act_tameiki",
-    "voice": "",
+    "voice": "vo_adv_reinhard,advk_reinhard_kakugo",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――では、仕方がないな。\n手荒な真似はしたくなかったんだが",
@@ -7146,6 +7631,14 @@
           "of": 14
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.914,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -7159,11 +7652,11 @@
     "position": "",
     "bg_picture": "adv_bg139a_fromevillage",
     "bg_music": "",
-    "se": "weapon_clash01",
+    "se": "",
     "character": "felt_beast01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_odoroki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――ッ！　兄ちゃん！！",
@@ -7171,7 +7664,7 @@
     "command": [
       "",
       "quake,cardquake",
-      ""
+      "wait,2000<br>se,weapon_clash01"
     ],
     "branch_list": [
       {
@@ -7210,9 +7703,21 @@
       "bg_score": 0.93,
       "shown": "speaker",
       "data_character": "",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.897,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
+      "se_onset": {
+        "video": "sb_yeVhNXSE5Fo",
+        "offset": 2.49
+      },
       "data_command": [
         "",
         "",
@@ -7234,8 +7739,37 @@
             "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
           },
           "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "wait,2000",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_yeVhNXSE5Fo",
+              "offset": 2.49
+            },
+            "typing": 1.0
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,weapon_clash01",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_yeVhNXSE5Fo",
+              "offset": 2.49
+            },
+            "typing": 1.0
+          },
+          "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "data_se_field": "weapon_clash01"
     }
   },
   {
@@ -7435,7 +7969,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_zuboshi",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_odoroki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "エルザさんが、短剣！？",
@@ -7498,6 +8032,14 @@
           "of": 20
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.918,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -7515,7 +8057,7 @@
     "character": "reinhard_formal01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_reinhard,advg_reinhard_douyou",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ずいぶんと乱暴な横愴だ。\n味方を諸共に、とは感心しないな",
@@ -7578,6 +8120,14 @@
           "of": 14
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.862,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -7595,7 +8145,7 @@
     "character": "elsa01",
     "character_image": "",
     "motion": "AC_elsa01_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_elsa,advk_elza_kougi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "そのわりには、\nあっさりと受け止めてくれたようだけれど",
@@ -7657,6 +8207,14 @@
           "votes": 22,
           "of": 22
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.918,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -7746,7 +8304,7 @@
     "character": "elsa01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_elsa,advg_elza_warai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "この子たちの用心棒よ、\n騎士の中の騎士……",
@@ -7807,6 +8365,14 @@
           "votes": 22,
           "of": 22
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.849,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -7985,7 +8551,7 @@
     "character": "elsa01",
     "character_image": "",
     "motion": "AC_elsa01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_elsa,advk_elza_hitei",
     "video": "",
     "talk_chara": "0",
     "msg_text": "それは無理な相談ね",
@@ -8048,6 +8614,14 @@
           "of": 22
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.894,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -8065,7 +8639,7 @@
     "character": "reinhard_formal01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_reinhard,advg_reinhard_nattoku",
     "video": "",
     "talk_chara": "0",
     "msg_text": "そうか、それは残念だな",
@@ -8119,6 +8693,14 @@
           "of": 14
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.83,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -8136,7 +8718,7 @@
     "character": "elsa01",
     "character_image": "",
     "motion": "AC_elsa01_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_elsa,advg_elza_warai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ふふ、最高の展開ね……",
@@ -8198,6 +8780,14 @@
           "votes": 22,
           "of": 22
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.832,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -8361,7 +8951,7 @@
     "character": "reinhard_formal01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_reinhard,advg_reinhard_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "僕も、できれば戦いは避けたい。\nでも、彼女はやる気十分のようだね",
@@ -8415,6 +9005,14 @@
           "of": 14
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.801,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -8432,7 +9030,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_hohoemu",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_tamerai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "いやでも、さすがに\nこんな街中じゃあ……",
@@ -8506,6 +9104,14 @@
           "votes": 20,
           "of": 20
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.8,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 2,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -9480,7 +10086,11 @@
       "card_score": 0.829,
       "data_bg_music": "",
       "data_se": "",
-      "se_heard": true
+      "se_heard": true,
+      "se_onset": {
+        "video": "sb_yeVhNXSE5Fo",
+        "offset": -0.37
+      }
     }
   },
   {
@@ -9582,7 +10192,7 @@
     "character": "felt_beast01",
     "character_image": "",
     "motion": "AC_felt_beast01_act_unazuku02",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_subaru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "だらしねーな！\n今はあのヤローから少しでも遠くに\n逃げなきゃなんねーんだぞ！？",
@@ -9650,6 +10260,14 @@
           "votes": 18,
           "of": 18
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.846,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -9761,7 +10379,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_shinken",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_kirare02",
     "video": "",
     "talk_chara": "0",
     "msg_text": "クソ……ああ、そうだ！\nチクショウ！　その通りだ！",
@@ -9829,6 +10447,14 @@
           "votes": 31,
           "of": 31
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.844,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -9964,7 +10590,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_bikkuri",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_hitei",
     "video": "",
     "talk_chara": "0",
     "msg_text": "だーっ！\n今さらそんなことできっか！\n兄ちゃんはもう黙ってろよ！",
@@ -10032,6 +10658,14 @@
           "votes": 18,
           "of": 18
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.804,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -10630,7 +11264,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "クソ……！　なんてこった！",
@@ -10692,6 +11326,14 @@
           "of": 31
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.883,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -10709,7 +11351,7 @@
     "character": "felt_beast01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_damage",
     "video": "",
     "talk_chara": "0",
     "msg_text": "くっ……引き返すぞ！",
@@ -10770,6 +11412,14 @@
           "votes": 18,
           "of": 18
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.853,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -10869,7 +11519,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_odoroku2",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kanasii",
     "video": "",
     "talk_chara": "0",
     "msg_text": "い、いや、後ろも……！\n取り囲まれた……！",
@@ -10937,6 +11587,14 @@
           "votes": 31,
           "of": 31
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.942,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -11047,7 +11705,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_syosou",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_kougi05_anger",
     "video": "",
     "talk_chara": "0",
     "msg_text": "人のこと散々追い回しておいて、\n勝手なこと言いやがって……！",
@@ -11116,6 +11774,14 @@
           "of": 31
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.903,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -11133,7 +11799,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_julius,advg_julius_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――ふむ。",
@@ -11201,6 +11867,14 @@
           "of": 31
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.875,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -11218,7 +11892,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_gimon",
     "video": "",
     "talk_chara": "0",
     "msg_text": "……お前、よく見たら、\n王都で最初に声をかけてきた騎士か？",
@@ -11286,6 +11960,14 @@
           "of": 31
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.921,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -11303,7 +11985,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_hohoemu",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_kirare",
     "video": "",
     "talk_chara": "0",
     "msg_text": "まさか、あれからずっと、\nフェルトを追いかけてやがったのか？",
@@ -11372,6 +12054,14 @@
           "of": 31
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.895,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -11396,7 +12086,7 @@
     "character": "julius01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_julius,advg_julius_doui",
     "video": "",
     "talk_chara": "0",
     "msg_text": "その通りだ。あの場で一度、\n取り逃がしたのは痛恨の出来事だった。\n騎士の誓いに懸け、二度目はない",
@@ -11464,6 +12154,14 @@
           "of": 8
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.93,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -11488,7 +12186,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_unazuku02",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_gekkou",
     "video": "",
     "talk_chara": "0",
     "msg_text": "国民の平穏な暮らしを邪魔して、\n何が騎士だよ、偉そうに！",
@@ -11556,6 +12254,14 @@
           "votes": 31,
           "of": 31
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.901,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -11684,7 +12390,7 @@
     "character": "julius01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_julius,advg_julius_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "耳が痛いな。\nだが、必要なことだ",
@@ -11752,6 +12458,14 @@
           "votes": 8,
           "of": 8
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.904,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -11849,7 +12563,7 @@
     "character": "reinhard_formal01",
     "character_image": "",
     "motion": "AC_reinhard_formal01_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_reinhard,advk_reinhard_syazai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "すまない、ユリウス。\n手間を掛けさせてしまったかな？",
@@ -11918,6 +12632,14 @@
           "of": 5
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.836,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -11935,7 +12657,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_douyou",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――な！？",
@@ -11996,6 +12718,14 @@
           "votes": 31,
           "of": 31
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.943,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -12278,7 +13008,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_unazuku02",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_kougi03_serious",
     "video": "",
     "talk_chara": "0",
     "msg_text": "エルザさん……！？\nおい、エルザさんはどうしたんだ！！",
@@ -12347,6 +13077,14 @@
           "of": 31
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.955,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -12364,7 +13102,7 @@
     "character": "reinhard_formal01",
     "character_image": "",
     "motion": "AC_reinhard_formal01_act_tameiki",
-    "voice": "",
+    "voice": "vo_adv_reinhard,advg_reinhard_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "心配はいらないよ。\n彼女はそんなにやわじゃない。\nとはいえ、ここにはこられないだろう",
@@ -12433,6 +13171,14 @@
           "of": 5
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.931,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -12450,7 +13196,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_zetsubou",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_ando",
     "video": "",
     "talk_chara": "0",
     "msg_text": "そ、そうか、無事なのか……",
@@ -12519,6 +13265,14 @@
           "of": 31
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.898,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -12536,7 +13290,7 @@
     "character": "felt_beast01",
     "character_image": "",
     "motion": "AC_felt_beast01_act_odoroku",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_akireru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "……ったく、\n人の心配してられる状況かよ",
@@ -12604,6 +13358,14 @@
           "votes": 18,
           "of": 18
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.839,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -12707,7 +13469,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_kakugo",
     "video": "",
     "talk_chara": "0",
     "msg_text": "今度は俺の番って意味だ。\n……フェルト、俺がひと暴れする。\nお前はその隙に逃げろ",
@@ -12775,6 +13537,14 @@
           "of": 31
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.88,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -12792,7 +13562,7 @@
     "character": "felt_beast01",
     "character_image": "",
     "motion": "AC_felt_beast01_act_odoroku",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_hitei",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ば、馬鹿言えよ！\n兄ちゃんが暴れてどうにかなる状況か？\nもっと現実見て提案しろよ！",
@@ -12861,6 +13631,14 @@
           "of": 18
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.842,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -12885,7 +13663,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_hitei",
     "video": "",
     "talk_chara": "0",
     "msg_text": "でもやんなきゃどうにもなんねぇだろ。\nいいか？　一、二の三で――",
@@ -12952,6 +13730,14 @@
           "votes": 31,
           "of": 31
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.917,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -13239,7 +14025,7 @@
     "character": "felt_beast01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_odoroki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "兄ちゃん！？",
@@ -13300,6 +14086,14 @@
           "votes": 18,
           "of": 18
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.885,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -13578,7 +14372,7 @@
     "character": "felt_beast01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_akireru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "どうしたもこうしたも、もう無理だろ？\nこうするしかねーよ……",
@@ -13646,6 +14440,14 @@
           "of": 18
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.856,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -13663,7 +14465,7 @@
     "character": "reinhard_formal01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_reinhard,advg_reinhard_yorokobi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ご英断、謹んで深謝いたします",
@@ -13731,6 +14533,14 @@
           "votes": 5,
           "of": 5
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.827,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -13936,7 +14746,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_kirare",
     "video": "",
     "talk_chara": "0",
     "msg_text": "がぁッ！？",
@@ -13998,6 +14808,14 @@
           "of": 31
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.817,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "data_command": [
@@ -14039,7 +14857,7 @@
     "character": "felt_beast01",
     "character_image": "",
     "motion": "AC_felt_beast01_act_bikkuri",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_odoroki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "やめろ！",
@@ -14108,6 +14926,14 @@
           "of": 18
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.865,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "data_command": [
@@ -14148,7 +14974,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_hitei",
     "video": "",
     "talk_chara": "0",
     "msg_text": "兄ちゃんには手を出すな！\nアタシがお前らについていけば\nそれで満足なんだろ",
@@ -14216,6 +15042,14 @@
           "of": 18
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.87,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -14240,7 +15074,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_unazuku02",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_douyou",
     "video": "",
     "talk_chara": "0",
     "msg_text": "馬鹿、やめろ……。\n何言ってんだよ、フェルト……",
@@ -14308,6 +15142,14 @@
           "votes": 31,
           "of": 31
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.886,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -15079,7 +15921,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_odoroku2",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kiduki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――？",
@@ -15142,6 +15984,14 @@
           "votes": 31,
           "of": 31
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.846,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -16728,7 +17578,7 @@
     "position": "",
     "bg_picture": "adv_bg058a_wasteland",
     "bg_music": "",
-    "se": "cutin_item01",
+    "se": "",
     "character": "subaru01",
     "character_image": "",
     "motion": "",
@@ -16740,7 +17590,7 @@
     "command": [
       "",
       "",
-      "playfx,adv_cutin_item002"
+      "playfx,adv_cutin_item002<br>wait,2000<br>se,cutin_item01"
     ],
     "branch_list": [
       {
@@ -16803,6 +17653,10 @@
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
+      "se_onset": {
+        "video": "sb_yeVhNXSE5Fo",
+        "offset": 2.62
+      },
       "text_fix": {
         "old": "これは………」",
         "classes": [
@@ -16837,8 +17691,37 @@
             "slot_note": "starts about 1.1 s after the typing ends at x1 (a preceding wait would explain it; not written); the recordings cut the picture off at the window end, so its length is not measured"
           },
           "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "wait,2000",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_yeVhNXSE5Fo",
+              "offset": 2.62
+            },
+            "typing": 0.6
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,cutin_item01",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_yeVhNXSE5Fo",
+              "offset": 2.62
+            },
+            "typing": 0.6
+          },
+          "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "data_se_field": "cutin_item01"
     }
   },
   {
@@ -17511,7 +18394,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_punpun",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_koekake",
     "video": "",
     "talk_chara": "0",
     "msg_text": "どうよ、いなくなって初めて、\n俺がどんだけ働いてたか、\n身に染みたんじゃねぇの？",
@@ -17579,6 +18462,14 @@
           "votes": 18,
           "of": 18
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.86,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -18076,7 +18967,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_odoroku2",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_koekake",
     "video": "",
     "talk_chara": "0",
     "msg_text": "なぁ……フェルトが\nいったい、なんだってんだ？",
@@ -18144,6 +19035,14 @@
           "votes": 18,
           "of": 18
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.863,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -18247,7 +19146,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_kangaeru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "……そうじゃな。\nお前さんには話しておこう",
@@ -18314,6 +19213,14 @@
           "votes": 13,
           "of": 13
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.998,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -18752,7 +19659,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_kirare02",
     "video": "",
     "talk_chara": "0",
     "msg_text": "……は？",
@@ -18813,6 +19720,14 @@
           "votes": 18,
           "of": 18
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.998,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -19004,7 +19919,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "この国の未来の女王候補ということじゃ。\n無論、フェルトはこのことを全く知らん",
@@ -19072,6 +19987,14 @@
           "votes": 13,
           "of": 13
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.978,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -19171,7 +20094,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "AC_rom01_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_fuman",
     "video": "",
     "talk_chara": "0",
     "msg_text": "フェルトはまぁ、色々日く付きでな。\nそれで儂が面倒を見とったんじゃが……",
@@ -19239,6 +20162,14 @@
           "votes": 13,
           "of": 13
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.928,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -19697,7 +20628,7 @@
     "position": "",
     "bg_picture": "adv_bg031c_stealshop",
     "bg_music": "",
-    "se": "cutin_item01",
+    "se": "",
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_odoroku2",
@@ -19709,7 +20640,7 @@
     "command": [
       "",
       "",
-      "playfx,adv_cutin_item002"
+      "playfx,adv_cutin_item002<br>wait,2000<br>se,cutin_item01"
     ],
     "branch_list": [
       {
@@ -19773,6 +20704,10 @@
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
+      "se_onset": {
+        "video": "sb_yeVhNXSE5Fo",
+        "offset": 2.1
+      },
       "data_command": [
         "",
         "",
@@ -19804,8 +20739,37 @@
             "se": "cutin_item01"
           },
           "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "wait,2000",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_yeVhNXSE5Fo",
+              "offset": 2.1
+            },
+            "typing": 2.3
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,cutin_item01",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "sb_yeVhNXSE5Fo",
+              "offset": 2.1
+            },
+            "typing": 2.3
+          },
+          "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "data_se_field": "cutin_item01"
     }
   },
   {
@@ -19821,7 +20785,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "AC_rom01_act_egao",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_gimon",
     "video": "",
     "talk_chara": "0",
     "msg_text": "なんじゃお前さん、\nまだ手放しておらなんだか",
@@ -19889,6 +20853,14 @@
           "votes": 13,
           "of": 13
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.863,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -20000,7 +20972,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_odoroku2",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_gimon",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――！？",
@@ -20069,6 +21041,14 @@
           "of": 18
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.861,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -20086,7 +21066,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_tsumari",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ちょっと待ってくれ。\nそれじゃ、こいつの本当の持ち主は、\nフェルトと同じで……！",
@@ -20152,6 +21132,14 @@
           "votes": 18,
           "of": 18
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.867,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -20643,7 +21631,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_odoroku2",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kiduki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "あ！　ちょっと、君！\nちょっと待ってくれ！",
@@ -20711,6 +21699,14 @@
           "votes": 14,
           "of": 14
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.874,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -20822,7 +21818,7 @@
     "character": "emilia_nemaki03",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_gimon",
     "video": "",
     "talk_chara": "0",
     "msg_text": "え？　私のこと？",
@@ -20884,6 +21880,14 @@
           "of": 10
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.966,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -20901,7 +21905,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "そうだ。ずっと待ってたんだ",
@@ -20968,6 +21972,14 @@
           "votes": 14,
           "of": 14
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.979,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -21072,7 +22084,7 @@
     "character": "emilia_nemaki03",
     "character_image": "",
     "motion": "AC_emilia_nemaki03_act_normal03",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_kiduki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――！　あなた、泥棒の一味の……？",
@@ -21141,6 +22153,14 @@
           "of": 10
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.952,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -21158,7 +22178,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_kessin",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_warai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "はは……そういや、\nそんな別れ方したんだったな",
@@ -21226,6 +22246,14 @@
           "votes": 14,
           "of": 14
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.937,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -21359,7 +22387,7 @@
     "character": "emilia_nemaki03",
     "character_image": "",
     "motion": "AC_emilia_nemaki03_act_odoroku",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_odoroki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "それは……！",
@@ -21428,6 +22456,14 @@
           "of": 10
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.979,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -21445,7 +22481,7 @@
     "character": "emilia_nemaki03",
     "character_image": "",
     "motion": "AC_emilia_nemaki03_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_kanasii",
     "video": "",
     "talk_chara": "0",
     "msg_text": "これを、私に返すために、\nここまできてくれたの？",
@@ -21514,6 +22550,14 @@
           "of": 10
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.943,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -21531,7 +22575,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_ando",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ああ、大変だったぜ、ここまで",
@@ -21599,6 +22643,14 @@
           "of": 14
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.949,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -21616,7 +22668,7 @@
     "character": "emilia01",
     "character_image": "",
     "motion": "AC_emilia01_act_punpun02",
-    "voice": "",
+    "voice": "vo_adv_emilia,advk_emilia_ozuozu",
     "video": "",
     "talk_chara": "0",
     "msg_text": "そうだったの………",
@@ -21685,6 +22737,14 @@
           "of": 10
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.94,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -21702,7 +22762,7 @@
     "character": "emilia01",
     "character_image": "",
     "motion": "AC_emilia01_act_hohoemu03",
-    "voice": "",
+    "voice": "vo_adv_emilia,advg_emilia_kansya",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ごめんなさい……ううん、ありがとう。\nなくしてしまって、すごーく困ってたの",
@@ -21771,6 +22831,14 @@
           "of": 10
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.949,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -21788,7 +22856,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_shinken",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kantan",
     "video": "",
     "talk_chara": "0",
     "msg_text": "喜んでもらえて嬉しいぜ。\n色々と苦労しちまったからな",
@@ -21856,6 +22924,14 @@
           "votes": 14,
           "of": 14
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.925,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -21959,7 +23035,7 @@
     "character": "emilia01",
     "character_image": "",
     "motion": "AC_emilia01_act_ikaru05",
-    "voice": "",
+    "voice": "vo_adv_emilia,advk_emilia_yorokobi02",
     "video": "",
     "talk_chara": "0",
     "msg_text": "私にとって、すごーく大事な物なの。\n感謝してもしきれないぐらい",
@@ -22028,6 +23104,14 @@
           "of": 10
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.918,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -22045,7 +23129,7 @@
     "character": "emilia01",
     "character_image": "",
     "motion": "AC_emilia01_act_kangaeru",
-    "voice": "",
+    "voice": "vo_adv_emilia,advk_emilia_ozuozu",
     "video": "",
     "talk_chara": "0",
     "msg_text": "何かお礼をさせてほしいけど、\nどうすればいいかしら……",
@@ -22113,6 +23197,14 @@
           "votes": 9,
           "of": 10
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.929,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -22324,7 +23416,7 @@
     "character": "emilia_nemaki03",
     "character_image": "",
     "motion": "AC_emilia_nemaki03_act_normal03",
-    "voice": "",
+    "voice": "advs_emilia_001fel_030903",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――？",
@@ -22388,6 +23480,14 @@
           "of": 10
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "residual",
+        "video": "sb_yeVhNXSE5Fo",
+        "at": 823.02,
+        "corr": 0.91,
+        "z": 5.0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -22405,7 +23505,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kiduki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――――",
@@ -22467,6 +23567,14 @@
           "votes": 14,
           "of": 14
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.894,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -23157,7 +24265,7 @@
     "character": "felt_beast01",
     "character_image": "",
     "motion": "AC_felt_beast01_act_ikaru",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_nattoku",
     "video": "",
     "talk_chara": "0",
     "msg_text": "うげー、やっぱそうなるよなー……",
@@ -23219,6 +24327,14 @@
           "votes": 5,
           "of": 5
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.989,
+        "video": "sb_yeVhNXSE5Fo",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""

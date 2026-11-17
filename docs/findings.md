@@ -224,14 +224,15 @@ sequence neighbours (blind precision 0.95 on 22 fingerprint-placed short clips).
 - None of the 15 reply clips is heard where six straightbet recordings replay both options (residual
   z <= 4, no fingerprint hit).
 
-So it stays empty. The 15 published values should be cleared.
+So it stays empty. The 15 published values are cleared (applied 2026-11-17).
 
 **Effects on the residual: negative result.** Log-mel correlation does not identify generic impact
 sounds (cross-recording agreement 2-70%), so `detect_sfx.py` stays.
 
 **Criterion: not met.** The plan wants 95% of くりあ line spans under the residual threshold (median
-|dB| <= 4 on 0.25 s x 4-band cells; the wrong-track control passes 12-24%). 79.9% pass (1,252 of
-1,568); straightbet 75.0%. The share rose from 53.5% through playback rules in the mixer:
+|dB| <= 4 on 0.25 s x 4-band cells; the wrong-track control passes 12-24%). On the published data
+83.9% pass (1,316 of 1,568); straightbet 77.0%. The share rose from 53.5% through playback rules in the
+mixer, which took it to 79.9%:
 
 - effect gain from fitted values (a 1.0 fallback was 10-30x too loud);
 - looping effects end by the next scene card (the data never stops some of them, and they go silent
@@ -239,7 +240,28 @@ sounds (cross-recording agreement 2-70%), so `detect_sfx.py` stays.
 - per-track BGM gain where the shape is confirmed (comical03, every07, only03 play about +10 dB);
 - exact jump frames.
 
-The rest is spread thin and mostly data: music stops, `stopse` timing, missing fight effects.
+Then data fixes in `apply_detections.py` took it to 83.9%:
+
+- a `stopse` on a line that also starts an effect moves to the next line the recording shows;
+- hearings of a loop up to 45 s apart are one run (was 20 s);
+- music stops at quiet stretches of `bgm_music.json` (`music_stops.py` -> `bgm_quiet.json`);
+- effects heard after the typing move from the `se` field to `command[2]`: `wait,<onset - typing><br>se,<cue>`.
+  The client plays the field at line setup and `command[2]` when the typing ends. In the くりあ
+  recordings the heard effects split cleanly: 21 start with the line, 43 come 0.6-7 s after the typing
+  (median 2.0 s), and nothing falls between. 147 moved.
+
+**Applied 2026-11-17:**
+
+- 2,087 voice cues as `voice = vo_adv_<bank>,<cue>` (`PlayVoiceFromScript` splits sheet and cue on `,`);
+- 22 grunts; `quote_voice` cleared;
+- the effect and music fixes above.
+
+The viewer plays cues from `voice/<cue>.ogg` (`convert_media.py cues`) and mouths the text on cue lines.
+In the client a cue line goes `PlayNormalVoice` -> `PlayLipMotion` -> `PlayForText`; only `advs_` lip-syncs
+to the voice.
+
+The rest is spread thin and mostly data: music track runs that do not match, missing fight effects,
+and doubled or contradicted effects. There is no ducking: music stays at 0 dB signed error under voices.
 
 ### Option effects
 

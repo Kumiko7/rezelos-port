@@ -24,6 +24,7 @@ import numpy as np
 from rapidfuzz import fuzz
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.environ.setdefault('AUDIO_PRE_OVERLAY', 'grunts')       # never mix this script's own published output
 import audio_mix as am                                   # noqa: E402
 from audio_cache import FPS, ARCHIVE, load as cached     # noqa: E402
 

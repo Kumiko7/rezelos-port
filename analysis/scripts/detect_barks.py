@@ -39,6 +39,7 @@ import collections, glob, json, os, re, sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.environ.setdefault('AUDIO_PRE_OVERLAY', 'all')       # never mix this script's own published output
 import audio_mix as am                                   # noqa: E402
 from audio_cache import CACHE, FPS, ARCHIVE              # noqa: E402
 

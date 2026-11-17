@@ -24,10 +24,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from audio_cache import load as cached, FPS, CACHE, ROOT, ARCHIVE   # noqa: E402
 
 BGM_LOOPS = json.load(open(os.path.join(ROOT, 'viewer', 'public', 'bgm', 'loops.json'), encoding='utf-8'))
+# D7 voice overlays a detection script must not see (its own output): AUDIO_PRE_OVERLAY=all (cues and
+# residual-placed story clips; detect_barks.py) or grunts (only the residual-placed clips; locate_grunts.py)
+PRE_OVERLAY = {'all': {'cue', 'residual'}, 'grunts': {'residual'}}.get(os.environ.get('AUDIO_PRE_OVERLAY', ''), set())
+ANN = os.environ.get('AUDIO_ANN') or os.path.join(ARCHIVE, 'rebuild', 'annotated')   # annotated lines read (scratch runs)
 XFADE = 1.0             # s: Sound.Player.CrossFade / StopBGM default duration
 TAIL = 8.0              # s: span of a recording's last line
 MAX_SPAN = 30.0         # s: longer spans are cut here (menus, battles, reloads between lines)
 VOICE_LAG = 0.2         # s: voices start 0.14-0.31 s after OCR first sees their line (findings, Voices)
+CHAR_S = 0.1                # typing at x1, s a character (slot2_waits.py)
+SLOT2_SB = 2.0              # straightbet: a slot-2 effect's median onset after the line's start (D7, 2026-11-17)
 SHIFT = {'bgm': (-1.0, 3.0), 'se': (-0.4, 1.0), 'voice': (-0.3, 0.8), 'bark': (-0.35, 0.6), 'movie': (-1.0, 1.0)}
 FIT_S = {'bgm': 90.0, 'se': 4.0, 'voice': 6.0, 'bark': 1.5, 'movie': 10.0}
 
@@ -45,7 +51,7 @@ def load_data():
     if _DATA:
         return _DATA
     secs, seen = {}, collections.defaultdict(list)
-    for p in sorted(glob.glob(os.path.join(ARCHIVE, 'rebuild', 'annotated', 'ch00*_s*[0-9].json'))):
+    for p in sorted(glob.glob(os.path.join(ANN, 'ch00*_s*[0-9].json'))):
         sec = int(re.findall(r'_s(\d+)\.json$', p)[0])
         lines = json.load(open(p, encoding='utf-8'))
         secs[sec] = lines
@@ -151,24 +157,41 @@ def timeline(video):
             events.append({'kind': 'se', 'name': se.split(',')[0], 't': t, 'end': None, 'loop': loop, 'span': si})
             if loop:
                 loops.append(len(events) - 1)
-        for c in x['command']:
+        for slot, c in enumerate(x['command']):
+            # command[2] starts when the typing ends (0.1 s a character at x1); its waits count in the x1
+            # recordings, speed mode (straightbet) skips them and the player taps: SLOT2_SB after the start
+            ts = t if slot < 2 else (t + SLOT2_SB if video.startswith('sb_') else
+                                     t + CHAR_S * len(re.sub(r'\s', '', x.get('msg_text') or '')))
             for l in c.lower().replace('"', '').split('<br>'):
                 a = [p.strip() for p in l.split(',')]
+                if a[0] == 'wait' and len(a) > 1 and slot == 2 and not video.startswith('sb_'):
+                    ts += float(a[1]) / 1000
                 if a[0] == 'se' and len(a) > 1:
                     loop = 'loop' in a[2:] or a[1].endswith('_loop')
-                    events.append({'kind': 'se', 'name': a[1], 't': t, 'end': None, 'loop': loop, 'span': si})
+                    events.append({'kind': 'se', 'name': a[1], 't': min(ts, nt), 'end': None, 'loop': loop, 'span': si})
                     if loop:
                         loops.append(len(events) - 1)
         # voices: from the line's setup to the next line's setup (HcaPlayer.Stop in SetLive2DChara).
         # Story voices (advs_) only where voices are on (straightbet); a voice cue (vo_adv) on lines
         # without a story voice, and in the くりあ recordings (older client) also on story-voiced lines
+        # The data's voice: a story clip (advs_) or a cue (`vo_adv_<bank>,<cue>`, apply_detections D7).
+        # PRE_OVERLAY (detection scripts): the voice before the D7 overlays (_src.voice_pre), so what
+        # they find never comes from what they published; overlays not applied yet are mixed as pending
         key = (s['sec'], x['scenario_id'])
-        voice = x['voice'].strip() or (D['pending']['voice'].get(key, '') if voiced else '')
-        cue = D['pending']['cue'].get(key)
-        if voiced and voice:
+        src = x.get('_src') or {}
+        how = (src.get('voice_overlay') or {}).get('how')
+        voice = (src.get('voice_pre', '') if how in PRE_OVERLAY else x['voice']).strip()
+        cue = None if 'cue' in PRE_OVERLAY else D['pending']['cue'].get(key)
+        if not voice and 'residual' not in PRE_OVERLAY and voiced:
+            voice = D['pending']['voice'].get(key, '')
+        if voice and 'advs_' not in voice:                   # a cue in the data: both clients play it
+            sheet, name = voice.split(',', 1) if ',' in voice else ('vo_adv_' + voice.split('_')[1], voice)
+            events.append({'kind': 'bark', 'name': sheet[len('vo_adv_'):] + '__' + name.strip(), 't': t + VOICE_LAG,
+                           'end': nt, 'loop': False, 'span': si})
+        elif voiced and voice:
             for v in filter(None, re.split(r'[\n,]', voice)):
                 events.append({'kind': 'voice', 'name': v.strip(), 't': t + VOICE_LAG, 'end': nt, 'loop': False, 'span': si})
-        elif cue and (cue['applied'] or not voiced):
+        elif cue and (cue['applied'] or not voiced):         # pending, or the older client's cue on a story-voiced line
             events.append({'kind': 'bark', 'name': cue['bank'] + '__' + cue['cue'], 't': t + VOICE_LAG, 'end': nt,
                            'loop': False, 'span': si})
     if cur:

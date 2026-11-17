@@ -336,7 +336,7 @@ STOP, UNKNOWN = 'stop', None
 SYSTEM_SE = {'point_get', 'point_get2', 'card_draw', 'card_discard', 'branch_in01', 'challenge_clear',
              'battle_start'}
 SE_REACH = 15.0             # s: an effect this long after its line's start belongs to it
-LOOP_GAP = 20.0             # s: hearings of a loop this close are one run
+LOOP_GAP = 45.0             # s: hearings of a loop this close are one run
 
 
 def apply_sfx(lines, sfx):
@@ -358,18 +358,19 @@ def apply_sfx(lines, sfx):
     for v in sights:
         if not v.startswith('sb_'):
             decided.update(sid for _, sid in sights[v])
-    starts, stops = {}, {}
+    starts, stops, onset = {}, {}, {}
     for v in sorted(sights, key=lambda v: (v.startswith('sb_'), v)):
         tl = sorted(sights[v])
 
         def line_at(t):
             c = [(lt, sid) for lt, sid in tl if lt <= t + 0.5]
-            return c[-1][1] if c and t - c[-1][0] <= SE_REACH else None
+            return c[-1] if c and t - c[-1][0] <= SE_REACH else (None, None)
+        after = {sid: tl[k + 1][1] for k, (_, sid) in enumerate(tl[:-1])}     # the next line this recording shows
         runs = {}
         for h in sfx[v]:
             if not h.get('ok') or h['effect'] in SYSTEM_SE or ';' in h['effect']:
                 continue
-            sid = line_at(h['t'])
+            lt, sid = line_at(h['t'])
             if sid is None or (v.startswith('sb_') and sid in decided):
                 continue
             if h['effect'].endswith('_loop'):
@@ -380,9 +381,17 @@ def apply_sfx(lines, sfx):
                 if r:
                     stops.setdefault(r['end'], set()).add(h['effect'])
                 runs[h['effect']] = {'last': h['t'], 'end': sid}
-            starts.setdefault(sid, h['effect'])
+            if sid not in starts:
+                starts[sid] = h['effect']
+                onset[sid] = {'video': v, 'offset': round(h['t'] - lt, 2)}
         for e, r in runs.items():
             stops.setdefault(r['end'], set()).add(e)
+        # a loop last heard on a line that also starts an effect (the loop restarted there, 1002/12): the
+        # stopse would be dropped and the loop never stop (07 crowd01_loop ran from 210 s to the section's
+        # end in the mix, the recording loses it at 231 s). It goes on the next line this recording shows
+        for sid in list(stops):
+            if sid in starts and sid in after and after[sid] not in starts:
+                stops.setdefault(after[sid], set()).update(stops.pop(sid))
     for x in lines:
         src = x.setdefault('_src', {})
         src.setdefault('data_se', x['se'])
@@ -390,9 +399,124 @@ def apply_sfx(lines, sfx):
         x['command'] = [c for c in x['command'] if c != 'stopse'] + [''] * x['command'].count('stopse')
         if x['scenario_id'] in stops and x['scenario_id'] not in starts and '' in x['command']:
             x['command'][x['command'].index('')] = 'stopse'
+        src.pop('se_onset', None)
         if x['se']:
             src['se_heard'] = True
+            src['se_onset'] = onset[x['scenario_id']]
     return len(starts)
+
+
+SE_SLOT2_X1 = 0.5           # s after the typing (x1 recordings): a later effect is a slot-2 command
+SE_SLOT2_SB = 0.7           # s after the line's start (straightbet, tapped through): the same
+SE_WAIT = 2.0               # s: the wait of a slot-2 effect only straightbet shows (speed mode skips waits)
+
+
+def apply_se_slot2(lines, stats):
+    """An effect heard after the typing is a slot-2 command, not the line's `se` field: the client plays the field
+    at line setup (SetupSE in InitScenario) and command[2] when the typing ends. In the くりあ recordings (x1) the
+    heard data effects split into two groups with nothing between: 21 start with the line (onset - typing <= 0)
+    and 43 come 0.6-7 s after the typing (median 2.0 s); in straightbet the line-start ones come within 0.3 s of
+    the line's start and the others 0.9 s or later (D7, 2026-11-17). So x['se'] moves into command[2] as
+    wait,<onset - typing><br>se,<cue>, merged with the slot-2 waits already there (apply_slot2_waits): one that
+    comes with the slot's visual effects goes after their lead wait, a later one after what the slot holds. The
+    onset is the detector's hit (apply_sfx, _src.se_onset)."""
+    for x in lines:
+        src = x.get('_src') or {}
+        on = src.get('se_onset')
+        if not x['se'] or not on:
+            continue
+        typing = 0.1 * len(re.sub(r'\s', '', x.get('msg_text') or ''))
+        if on['video'].startswith('sb_'):
+            if on['offset'] < SE_SLOT2_SB:
+                continue
+            before = SE_WAIT
+        else:
+            before = on['offset'] - typing
+            if before < SE_SLOT2_X1:
+                continue
+        before = round(before, 1)
+        se = f"se,{x['se']}"
+        toks = cell_tokens(x['command'][2])
+        lead = int(toks[0].split(',')[1]) / 1000 if toks and toks[0].startswith('wait,') else 0.0
+        if lead and before <= lead + 0.5:                     # with the slot's visual effects (after its lead wait)
+            add, toks = [se], toks[:1] + [se] + toks[1:]
+        else:                                                 # after what the slot holds
+            w = f'wait,{round((before - lead) * 1000)}'
+            add, toks = [w, se], toks + [w, se]
+        src.setdefault('data_command', list(x['command']))
+        src['data_se_field'] = x['se']
+        x['command'][2] = '<br>'.join(toks)
+        x['se'] = ''
+        for cmd in add:
+            src.setdefault('commands', []).append({'slot': 2, 'command': cmd, 'class': 'se_slot2', 'confidence': 'medium',
+                                                  'evidence': {'onset': on, 'typing': round(typing, 1)},
+                                                  'source': 'archive/detect/sfx_hits.json'})
+        stats['se_slot2'] += 1
+
+
+def apply_voice_overlays(lines, cues, grunts, stats):
+    """D7 voice overlays (docs/notes/d7-audio.md).
+
+    - quote_voice: always empty. The client has no reader for it, the server leaves it empty on all 322
+      options, and none of the reply clips apply_voices.py put there is heard in the recordings that
+      replay both options. The build's value stays in _src.data_quote_voice.
+    - Story clips placed on the audio residual (locate_grunts.py, voice_grunts.json `placed`, keyed by a
+      sighting's (video, t)) go to lines without a voice.
+    - Voice cues (detect_barks.py decide, voice_cues.json, keyed by the line's own `video|t`) go to lines
+      that still have no voice. Written as `vo_adv_<bank>,<cue>`: ADVUtil.PlayVoiceFromScript splits on
+      ',' and takes cue sheet and cue from the two parts (GetCueSheetName returns part 0 when there are
+      two). With one part the sheet comes from the name's second '_' token, which fails for banks whose
+      cues are named otherwise (vo_adv_elsa holds advg_elza_*). No 'advs_', so IsFullVoice is false and
+      the cue plays through PlayNormalVoice.
+    Each line's voice before these overlays stays in _src.voice_pre, so detection can mix the
+    pre-overlay state (the overlays must not be computed from what they publish)."""
+    for x in lines:
+        for b in x['branch_list']:
+            if b.get('quote_voice'):
+                x.setdefault('_src', {}).setdefault('data_quote_voice', []).append(b['quote_voice'])
+                b['quote_voice'] = ''
+                stats['quote_voice cleared'] += 1
+    if not cues and not grunts:
+        return
+    by_key, by_sight = {}, {}
+    for x in lines:
+        s = x.get('_src') or {}
+        if s.get('t') is not None:
+            by_key[f"{s['video']}|{round(s['t'], 3)}"] = x
+        for c in s.get('copies') or ([{'video': s['video'], 't': s['t']}] if s.get('t') is not None else []):
+            by_sight[(c['video'], round(c['t'], 3))] = x
+    for g in grunts:
+        x = by_sight.get((g['video'], round(g['t'], 3)))
+        if x is None or x['scenario_id'] != g['sid']:
+            stats['grunt line not found'] += 1
+            continue
+        if x['voice'].strip():
+            stats['grunt line has a voice'] += 1
+            continue
+        src = x.setdefault('_src', {})
+        src['voice_pre'] = x['voice']
+        x['voice'] = g['clip']
+        src['voice_overlay'] = {'how': 'residual', 'video': g['video'], 'at': g['at'], 'corr': g['corr'], 'z': g['z']}
+        stats['grunts placed'] += 1
+    for key, c in cues.items():
+        if not c.get('applied'):
+            continue
+        v, t = key.rsplit('|', 1)
+        x = by_key.get(f'{v}|{round(float(t), 3)}')
+        if x is None or x['scenario_id'] != c['sid']:
+            stats['cue line not found'] += 1
+            continue
+        if x['voice'].strip():
+            stats['cue line has a voice'] += 1
+            continue
+        src = x.setdefault('_src', {})
+        src['voice_pre'] = x['voice']
+        x['voice'] = f"vo_adv_{c['bank']},{c['cue']}"
+        src['voice_overlay'] = {'how': 'cue', 'corr': c['corr'], 'video': c['video'], 'sightings': c['sightings'],
+                                'agree': c['agree']}
+        stats['cues placed'] += 1
+
+
 STAT_NAMES = ['int', 'courage', 'nori', 'charm']
 
 
@@ -545,6 +669,9 @@ def apply_bgm(lines, music):
             if c['video'] in music:
                 sights[c['video']].append((c['t'], x['scenario_id']))
     changes = {}
+    # quiet stretches the くりあ recordings show at cue-and-effect level, below any music (music_stops.py,
+    # D7): the music stopped there, though detect_bgm.py did not call them digital silence
+    stopped = {(v, q['start']) for v, qs in (load('bgm_quiet.json') or {}).items() for q in qs if q['stopped']}
     for v in sorted(sights, key=lambda v: (v.startswith('sb_'), v)):
         segs, quiet = music[v]['segments'], music[v]['quiet']
 
@@ -553,7 +680,7 @@ def apply_bgm(lines, music):
             if on:
                 return max(on, key=lambda g: g['start'])['track']
             q = next((q for q in quiet if q['start'] <= t < q['end']), None)
-            return STOP if q and q['silent'] else UNKNOWN
+            return STOP if q and (q['silent'] or (v, q['start']) in stopped) else UNKNOWN
         cur = UNKNOWN
         for t, sid in sorted(sights[v]):
             st = state(t)
@@ -730,7 +857,10 @@ def main():
         wiki_by_section['ch001_s%d.json' % e['section']][k] = e
     wiki_stats = collections.Counter()
     sfx = load('sfx_hits.json')
-    text_fix = (load('text_fix.json') or {}).get('lines', {})
+    voice_cues = load('voice_cues.json') or {}
+    voice_grunts = (load('voice_grunts.json') or {}).get('placed', [])
+    voice_stats = collections.Counter()
+    text_fix =(load('text_fix.json') or {}).get('lines', {})
     text_stats = collections.Counter()
     cmd_overlay = (load('commands.json') or {}).get('lines', {})
     waits_overlay = (load('slot2_waits.json') or {}).get('lines', {})
@@ -920,11 +1050,13 @@ def main():
         apply_rewards(lines, all_reads)
         apply_wiki(lines, wiki_by_section.get(name, {}), wiki_stats)
         apply_faces(lines)
+        apply_voice_overlays(lines, voice_cues, voice_grunts, voice_stats)
         n_bgm = apply_bgm(lines, music)
         n_se = apply_sfx(lines, sfx)
         apply_text(lines, text_fix, text_stats)
         apply_commands(lines, cmd_overlay, cmd_stats)
         apply_slot2_waits(lines, waits_overlay, cmd_stats)
+        apply_se_slot2(lines, cmd_stats)
         write_json(p, lines)
         for x in lines:
             x.pop('_src', None)
@@ -937,6 +1069,7 @@ def main():
     print('D6 motions:', dict(sorted(d6_stats.items())))
     print('scene outfits:', dict(outfit_stats.most_common()))
     print('commands overlay:', dict(cmd_stats))
+    print('voice overlays:', dict(voice_stats))
     if not scratch:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         __import__('pipeline').stamp('publish')

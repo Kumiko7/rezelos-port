@@ -1157,7 +1157,11 @@
       },
       "data_bg_music": "",
       "data_se": "",
-      "se_heard": true
+      "se_heard": true,
+      "se_onset": {
+        "video": "01_72eR71cgL-o",
+        "offset": 0.19
+      }
     }
   },
   {
@@ -1242,7 +1246,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_bikkuri",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_majikayo",
     "video": "",
     "talk_chara": "0",
     "msg_text": "……じゃ、なさそう。\nっていうか、こっちにくる――！？",
@@ -1364,6 +1368,14 @@
         ],
         "faces": []
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.814,
+        "video": "01_72eR71cgL-o",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -1438,6 +1450,10 @@
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
+      "se_onset": {
+        "video": "01_72eR71cgL-o",
+        "offset": -0.16
+      },
       "data_command": [
         "",
         "",
@@ -1543,7 +1559,7 @@
     "position": "",
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
-    "se": "magic_shion01",
+    "se": "",
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_bikkuri",
@@ -1555,7 +1571,7 @@
     "command": [
       "",
       "quake,cardquake",
-      "playfx,adv_ef_shion_magic"
+      "playfx,adv_ef_shion_magic<br>wait,2600<br>se,magic_shion01"
     ],
     "branch_list": [
       {
@@ -1612,6 +1628,10 @@
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
       "se_heard": true,
+      "se_onset": {
+        "video": "01_72eR71cgL-o",
+        "offset": 3.57
+      },
       "data_command": [
         "",
         "",
@@ -1647,8 +1667,37 @@
             "start": 2.467
           },
           "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "wait,2600",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "01_72eR71cgL-o",
+              "offset": 3.57
+            },
+            "typing": 1.0
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,magic_shion01",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "01_72eR71cgL-o",
+              "offset": 3.57
+            },
+            "typing": 1.0
+          },
+          "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "data_se_field": "magic_shion01"
     }
   },
   {
@@ -1977,7 +2026,11 @@
       },
       "data_bg_music": "",
       "data_se": "",
-      "se_heard": true
+      "se_heard": true,
+      "se_onset": {
+        "video": "01_72eR71cgL-o",
+        "offset": -0.18
+      }
     }
   },
   {
@@ -2303,7 +2356,7 @@
     "character": "shion01",
     "character_image": "",
     "motion": "AC_shion01_act_uru",
-    "voice": "",
+    "voice": "vo_adv_shion,advg_shion_kansin",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "さっすがー！\n記憶がなくても適応力バッチシですね！",
@@ -2366,6 +2419,14 @@
           "of": 36
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.814,
+        "video": "01_72eR71cgL-o",
+        "sightings": 1,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -2390,7 +2451,7 @@
     "character": "shion01",
     "character_image": "",
     "motion": "AC_shion01_act_punpun",
-    "voice": "",
+    "voice": "vo_adv_shion,advk_shion_ukeou",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "では、ババーンとかましましょう！",
@@ -2452,6 +2513,14 @@
           "votes": 36,
           "of": 36
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.906,
+        "video": "01_72eR71cgL-o",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -2612,7 +2681,7 @@
     "character": "shion01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_shion,advg_shion_yorokobi",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "はい、ご覧の通りです！\nシュワァーって、塵にしてやりましたよ！",
@@ -2674,6 +2743,14 @@
           "votes": 36,
           "of": 36
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.817,
+        "video": "01_72eR71cgL-o",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -3155,7 +3232,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_gimon",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "本物？　俺に会えた……？\n待て待て、混乱に混乱を重ねてくるな",
@@ -3216,6 +3293,14 @@
           "votes": 42,
           "of": 42
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.868,
+        "video": "01_72eR71cgL-o",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -3321,7 +3406,7 @@
     "character": "shion01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_shion,advk_shion_kiduki02",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "あ、私の名前はシオンと申します。\n不束者ですが、よろしくお願いしますね",
@@ -3383,6 +3468,14 @@
           "votes": 36,
           "of": 36
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.83,
+        "video": "01_72eR71cgL-o",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -3953,7 +4046,7 @@
     "character": "shion01",
     "character_image": "",
     "motion": "AC_shion01_act_uru",
-    "voice": "",
+    "voice": "vo_adv_shion,advg_shion_doui",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "はい、お任せあれ。\nそれで、ひとまず第一歩なんですが、\nスバルさんはご自分の名前を覚えてますか？",
@@ -4015,6 +4108,14 @@
           "votes": 36,
           "of": 36
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.802,
+        "video": "01_72eR71cgL-o",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -4199,7 +4300,7 @@
     "character": "shion01",
     "character_image": "",
     "motion": "AC_shion01_act_uru",
-    "voice": "",
+    "voice": "vo_adv_shion,advk_shion_ando02",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "はーっ、よかったぁ。\nそれも忘れられちゃってたら、\nどこから説明するか悩みどころでした！",
@@ -4261,6 +4362,14 @@
           "votes": 36,
           "of": 36
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.802,
+        "video": "01_72eR71cgL-o",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -4519,7 +4628,7 @@
     "character": "shion01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_shion,advg_shion_doui",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "はい、順番に説明しますね。\nでも、驚かないでください",
@@ -4581,6 +4690,14 @@
           "votes": 36,
           "of": 36
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.865,
+        "video": "01_72eR71cgL-o",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""

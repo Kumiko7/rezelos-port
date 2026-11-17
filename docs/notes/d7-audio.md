@@ -1,8 +1,7 @@
 # D7 audio: timeline mixer, residual, voice cues, grunts, effects, `quote_voice` (2026-11-17, continued 2026-11-18)
 
-Work package D7 of `docs/completion-plan.md` (section 4.6). CPU only. Nothing in `archive/scenario` or
-`archive/scenario_build` changed yet: every result is an overlay under `archive/detect/`, waiting for
-the apply step (see "To apply").
+Work package D7 of `docs/completion-plan.md` (section 4.6). CPU only. Every result is an overlay under
+`archive/detect/`, applied to `archive/scenario` by `apply_detections.py` on 2026-11-17 (see "Applied").
 
 ## Tools
 
@@ -160,7 +159,7 @@ data, but the recording there is 100x off that effect and correlates 0.92 with `
 Left open: landmark fingerprints (`detect_sfx.py`) run on a residual *waveform*. That needs a
 waveform-domain mix with phase, which this mixer does not keep.
 
-## Residual report and the criterion: not met (79.9% of くりあ line spans)
+## Residual report and the criterion: not met (83.9% of くりあ line spans)
 
 How a span is judged (`audio_report.py`):
 
@@ -183,15 +182,15 @@ With the final mixer:
 | 07 | 79% | 24% |
 | 08 | 76% | 21% |
 
-Result over all recordings (`archive/detect/audio_residual_summary.json`; the pending voice cues and
-grunts are mixed in as if applied):
+Result over all recordings on the published data (`archive/detect/audio_residual_summary.json`, after
+the D7 apply below):
 
 | | Line spans | Pass |
 | --- | --- | --- |
-| くりあ (01-08) | 1,568 | **1,252 (79.9%)** |
-| straightbet | 6,948 | 5,214 (75.0%) |
+| くりあ (01-08) | 1,568 | **1,316 (83.9%)** |
+| straightbet | 6,948 | 5,351 (77.0%) |
 
-Per くりあ recording: 01 84%, 02 81%, 03 81%, 04 87%, 05 77%, 06 77%, 07 79%, 08 76%.
+Per くりあ recording: 01 86%, 02 89%, 03 85%, 04 96%, 05 79%, 06 78%, 07 84%, 08 78%.
 
 Mixer fixes that moved the くりあ share from 53.5% (all are about playback, not data):
 
@@ -208,19 +207,47 @@ Mixer fixes that moved the くりあ share from 53.5% (all are about playback, n
 4. **Exact jump frames.** A position jump (re-anchor) is placed at the frame that fits best inside the
    chunk, not at the chunk boundary. Now 79.9%.
 
-The plan's bar is 95%, so the criterion is **not met**. The 316 failing くりあ spans:
+Data fixes, applied through `apply_detections.py` (straightbet held out: it moved the same way each
+time):
+
+5. **`stopse` on a line that also starts an effect** moves to the next line the recording shows. Before,
+   the start dropped the stop and the loop never ended (07 crowd01_loop from 210 s to the section's end;
+   the recording loses it at 231 s). Now 80.4%.
+6. **`LOOP_GAP` 20 -> 45 s.** Hearings of a loop under music are sparse; at 20 s one loop became several
+   runs, each with a `stopse` and a restart. Now 82.0% (straightbet 76.3%).
+7. **Music stops** (`music_stops.py` -> `archive/detect/bgm_quiet.json`). A quiet stretch in
+   `bgm_music.json` counts as stopped when `detect_bgm` called it silent, or when its median 3 s-window
+   level is <= -4 dB (くりあ only). That gives 25 of 67 stretches, against `detect_bgm`'s 10.
+   `apply_bgm` stops the music there. Now 83.2%.
+8. **Effects after the typing are slot-2 commands** (`apply_se_slot2`). The client plays the `se` field
+   at line setup (`SetupSE` in `InitScenario`) and `command[2]` when the typing ends. In the くりあ
+   recordings the heard data effects split into two groups with nothing between: 21 start with the line
+   (onset - 0.1 s x chars <= 0) and 43 come 0.6-7 s after the typing (median 2.0 s). In straightbet,
+   effects that start the line come within 0.3 s of its start, and the others 0.9 s or later
+   (36 pairs of lines both sources show). So an effect whose detector hit (`sfx_hits.json`) comes
+   >= 0.5 s after the typing (くりあ) or >= 0.7 s after the line's start (straightbet only) moves to
+   `command[2]` as `wait,<onset - typing><br>se,<cue>`. Straightbet-only lines get a 2.0 s wait, since
+   speed mode skips waits. The move is merged with the slot-2 waits already there. 147 effects moved.
+   The mixer times slot-2 `se` at typing end plus the waits for くりあ, and 2.0 s after the line's
+   start for straightbet. Now 83.9% (straightbet 77.0%).
+
+The prefabs play no sounds themselves (no `PlaySoundOnStart`; the only animation event is the cut-in's
+empty `OnAnimationEvent`), so every effect sound is a scenario `se`.
+
+The plan's bar is 95%, so the criterion is **not met**. The 252 failing くりあ spans:
 
 | Cluster | Spans | What it is |
 | --- | --- | --- |
-| mix louder than the recording | 117 | Mostly music the recording has stopped or faded while the data keeps it (08 kinpaku01 1177-1231 s), or a track the data starts on a different line. Also effects the recording lacks (02 652.8 s `kick_hits01`; the residual hears `thump01`) and `stopse` placed too early (04 25 s, 98 s, 192 s: the crowd goes on) |
-| recording louder than the mix | 96 | Sound the data does not have: fight lines without their effects (02 273 s, 659 s), scene-start lines with a location caption, cues below the decision bar |
-| partly unexplained | 90 | Short sounds on top of a right mix: effects, cues, interface sounds |
-| sound where the data plays no music | 11 | 06: 10. Music the data stops too early, or never starts |
-| mix plays where the recording is silent | 2 | Music not stopped |
+| mix louder than the recording | 97 | Runs where the data's music is not what plays: 05 520-645 s fuon01 correlates 0.06 with the recording; 06 1095-1106 s and 08 298-319 s are 7-16 dB too loud. Also doubled loop starts (05 crowd01_loop at 610.7 and 611.2 s) and effects the recording lacks (02 652.8 s `kick_hits01`; the residual hears `thump01`) |
+| partly unexplained | 73 | Short sounds on top of a right mix: effects, cues below the decision bar, interface sounds |
+| recording louder than the mix | 71 | Sound the data does not have: fight lines without their effects, scene-start lines with a location caption |
+| sound where the data plays no music | 10 | 06 0-56 s: a sound bed with no music in the data; source unknown |
+| mix plays where the recording is silent | 1 | Music not stopped |
 
-Failures are spread thin: the biggest single music run accounts for 20 spans (04 every02 8-586 s); most
-runs account for 4-10. So no further mixer rule closes the gap. What is left is mostly data, and
-changing published data goes through `apply_detections.py`.
+Music does not duck under voices. Median signed error is 0.0-0.2 dB for every mix of sources
+(music alone, with effects, with cues, with story voices). Spans with a cue or story voice pass more
+often than plain ones (くりあ 93% against 83%). Failures are spread thin, so no single mixer rule closes
+the gap.
 
 Things the mixer learned about playback rather than data:
 
@@ -237,23 +264,35 @@ Things the mixer learned about playback rather than data:
 
 What would move the criterion further, roughly in order of span count:
 
-1. **Music stops and starts** (data): a stop or start candidate wherever the recording's music level
-   falls away from a right track, or a different track begins. Then apply through
-   `apply_detections.py`.
-2. **Effect timing** (data): move `stopse` to where the loop is last heard. Replace effects the
-   residual contradicts.
-3. **Missing effects on fight lines** (data). This needs a working effect detector on the residual: a
+1. **Music track runs** (data): stretches where the data's track does not correlate with the recording
+   (05 520-645 s) need a track re-read from `detect_bgm`, or a stop.
+2. **Missing effects on fight lines** (data). This needs a working effect detector on the residual: a
    waveform-domain mix for `detect_sfx.py`.
+3. **Doubled or contradicted effects** (data): a loop started twice within a second, and effects the
+   residual contradicts.
 4. **Interface sounds** as a source class: the cue sheets `locked/skip/entry` that `ADVChoice` plays.
 5. **Per-cue BGM volumes** read from the ACBs, to replace the per-track fitted gain.
 
-## To apply (needs the owner of `apply_detections.py` / `apply_voices.py`)
+## Applied (2026-11-17)
 
-- **Voice cues:** for `voice_cues.json` entries with `applied: true`, write `voice = <cue>` (e.g.
-  `advg_subaru_gimon`) where the line has no story voice. The viewer needs `vo_adv` playback for
-  non-`advs_` voices: `player.js` plays `voices[0]` from `/voice/<name>.ogg`, so the cues need
-  converting into `viewer/public/voice` too.
-- **Grunts:** `voice_grunts.json` `placed` gives `voice = <clip>` on the line keyed by (video, t).
-- **`quote_voice`:** clear it. `apply_voices.py` stops writing reply clips; the report lists them
-  instead.
-- **Effects:** see the effects section.
+`apply_detections.py`, from `archive/scenario_build`. Backups: `archive/backup/annotated_before_d7`,
+`scenario_before_d7`. `diff_fields.py` against the backup moved only `voice` (2,109), `command` (180),
+`se` (164), `branch_list.quote_voice` (8) and `bg_music` (1). A second run changes nothing.
+`check_structure`: hard errors unchanged at 2.
+
+- **Voice cues** (`apply_voice_overlays`): 2,087 lines get `voice = vo_adv_<bank>,<cue>`, the form
+  `ADVUtil.PlayVoiceFromScript` splits (sheet, cue). Elsa's `advg_elza_*` cues live in `vo_adv_elsa`,
+  so the sheet can't be derived from the cue name. Four cue lines already had a voice and were left as
+  they are.
+- **Grunts:** the 22 placed clips go to their lines (keyed by a sighting's (video, t), checked against
+  the scenario id).
+- **`quote_voice`:** cleared everywhere; the build's value is kept in `_src.data_quote_voice`.
+- `_src.voice_pre` / `_src.voice_overlay` keep the voice before the overlay. The detectors read those
+  (`AUDIO_PRE_OVERLAY`), so they never find what they published.
+- **Effects:** slot-2 moves, `stopse` relocation, `LOOP_GAP` and music stops, as above.
+- **Viewer:** `convert_media.py cues` converts the 3,404 cue clips to `viewer/public/voice/<cue>.ogg`.
+  `player.js` plays a cue's clip but treats the line as unvoiced for talk. In the client, a cue goes
+  through `PlayNormalVoice` -> `ADVUtil.PlayLipMotion` -> `Live2D.Util.PlayLipMotion(text)` ->
+  `PlayForText`, so the card mouths the text. Only `advs_` (`IsFullVoice`) lip-syncs to the voice.
+  `motion_run.js` and `fidelity.js` test `/advs_/` the same way (commit 0050b68). Checked in the viewer:
+  1001 lines 21-23 load their cue clips, with no console errors.

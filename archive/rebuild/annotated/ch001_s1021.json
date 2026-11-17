@@ -261,7 +261,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_koekake",
     "video": "",
     "talk_chara": "0",
     "msg_text": "そんなとこ座られてっと、\n邪魔なんだけど",
@@ -341,6 +341,14 @@
           "of": 15
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.963,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -358,7 +366,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_oioi",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kiduki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "フェルト！",
@@ -439,6 +447,14 @@
           "of": 8
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.964,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -456,7 +472,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_gimon",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ああ？\nアタシのこと、知ってんのか？",
@@ -535,6 +551,14 @@
           "votes": 15,
           "of": 15
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.96,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -651,7 +675,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_zetsubou",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_katasukasi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "って言うか、お前ってばひょっとして、\n俺のこと覚えてないか？",
@@ -731,6 +755,14 @@
           "votes": 8,
           "of": 8
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.94,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -846,7 +878,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_tenkan",
     "video": "",
     "talk_chara": "0",
     "msg_text": "衝撃的っちゃあ衝撃的だったが……\nまぁそれはいい。お前の持ってる\n徽章のことで交渉がしたい",
@@ -927,6 +959,14 @@
           "of": 8
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.964,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -944,7 +984,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_hohoemu",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_kiduki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "なんだ、そういうことか。\nだったら話は聞くぜ。\nと、ちょっと待ってろ……",
@@ -1024,6 +1064,14 @@
           "votes": 15,
           "of": 15
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.986,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -1381,7 +1429,7 @@
     "position": "",
     "bg_picture": "adv_bg027b_stealshop",
     "bg_music": "",
-    "se": "door_open01",
+    "se": "",
     "character": "felt01",
     "character_image": "",
     "motion": "",
@@ -1393,7 +1441,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,2000<br>se,door_open01"
     ],
     "branch_list": [
       {
@@ -1467,7 +1515,47 @@
       },
       "data_bg_music": "",
       "data_se": "",
-      "se_heard": true
+      "se_heard": true,
+      "se_onset": {
+        "video": "06_aoO02XVDRhw",
+        "offset": 2.52
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "data_se_field": "door_open01",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "wait,2000",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "06_aoO02XVDRhw",
+              "offset": 2.52
+            },
+            "typing": 0.5
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,door_open01",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "06_aoO02XVDRhw",
+              "offset": 2.52
+            },
+            "typing": 0.5
+          },
+          "source": "archive/detect/sfx_hits.json"
+        }
+      ]
     }
   },
   {
@@ -1581,7 +1669,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_hohoemu",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_syazai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "待たせちまったな、ロム爺。\n意外としつこい相手でさ。\n撒くの手間取っちまったせ",
@@ -1661,6 +1749,14 @@
           "votes": 15,
           "of": 15
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.998,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -1762,7 +1858,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_subaru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "で、この徽章が欲しいんだろ？\n兄ちゃん、いくら出すんだ？",
@@ -1939,6 +2035,14 @@
           "magnitude_verified": false
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.945,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 3,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": "",
       "data_command": [
@@ -1985,7 +2089,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_ikaru",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_fuman",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ああ？\nそりゃ、どーいうことだよ？",
@@ -2066,6 +2170,14 @@
           "of": 15
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.945,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -2083,7 +2195,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_hikitomeru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "まぁ、待てって",
@@ -2168,6 +2280,14 @@
           "votes": 8,
           "of": 8
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.867,
+        "video": "06_aoO02XVDRhw",
+        "sightings": 3,
+        "agree": 2
       },
       "data_bg_music": "",
       "data_se": ""
@@ -2346,7 +2466,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_tameiki",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_kansin",
     "video": "",
     "talk_chara": "0",
     "msg_text": "なんだそりゃ……？",
@@ -2427,6 +2547,14 @@
           "of": 15
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.812,
+        "video": "06_aoO02XVDRhw",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -2444,7 +2572,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_gimon",
     "video": "",
     "talk_chara": "0",
     "msg_text": "万物の時間……。\nまた妙なことを言い出しおったの",
@@ -2622,6 +2750,14 @@
           "magnitude_verified": false
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.778,
+        "video": "06_aoO02XVDRhw",
+        "sightings": 3,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": "",
       "data_command": [
@@ -2683,7 +2819,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_bikkuri",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_kyoufu",
     "video": "",
     "talk_chara": "0",
     "msg_text": "な、なんだよ今の！\n怪しい真似しやがって！",
@@ -2764,6 +2900,14 @@
           "of": 15
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.744,
+        "video": "06_aoO02XVDRhw",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -2781,7 +2925,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_subaru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "貴様、儂を殺す気か！\nジジイを舐めるでないぞ！",
@@ -2862,6 +3006,14 @@
           "of": 8
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.945,
+        "video": "06_aoO02XVDRhw",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -2879,7 +3031,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_warai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "悪い悪い、驚かせすぎた。\n害はねぇから、落ち着いて深呼吸して\n軽く踊ってからこれ見てみろって",
@@ -2964,6 +3116,14 @@
           "votes": 8,
           "of": 8
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.987,
+        "video": "06_aoO02XVDRhw",
+        "sightings": 3,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -3162,7 +3322,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "初めて見るが……これが噂に聞く、\n『ミーティア』というやつかの",
@@ -3338,6 +3498,14 @@
           "evidence": "arrows_sign_pattern",
           "magnitude_verified": false
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.744,
+        "video": "06_aoO02XVDRhw",
+        "sightings": 3,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -3995,7 +4163,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_bikkuri",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_syousan",
     "video": "",
     "talk_chara": "0",
     "msg_text": "本当かよ！？",
@@ -4076,6 +4244,14 @@
           "of": 12
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.838,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": "",
       "data_command": [
@@ -4118,7 +4294,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_shinken",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_yorokobi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "なら決まりだ。\nこの『ケータイ』と徽章を交換！\nはい！　交渉成立",
@@ -4198,6 +4374,14 @@
           "votes": 7,
           "of": 7
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.858,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 2,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -4403,7 +4587,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_akireru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "その『ミーティア』ってのが\n金になるってのは認める。けどな……",
@@ -4482,6 +4666,14 @@
           "votes": 12,
           "of": 12
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.808,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 2,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -4602,7 +4794,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_syazai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "そもそも、アタシがこの徽章を\nギッてきたのは、頼まれたからなんだよ",
@@ -4779,6 +4971,14 @@
           "evidence": "arrows_sign_pattern",
           "magnitude_verified": false
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.859,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 3,
+        "agree": 2
       },
       "data_bg_music": "",
       "data_se": ""
@@ -4997,7 +5197,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "フェルトが、その依頼人から\nいくらで引き受けたかにもよるじゃろうな",
@@ -5077,6 +5277,14 @@
           "of": 7
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.85,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 2,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -5094,7 +5302,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_punpun",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_warai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "それがさ、これ一個で聖金貨十枚と\n引き換えるって話なんだよな",
@@ -5266,6 +5474,14 @@
           "magnitude_verified": false
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.837,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 3,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -5283,7 +5499,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "AC_rom01_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_doui",
     "video": "",
     "talk_chara": "0",
     "msg_text": "そうじゃな、儂なら\nうまく流して金貨四、五枚か",
@@ -5364,6 +5580,14 @@
           "of": 7
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.828,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -5381,7 +5605,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "なら、単純に買い取り価格は倍ってことか。\n相手もかなり本気だな",
@@ -5460,6 +5684,14 @@
           "votes": 7,
           "of": 7
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.822,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 2,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -5581,7 +5813,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_kansin",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ヘー、で、それって\nこの徽章の売値的には？",
@@ -5642,6 +5874,14 @@
           "votes": 7,
           "of": 7
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.808,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -5739,7 +5979,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_bikkuri",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_majika",
     "video": "",
     "talk_chara": "0",
     "msg_text": "四倍強かよ!？",
@@ -5824,6 +6064,14 @@
           "votes": 7,
           "of": 7
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.837,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 3,
+        "agree": 2
       },
       "data_bg_music": "",
       "data_se": "",
@@ -6467,7 +6715,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_kangaeru",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_kiduki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "……お。\nたぶんアタシの客だ。見てくるわ",
@@ -6547,6 +6795,14 @@
           "votes": 12,
           "of": 12
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.879,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 2,
+        "agree": 0
       },
       "data_bg_music": "",
       "music": "stop",
@@ -6653,7 +6909,7 @@
     "position": "",
     "bg_picture": "adv_bg031b_stealshop",
     "bg_music": "",
-    "se": "door_open01",
+    "se": "",
     "character": "",
     "character_image": "",
     "motion": "",
@@ -6665,7 +6921,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,1200<br>se,door_open01"
     ],
     "branch_list": [
       {
@@ -6724,7 +6980,47 @@
       "card_score": 0.877,
       "data_bg_music": "",
       "data_se": "",
-      "se_heard": true
+      "se_heard": true,
+      "se_onset": {
+        "video": "06_aoO02XVDRhw",
+        "offset": 1.99
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "data_se_field": "door_open01",
+      "commands": [
+        {
+          "slot": 2,
+          "command": "wait,1200",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "06_aoO02XVDRhw",
+              "offset": 1.99
+            },
+            "typing": 0.8
+          },
+          "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 2,
+          "command": "se,door_open01",
+          "class": "se_slot2",
+          "confidence": "medium",
+          "evidence": {
+            "onset": {
+              "video": "06_aoO02XVDRhw",
+              "offset": 1.99
+            },
+            "typing": 0.8
+          },
+          "source": "archive/detect/sfx_hits.json"
+        }
+      ]
     }
   },
   {
@@ -6934,7 +7230,7 @@
     "character": "elsa01",
     "character_image": "",
     "motion": "AC_elsa01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_elsa,advg_elza_odoroki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "それは、どういう意味かしら？",
@@ -7015,6 +7311,14 @@
           "of": 6
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.938,
+        "video": "06_aoO02XVDRhw",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -7032,7 +7336,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_hohoemu",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_syazai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "踏み倒されたら困るかんな。\nアタシら弱者なりの知恵だよ",
@@ -7118,6 +7422,14 @@
           "of": 4
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.964,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 3,
+        "agree": 2
+      },
       "data_bg_music": "",
       "music": "bgm_adv_fuon02_cd2_14",
       "data_se": ""
@@ -7136,7 +7448,7 @@
     "character": "elsa01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_elsa,advg_elza_kangaeru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "そちらのご老人はわかるのだけれど\nこちらのお兄さんは？",
@@ -7216,6 +7528,14 @@
           "of": 6
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.782,
+        "video": "06_aoO02XVDRhw",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -7233,7 +7553,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "この小僧はフェルトの交渉相手じゃ。\nつまり、お前さんの競争相手じゃな",
@@ -7403,6 +7723,14 @@
           "magnitude_verified": false
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.845,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 3,
+        "agree": 2
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -7420,7 +7748,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "もちろんじゃ。\nこの商売、信用が大事じゃからな",
@@ -7493,6 +7821,14 @@
         2
       ],
       "shown": "card",
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.879,
+        "video": "06_aoO02XVDRhw",
+        "sightings": 2,
+        "agree": 0
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -7510,7 +7846,7 @@
     "character": "elsa01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_elsa,advg_elza_nattoku",
     "video": "",
     "talk_chara": "0",
     "msg_text": "……なるほど、事情は飲み込めたわ",
@@ -7594,6 +7930,14 @@
           "votes": 6,
           "of": 6
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.887,
+        "video": "06_aoO02XVDRhw",
+        "sightings": 3,
+        "agree": 1
       },
       "data_bg_music": "",
       "data_se": ""
@@ -7807,7 +8151,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_ikaru",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_koekake",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ビビッてんじゃねーよ！\nアタシだって生活かかってんだ。\nそれなりに苦労もしてんだからな！",
@@ -7888,6 +8232,14 @@
           "of": 4
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.893,
+        "video": "06_aoO02XVDRhw",
+        "sightings": 2,
+        "agree": 1
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -7905,7 +8257,7 @@
     "character": "elsa01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_elsa,advg_elza_warai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "いい性格だわ、嫌いじゃない。\nそれじゃ、交渉を始めましょうか。",
@@ -7990,6 +8342,14 @@
           "of": 6
         }
       },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.854,
+        "video": "06_aoO02XVDRhw",
+        "sightings": 3,
+        "agree": 2
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -8007,7 +8367,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_ikaru",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_gimon",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ハッ！　こちとら、\n遊びでやってんじゃねーんだよ！\nだいたい、刺されるようなヘマするかよ",
@@ -8069,6 +8429,14 @@
           "votes": 4,
           "of": 4
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.839,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": "",
@@ -8167,7 +8535,7 @@
     "character": "elsa01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_elsa,advg_elza_odoroki",
     "video": "",
     "talk_chara": "0",
     "msg_text": "あら、お上手ね。\nでも、これから私たちは\n大事な商談をするはずなのだけれど",
@@ -8228,6 +8596,14 @@
           "votes": 6,
           "of": 6
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.978,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -8326,7 +8702,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_punpun",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_akireru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "アタシもそこまで欲深じゃねーよ。\nそれとは別、簡単な話だ",
@@ -8388,6 +8764,14 @@
           "votes": 12,
           "of": 12
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.842,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""
@@ -8742,7 +9126,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_ikaru",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_fuman",
     "video": "",
     "talk_chara": "0",
     "msg_text": "物々交換？\nアタシは金じゃなきゃ受け取らねーよ",
@@ -8804,6 +9188,14 @@
           "votes": 15,
           "of": 15
         }
+      },
+      "voice_pre": "",
+      "voice_overlay": {
+        "how": "cue",
+        "corr": 0.866,
+        "video": "sb_oPKAPBefi2k",
+        "sightings": 1,
+        "agree": 0
       },
       "data_bg_music": "",
       "data_se": ""

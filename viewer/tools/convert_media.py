@@ -3,6 +3,7 @@
   bg/<name>.png        adv_bg*.png / adv_still*.png Unity bundles (Texture2D)
   bgm/<name>.ogg       bgm_adv*.acb (+.awb) via vgmstream -> Opus
   voice/<clip>.ogg     decoded voice WAVs (archive/voice/wav/**) -> Opus
+  voice/<cue>.ogg      vo_adv cue sheets (archive/voice/vo_adv/<bank>/<cue>.wav) -> Opus
   movie/<clip>.webm    decrypted adv_movie mkv: VP9 copied, audio -> Opus
 
 Existing outputs are skipped, so the script can be re-run.
@@ -91,6 +92,18 @@ def voices():
     print('voices', n)
 
 
+def cues():
+    """vo_adv_<bank> cue sheets (archive/voice/vo_adv/<bank>/<cue>.wav, D7): a line's voice `vo_adv_<bank>,<cue>`
+    plays voice/<cue>.ogg (cue names are unique across the 87 banks)"""
+    n = 0
+    for f in sorted(glob.glob(os.path.join(ROOT, 'archive', 'voice', 'vo_adv', '*', '*.wav'))):
+        out = os.path.join(OUT, 'voice', os.path.basename(f)[:-4] + '.ogg')
+        if todo(out):
+            subprocess.run([FFMPEG, '-v', 'error', '-y', '-i', f, '-c:a', 'libopus', '-b:a', '64k', out])
+            n += 1
+    print('cues', n)
+
+
 def movies():
     n = 0
     for f in sorted(glob.glob(os.path.join(ROOT, 'archive', 'movies', '*.mkv'))):
@@ -102,5 +115,5 @@ def movies():
 
 
 if __name__ == '__main__':
-    for step in (sys.argv[1:] or ['backgrounds', 'stills', 'bgm', 'se', 'voices', 'movies']):
+    for step in (sys.argv[1:] or ['backgrounds', 'stills', 'bgm', 'se', 'voices', 'cues', 'movies']):
         globals()[step]()
