@@ -318,19 +318,30 @@ export class Player extends EventTarget {
     const arrow = panel.find('root_page_arrow');
     arrow?.show(false);
 
-    const voices = line.voice.split('\n').filter(Boolean);
+    const voices = line.voice.split('\n').map(v => v.trim()).filter(Boolean);
+    // Only a story clip (advs_, UIController.IsFullVoice) is voiced: the card mouths it by the voice.
+    // A cue (`vo_adv_<bank>,<cue>`, ADVUtil.PlayVoiceFromScript) plays like any sound and the card
+    // mouths the text, as on an unvoiced line (PlayNormalVoice -> PlayLipMotion -> PlayForText; D7)
+    const voiced = voices.some(v => v.includes('advs_'));
     // A line's voice plays alongside its text and is cut when the line advances: the
     // recordings time voiced lines like any other (typing at 10 chars/s, auto wait from
     // the text length). Waiting for the voice at 7 chars/s is the separate full-voice
     // mode (ADVPlayer.PlayFullvoice), which no recorded scene uses.
     const fullVoice = false;
-    const voiceDone = voices.length ? st.playVoice(voices[0]) : Promise.resolve(0);
+    let voiceDone = Promise.resolve(0);
+    if (voiced) voiceDone = st.playVoice(voices[0]);
+    else if (voices.length) {                        // the cue's clip, without the stage's voice lip sync
+      st.voice?.pause();
+      const cue = voices[0].includes(',') ? voices[0].split(',')[1].trim() : voices[0];
+      st.voice = new Audio(`/voice/${cue}.ogg`);
+      st.voice.play().catch(() => {});
+    }
     // the shown character mouths unvoiced lines it speaks (LipMotion.PlayForText)
     if (!rebuilt) {
       // talk_chara: a 1 in entry i makes card i mouth the line (ADVUtil.PlayLipMotion)
       const talk = (line.talk_chara || '').split('\n');
-      if (!voices.length) st.cast.forEach((c, i) => { if (talk[i]?.trim() === '1') st.talkText(body.text.length, c.id); });
-    } else if (!voices.length && speaker && st.current && family(speaker) === family(st.current.id)) st.talkText(body.text.length);
+      if (!voiced) st.cast.forEach((c, i) => { if (talk[i]?.trim() === '1') st.talkText(body.text.length, c.id); });
+    } else if (!voiced && speaker && st.current && family(speaker) === family(st.current.id)) st.talkText(body.text.length);
 
     // typewriter: TextSpeed*10 chars/s (full voice: middle*7), scaled by the speed mode
     const T = this.B.text;

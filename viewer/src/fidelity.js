@@ -444,7 +444,7 @@ export async function fidelity({ app, stage, rec, status }) {
     const x = await lineOf(e.file, e.sid);
     // the talk window (LipMotion.PlayForText): the capture's lines list who talks in talk_chara
     let tw = null;
-    if (x && !(x.voice || '').trim()) {
+    if (x && !/advs_/.test(x.voice || '')) {           // a vo_adv cue still talks for the text (D7)
       const cast = (x.character || '').split('\n').map(c => c.trim()).filter(Boolean);
       const i = cast.findIndex(c => c.toLowerCase().includes(e.card));
       const chars = (x.msg_text || '').replace(/<br>/gi, '\n').replace(/<[^>]*>/g, '').length;

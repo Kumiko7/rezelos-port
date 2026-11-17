@@ -142,7 +142,7 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
     return (await sections.get(f)).get(sid);
   };
   const talkOf = (x, card, speed) => {
-    if (!x || (x.voice || '').trim()) return null;
+    if (!x || /advs_/.test(x.voice || '')) return null;     // only a story clip blocks it (a vo_adv cue: PlayForText, D7)
     const chars = (x.msg_text || '').replace(/<br>/gi, '\n').replace(/<[^>]*>/g, '').length;
     let talks;
     if (x._src && x._src.kind !== 'client') {
