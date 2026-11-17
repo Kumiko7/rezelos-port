@@ -4,6 +4,10 @@
   archive/detect/fog.json        (fog_episodes.py) -> reviewed fog episodes: _src.effect and the scene's bg_picture on
                                                       their lines, no fog where the label was wrong (after bg.json)
   archive/detect/cards.json      (viewer ?detect)  -> who is on screen, outfit, act motion
+  archive/detect/motions_d6.json (viewer ?detect&motions=traj, D6) -> the act motion as a trajectory, speed mode
+                                     handled: where it leads by D6_LEAD it replaces the card step's motion decision
+                                     (an act into the card's motion slot; no new act empties the slot, so the previous
+                                     motion carries on); _src.motion_d6 = [decision, lead]
   archive/detect/placement.json  (viewer ?detect)  -> viewer/public/live2d/placement.json
   archive/detect/points.json     (detect_points.py) -> _src.points, the bar's values per line
   archive/detect/bgm_music.json  (detect_bgm.py)    -> bg_music where a track starts, stopbgm where it stops
@@ -58,6 +62,10 @@ OUTFIT_TIE = 0.035                      # an outfit must beat its family's runne
                                         # outfits win by >= 0.039 (ferris_dress01 0.040, felt 0.039), look-alikes
                                         # sharing head and hair stay <= 0.033 (emilia_nemaki03 vs emilia01)
 MOTION_MARGIN = 0.02
+D6_LEAD = 0.015                         # motions_d6.json (D6, 2026-11-17): a trajectory decision is applied when it leads
+                                        # every hypothesis of another class by this. On the held-out cross-source half,
+                                        # the same lines' くりあ and straightbet sightings agree on 57 of 60 pairs where
+                                        # both lead by it; real-client truth: docs/notes/d6-motions.md
 # Outfits are decided per scene, not per line (2026-11-15). A character keeps one outfit through a scene, and the
 # detector separates some families' outfits cleanly (Subaru: butler scenes vote butler on nearly every line) but not
 # others (Emilia: emilia01 / 02 / nemaki03 votes scatter within one scene, and frames showed emilia01 where nemaki03
@@ -665,6 +673,8 @@ def main():
             scratch = True
     os.makedirs(scenario, exist_ok=True)
     bg, cards, points, music = load('bg.json'), load('cards.json'), load('points.json'), load('bgm_music.json')
+    d6 = {(r['video'], round(r['t'], 2)): r for v in (load('motions_d6.json') or {}).values() for r in v}
+    d6_stats = collections.Counter()
     wiki = (json.load(open(os.path.join(DETECT, 'choices_wiki.json'), encoding='utf-8')) if os.path.exists(os.path.join(DETECT, 'choices_wiki.json')) else {'entries': {}})['entries']
     wiki_by_section = collections.defaultdict(dict)
     for k, e in wiki.items():
@@ -824,6 +834,32 @@ def main():
                     motions[slot] = game_name
                     n_card += 1
                 x['motion'] = NL.join(motions)
+            # D6: the trajectory decision, where it is confident, replaces the one-frame motion decision above
+            e = d6.get((src.get('video'), round(src.get('t', -1), 2)))
+            src.pop('motion_d6', None)
+            if e and not e.get('skipped') and e['card'] == r['card']:
+                src['motion_d6'] = [e['best'], e['lead']]
+                if e['lead'] >= D6_LEAD:
+                    motions = ((x['motion'].split(NL) if x['motion'] else []) + [''] * len(cast))[:len(cast)]
+                    if e['best'] in ('carry', 'idle', 'loop'):
+                        src.pop('card_motion', None)
+                        if e['best'] == 'idle':
+                            src['card_idle'] = True
+                        else:
+                            src.pop('card_idle', None)
+                        new = ''
+                    else:
+                        src.pop('card_idle', None)
+                        src['card_motion'] = f"ac_{e['card']}_{e['best']}"
+                        new = motion_for(cid, f"AC_{e['card']}_{e['best']}") or f"AC_{e['card']}_{e['best']}"
+                    if motions[slot].strip() != new:
+                        src.setdefault('data_motion', x['motion'])
+                        motions[slot] = new
+                        d6_stats['changed'] += 1
+                    x['motion'] = NL.join(motions) if any(m.strip() for m in motions) else ''
+                    d6_stats['applied'] += 1
+                else:
+                    d6_stats['below lead'] += 1
         apply_shown_cards(lines, speaker_fam, tagged, shown_stats)
         apply_scene_outfits(lines, votes, groups, outfit_stats)
         strip_commands(lines)           # (before apply_bgm / apply_sfx, which rebuild stopbgm / stopse in the free slots)
@@ -847,6 +883,7 @@ def main():
     print('wiki overlay:', dict(wiki_stats))
     print('text overlay:', dict(text_stats))
     print('shown cards:', dict(sorted(shown_stats.items())))
+    print('D6 motions:', dict(sorted(d6_stats.items())))
     print('scene outfits:', dict(outfit_stats.most_common()))
     print('commands overlay:', dict(cmd_stats))
     if not scratch:

@@ -85,6 +85,14 @@ async function main() {
     } else if (mode === 'framing') {
       console.log(`framing fitted in ${minutes} min: archive/detect/framing.json`);
       status = 0;
+    } else if (/(?:^|&)motions=cache(?:&|$)/.test(what || '')) {
+      console.log(`motion cache in ${minutes} min: archive/detect/${out}${queries.length > 1 ? ' (shards)' : ''}`);
+      status = 0;
+    } else if (/(?:^|&)motions=traj(?:&|$)/.test(what || '')) {     // D6: its own sanity check
+      if (queries.length > 1) mergeShards(out, queries.length);
+      console.log(`motions in ${minutes} min: archive/detect/${out}`);
+      status = python('motion_traj.py')('check', path.join(ROOT, 'archive', 'detect', out));
+      if (status) console.log('sanity checks FAILED: do not apply these results');
     } else {
       if (queries.length > 1) mergeShards(out, queries.length);
       console.log(`detected in ${minutes} min: archive/detect/${out}`);
@@ -107,6 +115,14 @@ function shardQueries(extra, out) {
   }
   if (workers === 1 || mode === 'framing') return [`${mode}&${what || ''}`];
   const q = new URLSearchParams(what || '');
+  if (q.get('motions') === 'cache') {         // D6 motion cache: the set's entries dealt out in turn, one binary per page
+    return [...Array(workers)].map((_, k) => {
+      const sq = new URLSearchParams(q);
+      sq.set('shard', `${k}/${workers}`);
+      sq.set('out', out.replace(/\.bin$/, `.shard${k}.bin`));
+      return `detect&${sq.toString()}`;
+    });
+  }
   if (q.get('placement') !== 'keep' || q.get('redo')) throw new Error('detect --workers needs placement=keep (and no redo)');
   // the sections detect.js would run (index.json: rebuilt sections), split into shards of about equal line counts
   const index = JSON.parse(fs.readFileSync(path.join(VIEWER, 'public', 'data', 'index.json'), 'utf-8'));

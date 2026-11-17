@@ -9,6 +9,8 @@ Moments, per line of each recording's reference timeline (viewer/public/data/ref
   start + 1.0 s                        detection (detect.js AT, recording time), comparison of clips
   start + 0.5 / 1.5 / 2.0 s            comparison OFFSETS (straightbet: + 0.1 / 0.2 / 0.3 / 0.4 s, its x5 game time)
   max(start, end - 0.15 s)             comparison: the bubble at the end of the line, and the fallback moment
+  start + g / speed, g in MOTION_G     motion trajectories (D6, motion_traj.js: game seconds 0.3 .. 3.0; speed 5 for
+                                       straightbet, which played in speed mode)
 A time maps to the frame shown at it: index floor(t * fps + 1e-6) (frame_index; the browser shows the frame whose
 interval contains t). A moment that is not in the store is a miss: the viewer seeks the video for it, as before.
 
@@ -36,6 +38,7 @@ AT = 1.0
 OFFSETS = {'sb_': (0.1, 0.2, 0.3, 0.4)}         # compare.js OFFSETS 0.5..2 divided by the speed factor (SPEEDUP)
 OFFSETS_X1 = (0.5, 1.5, 2.0)
 END_LEAD = 0.15
+MOTION_G = (0.3, 0.55, 0.8, 1.1, 1.4, 1.8, 2.3, 3.0)   # motion_traj.js MOTION_G (game seconds into the line)
 QUALITY = 2                                     # ffmpeg mjpeg -q:v (2 = best usable)
 CHUNK = 400                                     # frames per ffmpeg call (see build)
 
@@ -53,6 +56,8 @@ def moments(video):
         out.add(t + AT)
         out.update(t + o for o in offs)
         out.add(max(t, end - END_LEAD))
+        speed = 5 if video.startswith('sb_') or video.endswith('_x5') else 1
+        out.update(t + g / speed for g in MOTION_G if t + g / speed <= end)
     return sorted(out)
 
 

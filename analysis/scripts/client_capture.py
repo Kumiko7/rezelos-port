@@ -9,7 +9,10 @@ client reports the section's end (AdventureFinish), the screen stops changing fo
 Output archive/client_caps/<name>/: part_NN.mp4 (1080x1920 frames, the 1080x1440 picture in the top rows; variable frame
 rate with real timestamps), meta.json (play config, per-part host start time, the server requests seen during capture).
 
-usage: client_capture.py <scenario.json> <name> [--route N] [--choices '{"12": 1}'] [--minutes M]
+--speed taps SPEED (x5.0) after AUTO, as straightbet played (D6, 2026-11-17); the button's colour before and after the
+tap goes to meta.json (speed_button), and the line intervals in lines.json show whether it took.
+
+usage: client_capture.py <scenario.json> <name> [--route N] [--choices '{"12": 1}'] [--minutes M] [--speed]
 """
 import argparse, json, os, subprocess, sys, time
 
@@ -26,6 +29,7 @@ LOG = os.path.join(CAPS, 'server_log.jsonl')
 CHUNK = 175                                          # seconds per screenrecord file (limit 180)
 OVERLAP = 30                                         # seconds the next chunk starts before this one ends (the loop can block ~15 s)
 TAP_NOTICE, TAP_START, TAP_AGREE, TAP_AUTO = (540, 1000), (540, 700), (740, 1250), (330, 1380)
+TAP_SPEED = (457, 1362)                              # SPEED x5.0, right of AUTO
 
 
 def adb(*args, **kw):
@@ -84,6 +88,13 @@ def auto_on():
     return r - g > 60
 
 
+def speed_colour():
+    """Mean BGR of the SPEED button's face (grey-white and translucent while off)."""
+    png = adb('exec-out', 'screencap', '-p').stdout
+    im = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_COLOR)
+    return None if im is None else [round(float(v), 1) for v in im[1330:1395, 425:490].reshape(-1, 3).mean(0)]
+
+
 def start_auto(prev):
     """Tap AUTO and check that the text box changes; tap again if it does not."""
     for _ in range(3):
@@ -103,6 +114,7 @@ def main():
     ap.add_argument('--choices', default='{}')
     ap.add_argument('--minutes', type=float, default=40)
     ap.add_argument('--align-only', action='store_true', help='only (re)align the parts of an existing capture')
+    ap.add_argument('--speed', action='store_true', help='speed mode (x5) on before AUTO')
     a = ap.parse_args()
     out = os.path.join(CAPS, a.name)
     if a.align_only:
@@ -139,6 +151,18 @@ def main():
     if not start_auto(settled):
         adb('shell', 'pkill', '-INT', 'screenrecord')
         sys.exit('AUTO did not take: the first line never advanced')
+    if a.speed:
+        # after AUTO: turning AUTO on resets speed mode (UIController.ResetAutoSpeedMode; the first try, SPEED before
+        # AUTO, played at x1). The button is pink while on (BGR ~186,143,250), grey-white while off (~224,223,222).
+        before = speed_colour()
+        tap(TAP_SPEED)
+        time.sleep(1.0)
+        after = speed_colour()
+        meta['speed_button'] = {'before': before, 'after': after}
+        print('speed button', meta['speed_button'], flush=True)
+        if not after or after[2] - after[1] < 60:
+            adb('shell', 'pkill', '-INT', 'screenrecord')
+            sys.exit('SPEED did not take')
     last, still, why, sections_seen = None, 0, 'time limit', 0
     last_box, box_still = None, 0
     deadline = time.time() + a.minutes * 60

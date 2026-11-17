@@ -15,6 +15,10 @@ uses (quake, profileset, other playfx, lensflare); they matter only if data gain
   flow     se, loop se + stopse, bgm change, stopbgm, wipes, setjunction, item cut-ins, movie, black bg
   extra    quake modes, profileset, lensflare, a few adv_ef_* prefabs
   cont     motion continuity: an act's aftermath on lines without motion, lip on/off, long idle lines, acts cut short
+  mlong    D6 (2026-11-17): the motions set with 48-character lines, so each act plays out within its line at x1 and in
+           speed mode (x5: about 1.2 s a line, like straightbet's tapped-through lines), and a line without a motion
+           after every third act (the act's loop carrying on); captured at x1 and x5 as known truth for motion detection
+  mlong5   the same lines as section 9908, for the x5 capture (client_capture.py --speed), so each capture has its section
 
 usage: make_calibration.py [set ...]      -> archive/calibration/cal_<set>.json
 """
@@ -24,7 +28,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 OUT = os.path.join(ROOT, 'archive', 'calibration')
 AB = os.path.join(ROOT, 'archive', 'files', 'AssetBundle', 'ab_list.txt')
 BG, BG2, BGM, BGM2 = 'adv_bg012a_street', 'adv_bg003a_castletown', 'bgm_adv_every01_cd2_04', 'bgm_adv_fuon01_cd2_03'
-SETS = ['cards', 'motions', 'text', 'flow', 'extra', 'cont']
+SETS = ['cards', 'motions', 'text', 'flow', 'extra', 'cont', 'mlong', 'mlong5']
 NAMES = {'subaru01': 'スバル', 'emilia01': 'エミリア', 'ram01': 'ラム', 'felt01': 'フェルト'}
 FILL = 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん'
 
@@ -105,6 +109,20 @@ def make(name, names):
         lines = [L(f'M{k:02d} subaru01 {m}', [S], [ac(S, m)], [1], 'スバル') for k, m in enumerate(sub, 1)]
         lines += [L(f'N{k:02d} emilia01 {m}', [E], [ac(E, m)], [1], 'エミリア') for k, m in enumerate(common, 1)
                   if f'ac_emilia01_{m}' in names]
+        return lines
+    if name in ('mlong', 'mlong5'):
+        sub = sorted(a[len('ac_subaru01_'):] for a in names
+                     if re.fullmatch(r'ac_subaru01_act_[a-z0-9_]+', a) and not a.endswith('_w'))
+        common = [m for m in ['act_egao', 'act_unazuku', 'act_hohoemu', 'act_bikkuri', 'act_nayamu', 'act_odoroku',
+                              'act_ikaru', 'act_tameiki', 'act_oioi', 'act_punpun', 'act_shinken', 'act_kangaeru']
+                  if f'ac_emilia01_{m}' in names]
+        lines = []
+        for tag, c, spk, acts in (('M', S, 'スバル', sub), ('N', E, 'エミリア', common)):
+            for k, m in enumerate(acts, 1):
+                lines.append(L(sized(f'{tag}{k:02d} {m}', 48, 3), [c], [ac(c, m)], [1], spk))
+                if k % 3 == 0:
+                    lines.append(L(sized(f'{tag}{k:02d}c carry', 48, 3), [c], [''], [1], spk))
+        lines.append(L('X 終わり'))
         return lines
     if name == 'text':
         lines = []

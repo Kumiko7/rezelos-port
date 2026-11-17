@@ -25,7 +25,7 @@ def main():
     meta = json.load(open(os.path.join(cap_dir, 'meta.json'), encoding='utf-8'))
     lines = json.load(open(os.path.join(cap_dir, 'lines.json'), encoding='utf-8'))
     path, found = lines['expected_path'][lines.get('skipped', 0):], lines['found']
-    if len(found) > len(path) or (len(found) < len(path) and not lines.get('stalled')):
+    if len(found) > len(path) or (len(found) < len(path) and not lines.get('stalled') and len(found) + lines.get('cut_end', 0) != len(path)):
         sys.exit(f'{len(found)} lines found for {len(path)} expected: fix the segmentation first (client_lines.py)')
     scen = meta['play']['scenario']
     data = json.load(open(os.path.join(ROOT, scen), encoding='utf-8'))

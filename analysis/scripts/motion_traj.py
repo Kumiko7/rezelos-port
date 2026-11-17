@@ -1,0 +1,393 @@
+"""Motions as trajectories, scored offline (D6, 2026-11-17).
+
+The viewer's motion cache (`run.mjs detect "motions=cache&set=<set>&placement=keep&out=<x>.bin"`, detect.js motionCache)
+holds, per sighting of a line, the correlation of the recording at 8 moments (game time = speed x recording time:
+straightbet played in speed mode, x5) with the on-screen card rendered along every act's controller chain (0..3.6 s in
+0.1 s steps) and every loop at each phase. Here the hypotheses are scored from that matrix:
+  act <a>   the act starts at the line (at game time 0 + offset), then the chain: blend, loop
+  carry     the previous line's motion continuing (its chain at the elapsed game time), when the card stays
+  idle      the idle loop (act_normal_w) at any phase
+and the moment offset, region and margin are chosen on one set and checked on another.
+
+Sets (viewer/public/data/mcache_<name>.json, one entry per sighting):
+  cal       real-client captures of calibration sections with known motions (cl_* recordings: cal_motions, cal_cont,
+            mlong at x1 and x5); truth = the served data
+  cross     runs of consecutive chapter-1 lines seen in both くりあ (x1) and straightbet (x5): both sightings; no truth,
+            agreement between the two sources
+usage:
+  motion_traj.py set cal                     -> viewer/public/data/mcache_cal.json
+  motion_traj.py set cross <part> <seed>     -> viewer/public/data/mcache_cross<part>.json (0 tune, 1 held out)
+  motion_traj.py score <cache.bin> [...]     -> the tuning report
+  motion_traj.py check <motions.json>        sanity of a production run (run.mjs detect "motions=traj..."): fails when
+                                             one act wins most lines, hypotheses score alike (renders broke), or lines
+                                             are missing their act hypotheses
+"""
+import collections, glob, json, os, random, struct, sys
+
+try:
+    import numpy as np                      # (score only; `check` runs under run.mjs's system python)
+except ImportError:
+    np = None
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+DATA = os.path.join(ROOT, 'viewer', 'public', 'data')
+DETECT = os.path.join(ROOT, 'archive', 'detect')
+CAL = os.path.join(ROOT, 'archive', 'calibration')
+NL = '\n'
+
+
+def speed_of(video):
+    return 5 if video.startswith('sb_') or video.endswith('_x5') else 1
+
+
+def reference(video):
+    return json.load(open(os.path.join(DATA, 'reference', video + '.json'), encoding='utf-8'))
+
+
+def state_of(card, motion):
+    m = (motion or '').strip().lower()
+    p = f'ac_{card.lower()}_'
+    return m[len(p):] if m.startswith(p) else None
+
+
+# ---------------------------------------------------------------- sets
+
+def set_cal():
+    """Calibration captures: every line with one card, truth = its served motion ('' = none: the previous carries on;
+    a card that has just come on shows its idle loop)."""
+    out = []
+    for ref_path in sorted(glob.glob(os.path.join(CAL, 'reference', 'cl_*.json'))):
+        video = os.path.basename(ref_path)[:-5]
+        cap = video[3:]
+        meta_p = os.path.join(ROOT, 'archive', 'client_caps', cap, 'meta.json')
+        if not os.path.exists(meta_p) or not os.path.exists(os.path.join(DATA, 'reference', video + '.json')):
+            continue
+        scen = json.load(open(os.path.join(ROOT, json.load(open(meta_p, encoding='utf-8'))['play']['scenario']), encoding='utf-8'))
+        if not any(x['motion'] for x in scen):
+            continue
+        by_id = {x['scenario_id']: x for x in scen}
+        prev_cast = []
+        for ln in json.load(open(ref_path, encoding='utf-8'))['lines']:
+            x = by_id[ln['scenario_id']]
+            cast = [c.strip() for c in x['character'].split(NL) if c.strip()]
+            motions = (x['motion'].split(NL) + [''] * len(cast))[:len(cast)]
+            # mlong_x5: SPEED came on during line 2 (M02), so x5 truth starts at line 3
+            if len(cast) == 1 and not (cap == 'mlong_x5' and x['scenario_id'] <= 2):
+                c = cast[0]
+                truth = state_of(c, motions[0]) or ('carry' if c in prev_cast else 'idle')
+                out.append({'key': f"{video}|{ln['t']}", 'video': video, 't': ln['t'], 'end': ln['end'], 'card': c,
+                            'bg': x['bg_picture'], 'file': cap, 'sid': x['scenario_id'],
+                            'truth': truth, 'set': cap})
+            prev_cast = cast
+    return out
+
+
+def section_lines():
+    for f in sorted(glob.glob(os.path.join(DATA, 'scenario', 'ch001_*.json'))):
+        yield os.path.basename(f), json.load(open(f, encoding='utf-8'))
+
+
+def set_cross(n_runs, seed, run_len=4):
+    """Runs of run_len consecutive lines (in scenario order and in both recordings' timelines), each with a confident
+    card and seen in a くりあ and a straightbet recording: both sightings. (Only 27% of consecutive lines keep their
+    card, so runs may change cards; carry is scored where the card stays.)"""
+    refs = {}
+
+    def timeline(video):
+        if video not in refs:
+            r = reference(video)['lines']
+            refs[video] = ({round(l['t'], 2): i for i, l in enumerate(r)}, r)
+        return refs[video]
+
+    runs = []
+    for fname, lines in section_lines():
+        cur = []
+        for x in lines:
+            s = x.get('_src') or {}
+            cp = s.get('copies') or []
+            krs = [c for c in cp if not c['video'].startswith('sb_')]
+            sbs = [c for c in cp if c['video'].startswith('sb_')]
+            # follow the recordings the run is in (a line has up to 4 sightings)
+            kr = next((c for c in krs if cur and c['video'] == cur[-1]['kr']['video']), krs[0] if krs else None)
+            sb = next((c for c in sbs if cur and c['video'] == cur[-1]['sb']['video']), sbs[0] if sbs else None)
+            ok = bool(s.get('card') and kr and sb and x['scenario_type'] != 4 and not x.get('video'))
+            if ok and cur:
+                p = cur[-1]
+                for a, b in ((p['kr'], kr), (p['sb'], sb)):     # the next line of the same recording
+                    idx, r = timeline(a['video'])
+                    i = idx.get(round(a['t'], 2))
+                    j = idx.get(round(b['t'], 2))      # (straightbet's timelines hold extra entries between lines)
+                    if b['video'] != a['video'] or i is None or j is None or not 0 < j - i <= 3 or b['t'] - a['t'] > 30:
+                        ok = False
+            if not ok:
+                if len(cur) >= run_len:
+                    runs.append((fname, cur))
+                cur = []
+                if s.get('card') and kr and sb:
+                    cur = [{'x': x, 'kr': kr, 'sb': sb, 'card': s['card']}]
+                continue
+            cur.append({'x': x, 'kr': kr, 'sb': sb, 'card': s['card']})
+        if len(cur) >= run_len:
+            runs.append((fname, cur))
+    rnd = random.Random(seed)
+    pick = []
+    for fname, r in runs:                                 # one window per run, at random
+        k = rnd.randrange(len(r) - run_len + 1)
+        pick.append((fname, r[k:k + run_len]))
+    rnd.shuffle(pick)
+    pick = pick[n_runs::2]                                # n_runs = part: 0 tune, 1 held out (disjoint halves)
+    out = []
+    for run_id, (fname, r) in enumerate(pick):
+        for side in ('kr', 'sb'):
+            for i, ln in enumerate(r):
+                c = ln[side]
+                idx, tl = timeline(c['video'])
+                end = tl[idx[round(c['t'], 2)]].get('end')
+                out.append({'key': f"{c['video']}|{c['t']}", 'video': c['video'], 't': c['t'], 'end': end, 'card': ln['card'],
+                            'bg': ln['x']['bg_picture'], 'file': fname, 'sid': ln['x']['scenario_id'], 'run': f'{run_id}{side}',
+                            'pos': i, 'side': side})
+    return out, len(runs)
+
+
+# ---------------------------------------------------------------- cache
+
+def load(paths):
+    entries = []
+    for p in paths:
+        for q in sorted(glob.glob(p)) or [p]:
+            b = open(q, 'rb').read()
+            n = struct.unpack('<I', b[:4])[0]
+            h = json.loads(b[4:4 + n].decode('utf-8'))
+            data = np.frombuffer(b[4 + n:], dtype='<i2')
+            for e in h['entries']:
+                if e.get('skipped'):
+                    continue
+                K = len(e['moments'])
+                e['rows'] = {r['label'] + ('' if r['kind'] == 'act' else '@loop'): {
+                    **r, 'S': data[r['offset']:r['offset'] + r['n'] * 2 * K].reshape(r['n'], 2, K).astype(np.float32) / 10000}
+                    for r in e['rows']}
+                e['g'] = np.array([m['g'] for m in e['moments']])
+                entries.append(e)
+            step = h['step']
+    return entries, step
+
+
+class Scorer:
+    def __init__(self, step=0.1, region=0, offset=0.0, kmax=8, gmax=9.0, free_loops=True):
+        self.step, self.region, self.offset, self.kmax, self.gmax = step, region, offset, kmax, gmax
+        self.free_loops = free_loops
+
+    def off(self, e):
+        return self.offset.get(speed_of(e['video']), 0.0) if isinstance(self.offset, dict) else self.offset
+
+    def S(self, r):
+        return r['S'].mean(axis=1) if self.region == 2 else r['S'][:, self.region, :]
+
+    def moments(self, e):
+        g = e['g'][:self.kmax] + self.off(e)
+        keep = g <= self.gmax
+        return np.flatnonzero(keep), g[keep]
+
+    def loop_row(self, e, state):
+        return e['rows'].get(state + '@loop')
+
+    def chain_score(self, e, act, ks, g):
+        """Mean score of act's chain at game times g (moments ks); beyond the act row, its terminal loop."""
+        r = e['rows'][act]
+        S = self.S(r)
+        n = r['n']
+        out = np.empty(len(ks))
+        last = r['segs'][-1]
+        loop = self.loop_row(e, last[0])
+        for i, (k, gg) in enumerate(zip(ks, g)):
+            j = int(round(gg / self.step))
+            if j < n:
+                out[i] = S[max(j, 0), k]
+            elif loop is not None:
+                ph = int(round((gg - last[1]) / self.step)) % loop['n']
+                out[i] = self.S(loop)[ph, k]
+            else:
+                out[i] = S[n - 1, k]
+        return out.mean()
+
+    def loop_score(self, e, state, ks, g):
+        r = self.loop_row(e, state)
+        if r is None:
+            return None, None
+        S = self.S(r)
+        n = r['n']
+        best = (-2, 0)
+        for ph in range(n):
+            idx = (np.round(g / self.step).astype(int) + ph) % n
+            s = S[idx, ks].mean()
+            if s > best[0]:
+                best = (s, ph)
+        return best
+
+    def hypotheses(self, e, prev=None):
+        """{label: score}; prev = (act, elapsed game s at this line's start) of the previous line's motion, same card."""
+        ks, g = self.moments(e)
+        if not len(ks):
+            return {}
+        h = {}
+        for label, r in e['rows'].items():
+            if r['kind'] == 'act':
+                h[label] = self.chain_score(e, label, ks, g)
+        s, _ = self.loop_score(e, 'act_normal_w', ks, g)
+        if s is not None:
+            h['idle'] = s
+        if prev and prev[0] == 'new':
+            pass                                         # only 'idle' for no new act
+        elif prev and prev[0] in e['rows']:
+            h['carry'] = self.chain_score(e, prev[0], ks, g + prev[1])
+        elif prev and prev[0] == 'idle':
+            h['carry'] = h.get('idle', -2)
+        elif prev is None and self.free_loops:
+            # the previous line is unknown (the first of a run): any act's loop at any phase
+            best = max((self.loop_score(e, r['label'], ks, g)[0] for r in e['rows'].values() if r['kind'] == 'loop'),
+                       default=None)
+            if best is not None:
+                h['loop'] = best
+        return h
+
+
+def decide(h, margin=0.0):
+    """Best hypothesis, and its lead over the best one of another class (carry and idle are one class: no new act)."""
+    if not h:
+        return None, 0
+    order = sorted(h.items(), key=lambda kv: -kv[1])
+    best = order[0][0]
+    other = next((v for k, v in order[1:] if cls(k) != cls(best)), -2)    # (cls: module level)
+    return best, order[0][1] - other
+
+
+def run_sequence(sc, seq, margin):
+    """Decide a recording's consecutive sightings in order, carrying the previous decision (as detection does)."""
+    out = []
+    prev = None                                          # (act or 'idle', start time in game s on the recording clock)
+    for e in seq:
+        sp = speed_of(e['video'])
+        pv = None                                        # unknown: the first of a run, or after an undecided line
+        if prev and prev[2] == e['card']:
+            pv = (prev[0], (e['t'] - prev[1]) * sp)
+        elif prev or (out and out[-1][0]['card'] != e['card']):
+            pv = ('new', 0)                              # the card has just come on: its idle loop (Stage.setCharacter)
+        h = sc.hypotheses(e, pv)
+        best, lead = decide(h)
+        out.append((e, best, lead, h))
+        if best in ('carry', 'loop'):
+            if best == 'loop':
+                prev = None                              # some loop, phase unknown
+        elif best == 'idle':
+            prev = ('idle', e['t'], e['card'])
+        elif best:
+            prev = (best, e['t'], e['card'])
+        if best is None:
+            prev = None
+    return out
+
+
+def cls(label):
+    return 'none' if label in ('carry', 'idle', 'loop') else label
+
+
+def sequences(entries):
+    """Consecutive sightings of one recording (cal sets: whole captures; cross: runs), in time order."""
+    by = collections.defaultdict(list)
+    for e in entries:
+        by[e.get('run') or e['video']].append(e)
+    for v in by.values():
+        v.sort(key=lambda e: e['t'])
+    return by
+
+
+def report(entries, sc, margin=0.03, show=False):
+    seqs = sequences(entries)
+    res = {}
+    for k, seq in seqs.items():
+        for e, best, lead, h in run_sequence(sc, seq, margin):
+            res[e['key']] = (e, best, lead, h)
+    out = {}
+    # truth (calibration captures)
+    for name in sorted({e.get('set') for e in entries if e.get('truth')}):
+        rows = [r for r in res.values() if r[0].get('set') == name]
+        ok = sum(cls(r[1]) == cls(r[0]['truth']) for r in rows)
+        conf = [r for r in rows if r[2] >= margin]
+        okc = sum(cls(r[1]) == cls(r[0]['truth']) for r in conf)
+        out[name] = (ok, len(rows), okc, len(conf))
+        if show:
+            for r in rows:
+                if cls(r[1]) != cls(r[0]['truth']):
+                    print(f"   {name} {r[0]['sid']:>3} truth {r[0]['truth']:<22} got {r[1]:<22} lead {r[2]:.3f}")
+    # cross-source agreement: the same line's kr and sb sightings
+    pairs = collections.defaultdict(dict)
+    for e, best, lead, h in res.values():
+        if e.get('side'):
+            pairs[(e['file'], e['sid'])][e['side']] = (best, lead, e)
+    agree = n = agree_c = n_c = 0
+    for p in pairs.values():
+        if len(p) < 2:
+            continue
+        n += 1
+        same = cls(p['kr'][0]) == cls(p['sb'][0])
+        agree += same
+        if p['kr'][1] >= margin and p['sb'][1] >= margin:
+            n_c += 1
+            agree_c += same
+    if n:
+        out['cross'] = (agree, n, agree_c, n_c)
+    return out, res
+
+
+def check(path):
+    """Count what the production run decided before trusting it (CLAUDE.md: a histogram for every detector)."""
+    d = json.load(open(path, encoding='utf-8'))
+    skipped = sum(1 for v in d.values() for r in v if r.get('skipped'))
+    rows = [r for v in d.values() for r in v if not r.get('skipped')]
+    print('skipped (no motions load):', skipped)
+    best = collections.Counter('none:' + r['best'] if r['best'] in ('carry', 'idle', 'loop') else 'act' for r in rows)
+    acts = collections.Counter(r['best'] for r in rows if r['best'] not in ('carry', 'idle', 'loop'))
+    alike = sum(1 for r in rows if len(r['hyps']) > 4 and len({v for v in r['hyps'].values()}) <= 2)
+    few = sum(1 for r in rows if len([k for k in r['hyps'] if k not in ('carry', 'idle', 'loop')]) < 3)
+    leads = sorted(r['lead'] for r in rows)
+    q = lambda f: leads[int(f * (len(leads) - 1))] if leads else 0
+    top, top_n = acts.most_common(1)[0] if acts else ('-', 0)
+    n_act = sum(acts.values())
+    print(f'{len(rows)} lines; decisions {dict(best)}; top act {top} {top_n}/{n_act}; hypotheses alike {alike}; '
+          f'under 3 acts {few}; lead quartiles {q(0.25):.4f} {q(0.5):.4f} {q(0.75):.4f}')
+    print('acts', acts.most_common(12))
+    ok = rows and not alike and few <= 0.02 * len(rows) and (not n_act or top_n / n_act < 0.4)
+    print('check', 'passed' if ok else 'FAILED')
+    return 0 if ok else 1
+
+
+def main():
+    cmd = sys.argv[1]
+    if cmd == 'check':
+        sys.exit(check(sys.argv[2]))
+    if cmd == 'set':
+        kind = sys.argv[2]
+        if kind == 'cal':
+            out = set_cal()
+            name = 'mcache_cal.json'
+            print(collections.Counter(e['set'] for e in out))
+        else:
+            n_runs, seed = int(sys.argv[3]), int(sys.argv[4])
+            out, total = set_cross(n_runs, seed)
+            name = f'mcache_cross{n_runs}.json'
+            print(f'{total} runs available; {len(out)} sightings')
+        json.dump(out, open(os.path.join(DATA, name), 'w', encoding='utf-8'), ensure_ascii=False)
+        print('wrote', name)
+    elif cmd == 'score':
+        entries, step = load(sys.argv[2:])
+        print(len(entries), 'sightings')
+        for region in (0, 1):
+            for off in (-0.3, -0.2, -0.1, 0.0, 0.1, 0.2):
+                sc = Scorer(step, region, off)
+                out, _ = report(entries, sc)
+                print(f"region {'face card'.split()[region]:<4} offset {off:+.1f}  " +
+                      '  '.join(f'{k} {a}/{b} ({c}/{d})' for k, (a, b, c, d) in out.items()))
+
+
+if __name__ == '__main__':
+    main()

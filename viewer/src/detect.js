@@ -14,6 +14,8 @@ import * as PIXI from 'pixi.js';
 import { Stage, W, H, family, KR_FRAME } from './stage.js';
 import { loadMotion, nextState } from './live2d_motion.js';
 import { storedFrame, frameStats } from './frames.js';
+import { speedOf, STEP, ACT_SPAN, chain, poseAt, moments } from './motion_traj.js';
+import { motionTraj } from './motion_run.js';
 
 export const PANEL = { x: 552, w: 814, h: 1080 };
 export const SW = 204, SH = 272;                       // compare size: the panel at 1/4
@@ -166,6 +168,8 @@ export async function run(app, status) {
 
   const rec = new Recording();
   window.__detect = { render, rec, stage, vec, CARD_REGION, SW, SH };     // for checking renders from the console
+  if (new URLSearchParams(location.search).get('motions') === 'cache') return motionCache({ app, stage, rt, rec, models, status, runT0 });
+  if (new URLSearchParams(location.search).get('motions') === 'traj') return motionTraj({ app, stage, rt, rec, models, status, runT0 });
   const index = await (await fetch('/data/index.json')).json();
   // (calibration sections, cal_*, are real-client captures with their own known data: not detected unless named in files=)
   const files = index.flatMap(ch => ch.sections).filter(s => s.rebuilt && (!s.file.startsWith('cal_') || new URLSearchParams(location.search).get('files')?.split(',').includes(s.file))).map(s => s.file);
@@ -392,4 +396,82 @@ export async function run(app, status) {
   }
   status('detection done: archive/detect/cards.json');
   return out;
+}
+
+// D6 (2026-11-17): the motion score cache. For each sighting in /data/<set> ([{key, video, t, end, card, bg}], written by
+// motion_traj.py), the card is rendered along every act's controller chain (act, blend, loop) at game times 0..ACT_SPAN
+// in STEP steps, and every loop the acts end in (the idle loop included) at each phase in STEP steps; each render is
+// correlated with the recording at the sighting's moments (motion_traj.js moments: game time = speed x recording time),
+// on the face and the card region. Scored offline (motion_traj.py), so the moment offset, the region, the hypotheses
+// and the margins are tuned in seconds without rendering again ("decode once, score many").
+// Output archive/detect/<out>: uint32 header length, header JSON, then int16 scores x 10000, per entry and row
+// [grid point][region face, card][moment].
+async function motionCache({ app, stage, rt, rec, models, status, runT0 }) {
+  const params = new URLSearchParams(location.search);
+  const [k0, kn] = (params.get('shard') || '0/1').split('/').map(Number);      // run.mjs --workers: every kn-th entry
+  const set = (await (await fetch(`/data/${params.get('set')}`)).json()).filter((_, i) => i % kn === k0);
+  const header = { step: STEP, act_span: ACT_SPAN, regions: ['face', 'card'], entries: [] };
+  const parts = [];
+  let offset = 0, renders = 0;
+  for (const [n, e] of set.entries()) {
+    status(`motion cache ${n + 1}/${set.length}`);
+    const id = e.card;
+    if (!id || !models[id]) { header.entries.push({ ...e, skipped: 'no model' }); continue; }
+    const ms = moments(e.t, e.end, speedOf(e.video));
+    if (!ms.length) { header.entries.push({ ...e, skipped: 'no moments' }); continue; }
+    const targets = [];
+    for (const m of ms) {
+      const f = await rec.frame(e.video, m.r);
+      targets.push([vec(f, FACE_REGION), vec(f, CARD_REGION)]);
+    }
+    if (e.bg) await stage.setBackground(e.bg);
+    await stage.reloadCharacter(id);             // a fresh instance per sighting (Stage.reloadCharacter)
+    stage.place();
+    const a = stage.animator;
+    a.timeScale = 0; a.instant = true; a.seq++; a.talk = null; a.blink.phase = -1; a.blink.wait = 1e9;
+    const acts = models[id].filter(m => m.includes('_act_') && !m.endsWith('_w')).map(m => m.replace(new RegExp(`^ac_${id}_`), ''));
+    const rows = [];
+    const loops = new Set(['act_normal_w']);
+    for (const st of acts) {
+      const segs = await chain(id, st);
+      if (!segs) continue;
+      const last = segs[segs.length - 1];
+      if (last.end === Infinity && last.m.loop !== false) loops.add(last.state);
+      rows.push({ label: st, kind: 'act', segs: segs.map(s => [s.state, +s.start.toFixed(4), s.end === Infinity ? null : +s.end.toFixed(4)]), n: Math.round(ACT_SPAN / STEP) + 1, chain: segs });
+    }
+    for (const st of loops) {
+      const segs = await chain(id, st);
+      if (!segs || segs.length !== 1) continue;
+      rows.push({ label: st, kind: 'loop', dur: +segs[0].m.duration.toFixed(4), n: Math.max(1, Math.round(segs[0].m.duration / STEP)), chain: segs });
+    }
+    const K = ms.length;
+    const seen = new Set();
+    for (const r of rows) {
+      const buf = new Int16Array(r.n * 2 * K);
+      for (let j = 0; j < r.n; j++) {
+        poseAt(a, r.chain, j * STEP);
+        stage.current.model.update(1);
+        app.renderer.render(stage.root, { renderTexture: rt });
+        const px = app.renderer.extract.pixels(rt);
+        renders++;
+        const fv = vec(px, FACE_REGION), cv = vec(px, CARD_REGION);
+        if (j === 5) seen.add(fv[1000].toFixed(5) + fv[5000].toFixed(5));
+        for (let k = 0; k < K; k++) {
+          buf[(j * 2) * K + k] = Math.round(dot(targets[k][0], fv) * 10000);
+          buf[(j * 2 + 1) * K + k] = Math.round(dot(targets[k][1], cv) * 10000);
+        }
+      }
+      r.offset = offset; offset += buf.length; parts.push(buf);
+      delete r.chain;
+    }
+    // canary: different acts must render differently
+    header.entries.push({ ...e, moments: ms, rows, suspect: rows.length > 4 && seen.size <= 2 });
+  }
+  header.renders = renders;
+  header.run_ms = Math.round(performance.now() - runT0);
+  const head = new TextEncoder().encode(JSON.stringify(header));
+  const len = new Uint32Array([head.length]);
+  await fetch(`/__save?name=${params.get('out') || 'motion_cache.bin'}`, { method: 'POST', body: new Blob([len, head, ...parts]) });
+  status(`motion cache done: ${renders} renders`);
+  return {};
 }

@@ -10,7 +10,7 @@ inside an unchanged bubble (two lines of one speaker): the old text is a small p
 The expected sequence of lines comes from the served scenario with the server's branch rules (rz_local_server.play),
 so the count can be checked.
 
-usage: client_lines.py <capture name>      -> archive/client_caps/<name>/lines.json
+usage: client_lines.py <capture name> [--skip N]      -> archive/client_caps/<name>/lines.json
 """
 import json, os, sys
 
@@ -182,16 +182,38 @@ def continuations(lines, ts, counts):
     return out
 
 
+def segment_speed(ts, counts, bare=5000, bubble=2500, merge=0.2):
+    """Speed mode (D6, 2026-11-17, mlong_x5): lines come every 0.467 s, and each one's bubble is up only ~0.1 s of it.
+    Without the bubble the text region's median is dark, so ink() counts the bright background (~6,800 pixels on
+    adv_bg012a_street); with it, the glyphs (~1,500). A line starts where the count falls under `bubble` after frames
+    over `bare`; a second fall within `merge` s is the bubble flickering, not a line. (Thresholds are for this
+    background: check the histogram on another one.)"""
+    falls = [i for i in range(3, len(counts)) if counts[i] < bubble and counts[i - 3:i].max() > bare and counts[i - 1] >= bubble]
+    starts = []
+    for i in falls:
+        if not starts or ts[i] - ts[starts[-1]] >= merge:
+            starts.append(i)
+    return [{'start': float(ts[a]), 'first_ink': float(ts[a]), 'end': float(ts[b - 1]) if b else float(ts[-1]),
+             'ink': int(counts[a:b].max() if b else counts[a:].max())}
+            for a, b in zip(starts, starts[1:] + [None])]
+
+
 def main():
     name = sys.argv[1]
     cap_dir = os.path.join(CAPS, name)
     meta = client_frames.load_meta(cap_dir)
     path = expected_path(meta['play'])
+    # speed mode (client_capture.py --speed): the box animations and the auto wait run on game time, five times faster
+    # (D6, 2026-11-17: x5 lines last ~0.7 s, under MIN_LINE, and were all carried into the next one)
+    global MIN_LINE, MERGE
+    speed = 5 if meta.get('speed_button') else 1
+    MIN_LINE, MERGE = MIN_LINE / speed, MERGE / speed
     masks = []
     ts, counts, removed = box_signal(cap_dir, meta, masks)
     # reflow joins first: a reflow's tail can be shorter than MIN_LINE and belongs to the line before, not the next
     # (lib_b04: 'adv_ef_on_fire_parmanent01 cardout' wrapped 0.8 s before its line ended)
-    found = carry_short(continuations(segment(ts, counts, removed), ts, counts))
+    found = (segment_speed(ts, counts) if speed > 1 else
+             carry_short(continuations(segment(ts, counts, removed), ts, counts)))
     # what starts after the section's end (AdventureFinish, logged in whole seconds) is the empty scene left behind
     end = finished_at(meta) - 3
     after = [f for f in found if f['start'] > end - 1]
@@ -211,14 +233,21 @@ def main():
               len(found) - stall - 1, 'later piece(s) dropped')
         found = found[:stall]
     def cost(off):
-        return sum(min(2.0, abs(f['end'] - f['start'] - (0.1 * texts[off + k] + 1.5)))
+        return sum(min(2.0, abs(f['end'] - f['start'] - (0.1 * texts[off + k] + 1.5) / speed))
                    for k, f in enumerate(found) if not f.get('partial') and off + k < len(texts))
     offsets = range(0, max(0, len(path) - len(found)) + 1)
-    skipped = min(offsets, key=cost)
+    # speed mode: the auto wait is not (0.1 s x characters + 1.5) / 5 (mlong_x5: 0.467 s for every 48-character line), so
+    # the path is aligned from the section's end, where the capture stops
+    skipped = min(offsets, key=cost) if speed == 1 else offsets[-1]
+    if '--skip' in sys.argv:
+        # set by hand from evidence on the frames (mlong_x5: the card switch to Emilia, the one longer interval, falls
+        # before found line 37 = path line 38, so 1 line was before the capture and its last 3 lines were cut)
+        skipped = int(sys.argv[sys.argv.index('--skip') + 1])
     if len(offsets) > 1:
         print('alignment: offset', skipped, 'of', list(offsets), 'costs', [round(cost(o), 1) for o in offsets])
     y0, y1, x0, x1 = TEXT
-    first_ink(found, ts, masks, ((y1 - y0) // SCALE, (x1 - x0) // SCALE))
+    if speed == 1:
+        first_ink(found, ts, masks, ((y1 - y0) // SCALE, (x1 - x0) // SCALE))
     late = [round(f['first_ink'] - f['start'], 2) for f in found if 'first_ink' in f]
     print('first ink found for', len(late), 'of', len(found), 'lines; first ink - start, histogram',
           np.histogram(late, bins=[-5, -0.2, -0.05, 0.05, 0.2, 0.5, 1, 5])[0].tolist() if late else [])
@@ -228,8 +257,9 @@ def main():
     print('ink removed per frame, histogram', list(zip(hist[1][:-1].tolist(), hist[0].tolist())))
     print('lines expected', len(path), 'found', len(found), f'(+{skipped} before the capture)' if skipped else '')
     np.savez_compressed(os.path.join(cap_dir, 'ink.npz'), ts=ts, counts=counts, removed=removed)
-    json.dump({'expected_path': path, 'skipped': skipped, 'stalled': stall is not None, 'found': found, 'params': {'text': TEXT, 'scale': SCALE, 'lag': LAG,
-                                                                 'removed': REMOVED, 'merge': MERGE}},
+    cut_end = max(0, len(path) - skipped - len(found)) if '--skip' in sys.argv else 0   # lines after the capture's stop
+    json.dump({'expected_path': path, 'skipped': skipped, 'stalled': stall is not None, 'cut_end': cut_end, 'found': found, 'params': {'text': TEXT, 'scale': SCALE, 'lag': LAG,
+                                                                 'removed': REMOVED, 'merge': MERGE, 'min_line': MIN_LINE, 'speed': speed}},
               open(os.path.join(cap_dir, 'lines.json'), 'w', encoding='utf-8'), indent=1)
 
 
