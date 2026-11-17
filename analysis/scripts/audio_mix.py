@@ -74,7 +74,14 @@ def load_data():
     if os.path.exists(p):
         for v in json.load(open(p, encoding='utf-8'))['placed']:
             pending['voice'][(v['sec'], v['sid'])] = v['clip']
-    _DATA = {'secs': secs, 'seen': dict(seen), 'movies': movies, 'voice_hits': hits, 'pending': pending}
+    cards = collections.defaultdict(list)          # scene and CLEAR card times per recording
+    for f in ('scene_cards.json', 'scene_cards_sb.json'):
+        p = os.path.join(ARCHIVE, f)
+        if os.path.exists(p):
+            for v, cs in json.load(open(p, encoding='utf-8')).items():
+                cards[v] += sorted(c['start'] for c in cs)
+    _DATA = {'secs': secs, 'seen': dict(seen), 'movies': movies, 'voice_hits': hits, 'pending': pending,
+             'cards': dict(cards)}
     return _DATA
 
 
@@ -169,6 +176,16 @@ def timeline(video):
     for e in loops:
         if events[e]['end'] is None:
             events[e]['end'] = spans[-1]['t1']
+    # a looping effect does not outlive its scene: in every recording the loops the data never stops
+    # fall silent before the next scene card (くりあ 03/04/05/07, straightbet; D7 note). Whether the
+    # original data had a stopse there or the client stops loops on leaving the scene is open
+    cs = D['cards'].get(video, [])
+    for e in events:
+        if e['kind'] == 'se' and e['loop']:
+            nc = next((c for c in cs if c > e['t']), None)
+            if nc is not None and (e['end'] is None or e['end'] > nc):
+                e['end'] = nc
+                e['why_end'] = 'scene card'
     for m in D['movies'].get(video, []):
         events.append({'kind': 'movie', 'name': m['clip'], 't': m['start'], 'end': None, 'loop': False, 'span': None,
                        'match_end': m['end']})
@@ -254,7 +271,10 @@ JUMP_CORR, JUMP_GAIN = 0.5, 0.15   # a chunk re-anchors when its free fit reache
 GAIN_RANGE = (0.01, 3.0)   # music gain per chunk, relative to the recording's shared music gain
 MUSIC_GOOD = 0.6       # music alignment corr above which a track informs the shared music gain
 SE_GOOD = 0.5          # effect alignment corr above which an effect event informs the effect gain
-SE_GAIN = {'kuria': 1.0, 'sb': 1.0}   # fallback effect gains (measured below; see the D7 note)
+SE_GAIN = {'kuria': 0.12, 'sb': 0.074}   # effect gain where a recording has too few well-aligned effects: the median
+                        # of the gains fitted where it could be (くりあ 03/04/07: 0.021, 0.117, 0.84; straightbet,
+                        # 13 recordings: 0.002-0.21, median 0.074). A 1.0 fallback played effects 10-30x too loud
+SE_RANGE = (0.25, 4.0)  # a fitted effect gain is bounded to this range around SE_GAIN
 PRE = 5.0               # s: a track may have started this long before the line the data puts it on
 WIN = 40.0              # s: recording window the track position is fitted on
 
@@ -465,6 +485,9 @@ class Mix:
             Ld, Xd = L[dom], X[dom]
             v = Ld > Ld.max(1, keepdims=True) * 1e-3
             self.gain[c] = float(np.exp(np.median(np.log(Xd[v] + 1e-12) - np.log(Ld[v] + 1e-12)))) if v.any() else 0.0
+            if c == 'se':
+                ref = SE_GAIN['sb' if self.video.startswith('sb_') else 'kuria']
+                self.gain[c] = min(max(self.gain[c], ref * SE_RANGE[0]), ref * SE_RANGE[1])
         # one music gain per recording: every correctly placed track gets the same gain (one BGM volume;
         # 02: 0.075-0.089 over six tracks), so a per-track gain would only absorb a wrong or silent track.
         # The shared gain is the median over tracks whose instances aligned well
