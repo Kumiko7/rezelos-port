@@ -271,6 +271,19 @@ The viewer replays rebuilt sections with the game's own UI, models and effects. 
       alike the acts render and how our renderer differs from the client, not recording noise.
     - **Framing per recording** (from the calibration): くりあ 06–08 sit 7 px higher than 01–05; about half the
       straightbet videos sit 8–12 px higher with 1–2% smaller zoom.
+- **Empty screens against the recordings** (`viewer/src/bg_check.js`, `run.mjs detect "bgcheck=1&placement=keep"`,
+  2026-11-17). On lines read as a settled empty screen, the recording 1 s in is correlated with the background rendered
+  alone, on the card region; 155 lines, 80 per source:
+  - **くりあ:** median 0.933 as card detection renders it, 0.980 with both images blurred (5×5).
+  - **Straightbet:** 0.614 in the くりあ framing that card detection uses for every line, 0.915 in its client's framing
+    (background zoom 1/0.9), 0.977 blurred. So card detection has scored straightbet's ~3,800 lines against a background
+    11% too small.
+  - **Blurred, all non-fog lines:** quantiles 0.91 / 0.95 / 0.977 / 0.992 / 0.996 (10 / 25 / 50 / 75 / 90%).
+  - **The worst:** dark interiors (`adv_bg031b_stealshop` 0.956 median, 40 lines), the dark forest, and two anime stills
+    (0.66, 0.88).
+  - **Black fog lines:** 0.17–0.34; the fog's simulation is far from the client's.
+  - **The per-recording motion calibration** (fitted on characters) lowers the empty-screen match (くりあ 0.933 to
+    0.897). So its offsets are card placement, not background framing.
 - **Screen effects:** the near-black lines while Subaru is dying are the previous background under `adv_ef_black_fog`, a Unity particle effect (black puffs on a ring). Its Animator states (light / heavy / stop) set particle parameters, decoded through Unity's CRC32 property hashes. Telling fog from a real black screen: any light in the middle of the frame.
 - **Effect prefabs and playfx (D4, `docs/notes/d4-effects.md`):** the 79 `adv_ef_*` prefabs and `lensflare01` are inventoried by `viewer/tools/fx_inventory.py` (particle modules, materials, textures, animator clips, `ParticleAutoDestroy.m_keepTime`). Event residuals (frames unlike both the line's and the previous line's settled picture) of all 8,257 sightings are in `archive/detect/fx_events.json`; the card change dominates them (67% of plain card-change lines), so only one class separated cleanly: the **item cut-in**, `playfx,adv_cutin_item<NNN>` (the item's own picture, centred, `ADV_cutin_in` slides it in over 0.5 s), identified by template match against the 90 item pictures (44 sightings, 37 lines, 7 items, best 0.90-0.98 vs runner-up < 0.80; all 7 two-sighting pairs agree), slot 2, starting 0.108 s per character + 1.5 s after the line's key at x1. Applied (`commands.json` class `playfx_cutin`) and played by the viewer. White flash, slash, ice barrier and the other effects are unassigned (no prefab evidence; the prefabs share textures). The 'fade_white' whole-screen white fades are the newer straightbet client's, not script.
 - **Commands played (V1, 2026-11-16, `docs/notes/v1-effects.md`):** `quake` moves the card view by the controller's clip curves (values from `adv_in_game_ui.prefab`). The nine playfx prefabs in the data are simulated by `viewer/src/fx.js` (Shuriken in 3D, mesh particles, sheet frames, sorting fudge, a dissolve stand-in), and each was checked frame by frame against the real client's library capture. explosion01's black smoke still draws under its yellow wash. The fog follows `playfxstate` (trigger 0 → state a, inferred).
