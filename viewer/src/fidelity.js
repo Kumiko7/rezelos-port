@@ -196,6 +196,90 @@ export async function fidelity({ app, stage, rec, status }) {
     return {};
   }
 
+  // &xcheck=1: does the emulator match the story recordings better than the viewer does? (analysis/scripts/xcheck_list.py)
+  // Candidates are poses the emulator showed (cl_mlong_x1 moments: act, game time with fidelity's time shift); each is
+  // also rendered by the viewer at that pose. For every recording frame (straightbet, Subaru on the street) the best
+  // candidate is found among the emulator frames (E) and among the viewer renders (V), per region; also V at E's best
+  // candidate. Output {frames: [{video, r, sid, E: {face, card}, V: {...}, Vpair: {...}, best: {E, V}}]}.
+  if (params.get('xcheck')) {
+    const X = await (await fetch('/data/xcheck.json')).json();
+    const XR = { face: REGIONS.face, card: REGIONS.card };
+    // a region as a mean-free (per channel) unit vector, every 2nd pixel: correlation = dot product
+    const rv = (px, [x0, y0, x1, y1]) => {
+      const xa = Math.round(x0 * FW), xb = Math.round(x1 * FW), ya = Math.round(y0 * FH), yb = Math.round(y1 * FH);
+      const v = [];
+      for (let y = ya; y < yb; y += 2) for (let x = xa; x < xb; x += 2) { const i = (y * FW + x) * 4; v.push(px[i], px[i + 1], px[i + 2]); }
+      const f = Float32Array.from(v), m = [0, 0, 0];
+      for (let i = 0; i < f.length; i++) m[i % 3] += f[i];
+      for (let c = 0; c < 3; c++) m[c] /= f.length / 3;
+      let n = 0;
+      for (let i = 0; i < f.length; i++) { f[i] -= m[i % 3]; n += f[i] * f[i]; }
+      n = Math.sqrt(n) || 1;
+      for (let i = 0; i < f.length; i++) f[i] /= n;
+      return f;
+    };
+    const dotv = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
+    const vecs = px => Object.fromEntries(Object.entries(XR).map(([k, r]) => [k, rv(px, r)]));
+    stage.setFraming(CLIENT_FRAME);
+    const C = [];
+    let card = null;
+    for (const [n, c] of X.candidates.entries()) {
+      status(`xcheck candidates ${n + 1}/${X.candidates.length}`);
+      const st = await rec.stored(c.video, c.r);
+      if (!st) continue;
+      const emu = vecs(recPx(st));
+      st.img.close();
+      if (card !== c.card) { await stage.setBackground(c.bg); await stage.reloadCharacter(c.card); stage.place(); card = c.card; }
+      const a = stage.animator;
+      a.timeScale = 0; a.instant = true; a.seq++; a.talk = null; a.blink.phase = -1; a.blink.wait = 1e9; a.override = null;
+      const segs = await chain(c.card, c.truth);
+      if (!segs) continue;
+      poseAt(a, segs, Math.max(0, c.g));
+      stage.current.model.update(1);
+      const view = vecs(shoot());
+      // the emulator's talk state at this pose: the talk layer while g < the line's talk window
+      const talking = c.tw != null && c.g < c.tw;
+      let viewT = view;
+      if (talking) {
+        a.talkClip = await a.motion(`AC_${c.card}_face_talk_normal`);
+        poseAt(a, segs, Math.max(0, c.g));
+        a.override = { talk: c.g };
+        stage.current.model.update(1);
+        viewT = vecs(shoot());
+        a.override = null;
+      }
+      C.push({ c, emu, view, viewT, talking });
+    }
+    const frames = [];
+    for (const [n, f] of X.recordings.entries()) {
+      status(`xcheck recordings ${n + 1}/${X.recordings.length}`);
+      const st = await rec.stored(f.video, f.r);
+      if (!st) continue;
+      const R = vecs(recPx(st));
+      st.img.close();
+      const out = { video: f.video, r: f.r, file: f.file, sid: f.sid, E: {}, V: {}, VT: {}, Eq: {}, Vq: {}, Vpair: {}, best: {} };
+      const max = (sel, get) => { let b = -2, jb = -1; for (const [j, c] of C.entries()) if (sel(c)) { const v = get(c); if (v > b) { b = v; jb = j; } } return [b, jb]; };
+      for (const k of Object.keys(XR)) {
+        const [be, je] = max(() => true, c => dotv(R[k], c.emu[k]));
+        const [bv, jv] = max(() => true, c => dotv(R[k], c.view[k]));
+        const [bt] = max(() => true, c => dotv(R[k], c.viewT[k]));
+        // quiet candidates only: the emulator not talking
+        const [eq] = max(c => !c.talking, c => dotv(R[k], c.emu[k]));
+        const [vq] = max(c => !c.talking, c => dotv(R[k], c.view[k]));
+        out.E[k] = +be.toFixed(4); out.V[k] = +bv.toFixed(4); out.VT[k] = +bt.toFixed(4);
+        out.Eq[k] = +eq.toFixed(4); out.Vq[k] = +vq.toFixed(4);
+        out.Vpair[k] = +dotv(R[k], C[je].viewT[k]).toFixed(4);
+        out.best[k] = { E: `${C[je].c.truth}@${C[je].c.g}`, V: `${C[jv].c.truth}@${C[jv].c.g}` };
+      }
+      frames.push(out);
+    }
+    await fetch(`/__save?name=${params.get('out') || 'xcheck.json'}`, { method: 'POST', body: JSON.stringify({ candidates: C.length, frames }) });
+    stage.root.scale.set(...scale0);
+    stage.cardFilter.uniforms.screenH = screenH0;
+    status('xcheck done');
+    return {};
+  }
+
   // &pfit=1: which Live2D parameters differ. On &n= frames (moment 3 of lines of the sets), at the best time shift, additive
   // offsets of the model's parameters (those named in &params=, a regex, default faces, angles and body) are fitted by
   // coordinate descent on the card + face correlation (steps 10%, 3%, 1% of each parameter's range). A parameter that

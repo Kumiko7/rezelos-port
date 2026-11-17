@@ -64,6 +64,7 @@ const num = (k, d) => (Q.has(k) ? +Q.get(k) : d);
 export const CLIENT_FRAME = { bg: num('bgzoom', 1.10961), card: num('cardzoom', 1.002), ppu: num('ppu', 270), pivotY: num('pivot', H / 2),
   bgx: num('bgx', 0), bgy: num('bgy', 0), cardx: num('cardx', 1), cardy: num('cardy', -5) };
 export const KR_FRAME = { ...CLIENT_FRAME, bg: 1, card: 1, bgx: 0, bgy: 0, cardx: 0, cardy: 0 };
+const MASK_SIZE = num('masksize', 256);
 
 // Scene lighting, as the game's Live2D shader (Stella/Live2D Cubism/Rigel-Unlit) does it
 // with the background's ADVLightingScriptableObject (clut/index.json). Backgrounds are not
@@ -326,7 +327,13 @@ export class Stage {
   async model(id) {
     if (!this.models.has(id)) {
       this.models.set(id, Live2DModel.from(`/live2d/${id}/${id}.model3.json`, { autoInteract: false, autoUpdate: true })
-        .then(m => { m.animator = new Animator(m, id); return m; })
+        .then(m => {
+          m.animator = new Animator(m, id);
+          // clipping masks (eyes, irises, mouth are drawn through them): pixi-live2d-display renders them into a
+          // 256 x 256 buffer, which blurs those edges (?masksize= overrides, for fitting)
+          m.internalModel.renderer?.setClippingMaskBufferSize?.(MASK_SIZE);
+          return m;
+        })
         .catch(e => { console.warn('live2d', id, e); return null; }));
     }
     return this.models.get(id);

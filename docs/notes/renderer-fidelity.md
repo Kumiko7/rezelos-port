@@ -73,3 +73,28 @@ flag rows 0.961, face 0.928. By sub-region: eyes 0.92, mouth 0.86, body 0.977. B
   - the Cubism core version and the client's drawing order and masks;
   - eye blinks (`CubismAutoEyeBlinkInput`, random, so some moments catch a half-closed eye);
   - the 0.25 s crossfade from the previous line's pose, which `poseAt` leaves out.
+
+## Emulator vs the story recordings (2026-11-17, `fidelity.js &xcheck=1`, `analysis/scripts/xcheck_list.py`)
+
+Is the face gap ours, or a difference between the recordings and the emulator? The test uses 264 straightbet frames
+(the emulator's client version, framing as the emulator) where Subaru is the card on the street background, which is
+also the background of the calibration captures. Each frame's best match is taken among 272 emulator frames (cl_mlong_x1
+moments, every act), and among the viewer's renders of exactly those poses.
+
+| region | emulator best | viewer best | emulator ahead |
+| --- | --- | --- | --- |
+| face | 0.903 | 0.862 | +0.042 median, on 253/264 frames |
+| card | 0.916 | 0.912 | +0.006 median, on 220/264 frames |
+
+The client renders faces closer to the recordings than the viewer does, so the face gap is ours. Ruled out so far:
+
+- **The talk state.** With the emulator's talk layer rendered on its talking candidates, the viewer reaches 0.863 (+0.041 remains). All the candidates are inside talk windows.
+- **The clipping-mask resolution.** pixi-live2d-display uses 256; at 1024 or 2048 the gap is unchanged. `?masksize=` stays in `stage.js`.
+- **The textures.** The client draws the same 1500×1500 ETC2 texture we decode: no mipmaps, bilinear.
+- **The model format.** The models are moc3 v1 (Cubism 3.0), so there are no newer drawing features for our runtime to miss.
+- **Parameter values, the mouth opening and softness.** All were tested earlier.
+
+The next candidates are in the shading pipeline, where fine overlapping detail such as eye lines, brows and the mouth would suffer most:
+
+- **Colour space.** The client renders in linear colour space (findings: Shader.SetGlobalColor values are linearised), so its alpha blending of anti-aliased edges and translucent layers happens in linear light. The viewer blends sRGB values.
+- **Light and colour lookup.** The game applies the light and the colour lookup (CLUT) per drawable before blending, and the light per vertex. The viewer applies both once, to the composited card layer.
