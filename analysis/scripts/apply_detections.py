@@ -211,6 +211,7 @@ def apply_shown_cards(lines, speaker_fam, tagged, stats):
     rebuilt casts are the server's plus the detected card, 2-3 entries on most ch001 lines. Each line keeps one entry:
       card      a confident card reading (the card step put its family in the cast): that entry
       (empty)   a settled empty reading (the card step cleared the cast) or an empty cast: nobody
+      still     a story still (adv_still_*) is the background: nobody, whatever was read
       picture   an anime picture fills the screen and no card was read over it: nobody
       speaker   otherwise, on a line whose speaker label maps to a family (speaker_families, else tagged_speakers):
                 that family's entry, or the section's most
@@ -250,15 +251,21 @@ def apply_shown_cards(lines, speaker_fam, tagged, stats):
                             family(tagged[x['msg_character']]) if x['msg_character'] in tagged else None) if f]
         spk = next((f for f in maps if any(c and family(c) == f for c in cast)), maps[0] if maps else None)
         picture = x['bg_picture'].startswith('adv_pic_')
+        # a story still (adv_still_*) fills the screen with no card on it in the recordings (matched over the whole
+        # panel at >= 0.99), and the client draws every `character` entry, so a still line lists nobody; a card
+        # reading there was made against the wrong background
+        still = x['bg_picture'].startswith('adv_still_')
         # an empty cast stays empty unless a mapped speaker talks over a screen not read as settled-empty (the speaker
         # is on screen on 86% / 93% of such lines that have a confident reading); a label from the run that emptied
         # a line stays
-        if not cast and (not spk or src.get('empty_settled') or picture):
+        if not cast and (not spk or src.get('empty_settled') or picture or still):
             continue
         src.pop('shown', None)
         pick, motion, by = None, '', None
         slot = next((k for k, c in enumerate(cast) if c and family(c) == family(card)), None) if card else None
-        if slot is not None:
+        if still:
+            by = 'still'
+        elif slot is not None:
             pick, motion, by = cast[slot], motions[slot], 'card'
         elif picture:
             by = 'picture'

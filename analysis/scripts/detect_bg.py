@@ -56,16 +56,22 @@ def render_bgs(bg_w=BG_W):
     names, vecs = [], []
     bg_h = int(round(bg_w * BG_H / BG_W))
     x0, y0 = (PW - bg_w) // 2, (PH - bg_h) // 2
-    for p in sorted(glob.glob(os.path.join(BG_DIR, 'adv_bg*.png'))):
+    # story stills (adv_still_*, 3:4 CGs) are framed like backgrounds: a 2026-11-17 scan matched 17 of them on 164
+    # line sightings at >= 0.99 with this framing, nothing between 0.8 and 0.95. A still taller than 3:4 (adv_still_001,
+    # 1536 x 4616, with a pan prefab) is tried at both ends of its pan.
+    for p in sorted(glob.glob(os.path.join(BG_DIR, 'adv_bg*.png'))) + sorted(glob.glob(os.path.join(BG_DIR, 'adv_still_*.png'))):
         im = cv2.imread(p)
         if im.shape[0] < 100:
             continue
-        big = cv2.resize(im, (bg_w, bg_h), interpolation=cv2.INTER_AREA)
-        panel = big[-y0:-y0 + PH, -x0:-x0 + PW]
-        v, _ = mask_vec(panel)
-        if v is not None:
-            names.append(os.path.basename(p)[:-4])
-            vecs.append(v)
+        h, w = im.shape[:2]
+        crops = [im[:w * 4 // 3], im[h - w * 4 // 3:]] if h > w * 1.5 else [im]
+        for crop in crops:
+            big = cv2.resize(crop, (bg_w, bg_h), interpolation=cv2.INTER_AREA)
+            panel = big[-y0:-y0 + PH, -x0:-x0 + PW]
+            v, _ = mask_vec(panel)
+            if v is not None:
+                names.append(os.path.basename(p)[:-4])
+                vecs.append(v)
     for p in sorted(glob.glob(os.path.join(PIC_DIR, 'adv_pic_*.png'))):
         panel = np.zeros((PH, PW, 3), np.uint8)
         panel[PIC_TOP:PIC_TOP + PIC_SIZE] = cv2.resize(cv2.imread(p), (PIC_SIZE, PIC_SIZE), interpolation=cv2.INTER_AREA)

@@ -360,6 +360,14 @@ as the client does (so it shows the scene's voted outfit, not the per-line readi
 mean scene score on changed lines went from 0.549 to 0.567: speaker lines 0.315 → 0.381, narration 0.33 → 0.45. Card
 lines dipped slightly, 0.692 → 0.685, from voted outfits against per-line readings.
 
+### Story stills (2026-11-17, `docs/notes/stills.md`)
+
+The game has 94 full-screen story CGs (`adv_still_*`, 3:4), besides the 455 square anime pictures (`adv_pic_*`).
+Background detection never tried them. They are framed like backgrounds, and 16 appear in chapters 0–1, on 147 lines.
+The client takes a still as a `bg_picture` (`NormalizeBGPath` → `Still,adv_still_NNN`) and shows its text in the
+illustration panel (`ShowTextPanel` index 2). It does not hide characters there, but the recordings show none, so
+still lines list nobody. On 1013@5's 22 still lines the scene check went from 0.085 to 0.65.
+
 ### Recording frames: a frame store, and straightbet's stretched frames (F4/F5, 2026-11-17, `docs/notes/f4-f5-frame-store-shards.md`)
 
 - Detection and comparison read recording frames from `archive/frames` (`frame_store.py`, served at `/frames`), not
