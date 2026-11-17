@@ -339,6 +339,52 @@ server's id even when it was not one of the tied outfits, which showed Subaru in
 (`check_empty_settled.py`) clears the cast (98 lines). One `apply_detections.py` run now reproduces the published data;
 `transplant_metadata.py` is retired.
 
+### `character` is the card on screen (D5, 2026-11-17, `docs/notes/d5-shown-cards.md`)
+
+Every line now lists at most one character, the card the recording shows. Before, 4,453 ch001 lines listed 2–4,
+which the real client draws side by side. `apply_shown_cards` decides each line:
+- a confident card reading: that card;
+- a settled empty reading, an anime picture or narration: nobody;
+- otherwise the speaker: their cast entry, or the section's most-read outfit of that character when the cast lacks it;
+- a speaker label with no known character: the previous line's card.
+
+The speaker's character comes from two sources:
+- the readings (`speaker_families`): at least 3 clear-cut readings, and an outfit runner-up of the same character no
+  longer counts against the margin;
+- the server data's own speaker flags (`tagged_speakers`).
+
+When they differ, the one the cast lists wins. On read lines, with the mapping learned on one half of the sections and
+tested on the other, the speaker is the card 98.6–99.1% of the time when in the cast and 98.3–98.6% when not (it was
+94% and 69–79% with the readings-only mapping and its margin bug). The viewer now draws rebuilt lines from `character`,
+as the client does (so it shows the scene's voted outfit, not the per-line reading). On the 8 most-changed scenes, the
+mean scene score on changed lines went from 0.549 to 0.567: speaker lines 0.315 → 0.381, narration 0.33 → 0.45. Card
+lines dipped slightly, 0.692 → 0.685, from voted outfits against per-line readings.
+
+### Recording frames: a frame store, and straightbet's stretched frames (F4/F5, 2026-11-17, `docs/notes/f4-f5-frame-store-shards.md`)
+
+- Detection and comparison read recording frames from `archive/frames` (`frame_store.py`, served at `/frames`), not
+  by seeking video. Seeking cost 149 ms a frame, the store 11 ms. Card results match the seek path within run-to-run
+  noise (257 lines: 256 same card, the other an exact tie; 253 same motion against a noise floor of 255).
+- **The browser draws straightbet's normalised recordings stretched.** They carry SAR 405:407, so Chrome's natural
+  size is 1920 × 1085, and the panel crop loses the bottom 5 rows. That covers every browser-side measurement of
+  `sb_*` footage: detection, comparison, and the placement and framing fits. Python reading the stored pixels sees
+  1920 × 1080. The store reproduces the browser (0.11–0.15 grey levels from its pixels before JPEG, 1.1 after).
+- The browser shows frame floor(t · fps) at a seek time, decoded as BT.709 limited range.
+- **Parallel pages.** `run.mjs --workers N` runs N pages. Full chapter card detection takes 13 minutes on 4; comparing
+  3 scenes took 3.0 minutes on three pages against 7.6 on one, with the same results within noise. Detection is mostly
+  rendering; comparison is mostly the viewer playing in real time.
+
+### Publishing is a function of the build and the overlays (F2, 2026-11-17, `docs/notes/f2-f3-reproducible-publish.md`)
+
+`apply_detections.py` used to edit the annotated files in place, so the published data carried history:
+- cast entries from old card readings and outfits from old votes;
+- a wiki overlay made against data that already held its values (87 options came out unapplied on a fresh build);
+- an outfit tie broken by Python's hash seed.
+
+It now starts from `archive/scenario_build` every run. `reconcile_choices.py` reads "ours" from `_src.pre_wiki`, and
+ties go to the first by name. Two runs are identical, and an independently rebuilt skeleton plus apply equals the
+published data. `pipeline.py status` lists stale stages; it found `empty_settled.json` behind the card re-detection.
+
 ### Effect library from the real client (S4/D4, 2026-11-15, `docs/notes/s4-fx-library.md`)
 - The real client played every effect it has: 80 playfx prefabs, playfxstate 0/1/2, quakes, wipes, profiles,
   cut-ins and misc commands. That is 8 batches, 435 lines (`make_fx_library.py`, `fx_library.py`).
@@ -467,10 +513,10 @@ Run Python scripts with `python -I` (isolated: a script folder must never shadow
 2. `minor_choices.py archive/scenario_build`, then `locate_voices.py` (only when recordings or packs change) and `apply_voices.py archive/scenario_build archive/voice/asr_ch01.json archive/voice_report.json`, in that order.
 3. `finalize_rebuild.py archive/scenario_build` (publishes `archive/scenario` and `archive/rebuild/annotated`).
 4. `detect_bg.py` (all sections, or named ones), `detect_points.py`, `detect_arrows.py <requests> archive/detect/arrows.json` (requests: `reconcile_choices.py --requests`), `detect_bgm.py` (by recording; independent of the scripts). `detect_faces.py` is retired.
-5. `apply_detections.py`, then `viewer/tools/build_data.py`, **before** card detection. Characters are rendered with their background's lighting, so cards detected over the server's backgrounds score 0–20% confident instead of ~95% (a 2026-11-04 run).
-6. Card detection: `node viewer/tools/run.mjs detect "<query>"` (query: `files=…&out=…` for some sections, `placement=<families>` to refit placement, `cards=keep` for motions only). It ends with `check_detect.py`, which fails the run when the results look broken: one motion on most lines, motions that rendered alike, or under 30% confident cards. Never apply results that failed it.
+5. `apply_detections.py` (since F2 it always starts from `archive/scenario_build`), then `viewer/tools/build_data.py` and `frame_store.py build` (the recording frames detection and comparison read), **before** card detection. Characters are rendered with their background's lighting, so cards detected over the server's backgrounds score 0–20% confident instead of ~95% (a 2026-11-04 run).
+6. Card detection: `node viewer/tools/run.mjs detect "<query>"` (query: `files=…&out=…` for some sections, `placement=<families>` to refit placement, `cards=keep` for motions only; `--workers 4` with `placement=keep` runs four pages, about 13 minutes for chapter 1). Then `check_empty_settled.py`, which reads the new cards. It ends with `check_detect.py`, which fails the run when the results look broken: one motion on most lines, motions that rendered alike, or under 30% confident cards. Never apply results that failed it.
 6b. Text: `verify_text.py run archive/detect/text_verify.json --native --workers 10` (about 45 minutes, CPU only), `text_fix.py build archive/detect/text_verify.json <precision.json> archive/detect/text_fix.json --workers 10` (precision table in `docs/notes/d2-text-fixes.md`; `--hold 'video|t=reason'` keeps a line out), `text_fix.py sheets archive/detect/text_fix.json archive/detect/text_review`. `apply_detections.py` applies `text_fix.json`. Redo it after any change of the line set (the overlay is keyed by `_src.video`/`t` and applies only to the text it was made against).
-7. `reconcile_choices.py --arrows archive/detect/arrows.json` (writes `archive/detect/choices_wiki.json` from the wiki list, the arrows and the points), then `detect_commands.py detect` (needs the survey tracks; writes `commands_detect.json` and `commands.json`; `check_detect.py` checks it), then the reviewed commands in this order: `detect_cutin.py commands`, `fog_episodes.py`, `detect_quake.py review` (after `detect_quake.py scan`; the verdicts live in `quake_review.json` and are kept on a re-run), `review_commands.py` (flash, sound, white-sweep, fog and quake overlays into `commands.json`). Then `apply_detections.py` (applies its `apply` / `apply_label` options, derives the faces, writes the commands) and `viewer/tools/build_data.py` again. Since 2026-11-15 one `apply_detections.py` run reproduces the published data from the build and the overlays (a second run changes nothing); `transplant_metadata.py` is retired.
+7. `reconcile_choices.py --arrows archive/detect/arrows.json` (writes `archive/detect/choices_wiki.json` from the wiki list, the arrows and the points; it reads "ours" from `_src.pre_wiki`, which `apply_detections.py` writes, so an apply run comes first), then `detect_commands.py detect` (needs the survey tracks; writes `commands_detect.json` and `commands.json`; `check_detect.py` checks it), then the reviewed commands in this order: `detect_cutin.py commands`, `fog_episodes.py`, `detect_quake.py review` (after `detect_quake.py scan`; the verdicts live in `quake_review.json` and are kept on a re-run), `review_commands.py` (flash, sound, white-sweep, fog and quake overlays into `commands.json`). Then `apply_detections.py` (applies its `apply` / `apply_label` options, derives the faces, writes the commands) and `viewer/tools/build_data.py` again. Since 2026-11-15 one `apply_detections.py` run reproduces the published data from the build and the overlays (a second run changes nothing); `transplant_metadata.py` is retired.
 
 After a rebuild that changes the line set (2026-11-12, D1): `finalize_rebuild.py` drops all detection edits, so keep `archive/backup/annotated_before_*`, run `rekey_detections.py` on `faces.json`, `cards.json` and `bg.json` (they carry scenario ids), `apply_detections.py`, then `build_data.py`. `apply_voices.py` needs the system Python (`pykakasi`).
 Since 2026-11-16, the following also apply:
@@ -480,7 +526,8 @@ Since 2026-11-16, the following also apply:
 - Lines that are new to a quake window need verdicts (`detect_quake.py review --unreviewed`, then `--verdicts`), or `check_detect` fails.
 - New lines need `verify_text.py run --keys` and `text_fix.py build`.
 - `fog_states.py` reads each line's card, so it runs after card detection is applied, then `review_commands.py` and `apply_detections.py` again.
-8. Check the affected scenes: `node viewer/tools/run.mjs compare <section>@<scene>,…`
+8. Check the affected scenes: `node viewer/tools/run.mjs compare <section>@<scene>,… [--workers N]`
+9. `pipeline.py status` lists the stages whose inputs changed since they last ran.
 
 The project is a git repository: code, docs, the scenario archive, the rebuild and the current detection results are tracked; game files, recordings, caches and generated viewer data are ignored (`.gitignore`).
 

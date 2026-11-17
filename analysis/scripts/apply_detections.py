@@ -34,7 +34,9 @@ the data's own motion; a near-certain empty screen needs no margin).
 
 Edits archive/rebuild/annotated in place (old values kept in _src.data_*), then
 rewrites the clean copies in archive/scenario.
-usage: apply_detections.py [--ann <annotated dir>] [--scenario <output dir>] [--detect <overlay dir>]
+Every run starts from the build (archive/scenario_build, or --from <dir>) and writes the annotated and clean copies,
+so the published data is a function of the build and the overlays (F2, 2026-11-17).
+usage: apply_detections.py [--ann <annotated dir>] [--scenario <output dir>] [--detect <overlay dir>] [--from <build dir>]
 
 With --ann and --scenario the annotated copies are read from and updated in <annotated dir> and the clean
 copies go to <output dir>; the viewer's placement.json is left alone (a scratch run). --detect reads the
@@ -66,6 +68,7 @@ MOTION_MARGIN = 0.02
 # while separable outfits tie rarely (subaru01-tshirt01 0.08). Frames: emilia01 shown on all 8 sampled nemaki03/pink01/02 picks.
 OUTFIT_SHARE, OUTFIT_VOTES, TIE_GROUP = 0.75, 4, 0.15
 SPEAKER_TIE = 0.05                      # a runner-up this close that is the speaker wins
+SPEAKER_MIN = 3                         # clear-cut readings a speaker label needs before it maps to a family
 BLACK, FOG, FOG_MIN = 'adv_bg001_black', 'adv_ef_black_fog:a', 0.005
 # speaker labels OCR misread (each next to the correct label, which is far more frequent)
 NAME_FIXES = {'コリウス': 'ユリウス', '巨大な体躯の老': '巨大な体躯の老人', '巨大な体躯の老ノ': '巨大な体躯の老人',
@@ -76,6 +79,15 @@ family = lambda cid: re.sub(r'\d+$', '', cid) if re.match(r'(citizen|villager|yu
 
 
 DETECT = os.path.join(ARCHIVE, 'detect')
+BUILD = os.path.join(ARCHIVE, 'scenario_build')     # build_sections.py output, which finalize_rebuild.py publishes
+
+
+def write_json(path, obj):
+    """Write only when the content changes: a file's time then says when it last changed (pipeline.py status)."""
+    text = json.dumps(obj, ensure_ascii=False, indent=2)
+    if os.path.exists(path) and open(path, encoding='utf-8').read() == text:
+        return
+    open(path, 'w', encoding='utf-8').write(text)
 
 
 def load(name):
@@ -132,7 +144,9 @@ def apply_scene_outfits(lines, votes, groups, stats):
         if total >= OUTFIT_VOTES and n >= OUTFIT_SHARE * total:
             # a group of look-alikes names no outfit by itself: its base model (<family>01) if it has one, else the vote
             base = [c for c in g if c == fam + '01']
-            decided[(scene, fam)] = (g, base[0] if len(g) > 1 and base else max(g, key=lambda c: v.get(c, 0)), n, total)
+            # (a tie between members goes to the first by name: max over a frozenset alone followed the process's hash seed,
+            # so two runs from the same build differed on 18 lines, 2026-11-17)
+            decided[(scene, fam)] = (g, base[0] if len(g) > 1 and base else max(sorted(g), key=lambda c: v.get(c, 0)), n, total)
     for x in lines:
         if not x.get('character'):
             continue
@@ -165,6 +179,115 @@ def apply_scene_outfits(lines, votes, groups, stats):
                 x['motion'] = NL.join(motions)
 
 
+def tagged_speakers():
+    """Speaker label -> model id as the viewer has it (viewer/tools/build_data.py, same rule): the server's own speaker
+    flags (talk_chara on the original server data) where they agree, then archive/detect/speakers_learned.json. Names
+    labels that speaker_families leaves out (アナスタシア, 紫髪の少女): on lines with a confident reading whose label only
+    this maps, it names the card's family on 19 of 20 (odd sections) and 43 of 46 (even)."""
+    flagged = collections.defaultdict(collections.Counter)
+    for p in sorted(glob.glob(os.path.join(ARCHIVE, 'backup', 'scenario_20261028', 'ch*_s*.json'))):
+        for x in json.load(open(p, encoding='utf-8')):
+            cast = [c.strip() for c in x.get('character', '').split(NL)]
+            talk = x.get('talk_chara', '').split(NL)
+            if not x.get('msg_character') or len(cast) != len(talk):
+                continue
+            on = [c for c, t in zip(cast, talk) if t.strip() == '1' and c]
+            if len(on) == 1:
+                flagged[x['msg_character']][on[0]] += 1
+    out = {}
+    for name, c in flagged.items():
+        best, n = c.most_common(1)[0]
+        if n >= 2 and n >= 0.6 * sum(c.values()):
+            out[name] = best
+    for name, v in (load('speakers_learned.json') or {}).items():
+        out.setdefault(name, v['id'])
+    return out
+
+
+def apply_shown_cards(lines, speaker_fam, tagged, stats):
+    """`character` = the one card the recording shows (D5, 2026-11-17).
+
+    The real client draws every `character` entry side by side (capture s1002_r0); the recordings show one card. The
+    rebuilt casts are the server's plus the detected card, 2-3 entries on most ch001 lines. Each line keeps one entry:
+      card      a confident card reading (the card step put its family in the cast): that entry
+      (empty)   a settled empty reading (the card step cleared the cast) or an empty cast: nobody
+      picture   an anime picture fills the screen and no card was read over it: nobody
+      speaker   otherwise, on a line whose speaker label maps to a family (speaker_families, else tagged_speakers):
+                that family's entry, or the section's most
+                read outfit of it (<family>01 if never read) when the cast lacks it
+      narration no speaker: nobody
+      carry     a speaker label with no family (passers-by): the previous line's card
+    Measured on the lines that have a confident reading, the reading hidden and the original cast used (fit = odd
+    sections, val = even): the speaker matches the card on 94% / 94% of lines whose cast has the speaker and 69% / 79%
+    of the rest (carrying the previous card: 25% / 20%, the cast's first entry 7%); narration with a cast shows nobody on
+    68 of 74 read lines. Runs before apply_scene_outfits, which then gives every entry its scene's outfit. Clip lines
+    are left alone (the client hides the cards for a movie)."""
+    have = set(os.listdir(LIVE2D)) if os.path.isdir(LIVE2D) else set()
+    read = collections.defaultdict(collections.Counter)         # family -> confident card ids in this section
+    for x in lines:
+        c = (x.get('_src') or {}).get('card')
+        if c:
+            read[family(c)][c] += 1
+    idx = {x['scenario_id']: i for i, x in enumerate(lines)}
+    pred = collections.defaultdict(list)
+    for i, x in enumerate(lines):
+        for b in x.get('branch_list') or []:
+            for t in b.get('transition_list') or []:
+                j = idx.get(t['next_scenario_id'])
+                if j is not None and j > i and not t.get('next_section_id'):
+                    pred[j].append(i)
+    for i, x in enumerate(lines):
+        if x.get('video'):
+            continue
+        src = x.setdefault('_src', {})
+        cast = [c.strip() for c in x['character'].split(NL)] if x['character'] else []
+        motions = ((x.get('motion') or '').split(NL) + [''] * len(cast))[:len(cast)]
+        card = src.get('card')
+        # the speaker's family: from the readings (speaker_families) or the server's speaker flags (tagged_speakers);
+        # the one the cast lists when they differ (on read lines: 2,185 -> 2,301 right of 2,446 odd, 2,541 -> 2,627
+        # of 2,762 even sections, before the speaker_families fix)
+        maps = [f for f in (speaker_fam.get(x['msg_character']),
+                            family(tagged[x['msg_character']]) if x['msg_character'] in tagged else None) if f]
+        spk = next((f for f in maps if any(c and family(c) == f for c in cast)), maps[0] if maps else None)
+        picture = x['bg_picture'].startswith('adv_pic_')
+        # an empty cast stays empty unless a mapped speaker talks over a screen not read as settled-empty (the speaker
+        # is on screen on 86% / 93% of such lines that have a confident reading); a label from the run that emptied
+        # a line stays
+        if not cast and (not spk or src.get('empty_settled') or picture):
+            continue
+        src.pop('shown', None)
+        pick, motion, by = None, '', None
+        slot = next((k for k, c in enumerate(cast) if c and family(c) == family(card)), None) if card else None
+        if slot is not None:
+            pick, motion, by = cast[slot], motions[slot], 'card'
+        elif picture:
+            by = 'picture'
+        elif spk:
+            slot = next((k for k, c in enumerate(cast) if c and family(c) == spk), None)
+            if slot is not None:
+                pick, motion = cast[slot], motions[slot]
+            else:
+                pick = read[spk].most_common(1)[0][0] if read[spk] else (spk + '01' if spk + '01' in have else None)
+            by = 'speaker'
+        elif not x['msg_character']:
+            by = 'narration'
+        else:
+            prev = [lines[j] for j in pred[i]]
+            pick = next((p['character'] for p in prev if (p.get('_src') or {}).get('scene') == src.get('scene')), prev[0]['character'] if prev else '')
+            pick = pick or None
+            by = 'carry'
+        src['shown'] = by
+        stats[by] += 1
+        new = pick or ''
+        if new != x['character']:
+            src.setdefault('data_character', x['character'])
+            if x.get('motion'):
+                src.setdefault('data_motion', x['motion'])
+            x['character'] = new
+            x['motion'] = motion if pick else ''
+            stats[f'{by} changed'] += 1
+
+
 def speaker_families(cards):
     """Who each speaker label usually is on screen, from the clear-cut detections
     (ユリウス -> julius): breaks near-ties between look-alikes (Julius without his
@@ -176,10 +299,18 @@ def speaker_families(cards):
             continue
         by_id = {x['scenario_id']: x['msg_character'] for x in json.load(open(p, encoding='utf-8'))}
         for r in recs:
-            runner = (r.get('runner_up') or [None, -1])[1]
+            # the margin is about *who*: a runner-up outfit of the same character doesn't count against it. Until
+            # 2026-11-17 it did, which dropped most of Emilia's readings (emilia01 / 02 tie) and mapped エミリア to
+            # Roswaal, 銀髪の少女 to Rom and サテラ to Subaru
+            runner_id, runner = r.get('runner_up') or [None, -1]
+            if runner_id and r.get('card') and family(runner_id) == family(r['card']):
+                runner = -1
             if r.get('card') and r['card_score'] >= 0.7 and r['card_score'] - runner >= SPEAKER_TIE and by_id.get(r['scenario_id']):
                 seen.setdefault(by_id[r['scenario_id']], collections.Counter())[family(r['card'])] += 1
-    return {who: c.most_common(1)[0][0] for who, c in seen.items() if c.most_common(1)[0][1] >= 0.5 * sum(c.values())}
+    # at least SPEAKER_MIN clear-cut readings: 痩せぎすなチンピラ -> Subaru and トン -> Wilhelm rested on 2 each, and the
+    # frames of unread 痩せぎすなチンピラ lines (1003) show the thug, as the server's speaker flags say (2026-11-17)
+    return {who: c.most_common(1)[0][0] for who, c in seen.items()
+            if c.most_common(1)[0][1] >= 0.5 * sum(c.values()) and sum(c.values()) >= SPEAKER_MIN}
 
 
 STOP, UNKNOWN = 'stop', None
@@ -274,6 +405,12 @@ def apply_wiki(lines, entries, stats):
     by_key = {}
     for x in lines:
         s = x.get('_src') or {}
+        if len(x['branch_list']) > 1 and s:
+            # what the choice holds before the wiki: reconcile_choices.py compares the wiki with this, so its overlay
+            # does not depend on an earlier run having applied it (it did: 58 options came out unapplied from a fresh build)
+            s['pre_wiki'] = {'gain_points': [list(b['gain_points']) for b in x['branch_list']],
+                             'labels': [b['msg_quote_subject'] for b in x['branch_list']],
+                             'faces': list((s.get('choice') or {}).get('faces') or [])}
         if s.get('t') is not None:
             by_key.setdefault((s['video'], round(s['t'], 2)), []).append(x)
     for e in entries.values():
@@ -506,13 +643,16 @@ def main():
     global ANN, DETECT
     scenario, scratch = os.path.join(ARCHIVE, 'scenario'), False
     args = sys.argv[1:]
-    for flag in ('--ann', '--scenario', '--detect'):
+    source = BUILD
+    for flag in ('--ann', '--scenario', '--detect', '--from'):
         if flag in args:
             i = args.index(flag)
             if flag == '--ann':
                 ANN = args[i + 1]
             elif flag == '--detect':
                 DETECT = args[i + 1]
+            elif flag == '--from':
+                source = args[i + 1]
             else:
                 scenario = args[i + 1]
             scratch = True
@@ -531,16 +671,21 @@ def main():
     fog = (load('fog.json') or {}).get('lines', {})
     cmd_stats = collections.Counter()
     speaker_fam = speaker_families(cards)
+    tagged = tagged_speakers()
     groups = outfit_groups(cards)
     settled = (load('empty_settled.json') or {}).get('lines', {})
     outfit_stats = collections.Counter()
+    shown_stats = collections.Counter()
     if load('placement.json') and not scratch:
         shutil.copy2(os.path.join(ARCHIVE, 'detect', 'placement.json'), os.path.join(LIVE2D, 'placement.json'))
     for p in sorted(glob.glob(os.path.join(ANN, 'ch*_s*.json'))):
         name = os.path.basename(p)
         if name.endswith('.videos.json'):
             continue
-        lines = json.load(open(p, encoding='utf-8'))
+        # every run starts from the build (F2, 2026-11-17): the published data is a function of the build and the overlays,
+        # not of earlier runs (cast entries appended by old card readings, outfits kept from an earlier vote)
+        built = os.path.join(source, name) if source else None
+        lines = json.load(open(built if built and os.path.exists(built) else p, encoding='utf-8'))
         # detections are matched by the recording time of the line, which survives a rebuild
         # that renumbers lines (scenario ids shift when the OCR finds or merges a line)
         # (a section spanning two recordings can repeat a time: then the id decides)
@@ -611,7 +756,7 @@ def main():
             if not x or r.get('skipped'):
                 continue
             src = x.setdefault('_src', {})
-            for k in ('card', 'card_score', 'card_motion', 'card_idle'):   # nothing stale from an earlier run
+            for k in ('card', 'card_score', 'card_motion', 'card_idle', 'empty_settled'):   # nothing stale from an earlier run
                 src.pop(k, None)
             cid = r['card']
             runner_id, runner = r.get('runner_up') or [None, -1]
@@ -636,7 +781,9 @@ def main():
             if not cid:
                 # nobody on screen, and the frame is settled (not the card-switch hold: check_empty_settled.py). The client
                 # hides every character when `character` is empty (View.ShowLive2D), so the cast goes.
-                if x['character'] and (settled.get(f"{src.get('video')}|{src.get('t')}") or {}).get('settled'):
+                if (settled.get(f"{src.get('video')}|{src.get('t')}") or {}).get('settled'):
+                    src['empty_settled'] = True         # (also on an empty cast: apply_shown_cards keeps it empty)
+                if x['character'] and src.get('empty_settled'):
                     src.setdefault('data_character', x['character'])
                     if x.get('motion'):
                         src.setdefault('data_motion', x['motion'])
@@ -670,6 +817,7 @@ def main():
                     motions[slot] = game_name
                     n_card += 1
                 x['motion'] = NL.join(motions)
+        apply_shown_cards(lines, speaker_fam, tagged, shown_stats)
         apply_scene_outfits(lines, votes, groups, outfit_stats)
         strip_commands(lines)           # (before apply_bgm / apply_sfx, which rebuild stopbgm / stopse in the free slots)
         # a choice's reward: what the points bar gained across it, in each recording that took
@@ -683,16 +831,20 @@ def main():
         apply_text(lines, text_fix, text_stats)
         apply_commands(lines, cmd_overlay, cmd_stats)
         apply_slot2_waits(lines, waits_overlay, cmd_stats)
-        json.dump(lines, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+        write_json(p, lines)
         for x in lines:
             x.pop('_src', None)
-        json.dump(lines, open(os.path.join(scenario, name), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+        write_json(os.path.join(scenario, name), lines)
         print(f'{name:24s} bg changed {n_bg:4d}, card fields changed {n_card:4d}, music changes {n_bgm}, effects {n_se}')
 
     print('wiki overlay:', dict(wiki_stats))
     print('text overlay:', dict(text_stats))
+    print('shown cards:', dict(sorted(shown_stats.items())))
     print('scene outfits:', dict(outfit_stats.most_common()))
     print('commands overlay:', dict(cmd_stats))
+    if not scratch:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        __import__('pipeline').stamp('publish')
 
 
 if __name__ == '__main__':

@@ -11,7 +11,10 @@
 // in headless Chrome and waits for the page to set window.__done. Then:
 //   compare - prints compare_summary.py for the saved reports
 //   detect  - runs check_detect.py on the results; its failure fails the run
-// Options: --port N (5182), --timeout MIN (240), --headed, --query "ref=sb&tag=sb" (compare options).
+// Options: --port N (5182), --timeout MIN (240), --headed, --query "ref=sb&tag=sb" (compare options),
+//   --workers N (F5): N pages in one browser, each on a share of the work. compare: the items are dealt out in turn;
+//   detect: the sections are split by line count (needs placement=keep: a refit is one global fit), each page writes
+//   <out>.shard<k>.json, merged into <out> before check_detect.py.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,13 +29,14 @@ const OUT_DIR = 'dist-run';
 const args = process.argv.slice(2);
 const flag = name => args.includes(name);
 const opt = (name, d) => (args.includes(name) ? args[args.indexOf(name) + 1] : d);
-const [mode, what] = args.filter((a, i) => !a.startsWith('--') && !args[i - 1]?.match(/^--(port|timeout|query)$/));
+const [mode, what] = args.filter((a, i) => !a.startsWith('--') && !args[i - 1]?.match(/^--(port|timeout|query|workers)$/));
 if (!['compare', 'detect', 'framing'].includes(mode) || (mode === 'compare' && !what)) {
   console.error('usage: run.mjs compare <items> | run.mjs detect [query] | run.mjs framing [query]  [--no-build] [--port N] [--timeout MIN] [--headed]');
   process.exit(2);
 }
 const port = +opt('--port', 5182);
 const timeoutMs = +opt('--timeout', 240) * 60_000;
+const workers = Math.max(1, +opt('--workers', 1));
 const config = { configFile: path.join(VIEWER, 'vite.config.js'), root: VIEWER, logLevel: 'warn' };
 
 const python = script => (...a) => spawnSync('python', ['-I', path.join(ROOT, 'analysis', 'scripts', script), ...a],
@@ -54,45 +58,35 @@ async function main() {
   });
   let status = 1;
   try {
-    const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
-    page.on('console', m => { if (['warning', 'error'].includes(m.type())) console.log(`[page ${m.type()}] ${m.text()}`); });
-    page.on('pageerror', e => console.log(`[page error] ${e.message}`));
     const extra = opt('--query', '');       // e.g. --query "ref=sb&tag=sb": the viewer's compare options
-    const query = mode === 'compare' ? `compare=${what}${extra ? '&' + extra : ''}` : `${mode}&${what || ''}`;
-    await page.goto(`http://localhost:${port}/?${query}`);
+    const out = (what || '').match(/(?:^|&)out=([^&]+)/)?.[1] || 'cards.json';
+    const queries = shardQueries(extra, out);
     const start = Date.now();
-    let last = '', lastChange = Date.now(), stalled = false;
-    let done = null;
-    while (!done) {
-      if (Date.now() - start > timeoutMs) throw new Error('timed out');
-      await page.waitForTimeout(2000);
-      done = await page.evaluate(() => window.__done || null);
-      const s = await page.evaluate(() => document.querySelector('#status')?.textContent || '');
-      if (s && s !== last) { last = s; lastChange = Date.now(); stalled = false; process.stdout.write(`\r${s.slice(0, 100).padEnd(100)}`); }
-      // a status line that stays put for 2 minutes: say where the page is stuck (once per stall)
-      if (!stalled && Date.now() - lastChange > 120_000) {
-        stalled = true;
-        const d = await page.evaluate(() => {
-          const v = document.querySelector('#ref-video'), p = window.viewer?.player;
-          return { status: document.querySelector('#status')?.textContent, token: p?.token, auto: p?.auto, scale: p?.timeScale,
-            video: v && { src: v.src, readyState: v.readyState, networkState: v.networkState, seeking: v.seeking, t: v.currentTime, error: v.error?.message },
-            glLost: window.viewer?.app?.renderer?.gl?.isContextLost?.() };
-        }).catch(e => String(e));
-        console.log(`\n[stalled 2 min] ${JSON.stringify(d)}`);
-      }
-    }
+    const status_ = queries.map(() => '');
+    const dones = await Promise.all(queries.map(async (query, k) => {
+      const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+      const tag = queries.length > 1 ? `[page ${k}] ` : '';
+      page.on('console', m => { if (['warning', 'error'].includes(m.type())) console.log(`${tag}[page ${m.type()}] ${m.text()}`); });
+      page.on('pageerror', e => console.log(`${tag}[page error] ${e.message}`));
+      return drive(page, query, start, s => {
+        status_[k] = s;
+        process.stdout.write(`\r${status_.map(x => x.slice(0, Math.floor(100 / queries.length) - 1)).join(' | ').padEnd(100)}`);
+      });
+    }));
     process.stdout.write('\n');
-    if (done.error) throw new Error(done.error);
+    const failed = dones.find(d => d.error);
+    if (failed) throw new Error(failed.error);
     const minutes = ((Date.now() - start) / 60_000).toFixed(1);
     if (mode === 'compare') {
-      console.log(`compared in ${minutes} min: ${done.saved.join(', ')}`);
-      python('compare_summary.py')(path.join(ROOT, 'archive', 'detect'), ...done.saved.map(n => n.replace(/^compare_|\.json$/g, '')));
+      const saved = dones.flatMap(d => d.saved);
+      console.log(`compared in ${minutes} min: ${saved.join(', ')}`);
+      python('compare_summary.py')(path.join(ROOT, 'archive', 'detect'), ...saved.map(n => n.replace(/^compare_|\.json$/g, '')));
       status = 0;
     } else if (mode === 'framing') {
       console.log(`framing fitted in ${minutes} min: archive/detect/framing.json`);
       status = 0;
     } else {
-      const out = (what || '').match(/(?:^|&)out=([^&]+)/)?.[1] || 'cards.json';
+      if (queries.length > 1) mergeShards(out, queries.length);
       console.log(`detected in ${minutes} min: archive/detect/${out}`);
       status = python('check_detect.py')(path.join(ROOT, 'archive', 'detect', out));
       if (status) console.log('sanity checks FAILED: do not apply these results');
@@ -102,6 +96,74 @@ async function main() {
     await new Promise(r => server.httpServer.close(r));
   }
   process.exit(status);
+}
+
+// the page's query for each worker (F5)
+function shardQueries(extra, out) {
+  if (mode === 'compare') {
+    const items = what.split(',');
+    const n = Math.min(workers, items.length);
+    return [...Array(n)].map((_, k) => `compare=${items.filter((_, i) => i % n === k).join(',')}${extra ? '&' + extra : ''}`);
+  }
+  if (workers === 1 || mode === 'framing') return [`${mode}&${what || ''}`];
+  const q = new URLSearchParams(what || '');
+  if (q.get('placement') !== 'keep' || q.get('redo')) throw new Error('detect --workers needs placement=keep (and no redo)');
+  // the sections detect.js would run (index.json: rebuilt sections), split into shards of about equal line counts
+  const index = JSON.parse(fs.readFileSync(path.join(VIEWER, 'public', 'data', 'index.json'), 'utf-8'));
+  let files = index.flatMap(ch => ch.sections).filter(s => s.rebuilt).map(s => s.file);
+  files = files.filter(f => !f.startsWith('cal_') || q.get('files')?.split(',').includes(f));   // as detect.js
+  if (q.get('files')) files = files.filter(f => q.get('files').split(',').includes(f));
+  const size = f => JSON.parse(fs.readFileSync(path.join(VIEWER, 'public', 'data', 'scenario', f), 'utf-8')).length;   // (the viewer's copy: calibration sections have no annotated file)
+  const shards = [...Array(Math.min(workers, files.length))].map(() => ({ files: [], lines: 0 }));
+  for (const f of files.map(f => [f, size(f)]).sort((a, b) => b[1] - a[1])) {
+    const s = shards.reduce((a, b) => (b.lines < a.lines ? b : a));
+    s.files.push(f[0]); s.lines += f[1];
+  }
+  return shards.map((s, k) => {
+    const sq = new URLSearchParams(q);
+    sq.set('files', s.files.join(','));
+    sq.set('out', out.replace(/\.json$/, `.shard${k}.json`));
+    return `detect&${sq.toString()}`;
+  });
+}
+
+function mergeShards(out, n) {
+  const dir = path.join(ROOT, 'archive', 'detect');
+  const merged = {}, timing = [];
+  for (let k = 0; k < n; k++) {
+    const p = path.join(dir, out.replace(/\.json$/, `.shard${k}.json`));
+    Object.assign(merged, JSON.parse(fs.readFileSync(p, 'utf-8')));
+    fs.unlinkSync(p);
+    const tp = p.replace(/\.json$/, '.timing.json');
+    if (fs.existsSync(tp)) { timing.push(JSON.parse(fs.readFileSync(tp, 'utf-8'))); fs.unlinkSync(tp); }
+  }
+  fs.writeFileSync(path.join(dir, out), JSON.stringify(merged, null, 1));
+  if (timing.length) fs.writeFileSync(path.join(dir, out.replace(/\.json$/, '.timing.json')), JSON.stringify(timing, null, 1));
+}
+
+// one page's run: wait for window.__done, reporting its status line and stalls
+async function drive(page, query, start, report) {
+  await page.goto(`http://localhost:${port}/?${query}`);
+  let last = '', lastChange = Date.now(), stalled = false;
+  for (;;) {
+    if (Date.now() - start > timeoutMs) throw new Error('timed out');
+    await page.waitForTimeout(2000);
+    const done = await page.evaluate(() => window.__done || null);
+    if (done) return done;
+    const s = await page.evaluate(() => document.querySelector('#status')?.textContent || '');
+    if (s && s !== last) { last = s; lastChange = Date.now(); stalled = false; report(s); }
+    // a status line that stays put for 2 minutes: say where the page is stuck (once per stall)
+    if (!stalled && Date.now() - lastChange > 120_000) {
+      stalled = true;
+      const d = await page.evaluate(() => {
+        const v = document.querySelector('#ref-video'), p = window.viewer?.player;
+        return { status: document.querySelector('#status')?.textContent, token: p?.token, auto: p?.auto, scale: p?.timeScale,
+          video: v && { src: v.src, readyState: v.readyState, networkState: v.networkState, seeking: v.seeking, t: v.currentTime, error: v.error?.message },
+          glLost: window.viewer?.app?.renderer?.gl?.isContextLost?.() };
+      }).catch(e => String(e));
+      console.log(`\n[stalled 2 min] ${query}: ${JSON.stringify(d)}`);
+    }
+  }
 }
 
 main().catch(e => { console.error(e); process.exit(1); });

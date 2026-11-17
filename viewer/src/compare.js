@@ -7,6 +7,7 @@
 // duration.
 import { after } from './clock.js';
 import { CLIENT_FRAME, KR_FRAME } from './stage.js';
+import { storedFrame, frameStats } from './frames.js';
 
 const $ = s => document.querySelector(s);
 
@@ -121,6 +122,21 @@ export class Compare {
     });
   }
 
+  // the game panel of the recording at t, as a canvas: from the frame store (F4), else by seeking the video
+  async panelAt(video, t) {
+    const frame = document.createElement('canvas');
+    frame.width = PANEL.w; frame.height = PANEL.h;
+    const stored = await storedFrame(video, t);
+    if (stored) {
+      frame.getContext('2d').drawImage(stored.img, PANEL.x - stored.dx, -stored.dy, PANEL.w, PANEL.h, 0, 0, PANEL.w, PANEL.h);
+      stored.img.close();
+    } else {
+      await this.seek(video, t);
+      frame.getContext('2d').drawImage(this.video, PANEL.x, 0, PANEL.w, PANEL.h, 0, 0, PANEL.w, PANEL.h);
+    }
+    return frame;
+  }
+
   async seek(video, t) {
     const src = `/recordings/${video}.mp4`;
     if (!this.video.src.endsWith(src)) {
@@ -129,9 +145,12 @@ export class Compare {
       await loaded;
     }
     if (Math.abs(this.video.currentTime - t) < 0.02) return;
+    const t0 = performance.now();
     const seeked = this.once('seeked');
     this.video.currentTime = t;
     await seeked;
+    this.seekMs = (this.seekMs || 0) + performance.now() - t0;
+    this.seeks = (this.seeks || 0) + 1;
   }
 
   // the sighting of a line that serves as its reference (the preferred source when asked)
@@ -188,6 +207,9 @@ export class Compare {
     this.runStart = null;
     this.playStart = new Map();
     this.checkMs = 0;
+    this.seekMs = 0;                    // time spent seeking the recording (F4: is the seek the cost?)
+    Object.assign(frameStats, { hits: 0, misses: 0, ms: 0 });
+    this.seeks = 0;
     this.onLine = e => {
       const id = e.detail.line.scenario_id;
       this.textStart.set(id, performance.now());
@@ -292,11 +314,8 @@ export class Compare {
     const sums = {}, frames = [];
     let thumbs = null;
     for (const [at, t] of moments) {
-      await this.seek(src.video, t);
+      const frame = await this.panelAt(src.video, t);
       const cv = (at != null && shots.get(at)) || this.app.view;
-      const frame = document.createElement('canvas');
-      frame.width = PANEL.w; frame.height = PANEL.h;
-      frame.getContext('2d').drawImage(this.video, PANEL.x, 0, PANEL.w, PANEL.h, 0, 0, PANEL.w, PANEL.h);
       const f = { at };
       for (const [k, reg] of Object.entries(REGIONS)) {
         f[k] = +corr(grayRegion(cv, cv.width, cv.height, reg), grayRegion(frame, PANEL.w, PANEL.h, reg)).toFixed(2);
@@ -326,10 +345,7 @@ export class Compare {
     }
     // bubble with the text complete on both sides: the viewer once typed in full, the recording at the end of the line
     if (!line.video && shots.get('full')) {
-      await this.seek(src.video, Math.max(u.t, u.end - 0.15));
-      const frame = document.createElement('canvas');
-      frame.width = PANEL.w; frame.height = PANEL.h;
-      frame.getContext('2d').drawImage(this.video, PANEL.x, 0, PANEL.w, PANEL.h, 0, 0, PANEL.w, PANEL.h);
+      const frame = await this.panelAt(src.video, Math.max(u.t, u.end - 0.15));
       const cv = shots.get('full');
       const c = corr(grayRegion(cv, cv.width, cv.height, REGIONS.bubble), grayRegion(frame, PANEL.w, PANEL.h, REGIONS.bubble));
       row.checks.bubble_full = { level: c >= 0.7 ? 'ok' : c >= 0.45 ? 'warn' : 'bad', value: +c.toFixed(2) };
@@ -371,7 +387,9 @@ export class Compare {
     const all = this.rows.flatMap(r => Object.entries(r.checks).map(([k, v]) => [k, v.level]));
     const count = lv => all.filter(([, l]) => l === lv).length;
     $('#summary').textContent = `${section.id}: ${this.rows.length} lines · ${count('ok')} ok · ${count('warn')} warn · ${count('bad')} bad`;
-    this.report = { section: section.id, recording: this.recording, rows: this.rows.map(({ thumbs, ...r }) => (this.partial ? { ...r, thumbs } : r)) };
+    this.report = { section: section.id, recording: this.recording, rows: this.rows.map(({ thumbs, ...r }) => (this.partial ? { ...r, thumbs } : r)),
+                    timing: { runMs: Math.round(performance.now() - (this.runStart ?? performance.now())), checkMs: Math.round(this.checkMs),
+                              seekMs: Math.round(this.seekMs), seeks: this.seeks, lines: this.rows.length, store: { ...frameStats } } };
     $('#export-report').disabled = false;
   }
 

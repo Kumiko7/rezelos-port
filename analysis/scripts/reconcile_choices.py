@@ -67,7 +67,10 @@ def load_ours():
             c = s.get('choice')
             if len(x['branch_list']) < 2:
                 continue
-            labs = [b['msg_quote_subject'] or (c['labels'][k] if c and k < len(c['labels']) else '') for k, b in enumerate(x['branch_list'])]
+            # ours as it was before the wiki overlay (apply_detections.py _src.pre_wiki), not as an earlier run left it
+            pre = s.get('pre_wiki') or {}
+            subj = pre.get('labels') or [b['msg_quote_subject'] for b in x['branch_list']]
+            labs = [subj[k] or (c['labels'][k] if c and k < len(c['labels']) else '') for k in range(len(x['branch_list']))]
             c = c or {}
             ch = s.get('choices') or []
             side = [0, 1]
@@ -75,10 +78,10 @@ def load_ours():
                 st = sim(labs[0], ch[0]) + sim(labs[1], ch[1]); cr = sim(labs[0], ch[1]) + sim(labs[1], ch[0])
                 if cr > st + 0.2:
                     side = [1, 0]
-            faces = c.get('faces') or [None, None]
+            faces = (pre.get('faces') if 'faces' in pre else c.get('faces')) or [None, None]
             out.append(dict(
                 section=sec, sid=x['scenario_id'], order=n, video=s['video'], t=s['t'],
-                labels=labs[:2], gains=[b['gain_points'] for b in x['branch_list']][:2],
+                labels=labs[:2], gains=(pre.get('gain_points') or [b['gain_points'] for b in x['branch_list']])[:2],
                 faces=[faces[side[k]] for k in (0, 1)], side=side,
                 has_choice=bool(s.get('choice')), locked=(c.get('locked') or [False, False])[:2], route=bool(c.get('route')),
                 reply=[bool(r) for r in (c.get('replies') or [None, None])][:2],

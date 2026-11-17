@@ -17,6 +17,7 @@ Read before working:
 | `archive/detect/` | Detection results (overlays) and comparison reports |
 | `archive/recordings/` | Recordings normalised to 1920×1080 with the game panel at x=552, 814×1080, 30 fps. `01_`–`08_` are くりあ (auto mode ×1, voices off); `sb_*` are straightbet8095 (tapped through, ×5 speed mode, voices on) |
 | `archive/recordings_sb/` | straightbet originals, 1080×1440, 60 fps. Use these when resolution matters |
+| `archive/frames/` | Frame store: the recording frames detection and comparison read, as the browser shows them (`frame_store.py`) |
 | `archive/files/AssetBundle/assets/` | The game's asset bundles (31k files). `apk/` holds the APKs |
 | `archive/server/` | Cached raw server responses. Never refetch what is cached |
 | `analysis/scripts/` | The pipeline (Python) |
@@ -40,6 +41,12 @@ node viewer/tools/run.mjs compare 1028@3,1010:83-110
 
 # card / motion detection (ends with check_detect.py; never apply results that fail it)
 node viewer/tools/run.mjs detect "files=ch001_s1019.json&out=cards_x.json"
+# --workers N runs N pages (compare, or detect with placement=keep); frames come from archive/frames
+node viewer/tools/run.mjs detect "placement=keep&out=cards_x.json" --workers 4
+
+# recording frames for detection / comparison (after build_data.py); which stages are stale
+.venv/Scripts/python.exe -I -X utf8 analysis/scripts/frame_store.py build --workers 4
+.venv/Scripts/python.exe -I -X utf8 analysis/scripts/pipeline.py status
 
 # interactive viewer (port 5180): use the preview tool, not a shell
 npm run dev --prefix viewer
@@ -49,6 +56,14 @@ Pipeline order is in `docs/findings.md` ("Re-running the pipeline"). Backgrounds
 
 ## Rules
 
+- Waiting on a long run: one notification when the whole run ends or fails, never one per section, scene or item, and no progress messages in between. A watcher such as `Monitor` or an `until` loop emits a single line at the end.
+- Decode once, score many. A full pass re-decodes the recordings and re-renders each time: `run.mjs compare` about 2.5 minutes a scene, about 1.5 s a line; card detection and effect scans take tens of minutes. Before tuning anything:
+  - cache the expensive part: frames, proxies, renders, per-line stacks (F4 frame store);
+  - tune and validate on a small fixed set held in memory, so a change takes seconds;
+  - answer what you can from outputs that already exist (overlays, saved compare reports);
+  - run the full pass once per accepted design, not once per try.
+
+  S4/D4's effect matcher spent 20–30 minutes a scan on changes that touched only thresholds. A D5 before/after compare of 8 scenes is 20 minutes each way.
 - The recordings are the source of truth for scenario data. The client (decompiled code, assets, real-client captures) is the source of truth for behaviour. Server data only donates metadata.
 - Prefer reading the client over fitting to video. If you must fit, fit on one sample and validate on another.
 - A model's reading of text or an image is a candidate, never evidence.
@@ -62,4 +77,4 @@ Pipeline order is in `docs/findings.md` ("Re-running the pipeline"). Backgrounds
 - Record findings in `docs/findings.md` as they are made. Commit at each verified checkpoint (a work package applied and its checks passing), with the configured git identity and no attribution lines. Do not commit files another agent is still writing.
 - Subagents run one at a time (shared rate limit), on a cheaper model, each with a written brief and a note in `docs/notes/` as its deliverable. Review the result before the next one starts.
 - Changes to published data go through the pipeline, after a backup under `archive/backup/`, and are followed by `check_structure.py` and a key-matched before/after diff (`diff_fields.py`) showing that only the intended fields moved.
-- Published data must be reproducible: one `apply_detections.py` run over the build and the overlays gives it, and a second run changes nothing. Check that after changing the apply rules.
+- Published data must be reproducible: `apply_detections.py` starts from `archive/scenario_build` and the overlays, and two runs give the same files. An overlay must not be computed from published values it changes itself (read `_src.pre_wiki`-style snapshots instead). Check after changing the apply rules.

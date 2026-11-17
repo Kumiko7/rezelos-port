@@ -8,11 +8,19 @@
 
 usage: build_data.py
 """
-import glob, json, os, re, shutil
+import glob, json, os, re, shutil, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 A = os.path.join(ROOT, 'archive')
 OUT = os.path.join(ROOT, 'viewer', 'public', 'data')
+
+
+def write_json(path, obj, **kw):
+    """Write only when the content changes, so a file's time says when it last changed (pipeline.py status reads it)."""
+    text = json.dumps(obj, ensure_ascii=False, **kw)
+    if os.path.exists(path) and open(path, encoding='utf-8').read() == text:
+        return
+    open(path, 'w', encoding='utf-8').write(text)
 
 
 def main():
@@ -59,7 +67,7 @@ def main():
                     'scenes': [{'num': 1, 'name': fname[4:-5], 'anime': False}]})
     if cal:
         index.append({'id': 99, 'name': 'calibration', 'title': 'calibration', 'sections': cal})
-    json.dump(index,open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    write_json(os.path.join(OUT, 'index.json'), index, indent=1)
 
     # speaker name -> Live2D character id, from the game's own speaker tags: each server
     # line flags its speaking cast slot in talk_chara ("0\n1": the second of two), set on
@@ -89,7 +97,7 @@ def main():
     if os.path.exists(learned):
         for name, v in json.load(open(learned, encoding='utf-8')).items():
             speakers.setdefault(name, v['id'])
-    json.dump(speakers, open(os.path.join(OUT, 'speakers.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    write_json(os.path.join(OUT, 'speakers.json'), speakers, indent=1)
 
     # reference timelines: what each recording showed, line by line
     titles = {}
@@ -108,16 +116,18 @@ def main():
             cards.update(json.load(open(os.path.join(A, f), encoding='utf-8')))
     for v in titles:
         units = json.load(open(os.path.join(A, 'ocr_units', v + '.json'), encoding='utf-8'))
-        json.dump({'video': v, 'cards': cards.get(v, []),
-                   'lines': [{'t': u['start'], 'end': u['end'], 'name': u['name'], 'text': u['text'], 'box': u['box'],
-                              'extras': u['extras']} for u in units]},
-                  open(os.path.join(OUT, 'reference', v + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+        write_json(os.path.join(OUT, 'reference', v + '.json'),
+                   {'video': v, 'cards': cards.get(v, []),
+                    'lines': [{'t': u['start'], 'end': u['end'], 'name': u['name'], 'text': u['text'], 'box': u['box'],
+                               'extras': u['extras']} for u in units]})
     for p in glob.glob(os.path.join(A, 'calibration', 'reference', 'cl_*.json')):     # client captures
         shutil.copy2(p, os.path.join(OUT, 'reference', os.path.basename(p)))
         v = os.path.basename(p)[:-5]
         titles[v] = {'youtube': '', 'title': f'real client capture {v[3:]}', 'duration': ''}
     json.dump(titles, open(os.path.join(OUT, 'recordings.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(sum(len(c['sections']) for c in index), 'sections;', len(titles), 'recordings')
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'analysis', 'scripts'))
+    __import__('pipeline').stamp('viewer data')
 
 
 if __name__ == '__main__':

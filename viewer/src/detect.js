@@ -13,6 +13,7 @@
 import * as PIXI from 'pixi.js';
 import { Stage, W, H, family, KR_FRAME } from './stage.js';
 import { loadMotion, nextState } from './live2d_motion.js';
+import { storedFrame, frameStats } from './frames.js';
 
 export const PANEL = { x: 552, w: 814, h: 1080 };
 export const SW = 204, SH = 272;                       // compare size: the panel at 1/4
@@ -64,8 +65,19 @@ export class Recording {
   // z: the recording shows its scene z times larger about the panel centre than the viewer does (framing.js);
   // the frame is sampled from the correspondingly larger window, so the viewer's coordinates apply to it
   async frame(name, t, z = 1) {
-    await this.seek(name, t);
-    return this.grab(z);
+    const t0 = performance.now();
+    const stored = await storedFrame(name, t);      // the frame store (F4), else a seek
+    let px;
+    if (stored) {
+      px = this.grab(z, stored.img, stored.dx, stored.dy);
+      stored.img.close();
+    } else {
+      await this.seek(name, t);
+      px = this.grab(z);
+    }
+    this.ms = (this.ms || 0) + performance.now() - t0;   // time spent getting recording frames (F4)
+    this.n = (this.n || 0) + 1;
+    return px;
   }
 
   async seek(name, t) {
@@ -85,8 +97,9 @@ export class Recording {
     await presented;
   }
 
-  grab(z = 1) {
-    this.ctx.drawImage(this.video, PANEL.x + PANEL.w * (0.5 - 0.5 * z), PANEL.h * (0.5 - 0.5 * z), PANEL.w * z, PANEL.h * z, 0, 0, SW, SH);
+  grab(z = 1, src = this.video, dx = 0, dy = 0) {
+    this.ctx.clearRect(0, 0, SW, SH);
+    this.ctx.drawImage(src, PANEL.x + PANEL.w * (0.5 - 0.5 * z) - dx, PANEL.h * (0.5 - 0.5 * z) - dy, PANEL.w * z, PANEL.h * z, 0, 0, SW, SH);
     return this.ctx.getImageData(0, 0, SW, SH).data;
   }
 }
@@ -108,6 +121,7 @@ export function sanity(res) {
 }
 
 export async function run(app, status) {
+  const runT0 = performance.now();
   const models = await (await fetch('/live2d/index.json')).json();
   const speakers = await (await fetch('/data/speakers.json')).json().catch(() => ({}));   // learned: build_data.py
   const families = {};
@@ -153,7 +167,8 @@ export async function run(app, status) {
   const rec = new Recording();
   window.__detect = { render, rec, stage, vec, CARD_REGION, SW, SH };     // for checking renders from the console
   const index = await (await fetch('/data/index.json')).json();
-  const files = index.flatMap(ch => ch.sections).filter(s => s.rebuilt).map(s => s.file);
+  // (calibration sections, cal_*, are real-client captures with their own known data: not detected unless named in files=)
+  const files = index.flatMap(ch => ch.sections).filter(s => s.rebuilt && (!s.file.startsWith('cal_') || new URLSearchParams(location.search).get('files')?.split(',').includes(s.file))).map(s => s.file);
   const data = {};
   for (const f of files) data[f] = await (await fetch(`/data/scenario/${f}`)).json();
   const usable = x => x._src?.video && x._src.t != null && !x.video && x.scenario_type !== 4;
@@ -370,6 +385,9 @@ export async function run(app, status) {
     }
     // &out=<name>.json for partial runs (merge them afterwards)
     await fetch(`/__save?name=${params.get('out') || 'cards.json'}`, { method: 'POST', body: JSON.stringify(out, null, 1) });
+    // where the time went (F4): frames from the recording vs everything else (renders, scoring)
+    await fetch(`/__save?name=${(params.get('out') || 'cards.json').replace(/\.json$/, '')}.timing.json`, { method: 'POST',
+      body: JSON.stringify({ runMs: Math.round(performance.now() - runT0), frameMs: Math.round(rec.ms || 0), frames: rec.n || 0, store: frameStats }) });
     console.log('detect', file, res.filter(r => !r.skipped).length, 'lines', JSON.stringify(sanity(res)));
   }
   status('detection done: archive/detect/cards.json');

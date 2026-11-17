@@ -256,6 +256,20 @@ export class Player extends EventTarget {
       await this.swapping;
       this.swapping = null;
       await st.swapCharacter(null);
+    } else if (rebuilt && line._src.shown) {
+      // rebuilt lines since D5 (2026-11-17): `character` is the one card the recording shows (apply_shown_cards), so
+      // it is drawn as the client draws it. The motion: the detected act (named on the line's outfit in `motion`),
+      // the idle loop where detection saw it or the card changed; on lines without a reading, the data's motion
+      const ids = chars.map(c => c.split(':')[0].trim().toLowerCase());
+      const before = this.swapping ? this.cardBefore : st.current?.id;
+      await this.swapping;
+      this.swapping = null;
+      await st.swapCharacter(ids);
+      const id = ids[0], m = motions[0]?.trim();
+      if (id && seen && line._src.card) {
+        if (line._src.card_motion && m) st.playMotion(m);
+        else if (line._src.card_idle || id !== before) st.playMotion(`AC_${id}__default`);
+      } else if (id && m) st.playMotion(m);
     } else if (seen) {
       // detected from the recording (detect.js): who is on screen, and the motion it starts
       const before = this.swapping ? this.cardBefore : st.current?.id;
@@ -377,7 +391,9 @@ export class Player extends EventTarget {
     st.playVoice(null);
     arrow?.show(false);
     const following = this.byId.get(this.nextOf(line, pick));
-    const card = following?._src && 'card' in following._src ? following._src.card : undefined;
+    const card = following?._src?.shown && following._src.kind !== 'client'
+      ? (following.character.split('\n')[0].split(':')[0].trim().toLowerCase() || null)   // D5: the line's one card
+      : following?._src && 'card' in following._src ? following._src.card : undefined;
     if (choice) {
       // the bubbles leave over the blurred, empty screen; the next line's card comes back
       const big = this.largeShown;

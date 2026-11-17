@@ -38,6 +38,35 @@ function recordings() {
   return { name: 'recordings', configureServer: setup, configurePreviewServer: setup };
 }
 
+// GET /frames/<video>?t=<seconds>: the recording's frame at t from the frame store (analysis/scripts/frame_store.py,
+// F4): a JPEG of the game panel, 404 when that frame is not stored (the caller seeks the video instead)
+const FRAMES = path.resolve(__dirname, '../archive/frames');
+
+function frames() {
+  const setup = server => {
+    const indexes = new Map();
+    const index = video => {
+      if (!indexes.has(video)) {
+        const p = path.join(FRAMES, video + '.json');
+        indexes.set(video, fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf-8')) : null);
+      }
+      return indexes.get(video);
+    };
+    server.middlewares.use('/frames', (req, res, next) => {
+      const u = new URL(req.url, 'http://x');
+      const video = decodeURIComponent(u.pathname.slice(1)).replace(/[^\w.-]/g, '');
+      const ix = index(video), t = +u.searchParams.get('t');
+      // the frame shown at t (frame_store.frame_index)
+      const hit = ix && Number.isFinite(t) && ix.frames[Math.floor(t * ix.fps + 1e-6)];
+      if (!hit) { res.statusCode = 404; return res.end(); }
+      const [start, len] = hit;
+      res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Content-Length': len, 'X-Crop': ix.crop.join(',') });
+      send(path.join(FRAMES, video + '.pack'), res, { start, end: start + len - 1 });
+    });
+  };
+  return { name: 'frames', configureServer: setup, configurePreviewServer: setup };
+}
+
 // POST /__snap?name=x with a PNG body saves it to ../archive/snaps/x.png
 // (full-resolution frames for checking the viewer against the recordings);
 // POST /__save?name=x.json saves detection results to ../archive/detect/.
@@ -83,7 +112,7 @@ function publicFromDisk() {
 }
 
 export default defineConfig({
-  plugins: [recordings(), snaps(), publicFromDisk()],
+  plugins: [recordings(), frames(), snaps(), publicFromDisk()],
   server: { port: 5180 },
   build: { copyPublicDir: false },
   preview: { port: 5181 },

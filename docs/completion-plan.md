@@ -2,15 +2,15 @@
 
 Written 2026-11-10. Based on the previous session's transcript ("Download first scenario to archive", 2026-10-27 to 11-05), `docs/findings.md`, and an audit of the repository at commit `affdf3a`. Nothing in this plan is implemented yet.
 
-## Status (2026-11-15)
+## Status (2026-11-17)
 
 Per package: what happened and where the plan has not held. Notes in `docs/notes/`.
 
 |Package|State|Note|
 |-|-|-|
 |F1 CLAUDE.md|done||
-|F2 overlays / reproducible apply|mostly|Overlays keyed by `(video, t)`; one `apply\_detections.py` run reproduces the published data (2026-11-15). "Rebuild twice, identical" not tested|
-|F3 driver, F4 frame store, F5 parallel runner|not started|Comparison runs one section at a time (\~1.5 s/line); full chapter about 3 h|
+|F2 overlays / reproducible apply|done (2026-11-17)|`apply_detections.py` starts from `archive/scenario_build` every run; `reconcile_choices.py` reads `_src.pre_wiki`; deterministic ties. Two runs identical; an independent rebuild + apply equals the published data (`docs/notes/f2-f3-reproducible-publish.md`)|
+|F3 driver, F4 frame store, F5 parallel runner|F4, F5 done; F3 status only (2026-11-17)|F4: `frame_store.py` (75k frames, 11 GB), card results match the seek path within noise; straightbet frames are stretched by the browser (SAR 405:407), reproduced. F5: `run.mjs --workers N`; chapter 1 cards in 13 min on 4 pages. F3: `pipeline.py status` (stale stages from stamps / times); no automatic re-run (`docs/notes/f4-f5-frame-store-shards.md`, `f2-f3-reproducible-publish.md`)|
 |F6 golden set|**not started**|Every precision figure so far comes from samples read by a model: candidates, not evidence (see below)|
 |F7 decompile, S1 spec|done / partial|`docs/client-spec.md`; open: `quote\_voice`, `position`, wipe units, prefab constants|
 |S0 searches|done|No original scenario data anywhere; fan wiki gave chapter 1 choices and stats|
@@ -21,7 +21,7 @@ Per package: what happened and where the plan has not held. Notes in `docs/notes
 |D2 text|**short of target**|69% verified, 1,045 lines corrected, 846 unresolved (424 dakuten ambiguity). The 99.5% automatic target is not reachable from the recordings alone|
 |D3 choices, D8 rewards/faces|done for chapter 1|wiki points with signs confirmed by the arrow detector; faces by the client rule|
 |D4 commands|**every type has a detector; golden-set precision waits on F6**|Applied: setjunction 24, wipes 8, item cut-ins 56, flash02 51, other playfx 63 (zangeki01/02, protect01, iceshield01, smoke01, ...), black fog on 69 lines (playfxstate), quake,cardquake on 262 lines (2026-11-16, `detect_quake.py`). Looked for and not found in chapters 0-1: mid-line cardout, profileset (heartbeat pulse, sepia, negative; the subtle profiles are within 5%), lensflare (draws nothing in the client); wait (the client rule is known, the x1 residual tail is index gaps). Held: loop quakes, 8 flash02 at a line change, 1 vignette (`docs/notes/d4-quake-cardout-profile-wait.md`). Precision is recorded against the library and real-client negatives, not a golden set|
-|D5 characters, outfits|in progress|outfits per scene, empty screens (`d5-outfits.md`). 2026-11-15: the real client shows every `character` entry side by side, the recordings one card: `character` must become the shown card (4,277 ch001 lines list 2-3), with the viewer rendering the list as the client does (S4 `cards` calibration)|
+|D5 characters, outfits|done for chapter 1 (2026-11-17)|outfits per scene, empty screens (`d5-outfits.md`); `character` = the one card on screen (`d5-shown-cards.md`): confident card, else empty / picture / narration, else the speaker (98–99% on read lines, out of sample), else the previous card. Golden-set precision waits on F6|
 |V1 commands in the player|done (2026-11-16)|follow-ups: client wipes (`wipe_side_l`), slot-2 waits on 18 lines, explosion01 order (`docs/notes/v1-followups.md`)|
 |V4 fog|done|fog states from the real client (probe_state/state2): the data now has trigger 1 where the fog closed (60 lines, fog_states.py); the viewer switches the running fog's state; fog lines' level residual in line with other lines (1025 11.8 vs 5.8, 1028 9.8 vs 11.9, 1009 12.9 vs 11.2); docs/notes/v4-fog.md. 2026-11-16: the dark night backgrounds were the くりあ uploads' tone (mapped back in compare/fog_states); the fog's main system was never drawn (noise NaN in bgfx.js), fixed and the size refit on the client probe (5.4, shared with other effects): fog lines vs recordings 7.5 / 7.3 / 5.9 against 3-5 for other lines. Open: state 1's close-then-reopen movement; state 0 about 11 too dark|
 |V2|done (timing)|Line-to-line timing against real-client captures of cal_cards / cal_text / cal_flow at ×1: 17/18, 10/15 and 9/14 intervals within 0.1 s; slot-2 advance rule, cut-in hold, background dissolve; docs/notes/v2-client-calibration.md. Placement / viewport not redone here|
