@@ -7,7 +7,7 @@
   archive/detect/motions_d6.json (viewer ?detect&motions=traj, D6) -> the act motion as a trajectory, speed mode
                                      handled: where it leads by D6_LEAD it replaces the card step's motion decision
                                      (an act into the card's motion slot; no new act empties the slot, so the previous
-                                     motion carries on); _src.motion_d6 = [decision, lead]
+                                     motion carries on); _src.motion_d6 = [decision, how, sightings]
   archive/detect/placement.json  (viewer ?detect)  -> viewer/public/live2d/placement.json
   archive/detect/points.json     (detect_points.py) -> _src.points, the bar's values per line
   archive/detect/bgm_music.json  (detect_bgm.py)    -> bg_music where a track starts, stopbgm where it stops
@@ -62,10 +62,13 @@ OUTFIT_TIE = 0.035                      # an outfit must beat its family's runne
                                         # outfits win by >= 0.039 (ferris_dress01 0.040, felt 0.039), look-alikes
                                         # sharing head and hair stay <= 0.033 (emilia_nemaki03 vs emilia01)
 MOTION_MARGIN = 0.02
-D6_LEAD = 0.015                         # motions_d6.json (D6, 2026-11-17): a trajectory decision is applied when it leads
-                                        # every hypothesis of another class by this. On the held-out cross-source half,
-                                        # the same lines' くりあ and straightbet sightings agree on 57 of 60 pairs where
-                                        # both lead by it; real-client truth: docs/notes/d6-motions.md
+D6_VARIANT = 'v0'                       # motions_d6.json (D6, 2026-11-17): the scoring variant applied (face + card
+                                        # correlation; the pixel-weighted and deviation variants gave no more coverage
+                                        # at the same cross-source agreement, docs/notes/d6-motions.md)
+D6_LEAD = {1: 0.015, 5: 0.01}           # a sighting's decision counts when it leads every hypothesis of another class by
+                                        # this, per speed. x1 (くりあ): the held-out cross-source pairs agree on 57/61 at
+                                        # 0.015. x5 (straightbet): sightings leading by 0.01-0.015 agree with confident
+                                        # くりあ sightings of the same line on 30/32; the client at x5: 20/20 at 0.01
 # Outfits are decided per scene, not per line (2026-11-15). A character keeps one outfit through a scene, and the
 # detector separates some families' outfits cleanly (Subaru: butler scenes vote butler on nearly every line) but not
 # others (Emilia: emilia01 / 02 / nemaki03 votes scatter within one scene, and frames showed emilia01 where nemaki03
@@ -654,6 +657,50 @@ def apply_slot2_waits(lines, overlay, stats):
             stats['wait_slot2'] += 1
 
 
+d6_dominant = set()                     # (video, card, act): see d6_dominance
+
+
+def d6_dominance(d6_all):
+    """(video, card, act) where one act takes at least half of five or more confident decisions of that card in that
+    recording. Such a run looks like a bias, not a reading: straightbet's Elsa wins act_nayamu on 9 of 12 confident
+    lines of sb_voYBV1xjY, and over the chapter these decisions agree with the くりあ sightings of the same lines on
+    7/12 against 356/414 for the others. They do not count as confident."""
+    by = collections.defaultdict(collections.Counter)
+    for rows in d6_all.values():
+        for r in rows:
+            for sg in r.get('sightings', []):
+                res = sg['v'][D6_VARIANT]
+                if res['lead'] >= D6_LEAD[5 if sg['video'].startswith('sb_') else 1]:
+                    by[(sg['video'], r['card'])]['none' if res['best'] in ('carry', 'idle', 'loop') else res['best']] += 1
+    out = set()
+    for (video, card), c in by.items():
+        n = sum(c.values())
+        for act, m in c.items():
+            if act != 'none' and n >= 5 and m / n >= 0.5:
+                out.add((video, card, act))
+    return out
+
+
+def d6_decision(e, src):
+    """A line's motion from motions_d6.json (D6): each sighting's D6_VARIANT decision, where it leads by its speed's
+    D6_LEAD; the class all those confident sightings agree on ('none' = carry / idle / loop). Returns (class or None,
+    'confident' / 'below lead' / 'conflict', the reference sighting's own best hypothesis: idle or not for 'none').
+    """
+    sure, own = [], None
+    for sg in e['sightings']:
+        res = sg['v'][D6_VARIANT]
+        if (sg['video'], round(sg['t'], 2)) == (src.get('video'), round(src.get('t', -1), 2)):
+            own = res['best']
+        speed = 5 if sg['video'].startswith('sb_') else 1
+        if res['lead'] >= D6_LEAD[speed] and (sg['video'], e['card'], res['best']) not in d6_dominant:
+            sure.append('none' if res['best'] in ('carry', 'idle', 'loop') else res['best'])
+    if not sure:
+        return None, 'below lead', own
+    if len(set(sure)) > 1:
+        return None, 'conflict', own
+    return sure[0], 'confident', own
+
+
 def main():
     global ANN, DETECT
     scenario, scratch = os.path.join(ARCHIVE, 'scenario'), False
@@ -673,7 +720,9 @@ def main():
             scratch = True
     os.makedirs(scenario, exist_ok=True)
     bg, cards, points, music = load('bg.json'), load('cards.json'), load('points.json'), load('bgm_music.json')
-    d6 = {(r['video'], round(r['t'], 2)): r for v in (load('motions_d6.json') or {}).values() for r in v}
+    d6_all = load('motions_d6.json') or {}
+    d6 = {(sg['video'], round(sg['t'], 2)): r for v in d6_all.values() for r in v for sg in r.get('sightings', [])}
+    d6_dominant.update(d6_dominance(d6_all))
     d6_stats = collections.Counter()
     wiki = (json.load(open(os.path.join(DETECT, 'choices_wiki.json'), encoding='utf-8')) if os.path.exists(os.path.join(DETECT, 'choices_wiki.json')) else {'entries': {}})['entries']
     wiki_by_section = collections.defaultdict(dict)
@@ -838,28 +887,30 @@ def main():
             e = d6.get((src.get('video'), round(src.get('t', -1), 2)))
             src.pop('motion_d6', None)
             if e and not e.get('skipped') and e['card'] == r['card']:
-                src['motion_d6'] = [e['best'], e['lead']]
-                if e['lead'] >= D6_LEAD:
+                best, how, own = d6_decision(e, src)
+                src['motion_d6'] = [best, how, len(e['sightings'])]
+                if best:
                     motions = ((x['motion'].split(NL) if x['motion'] else []) + [''] * len(cast))[:len(cast)]
-                    if e['best'] in ('carry', 'idle', 'loop'):
+                    if best == 'none':
                         src.pop('card_motion', None)
-                        if e['best'] == 'idle':
+                        if own == 'idle':
                             src['card_idle'] = True
                         else:
                             src.pop('card_idle', None)
                         new = ''
                     else:
                         src.pop('card_idle', None)
-                        src['card_motion'] = f"ac_{e['card']}_{e['best']}"
-                        new = motion_for(cid, f"AC_{e['card']}_{e['best']}") or f"AC_{e['card']}_{e['best']}"
+                        src['card_motion'] = f"ac_{e['card']}_{best}"
+                        new = motion_for(cid, f"AC_{e['card']}_{best}") or f"AC_{e['card']}_{best}"
                     if motions[slot].strip() != new:
                         src.setdefault('data_motion', x['motion'])
                         motions[slot] = new
                         d6_stats['changed'] += 1
                     x['motion'] = NL.join(motions) if any(m.strip() for m in motions) else ''
                     d6_stats['applied'] += 1
+                    d6_stats[f'applied, {len(e["sightings"])} sighting(s)'] += 1
                 else:
-                    d6_stats['below lead'] += 1
+                    d6_stats[how] += 1
         apply_shown_cards(lines, speaker_fam, tagged, shown_stats)
         apply_scene_outfits(lines, votes, groups, outfit_stats)
         strip_commands(lines)           # (before apply_bgm / apply_sfx, which rebuild stopbgm / stopse in the free slots)

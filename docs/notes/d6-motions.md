@@ -175,21 +175,127 @@ one-frame decision (all くりあ references there) matched on 69 (63%).
 The first design (×1 +0.4, lead 0.01) had made the くりあ ranges worse; see above. This comparison is a coarse check for
 motions: the scene and card regions are mostly background and body.
 
+## Raising coverage (2026-11-17, second pass)
+
+### Scoring variants: no gain
+
+`motion_run.js` computes four variants from the same renders. The set mode scores the evaluation sets
+(`viewer/public/data/mtraj_eval.json`: the calibration captures and both cross halves, 994 sightings), and
+`motion_traj.py evalsets` reports them:
+- `v0`: face + card correlation, as before;
+- `w`: the card region at half resolution, each pixel weighted by the candidates' spread there at that moment;
+- `d`: correlation of the deviations from the candidates' mean render;
+- `dw`: `d` with the weights.
+
+| Variant, lead | Held-out agreement | Coverage くりあ / straightbet | Real-client ×1 |
+| --- | --- | --- | --- |
+| `v0`, 0.015 | 57/61 | 0.60 / 0.38 | 46/47 |
+| `w`, 0.035 | 34/38 | 0.62 / 0.25 | 33/34 |
+| `dw`, 0.02 | 91/127 (72%) | 0.87 / 0.69 | 60/62 |
+
+- `w` widens the lead scale but gives no more coverage at the same agreement.
+- `d` and `dw` are the best on the clean captures but disagree across sources on story footage, so their confidence
+  does not carry over.
+- The straightbet client's background framing (1/0.9; `CLIENT_FRAME`, now used for `sb_` and `cl_` sightings) moved
+  every variant by a line or two.
+
+`v0` stays.
+
+### Per-source thresholds
+
+Straightbet sightings leading by 0.01–0.015 agree with confident くりあ sightings of the same line on 15/17 (tuning)
+and 15/15 (held-out); the client at ×5 is 20/20 at 0.01. Below 0.01 they agree on 55–62%, no better than the old
+decisions.
+
+くりあ sightings leading by 0.01–0.015 agree with confident straightbet sightings on 5/5 and 6/8. Too few lines, so
+くりあ stays at 0.015.
+
+So `D6_LEAD` = {×1: 0.015, ×5: 0.01}.
+
+### Every sighting of a line
+
+The production run now scores every sighting (`sightings=all`):
+- the previous line comes from each recording's timeline, at most 3 entries back;
+- a line's decision is the class all its confident sightings agree on;
+- confident sightings that disagree (4–8% of two-sighting lines in the cross halves) keep the old decision.
+
+Averaging the sightings' scores was tried first. It lowered coverage: 123 lines confident against 135 for the くりあ
+sighting alone, on the tuning half.
+
+### The old decisions
+
+Where D6 is confident (reference sightings, first production run), the old one-frame decision matched it on 466/687
+くりあ lines (68%) and 867/1,528 straightbet lines (57%).
+
+### A bias filter
+
+One act winning a character's lines throughout a recording looks like a bias, not a reading. Example: straightbet's
+Elsa wins act_nayamu with a lead of ~0.08 on 9 of 12 confident lines of `sb_voYBV1xjY`, including lines where the くりあ
+sighting confidently shows ikaru. The viewer comparison showed the two such lines in 1025 getting worse (−0.11, −0.13).
+
+Over the chapter:
+- 13 recording-and-card groups have one act taking at least half of five or more confident decisions;
+- the straightbet decisions in those groups agree with the くりあ sightings of the same lines on 7/12, against 356/414
+  for the others;
+- they no longer count as confident (`d6_dominance`, 54 lines).
+
+### Result
+
+The run over every sighting:
+- `sightings=all`, 48.9 minutes on 4 pages;
+- 1,309 lines have 2–5 sightings;
+- `motion_traj.py check` passed.
+
+Applied on 2,753 of 5,148 lines (54%; was 2,256, 44%):
+
+| Applied from | Lines |
+| --- | --- |
+| 1 sighting | 1,917 |
+| 2 sightings | 720 |
+| 3–5 sightings | 116 |
+
+- 1,481 lines changed.
+- Below the lead: 2,329.
+- Confident sightings disagreeing: 66.
+- `check_structure.py`: 2 hard errors, as before.
+- `diff_fields.py` against `archive/backup/d6_before`: only `motion` (1,459 lines) and the motion `_src` keys moved.
+- Two apply runs are identical.
+
+**Full-chapter cross-source agreement.** Lines whose くりあ and straightbet sightings are both confident (excluding
+dominated decisions) agree on 356/414 (86%). That is lower than the 91–95% of the cross halves, which were runs of clean
+consecutive lines. It implies roughly 93% per confident sighting on story footage.
+
+Viewer comparison against `d6pre`, mean card correlation per moment at 0.5 / 1 / 1.5 / 2 s:
+
+| Range | After | Lines better / worse |
+| --- | --- | --- |
+| 1010:83-110 | .657 .660 .700 .730 | 3 / 2 |
+| 1025:80-95 | .672 .675 .777 .718 | 0 / 0 |
+| 1042:1-40 | .678 .637 .640 .651 | 5 / 5 |
+| 1013:100-140 | .617 .607 .627 .618 | 3 / 1 |
+
 ## Done-when
 
 "Golden agreement ≥ 95%" cannot be scored: F6 (the golden set) does not exist. In its place:
-- **Real-client truth**, at the applied lead: ×1 48/49, ×5 16/16.
-- **Story footage, held-out cross-source agreement** at the applied lead: 57/60 (95%), covering 59% of くりあ and 36%
-  of straightbet sightings. Two sightings agreeing is not truth, but they are independent recordings at different
-  speeds.
+
+| Check | Result |
+| --- | --- |
+| Real client ×1, lead 0.015 | 46/47 |
+| Real client ×5, lead 0.01 | 20/20 |
+| Story footage, held-out cross halves, くりあ 0.015 / straightbet 0.01 | 72/76 (tuning half 77/85) |
+| Story footage, whole chapter, both sources confident | 356/414 (86%) |
+
+Two sightings agreeing is not truth, but they are independent recordings at different speeds.
 
 ## Open
 
-- **Below the lead (2,892 lines)** keep the old one-frame decision. For straightbet lines that is the wrong-time
-  decision. On the client captures, D6's own below-lead decisions are right only about 60% of the time, no better.
-- **More discriminating scores.** Every hypothesis scores ~0.8, because the static body dominates. Weighting the pixels
-  where the hypotheses' renders differ, or summing both sightings of a line (1,113 lines have both), would raise
-  coverage.
+- **Below the lead (2,329 lines)** keep the old one-frame decision.
+  - For straightbet that is the wrong-time decision.
+  - D6's below-lead straightbet decisions agree with confident くりあ sightings on only 55–62%, no better.
+- **More discriminating scores.**
+  - Pixel weighting and deviation scores did not help on story footage (above).
+  - What separates hypotheses on story lines is still open. Candidates: a matcher per body region (head tilt, arms);
+    the talk layer and blinks rendered.
 - **The viewer's own motion timing.** Whether the viewer starts a motion where the client does, relative to the first
   text (the offsets above say the sources differ by ~0.7 s at ×1), was not checked.
 - **`subaru_butler02`:** link butler01's motions in the viewer data (91 lines).

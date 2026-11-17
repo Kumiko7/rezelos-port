@@ -88,6 +88,9 @@ async function main() {
     } else if (/(?:^|&)motions=cache(?:&|$)/.test(what || '')) {
       console.log(`motion cache in ${minutes} min: archive/detect/${out}${queries.length > 1 ? ' (shards)' : ''}`);
       status = 0;
+    } else if (/(?:^|&)motions=traj(?:&|$)/.test(what || '') && /(?:^|&)set=/.test(what || '')) {
+      console.log(`motions (set) in ${minutes} min: archive/detect/${out}${queries.length > 1 ? ' (shards)' : ''}`);
+      status = 0;
     } else if (/(?:^|&)motions=traj(?:&|$)/.test(what || '')) {     // D6: its own sanity check
       if (queries.length > 1) mergeShards(out, queries.length);
       console.log(`motions in ${minutes} min: archive/detect/${out}`);
@@ -115,6 +118,14 @@ function shardQueries(extra, out) {
   }
   if (workers === 1 || mode === 'framing') return [`${mode}&${what || ''}`];
   const q = new URLSearchParams(what || '');
+  if (q.get('motions') === 'traj' && q.get('set')) {   // D6 evaluation sets: sequences dealt out in turn, one file per page
+    return [...Array(workers)].map((_, k) => {
+      const sq = new URLSearchParams(q);
+      sq.set('shard', `${k}/${workers}`);
+      sq.set('out', out.replace(/\.json$/, `.shard${k}.json`));
+      return `detect&${sq.toString()}`;
+    });
+  }
   if (q.get('motions') === 'cache') {         // D6 motion cache: the set's entries dealt out in turn, one binary per page
     return [...Array(workers)].map((_, k) => {
       const sq = new URLSearchParams(q);

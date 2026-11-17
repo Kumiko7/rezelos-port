@@ -18,6 +18,7 @@ usage:
   motion_traj.py set cal                     -> viewer/public/data/mcache_cal.json
   motion_traj.py set cross <part> <seed>     -> viewer/public/data/mcache_cross<part>.json (0 tune, 1 held out)
   motion_traj.py score <cache.bin> [...]     -> the tuning report
+  motion_traj.py evalsets <set results (shard globs)>   the scoring variants on the evaluation sets
   motion_traj.py check <motions.json>        sanity of a production run (run.mjs detect "motions=traj..."): fails when
                                              one act wins most lines, hypotheses score alike (renders broke), or lines
                                              are missing their act hypotheses
@@ -339,21 +340,25 @@ def report(entries, sc, margin=0.03, show=False):
     return out, res
 
 
-def check(path):
-    """Count what the production run decided before trusting it (CLAUDE.md: a histogram for every detector)."""
+def check(path, variant='v0'):
+    """Count what the production run decided before trusting it (CLAUDE.md: a histogram for every detector): the
+    reference-or-only sighting of each line, for one scoring variant. Fails when one act wins most lines, hypotheses
+    score alike (renders broke), or lines lack their act hypotheses."""
     d = json.load(open(path, encoding='utf-8'))
-    skipped = sum(1 for v in d.values() for r in v if r.get('skipped'))
-    rows = [r for v in d.values() for r in v if not r.get('skipped')]
-    print('skipped (no motions load):', skipped)
+    lines = [r for v in d.values() for r in v]
+    skipped = sum(1 for r in lines if r.get('skipped'))
+    rows = [r['sightings'][0]['v'][variant] for r in lines if not r.get('skipped')]
+    multi = collections.Counter(len(r['sightings']) for r in lines if not r.get('skipped'))
+    print(f'skipped (no motions load): {skipped}; sightings per line {dict(sorted(multi.items()))}')
     best = collections.Counter('none:' + r['best'] if r['best'] in ('carry', 'idle', 'loop') else 'act' for r in rows)
     acts = collections.Counter(r['best'] for r in rows if r['best'] not in ('carry', 'idle', 'loop'))
-    alike = sum(1 for r in rows if len(r['hyps']) > 4 and len({v for v in r['hyps'].values()}) <= 2)
+    alike = sum(1 for r in rows if len(r['hyps']) > 4 and len(set(r['hyps'].values())) <= 2)
     few = sum(1 for r in rows if len([k for k in r['hyps'] if k not in ('carry', 'idle', 'loop')]) < 3)
     leads = sorted(r['lead'] for r in rows)
     q = lambda f: leads[int(f * (len(leads) - 1))] if leads else 0
     top, top_n = acts.most_common(1)[0] if acts else ('-', 0)
     n_act = sum(acts.values())
-    print(f'{len(rows)} lines; decisions {dict(best)}; top act {top} {top_n}/{n_act}; hypotheses alike {alike}; '
+    print(f'{variant}: {len(rows)} lines; decisions {dict(best)}; top act {top} {top_n}/{n_act}; hypotheses alike {alike}; '
           f'under 3 acts {few}; lead quartiles {q(0.25):.4f} {q(0.5):.4f} {q(0.75):.4f}')
     print('acts', acts.most_common(12))
     ok = rows and not alike and few <= 0.02 * len(rows) and (not n_act or top_n / n_act < 0.4)
@@ -361,8 +366,69 @@ def check(path):
     return 0 if ok else 1
 
 
+def combine(results):
+    """One decision from several sightings of a line: per class (each act; 'none' = carry, idle or loop), the best
+    hypothesis of the class in each sighting, averaged over the sightings that have the class. Returns (best class,
+    lead over the next class)."""
+    per = collections.defaultdict(list)
+    for r in results:
+        best = {}
+        for k, v in r['hyps'].items():
+            c = cls(k)
+            best[c] = max(best.get(c, -2), v)
+        for c, v in best.items():
+            per[c].append(v)
+    n = len(results)
+    sc = {c: sum(v) / len(v) for c, v in per.items() if len(v) == n}
+    order = sorted(sc.items(), key=lambda kv: -kv[1])
+    if not order:
+        return None, 0
+    return order[0][0], order[0][1] - (order[1][1] if len(order) > 1 else -2)
+
+
+def evalsets(paths, variants=('v0', 'w', 'd', 'dw'), leads=(0, 0.005, 0.01, 0.015, 0.02, 0.03)):
+    variants = os.environ.get('VARIANTS', ','.join(variants)).split(',')
+    leads = [float(x) for x in os.environ['LEADS'].split(',')] if os.environ.get('LEADS') else leads
+    """The variants on the evaluation sets (motion_run.js set mode): real-client truth, cross-source agreement per half
+    (tuning cross0, held-out cross1), and the combined decision of the x1 and x5 captures of the same lines."""
+    E = [e for p in paths for q in sorted(glob.glob(p)) if not q.endswith('.timing.json') for e in json.load(open(q, encoding='utf-8'))['entries'] if e.get('v')]
+    print(len(E), 'sightings scored')
+    for v in variants:
+        print(f'== {v}')
+        for L in leads:
+            row = []
+            for name, pick in (('x1', lambda e: e.get('truth') and e['set'] != 'mlong_x5'), ('x5', lambda e: e.get('set') == 'mlong_x5')):
+                T = [e for e in E if pick(e)]
+                c = [e for e in T if e['v'][v]['lead'] >= L]
+                ok = sum(cls(e['v'][v]['best']) == cls(e['truth']) for e in c)
+                row.append(f'{name} {ok}/{len(c)} of {len(T)}')
+            for half in ('cross0', 'cross1'):
+                pairs = collections.defaultdict(dict)
+                for e in E:
+                    if e.get('set') == half:
+                        pairs[(e['file'], e['sid'])][e['side']] = e['v'][v]
+                P = [p for p in pairs.values() if len(p) == 2]
+                c = [p for p in P if min(p['kr']['lead'], p['sb']['lead']) >= L]
+                ok = sum(cls(p['kr']['best']) == cls(p['sb']['best']) for p in c)
+                cov = [sum(p[sd]['lead'] >= L for p in P) / max(1, len(P)) for sd in ('kr', 'sb')]
+                row.append(f'{half} {ok}/{len(c)} (cov kr {cov[0]:.2f} sb {cov[1]:.2f})')
+            # combined: the x1 and x5 captures of the mlong lines
+            by = collections.defaultdict(dict)
+            for e in E:
+                if e.get('set') in ('mlong_x1', 'mlong_x5'):
+                    by[e['sid']][e['set']] = e
+            P = [p for p in by.values() if len(p) == 2]
+            comb = [(combine([p['mlong_x1']['v'][v], p['mlong_x5']['v'][v]]), p['mlong_x1']['truth']) for p in P]
+            c = [(b, t) for (b, ld), t in comb if ld >= L]
+            ok = sum(b == cls(t) for b, t in c)
+            row.append(f'combined x1+x5 {ok}/{len(c)} of {len(P)}')
+            print(f'  lead {L:.3f}: ' + ' | '.join(row))
+
+
 def main():
     cmd = sys.argv[1]
+    if cmd == 'evalsets':
+        return evalsets(sys.argv[2:])
     if cmd == 'check':
         sys.exit(check(sys.argv[2]))
     if cmd == 'set':
