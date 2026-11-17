@@ -280,6 +280,91 @@ export async function fidelity({ app, stage, rec, status }) {
     return {};
   }
 
+  // &attrib=1: where the viewer-vs-emulator error sits, per Live2D drawable. On &n= frames (moment 3 of lines of the sets,
+  // best time shift on card + face), each drawable is rendered alone (every other drawable's opacity 0, background
+  // hidden) for its footprint; every pixel goes to the topmost drawable covering it (render order); the error |render -
+  // capture| (mean of RGB, at FW x FH) is summed per drawable. Output {frames, drawables: [{id, blend, masked, inverted,
+  // frames, px, err, mean}]} sorted by summed error, plus the error left on pixels no drawable covers (background).
+  if (params.get('attrib')) {
+    const N = +(params.get('n') || 8);
+    const pool = entries.filter(e => e.video.startsWith('cl_'));
+    const pick = Array.from({ length: Math.min(N, pool.length) }, (_, i) => pool[Math.floor(i * pool.length / Math.min(N, pool.length))]);
+    const acc = new Map();
+    let bgErr = 0, bgPx = 0, frames = 0;
+    for (const [n, e] of pick.entries()) {
+      const ms = moments(e.t, e.end, speedOf(e.video));
+      const m = ms[3];
+      const segs = await chain(e.card, e.truth);
+      if (!m || !segs) continue;
+      const st = await rec.stored(e.video, m.r);
+      if (!st) continue;
+      const R = recPx(st);
+      st.img.close();
+      stage.setFraming(CLIENT_FRAME);
+      if (e.bg) await stage.setBackground(e.bg);
+      await stage.reloadCharacter(e.card);
+      stage.place();
+      const a = stage.animator;
+      a.timeScale = 0; a.instant = true; a.seq++; a.talk = null; a.blink.phase = -1; a.blink.wait = 1e9; a.override = null;
+      const g = m.g + offsetOf(e.video);
+      let best = null;
+      for (const d of [...D, -0.6, -0.5, 0.5, 0.6]) {
+        poseAt(a, segs, Math.max(0, g + d));
+        stage.current.model.update(1);
+        const px = shoot();
+        const v = (corr(R, px, REGIONS.card).r + corr(R, px, REGIONS.face).r) / 2;
+        if (!best || v > best.v) best = { v, d, px };
+      }
+      poseAt(a, segs, Math.max(0, g + best.d));
+      stage.current.model.update(1);
+      const dr = a.core._model.drawables;
+      const ND = dr.ids.length;
+      const op0 = Float32Array.from(dr.opacities);
+      // footprints: each drawable alone, background hidden
+      stage.bgLayer.visible = false;
+      const top = new Int32Array(FW * FH).fill(-1), topOrder = new Int32Array(FW * FH).fill(-1);
+      for (let i = 0; i < ND; i++) {
+        if (op0[i] <= 0.01) continue;
+        status(`fidelity attrib ${n + 1}/${pick.length}: drawable ${i + 1}/${ND}`);
+        dr.opacities.fill(0);
+        dr.opacities[i] = 1;
+        const px = shoot();
+        const ord = dr.renderOrders[i];
+        for (let p = 0; p < FW * FH; p++) if (px[p * 4 + 3] > 80 && ord > topOrder[p]) { topOrder[p] = ord; top[p] = i; }
+      }
+      dr.opacities.set(op0);
+      stage.bgLayer.visible = true;
+      const P = best.px;
+      const [x0, y0, x1, y1] = REGIONS.scene.map((v, k) => Math.round(v * (k % 2 ? FH : FW)));
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+        const p = y * FW + x;
+        const err = (Math.abs(P[p * 4] - R[p * 4]) + Math.abs(P[p * 4 + 1] - R[p * 4 + 1]) + Math.abs(P[p * 4 + 2] - R[p * 4 + 2])) / 3;
+        const i = top[p];
+        if (i < 0) { bgErr += err; bgPx++; continue; }
+        const id = dr.ids[i];
+        if (!acc.has(id)) {
+          const f = dr.constantFlags[i];
+          const pi = dr.parentPartIndices?.[i];
+          acc.set(id, { id, part: pi != null && pi >= 0 ? a.core._model.parts.ids[pi] : null, blend: f & 1 ? 'add' : f & 2 ? 'mul' : 'normal',
+            masked: dr.maskCounts[i] > 0, inverted: !!(f & 8), frames: new Set(), px: 0, err: 0, sd: [0, 0, 0] });
+        }
+        const r = acc.get(id);
+        r.frames.add(n); r.px++; r.err += err;
+        for (let c = 0; c < 3; c++) r.sd[c] += P[p * 4 + c] - R[p * 4 + c];
+      }
+      frames++;
+    }
+    const list = [...acc.values()].map(r => ({ ...r, frames: r.frames.size, err: Math.round(r.err), mean: +(r.err / r.px).toFixed(2),
+      sd: r.sd.map(v => +(v / r.px).toFixed(2)) }))
+      .sort((p, q) => q.err - p.err);
+    await fetch(`/__save?name=${params.get('out') || 'fid_attrib.json'}`, { method: 'POST',
+      body: JSON.stringify({ frames, background: { px: bgPx, err: Math.round(bgErr), mean: +(bgErr / Math.max(1, bgPx)).toFixed(2) }, drawables: list }) });
+    stage.root.scale.set(...scale0);
+    stage.cardFilter.uniforms.screenH = screenH0;
+    status('fidelity attrib done');
+    return {};
+  }
+
   // &pfit=1: which Live2D parameters differ. On &n= frames (moment 3 of lines of the sets), at the best time shift, additive
   // offsets of the model's parameters (those named in &params=, a regex, default faces, angles and body) are fitted by
   // coordinate descent on the card + face correlation (steps 10%, 3%, 1% of each parameter's range). A parameter that
@@ -313,7 +398,7 @@ export async function fidelity({ app, stage, rec, status }) {
         stage.current.model.update(1);
         const px = shoot();
         a.override = null;
-        return (corr(R, px, REGIONS.card).r + corr(R, px, REGIONS.face).r) / 2;
+        return params.get('obj') === 'face' ? corr(R, px, REGIONS.face).r : (corr(R, px, REGIONS.card).r + corr(R, px, REGIONS.face).r) / 2;
       };
       let best = null;
       for (const d of [...D, -0.6, -0.5, 0.5, 0.6]) {

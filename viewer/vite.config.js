@@ -111,8 +111,38 @@ function publicFromDisk() {
   };
 }
 
+// Linear-light Live2D (renderer fidelity, 2026-11-17): the client's shader (Stella/Live2D Cubism/Rigel-Unlit) outputs
+// premultiplied LINEAR colour per drawable, and the project renders in linear colour space, so drawables blend in linear
+// light. pixi-live2d-display blends the sRGB texture values as they are. With ?l2dlinear=1 (index.html sets
+// globalThis.__L2D_LINEAR before the modules load) the three drawing shaders convert each texture sample to linear
+// premultiplied colour; stage.js then renders the card layer into a half-float buffer and converts back in its filter.
+function linearLive2D() {
+  const NAMES = ['fragmentShaderSrcPremultipliedAlpha', 'fragmentShaderSrcMaskPremultipliedAlpha', 'fragmentShaderSrcMaskInvertedPremultipliedAlpha'];
+  const LIN = 'vec4 l2dLin(vec4 c){if(c.a<=0.0)return c;vec3 s=clamp(c.rgb/c.a,0.0,1.0);'
+    + 'vec3 l=mix(s/12.92,pow((s+0.055)/1.055,vec3(2.4)),step(0.04045,s));return vec4(l*c.a,c.a);}';
+  return {
+    name: 'linear-live2d',
+    transform(code, id) {
+      if (!/pixi-live2d-display[\\/]dist[\\/]cubism4\.es\.js$/.test(id)) return null;
+      let out = code, n = 0;
+      for (const name of NAMES) {
+        const re = new RegExp(`const ${name} = ("(?:[^"\\\\]|\\\\.)*");`);
+        const m = re.exec(out);
+        if (!m) continue;
+        const src = JSON.parse(m[1]);
+        const lin = src.replace(/precision mediump float;/, `precision mediump float;${LIN}`)
+          .replace(/texture2D\(s_texture0\s*,\s*v_texCoord\)/g, 'l2dLin(texture2D(s_texture0, v_texCoord))');
+        out = out.replace(m[0], `const ${name} = globalThis.__L2D_LINEAR ? ${JSON.stringify(lin)} : ${m[1]};`);
+        n++;
+      }
+      if (n !== NAMES.length) this.warn(`linear-live2d: patched ${n} of ${NAMES.length} shaders`);
+      return { code: out, map: null };
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [recordings(), frames(), snaps(), publicFromDisk()],
+  plugins: [recordings(), frames(), snaps(), publicFromDisk(), linearLive2D()],
   server: { port: 5180 },
   build: { copyPublicDir: false },
   preview: { port: 5181 },

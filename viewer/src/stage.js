@@ -99,12 +99,14 @@ uniform float offset;
 uniform float colorScale;
 uniform float scale;
 uniform vec2 viewport;             // _ViewportScaleY, _ViewportOffsetY
+uniform float linearIn;            // 1: the card layer was drawn in linear light (?l2dlinear=1), back to sRGB first
 vec3 toLinear(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
 vec3 toSRGB(vec3 c) { return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
 void main() {
   vec4 c = texture2D(uSampler, vTextureCoord);
   if (c.a <= 0.0) { gl_FragColor = c; return; }
   vec3 s = clamp(c.rgb / c.a, 0.0, 1.0);
+  if (linearIn > 0.5) s = toSRGB(s);
   float b = s.b * 31.0, slice = floor(b);
   vec2 uv = vec2((s.r * 31.0 + 0.5) / 1024.0 + slice / 32.0, 1.0 - (s.g * 31.0 + 0.5) / 32.0);   // image rows run top-down
   vec3 graded = mix(texture2D(lut, uv).rgb, texture2D(lut, uv + vec2(1.0 / 32.0, 0.0)).rgb, b - slice);
@@ -138,6 +140,10 @@ export class Stage {
     });
     this.cardFilter = new PIXI.Filter(undefined, CARD_FRAG, neutral());
     this.cardLayer.filters = [this.cardFilter];
+    // ?l2dlinear=1 (vite.config.js linearLive2D): the drawables write linear premultiplied colour, so the card layer's
+    // buffer is half-float (8-bit linear would band the dark lines) and the filter converts back to sRGB first
+    this.cardFilter.uniforms.linearIn = globalThis.__L2D_LINEAR ? 1 : 0;
+    if (globalThis.__L2D_LINEAR) app.renderer.filter.texturePool.textureOptions = { type: PIXI.TYPES.HALF_FLOAT };
     this.bgName = null;
     this.models = new Map();      // character id -> Live2DModel (cached)
     this.current = null;          // { id, model }: the first card on screen

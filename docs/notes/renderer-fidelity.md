@@ -98,3 +98,22 @@ The next candidates are in the shading pipeline, where fine overlapping detail s
 
 - **Colour space.** The client renders in linear colour space (findings: Shader.SetGlobalColor values are linearised), so its alpha blending of anti-aliased edges and translucent layers happens in linear light. The viewer blends sRGB values.
 - **Light and colour lookup.** The game applies the light and the colour lookup (CLUT) per drawable before blending, and the light per vertex. The viewer applies both once, to the composited card layer.
+
+## Finding the face gap (2026-11-17, continued)
+
+- **The client agrees with itself.** The same act at the same moment in two emulator captures (cl_cal_motions against cl_mlong_x1, 224 moment pairs over 28 acts, best of ±2 stored frames) scores face 0.979, card 0.978, scene 0.983. Blinks, the talk phase and a frame of jitter cost little. Against that floor:
+  - the card is at about 0.97: within about 0.005;
+  - the face is at about 0.93–0.94: a real gap of about 0.04, confirmed by the recordings check above (+0.042 on 253/264 frames).
+- **Linear-light blending.** The client shader, Rigel-Unlit read from `rigelunlit.shader`, does this per drawable: texture read as linear, converted to sRGB, colour lookup, back to linear, × vertex light, premultiplied linear out. Blending therefore happens in linear light.
+  - `?l2dlinear=1` reproduces that: `vite.config.js` patches the three pixi-live2d-display drawing shaders, the card layer goes into a half-float buffer, and `stage.js` converts it back.
+  - It gains only +0.0015 on the face. It stays an opt-in switch, off by default.
+- **Sub-pixel placement.** The card layer shifted by ±0.5 px at full size leaves the face at 0.929–0.933. The card and scene scores prefer cardy −5.5 (the edge of the grid; it may go lower). Not adopted yet.
+- **Components.** The model prefab carries only Cubism's standard components: eye blink (multiply, mean 2.5 s, deviation 2.0 s), the mouth controller (multiply), the mask controller and the render controller (back-to-front by draw order). There is no look, harmonic motion, physics or pose component. The controller's transitions are in seconds, as the viewer models them (0.25 s Any State, 0.1 s exits at 0.9). Nothing drives face parameters that the viewer lacks.
+- **Pose against drawing.** Fitting all 110 parameters to the emulator's face (6 frames) raises it from 0.941 to 0.955 only. So pose is about a third of the gap; the rest is in the drawing. The pose part is systematic:
+  - the mouth is smaller (ParamMouthOpenY −0.2 of its range);
+  - the hair and collar sit higher (HairBack02 +0.4, HairFront01 +0.2, the small front strands +0.1 to +0.2, collar +0.1).
+- **The mouth.** `LipMotion.Stop` (disassembly) sets the talk layer to weight 0 and then re-enables the model's `CubismMouthController` (multiply, MouthOpening from the voice lip-sync). On a silent line that value is likely near 0, so once a character has talked, its mouth stays nearly closed outside the talk window. This fits the mouth scan, but it is worth only about +0.0003 on the face region.
+- **Per-drawable attribution** (`&attrib=1`, 8 frames):
+  - the large pieces render a little dark in red and green (−4 to −8; blue about 0);
+  - thin pieces have large errors of both signs (+25 to +35 and −25 to −100): misplaced edges, not colour.
+- **Open:** the remaining drawing difference (about 0.025 on the face), and why the client's hair parameters run higher than the clips give.
