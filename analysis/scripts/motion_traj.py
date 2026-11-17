@@ -490,8 +490,96 @@ def evalnoise(paths, coverages=(0.4, 0.5, 0.6, 0.7, 0.8)):
                 print('  ' + ' | '.join(row))
 
 
+N_EARLY = 8          # MOTION_G (motion_traj.js); the moments after them are LATE_G, in order, while the line is up
+
+
+def decide_km(km, sel):
+    """Decision from per-moment scores over the moments sel picks (a slice); (best, lead over another class, n)."""
+    hyps = {h: sum(pm[sel]) / len(pm[sel]) for h, pm in km.items() if pm[sel]}
+    if not hyps:
+        return None, 0, 0
+    order = sorted(hyps.items(), key=lambda kv: -kv[1])
+    best = order[0][0]
+    other = next((x for k, x in order[1:] if cls(k) != cls(best)), -2)
+    return best, order[0][1] - other, len(next(iter(km.values()))[sel])
+
+
+def tie_rule(km, rule):
+    """A sighting's (best, lead) under a tiebreak rule:
+      early      the first N_EARLY moments (the production design before this pass)
+      all        every moment
+      tie:T      early; a close call (early lead < T) with late moments is decided on every moment
+      late:T     early; a close call is decided on the late moments alone (when there are at least 2)"""
+    early = decide_km(km, slice(0, N_EARLY))
+    if rule == 'early':
+        return early[:2]
+    if rule == 'all':
+        return decide_km(km, slice(None))[:2]
+    kind, T = rule.split(':')
+    if early[1] >= float(T):
+        return early[:2]
+    late = decide_km(km, slice(N_EARLY, None))
+    if late[2] < (1 if kind == 'tie' else 2):
+        return early[:2]
+    return decide_km(km, slice(None))[:2] if kind == 'tie' else late[:2]
+
+
+def evaltie(paths, coverages=(0.4, 0.5, 0.6, 0.7, 0.8)):
+    """The later-frame tiebreak (LATE_G) at matched coverage, as evalnoise: per speed the lead threshold reaching each
+    coverage on the tuning half (cross0), then cross0 / held-out cross1 agreement and the real-client truth."""
+    E = [e for p in paths for q in sorted(glob.glob(p)) if not q.endswith('.timing.json')
+         for e in json.load(open(q, encoding='utf-8'))['entries'] if e.get('v')]
+    v = os.environ.get('VARIANT', 'v0')
+    sp = lambda e: 5 if e['video'].startswith('sb_') or e['video'].endswith('_x5') else 1
+    nk = collections.Counter((sp(e), min(len(next(iter(e['v'][v]['km'].values()))), 12)) for e in E)
+    print(len(E), 'sightings; moments per sighting (speed, n):', sorted(nk.items()))
+    rules = os.environ.get('RULES', 'early,all,tie:0.005,tie:0.01,tie:0.02,late:0.005,late:0.01,late:0.02').split(',')
+    for rule in rules:
+        D = {id(e): tie_rule(e['v'][v]['km'], rule) for e in E}
+        changed = sum(D[id(e)][0] != tie_rule(e['v'][v]['km'], 'early')[0] for e in E)
+        print(f'== {rule} ({changed} sightings change their best)')
+        for c in coverages:
+            th = {}
+            for speed in (1, 5):
+                leads = sorted((D[id(e)][1] for e in E if e.get('set') == 'cross0' and sp(e) == speed), reverse=True)
+                th[speed] = leads[min(len(leads) - 1, int(c * len(leads)))]
+            row = [f'cov {c:.1f} (L x1 {th[1]:.4f} x5 {th[5]:.4f})']
+            for half in ('cross0', 'cross1'):
+                pairs = collections.defaultdict(dict)
+                for e in E:
+                    if e.get('set') == half:
+                        pairs[(e['file'], e['sid'])][e['side']] = D[id(e)]
+                P = [p for p in pairs.values() if len(p) == 2]
+                cc = [p for p in P if p['kr'][1] >= th[1] and p['sb'][1] >= th[5]]
+                ok = sum(cls(p['kr'][0]) == cls(p['sb'][0]) for p in cc)
+                row.append(f'{half} {ok}/{len(cc)}')
+            for name, pick in (('x1', lambda e: e.get('truth') and e['set'] != 'mlong_x5'), ('x5', lambda e: e.get('set') == 'mlong_x5')):
+                T = [e for e in E if pick(e)]
+                cc = [e for e in T if D[id(e)][1] >= th[sp(e)]]
+                row.append(f"{name} {sum(cls(D[id(e)][0]) == cls(e['truth']) for e in cc)}/{len(cc)} of {len(T)}")
+            print('  ' + ' | '.join(row))
+        # at the production leads (apply_detections.D6_LEAD), every sighting: truth and cross agreement
+        L = {1: 0.015, 5: 0.01}
+        row = []
+        for name, pick in (('x1', lambda e: e.get('truth') and e['set'] != 'mlong_x5'), ('x5', lambda e: e.get('set') == 'mlong_x5')):
+            T = [e for e in E if pick(e)]
+            cc = [e for e in T if D[id(e)][1] >= L[sp(e)]]
+            row.append(f"{name} {sum(cls(D[id(e)][0]) == cls(e['truth']) for e in cc)}/{len(cc)} of {len(T)}; all {sum(cls(D[id(e)][0]) == cls(e['truth']) for e in T)}/{len(T)}")
+        for half in ('cross0', 'cross1'):
+            pairs = collections.defaultdict(dict)
+            for e in E:
+                if e.get('set') == half:
+                    pairs[(e['file'], e['sid'])][e['side']] = D[id(e)]
+            P = [p for p in pairs.values() if len(p) == 2]
+            cc = [p for p in P if p['kr'][1] >= L[1] and p['sb'][1] >= L[5]]
+            row.append(f"{half} {sum(cls(p['kr'][0]) == cls(p['sb'][0]) for p in cc)}/{len(cc)} of {len(P)}")
+        print('  at production leads: ' + ' | '.join(row))
+
+
 def main():
     cmd = sys.argv[1]
+    if cmd == 'evaltie':
+        return evaltie(sys.argv[2:])
     if cmd == 'evalnoise':
         return evalnoise(sys.argv[2:])
     if cmd == 'evalsets':

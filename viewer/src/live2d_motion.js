@@ -11,6 +11,7 @@
 
 const motionCache = new Map();
 const ACT_FADE = 0.25, ACT_EXIT = 0.9, LOOP_FADE = 0.1;   // AC_<id>_ver2: Any State -> act, act -> act_w (fixed durations)
+const TALK_FADE = 0.25;                                     // layer 'talk': Any State -> face_talk_* (0.25 s)
 // per model: the controller's layer-0 graph (default state, each state's exit: [destination, exit time, blend])
 let GRAPH = null;
 const loadGraph = () => (GRAPH ??= fetch('/live2d/motion_graph.json').then(r => r.json()).catch(() => ({})));
@@ -264,7 +265,21 @@ export class Animator {
     if (this.talk) {
       this.talkT += dt;
       if (this.talkT > this.talkUntil) this.stopTalk();
-      else apply(this.talk.sample(this.talkT).filter(c => /Mouth/i.test(c.id)));
+      else this.talkMouth(this.talk, this.talkT);
+    }
+    // detection: the talk layer at talk time override.talk (motion_run.js variant t; talkClip loaded by the run)
+    if (this.override?.talk != null && this.talkClip) this.talkMouth(this.talkClip, this.override.talk);
+  }
+
+  // the talk layer (LipMotion.SetAnimKey: layer weight 1 at once, trigger talk_normal): an override layer whose Any State
+  // transition crossfades from face_talk_off (mouth 0) to face_talk_normal over TALK_FADE; at the end (StopAnim, trigger
+  // talk_off) the weight drops to 0 at once and the act's mouth is back
+  talkMouth(m, t) {
+    const w = Math.min(1, t / TALK_FADE);
+    for (const c of m.sample(t)) {
+      if (c.target !== 'Parameter' || !/Mouth/i.test(c.id)) continue;
+      const i = this.pIndex.get(c.id);
+      if (i != null) this.P.values[i] = c.value * w;
     }
   }
 
@@ -281,5 +296,19 @@ export class Animator {
     }
     // detection (D6 noise pass): the eyes and mouth as unknowns, {eye: 0..1 multiplier, mouth: minimum opening}
     if (mi != null && this.override?.mouth != null) V[mi] = Math.max(V[mi], this.override.mouth);
+    // fidelity (fidelity.js &pfit=1): additive parameter offsets {id: delta}, clamped to the parameter's range
+    if (this.override?.set) {
+      for (const [id, v] of Object.entries(this.override.set)) {
+        const i = this.pIndex.get(id);
+        if (i != null) V[i] = v;
+      }
+    }
+    if (this.override?.add) {
+      const lo = this.P.minimumValues, hi = this.P.maximumValues;
+      for (const [id, dv] of Object.entries(this.override.add)) {
+        const i = this.pIndex.get(id);
+        if (i != null) V[i] = Math.min(hi[i], Math.max(lo[i], V[i] + dv));
+      }
+    }
   }
 }

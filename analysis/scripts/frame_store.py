@@ -38,7 +38,7 @@ AT = 1.0
 OFFSETS = {'sb_': (0.1, 0.2, 0.3, 0.4)}         # compare.js OFFSETS 0.5..2 divided by the speed factor (SPEEDUP)
 OFFSETS_X1 = (0.5, 1.5, 2.0)
 END_LEAD = 0.15
-MOTION_G = (0.3, 0.55, 0.8, 1.1, 1.4, 1.8, 2.3, 3.0)   # motion_traj.js MOTION_G (game seconds into the line)
+MOTION_G = (0.3, 0.55, 0.8, 1.1, 1.4, 1.8, 2.3, 3.0, 3.8, 4.8, 6.0, 7.5)   # motion_traj.js MOTION_G + LATE_G (game s)
 QUALITY = 2                                     # ffmpeg mjpeg -q:v (2 = best usable)
 CHUNK = 400                                     # frames per ffmpeg call (see build)
 

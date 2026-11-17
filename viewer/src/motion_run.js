@@ -14,6 +14,9 @@
 //        the best state per moment (blinks and lip-sync have no phase we could know)
 //   a    the recording's crop aligned once per sighting (shift and zoom, coordinate search on the best act's score)
 //   all  b + cn + n + a
+//   t    the client's talk layer (LipMotion.PlayForText, client-spec): on an unvoiced line the speaking card's mouth is
+//        face_talk_normal (faded in over 0.25 s from closed) for CalcTalkTime = max(0.1 x chars, 0.5) / time scale game
+//        seconds from the line's start, then the act's mouth again. Moments in that window are rendered with it.
 // (The pixel-weighted and mean-deviation scores of the first coverage pass gave nothing on story footage and are gone.)
 // Modes:
 //   files (default)  rebuilt sections in scenario order: the line's reference sighting, or every sighting of the line
@@ -25,7 +28,7 @@
 import { vec, dot, CARD_REGION, FACE_REGION, SW, SH } from './detect.js';
 import { speedOf, offsetOf, LOOP_STEP, chain, poseAt, moments } from './motion_traj.js';
 import { frameStats } from './frames.js';
-import { CLIENT_FRAME, KR_FRAME } from './stage.js';
+import { CLIENT_FRAME, KR_FRAME, family, talkTime } from './stage.js';
 
 const NONE = ['carry', 'idle', 'loop'];
 const cls = k => (NONE.includes(k) ? 'none' : k);
@@ -104,8 +107,34 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
     return refs.get(video);
   };
   let renders = 0;
+  // the talk window (variant t): game seconds the card mouths the line, or null (voiced, someone else speaks, unknown)
+  const speakers = need('t') ? await fetch('/data/speakers.json').then(r => r.json()).catch(() => ({})) : {};
+  const sections = new Map();
+  const lineOf = async (file, sid) => {
+    // set entries name the capture (cal_cards, mlong_x1); the mlong captures play cal_mlong / cal_mlong5
+    const f = /\.json$/.test(file) ? file : `${{ mlong_x1: 'cal_mlong', mlong_x5: 'cal_mlong5' }[file] || file}.json`;
+    if (!sections.has(f)) sections.set(f, fetch(`/data/scenario/${f}`).then(r => r.json()).then(ls => new Map(ls.map(x => [x.scenario_id, x]))).catch(() => new Map()));
+    return (await sections.get(f)).get(sid);
+  };
+  const talkOf = (x, card, speed) => {
+    if (!x || (x.voice || '').trim()) return null;
+    const chars = (x.msg_text || '').replace(/<br>/gi, '\n').replace(/<[^>]*>/g, '').length;
+    let talks;
+    if (x._src && x._src.kind !== 'client') {
+      // rebuilt lines: the speaker's card mouths it (player.js)
+      const sp = speakers[x.msg_character];
+      talks = !!sp && family(sp) === family(card);
+    } else {
+      // server data / real-client calibration sections: talk_chara entry i for character i (ADVUtil.PlayLipMotion)
+      const cast = (x.character || '').split('\n').map(c => c.trim()).filter(Boolean);
+      const i = cast.findIndex(c => c.toLowerCase().includes(card));
+      talks = i >= 0 && (x.talk_chara || '').split('\n')[i]?.trim() === '1';
+    }
+    return talks ? talkTime(chars, speed) : null;
+  };
   // one render's features: the plain pose (every kind), and in evaluation the eye / mouth states (v0 and bcn kinds)
-  const render = (a, segs, g) => {
+  // tk: the talk layer's time at this render (variant t), or null; onlyTalk: just that render (the loops' talk grid)
+  const render = (a, segs, g, tk = null, onlyTalk = false) => {
     poseAt(a, segs, g);
     const shot = (o, kinds) => {
       a.override = o;
@@ -114,11 +143,13 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
       renders++;
       return feats(app.renderer.extract.pixels(rt), kinds);
     };
+    if (onlyTalk) { const talk = shot({ talk: tk }, ['v0']); a.override = null; return { talk }; }
     const kinds = ['v0', ...(need('b') ? ['b'] : []), ...(need('cn') ? ['cn'] : []), ...(need('all') ? ['bcn'] : [])];
     const base = shot(null, kinds);
     const states = need('n') || need('all') ? [base, ...STATES.slice(1).map(o => shot(o, ['v0', 'bcn']))] : [base];
+    const talk = need('t') && tk != null ? shot({ talk: tk }, ['v0']) : null;
     a.override = null;
-    return { base, states };
+    return { base, states, talk };
   };
 
   // one sighting: {video, t, end, card, bg}; prev[variant] = {t, t0, card, state} of the line before in this recording
@@ -130,6 +161,9 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
     if (!ms.length) return null;
     const g = ms.map(m => m.g + offsetOf(s.video));
     const K = g.length;
+    // variant t: the talk layer's time at moment k (the talk starts with the line's motion), or null outside the window
+    const tw = need('t') ? talkOf(s.line, id, speed) : null;
+    const tkOf = k => (tw != null && g[k] >= 0 && g[k] < tw ? g[k] : null);
     // the scene's framing: straightbet's client and the real client zoom the background 1/0.9 (CLIENT_FRAME), the
     // くりあ recordings' older client does not (KR_FRAME); cards keep their size in both (stage.js, S4 9901 fit).
     // &framing=kr renders every sighting in KR_FRAME, as detection did before.
@@ -149,11 +183,12 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
     stage.place();
     const a = stage.animator;
     a.timeScale = 0; a.instant = true; a.seq++; a.talk = null; a.blink.phase = -1; a.blink.wait = 1e9;
+    a.talkClip = tw != null ? await a.motion(`AC_${id}_face_talk_normal`) : null;
     const chains = {}, actR = {};
     for (const m of models[id].filter(m => m.includes('_act_') && !m.endsWith('_w'))) {
       const st = m.replace(new RegExp(`^ac_${id}_`), '');
       const segs = await chain(id, st);
-      if (segs) { chains[st] = segs; actR[st] = g.map(gg => render(a, segs, gg)); }
+      if (segs) { chains[st] = segs; actR[st] = g.map((gg, k) => render(a, segs, gg, tkOf(k))); }
     }
     if (!Object.keys(chains).length) { shots.forEach(x => x?.img.close()); return null; }
     // alignment (a, all): shift / zoom of the recording's crop that maximises the best act's mean v0 score
@@ -174,9 +209,10 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
       s.align = cur;
     }
     shots.forEach(x => x?.img.close());
-    // all variants' scores of one render at moment k
-    const sims = (r, k) => {
+    // all variants' scores of one render at moment k (talk: the render with the talk layer, where moment k talks)
+    const sims = (r, k, talk = r.talk) => {
       const out = { v0: sim(T[k].v0, r.base.v0) };
+      if (need('t')) out.t = talk ? sim(T[k].v0, talk.v0) : out.v0;
       if (need('b')) out.b = sim(T[k].b, r.base.b);
       if (need('cn')) out.cn = sim(T[k].cn, r.base.cn);
       if (need('n')) out.n = Math.max(...r.states.map(st => sim(T[k].v0, st.v0)));
@@ -192,10 +228,13 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
       const segs = await chain(id, st);
       if (segs?.length !== 1) return null;
       const dur = segs[0].m.duration, n = Math.max(1, Math.round(dur / LOOP_STEP)), d = dur / n;
-      return { d, R: Array.from({ length: n }, (_, j) => render(a, segs, j * d)) };
+      const R = Array.from({ length: n }, (_, j) => render(a, segs, j * d));
+      // variant t: each phase also with the talk layer at each talking moment's time
+      const TK = need('t') && tw != null ? Array.from({ length: n }, (_, j) => g.map((_, k) => (tkOf(k) != null ? render(a, segs, j * d, tkOf(k), true).talk : null))) : null;
+      return { d, R, TK };
     };
     const loopPM = lp => {
-      const S = lp.R.map(r => g.map((_, k) => sims(r, k)));
+      const S = lp.R.map((r, j) => g.map((_, k) => sims(r, k, lp.TK?.[j][k] ?? null)));
       const n = lp.R.length, out = {};
       for (const v of VARIANTS) {
         let best = null;
@@ -223,7 +262,7 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
       if (p && p.card === id && p.state === 'idle') km.carry = km.idle;
       else if (p && p.card === id && p.state && chains[p.state]) {
         const el = (s.t - p.t0) * speed;
-        km.carry = g.map((gg, k) => sims(render(a, chains[p.state], el + gg), k)[v]);
+        km.carry = g.map((gg, k) => sims(render(a, chains[p.state], el + gg, tkOf(k)), k)[v]);
       } else if (!p || (p.card === id && !p.state)) {
         // the previous line is unknown (or a loop of unknown phase): any act's loop at its best phase
         if (!loopAll) {
@@ -358,7 +397,7 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
       let prev;
       for (const e of seq) {
         status(`motions set ${n + 1}/${mine.length}`);
-        const s = { ...e };
+        const s = { ...e, line: need('t') ? await lineOf(e.file, e.sid) : null };
         const res = models[e.card] ? await score(s, prev) : null;
         entries.push({ ...e, align: s.align, v: res });
         prev = res ? next(res, e, prev) : undefined;
@@ -390,7 +429,7 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
           const prev = l && tl && tl.i - l.i > 0 && tl.i - l.i <= 3 ? l.prev : undefined;
           if (!usable) { last.set(c.video, { i: tl?.i ?? -9, prev: x.video ? undefined : noCard }); continue; }
           status(`motions ${file} ${n + 1}/${lines.length}`);
-          const r = await score({ video: c.video, t: c.t, end: tl?.end, card: src.card, bg: x.bg_picture }, prev);
+          const r = await score({ video: c.video, t: c.t, end: tl?.end, card: src.card, bg: x.bg_picture, line: x }, prev);
           if (!r) { last.set(c.video, { i: tl?.i ?? -9, prev: undefined }); continue; }
           row.sightings.push({ video: c.video, t: c.t, v: r });
           last.set(c.video, { i: tl?.i ?? -9, prev: next(r, { t: c.t, card: src.card }, prev) });

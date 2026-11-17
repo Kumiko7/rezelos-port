@@ -180,6 +180,7 @@ export async function run(app, status) {
   window.__detect = { render, rec, stage, vec, CARD_REGION, SW, SH };     // for checking renders from the console
   if (new URLSearchParams(location.search).get('motions') === 'cache') return motionCache({ app, stage, rt, rec, models, status, runT0 });
   if (new URLSearchParams(location.search).get('motions') === 'traj') return motionTraj({ app, stage, rt, rec, models, status, runT0 });
+  if (new URLSearchParams(location.search).has('fidelity')) return (await import('./fidelity.js')).fidelity({ app, stage, rec, status });
   if (new URLSearchParams(location.search).has('bgcheck')) return (await import('./bg_check.js')).bgCheck({ app, stage, rt, rec, status, SW, SH });
   const index = await (await fetch('/data/index.json')).json();
   // (calibration sections, cal_*, are real-client captures with their own known data: not detected unless named in files=)

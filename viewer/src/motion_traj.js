@@ -14,6 +14,9 @@ export const FPS = 30;                                      // the normalised re
 export const STEP = 0.1;                                    // cache grid, game seconds
 export const ACT_SPAN = 3.6;                                // act rows cover 0..ACT_SPAN s of game time; beyond, the loop
 export const MOTION_G = [0.3, 0.55, 0.8, 1.1, 1.4, 1.8, 2.3, 3.0];   // game seconds into the line (acts: 0.67-2.33 s)
+// later moments, past every act: each act has settled into its own loop (act_x_w), so they separate acts that look alike
+// at first; used as a tiebreak on close calls (motion_traj.py, D6 renderer/tiebreak pass)
+export const LATE_G = [3.8, 4.8, 6.0, 7.5];
 // game seconds the motion has run at a line's reference time, per source (D6, motion_traj.py): the reference time is how
 // each source was segmented, so the offset belongs to the source, not only to the speed.
 //   x5 (straightbet, OCR first sighting; the client at x5, bubble appearance): +0.8 (client truth best at 0.8-0.9;
@@ -57,7 +60,7 @@ export function poseAt(a, segs, g) {
 // moments of one sighting: recording frames (index / FPS) at game times MOTION_G while the line is up
 export function moments(t, end, speed) {
   const out = [];
-  for (const g of MOTION_G) {
+  for (const g of [...MOTION_G, ...LATE_G]) {
     const idx = Math.floor((t + g / speed) * FPS + 1e-6);
     const r = idx / FPS;
     if (end != null && r > end - 0.1) break;

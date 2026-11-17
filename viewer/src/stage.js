@@ -31,6 +31,9 @@ const QUAKE = { magH: 100, magV: 60, scale: { s: 0.6, m: 1.0, l: 1.5 },
 // NPCs are their own (citizen_girl01 -> citizen_girl)
 const NPC = /^(citizen|villager|yubisaki)_/;
 export const family = id => (NPC.test(id) ? id.replace(/\d+$/, '') : id.match(/^[a-z]+/)[0]);
+// LipMotion.CalcTalkTime: seconds of game time a text line moves the mouth (LIP_SPEED_VALUE 0.1 per character, at least
+// LIP_TIME_MIN 0.5), divided by ADVPlayer.GetTimeScale (the speed mode's 5, or 1)
+export const talkTime = (chars, timeScale = 1) => (chars > 0 ? Math.max(chars * 0.1, 0.5) / timeScale : 0);
 
 // Card placement on the 1080x1440 panel, calibrated against the recordings
 // (Shion, prologue 4:24: eyes at 38% of the height). Model is drawn `height`
@@ -54,8 +57,13 @@ const SLOTS = [null, [[0, 1]], [[-0.8, 0.6], [0.8, 0.6]], [[-1, 0.5], [0, 0.5], 
 // (query parameters override them, for fitting: ?bgzoom=&cardzoom=&ppu=&pivot=)
 const Q = new URLSearchParams(typeof location === 'undefined' ? '' : location.search);
 const num = (k, d) => (Q.has(k) ? +Q.get(k) : d);
-export const CLIENT_FRAME = { bg: num('bgzoom', 1 / 0.9), card: num('cardzoom', 1), ppu: num('ppu', 270), pivotY: num('pivot', H / 2) };
-export const KR_FRAME = { ...CLIENT_FRAME, bg: 1, card: 1 };
+// bgx, bgy / cardx, cardy: shifts of the background / card layer in stage pixels (y down) after the zoom.
+// Refitted 2026-11-17 against the real client with the scenario known (fidelity.js &fit=1, renders at the client's own
+// 1080 x 1440 then scaled down; 32 frames of cl_cal_motions): background 1.1096 (was 1/0.9), card layer 1.002 and 5 px
+// higher, 1 px right; scene correlation 0.963 -> 0.973, and on the held-out cl_mlong_x1 0.976
+export const CLIENT_FRAME = { bg: num('bgzoom', 1.10961), card: num('cardzoom', 1.002), ppu: num('ppu', 270), pivotY: num('pivot', H / 2),
+  bgx: num('bgx', 0), bgy: num('bgy', 0), cardx: num('cardx', 1), cardy: num('cardy', -5) };
+export const KR_FRAME = { ...CLIENT_FRAME, bg: 1, card: 1, bgx: 0, bgy: 0, cardx: 0, cardy: 0 };
 
 // Scene lighting, as the game's Live2D shader (Stella/Live2D Cubism/Rigel-Unlit) does it
 // with the background's ADVLightingScriptableObject (clut/index.json). Backgrounds are not
@@ -250,7 +258,10 @@ export class Stage {
   // anchoredPosition offset of the card view (y up)
   setQuakeOffset(dx, dy) {
     this.quakeOffset = [dx, dy];
-    for (const layer of [this.bgLayer, this.cardLayer, this.effectLayer]) layer.position.set(W / 2 + dx, H / 2 - dy);
+    const f = this.frame || {};
+    for (const [layer, ox, oy] of [[this.bgLayer, f.bgx, f.bgy], [this.effectLayer, f.bgx, f.bgy], [this.cardLayer, f.cardx, f.cardy]]) {
+      layer.position.set(W / 2 + dx + (ox || 0), H / 2 - dy + (oy || 0));
+    }
   }
 
   stopQuake() {
@@ -329,9 +340,9 @@ export class Stage {
     this.frame = frame;
     for (const [layer, z] of [[this.bgLayer, frame.bg], [this.effectLayer, frame.bg], [this.cardLayer, frame.card]]) {
       layer.pivot.set(W / 2, H / 2);
-      layer.position.set(W / 2 + this.quakeOffset[0], H / 2 - this.quakeOffset[1]);
       layer.scale.set(z);
     }
+    this.setQuakeOffset(...this.quakeOffset);
     for (const c of this.cast) this.place(c.model, c.id, c.slot, this.cast.length);
   }
 
@@ -494,10 +505,11 @@ export class Stage {
     if (name) this.cardFor(name)?.model?.animator?.play(name.trim());
   }
 
-  // unvoiced speech: LipMotion.PlayForText talks for max(chars*0.1, 0.5)s of game time
+  // unvoiced speech: LipMotion.PlayForText talks for CalcTalkTime = max(chars*0.1, 0.5) / ADVPlayer.GetTimeScale seconds
+  // of game time (WaitForSeconds): the speed mode's time scale divides it, so at x5 the mouth moves a fifth as long
   talkText(chars, id = null) {
     const c = id ? this.cast.find(x => x.id === id) : this.current;
-    c?.model?.animator?.startTalk(Math.max(chars * 0.1, 0.5));
+    c?.model?.animator?.startTalk(talkTime(chars, this.timeScale || 1));
   }
 
   // ---- anime clips -----------------------------------------------------------
