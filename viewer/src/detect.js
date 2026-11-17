@@ -62,6 +62,9 @@ export class Recording {
     this.canvas = document.createElement('canvas');
     this.canvas.width = SW; this.canvas.height = SH;
     this.ctx = this.canvas.getContext('2d', { willReadFrequently: true });
+    // ?smooth=high: scale the recording down as the full-size renders are (motion_run.js &ss=1), not with the default
+    // low-quality filter, which aliases the 4x reduction
+    if (new URLSearchParams(location.search).get('smooth') === 'high') this.ctx.imageSmoothingQuality = 'high';
   }
 
   // z: the recording shows its scene z times larger about the panel centre than the viewer does (framing.js);

@@ -28,7 +28,8 @@
 import { vec, dot, CARD_REGION, FACE_REGION, SW, SH } from './detect.js';
 import { speedOf, offsetOf, LOOP_STEP, chain, poseAt, moments } from './motion_traj.js';
 import { frameStats } from './frames.js';
-import { CLIENT_FRAME, KR_FRAME, family, talkTime } from './stage.js';
+import * as PIXI from 'pixi.js';
+import { W, H, CLIENT_FRAME, KR_FRAME, family, talkTime } from './stage.js';
 
 const NONE = ['carry', 'idle', 'loop'];
 const cls = k => (NONE.includes(k) ? 'none' : k);
@@ -107,6 +108,27 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
     return refs.get(video);
   };
   let renders = 0;
+  // &ss=1: render as the client does, at the stage's full 1080 x 1440, then scale down smoothly to compare size
+  // (renderer fidelity: straight renders at compare size alias the model's outlines). Pair with &smooth=high, so the
+  // recording frames are scaled down the same way (detect.js Recording).
+  const SS = params.get('ss') === '1';
+  let rtFull = null, dctx = null;
+  if (SS) {
+    stage.root.scale.set(1, 1);
+    stage.cardFilter.uniforms.screenH = H;
+    rtFull = PIXI.RenderTexture.create({ width: W, height: H });
+    const down = document.createElement('canvas');
+    down.width = SW; down.height = SH;
+    dctx = down.getContext('2d', { willReadFrequently: true });
+    dctx.imageSmoothingEnabled = true; dctx.imageSmoothingQuality = 'high';
+  }
+  const grabRender = () => {
+    if (!SS) { app.renderer.render(stage.root, { renderTexture: rt }); return app.renderer.extract.pixels(rt); }
+    app.renderer.render(stage.root, { renderTexture: rtFull });
+    dctx.clearRect(0, 0, SW, SH);
+    dctx.drawImage(app.renderer.extract.canvas(rtFull), 0, 0, W, H, 0, 0, SW, SH);
+    return dctx.getImageData(0, 0, SW, SH).data;
+  };
   // the talk window (variant t): game seconds the card mouths the line, or null (voiced, someone else speaks, unknown)
   const speakers = need('t') ? await fetch('/data/speakers.json').then(r => r.json()).catch(() => ({})) : {};
   const sections = new Map();
@@ -139,9 +161,8 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
     const shot = (o, kinds) => {
       a.override = o;
       stage.current.model.update(1);
-      app.renderer.render(stage.root, { renderTexture: rt });
       renders++;
-      return feats(app.renderer.extract.pixels(rt), kinds);
+      return feats(grabRender(), kinds);
     };
     if (onlyTalk) { const talk = shot({ talk: tk }, ['v0']); a.override = null; return { talk }; }
     const kinds = ['v0', ...(need('b') ? ['b'] : []), ...(need('cn') ? ['cn'] : []), ...(need('all') ? ['bcn'] : [])];
@@ -423,6 +444,7 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
         const usable = !x.video && x.scenario_type !== 4 && src.card && models[src.card];
         const row = { scenario_id: x.scenario_id, card: src.card || null, sightings: [] };
         for (const c of sights) {
+          if (params.get('video') && c.video !== params.get('video')) continue;   // &video=: one recording only
           const tl = (await timeline(c.video)).get(c.t.toFixed(2));
           const l = last.get(c.video);
           // the line before in this recording: its timeline entry at most 3 back (straightbet's hold extra entries)
@@ -434,7 +456,7 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
           row.sightings.push({ video: c.video, t: c.t, v: r });
           last.set(c.video, { i: tl?.i ?? -9, prev: next(r, { t: c.t, card: src.card }, prev) });
         }
-        if (usable) res.push(row.sightings.length ? row : { ...row, skipped: 'no motions' });
+        if (usable && !(params.get('video') && !row.sightings.length)) res.push(row.sightings.length ? row : { ...row, skipped: 'no motions' });
       }
       console.log('motions', file, res.length);
       await save(out);                 // after every section: a page that fails later keeps what it had done

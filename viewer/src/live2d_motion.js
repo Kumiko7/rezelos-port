@@ -41,7 +41,10 @@ async function fetchMotion(url) {
 
 // Cached per URL, except a failed request: caching that would make the motion look absent
 // for the rest of the session (it made detection score most motions as the unposed model).
+// ?mroot=live2d_linear: motions from another root (the extractor's straight-line curves, kept for before/after runs)
+const MROOT = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('mroot');
 export async function loadMotion(url) {
+  if (MROOT && url.startsWith('/live2d/') && url.includes('/motions/')) url = `/${MROOT}/${url.slice('/live2d/'.length)}`;
   if (!motionCache.has(url)) {
     motionCache.set(url, fetchMotion(url).then(m => {
       if (m === undefined) { motionCache.delete(url); console.warn('motion request failed', url); }
