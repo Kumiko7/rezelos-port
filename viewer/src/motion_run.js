@@ -113,10 +113,13 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
   // recording frames are scaled down the same way (detect.js Recording).
   const SS = params.get('ss') === '1';
   let rtFull = null, dctx = null;
+  // &ssres=r renders at r x the full size (0.5: 540 x 720), a cheaper middle ground
+  const SR = +(params.get('ssres') || 1);
+  const RW = Math.round(W * SR), RH = Math.round(H * SR);
   if (SS) {
-    stage.root.scale.set(1, 1);
-    stage.cardFilter.uniforms.screenH = H;
-    rtFull = PIXI.RenderTexture.create({ width: W, height: H });
+    stage.root.scale.set(SR, SR);
+    stage.cardFilter.uniforms.screenH = RH;
+    rtFull = PIXI.RenderTexture.create({ width: RW, height: RH });
     const down = document.createElement('canvas');
     down.width = SW; down.height = SH;
     dctx = down.getContext('2d', { willReadFrequently: true });
@@ -126,7 +129,7 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
     if (!SS) { app.renderer.render(stage.root, { renderTexture: rt }); return app.renderer.extract.pixels(rt); }
     app.renderer.render(stage.root, { renderTexture: rtFull });
     dctx.clearRect(0, 0, SW, SH);
-    dctx.drawImage(app.renderer.extract.canvas(rtFull), 0, 0, W, H, 0, 0, SW, SH);
+    dctx.drawImage(app.renderer.extract.canvas(rtFull), 0, 0, RW, RH, 0, 0, SW, SH);
     return dctx.getImageData(0, 0, SW, SH).data;
   };
   // the talk window (variant t): game seconds the card mouths the line, or null (voiced, someone else speaks, unknown)

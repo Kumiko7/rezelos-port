@@ -138,3 +138,25 @@ The runs are motion_run.js set mode on `mtraj_eval.json` (994 sightings), v0, ea
 - **Straightbet offset.** +0.8 stays: +0.5 and +1.1 are both worse on the x5 truth.
 - **Cross-source agreement** fell, on cross0 most (75/83 → 57/75). The x5 side is confirmed against the x1 and x5 truth, which points at the くりあ side. Its offset (−0.3) was fitted on the old straight-line curves, and くりあ is an older client than the emulator, so no capture gives truth for it. Next: refit the くりあ offset under the new settings, on cross0, and check it on cross1.
 - **Cost.** The full-size renders make a motion run about 10× slower (4.5 → 45 min for the evaluation set).
+
+## Where the accuracy comes from, and what it costs (2026-11-17)
+
+These runs measure each source alone against known motions: the real-client captures (x1, and x5 standing in for straightbet). There is no truth for くりあ, an older client. Each sighting is decided on its first 8 moments; the evaluation set takes 4 pages.
+
+| setting | time | x1 every line | x1 confident (0.015) | x5 every line | x5 confident (0.01) |
+| --- | --- | --- | --- | --- | --- |
+| old: straight curves, old framing, renders at 204×272 | 4.5 min | 82/99 (83%) | 46/47 | 38/47 (81%) | 20/20 |
+| eased curves + refitted framing, same renders | 4.6 min | 84/99 (85%) | 59/60 | 37/47 (79%) | 27/27 |
+| + renders at half size, 540×720 (`&ss=1&ssres=0.5&smooth=high`) | 12.2 min | 89/99 (90%) | 59/60 | 40/47 (85%) | 26/26 |
+| + renders at full size, 1080×1440 (`&ss=1&smooth=high`) | 45.2 min | 89/99 (90%) | 59/60 | 41/47 (87%) | 26/26 |
+
+- **Curves and framing** cost nothing. They make a quarter more lines confident (x1 47 → 60) at the same accuracy.
+- **Anti-aliased renders** add the overall accuracy. Half size gets all of it at x1 and all but one line at x5, for about a quarter of full size's cost (2.7× the old run instead of 10×).
+
+**What the misses are** (new settings, 10 at x1, 6 at x5). All but one are near-ties: margins 0.000–0.004 on scores around 0.95. The exception is one x5 line where something else was on screen (truth 0.66). The later-frame tiebreak changes none of them.
+
+- **Near-duplicate variants.** Subaru's odoroku2 is odoroku plus the sweat drop (ParamAse; nothing else differs). Emilia's hohoemu03 differs from hohoemu in 8% of its parameters (sleeve, arms, brow position), and her bikkuri from odoroku in 14% (breath, ribbon, hair). Clearly different acts differ in over half. A miss here barely changes the replay.
+- **Acts that differ mostly in the face.** Subaru's bikkuri vs odoroku differ in brow shape, teeth and eye wrinkles. Emilia's tameiki vs shinken02 differ in eye and mouth openness. This is the region where the viewer is still about 0.04 behind the client.
+- **An act or no new act** (carry, loop): 4 of 10 at x1, 3 of 6 at x5.
+
+**The floor.** The client against itself (same act, same moment, two captures) reaches 0.978 on the card. Acts whose renders differ by less than about 0.02 cannot be told apart reliably from one recording, whatever the renderer.
