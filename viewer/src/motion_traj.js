@@ -24,7 +24,10 @@ export const LATE_G = [3.8, 4.8, 6.0, 7.5];
 //   real-client captures at x1 (client_lines.py first ink): +0.4 (cal_motions 34/38, mlong_x1 39/45 on the card region)
 //   くりあ recordings (OCR first sighting): -0.3, fitted on the cross-source tuning half (+0.4 there agreed on 117/212
 //        lines, -0.3 on 146-149/212) and checked on the held-out half (confident pairs 57/60 at lead 0.015)
-export const offsetOf = video => (speedOf(video) === 5 ? 0.8 : /^cl_/.test(video || '') ? 0.4 : -0.3);
+// (?off5= / ?off1= / ?offkr= override them, for refitting: straightbet x5 / real-client x1 captures / くりあ)
+const OQ = new URLSearchParams(typeof location === 'undefined' ? '' : location.search);
+const ofs = (k, d) => (OQ.has(k) ? +OQ.get(k) : d);
+export const offsetOf = video => (speedOf(video) === 5 ? ofs('off5', 0.8) : /^cl_/.test(video || '') ? ofs('off1', 0.4) : ofs('offkr', -0.3));
 export const LOOP_STEP = 0.2;                               // phase grid of the loops in the production run
 
 const url = (id, state) => `/live2d/${id}/motions/AC_${id}_${state}.motion3.json`;

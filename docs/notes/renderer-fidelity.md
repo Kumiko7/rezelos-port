@@ -117,3 +117,24 @@ The next candidates are in the shading pipeline, where fine overlapping detail s
   - the large pieces render a little dark in red and green (−4 to −8; blue about 0);
   - thin pieces have large errors of both signs (+25 to +35 and −25 to −100): misplaced edges, not colour.
 - **Open:** the remaining drawing difference (about 0.025 on the face), and why the client's hair parameters run higher than the clips give.
+
+## Old vs new settings on the D6 evaluation set (2026-11-17, `analysis/scripts/motion_eval_runs.py`)
+
+The runs are motion_run.js set mode on `mtraj_eval.json` (994 sightings), v0, each decided on its first 8 moments:
+- **old:** `?mroot=live2d_linear` (the extractor's straight-line motions), old framing, renders at compare size; 4.5 min on 4 pages;
+- **new:** eased motions, refitted framing, `&ss=1&smooth=high`; 45 min;
+- **new at x5 offsets +0.5 and +1.1:** straightbet sightings only (`mtraj_sbonly.json`); their x1 sightings come from the new run.
+
+| | old @+0.8 | new @+0.8 | new @+0.5 | new @+1.1 |
+| --- | --- | --- | --- | --- |
+| client truth x1, production lead 0.015 | 46/47 | 59/60 | 59/60 | 59/60 |
+| client truth x1, every sighting | 82/99 | 89/99 | 89/99 | 89/99 |
+| client truth x5 (mlong_x5), production lead 0.01 | 20/20 | 26/26 | 15/35 | 23/25 |
+| client truth x5, every sighting | 38/47 | 41/47 | 20/47 | 36/47 |
+| くりあ vs straightbet, cross0, production leads | 75/83 | 57/75 | 65/82 | 35/47 |
+| くりあ vs straightbet, held-out cross1, production leads | 68/72 | 64/72 | 73/83 | 41/52 |
+
+- **Real client.** Against the real client's known motions, the new settings are better at both speeds: more lines decided confidently, with the same or better accuracy, and more right overall (x1 82 → 89 of 99, x5 38 → 41 of 47).
+- **Straightbet offset.** +0.8 stays: +0.5 and +1.1 are both worse on the x5 truth.
+- **Cross-source agreement** fell, on cross0 most (75/83 → 57/75). The x5 side is confirmed against the x1 and x5 truth, which points at the くりあ side. Its offset (−0.3) was fitted on the old straight-line curves, and くりあ is an older client than the emulator, so no capture gives truth for it. Next: refit the くりあ offset under the new settings, on cross0, and check it on cross1.
+- **Cost.** The full-size renders make a motion run about 10× slower (4.5 → 45 min for the evaluation set).
