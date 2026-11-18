@@ -273,7 +273,7 @@ Each package ends with: rerun the affected stages through the driver, score agai
 |D6|Motions|Trajectory matching (4.5), ×5 handling for straightbet; "previous loop continues" kept as a candidate|Golden agreement ≥ 95%|M–L|
 |D7|Audio (4.6)|Timeline mixer; residual report; grunt placement from residual + sequence; sound effects on residual; `quote\_voice` per S1|Unplaced clips each have a reason; residual criterion met|L|
 |D8|Rewards and faces|Rewards already detected; faces by rule; verify against S0's list if found|Every option has `gain\_points` or a reason|S|
-|D9|Missing content|The two unrecorded scenes and the 10 "heard but no line" clips: other recordings (S0), else voice-pack skeleton (4.10), marked as lower tier|Each gap closed or documented|S|
+|D9|Missing content|The two unrecorded scenes (1001 scene 20, 1026 scene 24; deferred 2026-11-19, `docs/notes/manual-overrides.md` "Open") and the 10 "heard but no line" clips: other recordings (S0), else voice-pack skeleton (4.10), marked as lower tier. Dropped lines restored (2026-11-18: brackets and dots; 2026-11-19: digits and capital Latin); mid-section dead ends linked by override (31)|Each gap closed or documented|S|
 
 D1 first (it changes line sets). D2, D3 next (text feeds nothing downstream visually, but labels feed D8). D4 before D5/D6 if S3 shows effects cover the card; otherwise parallel. D7 is independent of D4–D6.
 

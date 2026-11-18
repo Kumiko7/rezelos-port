@@ -10812,30 +10812,6 @@
     "branch_list": [
       {
         "uniq_id": 0,
-        "branch_id": 100919,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 102,
-            "transition_id": 1,
-            "next_scenario_id": 103,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      },
-      {
-        "uniq_id": 0,
         "branch_id": 100920,
         "gain_points": [
           0,
@@ -10929,7 +10905,62 @@
         "faces": []
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 100919,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 102,
+                  "transition_id": 1,
+                  "next_scenario_id": 103,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 100920,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 102,
+                  "transition_id": 1,
+                  "next_scenario_id": 104,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Unlabelled fork between two readings of 「……え？　え？　どゆこと？」; the dropped one has an OCR error (どめこと)."
+      }
     }
   },
   {
@@ -12373,10 +12404,10 @@
           {
             "uniq_id": 119,
             "transition_id": 1,
-            "next_scenario_id": 119,
+            "next_scenario_id": 33,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -12419,7 +12450,38 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 119,
+                  "transition_id": 1,
+                  "next_scenario_id": 119,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. Satella's reply to 「わ、わかった」; both branches go on with the pause before she speaks to the spirits."
+      }
     }
   },
   {
@@ -12618,7 +12680,7 @@
     "voice": "vo_adv_emilia,advk_emilia_kougi",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "..0\nよくわからないけど、\n変なこと考えちゃダメだからね、スバル",
+    "msg_text": "よくわからないけど、\n変なこと考えちゃダメだからね、スバル",
     "msg_character": "サテラ",
     "command": [
       "",
@@ -12691,7 +12753,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_text": "..0\nよくわからないけど、\n変なこと考えちゃダメだからね、スバル"
+        },
+        "reason": "Stray OCR characters 「..0」 before the line."
+      }
     }
   },
   {

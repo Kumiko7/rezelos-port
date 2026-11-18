@@ -1038,20 +1038,74 @@ def d6_decision(e, src):
     return max(sorted(total), key=lambda h: total[h]), 'confident', own
 
 
-def apply_line_overrides(lines, entries, stats):
-    """Hand corrections (analysis/overrides/lines.json 'lines'), applied last. Each names a line by its sighting (video, t)
-    and checks its scenario_id; 'set' gives published fields. The value it replaced is kept in _src.override. A character
-    set without a motion takes the line's motion over to the new model (motion_for)."""
-    by_key = {}             # every sighting of a line: a rebuild may move a line's first sighting to another recording
+def line_keys(lines):
+    """{(video, t): line} over every sighting: a rebuild may move a line's first sighting to another recording."""
+    by_key = {}
     for x in lines:
         s = x.get('_src') or {}
         for c in s.get('copies') or ([{'video': s.get('video'), 't': s['t']}] if s.get('t') is not None else []):
             by_key.setdefault((c['video'], round(c['t'], 2)), x)
+    return by_key
+
+
+def find_line(by_key, e, stats, what):
+    x = by_key.get((e['video'], round(e['t'], 2)))
+    if not x or ('scenario_id' in e and x['scenario_id'] != e['scenario_id']):
+        stats[f'{what} not found'] += 1
+        print(f'override: no {what}', e.get('section'), e['video'], e['t'], e.get('scenario_id'))
+        return None
+    return x
+
+
+def apply_links(lines, entries, stats):
+    """Scene links (analysis/overrides/lines.json 'links', 2026-11-19): where a path ends in FINISH because no recording
+    carried it on (a 全選択肢 replay reloaded the choice), the line it rejoins; or a false branch to drop. 'to' names the
+    target line like the line itself (video, t, scenario_id). Without 'branch', the one branch that ends in FINISH is
+    relinked. 'drop' names the target of a branch to remove (a copy of another branch, a tutorial screen read as a
+    line). The transitions replaced go to _src.override."""
+    by_key = line_keys(lines)
     for e in entries:
-        x = by_key.get((e['video'], round(e['t'], 2)))
-        if not x or ('scenario_id' in e and x['scenario_id'] != e['scenario_id']):
-            stats['line not found'] += 1
-            print('override: no line', e.get('section'), e['video'], e['t'], e.get('scenario_id'))
+        x = find_line(by_key, e, stats, 'link line')
+        if not x:
+            continue
+        was = json.loads(json.dumps(x['branch_list']))
+        if e.get('drop'):
+            y = find_line(by_key, e['drop'], stats, 'dropped target')
+            keep = [b for b in x['branch_list'] if (b.get('transition_list') or [{}])[0].get('next_scenario_id') != (y or {}).get('scenario_id')]
+            if not y or len(keep) != len(x['branch_list']) - 1:
+                stats['drop: no such branch'] += 1
+                print('override: no branch to drop', e['section'], x['scenario_id'], e['drop'])
+                continue
+            x['branch_list'] = keep
+            stats['branch dropped'] += 1
+        else:
+            y = find_line(by_key, e['to'], stats, 'link target')
+            if not y:
+                continue
+            if 'branch' in e:
+                bs = [x['branch_list'][e['branch']]]
+            else:
+                bs = [b for b in x['branch_list'] if (b.get('transition_list') or [{}])[0].get('next_scenario_label') == 'FINISH']
+            if len(bs) != 1:
+                stats['link: no single FINISH branch'] += 1
+                print('override: no single FINISH branch', e['section'], x['scenario_id'])
+                continue
+            t = bs[0]['transition_list'][0]
+            t['next_scenario_id'], t['next_scenario_label'] = y['scenario_id'], ''
+            stats['linked'] += 1
+        src = x.setdefault('_src', {})
+        src.setdefault('override', {}).setdefault('was', {})['branch_list'] = was
+        src['override']['reason'] = '; '.join(r for r in (src['override'].get('reason'), e['reason']) if r)
+
+
+def apply_line_overrides(lines, entries, stats):
+    """Hand corrections (analysis/overrides/lines.json 'lines'), applied last. Each names a line by its sighting (video, t)
+    and checks its scenario_id; 'set' gives published fields. The value it replaced is kept in _src.override. A character
+    set without a motion takes the line's motion over to the new model (motion_for)."""
+    by_key = line_keys(lines)
+    for e in entries:
+        x = find_line(by_key, e, stats, 'line')
+        if not x:
             continue
         src = x.setdefault('_src', {})
         old = {}
@@ -1060,13 +1114,17 @@ def apply_line_overrides(lines, entries, stats):
                 old[k] = x.get(k)
                 x[k] = v
                 stats[f'set {k}'] += 1
+        if 'character' in e['set']:
+            src['shown'] = 'override'       # the cast is what the frames show: the viewer draws every entry, as the client
         if 'character' in old and 'motion' not in e['set'] and x.get('motion'):
             cast, motions = x['character'].split(NL), x['motion'].split(NL)
             moved = NL.join(motion_for(c.strip(), m) if c.strip() and m.strip() else m for c, m in zip(cast, motions + [''] * len(cast)))
             if moved.strip() != x['motion'].strip():
                 old['motion'], x['motion'] = x['motion'], moved
         if old:
-            src['override'] = {'was': old, 'reason': e['reason']}
+            ov = src.setdefault('override', {})
+            ov.setdefault('was', {}).update(old)
+            ov['reason'] = '; '.join(r for r in (ov.get('reason'), e['reason']) if r)
 
 
 def main():
@@ -1120,9 +1178,11 @@ def main():
     scene_forced = collections.defaultdict(dict)
     for e in ovr.get('scenes', []):
         scene_forced[e['section']][(e['scene'], e['family'])] = e['outfit']
-    line_ovr = collections.defaultdict(list)
+    line_ovr, link_ovr = collections.defaultdict(list), collections.defaultdict(list)
     for e in ovr.get('lines', []):
         line_ovr[e['section']].append(e)
+    for e in ovr.get('links', []):
+        link_ovr[e['section']].append(e)
     ovr_stats = collections.Counter()
     if load('placement.json') and not scratch:
         shutil.copy2(os.path.join(ARCHIVE, 'detect', 'placement.json'), os.path.join(LIVE2D, 'placement.json'))
@@ -1314,6 +1374,7 @@ def main():
         apply_slot2_waits(lines, waits_overlay, cmd_stats)
         apply_se_slot2(lines, cmd_stats)
         apply_line_overrides(lines, line_ovr.get(name, []), ovr_stats)
+        apply_links(lines, link_ovr.get(name, []), ovr_stats)
         ann_text = json.dumps(lines, ensure_ascii=False, indent=2)
         for x in lines:
             x.pop('_src', None)

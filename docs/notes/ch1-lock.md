@@ -55,7 +55,8 @@ anastasia01 (before complete linkage).
 
 ## Hand corrections
 
-`analysis/overrides/lines.json`, applied last by `apply_detections.py`:
+The guide to the overrides (format, recipes, checks, rebuilds, everything entered) is now `docs/notes/manual-overrides.md`.
+As first entered here, `analysis/overrides/lines.json`, applied last by `apply_detections.py`:
 - `scenes`: a family's outfit for a whole scene (section, `_src.scene`);
 - `lines`: published fields of one line, keyed by its first sighting (`_src` video, t) with `scenario_id` as a check.
   A character set without a motion takes the line's act over to the new model.

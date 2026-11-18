@@ -29,7 +29,10 @@ CHAIN = ['01_72eR71cgL-o', '02_l329-FAlroM', '03_ec0zpaCmzBI', '04__mvM4cpWQ48',
 ORIGINAL = CHAIN + ['07_E4zK5O4jaoc', '08_WvmNEhkuZVs']
 # straightbet8095 全選択肢 recordings (sb_<youtube id>, normalize_recording.py): every
 # branch and reply, but OCR a little worse, so they only add what the originals lack
-SECOND = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, 'ocr_units', 'sb_*.json')))
+# (2026-11-19) the recordings of archive/playlist_sb.txt only (chapter 0-1): other chapters' recordings (playlist_sb_ch2.txt)
+# share the folder and must not reach these sections or the bigram corpus
+SECOND = sorted('sb_' + l.split('|')[0] for l in open(os.path.join(ROOT, 'playlist_sb.txt'), encoding='utf-8') if l.strip()
+                and os.path.exists(os.path.join(ROOT, 'ocr_units', 'sb_' + l.split('|')[0] + '.json')))
 VIDEOS = ORIGINAL + SECOND
 PROLOGUE = (1, 1)                     # ch0 section 1: everything in video 01 before its first card
 SAME = 85                             # two OCR'd lines are "the same line" at this fuzz ratio
@@ -545,7 +548,7 @@ def main():
     import assemble
     counts = {}
     corpus = [x['msg_text'] for p in glob.glob(os.path.join(SERVER, 'ch*_s*.json')) for x in json.load(open(p, encoding='utf-8'))]
-    corpus += [u['text'] for p in glob.glob(os.path.join(ROOT, 'ocr_units', '*.json')) for u in json.load(open(p, encoding='utf-8'))]
+    corpus += [u['text'] for v in VIDEOS for u in json.load(open(os.path.join(ROOT, 'ocr_units', v + '.json'), encoding='utf-8'))]
     for t in corpus:
         t = flat(t)
         for i in range(len(t) - 1):

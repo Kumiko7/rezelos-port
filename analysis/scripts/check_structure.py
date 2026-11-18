@@ -12,7 +12,7 @@ Encoding of the files, as read from the data and the master data:
     section is chosen on the chart map, not in the script, so check 7 can only test: a FINISH exists
     when the master continues, a FINISH lies in a scene the master marks is_end, no transition
     names a section outside the master's next_section_id
-Hard errors (exit 1): 1 ids/transitions, 2 unreachable or cycles, 3a reload replays, 6 missing scenes
+Hard errors (exit 1): 1 ids/transitions, 2 unreachable (except lines cut off by a 'drop' override) or cycles, 3a reload replays, 6 missing scenes
 (known gaps, listed in KNOWN_MISSING, are shown but do not fail). Everything else is reported only.
 """
 import glob, json, os, re, sys
@@ -21,7 +21,7 @@ from difflib import SequenceMatcher
 
 KNOWN_MISSING = {(1001, 20), (1026, 24)}          # in no recording (findings.md)
 UI_WORDS = ('チュートリアル', '閉じる', 'SWIPE', 'LOG', 'AUTO', 'SKIP')
-CHECKS = ['c1_ids', 'c1_trans', 'c2_unreach', 'c2_cycle', 'c3a_replay', 'c3b_routes', 'c3c_same_path',
+CHECKS = ['c1_ids', 'c1_trans', 'c2_unreach', 'c2_dropped', 'c2_cycle', 'c3a_replay', 'c3b_routes', 'c3c_same_path',
           'c4_empty_label', 'c4_same_label', 'c4_no_reply', 'c4_garbage', 'c4_halfwidth', 'c4_mismatch',
           'c5_brackets', 'c5_stray', 'c5_ichi', 'c5_latin', 'c5_ui', 'c5_name', 'c6_missing', 'c6_novideo',
           'c7_links']
@@ -247,8 +247,23 @@ def main():
             add('c1_ids', byid[i], 'duplicate scenario_id')
         for i, d in bad:
             add('c1_trans', byid[i], d)
+        # lines cut off on purpose: the targets of branches a 'drop' override removed (analysis/overrides/lines.json,
+        # recorded in _src.override.was), and the lines only they lead to. Reported, not a hard error.
+        dropped = set()
+        for l in lines:
+            was = ((src(l).get('override') or {}).get('was') or {}).get('branch_list')
+            if was:
+                now = {(b.get('transition_list') or [{}])[0].get('next_scenario_id') for b in l['branch_list']}
+                dropped |= {(b.get('transition_list') or [{}])[0].get('next_scenario_id') for b in was} - now
+        todo, cut = [i for i in dropped if i in unreach], set()
+        while todo:
+            i = todo.pop()
+            if i in cut or i not in unreach:
+                continue
+            cut.add(i)
+            todo += [(b.get('transition_list') or [{}])[0].get('next_scenario_id') for b in byid[i]['branch_list']]
         for i in unreach:
-            add('c2_unreach', byid[i])
+            add('c2_dropped' if i in cut else 'c2_unreach', byid[i])
         for a, b in sorted(set(back)):
             add('c2_cycle', byid[a], f'back edge to {b}')
         d3 = duplicates(lines, S)

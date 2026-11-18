@@ -47,7 +47,22 @@ def good_unit(u):
     # dropped, among them
     # Subaru's thoughts at every death in 1024-1029 ("(……あ、死んだ)"). They count as Japanese punctuation here.
     t = re.sub(r'(?<=…)\.+', '', t.replace('(', '（').replace(')', '）').replace('~', '〜'))
+    if sum(1 for c in t if JP.match(c)) / len(t) >= 0.9:
+        return True
+    # (2026-11-19) Digits and all-capital Latin words are part of some lines (「聖金貨5000枚」, 「NPCモブ」, 「FOE」,
+    # 「2対2」); they count as Japanese when the unit has a speaker tab. Battle and menu text (「Complete」, 「X1.0」,
+    # 「本編:ミミVerへ移行」, tab-less tutorial captions) has none, or mixed-case words, and still fails.
+    if not speaker_tab(u.get('name')):
+        return False
+    t = re.sub(r'[A-ZＡ-Ｚ]{2,}(?![a-zａ-ｚ])', lambda m: '漢' * len(m.group()), t)
+    t = re.sub(r'[0-9０-９]', '漢', t)
     return sum(1 for c in t if JP.match(c)) / len(t) >= 0.9
+
+
+def speaker_tab(name):
+    """A name tab that is a speaker: Japanese, not the battle / skip UI the OCR reads in the tab's place."""
+    name = (name or '').strip()
+    return bool(name) and not re.search(r'[A-Za-z0-9]', name) and sum(1 for c in name if JP.match(c)) >= len(name) / 2
 
 
 def fix_dashes(t):

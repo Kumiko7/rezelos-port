@@ -46,30 +46,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 101002,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 1,
-            "transition_id": 1,
-            "next_scenario_id": 249,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -126,7 +102,62 @@
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "music": "bgm_adv_every02_cd2_07",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 101001,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 1,
+                  "transition_id": 1,
+                  "next_scenario_id": 2,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 101002,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 1,
+                  "transition_id": 1,
+                  "next_scenario_id": 249,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "The build hung this stretch off the first line (no line led to it); the reply it follows now links to it."
+      }
     }
   },
   {
@@ -17925,7 +17956,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "第1章「路地裏での邂近」の鍵を入手",
+    "msg_text": "第1章「路地裏での邂逅」の鍵を入手",
     "msg_character": "",
     "command": [
       "",
@@ -17971,7 +18002,13 @@
       "data_character": "subaru01\njulius01",
       "data_motion": "AC_subaru01_act_hohoemu\n",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_text": "第1章「路地裏での邂近」の鍵を入手"
+        },
+        "reason": "OCR read 逅 as 近 (the chapter-1 episode title 「路地裏での邂逅」)."
+      }
     }
   },
   {
@@ -22870,10 +22907,10 @@
           {
             "uniq_id": 221,
             "transition_id": 1,
-            "next_scenario_id": 221,
+            "next_scenario_id": 249,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -22902,7 +22939,38 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 221,
+                  "transition_id": 1,
+                  "next_scenario_id": 221,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "The recording goes on from this reply to 「あ、ちょっと待って…」 (sb_2t1DbGJ84E4 864 -> 870 s); the build lost the link and the line jumped to section 1009."
+      }
     }
   },
   {
@@ -25057,10 +25125,10 @@
           {
             "uniq_id": 247,
             "transition_id": 1,
-            "next_scenario_id": 247,
+            "next_scenario_id": 11,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -25091,7 +25159,38 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 247,
+                  "transition_id": 1,
+                  "next_scenario_id": 247,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. Satella means to go alone; Subaru's 「言葉通りの意味だよ…」 answers both replies."
+      }
     }
   },
   {

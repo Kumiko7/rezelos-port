@@ -61,7 +61,12 @@ Result (`diff_fields.py --renumbered` against the backup; `apply_detections.py -
 - `check_structure.py`: 2 hard errors, as before. Empty choice labels 42 → 38, choices without a reply 60 → 56,
   duplicate routes 69 → 67 and 103 → 100. Two applies identical. The chapter-1 lock was rewritten (`--relock`).
 
-## Open
+## Follow-up (2026-11-19)
+
+The thug lines, the Latin/digit lines and the scene links are done (`docs/notes/manual-overrides.md`). The two
+unrecorded scenes are deferred.
+
+## Open (as of 2026-11-18)
 
 - **1001's thug lines (チンピラたち, 02_ 237–404 s).** The build's carried server cast (`kadomon01 + subaru01`, stale)
   now resets at the new location card, so these lines show nobody instead of Subaru / Shion. The frames show the

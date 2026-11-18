@@ -6,7 +6,7 @@ Read before working:
 - `docs/findings.md` — what is known and how each thing was established. Keep it current.
 - `docs/completion-plan.md` — what is left, as work packages (F*, S*, D*, V*, X*) with done-when checks.
 - `docs/client-spec.md` — how the client consumes scenario data, read from the decompiled code (command grammar, slots, field semantics).
-- `docs/notes/` — one note per finished work package.
+- `docs/notes/` — one note per finished work package. `docs/notes/manual-overrides.md`: how to correct a locked chapter by hand.
 
 ## Layout
 
@@ -82,5 +82,5 @@ Pipeline order is in `docs/findings.md` ("Re-running the pipeline"). Backgrounds
 - Record findings in `docs/findings.md` as they are made. Commit at each verified checkpoint (a work package applied and its checks passing), with the configured git identity and no attribution lines. Do not commit files another agent is still writing.
 - Subagents run one at a time (shared rate limit), on a cheaper model, each with a written brief and a note in `docs/notes/` as its deliverable. Review the result before the next one starts.
 - Changes to published data go through the pipeline, after a backup under `archive/backup/`, and are followed by `check_structure.py` and a key-matched before/after diff (`diff_fields.py`) showing that only the intended fields moved.
-- Chapters 0-1 are locked (`docs/notes/ch1-lock.md`): no detector re-runs for them. Corrections go in `analysis/overrides/lines.json`, with a reason each. `apply_detections.py` stops if a locked section would change; `--relock` only after an intended change, checked with `diff_fields.py`.
+- Chapters 0-1 are locked (`docs/notes/ch1-lock.md`): no detector re-runs for them. Corrections go in `analysis/overrides/lines.json`, with a reason each; `docs/notes/manual-overrides.md` is the guide (format, recipes, scene links, checks, rebuilds). `apply_detections.py` stops if a locked section would change; `--relock` only after an intended change, checked with `diff_fields.py`.
 - Published data must be reproducible: `apply_detections.py` starts from `archive/scenario_build` and the overlays, and two runs give the same files. An overlay must not be computed from published values it changes itself (read `_src.pre_wiki`-style snapshots instead). Check after changing the apply rules.

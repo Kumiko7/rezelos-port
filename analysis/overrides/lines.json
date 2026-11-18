@@ -1,5 +1,5 @@
 {
-  "_doc": "Hand corrections to published chapter-1 data (2026-11-18, docs/notes/ch1-lock.md), applied by apply_detections.py after every detection overlay. 'scenes': a family's outfit for a whole scene (section, _src.scene). 'lines': published fields of one line, keyed by its first sighting (_src video, t) with scenario_id as a check; 'set' holds the fields, and a character set without a motion takes the line's motion over to the new model. Every entry says what the frames show.",
+  "_doc": "Hand corrections to published chapter-1 data (2026-11-18, docs/notes/ch1-lock.md), applied by apply_detections.py after every detection overlay. 'scenes': a family's outfit for a whole scene (section, _src.scene). 'lines': published fields of one line, keyed by its first sighting (_src video, t) with scenario_id as a check; 'set' holds the fields, and a character set without a motion takes the line's motion over to the new model. Every entry says what the frames show. 'links': scene links, where a path ends in FINISH that the story carries on ('to': the line it continues with) or a false branch to remove ('drop': its target); lines are named as in 'lines'. Guide: docs/notes/manual-overrides.md.",
   "scenes": [
     {
       "section": "ch001_s1006.json",
@@ -149,6 +149,708 @@
         "voice": "advs_felt_001hon_021003"
       },
       "reason": "Story clip of this speaker, unplaced by the audio search (voice_gaps.json), whose numbering slot (voice_skeleton.json) holds this line and whose speech reading matches its text: 「避けろ!」 against 「よけろ！」 (docs/notes/ch1-lock.md, \"Manual pass\")."
+    },
+    {
+      "section": "ch001_s1001.json",
+      "scenario_id": 69,
+      "video": "02_l329-FAlroM",
+      "t": 237.83,
+      "tag": "thugs",
+      "set": {
+        "character": "kan01\nchin01\nton01",
+        "motion": "",
+        "talk_chara": "0"
+      },
+      "reason": "The three thugs stand together (02_l329-FAlroM 238, 262, 274, 311, 404 s): the client's three-card layout (UI_CharaPosition Chara3: Pos1-3 at x -1 / 0 / +1) puts kan01 left (0.24 of the panel), chin01 centre (0.48), ton01 right (0.79). The card step never read the trio; the build's carried cast was stale."
+    },
+    {
+      "section": "ch001_s1001.json",
+      "scenario_id": 74,
+      "video": "02_l329-FAlroM",
+      "t": 260.33,
+      "tag": "thugs",
+      "set": {
+        "character": "kan01\nchin01\nton01",
+        "motion": "",
+        "talk_chara": "0"
+      },
+      "reason": "The three thugs stand together (02_l329-FAlroM 238, 262, 274, 311, 404 s): the client's three-card layout (UI_CharaPosition Chara3: Pos1-3 at x -1 / 0 / +1) puts kan01 left (0.24 of the panel), chin01 centre (0.48), ton01 right (0.79). The card step never read the trio; the build's carried cast was stale."
+    },
+    {
+      "section": "ch001_s1001.json",
+      "scenario_id": 78,
+      "video": "02_l329-FAlroM",
+      "t": 273.33,
+      "tag": "thugs",
+      "set": {
+        "character": "kan01\nchin01\nton01",
+        "motion": "",
+        "talk_chara": "0"
+      },
+      "reason": "The three thugs stand together (02_l329-FAlroM 238, 262, 274, 311, 404 s): the client's three-card layout (UI_CharaPosition Chara3: Pos1-3 at x -1 / 0 / +1) puts kan01 left (0.24 of the panel), chin01 centre (0.48), ton01 right (0.79). The card step never read the trio; the build's carried cast was stale."
+    },
+    {
+      "section": "ch001_s1001.json",
+      "scenario_id": 86,
+      "video": "02_l329-FAlroM",
+      "t": 310.17,
+      "tag": "thugs",
+      "set": {
+        "character": "kan01\nchin01\nton01",
+        "motion": "",
+        "talk_chara": "0"
+      },
+      "reason": "The three thugs stand together (02_l329-FAlroM 238, 262, 274, 311, 404 s): the client's three-card layout (UI_CharaPosition Chara3: Pos1-3 at x -1 / 0 / +1) puts kan01 left (0.24 of the panel), chin01 centre (0.48), ton01 right (0.79). The card step never read the trio; the build's carried cast was stale."
+    },
+    {
+      "section": "ch001_s1001.json",
+      "scenario_id": 92,
+      "video": "02_l329-FAlroM",
+      "t": 403.67,
+      "tag": "thugs",
+      "set": {
+        "character": "kan01\nchin01\nton01",
+        "motion": "",
+        "talk_chara": "0"
+      },
+      "reason": "The three thugs stand together (02_l329-FAlroM 238, 262, 274, 311, 404 s): the client's three-card layout (UI_CharaPosition Chara3: Pos1-3 at x -1 / 0 / +1) puts kan01 left (0.24 of the panel), chin01 centre (0.48), ton01 right (0.79). The card step never read the trio; the build's carried cast was stale."
+    },
+    {
+      "section": "ch001_s1021.json",
+      "scenario_id": 33,
+      "video": "06_aoO02XVDRhw",
+      "t": 192.33,
+      "tag": "text2",
+      "set": {
+        "msg_text": "ロム爺、『ミーティア』って、あの？"
+      },
+      "reason": "OCR garbage (「ロム流」 row, 「Iミーティアル」); the other branch's reading of the same line is clean."
+    },
+    {
+      "section": "ch001_s1027.json",
+      "scenario_id": 49,
+      "video": "sb_UhB9pbKJf0I",
+      "t": 218.83,
+      "tag": "text2",
+      "set": {
+        "msg_text": "うぐ、金貨二十枚分か……。\nちなみに、この徽章の売値は……"
+      },
+      "reason": "OCR read 貨 as 背."
+    },
+    {
+      "section": "ch001_s1027.json",
+      "scenario_id": 50,
+      "video": "sb_UhB9pbKJf0I",
+      "t": 222.0,
+      "tag": "text2",
+      "set": {
+        "msg_text": "儂なら、金貨四、五枚か、\n叩かれて三枚って可能性もあるじゃろうな"
+      },
+      "reason": "OCR read 貨 as 背."
+    },
+    {
+      "section": "ch001_s1009.json",
+      "scenario_id": 122,
+      "video": "sb_5fbYcBgnE9Q",
+      "t": 134.17,
+      "tag": "text2",
+      "set": {
+        "msg_text": "よくわからないけど、\n変なこと考えちゃダメだからね、スバル"
+      },
+      "reason": "Stray OCR characters 「..0」 before the line."
+    },
+    {
+      "section": "ch001_s1014.json",
+      "scenario_id": 59,
+      "video": "02_l329-FAlroM",
+      "t": 835.0,
+      "tag": "text2",
+      "set": {
+        "msg_text": "こうなりゃ、相手が魔法使いだろうが\n貴族だろうが知ったことかよ！　ぶっ殺す！対1で勝てると思ってんのか？！"
+      },
+      "reason": "Stray OCR digit after the line."
+    },
+    {
+      "section": "ch001_s1025.json",
+      "scenario_id": 43,
+      "video": "sb_voYBV1xjYEM",
+      "t": 214.67,
+      "tag": "text2",
+      "set": {
+        "msg_text": "君はよほど私が気に入らないようだね"
+      },
+      "reason": "Stray OCR characters 「D。」 before the line (another reading has 「DWe」)."
+    },
+    {
+      "section": "ch001_s1010.json",
+      "scenario_id": 173,
+      "video": "04__mvM4cpWQ48",
+      "t": 968.33,
+      "tag": "text2",
+      "set": {
+        "msg_text": "第1章「路地裏での邂逅」の鍵を入手"
+      },
+      "reason": "OCR read 逅 as 近 (the chapter-1 episode title 「路地裏での邂逅」)."
+    },
+    {
+      "section": "ch001_s1001.json",
+      "scenario_id": 68,
+      "video": "02_l329-FAlroM",
+      "t": 233.33,
+      "tag": "new",
+      "set": {
+        "bg_picture": "adv_bg010a_backstreet"
+      },
+      "reason": "A line the 2026-11-19 rebuild restored (digits / capital Latin in the text) has no background reading (chapter 1 is locked); the build gave it a stale one. The lines before and after it show the back street, as the frame does (02_l329-FAlroM 234 s)."
+    },
+    {
+      "section": "ch001_s1001.json",
+      "scenario_id": 75,
+      "video": "02_l329-FAlroM",
+      "t": 263.0,
+      "tag": "new",
+      "set": {
+        "bg_picture": "adv_bg010a_backstreet"
+      },
+      "reason": "A line the 2026-11-19 rebuild restored (digits / capital Latin in the text) has no background reading (chapter 1 is locked); the build gave it a stale one. The lines before and after it show the back street, as the frame does (02_l329-FAlroM 265 s)."
+    },
+    {
+      "section": "ch001_s1013.json",
+      "scenario_id": 123,
+      "video": "sb_1st9ze6Agzw",
+      "t": 314.83,
+      "tag": "new",
+      "set": {
+        "bg_picture": "adv_bg024a_slum"
+      },
+      "reason": "A line the 2026-11-19 rebuild restored (digits / capital Latin in the text) has no background reading (chapter 1 is locked); the build gave it a stale one. The lines before and after it show adv_bg024a_slum."
+    },
+    {
+      "section": "ch001_s1014.json",
+      "scenario_id": 60,
+      "video": "02_l329-FAlroM",
+      "t": 843.0,
+      "tag": "new",
+      "set": {
+        "bg_picture": "adv_bg010a_backstreet",
+        "character": "",
+        "motion": ""
+      },
+      "reason": "A line the 2026-11-19 rebuild restored (digits / capital Latin in the text) has no background reading (chapter 1 is locked); the build gave it a stale one. The lines before and after it show the back street; the frame (02_l329-FAlroM 845 s) shows no card while the unseen speaker (？？？, Pack's clip) talks."
+    },
+    {
+      "section": "ch001_s1027.json",
+      "scenario_id": 51,
+      "video": "sb_UhB9pbKJf0I",
+      "t": 225.67,
+      "tag": "new",
+      "set": {
+        "bg_picture": "adv_bg031b_stealshop"
+      },
+      "reason": "A line the 2026-11-19 rebuild restored (digits / capital Latin in the text) has no background reading (chapter 1 is locked); the build gave it a stale one. The lines before and after it show adv_bg031b_stealshop."
+    },
+    {
+      "section": "ch001_s1027.json",
+      "scenario_id": 55,
+      "video": "sb_UhB9pbKJf0I",
+      "t": 244.5,
+      "tag": "new",
+      "set": {
+        "bg_picture": "adv_bg031b_stealshop"
+      },
+      "reason": "A line the 2026-11-19 rebuild restored (digits / capital Latin in the text) has no background reading (chapter 1 is locked); the build gave it a stale one. The lines before and after it show adv_bg031b_stealshop."
+    },
+    {
+      "section": "ch001_s1029.json",
+      "scenario_id": 243,
+      "video": "sb_dPJL3kF3aGI",
+      "t": 1369.0,
+      "tag": "new",
+      "set": {
+        "bg_picture": "adv_bg031a_stealshop",
+        "msg_text": "――？\n何言ってんだ？"
+      },
+      "reason": "A line the 2026-11-19 rebuild restored (digits / capital Latin in the text) has no background reading (chapter 1 is locked); the build gave it a stale one. The lines before and after it show adv_bg031a_stealshop before it, and the frame (sb_dPJL3kF3aGI 1370 s) the loot house. The OCR read 「――」 as 「4」."
+    },
+    {
+      "section": "ch001_s1048.json",
+      "scenario_id": 39,
+      "video": "sb_vg9Hak9cjxA",
+      "t": 96.83,
+      "tag": "new",
+      "set": {
+        "bg_picture": "adv_bg024b_slum"
+      },
+      "reason": "A line the 2026-11-19 rebuild restored (digits / capital Latin in the text) has no background reading (chapter 1 is locked); the build gave it a stale one. The lines before and after it show adv_bg024b_slum."
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 152,
+      "video": "sb_W-_pxAGGUfw",
+      "t": 837.67,
+      "tag": "new",
+      "set": {
+        "msg_text": "――？\n手を触っただけで、変な子"
+      },
+      "reason": "The OCR read 「――」 as 「4」 (frame sb_W-_pxAGGUfw 838 s)."
+    }
+  ],
+  "links": [
+    {
+      "section": "ch001_s1002.json",
+      "scenario_id": 246,
+      "video": "sb_67a3cQQTxGQ",
+      "t": 1144.83,
+      "to": {
+        "scenario_id": 162,
+        "video": "08_WvmNEhkuZVs",
+        "t": 199.5
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. The line repeats the other branch's 「どうなってんだ……？」; continue after it."
+    },
+    {
+      "section": "ch001_s1002.json",
+      "scenario_id": 332,
+      "video": "sb_67a3cQQTxGQ",
+      "t": 354.67,
+      "to": {
+        "scenario_id": 306,
+        "video": "05_XBX05ziMNiU",
+        "t": 992.17
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. Both replies are two lines; the scene continues with the title card both share."
+    },
+    {
+      "section": "ch001_s1002.json",
+      "scenario_id": 469,
+      "video": "sb_67a3cQQTxGQ",
+      "t": 2078.83,
+      "to": {
+        "scenario_id": 472,
+        "video": "sb_67a3cQQTxGQ",
+        "t": 2095.0
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. The line repeats the other branch's 「あ、ダンチョー！」; continue after it."
+    },
+    {
+      "section": "ch001_s1002.json",
+      "scenario_id": 547,
+      "video": "sb_67a3cQQTxGQ",
+      "t": 2348.5,
+      "to": {
+        "scenario_id": 555,
+        "video": "sb_67a3cQQTxGQ",
+        "t": 2368.33
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. Both replies of Rom are one line; the recording continues with the narration after the second."
+    },
+    {
+      "section": "ch001_s1002.json",
+      "scenario_id": 548,
+      "video": "sb_67a3cQQTxGQ",
+      "t": 2361.17,
+      "to": {
+        "scenario_id": 555,
+        "video": "sb_67a3cQQTxGQ",
+        "t": 2368.33
+      },
+      "reason": "The recording goes on from this reply to the narration 「盗品蔵に徽章らしき盗品が…」 (sb_67a3cQQTxGQ 2361 -> 2368 s); the build lost the link."
+    },
+    {
+      "section": "ch001_s1003.json",
+      "scenario_id": 76,
+      "video": "sb_f6PX-DVw2bo",
+      "t": 443.67,
+      "to": {
+        "scenario_id": 79,
+        "video": "sb_f6PX-DVw2bo",
+        "t": 470.83
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. The line repeats the other branch's 「ってことは……」; continue after it."
+    },
+    {
+      "section": "ch001_s1004.json",
+      "scenario_id": 63,
+      "video": "sb_HqK3QuLwwzk",
+      "t": 320.67,
+      "to": {
+        "scenario_id": 64,
+        "video": "sb_HqK3QuLwwzk",
+        "t": 348.0
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. Reinhard answers the first option; the thug's 「『剣聖』も知らねえのかよ！」 that the recording shows on the replay follows it (the replay's branch is dropped below)."
+    },
+    {
+      "section": "ch001_s1004.json",
+      "scenario_id": 505,
+      "video": "sb_HqK3QuLwwzk",
+      "t": 610.33,
+      "to": {
+        "scenario_id": 506,
+        "video": "sb_HqK3QuLwwzk",
+        "t": 620.17
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. After the second wrong password Rom answers as on the other branch: 「お前さん、ふざけとるんじゃなかろうな」."
+    },
+    {
+      "section": "ch001_s1007.json",
+      "scenario_id": 213,
+      "video": "sb_yeVhNXSE5Fo",
+      "t": 685.83,
+      "to": {
+        "scenario_id": 214,
+        "video": "sb_yeVhNXSE5Fo",
+        "t": 691.17
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. Rom consoles Subaru; Subaru's question about Felt follows both branches."
+    },
+    {
+      "section": "ch001_s1009.json",
+      "scenario_id": 119,
+      "video": "sb_5fbYcBgnE9Q",
+      "t": 202.0,
+      "to": {
+        "scenario_id": 33,
+        "video": "sb_5fbYcBgnE9Q",
+        "t": 221.83
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. Satella's reply to 「わ、わかった」; both branches go on with the pause before she speaks to the spirits."
+    },
+    {
+      "section": "ch001_s1010.json",
+      "scenario_id": 221,
+      "video": "sb_2t1DbGJ84E4",
+      "t": 864.0,
+      "to": {
+        "scenario_id": 249,
+        "video": "sb_2t1DbGJ84E4",
+        "t": 869.83
+      },
+      "reason": "The recording goes on from this reply to 「あ、ちょっと待って…」 (sb_2t1DbGJ84E4 864 -> 870 s); the build lost the link and the line jumped to section 1009."
+    },
+    {
+      "section": "ch001_s1010.json",
+      "scenario_id": 247,
+      "video": "sb_2t1DbGJ84E4",
+      "t": 59.5,
+      "to": {
+        "scenario_id": 11,
+        "video": "04__mvM4cpWQ48",
+        "t": 76.83
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. Satella means to go alone; Subaru's 「言葉通りの意味だよ…」 answers both replies."
+    },
+    {
+      "section": "ch001_s1015.json",
+      "scenario_id": 44,
+      "video": "sb__vjViVvXa2s",
+      "t": 187.17,
+      "to": {
+        "scenario_id": 45,
+        "video": "sb__vjViVvXa2s",
+        "t": 194.17
+      },
+      "reason": "Server data (archive/backup/scenario_20261028) links this line to Subaru's 「(しまった。話が終わっちまった…)」."
+    },
+    {
+      "section": "ch001_s1016.json",
+      "scenario_id": 88,
+      "video": "sb_eCKsMuUu1mo",
+      "t": 277.83,
+      "to": {
+        "scenario_id": 91,
+        "video": "sb_eCKsMuUu1mo",
+        "t": 294.0
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. Elsa reads Subaru's fear on both branches; the shared line is 「でも、おかしいわね…」."
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 159,
+      "video": "sb_W-_pxAGGUfw",
+      "t": 445.67,
+      "to": {
+        "scenario_id": 89,
+        "video": "03_ec0zpaCmzBI",
+        "t": 533.0
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. Both branches go on with the narration after the fall into the waterway."
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 169,
+      "video": "sb_W-_pxAGGUfw",
+      "t": 33.17,
+      "to": {
+        "scenario_id": 9,
+        "video": "03_ec0zpaCmzBI",
+        "t": 56.33
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. The line repeats the other branch's 「パック、もういい？」; continue after it."
+    },
+    {
+      "section": "ch001_s1021.json",
+      "scenario_id": 80,
+      "video": "sb_oPKAPBefi2k",
+      "t": 132.17,
+      "to": {
+        "scenario_id": 34,
+        "video": "06_aoO02XVDRhw",
+        "t": 196.0
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. The line is the other branch's 「ロム爺、『ミーティア』って、あの？」; continue after it."
+    },
+    {
+      "section": "ch001_s1026.json",
+      "scenario_id": 4,
+      "video": "sb_byZulHjXgp4",
+      "t": 120.83,
+      "to": {
+        "scenario_id": 6,
+        "video": "sb_byZulHjXgp4",
+        "t": 132.5
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. Felt answers either option; Subaru's 「まぁ、待てって」 follows both."
+    },
+    {
+      "section": "ch001_s1027.json",
+      "scenario_id": 51,
+      "video": "sb_UhB9pbKJf0I",
+      "t": 225.67,
+      "to": {
+        "scenario_id": 56,
+        "video": "sb_UhB9pbKJf0I",
+        "t": 246.33
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. The line repeats the other branch's 「4倍強かよ！」; continue after it."
+    },
+    {
+      "section": "ch001_s1029.json",
+      "scenario_id": 281,
+      "video": "sb_dPJL3kF3aGI",
+      "t": 321.83,
+      "to": {
+        "scenario_id": 51,
+        "video": "06_aoO02XVDRhw",
+        "t": 816.83
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. Rom holds Elsa off on both branches; Felt's 「ロム爺……っ！！」 follows both."
+    },
+    {
+      "section": "ch001_s1041.json",
+      "scenario_id": 41,
+      "video": "sb_IP058TxVCCQ",
+      "t": 187.67,
+      "to": {
+        "scenario_id": 43,
+        "video": "sb_IP058TxVCCQ",
+        "t": 200.83
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. Elsa answers either option; Subaru's 「――っ！？」 follows both."
+    },
+    {
+      "section": "ch001_s1041.json",
+      "scenario_id": 46,
+      "video": "sb_IP058TxVCCQ",
+      "t": 212.5,
+      "to": {
+        "scenario_id": 49,
+        "video": "sb_IP058TxVCCQ",
+        "t": 226.67
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. The line repeats the other branch's 「何を根拠にそんなことを……」; continue after it."
+    },
+    {
+      "section": "ch001_s1041.json",
+      "scenario_id": 54,
+      "video": "sb_IP058TxVCCQ",
+      "t": 261.17,
+      "to": {
+        "scenario_id": 56,
+        "video": "sb_IP058TxVCCQ",
+        "t": 281.17
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. Elsa leaves on both branches; the scene card follows."
+    },
+    {
+      "section": "ch001_s1042.json",
+      "scenario_id": 101,
+      "video": "sb_cypygqoABgQ",
+      "t": 581.67,
+      "to": {
+        "scenario_id": 104,
+        "video": "sb_cypygqoABgQ",
+        "t": 593.67
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. The line repeats the other branch's 「ちょ、ちょっと待てよ！」; continue after it."
+    },
+    {
+      "section": "ch001_s1043.json",
+      "scenario_id": 98,
+      "video": "sb__Stle9Fw5-c",
+      "t": 382.67,
+      "to": {
+        "scenario_id": 101,
+        "video": "sb__Stle9Fw5-c",
+        "t": 395.67
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. The line repeats the other branch's 「蜘蛛女が――！」; continue after it."
+    },
+    {
+      "section": "ch001_s1045.json",
+      "scenario_id": 22,
+      "video": "sb_GSQbZ7Wsvuc",
+      "t": 70.83,
+      "to": {
+        "scenario_id": 24,
+        "video": "sb_GSQbZ7Wsvuc",
+        "t": 84.33
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. Felt answers either option; Julius's 「下がれっ！！」 follows both."
+    },
+    {
+      "section": "ch001_s1045.json",
+      "scenario_id": 93,
+      "video": "sb_GSQbZ7Wsvuc",
+      "t": 316.0,
+      "to": {
+        "scenario_id": 96,
+        "video": "sb_GSQbZ7Wsvuc",
+        "t": 335.67
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. The line repeats the other branch's 「イア！」; continue after it."
+    },
+    {
+      "section": "ch001_s1045.json",
+      "scenario_id": 142,
+      "video": "sb_GSQbZ7Wsvuc",
+      "t": 514.83,
+      "to": {
+        "scenario_id": 145,
+        "video": "sb_GSQbZ7Wsvuc",
+        "t": 536.0
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. Julius answers either option; the scene card 「盗品蔵に現れた銀髪の少女を交えて…」 follows both."
+    },
+    {
+      "section": "ch001_s1045.json",
+      "scenario_id": 143,
+      "video": "sb_GSQbZ7Wsvuc",
+      "t": 529.67,
+      "to": {
+        "scenario_id": 145,
+        "video": "sb_GSQbZ7Wsvuc",
+        "t": 536.0
+      },
+      "reason": "The recording goes on from this reply to the scene card (sb_GSQbZ7Wsvuc 530 -> 536 s); the build lost the link."
+    },
+    {
+      "section": "ch001_s1049.json",
+      "scenario_id": 32,
+      "video": "sb_dHJ7DsjagwE",
+      "t": 139.33,
+      "to": {
+        "scenario_id": 36,
+        "video": "sb_dHJ7DsjagwE",
+        "t": 158.83
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. The line repeats the other branch's 「はは……」; continue after it."
+    },
+    {
+      "section": "ch001_s1049.json",
+      "scenario_id": 62,
+      "video": "sb_dHJ7DsjagwE",
+      "t": 251.33,
+      "to": {
+        "scenario_id": 65,
+        "video": "sb_dHJ7DsjagwE",
+        "t": 262.83
+      },
+      "reason": "A 全選択肢 replay reloaded the choice after this reply, so no recording carried the path on and the build ended it in FINISH. The line repeats the other branch's 「――何を見せてくれるの？」; continue after it."
+    },
+    {
+      "section": "ch001_s1001.json",
+      "scenario_id": 7,
+      "video": "01_72eR71cgL-o",
+      "t": 538.33,
+      "drop": {
+        "scenario_id": 111,
+        "video": "sb_wSUBxqpD8pI",
+        "t": 133.33
+      },
+      "reason": "The third branch is the other recording's copy of 「止まれ――っ!」 (竜車の御者 「バカヤロ――っ！！」, then a dead end); the option has its own branch."
+    },
+    {
+      "section": "ch001_s1001.json",
+      "scenario_id": 20,
+      "video": "01_72eR71cgL-o",
+      "t": 687.33,
+      "drop": {
+        "scenario_id": 106,
+        "video": "sb_LrtYOP_uEaw",
+        "t": 886.67
+      },
+      "reason": "The 追憶郷 tutorial recording (sb_LrtYOP_uEaw) shows the newer client's tutorial here (an event banner, 「キャラクター選択」); not story, and an unlabelled fork."
+    },
+    {
+      "section": "ch001_s1004.json",
+      "scenario_id": 62,
+      "video": "sb_HqK3QuLwwzk",
+      "t": 309.33,
+      "drop": {
+        "scenario_id": 64,
+        "video": "sb_HqK3QuLwwzk",
+        "t": 348.0
+      },
+      "reason": "Unlabelled third branch: the replay of the first option, whose reply now links to it (above)."
+    },
+    {
+      "section": "ch001_s1009.json",
+      "scenario_id": 102,
+      "video": "05_XBX05ziMNiU",
+      "t": 561.17,
+      "drop": {
+        "scenario_id": 103,
+        "video": "05_XBX05ziMNiU",
+        "t": 574.17
+      },
+      "reason": "Unlabelled fork between two readings of 「……え？　え？　どゆこと？」; the dropped one has an OCR error (どめこと)."
+    },
+    {
+      "section": "ch001_s1010.json",
+      "scenario_id": 1,
+      "video": "04__mvM4cpWQ48",
+      "t": 8.33,
+      "drop": {
+        "scenario_id": 249,
+        "video": "sb_2t1DbGJ84E4",
+        "t": 869.83
+      },
+      "reason": "The build hung this stretch off the first line (no line led to it); the reply it follows now links to it."
+    },
+    {
+      "section": "ch001_s1045.json",
+      "scenario_id": 1,
+      "video": "sb_GSQbZ7Wsvuc",
+      "t": 5.5,
+      "drop": {
+        "scenario_id": 145,
+        "video": "sb_GSQbZ7Wsvuc",
+        "t": 536.0
+      },
+      "reason": "The build hung this stretch off the first line (no line led to it); the replies it follows now link to it."
+    },
+    {
+      "section": "ch001_s1002.json",
+      "scenario_id": 1,
+      "video": "07_E4zK5O4jaoc",
+      "t": 172.17,
+      "drop": {
+        "scenario_id": 555,
+        "video": "sb_67a3cQQTxGQ",
+        "t": 2368.33
+      },
+      "reason": "The build hung this stretch off the first line (no line led to it); the replies it follows now link to it."
     }
   ]
 }
