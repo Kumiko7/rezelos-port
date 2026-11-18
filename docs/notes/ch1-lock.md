@@ -105,3 +105,57 @@ Motions below the lead (2,058 lines, the variant near-ties) are left as they are
 
 Still open from earlier notes: the bald thug of 1002:26 (read as wilhelm_weapon02; no model found), the dark-room
 Subaru of 1025:69/85, 1004:29 (narration window).
+
+## Manual pass (2026-11-18)
+
+**Is every line voiced?** No (`docs/notes/d7-audio-gaps.md`, measured on the recordings):
+- Story clips (`advs_`) cover voiced stretches only. Inside them, 78% of speaker lines have one, and the clip numbering
+  shows most of the rest have no clip in the script. Outside them (4,607 spoken lines), there is no story voice.
+- Generic cues (`vo_adv_<bank>`) are heard on 40–53% of the other lines; the rest are silent.
+
+So a silent line is not by itself missing a voice; the clip numbering is the evidence. The first review list counted
+cues as voices and was dropped.
+
+**One-line characters** (33): 29 are right (the speaker is on the card). Four were wrong, by the frames
+(`archive/detect/review_blips.png`):
+- 1002:58: the big thug (ton01), not wilhelm01;
+- 1004:29: nobody (narration over the fountain square), not typhon01;
+- 1007:5: Felt with ears, not yubisaki_woman01;
+- 1049:159: Felt, not subaru01.
+
+**Outfit changes inside scenes** (13):
+- Real: Elsa's mantle coming off (6), 1015:17 (gown to jacket), 1025:144 (tshirt to jacket), 1045:35 (Julius back in
+  his own outfit).
+- Wrong (`archive/detect/review_outfits.png`): Subaru's butler suit through 1018 scene 5 (the path dropped to subaru01
+  on lines 80–90), and his tshirt through 1045 scene 54 (lines 21–26). Both are scene overrides.
+
+**Unplaced story clips** (118 in the skeleton): each clip's speech reading against the text of the lines its numbering
+slot allows (`archive/detect/voice_text_matches.json`). Placed when the reading matches one line clearly (ratio ≥ 0.6,
+0.2 ahead of the next), the speaker is the clip's, and the line has no story clip. Six passed; two were artefacts (an
+empty reading against a line of dashes, a one-character match). Four were placed:
+
+| Line | Clip | Reading against text |
+| --- | --- | --- |
+| 1002:289 | advs_subaru_001hon_020302 | 0.67, replacing a generic cue |
+| 1007:266 | advs_emilia_001fel_030907 | 1.0 |
+| 1009:68 | advs_emilia_001hon_011306 | 1.0 |
+| 1029:41 | advs_felt_001hon_021003 | 0.67 (避けろ / よけろ) |
+
+The audio search had called three of them too short to hear.
+
+The rest cannot be placed by a correction:
+- 46 belong to lines missing from the build: the death sequence of 1029 (lines 57–63 of the script), Reinhard's arrival
+  in 1043, the opening of 1014. That is D9 (missing lines).
+- Most others are short grunts whose reading matches no text.
+- Several are already placed by the gap rules (the skeleton predates them).
+
+**Applied** (`--relock`, 8 sections changed): `diff_fields.py` against `archive/backup/ch1_lock_before/` gives
+character 533, motion 275, voice 4, and nothing else. `check_structure.py`: 2 hard errors, as before. A plain apply
+afterwards passes the lock with identical files.
+
+**Left:**
+- 29 one-line characters, all right;
+- 9 outfit changes inside scenes, all real;
+- 164 motion conflicts and 2,058 near-tie motions, left as they are;
+- the D9 lines;
+- the bald thug of 1002:26 (no model found).

@@ -3,8 +3,9 @@ line, keyed by first sighting (_src video, t) so a correction goes straight into
 
   outfit_changes   a family's outfit changes inside a scene (a real change, or a rule that went wrong)
   blips            a character (family) on exactly one line of its scene: a one-line stranger is often a misread
-  unvoiced         a speaker line without voice in a section where that speaker is voiced on most lines
-  unplaced_clips   voice clips of the section's pack the gap search could not place (voice_gaps.json), with the reason
+  unplaced_clips   voice clips of the section's pack the gap search could not place (voice_gaps.json), with the reason.
+                   Not every line is voiced (docs/notes/d7-audio-gaps.md): the clip numbering, not a line's silence,
+                   says where a voice is missing
   motion_conflict  lines whose confident motion sightings disagree (D6 'low: conflict'); listed, not for this pass
 
 usage: ch1_review.py   -> archive/detect/ch1_review.json and a summary
@@ -15,7 +16,6 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 ANN = os.path.join(ROOT, 'archive', 'rebuild', 'annotated')
 DETECT = os.path.join(ROOT, 'archive', 'detect')
 NL = '\n'
-VOICED_SHARE = 0.8      # a speaker counts as voiced in a section from this share of their lines
 family = lambda cid: re.sub(r'\d+$', '', cid) if re.match(r'(citizen|villager|yubisaki)_', cid) else re.match(r'[a-z]+', cid).group()
 
 
@@ -56,17 +56,6 @@ def main():
             if len(xs) == 1:
                 out['blips'].append({**ref(name, xs[0][0]), 'character': xs[0][1],
                                      'shown': (xs[0][0].get('_src') or {}).get('shown'), 'card_score': (xs[0][0].get('_src') or {}).get('card_score')})
-        # voiced speakers: lines with a speaker name, by whether they carry a voice
-        n, v = collections.Counter(), collections.Counter()
-        for x in lines:
-            spk = x.get('msg_character')
-            if spk and (x.get('msg_text') or '').strip():
-                n[spk] += 1
-                v[spk] += bool((x.get('voice') or '').strip())
-        for x in lines:
-            spk = x.get('msg_character')
-            if spk and (x.get('msg_text') or '').strip() and not (x.get('voice') or '').strip() and n[spk] >= 5 and v[spk] >= VOICED_SHARE * n[spk]:
-                out['unvoiced'].append({**ref(name, x), 'voiced': f'{v[spk]}/{n[spk]}'})
     gaps = json.load(open(os.path.join(DETECT, 'voice_gaps.json'), encoding='utf-8'))
     for u in gaps.get('unplaced', []):
         out['unplaced_clips'].append({k: u.get(k) for k in ('clip', 'sec', 'asr', 'why', 'detail', 'candidates')})
