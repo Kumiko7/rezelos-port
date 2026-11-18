@@ -529,6 +529,13 @@ export async function run(app, status) {
                   runner_up: scores[1] && [scores[1][0], +scores[1][1].toFixed(3)] };
       if (openSet) r.open_set = true;
       if (posed) r.posed = true;
+      // every scored outfit of the winner's family (2026-11-18): the scene's outfit is decided over the lines from these
+      // (apply_scene_outfits), and the top two alone cannot say how far behind the outfit the recording shows is
+      if (id && !keepCards) {
+        const of = {};
+        for (const [q, s] of scores) if (q && family(q) === family(id)) of[q] = +s.toFixed(3);
+        r.outfits = of;
+      }
       if (sigInfo) {
         // where the winner and the runner-up stand in the signature ranking (the shortlist's recall), and its top
         const rank = q => (q ? sigInfo.ranked.findIndex(z => z[0] === q) : null);

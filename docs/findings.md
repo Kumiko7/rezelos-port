@@ -408,6 +408,11 @@ The viewer replays rebuilt sections with the game's own UI, models and effects. 
     - groups, every pick: ×1 93/99 (was 92), ×5 45/47 (was 42);
     - at lead 0.006 it is confident on more lines (×1 89/93 against 82/83, ×5 37/38 against 32/32), at a slightly lower ×1 precision.
     - On the story recordings, 2,979 of 5,201 lines are confident (was 3,245 of 5,148); the sighting leads are distributed as before.
+- **Chapter 1 locked; outfits along the scene (2026-11-18, `docs/notes/ch1-lock.md`).**
+  - Outfits flipped inside scenes 319 times: near-twins winning by 0.003 (subaru_petelgeuse01, mimi/elsa after20y01), and Emilia's pink outfits where the frames show her white one. With only the top two scores kept, the outfit shown was often not in the data at all (emilia01 trailed by 0.01-0.03).
+  - `cards.json` keeps every outfit's score of the winner's family. Outfit groups are complete-linkage. A scene's outfit is a path over its lines (switch 0.1, non-base bias 0.005). Posed readings give no outfit evidence: only the best few outfits were posed. A run away from the base needs 2 readings leading it by `OUTFIT_TIE`. Outfit changes inside scenes: 319 -> 13.
+  - felt_beast01 (cat ears) is right in 1006/1007: the "hooded Felt" with no model. It went in by hand, since the ears move the score only 0.01-0.05.
+  - Chapter 0-1 is locked: hand corrections go in `analysis/overrides/lines.json`. `apply_detections.py` refuses to change a locked section unless run with `--relock` (`analysis/overrides/ch1_lock.json`). `ch1_review.py` lists what is left for the manual pass.
 - **Motions:** the game plays a scenario motion once, then loops its `_w` variant. Per line, detection picks a newly started act motion, the previous motion carrying on, or none.
   - Correction (V3, 2026-11-16), from each model's AnimatorController:
     - the next state is whatever the controller names, which is not always `_w` (240 exits over 93 models; subaru01

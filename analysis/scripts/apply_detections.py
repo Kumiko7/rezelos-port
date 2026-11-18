@@ -46,11 +46,17 @@ With --ann and --scenario the annotated copies are read from and updated in <ann
 copies go to <output dir>; the viewer's placement.json is left alone (a scratch run). --detect reads the
 overlays (bg.json, cards.json, ...) from another directory than archive/detect.
 """
-import collections, glob, json, os, re, shutil, sys
+import collections, glob, hashlib, json, os, re, shutil, sys
 
 ARCHIVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive')
 ANN = os.path.join(ARCHIVE, 'rebuild', 'annotated')
 LIVE2D = os.path.join(ARCHIVE, '..', 'viewer', 'public', 'live2d')
+OVERRIDES = os.path.join(ARCHIVE, '..', 'analysis', 'overrides', 'lines.json')
+# Chapter 1 is locked (2026-11-18, docs/notes/ch1-lock.md): its detections are final and corrections go in by hand
+# (OVERRIDES). LOCK holds a hash of each locked section's published file; an apply that would change one stops before
+# writing anything, unless run with --relock (after an intended change: new overrides, a rule meant for every chapter).
+LOCK = os.path.join(ARCHIVE, '..', 'analysis', 'overrides', 'ch1_lock.json')
+LOCKED = re.compile(r'ch00[01]_s\d+\.json$')
 CARD_MIN, CARD_MARGIN = 0.6, 0.03
 OPEN_SET_MIN = 0.8                      # a pick from outside the line's cast families needs more. 0.65 when the open set
                                         # was tried only on weak lines (of 10 confident ones, the 2 wrong scored 0.61 and
@@ -86,6 +92,18 @@ D6_GROUPS = {}                          # motion_groups.json (motion_variants.py
 # detector cannot tell them apart (Emilia: 01-02 0.81, 01-nemaki03 0.18, nemaki01-pink01 0.49; Subaru butler01-02 0.89),
 # while separable outfits tie rarely (subaru01-tshirt01 0.08). Frames: emilia01 shown on all 8 sampled nemaki03/pink01/02 picks.
 OUTFIT_SHARE, OUTFIT_VOTES, TIE_GROUP = 0.75, 4, 0.15
+# 2026-11-18: the scene's outfit is a path over its lines, not one vote. The vote left a scene undecided below
+# OUTFIT_SHARE, and then each line kept its own pick, so Emilia flipped between pink01 / nemaki01 / 02 line by line (139
+# changes in 30 scenes; subaru01 <-> subaru_petelgeuse01, a near-twin, 106). cards.json now keeps every outfit's score of
+# the winner's family ('outfits'), and the groups are measured on them: on the lines the frames showed (white Emilia),
+# emilia01 trailed the pink01 / nemaki01 pick by 0.01-0.03 (docs/notes/ch1-lock.md). Along a scene's lines a family is
+# in one outfit group at a time; a line costs a group how far its best member trails the line's best outfit, a group
+# without the base model (<family>01) costs OUTFIT_BIAS more, and changing group costs OUTFIT_SWITCH. Each run of lines
+# in one group takes one outfit: the base if the group has it, else the member scoring best over the run. Groups are
+# complete-linkage (every pair ties on TIE_GROUP of their lines). Posed readings give no outfit evidence, and a run
+# away from the base needs OUTFIT_RUN_MIN readings leading the base by OUTFIT_TIE on average and on 75% of them.
+OUTFIT_SWITCH, OUTFIT_BIAS, OUTFIT_RUN_MIN = 0.1, 0.005, 2
+OUTFIT_RUNS = []                        # every non-base run outfit_path picked (for the report and tuning)
 SPEAKER_TIE = 0.05                      # a runner-up this close that is the speaker wins
 SPEAKER_MIN = 3                         # clear-cut readings a speaker label needs before it maps to a family
 BLACK, FOG, FOG_MIN = 'adv_bg001_black', 'adv_ef_black_fog:a', 0.005
@@ -114,6 +132,16 @@ def load(name):
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 
 
+def line_outfits(r):
+    """A card reading's outfit scores: every outfit of the winner's family when cards.json has them, else the top two."""
+    o = {k: v for k, v in (r.get('outfits') or {}).items() if family(k) == family(r['card'])}
+    o[r['card']] = max(o.get(r['card'], -1), r['card_score'])     # (the speaker rule may have swapped in the runner-up)
+    ru = r.get('runner_up') or [None, -1]
+    if ru[0] and family(ru[0]) == family(r['card']):
+        o[ru[0]] = ru[1]
+    return o
+
+
 def outfit_groups(cards):
     """Outfits of one family that the detector cannot separate: a pair within OUTFIT_TIE of each other on at least
     TIE_GROUP of the confident lines where either is best. Returns id -> frozenset (only grouped ids)."""
@@ -123,23 +151,27 @@ def outfit_groups(cards):
             if r.get('skipped') or not r.get('card') or (r.get('card_score') or 0) < CARD_MIN:
                 continue
             best[r['card']] += 1
-            ru = r.get('runner_up') or [None, -1]
-            if ru[0] and ru[0] != r['card'] and family(ru[0]) == family(r['card']) and r['card_score'] - ru[1] < OUTFIT_TIE:
-                tie[tuple(sorted((r['card'], ru[0])))] += 1
+            for o, sc in line_outfits(r).items():
+                if o != r['card'] and r['card_score'] - sc < OUTFIT_TIE:
+                    tie[tuple(sorted((r['card'], o)))] += 1
     parent = {}
 
     def root(a):
         while parent.get(a, a) != a:
             a = parent[a]
         return a
-    for (a, b), n in tie.items():
-        if n >= TIE_GROUP * (best[a] + best[b]):
-            parent[root(a)] = root(b)
-    groups = collections.defaultdict(set)
-    for a in parent:
-        groups[root(a)].add(a)
-        groups[root(a)].add(root(a))
-    return {a: frozenset(g) for g in groups.values() for a in g}
+    # complete linkage: two groups join only when every pair across them ties that often. Single linkage chained
+    # separable outfits through rarely-best ones (anastasia_private01, the knit hat, into anastasia01 through dress01)
+    alike = lambda a, b: tie[tuple(sorted((a, b)))] >= TIE_GROUP * (best[a] + best[b]) and tie[tuple(sorted((a, b)))] > 0
+    members = sorted({o for k in tie for o in k})
+    groups = {o: frozenset([o]) for o in members}
+    for (a, b), n in sorted(tie.items(), key=lambda kv: (-kv[1], kv[0])):
+        ga, gb = groups[a], groups[b]
+        if ga is not gb and family(a) == family(b) and all(alike(x, y) for x in ga for y in gb):
+            g = ga | gb
+            for o in g:
+                groups[o] = g
+    return {a: g for a, g in groups.items() if len(g) > 1}
 
 
 def motion_for(model, motion):
@@ -151,40 +183,100 @@ def motion_for(model, motion):
     return name if os.path.exists(os.path.join(LIVE2D, model, 'motions', name + '.motion3.json')) else ''
 
 
-def apply_scene_outfits(lines, votes, groups, stats):
-    """Set each family's outfit per scene from the votes of its confident lines (see OUTFIT_SHARE)."""
-    decided = {}
-    for (scene, fam), v in votes.items():
-        by_group = collections.Counter()
-        for cid, n in v.items():
-            by_group[groups.get(cid, frozenset([cid]))] += n
-        g, n = by_group.most_common(1)[0]
-        total = sum(v.values())
-        if total >= OUTFIT_VOTES and n >= OUTFIT_SHARE * total:
-            # a group of look-alikes names no outfit by itself: its base model (<family>01) if it has one, else the vote
-            base = [c for c in g if c == fam + '01']
-            # (a tie between members goes to the first by name: max over a frozenset alone followed the process's hash seed,
-            # so two runs from the same build differed on 18 lines, 2026-11-17)
-            decided[(scene, fam)] = (g, base[0] if len(g) > 1 and base else max(sorted(g), key=lambda c: v.get(c, 0)), n, total)
+def outfit_path(fam, seq, groups, forced=None, key=None):
+    """seq: the family's readings in one scene, in line order, each an outfit -> score dict. Returns one outfit per
+    reading (OUTFIT_SWITCH, OUTFIT_BIAS above). forced: an outfit for the whole scene (analysis/overrides/lines.json)."""
+    if forced:
+        return [forced] * len(seq)
+    base = fam + '01'
+    states = sorted({groups.get(o, frozenset([o])) for sc in seq for o in sc} | {groups.get(base, frozenset([base]))},
+                    key=lambda g: (base not in g, sorted(g)))
+    def cost(g, sc):
+        top = max(sc.values())
+        have = [sc[o] for o in g if o in sc]
+        return (top - max(have) if have else OUTFIT_TIE) + (0 if base in g else OUTFIT_BIAS)
+    # Viterbi; ties go to the earlier state (the base group first, then by name)
+    acc = [cost(g, seq[0]) for g in states]
+    back = []
+    for sc in seq[1:]:
+        prev = acc
+        k_best = min(range(len(states)), key=lambda k: (prev[k], k))
+        row, acc = [], []
+        for j, g in enumerate(states):
+            stay, move = prev[j], prev[k_best] + OUTFIT_SWITCH
+            k = j if stay <= move else k_best
+            row.append(k)
+            acc.append(min(stay, move) + cost(g, sc))
+        back.append(row)
+    j = min(range(len(states)), key=lambda k: (acc[k], k))
+    path = [j]
+    for row in reversed(back):
+        j = row[j]
+        path.append(j)
+    path.reverse()
+    # one outfit per run of the same group
+    out, i = [], 0
+    while i < len(path):
+        k = i
+        while k < len(path) and path[k] == path[i]:
+            k += 1
+        g = states[path[i]]
+        if base in g:
+            pick = base
+        else:
+            tot = collections.Counter()
+            for sc in seq[i:k]:
+                for o in g:
+                    tot[o] += sc.get(o, -1)
+            pick = max(sorted(g), key=lambda o: tot[o])
+        if pick != base:
+            # a run away from the base outfit must earn it on its own lines (OUTFIT_RUN_MIN): one-line runs and runs
+            # carried through lines the base wins were wrong in the frames (subaru_tshirt01 at a mean lead of -0.005)
+            run = [sc for sc in seq[i:k] if base in sc and pick in sc]
+            lead = sum(sc[pick] - sc[base] for sc in run) / len(run) if run else None
+            beats = sum(sc[pick] > sc[base] for sc in run)
+            kept = not any(base in sc for sc in seq) or (len(run) >= OUTFIT_RUN_MIN and lead >= OUTFIT_TIE and beats >= 0.75 * len(run))
+            OUTFIT_RUNS.append({'family': fam, 'pick': pick, 'lines': k - i, 'key': key, 'lead': lead, 'beats': beats,
+                                'of': len(run), 'kept': kept})
+            if not kept:
+                pick = base
+        out += [pick] * (k - i)
+        i = k
+    return out
+
+
+def apply_scene_outfits(lines, readings, groups, stats, forced=None, name=None):
+    """Set each family's outfit along each scene from its confident lines' outfit scores (outfit_path). Lines without a
+    reading of the family take the outfit of the nearest reading before them in the scene (after, at its start)."""
+    forced = forced or {}
+    at = {}             # id(line) -> family -> outfit
+    span = {}
+    for (scene, fam), seq in readings.items():
+        outs = outfit_path(fam, [sc for _, sc in seq], groups, forced.get((scene, fam)), (name, scene))
+        for (x, _), o in zip(seq, outs):
+            at.setdefault(id(x), {})[fam] = o
+        span[(scene, fam)] = (seq, outs)
+    cur = {}            # (scene, family) -> outfit of the latest reading so far
     for x in lines:
         if not x.get('character'):
             continue
         src = x.setdefault('_src', {})
         scene = src.get('scene')
+        for fam, o in at.get(id(x), {}).items():
+            cur[(scene, fam)] = o
         cast = x['character'].split(NL)
         motions = (x['motion'].split(NL) if x.get('motion') else []) + [''] * len(cast)
         motions = motions[:len(cast)]
         changed = False
         for i, c in enumerate(cast):
             c = c.strip()
-            d = decided.get((scene, family(c))) if c else None
-            if not d:
+            key = (scene, family(c)) if c else None
+            new = cur.get(key) or (span[key][1][0] if key in span else None)
+            if not new:
                 if c and motions[i].strip() and not motions[i].strip().lower().startswith(f'ac_{c.lower()}_'):
                     motions[i], changed = motion_for(c, motions[i]), True
                 continue
-            g, top, n, total = d
-            new = c if c in g else top
-            src.setdefault('outfit_vote', {})[family(c)] = {'outfit': new, 'votes': n, 'of': total}
+            src.setdefault('outfit_vote', {})[family(c)] = {'outfit': new, 'forced': True} if key in forced else {'outfit': new}
             if new != c:
                 src.setdefault('data_character', x['character'])
                 cast[i], changed = new, True
@@ -946,6 +1038,33 @@ def d6_decision(e, src):
     return max(sorted(total), key=lambda h: total[h]), 'confident', own
 
 
+def apply_line_overrides(lines, entries, stats):
+    """Hand corrections (analysis/overrides/lines.json 'lines'), applied last. Each names a line by its sighting (video, t)
+    and checks its scenario_id; 'set' gives published fields. The value it replaced is kept in _src.override. A character
+    set without a motion takes the line's motion over to the new model (motion_for)."""
+    by_key = {(x.get('_src', {}).get('video'), round(x.get('_src', {}).get('t', -1), 2)): x for x in lines}
+    for e in entries:
+        x = by_key.get((e['video'], round(e['t'], 2)))
+        if not x or ('scenario_id' in e and x['scenario_id'] != e['scenario_id']):
+            stats['line not found'] += 1
+            print('override: no line', e.get('section'), e['video'], e['t'], e.get('scenario_id'))
+            continue
+        src = x.setdefault('_src', {})
+        old = {}
+        for k, v in e['set'].items():
+            if x.get(k) != v:
+                old[k] = x.get(k)
+                x[k] = v
+                stats[f'set {k}'] += 1
+        if 'character' in old and 'motion' not in e['set'] and x.get('motion'):
+            cast, motions = x['character'].split(NL), x['motion'].split(NL)
+            moved = NL.join(motion_for(c.strip(), m) if c.strip() and m.strip() else m for c, m in zip(cast, motions + [''] * len(cast)))
+            if moved.strip() != x['motion'].strip():
+                old['motion'], x['motion'] = x['motion'], moved
+        if old:
+            src['override'] = {'was': old, 'reason': e['reason']}
+
+
 def main():
     global ANN, DETECT
     scenario, scratch = os.path.join(ARCHIVE, 'scenario'), False
@@ -992,8 +1111,18 @@ def main():
     settled = (load('empty_settled.json') or {}).get('lines', {})
     outfit_stats = collections.Counter()
     shown_stats = collections.Counter()
+    # hand corrections (analysis/overrides/lines.json): a scene's outfit for a family, and published fields of single lines
+    ovr = json.load(open(OVERRIDES, encoding='utf-8')) if os.path.exists(OVERRIDES) else {}
+    scene_forced = collections.defaultdict(dict)
+    for e in ovr.get('scenes', []):
+        scene_forced[e['section']][(e['scene'], e['family'])] = e['outfit']
+    line_ovr = collections.defaultdict(list)
+    for e in ovr.get('lines', []):
+        line_ovr[e['section']].append(e)
+    ovr_stats = collections.Counter()
     if load('placement.json') and not scratch:
         shutil.copy2(os.path.join(ARCHIVE, 'detect', 'placement.json'), os.path.join(LIVE2D, 'placement.json'))
+    pending = []        # (annotated path, text, published path, text), written after the lock check
     for p in sorted(glob.glob(os.path.join(ANN, 'ch*_s*.json'))):
         name = os.path.basename(p)
         if name.endswith('.videos.json'):
@@ -1066,7 +1195,7 @@ def main():
             else:
                 src.pop('effect', None)
             src['fog_source'] = 'archive/detect/fog.json'
-        votes = collections.defaultdict(collections.Counter)    # (scene, family) -> outfit -> confident lines
+        readings = collections.defaultdict(list)    # (scene, family) -> [(line, outfit -> score)] of confident lines
         for r in cards.get(name, []):
             x = line_of(r)
             if not x or r.get('skipped'):
@@ -1106,7 +1235,10 @@ def main():
                     x['character'], x['motion'], src['empty_settled'] = '', '', True
                     n_card += 1
                 continue
-            votes[(src.get('scene'), family(cid))][cid] += 1
+            if not r.get('posed'):
+                # (a posed reading scored only the best few outfits in their act poses, the rest standing: on such
+                # lines subaru_kenkibanka01 / winter01 / shirt01 beat a subaru01 the frames showed, by 0.4-0.6)
+                readings[(src.get('scene'), family(cid))].append((x, line_outfits(r)))
             # who is on screen is decided here; which outfit, per scene (apply_scene_outfits). Until 2026-11-15 the
             # outfit was decided per line, and a tie went to the cast's id even when it was not one of the two tied
             # outfits: butler01 0.834 / butler02 0.833 became subaru01, the jacket, on about 200 lines.
@@ -1162,7 +1294,7 @@ def main():
                     if how == 'confident':
                         d6_stats[f'confident, {len(e["sightings"])} sighting(s)'] += 1
         apply_shown_cards(lines, speaker_fam, tagged, shown_stats)
-        apply_scene_outfits(lines, votes, groups, outfit_stats)
+        apply_scene_outfits(lines, readings, groups, outfit_stats, scene_forced.get(name), name)
         strip_commands(lines)           # (before apply_bgm / apply_sfx, which rebuild stopbgm / stopse in the free slots)
         # a choice's reward: what the points bar gained across it, in each recording that took
         # an option (straightbet took both). The bar counts up during the following line, so
@@ -1177,12 +1309,31 @@ def main():
         apply_commands(lines, cmd_overlay, cmd_stats)
         apply_slot2_waits(lines, waits_overlay, cmd_stats)
         apply_se_slot2(lines, cmd_stats)
-        write_json(p, lines)
+        apply_line_overrides(lines, line_ovr.get(name, []), ovr_stats)
+        ann_text = json.dumps(lines, ensure_ascii=False, indent=2)
         for x in lines:
             x.pop('_src', None)
-        write_json(os.path.join(scenario, name), lines)
+        pub_text = json.dumps(lines, ensure_ascii=False, indent=2)
+        pending.append((p, ann_text, os.path.join(scenario, name), pub_text))
         print(f'{name:24s} bg changed {n_bg:4d}, card fields changed {n_card:4d}, music changes {n_bgm}, effects {n_se}')
 
+    # the chapter-1 lock, checked before anything is written
+    lock = json.load(open(LOCK, encoding='utf-8')) if os.path.exists(LOCK) else {'sections': {}}
+    digest = lambda text: hashlib.sha256(text.encode('utf-8')).hexdigest()
+    moved = [os.path.basename(q) for _, _, q, t in pending
+             if LOCKED.search(q) and os.path.basename(q) in lock['sections'] and lock['sections'][os.path.basename(q)] != digest(t)]
+    if moved and not scratch and '--relock' not in args:
+        sys.exit(f'locked sections would change: {", ".join(moved)} (nothing written; see docs/notes/ch1-lock.md, '
+                 'or --relock after an intended change)')
+    for ann_p, ann_text, pub_p, pub_text in pending:
+        for path, text in ((ann_p, ann_text), (pub_p, pub_text)):
+            if not (os.path.exists(path) and open(path, encoding='utf-8').read() == text):
+                open(path, 'w', encoding='utf-8').write(text)
+    if '--relock' in args and not scratch:
+        lock['sections'] = {os.path.basename(q): digest(t) for _, _, q, t in pending if LOCKED.search(q)}
+        lock['_doc'] = 'Hashes of the locked chapter-0/1 published files (apply_detections.py LOCK). Rewritten by --relock.'
+        write_json(LOCK, dict(sorted(lock.items())))
+        print('relocked', len(lock['sections']), 'sections' + (f' ({len(moved)} changed: {", ".join(moved)})' if moved else ''))
     print('wiki overlay:', dict(wiki_stats))
     print('text overlay:', dict(text_stats))
     print('shown cards:', dict(sorted(shown_stats.items())))
@@ -1191,6 +1342,7 @@ def main():
     print('commands overlay:', dict(cmd_stats))
     print('voice overlays:', dict(voice_stats))
     print('music rules:', dict(bgm_stats))
+    print('overrides:', dict(ovr_stats), 'scene outfits forced:', sum(len(v) for v in scene_forced.values()))
     if not scratch:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         __import__('pipeline').stamp('publish')
