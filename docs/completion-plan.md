@@ -303,7 +303,7 @@ V1 status (2026-11-16, `docs/notes/v1-effects.md`):
 
 |ID|Package|Steps|Done when|Size|
 |-|-|-|-|-|
-|X1|Coverage audit|For all 787 sections: map to recordings on straightbet8095 (第2章, 第3章前編, 新章1, quests, events), SEGA's channel (追憶郷 節1–8, 新章1–3, events) and any others found; write `archive/sources.json`|Every section has a source list or "none"; the user sees the uncovered list|M|
+|X1|Coverage audit|For all 787 sections: map to recordings on straightbet8095 (第2章, 第3章前編, 新章1, quests, events), SEGA's channel (追憶郷 節1–8, 新章1–3, events) and any others found; write `archive/sources.json` **Done 2026-11-19** (`docs/notes/x1-coverage.md`): `map_sources.py` -> `archive/sources.json` + playlists; straightbet8095 and リゼロス　ストーリーなど cover every section but chapter 0's internals, OVA 7311 and 新章4 (28, no recording, no voice pack)|Every section has a source list or "none"; the user sees the uncovered list|M|
 |X2|Generalise|Remove chapter-1 assumptions: picture filter by clip range, outfit extraction list, placement per family, `sb\_sections.json` built by hand, route filters in `scene\_cards.py`, per-source geometry and UI differences (SEGA's footage)|Chapter 2 runs end to end through the driver with no code edits specific to it|M–L|
 |X3|Acquire and process|Download, OCR, segment per chapter. Budget: OCR ran about three times faster than real time on the GPU (a 9-minute video in 3 minutes), plus normalising|All covered sections have skeletons|L (mostly machine time)|
 |X4|Per-chapter runs|One agent per chapter: driver run, golden sample for that chapter (50 lines), review sheets, overrides|Chapter passes the section 3 bars|L per chapter, Par|
