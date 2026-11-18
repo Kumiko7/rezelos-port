@@ -65,10 +65,14 @@ MOTION_MARGIN = 0.02
 D6_VARIANT = 'v0'                       # motions_d6.json (D6, 2026-11-17): the scoring variant applied (face + card
                                         # correlation; the pixel-weighted and deviation variants gave no more coverage
                                         # at the same cross-source agreement, docs/notes/d6-motions.md)
-D6_LEAD = {1: 0.015, 5: 0.01}           # a sighting's decision counts when it leads every hypothesis of another class by
-                                        # this, per speed. x1 (くりあ): the held-out cross-source pairs agree on 57/61 at
-                                        # 0.015. x5 (straightbet): sightings leading by 0.01-0.015 agree with confident
-                                        # くりあ sightings of the same line on 30/32; the client at x5: 20/20 at 0.01
+D6_LEAD = {1: 0.006, 5: 0.006}          # a sighting's decision counts when it leads every hypothesis of another class by
+                                        # this, per speed. Set 2026-11-18 on real-client truth with the renderer-fidelity
+                                        # settings and the variant groups: x1 82/83, x5 32/32 at 0.006 (at the earlier
+                                        # 0.015 / 0.01: 63/64, 28/28 of far fewer lines; docs/notes/d6-motions.md)
+D6_GROUPS = {}                          # motion_groups.json (motion_variants.py groups): per card, acts whose renders differ
+                                        # by at most 0.01 at the production moments. A group is one class: the lead is
+                                        # taken against the best hypothesis outside it, and the line gets the group's act
+                                        # scoring best over its confident sightings (the replay looks the same either way)
 # Outfits are decided per scene, not per line (2026-11-15). A character keeps one outfit through a scene, and the
 # detector separates some families' outfits cleanly (Subaru: butler scenes vote butler on nearly every line) but not
 # others (Emilia: emilia01 / 02 / nemaki03 votes scatter within one scene, and frames showed emilia01 where nemaki03
@@ -787,18 +791,37 @@ def apply_slot2_waits(lines, overlay, stats):
 d6_dominant = set()                     # (video, card, act): see d6_dominance
 
 
+def d6_class(card, h):
+    """A hypothesis's class: 'none' for carry / idle / loop, the group's first act for a grouped act (D6_GROUPS)."""
+    if h in ('carry', 'idle', 'loop'):
+        return 'none'
+    for g in D6_GROUPS.get(card, []):
+        if h in g:
+            return g[0]
+    return h
+
+
+def d6_sighting(card, res):
+    """A sighting's (best hypothesis, its class, its lead over the best hypothesis of another class), from its scores."""
+    order = sorted(res['hyps'].items(), key=lambda kv: -kv[1])
+    best = order[0][0]
+    c = d6_class(card, best)
+    other = next((x for k, x in order[1:] if d6_class(card, k) != c), -2)
+    return best, c, order[0][1] - other
+
+
 def d6_dominance(d6_all):
-    """(video, card, act) where one act takes at least half of five or more confident decisions of that card in that
-    recording. Such a run looks like a bias, not a reading: straightbet's Elsa wins act_nayamu on 9 of 12 confident
+    """(video, card, class) where one act class takes at least half of five or more confident decisions of that card in
+    that recording. Such a run looks like a bias, not a reading: straightbet's Elsa wins act_nayamu on 9 of 12 confident
     lines of sb_voYBV1xjY, and over the chapter these decisions agree with the くりあ sightings of the same lines on
     7/12 against 356/414 for the others. They do not count as confident."""
     by = collections.defaultdict(collections.Counter)
     for rows in d6_all.values():
         for r in rows:
             for sg in r.get('sightings', []):
-                res = sg['v'][D6_VARIANT]
-                if res['lead'] >= D6_LEAD[5 if sg['video'].startswith('sb_') else 1]:
-                    by[(sg['video'], r['card'])]['none' if res['best'] in ('carry', 'idle', 'loop') else res['best']] += 1
+                _, c, lead = d6_sighting(r['card'], sg['v'][D6_VARIANT])
+                if lead >= D6_LEAD[5 if sg['video'].startswith('sb_') else 1]:
+                    by[(sg['video'], r['card'])][c] += 1
     out = set()
     for (video, card), c in by.items():
         n = sum(c.values())
@@ -810,22 +833,29 @@ def d6_dominance(d6_all):
 
 def d6_decision(e, src):
     """A line's motion from motions_d6.json (D6): each sighting's D6_VARIANT decision, where it leads by its speed's
-    D6_LEAD; the class all those confident sightings agree on ('none' = carry / idle / loop). Returns (class or None,
-    'confident' / 'below lead' / 'conflict', the reference sighting's own best hypothesis: idle or not for 'none').
+    D6_LEAD; the class all those confident sightings agree on ('none' = carry / idle / loop; a variant group = the act
+    of the group scoring best summed over those sightings). Returns (class or act or None, 'confident' / 'below lead' /
+    'conflict', the reference sighting's own best hypothesis: idle or not for 'none').
     """
-    sure, own = [], None
+    sure, own, total = [], None, collections.Counter()
     for sg in e['sightings']:
         res = sg['v'][D6_VARIANT]
+        best, c, lead = d6_sighting(e['card'], res)
         if (sg['video'], round(sg['t'], 2)) == (src.get('video'), round(src.get('t', -1), 2)):
-            own = res['best']
+            own = best
         speed = 5 if sg['video'].startswith('sb_') else 1
-        if res['lead'] >= D6_LEAD[speed] and (sg['video'], e['card'], res['best']) not in d6_dominant:
-            sure.append('none' if res['best'] in ('carry', 'idle', 'loop') else res['best'])
+        if lead >= D6_LEAD[speed] and (sg['video'], e['card'], c) not in d6_dominant:
+            sure.append(c)
+            for h, x in res['hyps'].items():
+                if d6_class(e['card'], h) == c:
+                    total[h] += x
     if not sure:
         return None, 'below lead', own
     if len(set(sure)) > 1:
         return None, 'conflict', own
-    return sure[0], 'confident', own
+    if sure[0] == 'none':
+        return 'none', 'confident', own
+    return max(sorted(total), key=lambda h: total[h]), 'confident', own
 
 
 def main():
@@ -848,6 +878,7 @@ def main():
     os.makedirs(scenario, exist_ok=True)
     bg, cards, points, music = load('bg.json'), load('cards.json'), load('points.json'), load('bgm_music.json')
     d6_all = load('motions_d6.json') or {}
+    D6_GROUPS.update(load('motion_groups.json') or {})
     d6 = {(sg['video'], round(sg['t'], 2)): r for v in d6_all.values() for r in v for sg in r.get('sightings', [])}
     d6_dominant.update(d6_dominance(d6_all))
     d6_stats = collections.Counter()

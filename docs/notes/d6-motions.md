@@ -413,3 +413,41 @@ the dominance filter.
 | 0.015 | 59/60 (46/47) | 23/23 (17/17) |
 
 The leads were chosen under the old settings. On truth, the new renders hold their accuracy down to about 0.006 at both speeds. The truth captures are cleaner than story footage, though (no second client, little compression), so a lower lead there is not proven on story lines. Not changed yet.
+
+## Variant groups and lower leads (2026-11-18)
+
+**The misses first.** The 17 misses on real-client truth (half-size run, every sighting):
+- 8 were a variant of the true act: Subaru odoroku2 → odoroku (2), Emilia hohoemu → hohoemu03 (3), Emilia bikkuri → odoroku (3).
+- 8 were an act against no new act (loop or carry).
+- 1 was a bad frame (zuboshi, the truth scoring 0.66).
+
+The variants also cost coverage. An exact twin (Subaru odoroku/odoroku2, Emilia odoroku/odoroku02) scores the same on every sighting, so a line showing either act leads by 0.0000 and never clears any threshold.
+
+**Measuring alike.** `run.mjs detect "motions=traj&variants=1&ss=1&ssres=0.5&smooth=high&out=motion_variants.json" --workers 4` (0.8 min): per card, every act's chain rendered at the production moments, in each source's framing and offset over the card's most frequent background, and every pair's render similarity in the matcher's feature space. Pairs by 1 − similarity, at the worst of the first 8 moments, worse source:
+
+| Band | Pairs | What they are |
+| --- | --- | --- |
+| < 0.002 | 46 | exact twins: odoroku/odoroku2, odoroku/odoroku02, egao/egao02/egao03, hohoemu/hohoemu02, uru/uru02, shinitakunai/02 |
+| 0.002–0.01 | 27 | named variants (hohoemu03, egao on other outfits, emilia_dress01 odoroku02) and look-alikes (hood nayamu/normal03, nemaki03 and hood shinken02/tameiki, Ram kanashimu/kangaeru) |
+| 0.01–0.03 | 31 | acts that differ in the face: bikkuri/odoroku, shinken/tameiki, kanashimu/tameiki |
+| ≥ 0.03 | 6,838 | everything else |
+
+`motion_variants.py groups` (cut 0.01, complete linkage) gives 43 groups on 19 cards (`archive/detect/motion_groups.json`). The face-differing band stays split, since the face is where a wrong pick shows.
+
+**On truth** (`motion_variants.py eval mtraj_ss05`; a pick inside the truth's group counts as right):
+
+| Lead | ×1 acts | ×1 groups | ×5 acts | ×5 groups |
+| --- | --- | --- | --- | --- |
+| 0 | 89/99 | 92/99 | 40/47 | 42/47 |
+| 0.004 | 77/78 | 85/87 | 31/32 | 34/35 |
+| 0.006 | 75/76 | 82/83 | 29/29 | 32/32 |
+| 0.01 | 69/70 | 74/75 | 26/26 | 28/28 |
+| 0.015 | 59/60 | 63/64 | 23/23 | 25/25 |
+
+**Applied** (`apply_detections.py`: a group is one class for the lead and the dominance filter; the line gets the group's act scoring best over its confident sightings; `D6_LEAD` = 0.006 at both speeds; backup `archive/backup/d6grp_before/`):
+- 3,245 of 5,148 lines (63%; was 2,321 with the old leads and 2,753 before the new renders).
+- Below the lead: 1,757. Confident sightings disagreeing: 146.
+- Decisions: no new act 1,833; top acts nayamu 251, bikkuri 206, odoroku 185. 166 lines took a grouped act. 26 recording-and-card classes are held back by the dominance filter.
+- `check_structure.py`: 2 hard errors, as before. `diff_fields.py` against the backup: only `motion` (763 lines) and the motion `_src` keys moved. Two apply runs are identical.
+
+The truth captures are cleaner than story footage, so 0.006 is proven on the client's own frames only. What is left is mostly act against no new act, which the leads cannot separate.

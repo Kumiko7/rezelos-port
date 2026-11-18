@@ -26,7 +26,7 @@
 // Output archive/detect/<out>: files: {file: [{scenario_id, card, sightings: [{video, t, v: {variant: {best, lead,
 // hyps}}}]}]}; set: {entries: [{...entry, v: {...}}]}.
 import { vec, dot, CARD_REGION, FACE_REGION, SW, SH } from './detect.js';
-import { speedOf, offsetOf, LOOP_STEP, chain, poseAt, moments } from './motion_traj.js';
+import { speedOf, offsetOf, LOOP_STEP, chain, poseAt, moments, MOTION_G, LATE_G } from './motion_traj.js';
 import { frameStats } from './frames.js';
 import * as PIXI from 'pixi.js';
 import { W, H, CLIENT_FRAME, KR_FRAME, family, talkTime } from './stage.js';
@@ -325,7 +325,58 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
 
   const name = params.get('out') || 'motions_d6.json';
   const save = body => fetch(`/__save?name=${name}`, { method: 'POST', body: JSON.stringify(body) });
-  if (params.get('calib') === 'fit') {
+  if (params.get('variants') === '1') {
+    // act variants (2026-11-18): per card of the rebuilt sections, every act's chain rendered at the moments' game times
+    // (MOTION_G then LATE_G) plus each source's offset, in that source's framing, over the card's most frequent
+    // background; per act pair and moment the v0 similarity of the two renders (the matcher's own feature space).
+    // motion_variants.py turns this into groups of acts the matcher cannot tell apart. Output {card: {bg, srcs:
+    // {kr|sb: {g, acts, sim: {"a|b": [per moment]}}}}}.
+    const index = await (await fetch('/data/index.json')).json();
+    const files = index.flatMap(ch => ch.sections).filter(x => x.rebuilt && !x.file.startsWith('cal_')).map(x => x.file);
+    const bgs = new Map();
+    for (const file of files) {
+      for (const x of await (await fetch(`/data/scenario/${file}`)).json()) {
+        const c = x._src?.card;
+        if (!c || !models[c] || !x.bg_picture) continue;
+        if (!bgs.has(c)) bgs.set(c, new Map());
+        bgs.get(c).set(x.bg_picture, (bgs.get(c).get(x.bg_picture) || 0) + 1);
+      }
+    }
+    const G = [...MOTION_G, ...LATE_G];
+    const SRCS = { kr: { off: offsetOf('kr'), frame: KR_FRAME }, sb: { off: offsetOf('sb_x'), frame: CLIENT_FRAME } };
+    const [k0, kn] = (params.get('shard') || '0/1').split('/').map(Number);
+    const cards = [...bgs.keys()].sort().filter((_, i) => i % kn === k0);
+    const table = {};
+    for (const [ci, id] of cards.entries()) {
+      const bg = [...bgs.get(id).entries()].sort((p, q) => q[1] - p[1])[0][0];
+      table[id] = { bg, srcs: {} };
+      for (const [src, { off, frame }] of Object.entries(SRCS)) {
+        status(`variants ${ci + 1}/${cards.length} ${id} ${src}`);
+        if (stage.frame !== frame) stage.setFraming(frame);
+        await stage.setBackground(bg);
+        await stage.reloadCharacter(id);
+        stage.place();
+        const a = stage.animator;
+        a.timeScale = 0; a.instant = true; a.seq++; a.talk = null; a.blink.phase = -1; a.blink.wait = 1e9;
+        const g = G.map(x => +(x + off).toFixed(3));
+        const R = {};
+        for (const m of models[id].filter(m => m.includes('_act_') && !m.endsWith('_w'))) {
+          const st = m.replace(new RegExp(`^ac_${id}_`), '');
+          const segs = await chain(id, st);
+          if (segs) R[st] = g.map(gg => render(a, segs, Math.max(0, gg)).base.v0);
+        }
+        const acts = Object.keys(R).sort(), sim2 = {};
+        for (let i = 0; i < acts.length; i++) {
+          for (let j = i + 1; j < acts.length; j++) {
+            sim2[`${acts[i]}|${acts[j]}`] = g.map((_, k) => +sim(R[acts[i]][k], R[acts[j]][k]).toFixed(5));
+          }
+        }
+        table[id].srcs[src] = { g, acts, sim: sim2 };
+      }
+      await save(table);
+    }
+    await save(table);
+  } else if (params.get('calib') === 'fit') {
     // per recording: up to CAL_N lines with a confident card (no choice lines, none of the evaluation set's lines), each
     // line's best shift / zoom of the recording's crop for its best candidate (acts at the moments, the idle loop at four
     // phases), coarse to fine; the recording's calibration is the median. Output {video: {sx, sy, z, n, spread, fits}}.
