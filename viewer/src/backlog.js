@@ -12,10 +12,11 @@
 // holds txt_name at (414, -22) of its top-left and txt_talk (773 wide) below; the voice button (btn_slider_02 / _01,
 // ic_voice_01) sits 68 right of the talk text's right edge. A choice line uses ColorSelect "branch": name #FF4895, text
 // #FFAACE (normal #D1ABF2 / white). TalkCell.Argument.CanPlayVoice: only a full-voice clip (advs_) gets the button.
-// Not from the client: the open / close fade (the adv_talk_log_ui animator's clips were not extracted) and scrolling
-// down past the end to close.
+// Opening and closing play the adv_talk_log_ui animator's clips on anim_root (extract_ui_anims.py from the APK): _entry
+// fades the whole window in over 0.33 s (eased), _out fades it out, _stay / _wait hold it at 1 / 0.
+// Not from the client: right-click closes it (the client's own close is the 閉じる button, which also works).
 import * as PIXI from 'pixi.js';
-import { loadPrefab, TMPText } from './unityui.js';
+import { loadPrefab, loadClip, TMPText } from './unityui.js';
 import { W, H } from './stage.js';
 
 const FRAME_W = 1080, FRAME_H = 1920;
@@ -123,28 +124,36 @@ export class Backlog {
     this.scrollY = this.maxScroll();                 // the latest line at the bottom
     this.rows.forEach(r => { r.index = -1; });
     this.layout();
+    this.layer.alpha = 0;                            // the clip's first frame (_wait) until it has loaded
     this.layer.visible = true;
-    this.fade(0, 1);
+    this.clip('adv_talk_log_ui_entry');
   }
 
   close() {
     if (!this.isOpen) return;
     this.isOpen = false;
     this.voiceAudio?.pause();
-    this.fade(1, 0).then(() => { if (!this.isOpen) this.layer.visible = false; });
+    this.clip('adv_talk_log_ui_out').then(() => { if (!this.isOpen) this.layer.visible = false; });
     this.onClose?.();
   }
 
-  fade(a, b) {
-    const t0 = performance.now(), ms = 150;
-    this.layer.alpha = a;
+  // the window's animator clip (anim_root m_Alpha, sampled at its fps), on real time: the log is a menu, not game time. A
+  // newer clip (close while still opening) takes over.
+  async clip(name) {
+    const seq = this.clipSeq = (this.clipSeq || 0) + 1;
+    const c = await loadClip(name);
+    const v = c?.curves?.find(x => x.attr === 'm_Alpha')?.values;
+    if (!v || seq !== this.clipSeq) return;
+    const t0 = performance.now();
     return new Promise(resolve => {
       const step = () => {
-        const t = Math.min(1, (performance.now() - t0) / ms);
-        this.layer.alpha = a + (b - a) * t;
-        if (t >= 1) { PIXI.Ticker.shared.remove(step); resolve(); }
+        if (seq !== this.clipSeq) { PIXI.Ticker.shared.remove(step); return resolve(); }
+        const t = (performance.now() - t0) / 1000;
+        this.layer.alpha = v[Math.min(v.length - 1, Math.floor(t * c.fps))];
+        if (t >= c.duration) { PIXI.Ticker.shared.remove(step); resolve(); }
       };
       PIXI.Ticker.shared.add(step);
+      step();
     });
   }
 
@@ -208,7 +217,14 @@ export class Backlog {
     // a tap is handled here and goes no further: the close button sits over the in-game LOG button, which would reopen it
     this.layer.on('pointertap', e => {
       e.stopPropagation();
+      if (e.data.button === 2) return;                       // right button: closes (contextmenu below)
       if (this.isOpen && !(this.lastMoved > 8)) this.tap(local(e));
+    });
+    // right-click closes the log (and keeps the browser's menu away while it is open)
+    this.app.view.addEventListener('contextmenu', e => {
+      if (!this.isOpen) return;
+      e.preventDefault();
+      this.close();
     });
   }
 
@@ -231,7 +247,6 @@ export class Backlog {
   // the mouse wheel over the stage: deltaY in CSS pixels; returns true when handled
   wheel(deltaY) {
     if (!this.isOpen) return false;
-    if (deltaY > 0 && this.scrollY >= this.maxScroll() - 1) { this.close(); return true; }
     this.scrollBy(deltaY * 1.5);
     return true;
   }

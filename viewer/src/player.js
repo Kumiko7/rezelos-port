@@ -149,6 +149,7 @@ export class Player extends EventTarget {
     const p = e.data.getLocalPosition(this.gui.view);
     // menu buttons sit on the bottom row (root_menu at y=130 from the bottom)
     if (this.backlog?.isOpen) return;                // the backlog takes its own input (backlog.js)
+    if (e.data.button === 2) return;                 // the right button is not a tap (it closes the backlog)
     if (p.y > 1920 - 260) {
       const hit = n => n && Math.abs(p.x - (n.view.x + this.menu.view.x)) < 85;
       if (hit(this.btnLog) && this.openLog) return this.openLog();

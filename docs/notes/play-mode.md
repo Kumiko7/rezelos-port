@@ -101,13 +101,24 @@ reuse path, with it down it takes the start path. The `--` arguments reach Vite 
     client.
 
   It opens with the in-game LOG button, the toolbar's Log button, L, or the mouse wheel scrolled up. Inside it, the wheel,
-  dragging, the arrow keys and PageUp/PageDown scroll. It closes with 閉じる, Esc, L, Backspace, or by scrolling down
-  past the newest line. It shows the current section's lines so far, newest at the bottom. Auto mode pauses while it is
-  open.
+  dragging, the arrow keys and PageUp/PageDown scroll. It closes with 閉じる, a right-click, Esc, L or Backspace. It shows
+  the current section's lines so far, newest at the bottom. Auto mode pauses while it is open.
 
-  Not from the client: the 0.15 s fade in and out (the adv_talk_log_ui animator's clips were not extracted) and closing
-  by scrolling down. A tap on the backlog does not reach the game screen. Before that fix, the close tap went on to the
-  LOG button underneath and reopened it.
+  Opening and closing play the window's own animator clips, `adv_talk_log_ui_entry` / `_out`. Each is an eased fade of
+  anim_root's alpha over 0.33 s: 0 → 0.06 → 0.22 → 0.43 → 0.65 → 0.84 → 0.97 → 1 at 50 ms steps on entry, the reverse on
+  out. `_stay` and `_wait` hold it at 1 and 0. They were extracted from the APK into `viewer/public/ui/anims/` (the four
+  clip files unpacked to a new empty folder first):
+
+  ```bash
+  .venv/Scripts/python.exe -I -X utf8 viewer/tools/extract_ui_anims.py <folder with the 4 files from assets/bin/Data> viewer/public/ui/anims adv_talk_log_ui_entry adv_talk_log_ui_out adv_talk_log_ui_stay adv_talk_log_ui_wait
+  ```
+
+  The files are `581d20b5…` (stay), `7e3c0a33…` (entry), `b18b592d…` (wait) and `cadf8ea8…` (out), from
+  `viewer/extract/apk_index.json`. The clips run on real time, since the log is a menu.
+
+  Not from the client: closing by right-click (the client's own close is 閉じる). A right-click never counts as a tap on
+  the game screen. A tap on the backlog does not reach the game screen either; before that fix, the close tap went on to
+  the LOG button underneath and reopened it.
 
   Checked: 1041's log showed narration, Reinhard's lines and the reply of the option taken in the branch colours. 1002
   line 31 (Ram, `advs_ram_001ram_020101`) got the voice button, and a click played the clip. The LOG button opens the
