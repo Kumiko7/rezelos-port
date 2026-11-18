@@ -77,6 +77,7 @@ async function main() {
     // the story menu: choices wait for the player, unlabelled forks are not offered, a section's end leads on (sectionEnd)
     player.askChoices = !dev;
     player.skipUnlabelled = !dev;
+    player.ownPoints = !dev;
     if (!dev) {
       hideOverlay();
       player.stop();
@@ -220,7 +221,10 @@ async function main() {
   }
   // the last choice the player made, to go back to when a path breaks off
   let lastChoice = null;
-  player.addEventListener('choice', e => { lastChoice = { section: current, id: e.detail.line.scenario_id }; });
+  // (the event comes before the choice's gain is added, so `points` are the totals to go back to)
+  player.addEventListener('choice', e => { lastChoice = { section: current, id: e.detail.line.scenario_id, points: [...player.points] }; });
+  // the player's totals go on into the next section, as in the game
+  const onward = x => play(x, null, null, { titleCard: true, points: [...player.points] });
   // The next section: master data's next_section_id (index.json `next`), the prologue leading into chapter 1. Where the path
   // leaves for one of a route's versions, the 本編 section whose first scene follows the scene the script ended in (scene numbers
   // run on along the main route and its Ver. sections: 1002 leaves at scene 23 for 1026 ヴィルヘルムVer. (24-27), at 38 for 1027
@@ -245,18 +249,18 @@ async function main() {
       const back = lastChoice?.section?.id === section.id ? lastChoice : null;
       showOverlay(`<div class="kicker">${esc(label(s))} · line ${last.scenario_id}</div><h2>The rebuilt script breaks off here</h2>`
         + '<p>No recording carried this path any further.</p>',
-        [...(back ? [['Back to the last choice', () => play(section, back.id), 'primary']] : []),
-          ...(pick ? [[`Skip to ${label(pick)}`, () => play(pick, null, null, { titleCard: true }), back ? 'secondary' : 'primary']] : []),
+        [...(back ? [['Back to the last choice', () => play(section, back.id, null, { points: back.points }), 'primary']] : []),
+          ...(pick ? [[`Skip to ${label(pick)}`, () => onward(pick), back ? 'secondary' : 'primary']] : []),
           again, menu]);
       return;
     }
     const title = `<div class="kicker">${esc(label(s))}</div><h2>Section clear</h2>`;
     if (pick) {
       showOverlay(`${title}<p>Next: <b>${esc(label(pick))}</b></p>`,
-        [['Continue ▶', () => play(pick, null, null, { titleCard: true })], again, menu], player.auto ? 4000 : 0);
+        [['Continue ▶', () => onward(pick)], again, menu], player.auto ? 4000 : 0);
     } else if (cands.length) {
       showOverlay(`${title}<p>Where to next?</p>`,
-        [...cands.map(x => [label(x), () => play(x, null, null, { titleCard: true }), 'primary']), again, menu]);
+        [...cands.map(x => [label(x), () => onward(x), 'primary']), again, menu]);
     } else {
       showOverlay(`${title}<p>${/IF/.test(s.route) ? 'End of this IF route.' : 'No later section on this route has been rebuilt.'}</p>`,
         [['Menu', () => document.body.classList.remove('menu-hidden')], again]);

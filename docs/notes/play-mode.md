@@ -46,6 +46,17 @@ reuse path, with it down it takes the start path. The `--` arguments reach Vite 
   the first line's card dissolve brought in the new picture. Checked: when 1015 is started after 1003, its first line
   begins with no background or card on stage. A mid-section start (1003 line 90) shows that section's own restored
   background.
+- **Memory points are the player's own** (`player.ownPoints`). Every rebuilt line carries the bar as the recording
+  showed it (`_src.points`, detect_points.py), and the player used to set it on each line. That follows the recording
+  player's choices, so a choice's gain vanished on the next line. In play mode the bar works like this:
+  - It starts from the recording's latest reading at or before the start line.
+  - Each choice adds its option's `gain_points`, floored at 0 as the recordings show.
+  - The totals go on into the next section (Continue, Where to next, Skip).
+  - *Back to the last choice* restores the totals from before that choice.
+
+  Checked: on 1041 from line 4, taking the right option each time gave 0/0/0/5 → 2/3/0/5 → 7/3/0/10 → 7/3/15/10 →
+  7/3/20/15, held on the lines in between. Totals set before 1041's end were still there in 1042. Compare and `?dev`
+  still show the recorded values line by line.
 - `player.stop()` now releases a pending choice and hides the slider and the 分岐発生 banner. Before this, restarting
   during a choice left the slider on screen and the next tap was swallowed.
 
@@ -90,5 +101,5 @@ menu. Closing these gaps is pipeline work (`build_sections.py` / `minor_choices.
 
 - Choices are made by tapping a side. Dragging the handle, as in the game, is not implemented.
 - There is no save. The URL hash keeps the section and line you started from, not the current line.
-- Memory points start from the recording's values at the start line and add each choice's `gain_points`. They are not
-  carried across sections.
+- Memory points come from the recording when you start from the menu: the latest reading at or before the start line.
+  The totals are not saved between visits.

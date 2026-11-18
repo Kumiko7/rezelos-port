@@ -53,6 +53,9 @@ export class Player extends EventTarget {
     // a fork with no option labels (a rebuild artefact: play entry points, OCR variants) plays as a plain line on branch 0
     this.askChoices = false;
     this.skipUnlabelled = false;
+    // play mode: the points bar keeps the player's own totals (start value, plus the gain of each choice made) instead of
+    // showing, line by line, what the recording's player had (_src.points, which follows that player's choices)
+    this.ownPoints = false;
     this.token = 0;
     this.cmds = new CommandRunner(this);     // command[0..2] of each line (commands.js)
     this.heldPanel = null;                   // the bubble kept up through the next line's wipe-out
@@ -206,7 +209,12 @@ export class Player extends EventTarget {
     this.gui.find('btn_common_sub_04')?.show(section.id >= 1000);   // MENU: chapters, not the prologue
     this.pointRoot.show(section.id >= 1000);                         // points: chapters only
     // the values carried into the section, as read from the recording when known
-    this.setPoints(lines.find(x => x._src?.points)?._src.points || [0, 0, 0, 0]);
+    // (own points: opts.points carried in from the previous section or a choice; else the recording's value at the start line,
+    // the latest reading at or before it in file order)
+    if (this.ownPoints) {
+      const before = lines.slice(0, lines.indexOf(line) + 1).reverse().find(x => x._src?.points);
+      this.setPoints(opts.points || (before || lines.find(x => x._src?.points))?._src.points || [0, 0, 0, 0]);
+    } else this.setPoints(lines.find(x => x._src?.points)?._src.points || [0, 0, 0, 0]);
     while (line && token === this.token) {
       // a new scene opens with its title card (adv_scene_start_ui)
       const scene = line._src?.scene;
@@ -262,7 +270,7 @@ export class Player extends EventTarget {
     const motions = (line.motion || '').split('\n');
     const speaker = this.speakers?.[line.msg_character];      // learned: build_data.py
     // the points bar as the recording shows it at this line (detect_points.py)
-    if (line._src?.points) this.setPoints(line._src.points);
+    if (line._src?.points && !this.ownPoints) this.setPoints(line._src.points);
     const seen = line._src && 'card' in line._src;
     // rebuilt from the recordings (_src): the card comes from detection or the speaker; other lines (server data, and
     // calibration sections whose _src points at a real-client capture: kind 'client') show `character` as the client does
@@ -669,7 +677,8 @@ export class Player extends EventTarget {
   // shows its arrow (adv_point_ui_entry_arrow_up/down)
   async gainPoints(gain) {
     if (!gain?.some(Boolean)) return;
-    this.setPoints(this.points.map((v, i) => v + (gain[i] || 0)));
+    // the bar floors at 0 (findings, "Rewards": a -2 on a stat at 0 leaves it at 0)
+    this.setPoints(this.points.map((v, i) => Math.max(0, v + (gain[i] || 0))));
     await Promise.all(gain.map(async (g, i) => {
       if (!g) return;
       const node = this.pointNodes[i], dir = g > 0 ? 'up' : 'down';
