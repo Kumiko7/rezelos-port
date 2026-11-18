@@ -160,3 +160,10 @@ These runs measure each source alone against known motions: the real-client capt
 - **An act or no new act** (carry, loop): 4 of 10 at x1, 3 of 6 at x5.
 
 **The floor.** The client against itself (same act, same moment, two captures) reaches 0.978 on the card. Acts whose renders differ by less than about 0.02 cannot be told apart reliably from one recording, whatever the renderer.
+
+## Before the production run: offsets and framing under the new settings (2026-11-18)
+
+Measured per source against known motions where there is truth. Cross-source agreement is shown only as a diagnostic: later chapters have one source.
+
+- **くりあ offset.** No capture gives truth for くりあ, an older client. Runs on its cross-half sightings (`mtraj_kronly.json`, half-size renders, `analysis/scripts/motion_offset_refit.py`) at −0.6, −0.3 and 0.0 come out within a few lines of each other: every-line agreement with straightbet 133/134/128 of 212 on cross0, at matched coverage the same. Nothing justifies moving it, so it stays at −0.3. (`motion_run.js` wrapped a loop phase index negative at offsets below −0.3; fixed.)
+- **Straightbet framing.** Cross-source agreement at the production leads fell with the new settings (cross0 75/83 → 57/75). Pairing old and new runs side by side puts the change on the straightbet side (new くりあ with old straightbet: 75/83, 72/77). It appears with the eased curves and the framing refit. Against the ×5 emulator truth, the refitted framing is right: 40/47 (26/26 confident) against 36/47 (19/19) with the pre-refit card framing (`mtraj_sb_oldframe`). So the refit stays, and the per-source compensation is as documented: offsets ×5 +0.8, くりあ −0.3, `CLIENT_FRAME` for straightbet, `KR_FRAME` for くりあ.

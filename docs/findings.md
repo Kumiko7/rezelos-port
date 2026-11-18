@@ -347,6 +347,12 @@ The viewer replays rebuilt sections with the game's own UI, models and effects. 
       - one act dominating a card's lines in a recording is treated as a bias;
       - applied on 2,753 of 5,148 lines;
       - on the whole chapter, the two sources' confident sightings agree on 86%.
+    - **Renderer-fidelity settings (2026-11-18).** The production run now renders with the clips' eased curves, the
+      refitted client framing and half-size anti-aliased renders (`&ss=1&ssres=0.5&smooth=high`, 114 minutes). Same
+      offsets and leads (the くりあ offset refit is flat under the new settings; the framing refit is confirmed on the ×5
+      truth, 40/47 against 36/47). Applied on 2,321 lines (was 2,753): straightbet story footage clears its lead less
+      often (51% → 41.5% of sightings), although on the ×5 truth the new renders are more confident. On truth the new
+      renders keep their accuracy down to a lead of about 0.006 (docs/notes/d6-motions.md).
     - **Scoring variants did not help.** Pixel-weighted and mean-deviation scores gave no more coverage at the same
       agreement. The deviation scores are best on the clean client captures but disagree across sources.
     - **Noise compensation did not help.** Tried at matched coverage: blur against compression, per-channel

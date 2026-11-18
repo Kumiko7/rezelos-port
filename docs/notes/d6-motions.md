@@ -387,3 +387,29 @@ Two sightings agreeing is not truth, but they are independent recordings at diff
 - **`subaru_butler02`:** link butler01's motions in the viewer data (91 lines).
 - **The ×5 client.** On auto it shows each line's bubble for only ~0.1 s, and lines come every 0.467 s whatever their
   length. That is unexplained; straightbet tapped through instead.
+
+## Production run with the renderer-fidelity settings (2026-11-18)
+
+`run.mjs detect "motions=traj&placement=keep&sightings=all&ss=1&ssres=0.5&smooth=high&out=motions_d6.json" --workers 4`:
+eased motion curves, refitted client framing, renders at half the stage size (540×720) scaled down smoothly. The
+per-source compensation is unchanged: offsets ×5 +0.8, くりあ −0.3 (refit checked flat under the new settings,
+`docs/notes/renderer-fidelity.md`), `CLIENT_FRAME` for straightbet, `KR_FRAME` for くりあ; leads ×1 0.015, ×5 0.01;
+the dominance filter.
+
+- 113.6 minutes (the previous run 48.9); `motion_traj.py check` passed. A test on ch001_s1017 (64 sightings, 2.4 min) came first.
+- Decisions on 5,148 lines: act 2,460, idle 2,208, loop 403, carry 77. Lead quartiles 0.0031, 0.0097, 0.0204.
+- Confident sightings: くりあ 758/1,340 (was 751), straightbet 2,201/5,303 (was 2,703; 51% → 41.5%). The straightbet drop is spread over every video, both those the calibration found framed higher and the rest, so it is not framing. Margins on straightbet story footage are narrower under the new renders, while on the ×5 emulator truth they widened (confident 20 → 26 of 47).
+- Applied (`apply_detections.py`, backup `archive/backup/d6ss_before/`): 2,321 lines (was 2,753), 1,253 of them changed from the card step's decision; 2,771 below the lead; 56 conflicting.
+- `check_structure.py`: 2 hard errors, as before. `diff_fields.py` against the backup: only `motion` (895 lines) and the motion `_src` keys moved. Two apply runs are identical.
+
+**The leads under the new settings.** Single-source truth accuracy by lead (evaluation set, half-size renders; old settings in brackets):
+
+| lead | ×1 (99) | ×5 (47) |
+| --- | --- | --- |
+| 0.004 | 77/78 (67/72) | 31/32 (28/31) |
+| 0.006 | 75/76 (62/65) | 29/29 (26/27) |
+| 0.008 | 72/73 (58/60) | 27/27 (20/20) |
+| 0.01 | 69/70 (54/56) | 26/26 (20/20) |
+| 0.015 | 59/60 (46/47) | 23/23 (17/17) |
+
+The leads were chosen under the old settings. On truth, the new renders hold their accuracy down to about 0.006 at both speeds. The truth captures are cleaner than story footage, though (no second client, little compression), so a lower lead there is not proven on story lines. Not changed yet.

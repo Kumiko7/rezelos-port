@@ -263,7 +263,8 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
       for (const v of VARIANTS) {
         let best = null;
         for (let p = 0; p < n; p++) {
-          const pm = g.map((gg, k) => S[(p + Math.round(gg / lp.d)) % n][k][v]);
+          // (a negative game time, from an offset below -0.3, wraps to the loop's end)
+          const pm = g.map((gg, k) => S[(((p + Math.round(gg / lp.d)) % n) + n) % n][k][v]);
           const m = pm.reduce((x, y) => x + y, 0) / K;
           if (!best || m > best.m) best = { m, pm };
         }
