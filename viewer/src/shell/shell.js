@@ -10,11 +10,11 @@
 //   in-game menu    menu_dialog_ui with the ADV menu entries (adv_menu_*)
 //   save / load     not in the client (it keeps one resume point: 保存してホームへ); slots drawn with its dialog parts
 //
-// The home character is an original mascot (mascot.js), not one of the game's characters; its looks are listed on the
+// The home character uses the game's actual Live2D models (viewer/public/live2d/<id>); characters are listed on the
 // home-character screen. The text table and the sprites come from the extraction (extract_shell.py).
 import * as PIXI from 'pixi.js';
-import { Mascot, OUTFITS, LINES } from './mascot.js';
-import { W, H } from '../stage.js';
+import { CHARACTERS, DEFAULT_CHARACTER, getCharacter } from './characters.js';
+import { W, H, family, talkTime } from '../stage.js';
 import {
   FW, FH, K, VIS_X0, VIS_W, initUI, t, img, imgAt, fill, label, labelAt, button, commonButton, roundButton, tween, ease,
   clip, ScrollList, settings, saveSettings, click,
@@ -71,10 +71,10 @@ export class Shell {
   }
 
   async init() {
-    await initUI();
+    await Promise.all([initUI(), this.stage.ready]);
     const json = u => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
     this.bgmList = (await json('/data/bgm_list.json')) || [settings.homeBgm];
-    if (!OUTFITS.some(o => o.id === settings.homeChara)) settings.homeChara = OUTFITS[0].id;
+    if (!CHARACTERS.some(c => c.id === settings.homeChara)) settings.homeChara = DEFAULT_CHARACTER;
     this.app.stage.addChild(this.layer);
     this.applyAudioSettings();
     // browsers keep audio off until the page is used: the home music starts with the first press
@@ -187,9 +187,44 @@ export class Shell {
     return this.play(section, startId, null, opts);
   }
 
-  // ---- the home character: the original mascot (mascot.js) ----
-  mascot(size = 1) { return new Mascot(settings.homeChara, size); }
-  detachModel() {}
+  // ---- the home character: actual Live2D models from the story viewer ----
+  placeHomeModel(m, id) {
+    const c = this.stage.placementClient[id] || this.stage.placement[family(id)] || this.stage.card;
+    const origH = m.internalModel?.originalHeight || 2048;
+    const baseScale = c.height / origH;
+    m.scale.set(baseScale);
+    m.anchor.set(0.5, 0);
+    m.position.set(FW / 2 + (c.centerX - 540), c.top / K + 30);
+  }
+
+  placeStoryModel(m, id) {
+    const c = this.stage.placementClient[id] || this.stage.placement[family(id)] || this.stage.card;
+    const origH = m.internalModel?.originalHeight || 2048;
+    const baseScale = c.height / origH;
+    m.scale.set(baseScale * 0.8);
+    m.anchor.set(0.5, 0);
+    m.position.set(FW / 2 - 220 + (c.centerX - 540) * 0.8, c.top / K + 60);
+  }
+
+  placePreviewModel(m, id) {
+    const c = this.stage.placementClient[id] || this.stage.placement[family(id)] || this.stage.card;
+    const origH = m.internalModel?.originalHeight || 2048;
+    const baseScale = c.height / origH;
+    m.scale.set(baseScale * 0.58);
+    m.anchor.set(0.5, 0);
+    m.position.set(FW / 2 + (c.centerX - 540) * 0.58, 200);
+  }
+
+  detachModel(screen) {
+    for (const key of ['charaModel', 'prevModel']) {
+      const m = screen?.[key];
+      if (m) {
+        if (m.animator) m.animator.override = null;
+        m.parent?.removeChild(m);
+        screen[key] = null;
+      }
+    }
+  }
 
   // the home balloon (root_balloon: base_balloon_01, txt_talk in Matisse 36): a short line, then it fades
   say(balloon, text) {
@@ -208,11 +243,17 @@ export class Shell {
     const f = frame();
     view.addChild(f);
     const screen = { view };
-    // live2d_root (top centre, 556 down): the home character
-    const m = this.mascot(1.05);
-    m.position.set(FW / 2, 600);
-    f.addChild(m);
-    screen.leave = () => {};
+
+    // live2d_root: the home character using actual game Live2D model
+    const chara = getCharacter(settings.homeChara);
+    const m = await this.stage.model(chara.id);
+    if (m) {
+      this.placeHomeModel(m, chara.id);
+      f.addChild(m);
+      screen.charaModel = m;
+      m.animator?.idle();
+    }
+
     // the balloon above its left shoulder
     const balloon = new PIXI.Container();
     balloon.position.set(FW / 2 - 250, 250);
@@ -220,26 +261,59 @@ export class Shell {
     balloon.text = labelAt(balloon, '', -4, -24, { size: 36, color: '#51505a', w: 440, h: 99, wrap: true });
     balloon.visible = false;
     f.addChild(balloon);
+
     // tap_collider: a tap makes it react
     const tap = new PIXI.Container();
-    tap.hitArea = new PIXI.Circle(FW / 2, 600, 260);
+    tap.hitArea = new PIXI.Rectangle(FW / 2 - 260, 420, 520, 700);
     tap.interactive = true;
     tap.cursor = 'pointer';
     tap.on('pointertap', e => {
       e.stopPropagation();
-      m.react();
       click();
-      const lines = LINES.tap;
+      if (m?.animator) {
+        const motions = chara.tapMotions?.length ? chara.tapMotions : ['act_egao', 'act_hohoemu', 'act_bikkuri'];
+        let motion;
+        do {
+          motion = motions[Math.floor(Math.random() * motions.length)];
+        } while (motions.length > 1 && motion === screen.lastMotion);
+        screen.lastMotion = motion;
+        m.animator.play('AC_' + chara.id + '_' + motion);
+      }
+      const lines = chara.tapLines?.length ? chara.tapLines : ['ふふっ、呼んでくれたの？'];
       let line;
-      do line = lines[Math.floor(Math.random() * lines.length)]; while (lines.length > 1 && line === screen.lastLine);
+      do {
+        line = lines[Math.floor(Math.random() * lines.length)];
+      } while (lines.length > 1 && line === screen.lastLine);
       screen.lastLine = line;
       this.say(balloon, line);
+      m?.animator?.startTalk(talkTime(line.length));
     });
     f.addChild(tap);
+
     // its eyes follow the pointer
-    const look = e => { if (this.screen === 'home' && !this.dialogs.length && !m.destroyed) { const p = f.toLocal(e.data.global); m.lookAt(p.x, p.y); } };
+    const look = e => {
+      if (this.screen === 'home' && !this.dialogs.length && m && !m.destroyed) {
+        const p = f.toLocal(e.data.global);
+        const dx = Math.max(-1, Math.min(1, (p.x - FW / 2) / 320));
+        const dy = Math.max(-1, Math.min(1, (p.y - 540) / 320));
+        if (m.animator) {
+          m.animator.override = {
+            add: {
+              ParamEyeBallX: dx,
+              ParamEyeBallY: -dy,
+              ParamAngleX: dx * 14,
+              ParamAngleY: -dy * 10,
+            },
+          };
+        }
+      }
+    };
     this.app.stage.on('pointermove', look);
-    screen.leave = () => { this.app.stage.off('pointermove', look); clearTimeout(balloon.timer); };
+    screen.leave = () => {
+      this.app.stage.off('pointermove', look);
+      clearTimeout(balloon.timer);
+      if (m?.animator) m.animator.override = null;
+    };
 
     // MENU-style round button, top right (root_menu_btn: 1080 - 123, 309): the options
     const opt = roundButton(t('adv_menu_setting'), 'ic_menu', () => this.openSettings(), { size: 200 });
@@ -258,9 +332,9 @@ export class Shell {
     story.position.set(-246, 0);
     const load = this.mainButton({ base: 'btn_home_main_02', title: 'ロード', deco: 'load' }, () => this.openSaves('load'));
     load.position.set(246, 0);
-    const chara = this.mainButton({ base: 'btn_home_main_02', title: t('menu_home_character_set_title'), deco: 'character', small: true }, () => this.show('chara'));
-    chara.position.set(0, 215);
-    main.addChild(chara, story, load);
+    const charaBtn = this.mainButton({ base: 'btn_home_main_02', title: t('menu_home_character_set_title'), deco: 'character', small: true }, () => this.show('chara'));
+    charaBtn.position.set(0, 215);
+    main.addChild(charaBtn, story, load);
 
     // root_mission (1039 x 244, 370 up from the bottom): the resume point, as the mission banner
     const banner = this.resumeBanner();
@@ -273,7 +347,13 @@ export class Shell {
       await tween(330, k => f.setClipScale(0.97 + 0.03 * k));
       const y0 = main.y;
       await tween(220, k => { main.alpha = k; banner.alpha = k; main.y = y0 + 20 * (1 - k); });
-      if (!this.greeted) { this.greeted = true; this.say(balloon, LINES.greet[Math.floor(Math.random() * LINES.greet.length)]); }
+      if (!this.greeted || this.lastChara !== settings.homeChara) {
+        this.greeted = true;
+        this.lastChara = settings.homeChara;
+        const line = chara.greetLines?.[Math.floor(Math.random() * chara.greetLines.length)] || chara.quote;
+        this.say(balloon, line);
+        m?.animator?.startTalk(talkTime(line.length));
+      }
     };
     this.homeView = screen;
     return screen;
@@ -341,9 +421,14 @@ export class Shell {
     view.addChild(f);
     const screen = { view };
     // the home character on the left (live2D_chara: -162, 337 from the centre)
-    const m = this.mascot(0.8);
-    m.position.set(FW / 2 - 200, 560);
-    f.addChild(m);
+    const chara = getCharacter(settings.homeChara);
+    const m = await this.stage.model(chara.id);
+    if (m) {
+      this.placeStoryModel(m, chara.id);
+      f.addChild(m);
+      screen.charaModel = m;
+      m.animator?.idle();
+    }
     // chapter caption (img_chapter_title_base, 279 high, 124 below the centre, across the screen)
     const cap = new PIXI.Container();
     cap.position.set(0, FH / 2 + 124);
@@ -419,7 +504,10 @@ export class Shell {
     screen.list = { wheel: dy => setFocus(focus + Math.sign(dy)) };
     setFocus(focus, true);
     this.backButtons(f, () => this.show('home'));
-    screen.leave = () => PIXI.Ticker.shared.remove(tick);
+    screen.leave = () => {
+      PIXI.Ticker.shared.remove(tick);
+      if (m?.animator) m.animator.override = null;
+    };
     screen.enter = () => clip('adv_select_ui_entry', { SafeArea: f });
     screen.keys = e => {
       if (e.key === 'ArrowUp') setFocus(focus - 1);
@@ -616,7 +704,7 @@ export class Shell {
   }
 
   // ======================================================================================================================
-  // HOME CHARACTER (menu_home_chara_ui, menu_home_chara_cell): the mascot's looks, all unlocked; the one set stands at the top
+  // HOME CHARACTER (menu_home_chara_ui, menu_home_chara_cell): actual game characters, all unlocked; selected one stands at the top
   async buildChara() {
     const view = new PIXI.Container();
     view.addChild(cover('/ui/bg_common_01.png'));
@@ -626,28 +714,86 @@ export class Shell {
     bar.addChild(imgAt('img_base_title_01', FW / 2, 110, 1480, 99));
     labelAt(bar, t('menu_home_character_title'), FW / 2, 110, { size: 44, color: '#ffffff', w: 600 });
     f.addChild(bar);
+
     // the preview, above the list
-    const prev = this.mascot(0.62);
-    prev.position.set(FW / 2, 380);
-    f.addChild(prev);
-    const list = OUTFITS;
+    const prevHolder = new PIXI.Container();
+    const prevMask = new PIXI.Graphics().beginFill(0xffffff).drawRect(0, 160, FW, 435).endFill();
+    prevHolder.addChild(prevMask);
+    prevHolder.mask = prevMask;
+    f.addChild(prevHolder);
+
+    const list = CHARACTERS;
     const ROW = 234;
     let current = settings.homeChara;
+    let previewId = current;
+    let previewModel = null;
+    const screen = { view };
+
+    const setPreview = async (id, react = false) => {
+      previewId = id;
+      const m = await this.stage.model(id);
+      if (view.destroyed || previewId !== id) return;
+      if (previewModel && previewModel !== m) {
+        if (previewModel.animator) previewModel.animator.override = null;
+        prevHolder.removeChild(previewModel);
+      }
+      previewModel = m;
+      screen.prevModel = m;
+      if (m) {
+        this.placePreviewModel(m, id);
+        if (m.parent !== prevHolder) prevHolder.addChild(m);
+        if (react) {
+          const chara = getCharacter(id);
+          const motion = chara.tapMotions?.[0] || 'act_egao';
+          m.animator?.play('AC_' + id + '_' + motion);
+        } else {
+          m.animator?.idle();
+        }
+      }
+    };
+
+    await setPreview(current, false);
+
+    const look = e => {
+      if (this.screen === 'chara' && !this.dialogs.length && previewModel && !previewModel.destroyed) {
+        const p = f.toLocal(e.data.global);
+        const dx = Math.max(-1, Math.min(1, (p.x - FW / 2) / 320));
+        const dy = Math.max(-1, Math.min(1, (p.y - 380) / 320));
+        if (previewModel.animator) {
+          previewModel.animator.override = {
+            add: {
+              ParamEyeBallX: dx,
+              ParamEyeBallY: -dy,
+              ParamAngleX: dx * 14,
+              ParamAngleY: -dy * 10,
+            },
+          };
+        }
+      }
+    };
+    this.app.stage.on('pointermove', look);
+
     const scroll = new ScrollList({
       x: VIS_X0 + (VIS_W - 1040) / 2 - 10, y: 600, w: 1040, h: FH - 600 - 220, rowH: ROW, count: list.length, pad: 10,
       build: i => this.charaCell(list[i], () => current, id => {
         current = settings.homeChara = id;
         saveSettings();
-        prev.setOutfit(id);
-        prev.react();
+        setPreview(id, true);
         scroll.refresh();
-        this.toast(t('menu_home_character_set_msg', `ユメ（${list[i].name}）`));
-      }, id => { prev.setOutfit(id); prev.react(); }),
+        this.toast(t('menu_home_character_set_msg', list[i].title));
+      }, id => {
+        setPreview(id, false);
+      }),
     });
     f.addChild(scroll.view);
     scroll.reveal(Math.max(0, list.findIndex(c => c.id === current)));
     this.backButtons(f, () => this.show('home'), false);
-    const screen = { view, list: scroll, leave: () => scroll.destroy() };
+    screen.list = scroll;
+    screen.leave = () => {
+      this.app.stage.off('pointermove', look);
+      scroll.destroy();
+      if (previewModel?.animator) previewModel.animator.override = null;
+    };
     screen.enter = () => clip('menu_home_chara_ui_entry', { safe_area: f });
     return screen;
   }
@@ -657,16 +803,19 @@ export class Shell {
     const base = imgAt('menu_home_chara_base', 520, 112, 1018, 224);
     v.addChild(base);
     v.addChild(imgAt('img_line_01', 520 + 119, 87, 734, 4));
-    // root_ic (180 x 180): the look, small
+    // root_ic (180 x 180): the look / character monogram badge
     const ic = new PIXI.Container();
     ic.position.set(520 - 389, 114);
     ic.addChild(imgAt('img_adv_quest_base_01', 0, 0, 170, 175));
-    const mini = new Mascot(c.id, 0.3);
-    mini.y = -6;
-    ic.addChild(mini);
+    const badge = new PIXI.Graphics();
+    badge.beginFill(c.color || 0x7c6ff0, 0.88);
+    badge.drawPolygon([0, -56, 56, 0, 0, 56, -56, 0]);
+    badge.endFill();
+    ic.addChild(badge);
+    labelAt(ic, c.initial || c.name[0], 0, -2, { size: 54, color: '#ffffff', font: 'B' });
     v.addChild(ic);
-    labelAt(v, `ユメ（${c.name}）`, 520 + 105, 112 - 66 + 4, { size: 44, color: '#51505a', w: 710, align: 'left', spacing: 1 });
-    labelAt(v, 'タップでプレビュー', 520 - 59 + 40, 112 + 0, { size: 28, color: '#8a8794', w: 460, align: 'left', font: 'DB' });
+    labelAt(v, c.title, 520 + 105, 112 - 66 + 4, { size: 42, color: '#51505a', w: 710, align: 'left', spacing: 1 });
+    labelAt(v, c.quote || 'タップでプレビュー', 520 - 59 + 40, 112 + 0, { size: 28, color: '#8a8794', w: 460, align: 'left', font: 'DB' });
     // the row (outside the button) previews the look
     base.interactive = true;
     base.on('pointertap', () => onPreview(c.id));

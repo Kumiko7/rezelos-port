@@ -10,7 +10,7 @@ or comparison pane. The developer view (`?dev`, and every unattended run) is unc
 | --- | --- |
 | `viewer/src/shell/shell.js` | The screens, dialogs, save slots, autosave, settings, keys |
 | `viewer/src/shell/ui.js` | Widgets in the client's GUI frame: sliced images, TMP text, buttons, clips, scroll list, settings store |
-| `viewer/src/shell/mascot.js` | The home character: an original mascot (ユメ), drawn in code, with eight looks |
+| `viewer/src/shell/characters.js` | The game's characters and looks (126 characters): Live2D IDs, quotes, greetings, tap lines & motions |
 | `viewer/tools/extract_shell.py` | Extracts the client's menu prefabs, sprites, UI clips, text table, `bg_common_01`, and writes the music list |
 | `viewer/src/main.js` | Play mode starts the shell; section-end cards become shell dialogs (`notice`); Esc opens the in-game menu |
 | `viewer/src/player.js` | The in-game MENU button (`btn_common_sub_04`) calls `openMenu`; `blockInput` keeps taps on the shell away from the story |
@@ -22,7 +22,7 @@ the prefabs' RectTransforms converted to a top-left origin.
 
 - **Home** (`home_ui`, Stella.Scenes.Home2):
   - the background, `adv_bg169a_memory`, the flat version of `home_bg000`'s atlas;
-  - the home character at `live2d_root`, reacting to taps with a line in the balloon (`base_balloon_01`);
+  - the home character at `live2d_root`, using the actual Live2D model from the story viewer, reacting to taps with character-specific motions and lip-synced speech in the balloon (`base_balloon_01`), with head and eyeball pointer tracking;
   - the diamond main buttons at `root_main_btn`: ストーリー, ロード, ホームキャラ (`btn_home_main_01` / `_02`, titles in
     Matisse 44 #f0eeff, deco 22 #cec8ff);
   - the round MENU button at `root_menu_btn`: 設定;
@@ -36,7 +36,7 @@ the prefabs' RectTransforms converted to a top-left origin.
     count);
   - the chapter diamonds in a column on the right: `img_adv_quest_base_01`, with the chapter's first background masked
     to the diamond, `img_adv_quest_base_03`, and 第N章 from `adv_select_cell_title`;
-  - the mascot on the left, where the client has `live2D_chara`.
+  - the selected home character on the left, where the client has `live2D_chara`.
 
   The focused chapter is centred, and drag, the wheel and the arrows move the focus. Chapters with no rebuilt section
   are locked (`img_adv_quest_base_02`, `ic_lock_01`, 未収録), so only the prologue and chapter 1 open for now. The screen
@@ -49,10 +49,11 @@ the prefabs' RectTransforms converted to a top-left origin.
   The client lays these out as a flowchart (`adv_section_chart_ui`); a list stands in for it. A card opens the
   section's detail as a dialog: あらすじ (index `summary`), はじめから, and a scene list (`sceneStarts`, as in the old
   menu).
-- **Home character** (`menu_home_chara_ui` / `menu_home_chara_cell`): `bg_common_01` and the title bar, a preview at the
-  top, then one row per look (`menu_home_chara_base`, a small preview in `root_ic`, 設定する / 設定中 from the text
-  table). Everything is unlocked. Tapping a row previews that look; 設定する sets it, and a toast shows
-  `menu_home_character_set_msg`.
+- **Home character** (`menu_home_chara_ui` / `menu_home_chara_cell`): `bg_common_01` and the title bar, an interactive
+  Live2D preview at the top, then a scroll list of 126 game characters (`menu_home_chara_base`, monogram badge with
+  theme colour in `root_ic`, title, quote, 設定する / 設定中 from the text table). All characters are unlocked.
+  Tapping a row previews that character in Live2D; 設定する sets it as the active home character, and a toast shows
+  `menu_home_character_set_msg` ({0}を設定しました).
 - **Options** (`menu_option_drama_dialog_ui`, extended):
   - 文字送り速度: the 3-stop slider (`menu_option_3slide_cell`: ふつう / はやい / 一括表示, `img_slider_01`, `btn_slider_*`);
   - start in auto mode and start in ×5 mode (check cells, `ic_check_on/off`);
@@ -99,16 +100,19 @@ Browsers keep audio off until the page is used, so the home music starts on the 
 
 ## The home character
 
-The game's home character data (CharaAction: the motion, voice and line for each tap) comes from the server's Home
-response, and none of it is cached (findings, "The client's menu screens"). The home screen does not use the game's
-characters. It has an original mascot, drawn in `mascot.js`:
+The home character uses the game's actual characters with their actual Live2D models (`viewer/public/live2d/<id>`),
+placed using `placement_client.json` (and `placement.json` / `ac_base_<id>.prefab` transforms):
 
-- a crystal spirit that floats, blinks and watches the pointer;
-- tap reactions: a hop, a spin, a surprised or happy face, a wiggle, sparkles;
-- short lines of its own in the home balloon;
-- eight looks (colour schemes and an accessory each), all unlocked.
-
-Its tap area replaces `tap_collider`.
+- 126 characters and costume variants available (Emilia, Rem, Ram, Subaru, Beatrice, Felt, Reinhard, Crusch, Ferris,
+  Julius, Anastasia, Priscilla, Al, Otto, Roswaal, Pack, Petra, Wilhelm, Theresia, Ricardo, Mimi, Hetaro, Tibby, Shion,
+  Elsa, Petelgeuse, Echidna, Garfiel, Frederica, Witches of Sin, and named story NPCs);
+- default character is Emilia (`emilia01`);
+- Live2D idle loops (`act_normal_w`), mouth movement during speech (`startTalk`), and character gestures (`tapMotions`);
+- eyes and head smoothly track the cursor / pointer via `animator.override`;
+- tap interaction on Home triggers character reactions and lines in `base_balloon_01` with matching lip sync;
+- character selection screen (`menu_home_chara_ui`) allows previewing and setting any character, persisting to
+  `localStorage` (`rezelos.settings`);
+- the selected character also stands on the left in the Story select screen (`adv_select_ui`).
 
 ## Regenerating the assets
 
@@ -127,12 +131,12 @@ Each step skips what is already there:
 
 ## Checked (preview on a separate port; the 5180 viewer belonged to another session)
 
-- Home: renders; the mascot reacts and the balloon shows a line; the options open.
-- Story: the chapter focus works; the background is the chapter's first background; locked chapters show 未収録.
+- Home: renders Live2D model (default `emilia01`); reacts to taps with character-specific motions and lip-synced balloon lines; head and eyes track pointer.
+- Story: the chapter focus works; the background is the chapter's first background; locked chapters show 未収録; active home character displayed on the left.
 - Sections: chapter 1 → section 1 detail → はじめから plays 1001 with MENU shown.
 - In-game menu: MENU → セーブ → No.01 saved, with a thumbnail, time, section and line.
 - 保存してホームへ returns home, and the CONTINUE banner shows 第1章 第1話. 再開する resumes at the saved line.
-- Home-character screen: lists the eight looks with previews.
+- Home-character screen: lists 126 characters with monogram badge and signature quote, interactive Live2D preview at top; setting a character updates home and story.
 - `?dev`: unchanged, no console errors.
 
 Not checked:
