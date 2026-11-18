@@ -3,6 +3,7 @@ import { loadUI } from './unityui.js';
 import { Stage, W, H } from './stage.js';
 import { Player } from './player.js';
 import { Compare } from './compare.js';
+import { Backlog } from './backlog.js';
 
 window.PIXI = PIXI;   // pixi-live2d-display expects it
 
@@ -38,7 +39,12 @@ async function main() {
   app.stage.addChild(stage.root, ui);
   const player = new Player(app, stage, ui);
   await player.init();
-  window.viewer = { app, stage, player };   // for debugging from the console
+  // play mode: the talk log over the scene (backlog.js) and the history of lines shown (stepping back, the log's content)
+  const backlog = new Backlog(app);
+  if (!dev) await backlog.init();
+  player.backlog = backlog;
+  const history = [];
+  window.viewer = { app, stage, player, backlog, history };   // for debugging from the console
   player.addEventListener('status', e => { $('#status').textContent = e.detail; });
   player.addEventListener('line', e => {
     const l = e.detail.line;
@@ -82,8 +88,11 @@ async function main() {
     player.preloadAhead = dev ? 0 : 6;     // the coming lines' assets load while one plays
     if (!dev) {
       hideOverlay();
+      backlog.close();
+      // a fresh start from the menu begins a new history; continuing, stepping back and going back to a choice keep it
+      if (!opts.keepHistory) history.length = 0;
       player.stop();
-      player.stage.stopBgm(0.3);
+      if (!opts.resume) player.stage.stopBgm(0.3);       // stepping back keeps the music when the line had the same
       // start from a black screen: the previous section's picture, cards and text bubble would otherwise show between the
       // title card and the first line (its background change waits for the card dissolve). A card swap still running from
       // the old playback is let finish first, so it cannot put the old card back afterwards.
@@ -226,7 +235,69 @@ async function main() {
   // (the event comes before the choice's gain is added, so `points` are the totals to go back to)
   player.addEventListener('choice', e => { lastChoice = { section: current, id: e.detail.line.scenario_id, points: [...player.points] }; });
   // the player's totals go on into the next section, as in the game
-  const onward = x => play(x, null, null, { titleCard: true, points: [...player.points] });
+  const onward = x => play(x, null, null, { titleCard: true, points: [...player.points], keepHistory: true });
+
+  // ---- history: every line shown since the start (play mode), for stepping back and the backlog ----
+  // An entry is pushed when a line starts, with the memory points as they were then (before its choice, if it has one); a
+  // choice made on it is attached. Backspace replays the line before, with its points, so a choice's gain is undone.
+  player.addEventListener('line', e => {
+    if (dev) return;
+    history.push({ section: current, id: e.detail.line.scenario_id, line: e.detail.line, points: [...player.points] });
+    if (navigating) {
+      navigating = false;
+      if (backQueued) { backQueued--; setTimeout(stepBack, 0); }
+    }
+  });
+  player.addEventListener('choice', e => {
+    const h = history.at(-1);
+    if (!dev && h?.id === e.detail.line.scenario_id) h.choice = { pick: e.detail.pick, branch: e.detail.line.branch_list[e.detail.pick] };
+  });
+  let navigating = false, backQueued = 0;
+  function stepBack() {
+    if (dev || backlog.isOpen) return;
+    if (navigating) { backQueued++; return; }            // presses during a step land one after another
+    if (history.length < 2) return;
+    history.pop();                                       // the line on screen
+    const to = history.pop();                            // the one before: replayed, its 'line' event pushes it again
+    navigating = true;
+    play(to.section, to.id, null, { points: to.points, keepHistory: true, resume: true });
+  }
+
+  // ---- backlog (Stella.Scenes.ADV2.Log): this section's lines so far ----
+  function logEntries() {
+    const out = [];
+    let i = history.length;
+    while (i > 0 && history[i - 1].section?.id === current?.id) i--;
+    for (const h of history.slice(i)) {
+      const x = h.line;
+      if (!x.video && x.msg_text) {
+        const voice = (x.voice || '').split('\n').map(s => s.trim()).find(v => v.includes('advs_'));
+        out.push(x.msg_character
+          ? { name: x.msg_character === '???' ? '？？？' : x.msg_character, text: x.msg_text, voice: voice ? `/voice/${voice}.ogg` : null }
+          : { system: true, text: x.msg_text });
+      }
+      // the option taken: Subaru's reply (route choices without one: the option's label), in the branch colours
+      const b = h.choice?.branch;
+      if (b) out.push({ choice: true, name: 'スバル', text: (b.msg_quote_subject ? b.msg_quote : '') || b.msg_quote_subject || b.msg_quote || '' });
+    }
+    return out;
+  }
+  let autoBeforeLog = false;
+  function openLog() {
+    if (dev || backlog.isOpen || !current) return;
+    autoBeforeLog = player.auto;                         // the story waits while the log is open
+    if (player.auto) player.setAuto(false);
+    backlog.open(logEntries());
+  }
+  backlog.onClose = () => { if (autoBeforeLog) player.setAuto(true); };
+  player.openLog = openLog;
+  // the mouse wheel: up opens the log; in the log it scrolls, and down past the newest line closes it
+  app.view.addEventListener('wheel', e => {
+    if (dev) return;
+    e.preventDefault();
+    if (backlog.wheel(e.deltaY)) return;
+    if (e.deltaY < 0 && overlay.hidden) openLog();
+  }, { passive: false });
   // The next section: master data's next_section_id (index.json `next`), the prologue leading into chapter 1. Where the path
   // leaves for one of a route's versions, the 本編 section whose first scene follows the scene the script ended in (scene numbers
   // run on along the main route and its Ver. sections: 1002 leaves at scene 23 for 1026 ヴィルヘルムVer. (24-27), at 38 for 1027
@@ -251,7 +322,12 @@ async function main() {
       const back = lastChoice?.section?.id === section.id ? lastChoice : null;
       showOverlay(`<div class="kicker">${esc(label(s))} · line ${last.scenario_id}</div><h2>The rebuilt script breaks off here</h2>`
         + '<p>No recording carried this path any further.</p>',
-        [...(back ? [['Back to the last choice', () => play(section, back.id, null, { points: back.points }), 'primary']] : []),
+        [...(back ? [['Back to the last choice', () => {
+          // the history goes back to before that choice line, which is replayed
+          const k = history.findLastIndex(h => h.section?.id === section.id && h.id === back.id);
+          if (k >= 0) history.length = k;
+          play(section, back.id, null, { points: back.points, keepHistory: k >= 0 });
+        }, 'primary']] : []),
           ...(pick ? [[`Skip to ${label(pick)}`, () => onward(pick), back ? 'secondary' : 'primary']] : []),
           again, menu]);
       return;
@@ -287,6 +363,8 @@ async function main() {
   $('#tb-speed').onclick = () => player.setSpeed(!player.speed);
   $('#tb-text').onclick = cycleText;
   $('#tb-full').onclick = fullscreen;
+  $('#tb-back').onclick = () => stepBack();
+  $('#tb-log').onclick = () => openLog();
   syncToolbar();
 
   // ---- section browser (developer view: every section, with its data source) ----
@@ -440,8 +518,19 @@ async function main() {
       [['▶ Play', () => play(linked, at, null, { titleCard: !at })], ['Menu', () => {}, 'secondary']]);
   }
 
+  const ROW_STEP = 234, PAGE_STEP = 234 * 6;            // the backlog's row (ReuseScroll size) and a page of rows
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.altKey || e.metaKey) return;
+    // the backlog: arrows / page keys scroll, Esc, L or Backspace close it
+    if (!dev && backlog.isOpen) {
+      const step = { ArrowUp: -ROW_STEP, ArrowDown: ROW_STEP, PageUp: -PAGE_STEP, PageDown: PAGE_STEP }[e.key];
+      if (step) { e.preventDefault(); backlog.scrollBy(step); }
+      if (e.key === 'Escape' || e.key === 'l' || e.key === 'Backspace') { e.preventDefault(); backlog.close(); }
+      return;
+    }
+    // Backspace steps back a line (also from a section's end card)
+    if (!dev && e.key === 'Backspace') { e.preventDefault(); stepBack(); return; }
+    if (!dev && e.key === 'l') { openLog(); return; }
     if (!overlay.hidden) {
       if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); overlay.querySelector('button.primary')?.click(); }
       return;

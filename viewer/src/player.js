@@ -148,8 +148,10 @@ export class Player extends EventTarget {
   onTap(e) {
     const p = e.data.getLocalPosition(this.gui.view);
     // menu buttons sit on the bottom row (root_menu at y=130 from the bottom)
+    if (this.backlog?.isOpen) return;                // the backlog takes its own input (backlog.js)
     if (p.y > 1920 - 260) {
       const hit = n => n && Math.abs(p.x - (n.view.x + this.menu.view.x)) < 85;
+      if (hit(this.btnLog) && this.openLog) return this.openLog();
       if (hit(this.btnAuto)) return this.setAuto(!this.auto);
       if (hit(this.btnSpeed)) return this.setSpeed(!this.speed);
     }
@@ -204,9 +206,12 @@ export class Player extends EventTarget {
     this.cmds.reset();
   }
 
-  // opts.titleCard: show the start line's scene title card even when the line before it (file order) is in the same scene
+  // opts.titleCard: show the start line's scene title card even when the line before it (file order) is in the same scene;
+  // opts.resume (stepping back a line, play mode): no title card, the transitions into the line fast-forwarded, and the music
+  // made to match the start line (kept when it already does)
   async play(section, lines, videos, movies, startId = null, endId = null, opts = {}) {
     this.stop();
+    if (opts.resume) setSkipping(true);
     const token = this.token;
     this.section = section;
     this.byId = new Map(lines.map(x => [x.scenario_id, x]));
@@ -223,11 +228,13 @@ export class Player extends EventTarget {
       // the music playing then: the latest track started, unless a stopbgm came after it
       const lastMusic = [...before].reverse().find(x => x.bg_music || hasCommand(x, 'stopbgm'));
       if (lastMusic?.bg_music) this.stage.playBgm(lastMusic.bg_music);
-    }
+      else if (opts.resume) this.stage.stopBgm(0.3);
+    } else if (opts.resume && !line.bg_music) this.stage.stopBgm(0.3);
     let n = 0;
     // starting mid-scene: its title card was shown before
     this.scene = line !== lines[0] ? lines.slice(0, lines.indexOf(line)).reverse().find(x => x._src?.scene != null)?._src.scene ?? null : null;
     if (opts.titleCard) this.scene = null;
+    if (opts.resume) this.scene = line._src?.scene ?? null;
     let last = null;
     this.gui.find('btn_common_sub_04')?.show(section.id >= 1000);   // MENU: chapters, not the prologue
     this.pointRoot.show(section.id >= 1000);                         // points: chapters only

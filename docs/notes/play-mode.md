@@ -77,6 +77,41 @@ reuse path, with it down it takes the start path. The `--` arguments reach Vite 
 
   40 quick taps went through 20 lines in order. Movies (anime clips) are not skipped. Compare and `?dev` never turn the
   fast-forward on.
+- **Stepping back** (Backspace, or ↶ Back in the toolbar). `main.js` keeps a history of the lines shown since the last
+  menu start: section, line, the line itself, and the memory points when it started. A choice made on a line is attached to
+  that line's entry. Continue, the next section and *Back to the last choice* keep the history; a start from the menu
+  begins a new one.
+
+  Backspace drops the line on screen and replays the one before with the points it had. So stepping back onto a choice
+  line offers the choice again with its gain undone. The replay (`opts.resume`) shows no title card, skips the
+  transitions into the line, and keeps the music unless that line had another track or none. It works across section
+  boundaries and from a section's end card. Presses made while a step is still loading are queued.
+
+  Checked on 1041: right option at line 4 (0/0/0/0 → 0/0/0/5), on to line 6, Backspace twice → 85 → 4. The choice was
+  offered again at 0/0/0/0, and the left option then gave 0/0/5/0 (ノリ +5), as expected.
+- **Backlog** (`viewer/src/backlog.js`). It is the client's talk log, `Stella.Scenes.ADV2.Log` (View, TalkCell,
+  ReuseScroll), drawn from the prefabs `adv_talk_log_ui` and `adv_talk_log_cell` with the game font:
+  - The scene dims to black at 0.85. The list fills the frame above a 244-unit band, with rows every 234 units (10 rows
+    reused while scrolling) and a 5-unit scrollbar.
+  - The 閉じる button sits bottom left, over the in-game LOG button.
+  - Narration rows use #CDB6D3. Speaker rows have the name in #D1ABF2 and the text in white, laid out as the cell's layout
+    group does. Fully voiced lines (advs_) get the voice button, which plays the clip.
+  - The option taken appears as a row in the ColorSelect "branch" colours (name #FF4895, text #FFAACE). It is shown as
+    スバル with the reply, or with the option's label when there is no reply. That name is my reading, not taken from the
+    client.
+
+  It opens with the in-game LOG button, the toolbar's Log button, L, or the mouse wheel scrolled up. Inside it, the wheel,
+  dragging, the arrow keys and PageUp/PageDown scroll. It closes with 閉じる, Esc, L, Backspace, or by scrolling down
+  past the newest line. It shows the current section's lines so far, newest at the bottom. Auto mode pauses while it is
+  open.
+
+  Not from the client: the 0.15 s fade in and out (the adv_talk_log_ui animator's clips were not extracted) and closing
+  by scrolling down. A tap on the backlog does not reach the game screen. Before that fix, the close tap went on to the
+  LOG button underneath and reopened it.
+
+  Checked: 1041's log showed narration, Reinhard's lines and the reply of the option taken in the branch colours. 1002
+  line 31 (Ram, `advs_ram_001ram_020101`) got the voice button, and a click played the clip. The LOG button opens the
+  log and 閉じる closes it.
 - `player.stop()` now releases a pending choice and hides the slider and the 分岐発生 banner. Before this, restarting
   during a choice left the slider on screen and the next tap was swallowed.
 
