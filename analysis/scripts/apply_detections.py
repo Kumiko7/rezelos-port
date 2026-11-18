@@ -52,8 +52,12 @@ ARCHIVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '
 ANN = os.path.join(ARCHIVE, 'rebuild', 'annotated')
 LIVE2D = os.path.join(ARCHIVE, '..', 'viewer', 'public', 'live2d')
 CARD_MIN, CARD_MARGIN = 0.6, 0.03
-OPEN_SET_MIN = 0.65                     # a pick from detect.js's open set (every family) needs more: of 10
-                                        # confident ones on fresh sections, the 2 wrong scored 0.61 and 0.63
+OPEN_SET_MIN = 0.8                      # a pick from outside the line's cast families needs more. 0.65 when the open set
+                                        # was tried only on weak lines (of 10 confident ones, the 2 wrong scored 0.61 and
+                                        # 0.63). Every model scored on every line (2026-11-18, cards-all-models.md) wins
+                                        # more such lines; on 20 checked by eye the wrong ones scored 0.68-0.79 (typhon01
+                                        # 0.794 on a narration screen), the right ones 0.86-0.97. A judgement on few lines
+                                        # (a right subaru01 at 0.774 on a cast that omits him is lost)
 EMPTY_MIN = 0.9
 EMPTY_LEAD = 0.15                       # ... or an empty screen this far ahead of every character, however
                                         # low (dark scenes, the bubble and the next-line sparkle pull it down:
@@ -458,7 +462,7 @@ def apply_se_slot2(lines, stats):
         stats['se_slot2'] += 1
 
 
-def apply_voice_overlays(lines, cues, grunts, stats):
+def apply_voice_overlays(lines, cues, grunts, stats, gaps=()):
     """D7 voice overlays (docs/notes/d7-audio.md).
 
     - quote_voice: always empty. The client has no reader for it, the server leaves it empty on all 322
@@ -472,6 +476,10 @@ def apply_voice_overlays(lines, cues, grunts, stats):
       two). With one part the sheet comes from the name's second '_' token, which fails for banks whose
       cues are named otherwise (vo_adv_elsa holds advg_elza_*). No 'advs_', so IsFullVoice is false and
       the cue plays through PlayNormalVoice.
+    - D7 gaps (score_voice_gaps.py, voice_gaps.json `placed`, keyed by a sighting's (video, t); 2026-11-18): unplaced
+      story clips scored at the line starts the clip numbering allows, against the speaker's cues (27; blind
+      validation 43 right, 0 wrong). Placed before the cues, like the grunts: a line with a cue gets the clip, which
+      the newer client plays (IsFullVoice), and the cue is kept in the overlay as `older_client`, not applied.
     Each line's voice before these overlays stays in _src.voice_pre, so detection can mix the
     pre-overlay state (the overlays must not be computed from what they publish)."""
     for x in lines:
@@ -502,6 +510,20 @@ def apply_voice_overlays(lines, cues, grunts, stats):
         x['voice'] = g['clip']
         src['voice_overlay'] = {'how': 'residual', 'video': g['video'], 'at': g['at'], 'corr': g['corr'], 'z': g['z']}
         stats['grunts placed'] += 1
+    for g in gaps:
+        x = by_sight.get((g['video'], round(g['t'], 3)))
+        if x is None or x['scenario_id'] != g['sid']:
+            stats['gap line not found'] += 1
+            continue
+        if x['voice'].strip():
+            stats['gap line has a voice'] += 1
+            continue
+        src = x.setdefault('_src', {})
+        src['voice_pre'] = x['voice']
+        x['voice'] = g['clip']
+        src['voice_overlay'] = {'how': 'residual', 'src': 'voice_gaps', 'video': g['video'], 'z': g['z'], 'corr': g['corr'],
+                                'cue_corr': g['cue_corr'], 'confidence': g['confidence']}
+        stats['gap clips placed'] += 1
     for key, c in cues.items():
         if not c.get('applied'):
             continue
@@ -511,7 +533,12 @@ def apply_voice_overlays(lines, cues, grunts, stats):
             stats['cue line not found'] += 1
             continue
         if x['voice'].strip():
-            stats['cue line has a voice'] += 1
+            ov = (x.get('_src') or {}).get('voice_overlay') or {}
+            if ov.get('src') == 'voice_gaps':
+                ov['older_client'] = f"vo_adv_{c['bank']},{c['cue']}"
+                stats['cue kept as older_client (gap clip)'] += 1
+            else:
+                stats['cue line has a voice'] += 1
             continue
         src = x.setdefault('_src', {})
         src['voice_pre'] = x['voice']
@@ -656,6 +683,9 @@ def apply_text(lines, fixes, stats):
         src['text_fix'] = {'old': fx['text'], 'classes': fx['classes'], 'evidence': fx['evidence']}
 
 
+bgm_stats = collections.Counter()
+
+
 def apply_bgm(lines, music):
     """Music from the recordings' audio (detect_bgm.py). The game names a track only on
     the line where it starts (later lines leave bg_music empty) and stops it with the
@@ -676,23 +706,75 @@ def apply_bgm(lines, music):
     # quiet stretches the くりあ recordings show at cue-and-effect level, below any music (music_stops.py,
     # D7): the music stopped there, though detect_bgm.py did not call them digital silence
     stopped = {(v, q['start']) for v, qs in (load('bgm_quiet.json') or {}).items() for q in qs if q['stopped']}
-    for v in sorted(sights, key=lambda v: (v.startswith('sb_'), v)):
-        segs, quiet = music[v]['segments'], music[v]['quiet']
 
-        def state(t):
-            on = [g for g in segs if g['start'] - 0.5 <= t < g['end']]
-            if on:
-                return max(on, key=lambda g: g['start'])['track']
-            q = next((q for q in quiet if q['start'] <= t < q['end']), None)
-            return STOP if q and (q['silent'] or (v, q['start']) in stopped) else UNKNOWN
+    def state(v, t):
+        segs, quiet = music[v]['segments'], music[v]['quiet']
+        on = [g for g in segs if g['start'] - 0.5 <= t < g['end']]
+        if on:
+            return max(on, key=lambda g: g['start'])['track']
+        q = next((q for q in quiet if q['start'] <= t < q['end']), None)
+        return STOP if q and (q['silent'] or (v, q['start']) in stopped) else UNKNOWN
+    for v in sorted(sights, key=lambda v: (v.startswith('sb_'), v)):
         cur = UNKNOWN
         for t, sid in sorted(sights[v]):
-            st = state(t)
+            st = state(v, t)
             if st is UNKNOWN:
                 continue
             if st != cur and sid not in changes and (cur is not UNKNOWN or st != STOP):
                 changes[sid] = st
             cur = st
+    # D7 gaps (docs/notes/d7-audio-gaps.md, music_fixes.py): a recording that shows a line with the track continuing
+    # recorded nothing above, so it could not veto a change straightbet hears there (tapped through at x5 and
+    # replaying every choice, straightbet hears a change a line or more early). An original showing the line with the
+    # state it had at its previous sighting (no change), a state other than the new one, now outranks it; the change
+    # moves to the first later line, in that straightbet recording's order, that no original shows with another state
+    # and that has no change of its own. States as music_fixes.py reads them: 1 s into the line.
+    for v in sights:
+        sights[v].sort()
+    prev_of = {(v, b[0]): a[0] for v, sl in sights.items() for a, b in zip(sl, sl[1:])}
+    by_id = {x['scenario_id']: x for x in lines}
+    sight_of = lambda x: (x.get('_src') or {}).get('copies') or ([{'video': x['_src']['video'], 't': x['_src']['t']}] if (x.get('_src') or {}).get('t') is not None else [])
+    orig = lambda c: not c['video'].startswith('sb_') and c['video'] in music
+    for sid, new in [(x['scenario_id'], changes[x['scenario_id']]) for x in lines if x['scenario_id'] in changes]:
+        x = by_id[sid]
+        contra = [c for c in sight_of(x) if orig(c) and (c['video'], c['t']) in prev_of
+                  and state(c['video'], c['t'] + 1.0) is not UNKNOWN
+                  and state(c['video'], c['t'] + 1.0) == state(c['video'], prev_of[(c['video'], c['t'])] + 1.0) != new]
+        if not contra:
+            continue
+        del changes[sid]
+        bgm_stats['vetoed'] += 1
+        moved = None
+        for c in sight_of(x):
+            v = c['video']
+            if not v.startswith('sb_') or v not in music:
+                continue
+            for t, sid2 in [q for q in sights[v] if q[0] > c['t']]:
+                if sid2 in changes or state(v, t + 1.0) != new:
+                    break
+                if not [d for d in sight_of(by_id[sid2]) if orig(d) and state(d['video'], d['t'] + 1.0) not in (UNKNOWN, new)]:
+                    moved = sid2
+                    break
+            if moved is not None:
+                break
+        if moved is not None:
+            changes[moved] = new
+            bgm_stats['moved'] += 1
+            by_id[moved].setdefault('_src', {})['music_moved_from'] = sid
+    # stops no detector marks (music_fixes.py, medium confidence): runs of spans where the data plays a track and
+    # neither the spectra nor the fingerprints hear one, 3-6 dB above bgm_quiet's stop level, under ambience. Keyed
+    # by the line's (video, t); a line with a change of its own keeps it
+    key_of = {(x['_src']['video'], round(x['_src']['t'], 3)): x for x in lines if (x.get('_src') or {}).get('t') is not None}
+    for f in (load('music_fixes.json') or {}).get('fixes', []):
+        if f['set'] != 'stopbgm' or 'no track heard' not in f['why']:
+            continue
+        x = key_of.get((f['key'][0], round(f['key'][1], 3)))
+        if x is None or x['scenario_id'] != f['sid']:
+            continue
+        if x['scenario_id'] not in changes:
+            changes[x['scenario_id']] = STOP
+            x['_src']['music_stop_from'] = 'music_fixes'
+            bgm_stats['stops added'] += 1
     if not changes:
         return 0
     for x in lines:
@@ -896,6 +978,7 @@ def main():
     sfx = load('sfx_hits.json')
     voice_cues = load('voice_cues.json') or {}
     voice_grunts = (load('voice_grunts.json') or {}).get('placed', [])
+    voice_gaps = (load('voice_gaps.json') or {}).get('placed', [])
     voice_stats = collections.Counter()
     text_fix =(load('text_fix.json') or {}).get('lines', {})
     text_stats = collections.Counter()
@@ -1087,7 +1170,7 @@ def main():
         apply_rewards(lines, all_reads)
         apply_wiki(lines, wiki_by_section.get(name, {}), wiki_stats)
         apply_faces(lines)
-        apply_voice_overlays(lines, voice_cues, voice_grunts, voice_stats)
+        apply_voice_overlays(lines, voice_cues, voice_grunts, voice_stats, voice_gaps)
         n_bgm = apply_bgm(lines, music)
         n_se = apply_sfx(lines, sfx)
         apply_text(lines, text_fix, text_stats)
@@ -1107,6 +1190,7 @@ def main():
     print('scene outfits:', dict(outfit_stats.most_common()))
     print('commands overlay:', dict(cmd_stats))
     print('voice overlays:', dict(voice_stats))
+    print('music rules:', dict(bgm_stats))
     if not scratch:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         __import__('pipeline').stamp('publish')

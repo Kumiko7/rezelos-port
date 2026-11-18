@@ -11,7 +11,7 @@
 // fitted on lines it speaks: the game places characters individually.
 // Results go to archive/detect/{placement,cards}.json (POST /__save, vite dev server).
 import * as PIXI from 'pixi.js';
-import { Stage, W, H, family, KR_FRAME } from './stage.js';
+import { Stage, W, H, family, KR_FRAME, CLIENT_FRAME } from './stage.js';
 import { loadMotion, nextState } from './live2d_motion.js';
 import { storedFrame, frameStats } from './frames.js';
 import { speedOf, STEP, ACT_SPAN, chain, poseAt, moments } from './motion_traj.js';
@@ -173,9 +173,9 @@ export async function run(app, status) {
       stage.current.model.update(1);
     }
     // the stage's card filter applies the game's lighting (CLUT) for the background
-    app.renderer.render(stage.root, { renderTexture: rt });
-    return app.renderer.extract.pixels(rt);
+    return grabPx();
   }
+  let grabPx = () => { app.renderer.render(stage.root, { renderTexture: rt }); return app.renderer.extract.pixels(rt); };
   stage.cardFilter.uniforms.screenH = SH;
 
 
@@ -192,6 +192,114 @@ export async function run(app, status) {
   for (const f of files) data[f] = await (await fetch(`/data/scenario/${f}`)).json();
   const usable = x => x._src?.video && x._src.t != null && !x.video && x.scenario_type !== 4;
   const params = new URLSearchParams(location.search);
+  // &ss=1 (&ssres=r): render the stage at r x its full 1080 x 1440 and scale down smoothly to compare size, as the motion
+  // run does (renderer fidelity: renders straight at compare size alias the outlines). Pair with &smooth=high.
+  if (params.get('ss') === '1') {
+    const SR = +(params.get('ssres') || 1), RW = Math.round(W * SR), RH = Math.round(H * SR);
+    stage.root.scale.set(SR, SR);
+    stage.cardFilter.uniforms.screenH = RH;
+    const rtFull = PIXI.RenderTexture.create({ width: RW, height: RH });
+    const down = document.createElement('canvas');
+    down.width = SW; down.height = SH;
+    const dctx = down.getContext('2d', { willReadFrequently: true });
+    dctx.imageSmoothingEnabled = true; dctx.imageSmoothingQuality = 'high';
+    grabPx = () => {
+      app.renderer.render(stage.root, { renderTexture: rtFull });
+      dctx.clearRect(0, 0, SW, SH);
+      dctx.drawImage(app.renderer.extract.canvas(rtFull), 0, 0, RW, RH, 0, 0, SW, SH);
+      return dctx.getImageData(0, 0, SW, SH).data;
+    };
+  }
+  // the scene's framing per source: straightbet's client (speed mode, sb_) and the real client zoom the background 1/0.9
+  // (CLIENT_FRAME, refitted on the real client); the くりあ recordings' older client does not (KR_FRAME). Card detection
+  // used KR_FRAME for every line until 2026-11-18 (bg_check: straightbet's empty screens 0.61 there, 0.92 in its own).
+  // &framing=kr keeps the old behaviour.
+  const frameOf = video => (params.get('framing') !== 'kr' && (speedOf(video) === 5 || /^cl_/.test(video || '')) ? CLIENT_FRAME : KR_FRAME);
+  const setFrame = video => { const f = frameOf(video); if (stage.frame !== f) stage.setFraming(f); };
+
+  // Shortlist (2026-11-18). The candidates used to be the section's, the line's cast and the speaker's families, plus
+  // generic NPCs for an unnamed speaker; every other model only when the best scored under WEAK. So a model outside the
+  // server's casts lost to a cast member in the same scene (a thug read as wilhelm_weapon02 at 0.80 in 1002). Now every
+  // model also gets a cheap signature: the colours of the pixels that differ from the background rendered alone (the
+  // character), as colour histograms in three bands down the card region, rendered once per background and framing and
+  // cached. The line's recording gets the same signature against the same background render, and the SHORT_K models
+  // closest to it join the candidates. &short=K (default 8, 0 = off); &brute=1 scores every model (to measure the
+  // shortlist's recall).
+  const SHORT_K = +(params.get('short') ?? 0), BRUTE = params.get('brute') === '1';
+  // (measured 2026-11-18 on 314 sampled lines: the brute-force winner is in the signature top 8 on 217/279 only, and
+  // brute force costs about 2.7x the old candidate list, affordable for chapter 1; so production runs &brute=1 and the
+  // shortlist is off by default. &sigrank=1 still records each winner's signature rank.)
+  const SIG_T = 40;                                  // colour distance from the background that counts as character
+  const [sx0, sy0, sx1, sy1] = [Math.round(CARD_REGION[0] * SW), Math.round(CARD_REGION[1] * SH), Math.round(CARD_REGION[2] * SW), Math.round(CARD_REGION[3] * SH)];
+  const sigOf = (px, bgpx) => {
+    const h = new Float32Array(3 * 64);
+    let n = 0;
+    for (let y = sy0; y < sy1; y++) {
+      const band = Math.min(2, Math.floor((y - sy0) * 3 / (sy1 - sy0)));
+      for (let x = sx0; x < sx1; x++) {
+        const i = (y * SW + x) * 4;
+        if (Math.abs(px[i] - bgpx[i]) + Math.abs(px[i + 1] - bgpx[i + 1]) + Math.abs(px[i + 2] - bgpx[i + 2]) < SIG_T) continue;
+        h[band * 64 + (px[i] >> 6) * 16 + (px[i + 1] >> 6) * 4 + (px[i + 2] >> 6)]++;
+        n++;
+      }
+    }
+    for (let b = 0; b < 3; b++) {                    // per band: proportions, square-rooted (Hellinger), then unit length
+      let t = 0;
+      for (let k = 0; k < 64; k++) t += h[b * 64 + k];
+      for (let k = 0; k < 64; k++) h[b * 64 + k] = t ? Math.sqrt(h[b * 64 + k] / t) : 0;
+    }
+    let nn = 0;
+    for (const v of h) nn += v * v;
+    nn = Math.sqrt(nn) || 1;
+    for (let k = 0; k < h.length; k++) h[k] /= nn;
+    return { h, n };
+  };
+  // Render cache (2026-11-18). A model's default-pose render (and, on weak lines, its act poses at AT) depends on the
+  // background (and its lighting), the framing and the model, not on the line: the placement is fixed (placement=keep).
+  // So each is rendered once per background and framing and its card-region vector reused on every line there: brute
+  // force costs about one render per model per background run instead of per line. Kept for the last VEC_KEEP
+  // backgrounds (a background's 305 vectors are ~96 MB). Only with the default pose (motion step off or kept cards
+  // unused); &vcache=0 renders per line as before.
+  const VEC_KEEP = 4, vecCache = new Map();          // `${bg}|${framing}` -> Map(id | `${id}|${motion}` -> vec)
+  let curBg = null, vecRenders = 0, vecHits = 0, nullPx = null;
+  // coverage: share of card-region pixels a model's render changes from the empty background's (colour distance > 40)
+  const COVER_MIN = +(params.get('covermin') ?? 0.05), coverStats = {};
+  const coverOf = (px, bg) => {
+    const xa = Math.round(CARD_REGION[0] * SW), xb = Math.round(CARD_REGION[2] * SW), ya = Math.round(CARD_REGION[1] * SH), yb = Math.round(CARD_REGION[3] * SH);
+    let n = 0, k = 0;
+    for (let y = ya; y < yb; y++) for (let x = xa; x < xb; x++, k++) {
+      const i = (y * SW + x) * 4;
+      if (Math.abs(px[i] - bg[i]) + Math.abs(px[i + 1] - bg[i + 1]) + Math.abs(px[i + 2] - bg[i + 2]) > 40) n++;
+    }
+    return n / k;
+  };
+  const vecsFor = (bg, video) => {
+    if (params.get('vcache') === '0' || !bg) return null;
+    const key = `${bg}|${frameOf(video) === CLIENT_FRAME ? 'client' : 'kr'}`;
+    let m = vecCache.get(key);
+    if (m) vecCache.delete(key);
+    else m = new Map();
+    vecCache.set(key, m);                            // most recent last
+    while (vecCache.size > VEC_KEEP) vecCache.delete(vecCache.keys().next().value);
+    return m;
+  };
+  const sigCache = new Map();                       // `${bg}|${framing}` -> { bgpx, sigs: [[id, sig]] }
+  let sigRenders = 0;
+  const modelSigs = async (bg, video) => {
+    const key = `${bg}|${frameOf(video) === CLIENT_FRAME ? 'client' : 'kr'}`;
+    if (sigCache.has(key)) return sigCache.get(key);
+    const bgpx = new Uint8ClampedArray(await render(null, null, 0));
+    const sigs = [];
+    for (const id of Object.keys(models)) {
+      await stage.setCharacter(id); stage.place();
+      const px = await render(id, idle(id), 0);
+      sigRenders++;
+      if (px) sigs.push([id, sigOf(px, bgpx)]);
+    }
+    const e = { bgpx, sigs };
+    sigCache.set(key, e);
+    return e;
+  };
 
   // 0. placement per family, from up to 6 lines each family's model speaks
   // (&placement=keep: none; &placement=pack,ricardo: refit those, from up to 12 lines, keeping the rest)
@@ -290,10 +398,31 @@ export async function run(app, status) {
         continue;
       }
       if (!usable(x) || (keepCards && !src.card)) { res.push({ scenario_id: x.scenario_id, skipped: true }); continue; }
+      // &sample=N: every N-th line only (tests, e.g. the shortlist against &brute=1; the previous line is then not the
+      // one before, so use it with &motion=0)
+      if (+params.get('sample') > 1 && n % +params.get('sample')) { res.push({ scenario_id: x.scenario_id, skipped: true }); continue; }
+      // &ids=<file>:<id>,...: those lines only (tests)
+      if (params.get('ids') && !params.get('ids').split(',').includes(`${file.replace('.json', '')}:${x.scenario_id}`)) { res.push({ scenario_id: x.scenario_id, skipped: true }); continue; }
       status(`${file} ${n + 1}/${lines.length}`);
+      setFrame(src.video);
       const frame = await rec.frame(src.video, src.t + AT);
       const target = vec(frame, CARD_REGION);
-      if (x.bg_picture) await stage.setBackground(x.bg_picture);
+      if (x.bg_picture) {
+        await stage.setBackground(x.bg_picture);
+        // a new background's first render can come out unsettled (1004:29: nobody 0.58 on an empty fountain, so an
+        // invisible model's later, settled render won at 0.875): one render to discard
+        if (x.bg_picture !== curBg) { await stage.setCharacter(null); await render(null, null, 0); }
+        curBg = x.bg_picture;
+      }
+      // the shortlist: models whose character colours on this background resemble the recording's
+      let short = [], sigInfo = null;
+      if (!keepCards && (SHORT_K > 0 || params.get('sigrank') === '1') && x.bg_picture) {
+        const { bgpx, sigs } = await modelSigs(x.bg_picture, src.video);
+        const t = sigOf(frame, bgpx);
+        const ranked = sigs.map(([id, sg]) => [id, dot(t.h, sg.h)]).sort((a, b) => b[1] - a[1]);
+        short = ranked.slice(0, SHORT_K).map(q => q[0]);
+        sigInfo = { n: t.n, ranked };
+      }
       if (keepCards) {
         await stage.setCharacter(src.card);
         stage.place();
@@ -305,19 +434,44 @@ export async function run(app, status) {
       const fams = new Set([...sectionFams, ...[...cast, spk, prev?.id].filter(id => id && models[id]).map(family)]);
       // a speaker we can't name (passers-by, guards, a fruit seller's customer) may be any generic NPC
       if (x.msg_character && !spk) for (const id of Object.keys(models)) if (GENERIC.test(id)) fams.add(family(id));
-      const cands = keepCards ? [] : [null, ...[...fams].flatMap(f => families[f] || [])];
+      const cands = keepCards ? [] : BRUTE ? [null, ...Object.keys(models).filter(id => !id.startsWith('ui_'))]   // (ui_subaru_*: interface models, not story cards)
+        : [...new Set([null, ...[...fams].flatMap(f => families[f] || []), ...short])];
       const scores = [];
+      let nullVec = null;
+      const vc = vecsFor(curBg, src.video);
       for (const id of cands) {
-        if (id) { await stage.setCharacter(id); stage.place(); }
-        const px = await render(id, id ? idle(id) : null, 0);
-        scores.push([id, dot(target, vec(px, CARD_REGION))]);
+        // the empty background is rendered on every line (one render): cached, one unsettled render (the run's first
+        // line: nobody 0.968 against 0.975 uncached) would shift nobody's score on every line of that background
+        let e = id ? vc?.get(id) : null;
+        if (!e) {
+          if (id) { await stage.setCharacter(id); stage.place(); }
+          const px = await render(id, id ? idle(id) : null, 0);
+          e = { v: vec(px, CARD_REGION), cover: id && nullPx ? coverOf(px, nullPx) : null };
+          if (!id) nullPx = new Uint8ClampedArray(px);
+          if (id) vc?.set(id, e);
+          vecRenders++;
+        } else vecHits++;
+        const v = e.v;
+        if (id && e.cover != null) {
+          const c = coverStats[id] ??= [1, 0];
+          c[0] = Math.min(c[0], e.cover); c[1] = Math.max(c[1], e.cover);
+        }
+        if (!id) nullVec = v;
+        // a model that draws (almost) nothing in the card region (off-frame monsters: majyu_monkey01, petelgeuse_undead02,
+        // urugarumuboss01) renders as the empty background, faintly changed, and ties with nobody or beats it by noise:
+        // not a candidate. Coverage: the share of card-region pixels the model changes (COVER_MIN); the correlation
+        // with the empty render (> 0.99) let urugarumuboss01 through on 129 lines.
+        else if (nullVec && dot(v, nullVec) > 0.99) continue;
+        else if (e.cover != null && e.cover < COVER_MIN) continue;
+        scores.push([id, dot(target, v)]);
       }
       scores.sort((a, b) => b[1] - a[1]);
       // open set: when no candidate matches well, the one on screen may be in no cast list and
       // no mapped speaker's (Ferris in 1015 lost to Subaru and a villager). Every other family
       // is rendered once (its first model, default pose); the best few get all their outfits.
       let openSet = false;
-      if (!keepCards && scores[0][1] < WEAK) {
+      if (BRUTE) openSet = !!scores[0][0] && !fams.has(family(scores[0][0]));   // every model scored: no open set to add
+      if (!keepCards && !BRUTE && scores[0][1] < WEAK) {
         const base = [];
         for (const f of Object.keys(families).filter(f => !fams.has(f))) {
           const id0 = families[f][0];
@@ -353,12 +507,17 @@ export async function run(app, status) {
           for (const [o, s] of scores) if (o && o !== cid && family(o) === family(cid) && s >= s0 - POSE_SLACK && !pose.includes(o)) pose.push(o);
         }
         for (const cid of pose) {
-          await stage.reloadCharacter(cid);
-          stage.place();
-          let best = -1;
+          let loaded = false, best = -1;
           for (const m of models[cid].filter(m => m.includes('_act_') && !m.endsWith('_w'))) {
-            const px = await render(cid, m, AT, true);
-            if (px) best = Math.max(best, dot(target, vec(px, CARD_REGION)));
+            const key = `${cid}|${m}`;
+            let v = vc?.get(key);
+            if (v === undefined) {
+              if (!loaded) { await stage.reloadCharacter(cid); stage.place(); loaded = true; }
+              const px = await render(cid, m, AT, true);
+              v = px ? vec(px, CARD_REGION) : null;
+              vc?.set(key, v);
+            }
+            if (v) best = Math.max(best, dot(target, v));
           }
           const k = scores.findIndex(s => s[0] === cid);
           if (best > scores[k][1]) { scores[k][1] = best; posed = true; }
@@ -370,10 +529,18 @@ export async function run(app, status) {
                   runner_up: scores[1] && [scores[1][0], +scores[1][1].toFixed(3)] };
       if (openSet) r.open_set = true;
       if (posed) r.posed = true;
+      if (sigInfo) {
+        // where the winner and the runner-up stand in the signature ranking (the shortlist's recall), and its top
+        const rank = q => (q ? sigInfo.ranked.findIndex(z => z[0] === q) : null);
+        r.sig = { n: sigInfo.n, rank: rank(id), runner_rank: scores[1] ? rank(scores[1][0]) : null,
+                  added: short.filter(q => !fams.has(family(q))).length, top: sigInfo.ranked.slice(0, 5).map(([q, v]) => [q, +v.toFixed(3)]) };
+      }
 
       // 2. which act motion: started at this line, the previous one carrying on, or none
       //    (the idle loop, as when a character comes on without one)
-      if (id) {
+      if (id && params.get('motion') === '0') {
+        prev = { id, motion: null, start: src.t };   // &motion=0: who is on screen only (D6 decides every line's motion)
+      } else if (id) {
         await stage.reloadCharacter(id);              // a fresh instance per line (see Stage.reloadCharacter)
         stage.place();
         const face = vec(frame, FACE_REGION);
@@ -406,7 +573,7 @@ export async function run(app, status) {
     await fetch(`/__save?name=${params.get('out') || 'cards.json'}`, { method: 'POST', body: JSON.stringify(out, null, 1) });
     // where the time went (F4): frames from the recording vs everything else (renders, scoring)
     await fetch(`/__save?name=${(params.get('out') || 'cards.json').replace(/\.json$/, '')}.timing.json`, { method: 'POST',
-      body: JSON.stringify({ runMs: Math.round(performance.now() - runT0), frameMs: Math.round(rec.ms || 0), frames: rec.n || 0, store: frameStats }) });
+      body: JSON.stringify({ runMs: Math.round(performance.now() - runT0), frameMs: Math.round(rec.ms || 0), frames: rec.n || 0, store: frameStats, sigRenders, sigBackgrounds: sigCache.size, vecRenders, vecHits, cover: coverStats }) });
     console.log('detect', file, res.filter(r => !r.skipped).length, 'lines', JSON.stringify(sanity(res)));
   }
   status('detection done: archive/detect/cards.json');

@@ -327,3 +327,22 @@ For the session that owns `apply_detections.py`, `audio_mix.py` and the viewer. 
 5. **For D9:** the 46 "line missing" clips of `voice_gaps.json` (16 with the time they are heard), and the
    duplicated lines above.
 6. **For review:** the 5 D7 grunts a cue matches as well (`ram_001ram_020701`, where the cue wins, first).
+
+## Applied (2026-11-18)
+
+Rules 1, 2 and 4 are in `apply_detections.py`; rule 3 (a section's first line restarts its track) is playback and is
+not data, so it waits for the client check.
+
+- **Voices** (`apply_voice_overlays`, `gaps`): the 27 clips of `voice_gaps.json` `placed`, keyed by a sighting's
+  `(video, t)`, go on before the cues, tagged `voice_overlay = {how: residual, src: voice_gaps, z, corr, cue_corr,
+  confidence}`. On the 12 lines that carried a cue, the cue is kept in the overlay as `older_client` and not applied.
+- **Music** (`apply_bgm`): after the walk, an original recording that shows a line with the state of its previous
+  sighting, a state other than the new one, vetoes the change; the change moves to the first later line in the
+  straightbet recording's order that no original contradicts and that has no change of its own
+  (`_src.music_moved_from`).
+- **Stops**: the `music_fixes.json` stops whose reason is "no track heard" (1019/133, 1009/93, 1025/145) become
+  `stopbgm` where the line has no change of its own (`_src.music_stop_from`). The fourth stop (1014/67) is the
+  moved one.
+
+Scratch apply: 7 vetoed, 3 moved (1002/323 and 338, 1014/67), 3 stops added, 27 clips placed, 12 cues kept as
+`older_client`. `music_fixes.py --no-stops` on the result reports nothing.

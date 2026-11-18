@@ -392,6 +392,22 @@ The viewer replays rebuilt sections with the game's own UI, models and effects. 
   - **Frames:** the browser's `seeked` event can fire before the new frame is shown, and headless runs then scored the previous line's frame now and then (1021 at 341 s: Felt from the line before, where the recording shows Subaru, 0.82 → Subaru 0.91). Detection waits for the frame itself (`requestVideoFrameCallback`). Lines whose result nearly equals the previous line's (152, of which about 1 in 8 had a different frame) were redone.
 
   Outfits come from the images too. The game has 775 models; chapter 1 casts name only base ones (ferris01, a knight's uniform, where 1015 shows ferris_dress01). Outfits of the families in chapter 1 are extracted when the recordings show them; event costumes (swimsuits, kimono, Christmas, festival…) and alternate idles of the same outfit are left out, since look-alikes only add ties. The motion check found one missing: Julius in Subaru's jersey (`julius_jersey01`, 1025), which had come out as julius_mantleoff01 (a dark jacket); with it, 21 lines in 1025 change and score 0.87–0.94. An outfit must beat its family's runner-up by 0.035: distinct outfits win by 0.039 or more, look-alikes sharing head and hair stay at 0.033 or less (emilia_nemaki03 vs emilia01). A model without a default pose is compared at the start of its first act motion. Placement refits judge each sample with the family's outfit that matches best.
+- **Every model on every line; placement from the client (2026-11-18, `docs/notes/cards-all-models.md`).**
+  - **Candidates.** Candidates taken from the server casts let a cast member beat a character the casts never name (a thug read as wilhelm_weapon02). Card detection now scores all 304 story models on every line (`&brute=1`). Two exclusions:
+    - the `ui_subaru_*` models, which are interface models;
+    - a model that changes under 5% of the card region on that background.
+  - **Speed.** A model's default-pose render depends on the background, framing and model, not on the line, so it is rendered once per background and reused: 17 minutes for chapter 1 on 4 pages. A colour-histogram shortlist was measured and not adopted: 78% recall at 8.
+  - **Placement.** The client sizes each model with `CH_top` of `AC_base_<id>.prefab` (`Stella.Common.Live2D.Util`), which with the model's moc3 canvas gives height, top and centre in card units. The card camera maps 266.67 px per unit (1440 / 5.4) about x 540, y 723.
+    - That reproduces the 25 fitted family placements within about 2% (kan 1,820 against 1,850 fitted, ton 3,004 against 3,000). Only poor fits disagree (citizen_man, rowdy, chin).
+    - Every model now has its own placement (`placement_client.json`, `viewer/tools/extract_placement.py`).
+    - On 314 test lines, confident readings go from 140 to 174 against the fitted placement.
+    - Newly found: green01, greenmama01, soldier01, citizen_beast01, rowdy01/02.
+  - **Outside picks.** A pick from outside the line's cast families needs 0.8 (`OPEN_SET_MIN`, was 0.65).
+  - **Still open:** Reinhard read as julius01 (1007:83); the hooded Felt (no model); the bald thug of 1002:26.
+  - **Motions under client placement.** On real-client truth the D6 matcher picks better with client placement:
+    - groups, every pick: ×1 93/99 (was 92), ×5 45/47 (was 42);
+    - at lead 0.006 it is confident on more lines (×1 89/93 against 82/83, ×5 37/38 against 32/32), at a slightly lower ×1 precision.
+    - On the story recordings, 2,979 of 5,201 lines are confident (was 3,245 of 5,148); the sighting leads are distributed as before.
 - **Motions:** the game plays a scenario motion once, then loops its `_w` variant. Per line, detection picks a newly started act motion, the previous motion carrying on, or none.
   - Correction (V3, 2026-11-16), from each model's AnimatorController:
     - the next state is whatever the controller names, which is not always `_w` (240 exits over 93 models; subaru01

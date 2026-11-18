@@ -35,7 +35,10 @@ def extract(assets, out, cid):
         shutil.copy2(prefab, src)
         for a in glob.glob(os.path.join(assets, f'ac_{cid}_*.anim')):
             shutil.copy2(a, src)
-        subprocess.run([TOOL, src], capture_output=True, text=True, timeout=900)
+        try:
+            subprocess.run([TOOL, src], capture_output=True, text=True, timeout=120)
+        except subprocess.TimeoutExpired:      # ajin01 hangs the extractor (2026-11-18); a model takes ~1 s
+            return 'extractor timed out'
         models = glob.glob(os.path.join(tmp, 'Live2DOutput', '**', '*.model3.json'), recursive=True)
         if not models:
             return 'extractor produced nothing'

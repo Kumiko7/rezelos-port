@@ -157,10 +157,17 @@ export class Stage {
     this.card = { ...CARD };      // default placement
     // per-character placement fitted against the recordings (detect.js); outfits share their family's
     this.placement = {};
+    // per-model placement from the client (2026-11-18, viewer/tools/extract_placement.py): the card puts the model
+    // under CH_top of AC_base_<id>.prefab, whose scale and position, with the model's canvas, give its size and place.
+    // Used first; the fitted family placements only for a model without one. ?placesrc=fit uses the fitted ones.
+    this.placementClient = {};
     this.lighting = {};
     const json = url => fetch(url).then(r => r.json()).catch(() => ({}));
-    this.ready = Promise.all([json('/live2d/placement.json'), json('/clut/index.json'), json('/bgfx/index.json')])
-      .then(([p, l, fx]) => { this.placement = p; this.lighting = l; this.fxNames = new Set(fx); this.setLighting(null); });
+    this.ready = Promise.all([json('/live2d/placement.json'), json('/clut/index.json'), json('/bgfx/index.json'), json('/live2d/placement_client.json')])
+      .then(([p, l, fx, pc]) => {
+        this.placement = p; this.lighting = l; this.fxNames = new Set(fx); this.setLighting(null);
+        if (Q.get('placesrc') !== 'fit') this.placementClient = pc.models || {};
+      });
     // background effects run on game time (the shared ticker carries the speed mode); playfx effects and quakes on
     // real time: the x5 recordings show a quake as long as at x1 (about 9 frames), so Unity's clock is not scaled
     PIXI.Ticker.shared.add(() => {
@@ -524,7 +531,7 @@ export class Stage {
   // (panel centre, pivotY) and moved by the slot's x offset
   place(m = this.current?.model, id = this.current?.id, slot = 0, n = 1) {
     if (!m) return;
-    const c = this.placement[family(id)] || this.card;
+    const c = this.placementClient[id] || this.placement[family(id)] || this.card;
     const [x, s] = SLOTS[Math.min(Math.max(n, 1), 3)][slot] || [16, 1];
     const f = this.frame;
     m.scale.set(c.height / m.internalModel.originalHeight * s);
