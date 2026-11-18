@@ -661,6 +661,24 @@ published data. `pipeline.py status` lists stale stages; it found `empty_settled
 
 Per-frame signals over all 43 recordings (8,257 line sightings, nothing written to scenario data), thresholds read off histograms. Found: the 分岐発生 banner on 30 of 30 route-choice lines (setjunction; template, agreement between sightings 0.55); black fades of the whole screen including the UI bar, 0.7 s or more, on 116 sightings (84% of lines that precede an anime clip); white fades only in the straightbet client (34 of 35; never in くりあ, so not the script); strips-luminance flashes with fx (white flash plus magenta slash, ice barrier) on 373 sightings, agreement 0.6; no red, blue or yellow wipes; no sepia/negative profile seen. Not found: a quake. The large synchronous card-and-background oscillations (35 sightings) sit on the widest characters (ricardo01, rom01), so the strips are not a still reference; a rendered background is needed, on くりあ ×1 or the 60 fps originals. The bubble is at the top of the panel; the default card change dims the whole panel (UI included) to black for about 0.1 s at ×5 and 0.4-1 s at ×1 and is on 70% of lines. Auto-mode interval = 0.101 s x characters + 2.12 s (MAD 0.44); residuals are dominated by scene ends and clips.
 
+### Section ends and gaps, seen from play mode (2026-11-18, `docs/notes/play-mode.md`)
+
+Chapters 0–1 have 80 FINISH transitions:
+
+- **41** lead to one next section (master `next_section_id`; the prologue leads to 1001).
+- **3** lead to a choice between the main route and an IF route (1003, 1029, 1041).
+- **9** end a route.
+- **27** are gaps: a FINISH before the section's last scene that no next section continues. No recording carried the
+  path on, mostly after a 全選択肢 replay reloaded a choice (for example 1003 line 53, a self-loop in scene 2; 1003 line
+  70). In all 27, the next line in the file has other predecessors, so it belongs to another path, not to the
+  continuation.
+
+Where a section has several next sections, scene numbers tell the main-route versions apart: they run on from the scene
+the path leaves. 1002 leaves at 23 for 1026 (24–27), at 38 for 1027 (39–42) and at 50 for 1025 (51–53); 1004 leaves at 4
+for 1041 (5), and at 23 / 36 / 43 / 53 for 1048 / 1046 / 1047 / 1045. IF routes restart their scene numbers, so 1003
+scene 2 → 1015 scene 3 is a coincidence. The 18 unlabelled two-way forks and the three-way fork at 1002 line 1 are not
+offered as choices in play mode.
+
 ## Re-running the pipeline
 
 Run Python scripts with `python -I` (isolated: a script folder must never shadow a standard module).

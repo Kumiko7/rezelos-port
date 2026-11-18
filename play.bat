@@ -1,0 +1,39 @@
+@echo off
+rem Re:Zero Lost in Memories - story viewer. Double-click to play.
+rem Starts the viewer (viewer\, Vite dev server on port 5180) and opens it in the default browser.
+rem A viewer already running on 5180 is reused. Close this window to stop the viewer.
+setlocal
+cd /d "%~dp0"
+title Re:Zero Lost in Memories - story viewer
+set "URL=http://localhost:5180/"
+
+rem already running (another window, or a Claude session's preview): just open the page
+"%SystemRoot%\System32\curl.exe" -s -f -o nul --max-time 2 "%URL%data/index.json" && (
+  start "" "%URL%"
+  exit /b 0
+)
+
+where npm >nul 2>nul || (
+  echo Node.js was not found. Install it from https://nodejs.org/ and run this again.
+  pause
+  exit /b 1
+)
+if not exist "viewer\public\data\index.json" (
+  echo The viewer's data is missing: run viewer\tools\build_data.py first.
+  pause
+  exit /b 1
+)
+if not exist "viewer\node_modules\vite" (
+  echo First run: installing the viewer's packages...
+  call npm install --prefix viewer || ( pause & exit /b 1 )
+)
+
+echo Starting the story viewer at %URL%
+echo The browser opens when it is ready. Close this window to stop the viewer.
+echo.
+call npm run dev --prefix viewer -- --open --strictPort
+if errorlevel 1 (
+  echo.
+  echo The viewer stopped. If port 5180 is taken by another program, close it and run this again.
+  pause
+)

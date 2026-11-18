@@ -49,6 +49,10 @@ export class Player extends EventTarget {
     this.speed = false;          // ×5 speed mode (SpeedModeTimeScale)
     this.textOption = 0;         // 0 middle, 1 high, 2 instant (AdvOptionManager.TextSpeed)
     this.chooser = null;         // auto mode: (line, branches) -> branch index
+    // play mode (main.js, the story menu): a choice always waits for the player, auto mode or not, as in the game;
+    // a fork with no option labels (a rebuild artefact: play entry points, OCR variants) plays as a plain line on branch 0
+    this.askChoices = false;
+    this.skipUnlabelled = false;
     this.token = 0;
     this.cmds = new CommandRunner(this);     // command[0..2] of each line (commands.js)
     this.heldPanel = null;                   // the bubble kept up through the next line's wipe-out
@@ -161,6 +165,11 @@ export class Player extends EventTarget {
   stop() {
     this.token++;
     this.wake?.('stop');
+    // a choice waiting for the player: release it (its coroutine sees the new token) and take the slider down
+    this.pendingChoice?.(0);
+    this.pendingChoice = null;
+    this.choose?.show(false);
+    this.gui?.find('root_appearance_branch')?.show(false);
     this.stage.playVoice(null);
     this.stage.stopMovie();
     this.stage.setEffect(null);
@@ -171,7 +180,8 @@ export class Player extends EventTarget {
     this.cmds.reset();
   }
 
-  async play(section, lines, videos, movies, startId = null, endId = null) {
+  // opts.titleCard: show the start line's scene title card even when the line before it (file order) is in the same scene
+  async play(section, lines, videos, movies, startId = null, endId = null, opts = {}) {
     this.stop();
     const token = this.token;
     this.section = section;
@@ -191,6 +201,8 @@ export class Player extends EventTarget {
     let n = 0;
     // starting mid-scene: its title card was shown before
     this.scene = line !== lines[0] ? lines.slice(0, lines.indexOf(line)).reverse().find(x => x._src?.scene != null)?._src.scene ?? null : null;
+    if (opts.titleCard) this.scene = null;
+    let last = null;
     this.gui.find('btn_common_sub_04')?.show(section.id >= 1000);   // MENU: chapters, not the prologue
     this.pointRoot.show(section.id >= 1000);                         // points: chapters only
     // the values carried into the section, as read from the recording when known
@@ -207,6 +219,7 @@ export class Player extends EventTarget {
       this.dispatchEvent(new CustomEvent('line', { detail: { line, n, t: t0 } }));
       const next = await this.show(line, token);
       if (token !== this.token) return;
+      last = line;
       const detail = { line, n, t: performance.now(), elapsed: performance.now() - t0 };
       // the line is still on screen here; comparison mode captures it before we move on
       if (this.afterLine) await this.afterLine(detail);
@@ -216,7 +229,7 @@ export class Player extends EventTarget {
       line = this.byId.get(next);
       if (this.until?.(line)) break;                    // (route coverage: it was played on another path)
     }
-    if (token === this.token) this.dispatchEvent(new CustomEvent('finished', { detail: { section } }));
+    if (token === this.token) this.dispatchEvent(new CustomEvent('finished', { detail: { section, last } }));
   }
 
   async show(line, token) {
@@ -374,7 +387,8 @@ export class Player extends EventTarget {
 
     // a choice (Subaru's reply or a route, minor_choices.py) takes the place of the auto wait
     let pick = 0;
-    const choice = line.branch_list.length > 1;
+    const choice = line.branch_list.length > 1
+      && !(this.skipUnlabelled && !line.branch_list.some(b => b.msg_quote_subject || b.msg_quote));
     if (choice) {
       pick = await this.dialogueChoice(line, token, lineStart);
       if (token !== this.token) return null;
@@ -547,7 +561,7 @@ export class Player extends EventTarget {
     animate(handle.find('anim_root'), 'adv_choose_handle_entry');
     await Promise.all([anim(0, 'entry'), anim(1, 'entry')]);
     let pick;
-    if (this.auto || this.chooser) {
+    if ((this.auto || this.chooser) && !this.askChoices) {
       pick = this.chooser ? this.chooser(line, line.branch_list) : c.taken;
       const shown = c.shown ?? CHOICE_DEFAULT + CHOICE_TIMES.press + (performance.now() - lineStart) / 1000;
       const until = (shown - CHOICE_TIMES.press) * 1000 / this.timeScale - (performance.now() - lineStart);
@@ -556,7 +570,7 @@ export class Player extends EventTarget {
       pick = await new Promise(resolve => { this.pendingChoice = resolve; });
       this.pendingChoice = null;
     }
-    if (token !== this.token) return pick;
+    if (token !== this.token) { pulse.stop = true; return pick; }
     // press: the scene becomes a card, the slider switches to its pressed states
     const st = this.stage;
     if (banner) {

@@ -1,0 +1,89 @@
+# Play mode: the story menu and launcher (2026-11-18)
+
+The viewer's default page is now a story menu: you pick where to start, then play forward the way the game does. The
+developer view (every section, server data, calibration, the comparison pane) is still there at `?dev`, and every
+unattended run (`?compare=`, `?detect`, `?framing`) switches to it on its own, so `run.mjs` is unchanged.
+
+## Launcher
+
+`play.bat` at the repo root (CRLF, pinned by `.gitattributes`: `*.bat text eol=crlf`). Double-click it:
+
+- If something on `http://localhost:5180/` already serves `data/index.json` (another window, or a session's preview),
+  it opens that page and exits.
+- Otherwise it checks for Node/npm and the generated data (`viewer/public/data/index.json`), installs the viewer's
+  packages on the first run, and runs `npm run dev --prefix viewer -- --open --strictPort`. Vite opens the default browser
+  once it is ready. Closing the window stops the server. If the port is taken by something else, it says so and waits.
+
+Tested by running a copy whose browser and server commands were replaced with `echo`: with the server up it takes the
+reuse path, with it down it takes the start path. The `--` arguments reach Vite (checked on port 5198).
+
+## Menu
+
+- **What is listed:** sections that `index.json` marks `rebuilt`, without chapter 99 (calibration) or any section
+  marked `route: calibration`. That is the prologue and the 34 chapter 1 sections. Server-only sections are hidden in
+  the UI. `build_data.py` and `index.json` are unchanged, because `?compare=9901` and other runs still need every section.
+- **Order:** story order within a chapter. That means by episode (第N話), then main route before IF routes, then
+  前編 / no part / 後編, then 本編 before its Ver. sections, then route name.
+- **A section's panel:** *Play from the start*, a button per scene (title card shown), and *Line* (any `scenario_id`,
+  with a preview of its text). A scene starts at the first line of that scene reached by walking the script from line 1
+  (all branches, breadth first). Lines that walk never reaches fall back to file order.
+- **Deep links** (`#s=<section>&l=<line>`) open a *Resume* card. Browsers block audio until the page has been clicked,
+  so playback waits for that click.
+
+## Playing
+
+- Click or tap the stage, or press Space / Enter, to advance. The in-game AUTO and ×5 buttons work, and so does the
+  toolbar under the stage: Menu (Esc), Auto (A), ×5 (S), text speed normal / fast / instant (T), full screen (F).
+- **Choices** use the game's own choice UI (`Player.dialogueChoice`). They always wait for the player, even in auto
+  mode (`player.askChoices`), as the game does. To choose, tap a side of the screen, or press ← / → or 1 / 2. The
+  scenario continues at `branch_list[pick].transition_list[0].next_scenario_id` (client-spec section 5).
+- **Unlabelled forks** (18 two-way forks, plus 1002 line 1 with three ways) are left over from the rebuild: play entry
+  points and OCR variants (findings, "Structure fixes"). Play mode does not offer them as choices
+  (`player.skipUnlabelled`) and takes branch 0. Three choices have a third, unlabelled successor; only the two labelled
+  options can be picked.
+- `player.stop()` now releases a pending choice and hides the slider and the 分岐発生 banner. Before this, restarting
+  during a choice left the slider on screen and the next tap was swallowed.
+
+## Section ends
+
+Every FINISH in chapters 0–1 (80) falls into one of four cases:
+
+| Case | Count | What happens |
+| --- | --- | --- |
+| One next section | 41 | *Section clear*, then Continue (auto mode continues after 4 s) |
+| Several, none follows | 3 | *Where to next?* with the choices in story order: 1003 → 第9話 / クルシュ IF, 1029 → 第8話 / フェルト IF, 1041 → 第11話 / オットー IF |
+| Route end | 9 | IF route ends and the last rebuilt sections of the 本編 Ver. routes: back to the menu |
+| Gap in the rebuild | 27 | *The rebuilt script breaks off here*, with *Back to the last choice* |
+
+How the next section is chosen: from master `next_section_id` (`index.json` `next`). The prologue leads to 第1話.
+When there are several candidates, the one taken is the 本編 section whose first scene number is the ending scene
+plus 1. Scene numbers run on along the main route and its Ver. sections: 1002 leaves at scene 23 for ヴィルヘルムVer.
+(24–27), at 38 for ミミVer. (39–42), and at 50 for ユリウスVer. (51–53). IF routes number their scenes from scratch,
+so they are never matched this way. Matching them anyway sent 1003's gap at line 53 (scene 2) into クルシュ IF (scene 3).
+
+**Gaps.** A FINISH before the section's last scene that no next section continues is not the story's end. It is a point
+where no recording carried that path any further, mostly where a 全選択肢 replay reloaded a choice. In every one of the
+27 cases, the next line in the file has other predecessors: it belongs to another path. So the viewer has no safe place
+to resume. It offers the last choice again (to take the other option), a skip to the next section, a restart, or the
+menu. Closing these gaps is pipeline work (`build_sections.py` / `minor_choices.py`), not viewer work.
+
+## Verified (browser preview, 2026-11-18)
+
+- The menu lists 35 sections: 1, then 1001 1014 1019 1010 1009 1002 1021 1027 1025 1028 1026 1029 1024 1003 1005 1004
+  1015 1006 1041 1047 1045 1048 1046 1016 1007 1042 1011 1017 1043 1012 1018 1049 1013 1020.
+- 1003 from the start, typed lines advanced by clicks and Space: the choice at line 3 waited, and the right option went
+  3 → 109 (the left goes to 4).
+- In auto mode, choices still wait. Taking the left option every time reached the gap at line 53. *Back to the last
+  choice* restarted at line 34, and the right option went to 54. A second gap followed at 70 (choice at 68), and the
+  right option there led on to the real end at 103. *Where to next?* offered 第9話 and 第9話 IFルート：クルシュ, and
+  第9話 started 1004 at line 1.
+- 1002 from the start: the unlabelled three-way fork at line 1 played straight on to line 2.
+- No console errors. `node viewer/tools/run.mjs compare 1028@15` still runs (44 lines, scene 42/44; the report was
+  deleted afterwards). `1028@3`, the example in CLAUDE.md, compares nothing, because 1028's scenes are 14–17.
+
+## Not done
+
+- Choices are made by tapping a side. Dragging the handle, as in the game, is not implemented.
+- There is no save. The URL hash keeps the section and line you started from, not the current line.
+- Memory points start from the recording's values at the start line and add each choice's `gain_points`. They are not
+  carried across sections.

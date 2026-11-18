@@ -7,6 +7,14 @@ import { Compare } from './compare.js';
 window.PIXI = PIXI;   // pixi-live2d-display expects it
 
 const $ = s => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+// Two faces: the story menu (default), which lists only the sections rebuilt from the recordings and plays them like the
+// game; and the developer view (?dev, and every unattended run: ?compare=, ?detect, ?framing) with every section,
+// server data and calibration included, and the comparison pane
+const dev = ['dev', 'compare', 'detect', 'framing'].some(k => params.has(k));
+document.body.classList.add(dev ? 'dev' : 'play');
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const clean = t => String(t || '').replace(/\[♪\]/g, '').trim();
 
 async function main() {
   const app = new PIXI.Application({ width: W, height: H, backgroundColor: 0x000000, preserveDrawingBuffer: true,
@@ -41,27 +49,236 @@ async function main() {
   const movies = await (await fetch('/data/movies.json')).json();
   const compare = new Compare(app, player, index);
   let current = null;
+  const cache = new Map();
+
+  function fetchSection(section) {
+    if (!cache.has(section.file)) {
+      cache.set(section.file, (async () => {
+        const lines = await (await fetch(`/data/scenario/${section.file}`)).json();
+        const videos = section.videos ? await (await fetch(`/data/scenario/${section.file.replace('.json', '.videos.json')}`)).json() : [];
+        return { lines, videos };
+      })());
+    }
+    return cache.get(section.file);
+  }
 
   async function load(section) {
     current = section;
     document.querySelectorAll('.section').forEach(el => el.classList.toggle('current', +el.dataset.id === section.id));
-    const lines = await (await fetch(`/data/scenario/${section.file}`)).json();
-    const videos = section.videos ? await (await fetch(`/data/scenario/${section.file.replace('.json', '.videos.json')}`)).json() : [];
-    return { lines, videos };
+    return fetchSection(section);
   }
 
-  async function play(section, startId = null, endId = null) {
+  async function play(section, startId = null, endId = null, opts = {}) {
     const { lines, videos } = await load(section);
     location.hash = `s=${section.id}` + (startId ? `&l=${startId}` : '');
     if (mode === 'compare') return compare.run(section, lines, videos, movies, startId, endId);
     player.chooser = null;
     player.afterLine = null;
-    player.play(section, lines, videos, movies, startId);
+    // the story menu: choices wait for the player, unlabelled forks are not offered, a section's end leads on (sectionEnd)
+    player.askChoices = !dev;
+    player.skipUnlabelled = !dev;
+    if (!dev) {
+      hideOverlay();
+      player.stop();
+      player.stage.stopBgm(0.3);
+    }
+    player.play(section, lines, videos, movies, startId, null, opts).catch(e => console.error(e));
   }
 
-  // ---- section browser ----
+  // ---- story menu (play) ----
+  // the story sections: rebuilt from the recordings (index.json `rebuilt`); calibration (chapter 99) and server-only data left out
+  const storyChapters = index.filter(ch => ch.id !== 99)
+    .map(ch => ({ ...ch, sections: ch.sections.filter(s => s.rebuilt && s.route !== 'calibration').sort(byStory) }))
+    .filter(ch => ch.sections.length);
+  const story = storyChapters.flatMap(ch => ch.sections.map(s => ({ ...s, chapter: ch })));
+  const storyById = new Map(story.map(s => [s.id, s]));
+  // story order inside a chapter: episode (第N話), main route before IF routes, 前編 / - / 後編, 本編 before its Ver. variants
+  function byStory(a, b) {
+    const key = s => {
+      const m = /第(\d+)話(?:-(前編|後編))?/.exec(s.name) || [];
+      const route = s.route || '';
+      const r = route === '本編' ? 0 : route.startsWith('本編') ? 1 : 2;
+      return [m[1] ? +m[1] : 0, r === 2 ? 1 : 0, m[2] === '前編' ? 0 : m[2] === '後編' ? 2 : 1, r, route, s.id];
+    };
+    const ka = key(a), kb = key(b);
+    for (let i = 0; i < ka.length; i++) if (ka[i] !== kb[i]) return ka[i] < kb[i] ? -1 : 1;
+    return 0;
+  }
+  const routeTag = r => (r === '本編' ? '' : r.replace(/^本編：/, ''));
+  const label = s => `${s.chapter?.id === 0 ? 'プロローグ' : clean(s.name)}${routeTag(s.route) ? '　' + routeTag(s.route) : ''}`;
+
+  // where each scene starts: the first line of the scene met walking the script from its first line (all branches, breadth first)
+  function sceneStarts(lines) {
+    const by = new Map(lines.map(x => [x.scenario_id, x]));
+    const first = new Map(), seen = new Set(), queue = [lines[0]?.scenario_id];
+    while (queue.length) {
+      const id = queue.shift();
+      if (seen.has(id) || !by.has(id)) continue;
+      seen.add(id);
+      const x = by.get(id), sc = x._src?.scene;
+      if (sc != null && !first.has(sc)) first.set(sc, id);
+      for (const b of x.branch_list) {
+        const t = b.transition_list?.[0];
+        if (t && t.next_scenario_label !== 'FINISH') queue.push(t.next_scenario_id);
+      }
+    }
+    for (const x of lines) if (x._src?.scene != null && !first.has(x._src.scene)) first.set(x._src.scene, x.scenario_id);
+    return first;
+  }
+
+  // a section's panel in the menu: play from the start, from a scene, or from any line
+  async function openDetail(el, s) {
+    const open = !el.classList.contains('open');
+    document.querySelectorAll('.section.open').forEach(x => { x.classList.remove('open'); x.querySelector('.detail')?.remove(); });
+    if (!open) return;
+    el.classList.add('open');
+    const box = document.createElement('div');
+    box.className = 'detail';
+    box.onclick = e => e.stopPropagation();
+    box.innerHTML = '<button class="primary start">▶ Play from the start</button><div class="scenes">loading…</div>';
+    el.appendChild(box);
+    box.querySelector('.start').onclick = () => play(s, null, null, { titleCard: true });
+    const { lines } = await fetchSection(s);
+    const starts = sceneStarts(lines);
+    const scenes = box.querySelector('.scenes');
+    scenes.innerHTML = '';
+    for (const sc of s.scenes) {
+      const b = document.createElement('button');
+      b.className = 'scene';
+      b.innerHTML = `<span class="num">${sc.num}</span>${esc(clean(sc.name))}`;
+      const at = starts.get(sc.num);
+      if (at == null) b.disabled = true;
+      else b.onclick = () => play(s, at, null, { titleCard: true });
+      scenes.appendChild(b);
+    }
+    // any line by its scenario id (the status bar shows the current one)
+    const byId = new Map(lines.map(x => [x.scenario_id, x]));
+    const row = document.createElement('div');
+    row.className = 'line-pick';
+    row.innerHTML = `<label>Line <input type="number" min="1" max="${Math.max(...byId.keys())}" placeholder="id"></label>`
+      + '<button disabled>Go</button><div class="preview"></div>';
+    box.appendChild(row);
+    const input = row.querySelector('input'), go = row.querySelector('button'), preview = row.querySelector('.preview');
+    input.oninput = () => {
+      const x = byId.get(+input.value);
+      go.disabled = !x;
+      preview.textContent = x ? (`${x.msg_character ? x.msg_character + '：' : ''}${x.msg_text.replace(/\n/g, ' ')}`.slice(0, 80) || '(no text)') : '';
+    };
+    const goLine = () => { if (byId.has(+input.value)) play(s, +input.value); };
+    go.onclick = goLine;
+    input.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') goLine(); };
+  }
+
+  function buildStoryMenu() {
+    const list = $('#chapters');
+    for (const ch of storyChapters) {
+      const det = document.createElement('details');
+      det.className = 'chapter';
+      det.open = true;
+      det.innerHTML = `<summary>${ch.id === 0 ? 'プロローグ' : esc(ch.name)}</summary>`;
+      for (const s of ch.sections) {
+        const el = document.createElement('div');
+        el.className = 'section story';
+        el.dataset.id = s.id;
+        el.dataset.search = `${s.id} ${s.name} ${s.route} ${ch.name} ${s.scenes.map(x => x.name).join(' ')}`.toLowerCase();
+        const tag = routeTag(s.route);
+        const scenes = s.scenes.map(x => clean(x.name)).filter(x => x && x !== '???');
+        el.innerHTML = `<div class="head"><span class="ep">${esc(ch.id === 0 ? 'プロローグ' : clean(s.name))}</span>`
+          + (tag ? `<span class="tag ${/IF/.test(tag) ? 'if' : 'ver'}">${esc(tag)}</span>` : '') + '</div>'
+          + `<div class="scenes-line">${esc(scenes.join(' · '))}</div>`;
+        el.onclick = () => openDetail(el, s);
+        det.appendChild(el);
+      }
+      list.appendChild(det);
+    }
+  }
+
+  // ---- the end of a section: on to the next one in story order ----
+  const overlay = $('#overlay');
+  function hideOverlay() { overlay.hidden = true; overlay.innerHTML = ''; clearTimeout(overlay.timer); }
+  function showOverlay(html, buttons, autoMs = 0) {
+    hideOverlay();
+    overlay.innerHTML = `<div class="card">${html}<div class="buttons"></div></div>`;
+    const row = overlay.querySelector('.buttons');
+    buttons.forEach(([text, fn, cls], i) => {
+      const b = document.createElement('button');
+      b.textContent = text;
+      b.className = cls || (i === 0 ? 'primary' : '');
+      b.onclick = e => { e.stopPropagation(); hideOverlay(); fn(); };
+      row.appendChild(b);
+    });
+    overlay.hidden = false;
+    if (autoMs) overlay.timer = setTimeout(() => row.querySelector('button.primary')?.click(), autoMs);
+  }
+  // the last choice the player made, to go back to when a path breaks off
+  let lastChoice = null;
+  player.addEventListener('choice', e => { lastChoice = { section: current, id: e.detail.line.scenario_id }; });
+  // The next section: master data's next_section_id (index.json `next`), the prologue leading into chapter 1. Where the path
+  // leaves for one of a route's versions, the 本編 section whose first scene follows the scene the script ended in (scene numbers
+  // run on along the main route and its Ver. sections: 1002 leaves at scene 23 for 1026 ヴィルヘルムVer. (24-27), at 38 for 1027
+  // ミミVer. (39-42), at 50 for 1025 ユリウスVer. (51-53)); IF routes number their scenes afresh, so they never match. Several
+  // candidates and no match: the player picks (1003 -> 本編 or IFルート：クルシュ).
+  function sectionEnd(section, last) {
+    const s = storyById.get(section.id);
+    if (!s) return;
+    let cands = (s.next || []).map(id => storyById.get(id)).filter(Boolean).sort(byStory);
+    if (!cands.length && s.chapter.id === 0) cands = story.filter(x => x.chapter.id > 0).slice(0, 1);
+    const scene = last?._src?.scene;
+    const firstScene = x => Math.min(...x.scenes.map(c => c.num));
+    const follows = cands.filter(x => scene != null && x.route.startsWith('本編') && firstScene(x) === scene + 1);
+    const lastScene = Math.max(...s.scenes.map(c => c.num));
+    const pick = follows.length === 1 ? follows[0] : cands.length === 1 ? cands[0] : null;
+    const again = ['Play this section again', () => play(section, null, null, { titleCard: true }), 'secondary'];
+    const menu = ['Menu', () => document.body.classList.remove('menu-hidden'), 'secondary'];
+    // A FINISH before the section's last scene that no section continues is a gap in the rebuild, not the story's end: no
+    // recording carried this path on (27 such ends in chapters 0-1, mostly where a 全選択肢 replay reloaded a choice). The line
+    // after it in the file belongs to another path, so there is nothing safe to resume from; offer the last choice again.
+    if (scene != null && scene < lastScene && !follows.length) {
+      const back = lastChoice?.section?.id === section.id ? lastChoice : null;
+      showOverlay(`<div class="kicker">${esc(label(s))} · line ${last.scenario_id}</div><h2>The rebuilt script breaks off here</h2>`
+        + '<p>No recording carried this path any further.</p>',
+        [...(back ? [['Back to the last choice', () => play(section, back.id), 'primary']] : []),
+          ...(pick ? [[`Skip to ${label(pick)}`, () => play(pick, null, null, { titleCard: true }), back ? 'secondary' : 'primary']] : []),
+          again, menu]);
+      return;
+    }
+    const title = `<div class="kicker">${esc(label(s))}</div><h2>Section clear</h2>`;
+    if (pick) {
+      showOverlay(`${title}<p>Next: <b>${esc(label(pick))}</b></p>`,
+        [['Continue ▶', () => play(pick, null, null, { titleCard: true })], again, menu], player.auto ? 4000 : 0);
+    } else if (cands.length) {
+      showOverlay(`${title}<p>Where to next?</p>`,
+        [...cands.map(x => [label(x), () => play(x, null, null, { titleCard: true }), 'primary']), again, menu]);
+    } else {
+      showOverlay(`${title}<p>${/IF/.test(s.route) ? 'End of this IF route.' : 'No later section on this route has been rebuilt.'}</p>`,
+        [['Menu', () => document.body.classList.remove('menu-hidden')], again]);
+    }
+  }
+  player.addEventListener('finished', e => { if (!dev) sectionEnd(e.detail.section, e.detail.last); });
+
+  // ---- toolbar (story menu) ----
+  const textNames = ['normal', 'fast', 'instant'];
+  function syncToolbar() {
+    $('#tb-auto').classList.toggle('active', player.auto);
+    $('#tb-speed').classList.toggle('active', player.speed);
+    $('#tb-text').textContent = `Text: ${textNames[player.textOption]}`;
+  }
+  const refresh = player.refreshButtons.bind(player);
+  player.refreshButtons = () => { refresh(); syncToolbar(); };   // the in-game AUTO / SPEED buttons as well
+  const toggleMenu = () => document.body.classList.toggle('menu-hidden');
+  const cycleText = () => { player.textOption = (player.textOption + 1) % 3; syncToolbar(); };
+  const fullscreen = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
+  $('#tb-menu').onclick = toggleMenu;
+  $('#tb-auto').onclick = () => player.setAuto(!player.auto);
+  $('#tb-speed').onclick = () => player.setSpeed(!player.speed);
+  $('#tb-text').onclick = cycleText;
+  $('#tb-full').onclick = fullscreen;
+  syncToolbar();
+
+  // ---- section browser (developer view: every section, with its data source) ----
+  if (!dev) buildStoryMenu();
   const list = $('#chapters');
-  for (const ch of index) {
+  for (const ch of dev ? index : []) {
     const det = document.createElement('details');
     det.className = 'chapter';
     det.open = ch.id <= 1;
@@ -79,6 +296,7 @@ async function main() {
     }
     list.appendChild(det);
   }
+  $('#filter').onkeydown = e => e.stopPropagation();
   $('#filter').oninput = e => {
     const q = e.target.value.toLowerCase();
     document.querySelectorAll('.section').forEach(el => { el.hidden = !!q && !el.dataset.search.includes(q); });
@@ -199,13 +417,29 @@ async function main() {
   }
   // deep link: #s=<section>&l=<line>
   const h = new URLSearchParams(location.hash.slice(1));
-  const linked = h.get('s') && index.flatMap(c => c.sections).find(s => s.id === +h.get('s'));
-  if (linked) play(linked, h.get('l') ? +h.get('l') : null);
+  const linked = h.get('s') && (dev ? index.flatMap(c => c.sections) : story).find(s => s.id === +h.get('s'));
+  const at = h.get('l') ? +h.get('l') : null;
+  if (linked && dev) play(linked, at);
+  // the story menu waits for a click before playing (browsers keep audio off until the page is used)
+  else if (linked) {
+    showOverlay(`<div class="kicker">${esc(label(linked))}</div><h2>Resume</h2><p>${at ? `from line ${at}` : 'from the start'}</p>`,
+      [['▶ Play', () => play(linked, at, null, { titleCard: !at })], ['Menu', () => {}, 'secondary']]);
+  }
 
   window.addEventListener('keydown', e => {
-    if (e.key === ' ' || e.key === 'Enter') player.wake?.('tap');
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (!overlay.hidden) {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); overlay.querySelector('button.primary')?.click(); }
+      return;
+    }
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); player.wake?.('tap'); }
+    if (player.pendingChoice && (e.key === 'ArrowLeft' || e.key === '1')) player.pendingChoice(0);
+    if (player.pendingChoice && (e.key === 'ArrowRight' || e.key === '2')) player.pendingChoice(1);
     if (e.key === 'a') player.setAuto(!player.auto);
     if (e.key === 's') player.setSpeed(!player.speed);
+    if (!dev && e.key === 't') cycleText();
+    if (!dev && e.key === 'f') fullscreen();
+    if (!dev && e.key === 'Escape') toggleMenu();
   });
 }
 
