@@ -91,7 +91,7 @@ async function main() {
     } else if (/(?:^|&)(bgcheck|fidelity)(?:=|&|$)/.test(what || '')) {
       console.log(`background / fidelity check in ${minutes} min: archive/detect/${out}`);
       status = 0;
-    } else if (/(?:^|&)motions=traj(?:&|$)/.test(what || '') && /(?:^|&)(set=|calib=fit|variants=1)/.test(what || '')) {
+    } else if (/(?:^|&)motions=traj(?:&|$)/.test(what || '') && /(?:^|&)(set=|calib=fit|variants=1|sheet=)/.test(what || '')) {
       console.log(`motions (set) in ${minutes} min: archive/detect/${out}${queries.length > 1 ? ' (shards)' : ''}`);
       status = 0;
     } else if (/(?:^|&)motions=traj(?:&|$)/.test(what || '')) {     // D6: its own sanity check

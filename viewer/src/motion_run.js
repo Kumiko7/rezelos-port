@@ -325,7 +325,55 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
 
   const name = params.get('out') || 'motions_d6.json';
   const save = body => fetch(`/__save?name=${name}`, { method: 'POST', body: JSON.stringify(body) });
-  if (params.get('variants') === '1') {
+  if (params.get('sheet')) {
+    // a look at decisions (2026-11-18): for each entry of /data/<sheet> ({video, t, card, bg, picks: [hypothesis, ...]}),
+    // the recording at two moments (game 0.8 and 1.8 s) and each pick rendered there (an act's chain, else the idle loop
+    // at that time). Output {entries: [{...entry, g, imgs: [[recording, pick 1, ...] per moment] as PNG data URLs}]};
+    // analysis/scripts/motion_sheet.py draws the sheet.
+    const list = await (await fetch(`/data/${params.get('sheet')}`)).json();
+    const cv = document.createElement('canvas');
+    cv.width = SW; cv.height = SH;
+    const cx = cv.getContext('2d');
+    const png = px => { cx.putImageData(new ImageData(new Uint8ClampedArray(px), SW, SH), 0, 0); return cv.toDataURL('image/png'); };
+    const entries = [];
+    for (const [n, e] of list.entries()) {
+      status(`sheet ${n + 1}/${list.length}`);
+      const speed = speedOf(e.video);
+      const tl = (await timeline(e.video)).get(e.t.toFixed(2));
+      const ms = moments(e.t, tl?.end, speed).filter((_, k) => k === 2 || k === 5);
+      if (!ms.length) continue;
+      const frame = params.get('framing') !== 'kr' && (speed === 5 || /^cl_/.test(e.video)) ? CLIENT_FRAME : KR_FRAME;
+      if (stage.frame !== frame) stage.setFraming(frame);
+      if (e.bg) await stage.setBackground(e.bg);
+      await stage.reloadCharacter(e.card);
+      stage.place();
+      const a = stage.animator;
+      a.timeScale = 0; a.instant = true; a.seq++; a.talk = null; a.blink.phase = -1; a.blink.wait = 1e9;
+      const idle = await chain(e.card, 'act_normal_w');
+      const segsOf = {};
+      for (const p of e.picks) segsOf[p] = p.startsWith('act_') ? await chain(e.card, p) : idle;
+      const imgs = [];
+      for (const m of ms) {
+        const shot = await rec.stored(e.video, m.r);
+        const row = [png(shot ? rec.crop(shot) : await rec.frame(e.video, m.r))];
+        shot?.img.close();
+        const g = m.g + offsetOf(e.video);
+        for (const p of e.picks) {
+          const segs = segsOf[p];
+          if (!segs) { row.push(null); continue; }
+          const gg = p.startsWith('act_') ? Math.max(0, g) : ((g % segs[0].m.duration) + segs[0].m.duration) % segs[0].m.duration;
+          poseAt(a, segs, gg);
+          a.override = null;
+          stage.current.model.update(1);
+          renders++;
+          row.push(png(grabRender()));
+        }
+        imgs.push(row);
+      }
+      entries.push({ ...e, g: ms.map(m => m.g), imgs });
+    }
+    await save({ entries });
+  } else if (params.get('variants') === '1') {
     // act variants (2026-11-18): per card of the rebuilt sections, every act's chain rendered at the moments' game times
     // (MOTION_G then LATE_G) plus each source's offset, in that source's framing, over the card's most frequent
     // background; per act pair and moment the v0 similarity of the two renders (the matcher's own feature space).

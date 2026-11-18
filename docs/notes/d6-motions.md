@@ -467,3 +467,15 @@ So these lines now take D6's decision too: the sighting leading most, skipping o
 - 5,148 lines take a D6 decision: 3,245 confident, 1,903 low. The 91 `subaru_butler02` lines still have no motions to score.
 - Low picks: no new act 845 (44%), then nayamu 106, unazuku 98, tameiki 85; no act dominates.
 - `diff_fields.py` against `archive/backup/d6low_before/`: only `motion` (1,436 lines) and the motion `_src` keys moved. `check_structure.py`: 2 hard errors, as before. Two apply runs are identical.
+
+## A look at low-confidence lines (2026-11-18)
+
+`run.mjs detect "motions=traj&sheet=motion_sheet_low.json&ss=1&ssres=0.5&smooth=high&out=motion_sheet_low_out.json"` renders each listed line's pick and runner-up next to the recording; `motion_sheet.py` draws the sheet (`archive/detect/motion_sheet_low.png`, 24 random low-confidence lines, 14 straightbet, 10 くりあ).
+
+The motions mostly look plausible at this size. Four of the 24 are the wrong character or outfit, so no motion choice could be right there:
+- 1002:26 (くりあ 07): a bald thug in a headband (大柄なチンピラ) read as wilhelm_weapon02, card score 0.80;
+- 1003:27 (straightbet): a grey-haired thug with a chain collar (痩せぎすなチンピラ) read as subaru_tshirt01, 0.79;
+- 1007:14: a hooded figure (the speaker is フェルト) read as subaru_winter_hunter01;
+- 1029:192: Emilia in her usual dress read as emilia_nemaki03 (nightwear).
+
+The first two passed the card step as confident readings. The thugs are likely characters with no model among the candidates, so the closest model wins.
