@@ -81,6 +81,14 @@ async function main() {
       hideOverlay();
       player.stop();
       player.stage.stopBgm(0.3);
+      // start from a black screen: the previous section's picture, cards and text bubble would otherwise show between the
+      // title card and the first line (its background change waits for the card dissolve). A card swap still running from
+      // the old playback is let finish first, so it cannot put the old card back afterwards.
+      await player.swapping;
+      player.swapping = null;
+      player.heldPanel = null;
+      for (const p of Object.values(player.panels)) p?.show(false);
+      player.stage.clear();
     }
     player.play(section, lines, videos, movies, startId, null, opts).catch(e => console.error(e));
   }

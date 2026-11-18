@@ -41,6 +41,11 @@ reuse path, with it down it takes the start path. The `--` arguments reach Vite 
   points and OCR variants (findings, "Structure fixes"). Play mode does not offer them as choices
   (`player.skipUnlabelled`) and takes branch 0. Three choices have a third, unlabelled successor; only the two labelled
   options can be picked.
+- Each start (a section, a scene, a line, or the next section) begins on a black stage (`Stage.clear()`). Before this,
+  the previous section's background and card stayed up through the title card and for about a second after it, until
+  the first line's card dissolve brought in the new picture. Checked: when 1015 is started after 1003, its first line
+  begins with no background or card on stage. A mid-section start (1003 line 90) shows that section's own restored
+  background.
 - `player.stop()` now releases a pending choice and hides the slider and the 分岐発生 banner. Before this, restarting
   during a choice left the slider on screen and the next tap was swallowed.
 

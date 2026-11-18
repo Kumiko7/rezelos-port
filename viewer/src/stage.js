@@ -398,6 +398,27 @@ export class Stage {
   // from line to line against 0.4-0.5 s without the change).
   deferBackground(name) { this.pendingBg = name; }
 
+  // An empty, black stage: no background, cards, effects or clip (play mode, before a new section or start point, so the
+  // previous one's picture does not show between the title card and the first line). A background still loading is dropped
+  // when it arrives (setBackground checks bgName).
+  clear() {
+    this.pendingBg = null;
+    this.bgName = null;
+    this.fx?.destroy();
+    this.fx = null;
+    this.bgLayer.removeChildren();
+    this.bgLayer.filters = [];
+    this.cardLayer.removeChildren();
+    this.cardLayer.alpha = 1;
+    this.cast = [];
+    this.current = null;
+    this.castKey = '';
+    this.setLighting(null);
+    this.setEffect(null);
+    this.clearFx();
+    this.stopMovie();
+  }
+
   async swapCharacter(id) {
     const key = (Array.isArray(id) ? id : [id]).filter(Boolean).join('\n');
     const bg = this.pendingBg;
