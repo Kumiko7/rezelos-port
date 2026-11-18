@@ -593,6 +593,7 @@ async function main() {
     // the resume point follows the story line by line (its thumbnail is taken when leaving for home)
     player.addEventListener('line', () => { if (shell.screen === 'game') shell.autosave(false); });
     await shell.show('home');
+    shell.warm();
   }
 
   // ---- Ctrl in the story (play mode): a press skips to the next line, holding it skips line after line ----
@@ -606,7 +607,18 @@ async function main() {
   }
 
   const ROW_STEP = 234, PAGE_STEP = 234 * 6;            // the backlog's row (ReuseScroll size) and a page of rows
+  // right click, play mode: back in the shell (the open dropdown or dialog, else the screen before; the picture viewer handles
+  // its own); in the story it only closes the log (backlog.js). The browser's menu never opens over the game.
+  if (!dev) {
+    window.addEventListener('contextmenu', e => {
+      e.preventDefault();
+      if (shell?.active && !backlog.isOpen) shell.back();
+    });
+  }
+
   window.addEventListener('keydown', e => {
+    // F11 and Alt+Enter: full screen (the page's, so the browser's own F11 mode does not stack on it)
+    if (e.key === 'F11' || (e.key === 'Enter' && e.altKey)) { e.preventDefault(); fullscreen(); return; }
     if (!dev && e.key === 'Control') {
       if (!e.repeat && !ctrlTimer && storyHasKeys()) {
         player.skipNow();

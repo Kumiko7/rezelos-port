@@ -98,7 +98,8 @@ Browsers keep audio off until the page is used, so the home music starts on the 
 | ↑ ↓ | Move the chapter focus. Picture viewer: switch 覚醒 / 通常 |
 | ← → | Picture viewer: the previous / next picture |
 | Ctrl | Story: a press goes straight to the next line (typing, transitions and a playing clip end); held for 0.3 s it skips line after line, 70 ms each, until a choice |
-| F | Full screen (also 全画面表示 in the settings) |
+| F, F11, Alt+Enter | Full screen (also 全画面表示 in the settings) |
+| Right click | Shell: back (an open dropdown, else the top dialog or the picture, else the screen before). Story: closes the log only |
 | L, Backspace, the wheel | As before in the story (log, step back) |
 
 ## The home character
@@ -201,6 +202,49 @@ missing; 0 failures on the first full run):
 Checked in the browser preview: each item above. `node viewer/tools/run.mjs compare 1010:83-90` still runs (8 lines;
 its two 404s are the idle motions that have no file, as in earlier logs). `?dev` loads (796 sections). Not checked:
 full screen from the settings check (needs a real click), a phone-sized window.
+
+## Third pass (2026-11-18)
+
+- **Home BGM** in the settings is a dropdown (`Shell.dropdown`): the field shows the track, a press opens the 65 tracks
+  over the dialog with the current one marked; wheel, drag and scrollbar scroll it, a row picks (and plays at home), a
+  press outside or a right click closes it. The list is added beside the field, not inside it: the field's hit area
+  stopped Pixi from hit-testing anything outside it.
+- **The first dialog's stall** (one frame of about 150 ms when the settings first opened; later opens took 1 ms) was not
+  the fetch or upload of its sprites, nor the fonts' pages: warming those alone left it at 146 ms. Drawing the dialog's
+  parts and the three fonts once off screen (`Shell.warm`, after the home screen is up) removed it: longest frame 19 ms.
+- **Home buttons** use the prefab's numbers: 設定 as `menu_btn` (btn_common_sub_02 200, icon 90 at 31.9 up, Matisse 40
+  #eff4f6 44 down, shadow 0.39 10 below) with the gear `ic_setting_01`; ギャラリー in `root_sub_btn`'s first slot
+  (btn_common_sub_01, icon tinted #8e889a, title #4a4953, shadow 0.31), 150 rather than 130 so the title fits inside the
+  base, with a drawn picture icon (the client has none for a gallery).
+- **The picture viewer fills the window** (a page overlay, `#picview` in style.css, registered as a shell dialog): the
+  picture as large as the window allows, a click hides or shows the title, arrows, count and buttons, a right click or Esc
+  closes, ← → and the wheel step, ↑ ↓ switch 覚醒 / 通常, Space toggles the UI.
+- **Right click is back** in the shell: the open dropdown, else the top dialog, else sections → story → home and every
+  other screen → home. In the story it still only closes the log; the browser's menu no longer opens over the game.
+- **F11 and Alt+Enter** toggle the page's full screen.
+- **In-game menu**: セクション選択へ (saves the resume point like 保存してホームへ, then opens the section select of the
+  chapter being played).
+- **The home character's voice.** Read from the client: `Stella.Scenes.Home2.Voice` plays an action for a trigger (Touch,
+  IdleTime after 30 s, OnHome), each action (`HttpRequest.Home.CharaAction`) a motion, a voice cue and its line (`msg`)
+  from the Home server response. That response was never cached, and no master table holds the lines. Local: each card's
+  bank `vo_sim_<BattleCard.sound_name>` with its home cues by name (`home_nrm01`-`03`, `home_ignore_nrm`,
+  `home_morning/noon/night_nrm`, plus seasonal and affection ones). `viewer/tools/extract_home_voices.py` maps the 126
+  home models to the cards using them (124 have a bank, directly or through another look of the character), decodes those
+  cues (952 clips, 58 MB, `voice/home/`), and writes `data/home_voices.json`. The home now plays, with the model mouthing
+  it by level: a touch → a `home_nrm` cue (not the one just played) with a gesture; arriving home → the cue for the time of
+  day (5-11 morning, 11-18 noon, else night; after the first press, for audio); 30 s untouched → `home_ignore_nrm`.
+  The balloon shows a clip's line only when the data has one. None has yet: the only local source is a transcript of the
+  clip (`extract_home_voices.py` without `--no-asr` runs `asr_voices.py`, Whisper on the GPU; a candidate, not the client's
+  text). The invented tap and greeting lines in `characters.js` are no longer shown with a voice; only the two looks without
+  a bank show their quote.
+- **The tap area** is the client's two colliders (`home_ui` fix_root): `tap_collider`, 680 x 570 around the upper body,
+  and `tap_collider_2`, the full width below y 757; the buttons over them take their own taps. (What the client does with
+  collider 2 beyond the character tap was not read from its code.)
+
+Checked in the preview: each item above (dropdown pick saved and playing; right click through dropdown, settings,
+sections, story, gallery and the picture; F11 / Alt+Enter handled; セクション選択へ from 1003 to chapter 1's sections with
+the autosave; a tap played `emilia005__home_nrm03` with the mouth moving; first settings frame 19 ms). Not checked: real
+full screen from F11 (needs a real key press), the idle and greeting cues by ear.
 
 ## Checked (preview on a separate port; the 5180 viewer belonged to another session)
 

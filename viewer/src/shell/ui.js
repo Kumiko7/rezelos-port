@@ -152,13 +152,18 @@ export function commonButton(text, onTap, { kind = 'white', w = 420, h = 92, siz
 }
 
 // the round sub button (btn_common_sub_01 / _02: menu_btn, present_btn): base, icon above, title below
-export function roundButton(text, icon, onTap, { size = 200, base = 'btn_common_sub_02', color = '#eff4f6', font = 40 } = {}) {
+// The prefab's numbers: menu_btn (200: icon 90 at 31.9 up, title 170 wide 44 down, shadow 0.39) and the sub buttons
+// (present_btn, 130: icon 24 up, title 156 wide 32 down, shadow 0.31); the shadow sits 10 below. icon: a sprite name or a
+// display object (drawn icons).
+export function roundButton(text, icon, onTap, { size = 200, base = 'btn_common_sub_02', color = '#eff4f6', font = 40,
+  iconSize = size * 0.45, iconY = -size * 0.16, titleY = size * 0.22, titleW = size * 0.85, shadow = 0.25 } = {}) {
   const v = new PIXI.Container();
-  v.addChild(imgAt(base, 0, -10, size, size, { tint: 0x000000, alpha: 0.25 }));      // img_shadow
+  v.addChild(imgAt(base, 0, 10, size, size, { tint: 0x000000, alpha: shadow }));      // img_shadow
   const face = new PIXI.Container();
   face.addChild(imgAt(base, 0, 0, size, size));
-  if (icon) face.addChild(imgAt(icon, 0, -size * 0.16, size * 0.45, size * 0.45));
-  labelAt(face, text, 0, size * 0.22, { size: font, w: size * 0.85, h: font * 1.2, color });
+  if (typeof icon === 'string') face.addChild(imgAt(icon, 0, iconY, iconSize, iconSize));
+  else if (icon) { icon.position.set(0, iconY); face.addChild(icon); }
+  labelAt(face, text, 0, titleY, { size: font, w: titleW, h: font * 1.2, color });
   v.addChild(face);
   button(v, onTap, { hit: new PIXI.Circle(0, 0, size / 2), press: face });
   return v;

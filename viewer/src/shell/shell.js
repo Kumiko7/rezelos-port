@@ -53,6 +53,15 @@ function cover(url, { dim = 0 } = {}) {
   return c;
 }
 
+// the gallery's icon (the client has none for it): a framed picture, a sun and two hills, in one tint
+function pictureIcon(tint) {
+  const g = new PIXI.Graphics();
+  g.lineStyle(6, tint, 1).drawRoundedRect(-30, -24, 60, 48, 7);
+  g.lineStyle(0).beginFill(tint).drawCircle(13, -8, 6).endFill();
+  g.beginFill(tint).drawPolygon([-24, 18, -8, -2, 4, 10, 12, 3, 24, 18]).endFill();
+  return g;
+}
+
 const pad2 = n => String(n).padStart(2, '0');
 const stamp = ms => { const d = new Date(ms); return `${d.getFullYear()}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
 const clean = s => String(s || '').replace(/\[♪\]/g, '').trim();
@@ -73,7 +82,8 @@ export class Shell {
   async init() {
     await Promise.all([initUI(), this.stage.ready]);
     const json = u => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
-    [this.bgmList, this.homeBgs] = await Promise.all([json('/data/bgm_list.json'), json('/data/home_bgs.json')]);
+    [this.bgmList, this.homeBgs, this.homeVoices] = await Promise.all([json('/data/bgm_list.json'), json('/data/home_bgs.json'),
+      json('/data/home_voices.json')]);
     this.bgmList ||= [settings.homeBgm];
     // the home backgrounds (extract_gallery.py): home_bg000's flat picture first, the client's default
     this.homeBgs ||= [{ id: 'home_bg000', bg: 'adv_bg169a_memory' }];
@@ -84,6 +94,7 @@ export class Shell {
     // browsers keep audio off until the page is used: the home music starts with the first press
     const unlock = () => {
       this.unlocked = true;
+      if (this.pendingGreet) { const g = this.pendingGreet; this.pendingGreet = null; setTimeout(g, 50); }
       if (this.screen && this.screen !== 'game') this.homeMusic();
       window.removeEventListener('pointerdown', unlock, true);
       window.removeEventListener('keydown', unlock, true);
@@ -100,6 +111,29 @@ export class Shell {
 
   // the shell (a screen or a dialog) has the input; the story does not
   get active() { return this.screen !== 'game' || this.dialogs.length > 0; }
+
+  // The dialogs' sprites, loaded and put on the GPU while the home screen idles: the first settings dialog stalled one frame
+  // (about 150 ms) fetching and uploading them
+  async warm() {
+    const names = ['img_base_dialog_01', 'img_dialog_deco_02', 'img_dialog_deco_03', 'img_line_01', 'img_slider_01', 'btn_slider_01',
+      'btn_slider_02', 'ic_check_on', 'ic_check_off', 'btn_common_m_01', 'btn_common_m_02', 'btn_common_m_03', 'img_scroll_01',
+      'img_scroll_02', 'menu_home_chara_base', 'img_base_common_01', 'img_section_frame', 'img_base_title_01', 'btn_back_home'];
+    const texs = await Promise.all(names.map(n => PIXI.Texture.fromURL(`/ui/${n}.png`).catch(() => null)));
+    const prepare = this.app.renderer.plugins.prepare;
+    for (const tx of texs) if (tx) prepare.add(tx.baseTexture);
+    // the fonts' 4096 x 4096 pages: one the home screen does not use (Rodin B) otherwise goes up on its first dialog
+    for (const font of Object.values(PIXI.BitmapFont.available)) for (const pt of Object.values(font.pageTextures)) prepare.add(pt.baseTexture);
+    await new Promise(r => prepare.upload(r));
+    // and one draw of the parts (sliced images, the three fonts) off screen: the first one also built their GPU programs
+    const c = new PIXI.Container();
+    names.forEach((n, i) => { const g = img(n, 60, 60); g.position.set((i % 8) * 64, Math.floor(i / 8) * 64); c.addChild(g); });
+    for (const font of ['M', 'DB', 'B']) c.addChild(label('設定', { font, size: 30, w: 100 }).view);
+    const rt = PIXI.RenderTexture.create({ width: 64, height: 64 });
+    c.scale.set(0.1);
+    this.app.renderer.render(c, { renderTexture: rt });
+    c.destroy({ children: true });
+    rt.destroy(true);
+  }
 
   // ---- audio settings: volume gains on every element the stage hands out (the stage keeps its own levels and fades) ----
   applyAudioSettings() {
@@ -170,7 +204,9 @@ export class Shell {
   }
 
   // back to the home screen from the story (保存してホームへ: the resume point is kept)
-  async goHome({ autosave = true } = {}) {
+  async goHome({ autosave = true, to = 'home' } = {}) {
+    // セクション選択へ: the section select of the chapter being played
+    const ch = to === 'sections' ? this.story.find(x => x.id === this.player.section?.id)?.chapter : null;
     if (this.screen === 'game' && autosave) this.autosave(true);
     this.closeDialogs();
     this.player.stop();
@@ -180,7 +216,7 @@ export class Shell {
     this.stage.clear();
     this.player.setSpeed(false);                 // x5 scales the shared ticker: the home character would run at x5
     this.player.gui.view.visible = false;
-    await this.show('home');
+    await (ch ? this.show('sections', ch) : this.show('home'));
   }
 
   async startStory(section, startId = null, opts = {}) {
@@ -281,33 +317,53 @@ export class Shell {
     balloon.visible = false;
     f.addChild(balloon);
 
-    // tap_collider: a tap makes it react
+    // The client's colliders (home_ui fix_root, in the 1080 x 1920 frame): tap_collider, 680 x 570 around the upper body
+    // (x 200-880, y 250-820), and tap_collider_2, the whole width below y 757; the buttons over them take their own taps.
     const tap = new PIXI.Container();
-    tap.hitArea = new PIXI.Rectangle(FW / 2 - 260, 420, 520, 700);
+    const upper = new PIXI.Rectangle(200, 250, 680, 570), lower = new PIXI.Rectangle(0, 757, FW, FH - 757);
+    tap.hitArea = { contains: (x, y) => upper.contains(x, y) || lower.contains(x, y) };
     tap.interactive = true;
     tap.cursor = 'pointer';
-    tap.on('pointertap', e => {
-      e.stopPropagation();
-      click();
-      if (m?.animator) {
+    // Stella.Scenes.Home2.Voice: a touch plays one of the card's home_nrm cues, not the one just played, with a gesture
+    const voices = this.homeVoices?.models?.[chara.id];
+    const react = (kind, motion = true) => {
+      if (m?.animator && motion) {
         const motions = chara.tapMotions?.length ? chara.tapMotions : ['act_egao', 'act_hohoemu', 'act_bikkuri'];
-        let motion;
-        do {
-          motion = motions[Math.floor(Math.random() * motions.length)];
-        } while (motions.length > 1 && motion === screen.lastMotion);
-        screen.lastMotion = motion;
-        m.animator.play('AC_' + chara.id + '_' + motion);
+        let mo;
+        do mo = motions[Math.floor(Math.random() * motions.length)]; while (motions.length > 1 && mo === screen.lastMotion);
+        screen.lastMotion = mo;
+        m.animator.play('AC_' + chara.id + '_' + mo);
       }
-      const lines = chara.tapLines?.length ? chara.tapLines : ['ふふっ、呼んでくれたの？'];
-      let line;
-      do {
-        line = lines[Math.floor(Math.random() * lines.length)];
-      } while (lines.length > 1 && line === screen.lastLine);
-      screen.lastLine = line;
-      this.say(balloon, line);
-      m?.animator?.startTalk(talkTime(line.length));
+      const list = voices?.[kind];
+      if (list?.length) {
+        let x;
+        do x = list[Math.floor(Math.random() * list.length)]; while (list.length > 1 && x === screen.lastVoice);
+        screen.lastVoice = x;
+        this.homeVoice(m, x, balloon);
+        return;
+      }
+      if (voices) return;                       // a card with no such cue: silent, as in the client
+      // no voice bank for this look (2 of 126): the look's quote, mouthed
+      const line = chara.quote;
+      if (line) { this.say(balloon, line); m?.animator?.startTalk(talkTime(line.length)); }
+    };
+    tap.on('pointertap', e => {
+      if (e.data.button === 2) return;
+      e.stopPropagation();
+      idleAt = performance.now();
+      react('touch');
     });
     f.addChild(tap);
+    // IdleTime: left alone for 30 s (Control.IDLE_INTERVAL), the card's home_ignore cue, then again 30 s later
+    let idleAt = performance.now();
+    const onInput = () => { idleAt = performance.now(); };
+    window.addEventListener('pointerdown', onInput, true);
+    window.addEventListener('keydown', onInput, true);
+    const idleTick = () => {
+      if (this.screen !== 'home' || this.dialogs.length || !this.unlocked) { idleAt = performance.now(); return; }
+      if (performance.now() - idleAt > 30000) { idleAt = performance.now(); react('idle', false); }
+    };
+    PIXI.Ticker.shared.add(idleTick);
 
     // its eyes follow the pointer
     const look = e => {
@@ -330,17 +386,26 @@ export class Shell {
     this.app.stage.on('pointermove', look);
     screen.leave = () => {
       this.app.stage.off('pointermove', look);
+      window.removeEventListener('pointerdown', onInput, true);
+      window.removeEventListener('keydown', onInput, true);
+      PIXI.Ticker.shared.remove(idleTick);
       clearTimeout(balloon.timer);
+      this.stopHomeVoice();
       if (m?.animator) m.animator.override = null;
     };
 
-    // MENU-style round button, top right (root_menu_btn: 1080 - 123, 309): the options
-    const opt = roundButton(t('adv_menu_setting'), 'ic_menu', () => this.openSettings(), { size: 200 });
+    // root_menu_btn (menu_btn: btn_common_sub_02 200, shadow 0.39 10 below, icon 90 31.9 up, title Matisse 40 #eff4f6
+    // 44 down): the settings, with the gear (ic_setting_01) in the icon slot
+    const opt = roundButton(t('adv_menu_setting'), 'ic_setting_01', () => this.openSettings(),
+      { size: 200, iconSize: 90, iconY: -31.9, titleY: 44, titleW: 170, font: 40, shadow: 0.39 });
     opt.position.set(FW - 123, 309);
     f.addChild(opt);
-    // under it, a sub button: the gallery (character cards and 記憶結晶; full screen is in the settings)
-    const gal = roundButton(t('gallery_title_label'), 'ic_memory_card', () => this.show('gallery'), { size: 150, base: 'btn_common_sub_01', color: '#4a4953', font: 26 });
-    gal.position.set(FW - 123, 530);
+    // root_sub_btn's first slot (present_btn: btn_common_sub_01 130 at 960, 499; icon tinted #8e889a 24 up, title Matisse
+    // 32 #4a4953 32 down): the gallery, with a drawn picture icon
+    // (150 rather than 130, so that ギャラリー fits inside the base: the client's sub titles have a light underlay instead)
+    const gal = roundButton(t('gallery_title_label'), pictureIcon(0x8e889a), () => this.show('gallery'),
+      { size: 150, base: 'btn_common_sub_01', color: '#4a4953', font: 24, iconY: -20, titleY: 34, titleW: 118, shadow: 0.31 });
+    gal.position.set(FW - 123, 499 + 30);
     f.addChild(gal);
 
     // root_main_btn (836 x 392, centred 936 up from the bottom): story left, load right, home character below
@@ -366,16 +431,54 @@ export class Shell {
       await tween(330, k => f.setClipScale(0.97 + 0.03 * k));
       const y0 = main.y;
       await tween(220, k => { main.alpha = k; banner.alpha = k; main.y = y0 + 20 * (1 - k); });
+      // OnHome: arriving home (first time, or with another character), the card's cue for the time of day
       if (!this.greeted || this.lastChara !== settings.homeChara) {
         this.greeted = true;
         this.lastChara = settings.homeChara;
-        const line = chara.greetLines?.[Math.floor(Math.random() * chara.greetLines.length)] || chara.quote;
-        this.say(balloon, line);
-        m?.animator?.startTalk(talkTime(line.length));
+        const h = new Date().getHours();
+        if (this.unlocked) react(h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 18 ? 'noon' : 'night', false);
+        else this.pendingGreet = () => react(h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 18 ? 'noon' : 'night', false);
       }
     };
     this.homeView = screen;
     return screen;
+  }
+
+  // A home voice clip (extract_home_voices.py: voice/home/<bank>__<cue>.ogg) with the card mouthing it by its level, as the
+  // story's voices are (Stage.playVoice); its line in the balloon when the data has one (a transcript; the client's text
+  // came with the server's home data, which was not kept)
+  homeVoice(m, x, balloon) {
+    this.stopHomeVoice();
+    const a = this.stage.takeAudio(`/voice/home/${x.v}.ogg`);
+    this.homeAudio = a;
+    let level = null;
+    try {
+      const ctx = this.stage.audioCtx ||= new AudioContext();
+      const src = ctx.createMediaElementSource(a);
+      const an = ctx.createAnalyser();
+      an.fftSize = 512;
+      src.connect(an); an.connect(ctx.destination);
+      const buf = new Float32Array(an.fftSize);
+      level = () => {
+        if (this.homeAudio !== a || a.paused) return 0;
+        an.getFloatTimeDomainData(buf);
+        let r = 0;
+        for (const v of buf) r += v * v;
+        return Math.sqrt(r / buf.length);
+      };
+    } catch { /* no Web Audio: no lip sync */ }
+    const done = () => { if (this.homeAudio === a) { this.homeAudio = null; if (m?.animator?.voiceLevel === level) m.animator.stopTalk(); } };
+    a.onended = done;
+    a.onerror = done;
+    a.play().then(() => { if (level && m?.animator) m.animator.startTalk(null, level); }).catch(done);
+    if (x.t) this.say(balloon, x.t);
+    else if (balloon.visible) { clearTimeout(balloon.timer); balloon.visible = false; }
+  }
+
+  stopHomeVoice() {
+    const a = this.homeAudio;
+    this.homeAudio = null;
+    if (a) { a.pause(); a.onended?.(); }
   }
 
   // home_main_btn: diamond base with a banner (adv_btn) or a plain base (the upgrade page's buttons), title and deco text
@@ -1027,75 +1130,56 @@ export class Shell {
     return v;
   }
 
-  // one picture over everything: a tap outside or Esc closes; ◀ ▶ (and the arrow keys) step through the group; 覚醒 / 通常
-  // (and up / down) switch a card's two pictures (cardlarge a / b)
+  // One picture over the whole window (not just the game frame): a click hides or shows the UI around it, a right click,
+  // Esc or 閉じる closes; ◀ ▶ (and ← →, the wheel) step through the group; 覚醒 / 通常 (and ↑ ↓) switch a card's two
+  // pictures (cardlarge a / b). Drawn in the page (picview in style.css), registered as a dialog so keys and the story's
+  // input stay with the shell.
   openPicture(items, index) {
     const d = { view: new PIXI.Container() };
-    d.view.zIndex = 100 + this.dialogs.length;
-    const black = fill(W, H, 0x000000, 0.92);
-    black.interactive = true;
-    d.view.addChild(black);
-    const holder = new PIXI.Container();
-    d.view.addChild(holder);
-    const f = frame();
-    d.view.addChild(f);
-    const title = labelAt(f, '', FW / 2, 70, { size: 38, color: '#ffffff', w: 1300, font: 'DB' });
-    let k = index, variant = 0, tex = null, req = 0;
-    const awake = commonButton('覚醒', () => { variant = 1 - variant; load(); }, { kind: 'purple', w: 260, h: 84, size: 40 });
-    const load = async () => {
+    const el = document.createElement('div');
+    el.id = 'picview';
+    el.innerHTML = '<img alt=""><div class="pv-ui"><div class="pv-title"></div><button class="pv-prev" title="←">◀</button>'
+      + '<button class="pv-next" title="→">▶</button><div class="pv-bar"><button class="pv-awake"></button>'
+      + `<button class="pv-close">${t('gallery_bg_select_close')}</button></div><div class="pv-count"></div></div>`;
+    document.body.appendChild(el);
+    const $ = q => el.querySelector(q);
+    const imgEl = $('img');
+    let k = index, variant = 0;
+    const load = () => {
       const it = items[k];
       const v = it.variants[Math.min(variant, it.variants.length - 1)];
       const stars = '★'.repeat(it.rarity || 0);
-      title.set(it.kind === 'memory' ? `${t('gallery_tab_support')}　${stars}` : `${it.name}　${stars}`);
-      awake.visible = it.variants.length > 1;
-      awake.label.set(variant ? '通常' : '覚醒');
-      const n = ++req;
-      const url = it.kind === 'memory' ? `/gallery/memory/${it.id}.jpg` : `/gallery/card/${it.id}${v}.jpg`;
-      const next = await PIXI.Texture.fromURL(url).catch(() => null);
-      if (n !== req || !this.dialogs.includes(d)) { if (next && next !== tex) next.destroy(true); return; }
-      holder.removeChildren();
-      if (tex && tex !== next) tex.destroy(true);
-      tex = next;
-      if (!tex) return;
-      const sp = new PIXI.Sprite(tex);
-      const sc = Math.min((W - 40) / tex.width, (H - 150) / tex.height);
-      sp.scale.set(sc);
-      sp.position.set((W - tex.width * sc) / 2, 60 + (H - 150 - tex.height * sc) / 2);
-      holder.addChild(sp);
-      sp.alpha = 0;
-      tween(160, a => { if (!sp.destroyed) sp.alpha = a; });
+      $('.pv-title').textContent = `${it.kind === 'memory' ? t('gallery_tab_support') : it.name}　${stars}`;
+      $('.pv-count').textContent = `${k + 1} / ${items.length}`;
+      $('.pv-awake').hidden = it.variants.length < 2;
+      $('.pv-awake').textContent = variant ? '通常' : '覚醒';
+      imgEl.classList.remove('in');
+      imgEl.onload = () => imgEl.classList.add('in');
+      imgEl.src = it.kind === 'memory' ? `/gallery/memory/${it.id}.jpg` : `/gallery/card/${it.id}${v}.jpg`;
     };
-    const step = dir => { k = (k + dir + items.length) % items.length; variant = 0; load(); };
-    if (items.length > 1) {
-      for (const dir of [-1, 1]) {
-        const b = new PIXI.Container();
-        const face = new PIXI.Container();
-        face.addChild(imgAt('btn_slider_02', 0, 0, 110, 110), imgAt('btn_slider_01', 0, -8, 110, 110));
-        labelAt(face, dir < 0 ? '◀' : '▶', 0, -8, { size: 40, color: '#51505a', w: 70 });
-        b.addChild(face);
-        b.position.set(dir < 0 ? VIS_X0 + 90 : VIS_X0 + VIS_W - 90, FH / 2);
-        button(b, () => step(dir), { hit: new PIXI.Circle(0, 0, 70), press: face });
-        f.addChild(b);
-      }
-    }
-    awake.position.set(FW / 2 - 200, FH - 110);
-    f.addChild(awake);
-    const close = commonButton(t('gallery_bg_select_close'), () => this.closeDialog(d), { w: 300, h: 84, size: 40 });
-    close.position.set(FW / 2 + 200, FH - 110);
-    f.addChild(close);
-    black.on('pointertap', e => { e.stopPropagation(); this.closeDialog(d); });
+    const step = dir => { k = (k + dir + items.length) % items.length; variant = 0; click(); load(); };
+    const flip = () => { if (items[k].variants.length > 1) { variant = 1 - variant; click(); load(); } };
+    const stop = f => e => { e.stopPropagation(); f(); };
+    $('.pv-prev').onclick = stop(() => step(-1));
+    $('.pv-next').onclick = stop(() => step(1));
+    $('.pv-awake').onclick = stop(flip);
+    $('.pv-close').onclick = stop(() => this.closeDialog(d));
+    $('.pv-prev').hidden = $('.pv-next').hidden = items.length < 2;
+    el.onclick = () => el.classList.toggle('bare');            // only the picture
+    el.oncontextmenu = e => { e.preventDefault(); e.stopPropagation(); this.closeDialog(d); };
+    el.onwheel = e => { e.preventDefault(); if (Math.abs(e.deltaY) > 2) step(Math.sign(e.deltaY)); };
     d.keys = e => {
       if (e.key === 'ArrowLeft') step(-1);
       else if (e.key === 'ArrowRight') step(1);
-      else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && awake.visible) { variant = 1 - variant; load(); }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') flip();
+      else if (e.key === ' ' || e.key === 'Enter') el.classList.toggle('bare');
       else return false;
       return true;
     };
-    d.onClose = () => { req++; tex?.destroy(true); tex = null; };
+    d.onClose = () => { el.classList.add('out'); setTimeout(() => el.remove(), 180); };
     this.layer.addChild(d.view);
     this.dialogs.push(d);
-    d.view.alpha = 0;
-    tween(180, a => { d.view.alpha = a; });
+    requestAnimationFrame(() => el.classList.add('shown'));
     load();
   }
 
@@ -1213,35 +1297,70 @@ export class Shell {
     y += 10;
     // home music
     section('ホームBGM');
-    const pick = new PIXI.Container();
+    const pick = this.dropdown(d, this.bgmList, settings.homeBgm,
+      n => n.replace(/^bgm_/, '') + (n === 'bgm_sim_home' ? '（標準）' : ''),
+      n => {
+        settings.homeBgm = n;
+        saveSettings();
+        if (this.screen !== 'game') { this.stage.stopBgm(0.2); this.homeMusic(); }
+      }, { w: 660 });
     pick.y = y + 50;
-    const nameL = labelAt(pick, '', 0, 0, { size: 34, color: '#51505a', w: 560, font: 'DB' });
-    const show = () => nameL.set(settings.homeBgm.replace(/^bgm_/, '') + (settings.homeBgm === 'bgm_sim_home' ? '（標準）' : ''));
-    const step = dir => {
-      const i = this.bgmList.indexOf(settings.homeBgm);
-      settings.homeBgm = this.bgmList[(i + dir + this.bgmList.length) % this.bgmList.length];
-      saveSettings(); show();
-      if (this.screen !== 'game') { this.stage.stopBgm(0.2); this.homeMusic(); }
-    };
-    for (const dir of [-1, 1]) {
-      const b = new PIXI.Container();
-      const face = new PIXI.Container();
-      const arrow = imgAt('img_choose_base_arrow', 0, 0, 40, 60);
-      if (dir < 0) arrow.scale.x *= -1, arrow.x += 40;
-      face.addChild(imgAt('btn_slider_02', 0, 0, 90, 90), imgAt('btn_slider_01', 0, -8, 90, 90));
-      labelAt(face, dir < 0 ? '◀' : '▶', 0, -8, { size: 34, color: '#51505a', w: 60 });
-      b.addChild(face);
-      b.x = dir * 340;
-      button(b, () => step(dir), { hit: new PIXI.Circle(0, 0, 60), press: face });
-      pick.addChild(b);
-    }
-    show();
     d.body.addChild(pick);
     y += 120;
     const close = commonButton('閉じる', () => this.closeDialog(d), { w: 546 });
     close.position.set(0, y + 70);
     d.body.addChild(close);
     d.onClose = () => document.removeEventListener('fullscreenchange', syncFull);
+  }
+
+  // A dropdown in a dialog: the value in a field with ▼; a press opens the list over the dialog (above the field), where the
+  // wheel, a drag or the scrollbar scrolls, a row picks, and a press outside closes it
+  dropdown(d, items, value, name, onPick, { w = 640, rowH = 74, rows = 8 } = {}) {
+    const v = new PIXI.Container();
+    const face = new PIXI.Container();
+    face.addChild(imgAt('btn_common_m_02', 0, 0, w, 86));
+    const cur = labelAt(face, name(value), -30, -4, { size: 34, color: '#51505a', w: w - 120, font: 'DB' });
+    labelAt(face, '▼', w / 2 - 45, -4, { size: 28, color: '#8a84a0', w: 40 });
+    v.addChild(face);
+    const open = () => {
+      const pop = new PIXI.Container();
+      const catcher = fill(FW * 3, FH * 3, 0x000000, 0.001);
+      catcher.position.set(-FW * 1.5, -FH * 1.5);
+      catcher.interactive = true;
+      pop.addChild(catcher);
+      const h = rowH * rows + 24;
+      const panel = new PIXI.Container();
+      panel.y = -h - 50;
+      panel.addChild(imgAt('img_base_dialog_01', 0, h / 2, w + 30, h));
+      panel.addChild(imgAt('img_dialog_deco_02', 0, h / 2, w + 50, h + 20));
+      pop.addChild(panel);
+      const list = new ScrollList({
+        x: -w / 2, y: 12, w: w - 40, h: rowH * rows, rowH, count: items.length,
+        build: i => {
+          const row = new PIXI.Container();
+          const on = items[i] === value;
+          const rf = new PIXI.Container();
+          if (on) rf.addChild(imgAt('btn_common_m_01', (w - 40) / 2, rowH / 2, w - 50, rowH - 8));
+          labelAt(rf, name(items[i]), (w - 40) / 2, rowH / 2 - 2, { size: 30, color: on ? '#ffffff' : '#51505a', w: w - 90, font: 'DB' });
+          row.addChild(rf);
+          button(row, () => { value = items[i]; cur.set(name(value)); close(); onPick(value); },
+            { hit: new PIXI.Rectangle(0, 0, w - 40, rowH), press: rf });
+          return row;
+        },
+      });
+      panel.addChild(list.view);
+      list.scrollTo(Math.max(0, items.indexOf(value) * rowH - rowH * (rows / 2 - 0.5)));
+      const prevList = d.list;
+      d.list = list;
+      const close = () => { if (pop.destroyed) return; d.list = prevList; list.destroy(); pop.destroy({ children: true }); d.closePopup = null; };
+      d.closePopup = close;
+      catcher.on('pointerdown', e => { e.stopPropagation(); close(); });
+      // beside the field, not inside it: the field's hit area would keep taps from reaching the list
+      pop.position.set(v.x, v.y);
+      v.parent.addChild(pop);
+    };
+    button(v, open, { hit: new PIXI.Rectangle(-w / 2, -43, w, 86), press: face });
+    return v;
   }
 
   // OptionSlider with 3 stops (menu_option_3slide_cell): titles above, the track with its stops, the round handle
@@ -1337,13 +1456,15 @@ export class Shell {
       ['ロード', () => this.openSaves('load')],
       [t('adv_menu_setting'), () => this.openSettings()],
       ['ログ', () => this.player.openLog?.()],
+      ['セクション選択へ', () => this.goHome({ to: 'sections' })],
       [t('adv_menu_resume'), () => this.goHome()],
     ];
+    const leaves = new Set([3, 4, 5]);                       // these close the menu first
     const d = this.dialog(t('adv_menu_title'), { height: 190 + entries.length * 125 + 170 });
     entries.forEach(([txt, fn], i) => {
       const b = commonButton(txt, () => {
-        if (i === 4 || i === 3) { this.closeDialog(d); fn(); } else fn();
-      }, { kind: i === 4 ? 'purple' : 'white', w: 614 });
+        if (leaves.has(i)) { this.closeDialog(d); fn(); } else fn();
+      }, { kind: i >= 4 ? 'purple' : 'white', w: 614 });
       b.position.set(0, 60 + i * 125);
       d.body.addChild(b);
     });
@@ -1474,12 +1595,22 @@ export class Shell {
     this.startStory(sec, s.line, { points: s.points, resume: true, loaded: true });
   }
 
+  // back (a right click, Esc, Backspace) while the shell has the input: an open dropdown, else the top dialog, else the
+  // screen before (sections -> story -> home; the other screens -> home)
+  back() {
+    const d = this.dialogs.at(-1);
+    if (d?.closePopup) { d.closePopup(); return; }
+    if (d) { this.closeDialog(d); return; }
+    if (this.screen === 'sections') this.show('story');
+    else if (this.screen && this.screen !== 'home' && this.screen !== 'game') { click('cancel'); this.show('home'); }
+  }
+
   // keys while the shell has the input; returns true when handled
   key(e) {
     if (this.dialogs.length) {
       const d = this.dialogs.at(-1);
       if (d.keys?.(e)) return true;
-      if (e.key === 'Escape' || e.key === 'Backspace') { this.closeDialog(d); return true; }
+      if (e.key === 'Escape' || e.key === 'Backspace') { this.back(); return true; }
       if ((e.key === 'Enter' || e.key === ' ') && d.primary) { d.primary(); return true; }
       return true;
     }
@@ -1488,11 +1619,7 @@ export class Shell {
       return false;
     }
     if (this.current?.keys?.(e)) return true;
-    if (e.key === 'Escape' || e.key === 'Backspace') {
-      if (this.screen === 'sections') this.show('story');
-      else if (this.screen !== 'home') this.show('home');
-      return true;
-    }
+    if (e.key === 'Escape' || e.key === 'Backspace') { this.back(); return true; }
     if (e.key === 'f') { this.toggleFullscreen(); return true; }
     return true;
   }
