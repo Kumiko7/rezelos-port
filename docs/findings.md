@@ -263,6 +263,77 @@ to the voice.
 The rest is spread thin and mostly data: music track runs that do not match, missing fight effects,
 and doubled or contradicted effects. There is no ducking: music stays at 0 dB signed error under voices.
 
+### Voice-pack skeleton, unplaced clips, music mismatches (D7 gaps, 2026-11-18, `docs/notes/d7-audio-gaps.md`; not applied)
+
+**Script order.** Choice branches sit at the end of the annotated files, so file order is not the order
+the voice sequence runs in (44 of 978 consecutive placed clips inverted). `voice_skeleton.script_order`
+walks the transition graph, each option's lines before the line where options rejoin: 9 of 995 inverted.
+
+**Clip names.** 1,189 clips in 29 packs, 61 groups. 39 names are irregular (`ott_0202`-`0224`,
+`ram_04081`-`04089`, `_1`/`_2` suffixes); the D7 parser skipped the four `_1`/`_2` clips, so 118 are
+unplaced, not 114. 52 of 59 regular groups number contiguously from 1; 15 places have no file.
+
+**Voiced scenes are not fully voiced, but voiced stretches nearly are.**
+
+- Between a group's first and last placed clip, 1,043 of 1,334 lines by its speakers (78%) carry a clip.
+- Of 897 consecutive placed pairs (places n, n+1), 878 have no unvoiced speaker line between them. The
+  other 19 enclose whole unvoiced stretches (1012: 60 lines between `ott_020102` and `020103`).
+- 216 unvoiced lines sit between consecutive places, so the script has no clip for them. Half of those
+  with a straightbet sighting (103 of 207) play a voice cue there (correlation >= 0.7), and a cue plays
+  only on a line without a story voice.
+- Outside the voiced stretches, 4,607 spoken lines have no story voice at all.
+
+**Unvoiced lines do not always carry a grunt.**
+
+- Only 70 unvoiced lines sit in a numbering gap where a grunt could go, against 118 unplaced clips. Grunts
+  are lines of the script, not a default.
+- What unvoiced lines can carry is a voice cue: heard on 40% (>= 0.8) / 53% (>= 0.7) of 4,885 unvoiced
+  spoken lines in straightbet.
+- Per speaker the rate runs from 27% to 57%, per section from 18% to 61%. Nowhere is it near 100%, so many
+  unvoiced lines play no voice at all.
+
+**Placing clips at the line start, against the cue.**
+
+- An unplaced clip is correlated with the residual only at the starts of its candidate lines (-0.4..+1.2 s).
+  Candidates are the lines its placed sequence neighbours bound.
+- The speaker's cues compete on the same window, because one voice field means a grunt and its cue can't
+  both play.
+- A hearing needs z >= 4 and the clip beating the best cue by 0.05 (with more than 10 candidates: z >= 5
+  and 0.10).
+- Blind validation on 47 fingerprint-placed clips: own line found 91% / 92% (two halves). No decoy line
+  passed: 0 of 1,868, plus 0 of 1,162 for short unplaced clips on lines outside their stretch.
+- Result (`archive/detect/voice_gaps.json`): 27 placed (10 high, 17 medium), 7 where a cue explains the
+  sound as well, 38 too short to hear (28 with a single sequence candidate), 46 whose line is missing
+  from the build (D9).
+- 17 of D7's 22 residual-placed grunts pass the same test. For 5 a cue matches about as well
+  (`ram_001ram_020701`: the cue wins).
+
+**Music.** On the くりあ spans that fail (252), `music_gaps.py` correlates the recording with the data's
+music and with every track at every position:
+
+- 13 spans: another track plays. All 13 trace to `apply_bgm` taking a straightbet change on a line where an
+  original recording shows the track continuing. The rule records only changes, so an original's "no change
+  here" can't veto it (1002/219 and 320: fuon01 where comical02 continues; 1019/25 and 84; 1014/57 and 66).
+- A new section restarts its track from 0 even when the same track is playing: 05 1002/1 at 593.8 s and 06
+  1029/1 at 454.2 s, both "fresh" in the fingerprints. The mixer, and maybe the viewer, keep it running.
+  The client's `Sound.Player.PlayBGM` is still unread (S1 item 7).
+- fuon01 is the one track the mixer never fits: model correlation 0.03 against 0.47-0.96 for every other
+  track, and 30% of its 104 spans pass. Its position is right where the fingerprints hear it (05: restart at
+  593.5 s, consistent to 85 s). After the first ~15 s the recording correlates only 0.2-0.5 with it, under
+  crowd loops and cues.
+- 47 spans: the data's track at another position, mostly single spans with weak fits.
+- 56 spans: no track heard while the data plays one; 45 of them are fuon01.
+- 129 spans: not music (effects, cues, interface sounds; D7 clusters).
+
+**Expected effect** (`estimate_audio_gaps.py`, scratch mixes; every span of the recordings touched, all eight
+くりあ recordings):
+
+- くりあ goes from 1,316 to 1,349 of 1,568 (83.9% to 86.0%): dropping the contradicted changes +16, four
+  `stopbgm` candidates where neither witness hears a track +17 net, the section-restart rule 0.
+- The 27 voices add +5 straightbet spans and nothing in くりあ (voices off). Following the originals costs
+  straightbet 6.
+- The 95% bar stays out of reach; the rest of the failures are mostly effects, cues and interface sounds.
+
 ### Option effects
 
 - **Faces (changed 2026-11-12, D3):** the face icon follows the client's rule from `gain_points` (`ADVChoice.GetSelectIconName`: largest |value|, ties to the lowest index, >= 1 up else down; all zero is `int_down`; `_02` at rest). `detect_faces.py`'s readings are not used any more: against the wiki's points they agree on 35 of 132 options, the same as shuffled pairs (34), and against bar-confirmed gains on 8 of 38. `archive/detect/faces.json` stays on disk, unused. `apply_detections.py` writes `_src.choice.faces` from `gain_points`; the viewer's `faceOf` does the same (it used to return nothing for an all-zero option and fall back to the detected face).
