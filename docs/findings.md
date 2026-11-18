@@ -750,6 +750,25 @@ for 1041 (5), and at 23 / 36 / 43 / 53 for 1048 / 1046 / 1047 / 1045. IF routes 
 scene 2 → 1015 scene 3 is a coincidence. The 18 unlabelled two-way forks and the three-way fork at 1002 line 1 are not
 offered as choices in play mode.
 
+### The client's menu screens (2026-11-18, `docs/notes/launcher.md`)
+
+- **Prefabs.** Home, story select, options and the in-game menu are UI prefabs in the APK's `assets/bin/Data`. Their
+  resource paths are in `script.json` (`Prefabs/Scenes/Home/home_ui`, `Prefabs/Scenes/ADV/adv_select_ui`,
+  `adv_section_select_ui`, `Prefabs/Scenes/menu/menu_home_chara_ui`, `menu_option_drama_dialog_ui`,
+  `Prefabs/Scenes/Common/menu_dialog_ui`, `btn_back_home`). The older `apk_index.json` covered 2,111 of the 2,729 data
+  files and missed most of them.
+- **Split files.** `globalgamemanagers.assets` and `sharedassets0.assets` ship as `.split0..N`. Until they are joined,
+  every MonoBehaviour's script pointer fails to resolve and the prefab dump shows bare `MonoBehaviour` components.
+- **UI text.** The text table is the TextAsset `ab` in the bundle `ab.txt`: 2,025 keys, for example `adv_menu_resume`
+  保存してホームへ, `adv_select_cell_title` 第{0}章, `menu_adv_text_speed_*`. The `setting_dialog_sound_*` names are not
+  in it.
+- **Home music.** `bgm_sim_home` (a literal in Stella.Scenes.Home2).
+- **Home character.** What the home character says and does on a tap (CharaAction: motion, voice cue sheet, message)
+  comes from the server's Home response, and none is cached. The `ac_base_home_<id>` prefabs hold only the eye and
+  look-target rig. The shell's home character is an original mascot, not a game character.
+- **No save slots.** The client has a single resume point (保存してホームへ, `adv_resume_*`). The shell's save slots are
+  its own, drawn with the client's dialog parts.
+
 ## Re-running the pipeline
 
 Run Python scripts with `python -I` (isolated: a script folder must never shadow a standard module).

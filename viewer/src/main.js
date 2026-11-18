@@ -4,6 +4,7 @@ import { Stage, W, H } from './stage.js';
 import { Player } from './player.js';
 import { Compare } from './compare.js';
 import { Backlog } from './backlog.js';
+import { Shell } from './shell/shell.js';
 
 window.PIXI = PIXI;   // pixi-live2d-display expects it
 
@@ -44,6 +45,7 @@ async function main() {
   if (!dev) await backlog.init();
   player.backlog = backlog;
   const history = [];
+  const lineHistory = history;
   window.viewer = { app, stage, player, backlog, history };   // for debugging from the console
   player.addEventListener('status', e => { $('#status').textContent = e.detail; });
   player.addEventListener('line', e => {
@@ -55,6 +57,7 @@ async function main() {
   const movies = await (await fetch('/data/movies.json')).json();
   const compare = new Compare(app, player, index);
   let current = null;
+  let shell = null;                       // play mode: the game shell (home, story select, menus: shell/shell.js)
   const cache = new Map();
 
   function fetchSection(section) {
@@ -76,7 +79,7 @@ async function main() {
 
   async function play(section, startId = null, endId = null, opts = {}) {
     const { lines, videos } = await load(section);
-    location.hash = `s=${section.id}` + (startId ? `&l=${startId}` : '');
+    if (dev) location.hash = `s=${section.id}` + (startId ? `&l=${startId}` : '');
     if (mode === 'compare') return compare.run(section, lines, videos, movies, startId, endId);
     player.chooser = null;
     player.afterLine = null;
@@ -230,6 +233,15 @@ async function main() {
     overlay.hidden = false;
     if (autoMs) overlay.timer = setTimeout(() => row.querySelector('button.primary')?.click(), autoMs);
   }
+  // play mode: the same card as a game dialog (shell.confirm); buttons [label, fn, cls] with play-mode labels in .jp
+  function notice({ kicker = '', title, text = '', jpTitle, jpText }, buttons, autoMs = 0) {
+    if (dev || !shell) {
+      return showOverlay(`${kicker ? `<div class="kicker">${esc(kicker)}</div>` : ''}<h2>${esc(title)}</h2>${text ? `<p>${text}</p>` : ''}`,
+        buttons.map(([l, fn, cls]) => [l.en || l, fn, cls]), autoMs);
+    }
+    const body = [kicker, jpText ?? text.replace(/<[^>]+>/g, '')].filter(Boolean).join('\n');
+    shell.confirm(jpTitle || title, body, buttons.map(([l, fn, cls]) => [l.jp || l, fn, cls === 'primary' ? 'purple' : 'white']), { autoMs });
+  }
   // the last choice the player made, to go back to when a path breaks off
   let lastChoice = null;
   // (the event comes before the choice's gain is added, so `points` are the totals to go back to)
@@ -293,7 +305,7 @@ async function main() {
   player.openLog = openLog;
   // the mouse wheel: up opens the log; in the log it scrolls, and down past the newest line closes it
   app.view.addEventListener('wheel', e => {
-    if (dev) return;
+    if (dev || shell?.active) return;
     e.preventDefault();
     if (backlog.wheel(e.deltaY)) return;
     if (e.deltaY < 0 && overlay.hidden) openLog();
@@ -313,35 +325,41 @@ async function main() {
     const follows = cands.filter(x => scene != null && x.route.startsWith('本編') && firstScene(x) === scene + 1);
     const lastScene = Math.max(...s.scenes.map(c => c.num));
     const pick = follows.length === 1 ? follows[0] : cands.length === 1 ? cands[0] : null;
-    const again = ['Play this section again', () => play(section, null, null, { titleCard: true }), 'secondary'];
-    const menu = ['Menu', () => document.body.classList.remove('menu-hidden'), 'secondary'];
+    // button labels: English on the developer card, Japanese in the game shell
+    const L = (en, jp) => ({ en, jp, toString: () => en });
+    const again = [L('Play this section again', 'もう一度プレイ'), () => (shell ? shell.startStory(section, null, { titleCard: true }) : play(section, null, null, { titleCard: true })), 'secondary'];
+    const menu = [L('Menu', 'ホームへ'), () => (shell ? shell.goHome({ autosave: false }) : document.body.classList.remove('menu-hidden')), 'secondary'];
     // A FINISH before the section's last scene that no section continues is a gap in the rebuild, not the story's end: no
     // recording carried this path on (27 such ends in chapters 0-1, mostly where a 全選択肢 replay reloaded a choice). The line
     // after it in the file belongs to another path, so there is nothing safe to resume from; offer the last choice again.
     if (scene != null && scene < lastScene && !follows.length) {
       const back = lastChoice?.section?.id === section.id ? lastChoice : null;
-      showOverlay(`<div class="kicker">${esc(label(s))} · line ${last.scenario_id}</div><h2>The rebuilt script breaks off here</h2>`
-        + '<p>No recording carried this path any further.</p>',
-        [...(back ? [['Back to the last choice', () => {
+      notice({ kicker: `${label(s)} · line ${last.scenario_id}`, title: 'The rebuilt script breaks off here',
+               text: 'No recording carried this path any further.',
+               jpTitle: 'ここから先は未収録です', jpText: 'この分岐の先を記録した映像がないため、ストーリーはここで途切れます。' },
+        [...(back ? [[L('Back to the last choice', '最後の選択肢に戻る'), () => {
           // the history goes back to before that choice line, which is replayed
           const k = history.findLastIndex(h => h.section?.id === section.id && h.id === back.id);
           if (k >= 0) history.length = k;
           play(section, back.id, null, { points: back.points, keepHistory: k >= 0 });
         }, 'primary']] : []),
-          ...(pick ? [[`Skip to ${label(pick)}`, () => onward(pick), back ? 'secondary' : 'primary']] : []),
+          ...(pick ? [[L(`Skip to ${label(pick)}`, `${label(pick)}へ進む`), () => onward(pick), back ? 'secondary' : 'primary']] : []),
           again, menu]);
       return;
     }
-    const title = `<div class="kicker">${esc(label(s))}</div><h2>Section clear</h2>`;
+    shell?.markCleared(section.id);
+    const kicker = label(s);
     if (pick) {
-      showOverlay(`${title}<p>Next: <b>${esc(label(pick))}</b></p>`,
-        [['Continue ▶', () => onward(pick)], again, menu], player.auto ? 4000 : 0);
+      notice({ kicker, title: 'Section clear', text: `Next: <b>${esc(label(pick))}</b>`, jpTitle: 'セクションクリア', jpText: `次は ${label(pick)}` },
+        [[L('Continue ▶', 'つづきへ'), () => onward(pick), 'primary'], again, menu], player.auto ? 4000 : 0);
     } else if (cands.length) {
-      showOverlay(`${title}<p>Where to next?</p>`,
+      notice({ kicker, title: 'Section clear', text: 'Where to next?', jpTitle: 'セクションクリア', jpText: 'どのルートに進みますか？' },
         [...cands.map(x => [label(x), () => onward(x), 'primary']), again, menu]);
     } else {
-      showOverlay(`${title}<p>${/IF/.test(s.route) ? 'End of this IF route.' : 'No later section on this route has been rebuilt.'}</p>`,
-        [['Menu', () => document.body.classList.remove('menu-hidden')], again]);
+      const ifEnd = /IF/.test(s.route);
+      notice({ kicker, title: 'Section clear', text: ifEnd ? 'End of this IF route.' : 'No later section on this route has been rebuilt.',
+               jpTitle: 'セクションクリア', jpText: ifEnd ? 'このIFルートはここで終わりです。' : 'このルートの続きはまだ復元されていません。' },
+        [[L('Menu', 'ホームへ'), menu[1], 'primary'], again]);
     }
   }
   player.addEventListener('finished', e => { if (!dev) sectionEnd(e.detail.section, e.detail.last); });
@@ -507,20 +525,40 @@ async function main() {
     run(app, s => { $('#status').textContent = s; }).then(() => { window.__done = { framing: true }; }, e => { window.__done = { error: String(e) }; });
     return;
   }
-  // deep link: #s=<section>&l=<line>
+  // deep link (developer view): #s=<section>&l=<line>
   const h = new URLSearchParams(location.hash.slice(1));
-  const linked = h.get('s') && (dev ? index.flatMap(c => c.sections) : story).find(s => s.id === +h.get('s'));
-  const at = h.get('l') ? +h.get('l') : null;
-  if (linked && dev) play(linked, at);
-  // the story menu waits for a click before playing (browsers keep audio off until the page is used)
-  else if (linked) {
-    showOverlay(`<div class="kicker">${esc(label(linked))}</div><h2>Resume</h2><p>${at ? `from line ${at}` : 'from the start'}</p>`,
-      [['▶ Play', () => play(linked, at, null, { titleCard: !at })], ['Menu', () => {}, 'secondary']]);
+  const linked = dev && h.get('s') && index.flatMap(c => c.sections).find(s => s.id === +h.get('s'));
+  if (linked) play(linked, h.get('l') ? +h.get('l') : null);
+
+  // ---- play mode: the game shell. The page starts on its home screen; the story plays inside the game frame only ----
+  if (!dev) {
+    if (location.hash) window.history.replaceState(null, '', location.pathname + location.search);
+    // a section's first background (chapter and section thumbnails)
+    const sectionBg = async section => (await fetchSection(section)).lines.find(x => x.bg_picture)?.bg_picture?.trim() || null;
+    shell = new Shell({
+      app, stage, player, story, chapters: index, history: lineHistory,
+      play: (s, startId, endId, opts = {}) => play(s, startId, endId, opts),
+      sectionBg, sectionFile: fetchSection,
+    });
+    await shell.init();
+    shell.history = lineHistory;
+    window.viewer.shell = shell;
+    player.menuAlways = true;                          // the in-game MENU button, prologue included
+    player.openMenu = () => shell.openMenu();
+    player.blockInput = () => shell.active;            // taps on the shell never reach the story
+    player.gui.view.visible = false;
+    // the resume point follows the story line by line (its thumbnail is taken when leaving for home)
+    player.addEventListener('line', () => { if (shell.screen === 'game') shell.autosave(false); });
+    await shell.show('home');
   }
 
   const ROW_STEP = 234, PAGE_STEP = 234 * 6;            // the backlog's row (ReuseScroll size) and a page of rows
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.altKey || e.metaKey) return;
+    // play mode: the shell's screens and dialogs take the keys; in the story, Esc opens the in-game menu
+    if (shell && !backlog.isOpen && (shell.active || e.key === 'Escape')) {
+      if (shell.key(e)) { e.preventDefault(); return; }
+    }
     // the backlog: arrows / page keys scroll, Esc, L or Backspace close it
     if (!dev && backlog.isOpen) {
       const step = { ArrowUp: -ROW_STEP, ArrowDown: ROW_STEP, PageUp: -PAGE_STEP, PageDown: PAGE_STEP }[e.key];

@@ -100,6 +100,7 @@ export class Player extends EventTarget {
     this.btnLog = this.gui.find('btn_log');
     this.btnAuto = this.gui.find('btn_auto');
     this.btnSpeed = this.gui.find('btn_adv_speed');
+    this.btnMenu = this.gui.find('btn_common_sub_04');     // MENU (play mode: the game shell's in-game menu, openMenu)
     // SKIP is hidden in story scenes; AUTO and SPEED close the gap (170px slots)
     this.btnAuto.view.x -= 170;
     this.btnSpeed.view.x -= 170;
@@ -149,10 +150,12 @@ export class Player extends EventTarget {
     const p = e.data.getLocalPosition(this.gui.view);
     // menu buttons sit on the bottom row (root_menu at y=130 from the bottom)
     if (this.backlog?.isOpen) return;                // the backlog takes its own input (backlog.js)
+    if (this.blockInput?.()) return;                 // play mode: a shell screen or dialog is up (shell/shell.js)
     if (e.data.button === 2) return;                 // the right button is not a tap (it closes the backlog)
     if (p.y > 1920 - 260) {
       const hit = n => n && Math.abs(p.x - (n.view.x + this.menu.view.x)) < 85;
       if (hit(this.btnLog) && this.openLog) return this.openLog();
+      if (this.openMenu && this.btnMenu?.view.visible && hit(this.btnMenu)) return this.openMenu();
       if (hit(this.btnAuto)) return this.setAuto(!this.auto);
       if (hit(this.btnSpeed)) return this.setSpeed(!this.speed);
     }
@@ -237,7 +240,7 @@ export class Player extends EventTarget {
     if (opts.titleCard) this.scene = null;
     if (opts.resume) this.scene = line._src?.scene ?? null;
     let last = null;
-    this.gui.find('btn_common_sub_04')?.show(section.id >= 1000);   // MENU: chapters, not the prologue
+    this.btnMenu?.show(section.id >= 1000 || this.menuAlways);      // MENU: chapters, not the prologue (play mode: always)
     this.pointRoot.show(section.id >= 1000);                         // points: chapters only
     // the values carried into the section, as read from the recording when known
     // (own points: opts.points carried in from the previous section or a choice; else the recording's value at the start line,

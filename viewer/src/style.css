@@ -105,3 +105,10 @@ body.play #stage { width: min(100%, calc((100vh - 64px) * 0.75)); }
 #overlay h2 { font-size: 18px; margin: 4px 0 8px; }
 #overlay p { margin: 0 0 14px; }
 #overlay .buttons { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+
+/* ---- play mode: the game shell (shell/shell.js) only, the game frame centred on black, nothing beside it ---- */
+body.play { display: block; background: #000; }
+body.play #browser, body.play #toolbar, body.play #status, body.play #compare { display: none !important; }
+body.play #stage-wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #000; }
+body.play #stage { width: min(100vw, 75vh); max-height: 100vh; aspect-ratio: 3 / 4; }
+body.play #stage canvas { cursor: default; touch-action: none; user-select: none; -webkit-user-select: none; }

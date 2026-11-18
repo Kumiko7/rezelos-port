@@ -25,6 +25,21 @@
         "viewer"
       ],
       "port": 5181
+    },
+    {
+      "name": "viewer-shell",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--prefix",
+        "viewer",
+        "--",
+        "--port",
+        "5182",
+        "--strictPort"
+      ],
+      "port": 5182
     }
   ]
 }

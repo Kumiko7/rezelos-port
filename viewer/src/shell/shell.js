@@ -1,0 +1,1096 @@
+// The game shell (play mode): home, story select, home-character setting, options, save / load and the in-game menu, built
+// from the client's own screens (docs/notes/launcher.md):
+//
+//   home            Stella.Scenes.Home2 / home_ui: the home character (live2d_root) over the home background, tapped through
+//                   tap_collider; main buttons (home_main_btn diamonds), the MENU button, the mission banner (here: resume)
+//   story           Stella.Scenes.ADVSelect / adv_select_ui + adv_select_cell: chapters, caption on the left
+//   sections        Stella.Scenes.ADVSectionSelect / adv_section_select_ui + adv_section_part_ui_01
+//   home character  Stella.Scenes.Menu.HomeCharacter / menu_home_chara_ui + menu_home_chara_cell (everything unlocked)
+//   options         Stella.Scenes.Menu.AdvOption / menu_option_drama_dialog_ui (text speed), plus sound and home music
+//   in-game menu    menu_dialog_ui with the ADV menu entries (adv_menu_*)
+//   save / load     not in the client (it keeps one resume point: 保存してホームへ); slots drawn with its dialog parts
+//
+// The home character is an original mascot (mascot.js), not one of the game's characters; its looks are listed on the
+// home-character screen. The text table and the sprites come from the extraction (extract_shell.py).
+import * as PIXI from 'pixi.js';
+import { Mascot, OUTFITS, LINES } from './mascot.js';
+import { W, H } from '../stage.js';
+import {
+  FW, FH, K, VIS_X0, VIS_W, initUI, t, img, imgAt, fill, label, labelAt, button, commonButton, roundButton, tween, ease,
+  clip, ScrollList, settings, saveSettings, click,
+} from './ui.js';
+
+const SAVE_KEY = 'rezelos.saves', PROGRESS_KEY = 'rezelos.progress';
+const SLOTS = 12;
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
+};
+
+// a frame-space container (1080 x 1920, scaled into the stage)
+function frame() {
+  const f = new PIXI.Container();
+  // UI clips scale the SafeArea about its centre
+  f.setClipScale = s => { f.scale.set(K * s); f.position.set((W - FW * K * s) / 2, (H - FH * K * s) / 2); };
+  f.setClipScale(1);
+  return f;
+}
+
+// a picture covering the whole stage (backgrounds: the client's are 1440 x 1920 or wider)
+function cover(url, { dim = 0 } = {}) {
+  const c = new PIXI.Container();
+  const s = PIXI.Sprite.from(url);
+  const fit = () => {
+    if (!s.texture.valid) return;
+    const k = Math.max(W / s.texture.width, H / s.texture.height);
+    s.scale.set(k);
+    s.position.set((W - s.texture.width * k) / 2, (H - s.texture.height * k) / 2);
+  };
+  if (s.texture.valid) fit(); else s.texture.once('update', fit);
+  c.addChild(s);
+  if (dim) c.addChild(fill(W, H, 0x000000, dim));
+  c.sprite = s;
+  return c;
+}
+
+const pad2 = n => String(n).padStart(2, '0');
+const stamp = ms => { const d = new Date(ms); return `${d.getFullYear()}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+const clean = s => String(s || '').replace(/\[♪\]/g, '').trim();
+
+export class Shell {
+  // host: { app, stage, player, story (sections in story order, with .chapter), chapters (index.json), play(section, id, opts),
+  //         sectionBg(section) -> Promise<bg name>, sectionFile(section) -> Promise<{lines}> }
+  constructor(host) {
+    Object.assign(this, host);
+    this.layer = new PIXI.Container();          // over the story and its GUI
+    this.layer.sortableChildren = true;
+    this.screen = null;                         // the current full screen ('home' | 'story' | 'sections' | 'chara') or null in game
+    this.dialogs = [];
+    this.saves = store.get(SAVE_KEY, {});
+    this.progress = store.get(PROGRESS_KEY, { cleared: {}, seen: {} });
+  }
+
+  async init() {
+    await initUI();
+    const json = u => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
+    this.bgmList = (await json('/data/bgm_list.json')) || [settings.homeBgm];
+    if (!OUTFITS.some(o => o.id === settings.homeChara)) settings.homeChara = OUTFITS[0].id;
+    this.app.stage.addChild(this.layer);
+    this.applyAudioSettings();
+    // browsers keep audio off until the page is used: the home music starts with the first press
+    const unlock = () => {
+      this.unlocked = true;
+      if (this.screen && this.screen !== 'game') this.homeMusic();
+      window.removeEventListener('pointerdown', unlock, true);
+      window.removeEventListener('keydown', unlock, true);
+    };
+    window.addEventListener('pointerdown', unlock, true);
+    window.addEventListener('keydown', unlock, true);
+    this.app.view.addEventListener('wheel', e => {
+      if (!this.active) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      (this.dialogs.at(-1)?.list || this.wheelTarget)?.wheel(e.deltaY * 1.4);
+    }, { passive: false, capture: true });
+  }
+
+  // the shell (a screen or a dialog) has the input; the story does not
+  get active() { return this.screen !== 'game' || this.dialogs.length > 0; }
+
+  // ---- audio settings: volume gains on every element the stage hands out (the stage keeps its own levels and fades) ----
+  applyAudioSettings() {
+    const st = this.stage;
+    if (!st.__gain) {
+      st.__gain = true;
+      const desc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'volume');
+      const live = this.liveAudio = new Set();
+      const wrap = (a, url) => {
+        if (!a || a.__kind) return a;
+        a.__kind = url.includes('/bgm/') ? 'bgm' : url.includes('/voice/') ? 'voice' : 'se';
+        let base = desc.get.call(a);
+        Object.defineProperty(a, 'volume', {
+          configurable: true,
+          get: () => base,
+          set: v => { base = v; desc.set.call(a, Math.max(0, Math.min(1, v * settings[a.__kind]))); },
+        });
+        a.volume = base;
+        live.add(a);
+        a.addEventListener('pause', () => { if (a.ended || a.currentTime === 0) live.delete(a); });
+        return a;
+      };
+      const take = st.takeAudio.bind(st);
+      st.takeAudio = url => wrap(take(url), url);
+    }
+    for (const a of this.liveAudio) a.volume = a.volume;          // re-apply the gain
+    this.player.textOption = settings.textSpeed;
+  }
+
+  homeMusic() {
+    if (!this.unlocked) return;
+    if (this.stage.bgmName !== settings.homeBgm) this.stage.playBgm(settings.homeBgm);
+  }
+
+  // ---- screens ----
+  async show(name, ...args) {
+    const old = this.current;
+    this.closeDialogs();
+    const build = { home: () => this.buildHome(), story: () => this.buildStory(...args), sections: () => this.buildSections(...args),
+                    chara: () => this.buildChara() }[name];
+    const next = await build();
+    if (old) {
+      old.leave?.();
+      await tween(140, k => { old.view.alpha = 1 - k; });
+      this.detachModel(old);
+      old.view.destroy({ children: true });
+    }
+    this.current = next;
+    this.screen = name;
+    this.layer.addChild(next.view);
+    this.wheelTarget = next.list || null;
+    next.view.alpha = 0;
+    await Promise.all([tween(200, k => { next.view.alpha = k; }), next.enter?.()]);
+    this.homeMusic();
+  }
+
+  // leave the shell for the story
+  hide() {
+    this.closeDialogs();
+    const old = this.current;
+    this.current = null;
+    this.screen = 'game';
+    if (old) {
+      old.leave?.();
+      this.detachModel(old);
+      old.view.destroy({ children: true });
+    }
+  }
+
+  // back to the home screen from the story (保存してホームへ: the resume point is kept)
+  async goHome({ autosave = true } = {}) {
+    if (this.screen === 'game' && autosave) this.autosave(true);
+    this.closeDialogs();
+    this.player.stop();
+    this.player.backlog?.close();
+    for (const p of Object.values(this.player.panels || {})) p?.show(false);
+    this.stage.stopBgm(0.4);
+    this.stage.clear();
+    this.player.gui.view.visible = false;
+    await this.show('home');
+  }
+
+  startStory(section, startId = null, opts = {}) {
+    this.hide();
+    this.player.gui.view.visible = true;
+    this.player.setAuto(settings.auto);
+    this.player.setSpeed(settings.speed);
+    this.player.textOption = settings.textSpeed;
+    return this.play(section, startId, null, opts);
+  }
+
+  // ---- the home character: the original mascot (mascot.js) ----
+  mascot(size = 1) { return new Mascot(settings.homeChara, size); }
+  detachModel() {}
+
+  // the home balloon (root_balloon: base_balloon_01, txt_talk in Matisse 36): a short line, then it fades
+  say(balloon, text) {
+    balloon.text.set(text);
+    clearTimeout(balloon.timer);
+    balloon.visible = true;
+    tween(180, k => { balloon.alpha = k; balloon.scale.set(0.9 + 0.1 * k); }, ease.back);
+    balloon.timer = setTimeout(() => tween(300, k => { balloon.alpha = 1 - k; }).then(() => { if (balloon.alpha < 0.01) balloon.visible = false; }), 2600);
+  }
+
+  // ======================================================================================================================
+  // HOME (home_ui)
+  async buildHome() {
+    const view = new PIXI.Container();
+    view.addChild(cover('/bg/adv_bg169a_memory.png'));
+    const f = frame();
+    view.addChild(f);
+    const screen = { view };
+    // live2d_root (top centre, 556 down): the home character
+    const m = this.mascot(1.05);
+    m.position.set(FW / 2, 600);
+    f.addChild(m);
+    screen.leave = () => {};
+    // the balloon above its left shoulder
+    const balloon = new PIXI.Container();
+    balloon.position.set(FW / 2 - 250, 250);
+    balloon.addChild(imgAt('base_balloon_01', 0, 0, 540, 223));
+    balloon.text = labelAt(balloon, '', -4, -24, { size: 36, color: '#51505a', w: 440, h: 99, wrap: true });
+    balloon.visible = false;
+    f.addChild(balloon);
+    // tap_collider: a tap makes it react
+    const tap = new PIXI.Container();
+    tap.hitArea = new PIXI.Circle(FW / 2, 600, 260);
+    tap.interactive = true;
+    tap.cursor = 'pointer';
+    tap.on('pointertap', e => {
+      e.stopPropagation();
+      m.react();
+      click();
+      const lines = LINES.tap;
+      let line;
+      do line = lines[Math.floor(Math.random() * lines.length)]; while (lines.length > 1 && line === screen.lastLine);
+      screen.lastLine = line;
+      this.say(balloon, line);
+    });
+    f.addChild(tap);
+    // its eyes follow the pointer
+    const look = e => { if (this.screen === 'home' && !this.dialogs.length && !m.destroyed) { const p = f.toLocal(e.data.global); m.lookAt(p.x, p.y); } };
+    this.app.stage.on('pointermove', look);
+    screen.leave = () => { this.app.stage.off('pointermove', look); clearTimeout(balloon.timer); };
+
+    // MENU-style round button, top right (root_menu_btn: 1080 - 123, 309): the options
+    const opt = roundButton(t('adv_menu_setting'), 'ic_menu', () => this.openSettings(), { size: 200 });
+    opt.position.set(FW - 123, 309);
+    f.addChild(opt);
+    // under it, root_sub_btn style: full screen
+    const full = roundButton(document.fullscreenElement ? '戻す' : '全画面', null, () => this.toggleFullscreen(), { size: 130, base: 'btn_common_sub_01', color: '#4a4953', font: 30 });
+    full.position.set(FW - 120, 520);
+    f.addChild(full);
+
+    // root_main_btn (836 x 392, centred 936 up from the bottom): story left, load right, home character below
+    const main = new PIXI.Container();
+    main.position.set(FW / 2, FH - 936 + 60);
+    f.addChild(main);
+    const story = this.mainButton({ base: 'btn_home_main_01', title: t('home_btn_title_adv'), deco: 'story' }, () => this.show('story'));
+    story.position.set(-246, 0);
+    const load = this.mainButton({ base: 'btn_home_main_02', title: 'ロード', deco: 'load' }, () => this.openSaves('load'));
+    load.position.set(246, 0);
+    const chara = this.mainButton({ base: 'btn_home_main_02', title: t('menu_home_character_set_title'), deco: 'character', small: true }, () => this.show('chara'));
+    chara.position.set(0, 215);
+    main.addChild(chara, story, load);
+
+    // root_mission (1039 x 244, 370 up from the bottom): the resume point, as the mission banner
+    const banner = this.resumeBanner();
+    banner.position.set(FW / 2, FH - 370 + 60);
+    f.addChild(banner);
+
+    screen.enter = async () => {
+      // home_ui_entry: the whole UI scales up and fades in; the buttons follow (btn_home_main_entry)
+      main.alpha = 0; banner.alpha = 0;
+      await tween(330, k => f.setClipScale(0.97 + 0.03 * k));
+      const y0 = main.y;
+      await tween(220, k => { main.alpha = k; banner.alpha = k; main.y = y0 + 20 * (1 - k); });
+      if (!this.greeted) { this.greeted = true; this.say(balloon, LINES.greet[Math.floor(Math.random() * LINES.greet.length)]); }
+    };
+    this.homeView = screen;
+    return screen;
+  }
+
+  // home_main_btn: diamond base with a banner (adv_btn) or a plain base (the upgrade page's buttons), title and deco text
+  mainButton({ banner = null, base = null, title, deco, small = false }, onTap) {
+    const v = new PIXI.Container();
+    const face = new PIXI.Container();
+    v.addChild(face);
+    if (banner) {
+      face.addChild(imgAt('img_home_main_base_02', 0, -8, 325, 325, { tint: 0x000000, alpha: 0.35 }));
+      face.addChild(imgAt(banner, 0, -8, 376, 376));
+      face.addChild(imgAt('img_home_main_base_01', -6, -2, 406, 392));
+      labelAt(face, deco, 0, 4, { size: 22, color: '#cec8ff', w: 200, spacing: 4 });
+      labelAt(face, title, 0, 38, { size: 44, color: '#f0eeff', w: 240, h: 96 });
+    } else {
+      const s = small ? 360 : 401;
+      face.addChild(imgAt(base, 0, 0, s, s));
+      labelAt(face, title, 0, small ? 6 : 0, { size: small ? 38 : 44, color: '#f0eeff', w: 240, h: 60 });
+      labelAt(face, deco, 0, small ? 52 : 74, { size: 22, color: '#cec8ff', w: 200, spacing: 4 });
+    }
+    // a diamond hit area (img_collision)
+    const r = small ? 150 : 175;
+    button(v, onTap, { hit: new PIXI.Polygon([0, -r, r, 0, 0, r, -r, 0]), press: face });
+    return v;
+  }
+
+  resumeBanner() {
+    const v = new PIXI.Container();
+    const auto = this.saves.auto;
+    v.addChild(imgAt('base_main_mission_01', 0, 0, 1039, 246));
+    labelAt(v, 'CONTINUE', -70, -74, { size: 30, color: '#eee2ff', w: 456, align: 'left', spacing: 2 });
+    if (auto) {
+      const s = this.story.find(x => x.id === auto.section);
+      labelAt(v, s ? this.sectionLabel(s) : `#${auto.section}`, -76, -35, { size: 40, color: '#ffffff', w: 456, align: 'left' });
+      labelAt(v, `${stamp(auto.time)}　${clean(auto.text).slice(0, 40)}`, -69, 40, { size: 28, color: '#efdfff', w: 467, h: 76, align: 'left', valign: 'top', font: 'DB', wrap: true });
+    } else {
+      labelAt(v, 'つづきはありません', -76, -35, { size: 40, color: '#ffffff', w: 456, align: 'left' });
+      labelAt(v, 'ストーリーの続きから遊べます', -69, 30, { size: 28, color: '#efdfff', w: 467, align: 'left', font: 'DB' });
+    }
+    const btn = commonButton(t('adv_resume_decide_btn'), () => auto && this.loadSave(auto), { kind: 'purple', w: 260, h: 93, size: 44, disabled: () => !auto });
+    btn.position.set(1039 / 2 - 173, 10);
+    if (!auto) btn.setDisabled(true);
+    v.addChild(btn);
+    return v;
+  }
+
+  // ======================================================================================================================
+  // STORY: chapter select (adv_select_ui, adv_select_cell)
+  chapterLabel(ch) { return ch.id === 0 ? '序章' : t('adv_select_cell_title', ch.id) || ch.title; }
+  sectionLabel(s) {
+    const route = s.route && s.route !== '本編' ? `　${s.route.replace(/^本編：/, '')}` : '';
+    return `${s.chapter.id === 0 ? 'プロローグ' : `${this.chapterLabel(s.chapter)} ${clean(s.name)}`}${route}`;
+  }
+  playable(ch) { return this.story.some(s => s.chapter.id === ch.id); }
+
+  async buildStory(focusId = null) {
+    const chapters = this.chapters.filter(c => c.id !== 99);
+    let focus = Math.max(0, chapters.findIndex(c => c.id === (focusId ?? this.lastChapter ?? 1)));
+    const view = new PIXI.Container();
+    const bgHolder = new PIXI.Container();
+    view.addChild(bgHolder);
+    const f = frame();
+    view.addChild(f);
+    const screen = { view };
+    // the home character on the left (live2D_chara: -162, 337 from the centre)
+    const m = this.mascot(0.8);
+    m.position.set(FW / 2 - 200, 560);
+    f.addChild(m);
+    // chapter caption (img_chapter_title_base, 279 high, 124 below the centre, across the screen)
+    const cap = new PIXI.Container();
+    cap.position.set(0, FH / 2 + 124);
+    cap.addChild(imgAt('img_adv_quest_caption_base', FW / 2, 0, FW + 280 + 360, 279));
+    const catTxt = labelAt(cap, 'story', 0, -37 + 0, { size: 180, color: '#ffffff', alpha: 0.12, w: 1040, h: 206, spacing: 6 });
+    catTxt.view.x = -20;
+    const capTitle = labelAt(cap, '', 25 + 689 / 2, -100, { size: 43, color: '#eef3f5', w: 689, align: 'left' });
+    const capEx = labelAt(cap, '', 27 + 721 / 2, 11, { size: 31, color: '#bee3f2', w: 721, h: 117, align: 'left', font: 'DB', wrap: true });
+    const capClear = labelAt(cap, '', 28 + 600 / 2, 110, { size: 32, color: '#7fbdd6', w: 600, align: 'left', font: 'B' });
+    f.addChild(cap);
+    // the title bar (root_title: img_base_title_01, 257 down)
+    const bar = new PIXI.Container();
+    bar.addChild(imgAt('img_base_title_01', FW / 2, 150, 1476, 99));
+    labelAt(bar, t('adv_select_root_title'), FW / 2, 150, { size: 44, color: '#ffffff', w: 724 });
+    f.addChild(bar);
+
+    // the chapter cells: a column on the right, 360 apart, the focused one centred
+    const list = new PIXI.Container();
+    f.addChild(list);
+    const cells = chapters.map((ch, i) => {
+      const c = this.chapterCell(ch, () => {
+        if (i !== focus) { setFocus(i); return; }
+        if (!this.playable(ch)) { this.toast(t('adv_select_root_locked')); return; }
+        this.lastChapter = ch.id;
+        this.show('sections', ch);
+      });
+      list.addChild(c);
+      return c;
+    });
+    let y = 0, target = 0;
+    const CY = 760, STEP = 380;
+    const layout = () => {
+      cells.forEach((c, i) => {
+        const d = i - y;
+        c.position.set(840 + Math.abs(d) * 40, CY + d * STEP);
+        const s = Math.max(0.6, 1 - Math.abs(d) * 0.22);
+        c.scale.set(s);
+        c.alpha = Math.max(0, 1 - Math.abs(d) * 0.35);
+        c.zIndex = -Math.abs(d);
+      });
+      list.sortableChildren = true;
+    };
+    const setFocus = (i, instant = false) => {
+      focus = Math.max(0, Math.min(chapters.length - 1, i));
+      target = focus;
+      const ch = chapters[focus];
+      capTitle.set(ch.id === 0 ? 'プロローグ' : `${this.chapterLabel(ch)}　${ch.name.replace(/^第\d+章\s*/, '')}`);
+      const secs = this.story.filter(s => s.chapter.id === ch.id);
+      capEx.set(this.playable(ch) ? clean(ch.sections?.[0]?.summary || '').replace(/\n/g, '') : '未収録：このチャプターのストーリーデータはまだ復元されていません。');
+      const cleared = secs.filter(s => this.progress.cleared[s.id]).length;
+      capClear.set(this.playable(ch) ? `クリア済みセクション　${cleared}/${secs.length}` : '');
+      this.chapterBg(ch).then(name => {
+        if (focus !== chapters.indexOf(ch) || view.destroyed) return;
+        const nb = cover(`/bg/${name}.png`, { dim: 0.25 });
+        nb.alpha = 0;
+        bgHolder.addChild(nb);
+        tween(300, k => { nb.alpha = k; }).then(() => { while (bgHolder.children.length > 1) bgHolder.removeChildAt(0).destroy({ children: true }); });
+      });
+      if (instant) { y = target; layout(); }
+    };
+    const tick = () => { if (Math.abs(target - y) > 0.001) { y += (target - y) * 0.2; layout(); } };
+    PIXI.Ticker.shared.add(tick);
+    // drag / wheel move the focus
+    let drag = null;
+    const hit = new PIXI.Container();
+    hit.hitArea = new PIXI.Rectangle(560, 260, 900, 1500);
+    hit.interactive = true;
+    f.addChildAt(hit, f.getChildIndex(list));
+    hit.on('pointerdown', e => { drag = { y0: e.data.global.y, f0: y }; });
+    hit.on('pointermove', e => { if (drag) { y = target = Math.max(-0.3, Math.min(chapters.length - 0.7, drag.f0 - (e.data.global.y - drag.y0) / K / STEP)); layout(); } });
+    const end = () => { if (drag) { drag = null; setFocus(Math.round(y)); } };
+    hit.on('pointerup', end); hit.on('pointerupoutside', end);
+    screen.list = { wheel: dy => setFocus(focus + Math.sign(dy)) };
+    setFocus(focus, true);
+    this.backButtons(f, () => this.show('home'));
+    screen.leave = () => PIXI.Ticker.shared.remove(tick);
+    screen.enter = () => clip('adv_select_ui_entry', { SafeArea: f });
+    screen.keys = e => {
+      if (e.key === 'ArrowUp') setFocus(focus - 1);
+      else if (e.key === 'ArrowDown') setFocus(focus + 1);
+      else if (e.key === 'Enter' || e.key === ' ') cells[focus].emit('pointerup', { stopPropagation() {}, data: { global: {} } });
+      else return false;
+      return true;
+    };
+    return screen;
+  }
+
+  // a chapter's picture: the first background its first section shows
+  chapterBg(ch) {
+    this.bgCache ??= new Map();
+    if (!this.bgCache.has(ch.id)) {
+      const s = this.story.find(x => x.chapter.id === ch.id) || ch.sections?.[0];
+      this.bgCache.set(ch.id, s ? this.sectionBg(s).catch(() => null).then(n => n || 'adv_bg169a_memory') : Promise.resolve('adv_bg169a_memory'));
+    }
+    return this.bgCache.get(ch.id);
+  }
+
+  chapterCell(ch, onTap) {
+    const v = new PIXI.Container();
+    const face = new PIXI.Container();
+    v.addChild(face);
+    face.addChild(imgAt('img_adv_quest_base_01', 0, 0, 430, 443));
+    // root_thumbnail: the chapter's picture inside the diamond (PolygonalImage2D mask, 368)
+    const thumb = new PIXI.Container();
+    const mask = new PIXI.Graphics().beginFill(0xffffff).drawPolygon([0, -178, 178, 0, 0, 178, -178, 0]).endFill();
+    thumb.addChild(mask);
+    thumb.mask = mask;
+    face.addChild(thumb);
+    this.chapterBg(ch).then(name => {
+      if (v.destroyed) return;
+      const s = PIXI.Sprite.from(`/bg/${name}.png`);
+      const fit = () => { const k = 360 / Math.min(s.texture.width, s.texture.height); s.scale.set(k); s.anchor.set(0.5); };
+      if (s.texture.valid) fit(); else s.texture.once('update', fit);
+      thumb.addChild(s);
+    });
+    face.addChild(imgAt('img_adv_quest_base_03', 0, 116, 368, 185));
+    labelAt(face, this.chapterLabel(ch), 0, 66, { size: 40, color: '#eefeff', w: 220 });
+    labelAt(face, 'story', 0, 109, { size: 22, color: '#ffffff', w: 144, spacing: 3 });
+    if (!this.playable(ch)) {
+      face.addChild(imgAt('img_adv_quest_base_02', 0, -6, 431, 431, { alpha: 0.92 }));
+      face.addChild(imgAt('ic_lock_01', 0, -43, 54, 63));
+      labelAt(face, '未収録', 0, 24, { size: 36, color: '#eaeaea', w: 250, font: 'DB' });
+    } else {
+      const secs = this.story.filter(s => s.chapter.id === ch.id);
+      const n = secs.filter(s => this.progress.cleared[s.id]).length;
+      if (n) {
+        face.addChild(imgAt('img_adv_quest_label', 0, 151, 200, 52));
+        labelAt(face, n === secs.length ? 'Complete' : 'Clear', 0, 158, { size: 28, color: '#ffffff', w: 149 });
+      }
+    }
+    button(v, onTap, { hit: new PIXI.Polygon([0, -200, 200, 0, 0, 200, -200, 0]), press: face });
+    return v;
+  }
+
+  // btn_back_home: back bottom left, home bottom right (btn_bottom, 35 up, 213 x 141)
+  backButtons(f, onBack, home = true) {
+    const mk = (icon, x, fn, sound) => {
+      const b = new PIXI.Container();
+      const face = new PIXI.Container();
+      const base = img('btn_back_home', 213, 141);
+      base.position.set(-106.5, -70.5 - 15);
+      if (x > FW / 2) { base.scale.x = -1; base.x += 213; }
+      face.addChild(base);
+      face.addChild(imgAt(icon, x > FW / 2 ? 40 : -40, -10 - 15 + 15, 75, 75));
+      b.addChild(face);
+      b.position.set(x, FH - 35 - 70.5);
+      button(b, fn, { hit: new PIXI.Rectangle(-106, -100, 213, 160), press: face, sound });
+      f.addChild(b);
+      return b;
+    };
+    mk('ic_back', VIS_X0 + 106.5 + 0, onBack, 'cancel');
+    if (home) mk('ic_home', VIS_X0 + VIS_W - 106.5, () => this.show('home'), 'cancel');
+  }
+
+  // ======================================================================================================================
+  // SECTIONS (adv_section_select_ui, adv_section_part_ui_01)
+  async buildSections(ch) {
+    const view = new PIXI.Container();
+    const name = await this.chapterBg(ch);
+    view.addChild(cover(`/bg/${name}.png`, { dim: 0.45 }));
+    const f = frame();
+    view.addChild(f);
+    const secs = this.story.filter(s => s.chapter.id === ch.id);
+    // the header (img_base_title_02: 1010 x 184, 296 down)
+    const head = new PIXI.Container();
+    head.position.set(FW / 2, 250);
+    head.addChild(imgAt('img_base_title_02', 0, 0, 1010, 184));
+    labelAt(head, ch.id === 0 ? 'プロローグ' : `${this.chapterLabel(ch)}　${ch.name.replace(/^第\d+章\s*/, '')}`, 0, -50, { size: 40, color: '#eff4f6', w: 920 });
+    const cleared = secs.filter(s => this.progress.cleared[s.id]).length;
+    labelAt(head, `クリア済みセクション　${cleared}/${secs.length}`, -150, 22, { size: 32, color: '#b6adbc', w: 600, align: 'left', font: 'DB' });
+    labelAt(head, `シーン数　${secs.reduce((n, s) => n + s.scenes.length, 0)}`, -150, 61, { size: 32, color: '#b6adbc', w: 600, align: 'left', font: 'DB' });
+    f.addChild(head);
+    // two columns of section cards, story order
+    const COLS = 2, ROW = 330;
+    const rows = Math.ceil(secs.length / COLS);
+    const top = 380;
+    const list = new ScrollList({
+      x: VIS_X0 + 40, y: top, w: VIS_W - 110, h: FH - top - 230, rowH: ROW, count: rows, pad: 20,
+      build: r => {
+        const row = new PIXI.Container();
+        for (let c = 0; c < COLS; c++) {
+          const s = secs[r * COLS + c];
+          if (!s) continue;
+          const card = this.sectionCard(s, () => this.openSection(s));
+          card.position.set((VIS_W - 110) / 2 + (c ? 300 : -300), ROW / 2);
+          row.addChild(card);
+        }
+        return row;
+      },
+    });
+    f.addChild(list.view);
+    this.backButtons(f, () => this.show('story', ch.id));
+    const screen = { view, list, leave: () => list.destroy() };
+    screen.enter = () => clip('adv_section_select_ui_entry', { safe_area: f });
+    return screen;
+  }
+
+  sectionCard(s, onTap) {
+    const v = new PIXI.Container();
+    const face = new PIXI.Container();
+    v.addChild(face);
+    face.addChild(imgAt('img_section_base_01', 0, 0, 525, 262));
+    const route = s.route === '本編' ? '本編ルート' : s.route.replace(/^本編：/, '');
+    labelAt(face, route, 0, -114, { size: 24, color: /IF/.test(route) ? '#ffb3d1' : '#b8afbe', w: 470 });
+    labelAt(face, s.chapter.id === 0 ? 'プロローグ' : clean(s.name), 0, -79, { size: 32, color: '#ffffff', w: 470 });
+    // the thumbnail (324 x 136 at -74, 30) and its frame
+    const th = new PIXI.Container();
+    th.position.set(-74, 30);
+    const mask = fill(324, 136, 0xffffff);
+    mask.position.set(-162, -68);
+    th.addChild(mask);
+    th.mask = mask;
+    face.addChild(th);
+    this.sectionBg(s).then(name => {
+      if (v.destroyed || !name) return;
+      const sp = PIXI.Sprite.from(`/bg/${name}.png`);
+      const fit = () => { const k = Math.max(324 / sp.texture.width, 136 / sp.texture.height); sp.scale.set(k); sp.anchor.set(0.5); };
+      if (sp.texture.valid) fit(); else sp.texture.once('update', fit);
+      th.addChild(sp);
+    }).catch(() => {});
+    face.addChild(imgAt('img_section_frame', -74, 30, 324, 136));
+    // scenes and clear state where the reward button sits (root_btn_reward: 175, 56 down)
+    labelAt(face, `${s.scenes.length}`, 175, 10, { size: 64, color: '#ffffff', w: 150, font: 'B' });
+    labelAt(face, 'シーン', 175, 62, { size: 26, color: '#d8d0e0', w: 150, font: 'DB' });
+    if (this.progress.cleared[s.id]) {
+      const b = new PIXI.Container();
+      b.position.set(-226 + 30, -28 - 12);
+      b.addChild(imgAt('img_adv_quest_label', 0, 0, 150, 40));
+      labelAt(b, 'Clear', 0, -2, { size: 26, color: '#ffffff', w: 140 });
+      face.addChild(b);
+    }
+    button(v, onTap, { hit: new PIXI.Rectangle(-262, -131, 525, 262), press: face });
+    return v;
+  }
+
+  // the section's detail (adv_section_detail_ui's content in a dialog): synopsis, start, a scene to start from
+  async openSection(s) {
+    const { lines } = await this.sectionFile(s);
+    const starts = sceneStarts(lines);
+    const scenes = s.scenes.filter(sc => starts.has(sc.num));
+    const d = this.dialog(this.sectionLabel(s), { width: 907, height: 1180 });
+    labelAt(d.body, t('adv_section_detail_synopsis'), 0, 30, { size: 36, color: '#51505a', w: 760 });
+    d.body.addChild(imgAt('img_line_01', 0, 62, 790, 4));
+    labelAt(d.body, clean(s.summary).replace(/\n/g, ''), 0, 160, { size: 34, color: '#51505a', w: 760, h: 170, font: 'DB', wrap: true, valign: 'top', align: 'left' });
+    labelAt(d.body, 'シーンから始める', 0, 290, { size: 36, color: '#51505a', w: 760 });
+    d.body.addChild(imgAt('img_line_01', 0, 322, 790, 4));
+    const list = new ScrollList({
+      x: -400, y: 340, w: 780, h: 520, rowH: 96, count: scenes.length,
+      build: i => {
+        const sc = scenes[i];
+        const row = new PIXI.Container();
+        const face = new PIXI.Container();
+        face.addChild(imgAt('btn_common_m_02', 390, 46, 760, 82));
+        labelAt(face, String(sc.num), 70, 40, { size: 34, color: '#8a84a0', w: 80, font: 'B' });
+        labelAt(face, clean(sc.name) || '—', 430, 40, { size: 34, color: '#51505a', w: 600, align: 'left', font: 'DB' });
+        row.addChild(face);
+        button(row, () => { this.closeDialogs(); this.startStory(s, starts.get(sc.num), { titleCard: true }); },
+          { hit: new PIXI.Rectangle(10, 5, 760, 82), press: face });
+        return row;
+      },
+    });
+    d.body.addChild(list.view);
+    d.list = list;
+    const startBtn = commonButton('はじめから', () => { this.closeDialogs(); this.startStory(s, null, { titleCard: true }); }, { kind: 'purple', w: 380 });
+    startBtn.position.set(-200, 960);
+    const close = commonButton('閉じる', () => this.closeDialog(d), { w: 340 });
+    close.position.set(200, 960);
+    d.body.addChild(startBtn, close);
+    d.onClose = () => list.destroy();
+  }
+
+  // ======================================================================================================================
+  // HOME CHARACTER (menu_home_chara_ui, menu_home_chara_cell): the mascot's looks, all unlocked; the one set stands at the top
+  async buildChara() {
+    const view = new PIXI.Container();
+    view.addChild(cover('/ui/bg_common_01.png'));
+    const f = frame();
+    view.addChild(f);
+    const bar = new PIXI.Container();
+    bar.addChild(imgAt('img_base_title_01', FW / 2, 110, 1480, 99));
+    labelAt(bar, t('menu_home_character_title'), FW / 2, 110, { size: 44, color: '#ffffff', w: 600 });
+    f.addChild(bar);
+    // the preview, above the list
+    const prev = this.mascot(0.62);
+    prev.position.set(FW / 2, 380);
+    f.addChild(prev);
+    const list = OUTFITS;
+    const ROW = 234;
+    let current = settings.homeChara;
+    const scroll = new ScrollList({
+      x: VIS_X0 + (VIS_W - 1040) / 2 - 10, y: 600, w: 1040, h: FH - 600 - 220, rowH: ROW, count: list.length, pad: 10,
+      build: i => this.charaCell(list[i], () => current, id => {
+        current = settings.homeChara = id;
+        saveSettings();
+        prev.setOutfit(id);
+        prev.react();
+        scroll.refresh();
+        this.toast(t('menu_home_character_set_msg', `ユメ（${list[i].name}）`));
+      }, id => { prev.setOutfit(id); prev.react(); }),
+    });
+    f.addChild(scroll.view);
+    scroll.reveal(Math.max(0, list.findIndex(c => c.id === current)));
+    this.backButtons(f, () => this.show('home'), false);
+    const screen = { view, list: scroll, leave: () => scroll.destroy() };
+    screen.enter = () => clip('menu_home_chara_ui_entry', { safe_area: f });
+    return screen;
+  }
+
+  charaCell(c, current, onSet, onPreview) {
+    const v = new PIXI.Container();
+    const base = imgAt('menu_home_chara_base', 520, 112, 1018, 224);
+    v.addChild(base);
+    v.addChild(imgAt('img_line_01', 520 + 119, 87, 734, 4));
+    // root_ic (180 x 180): the look, small
+    const ic = new PIXI.Container();
+    ic.position.set(520 - 389, 114);
+    ic.addChild(imgAt('img_adv_quest_base_01', 0, 0, 170, 175));
+    const mini = new Mascot(c.id, 0.3);
+    mini.y = -6;
+    ic.addChild(mini);
+    v.addChild(ic);
+    labelAt(v, `ユメ（${c.name}）`, 520 + 105, 112 - 66 + 4, { size: 44, color: '#51505a', w: 710, align: 'left', spacing: 1 });
+    labelAt(v, 'タップでプレビュー', 520 - 59 + 40, 112 + 0, { size: 28, color: '#8a8794', w: 460, align: 'left', font: 'DB' });
+    // the row (outside the button) previews the look
+    base.interactive = true;
+    base.on('pointertap', () => onPreview(c.id));
+    ic.interactive = true;
+    ic.on('pointertap', () => onPreview(c.id));
+    const on = current() === c.id;
+    if (on) {
+      v.addChild(imgAt('menu_home_chara_selecting', 520 + 314, 112 + 36, 354, 83));
+      labelAt(v, t('menu_home_character_setting'), 520 + 314, 112 + 36, { size: 44, color: '#ffffff', w: 256, spacing: 1 });
+    } else {
+      const b = commonButton(t('menu_home_character_set'), () => onSet(c.id), { kind: 'purple', w: 300, h: 83, size: 44 });
+      b.position.set(520 + 314, 112 + 46);
+      v.addChild(b);
+    }
+    return v;
+  }
+
+  // ======================================================================================================================
+  // DIALOGS (img_base_dialog_01 with its deco, the title in Matisse 52, the black behind at 0.6)
+  dialog(title, { width = 907, height = 900 } = {}) {
+    const d = { view: new PIXI.Container() };
+    d.view.zIndex = 100 + this.dialogs.length;
+    const black = fill(W, H, 0x000000, 0.6);
+    black.interactive = true;
+    black.on('pointertap', e => e.stopPropagation());
+    d.view.addChild(black);
+    const f = frame();
+    d.view.addChild(f);
+    const box = new PIXI.Container();
+    box.position.set(FW / 2, FH / 2 - height / 2);
+    f.addChild(box);
+    box.addChild(imgAt('img_base_dialog_01', 0, height / 2, width, height));
+    // img_line: the glowing frame, 20 outside the window all round (anchors 0-1, sizeDelta 40)
+    box.addChild(imgAt('img_dialog_deco_02', 0, height / 2, width + 40, height + 40));
+    labelAt(box, title, 0, 100, { size: 52, color: '#51505a', w: 716 });
+    box.addChild(imgAt('img_dialog_deco_03', 0, 160, 734, 57));
+    d.body = new PIXI.Container();
+    d.body.position.set(0, 190);
+    box.addChild(d.body);
+    d.box = box; d.f = f; d.black = black;
+    this.layer.addChild(d.view);
+    this.dialogs.push(d);
+    // menu_option_drama_dialog_entry: the window scales from 0.9 with a slight overshoot as it fades in; the black fades
+    box.pivot.y = 0; box.y = FH / 2 - height / 2;
+    const cy = FH / 2;
+    const setScale = s => { box.scale.set(s); box.y = cy - (height / 2) * s; };
+    d.view.alpha = 0;
+    tween(270, k => { d.view.alpha = Math.min(1, k * 1.6); setScale(0.9 + 0.1 * k); }, ease.back);
+    return d;
+  }
+
+  async closeDialog(d) {
+    const i = this.dialogs.indexOf(d);
+    if (i < 0) return;
+    this.dialogs.splice(i, 1);
+    d.onClose?.();
+    await tween(180, k => { d.view.alpha = 1 - k; });
+    d.view.destroy({ children: true });
+    d.after?.();
+  }
+
+  closeDialogs() { for (const d of [...this.dialogs]) { this.dialogs.splice(this.dialogs.indexOf(d), 1); d.onClose?.(); d.view.destroy({ children: true }); } }
+
+  // a message with buttons: [[label, fn, 'purple'|'white']]
+  confirm(title, text, buttons, { autoMs = 0 } = {}) {
+    const lines = Math.max(1, Math.ceil(String(text).length / 18) + (String(text).match(/\n/g) || []).length);
+    const textH = Math.min(420, 60 + lines * 54);
+    const h = 190 + textH + buttons.length * 120 + 60;
+    const d = this.dialog(title, { height: h });
+    labelAt(d.body, text, 0, textH / 2 + 10, { size: 40, color: '#51505a', w: 760, h: textH, font: 'DB', wrap: true });
+    buttons.forEach(([txt, fn, kind], i) => {
+      const b = commonButton(txt, () => { this.closeDialog(d); fn?.(); }, { kind: kind || (i === 0 ? 'purple' : 'white'), w: 560 });
+      b.position.set(0, textH + 70 + i * 120);
+      d.body.addChild(b);
+      if (i === 0) d.primary = () => { this.closeDialog(d); fn?.(); };
+    });
+    if (autoMs) setTimeout(() => { if (this.dialogs.includes(d)) d.primary?.(); }, autoMs);
+    return d;
+  }
+
+  toast(text) {
+    const v = new PIXI.Container();
+    v.zIndex = 1000;
+    const f = frame();
+    v.addChild(f);
+    const box = new PIXI.Container();
+    box.position.set(FW / 2, FH * 0.42);
+    box.addChild(imgAt('img_base_common_01', 0, 0, 860, 120, { tint: 0x2a2633, alpha: 0.92 }));
+    labelAt(box, text, 0, 0, { size: 38, color: '#ffffff', w: 800, font: 'DB' });
+    f.addChild(box);
+    this.layer.addChild(v);
+    tween(200, k => { v.alpha = k; box.y = FH * 0.42 + 20 * (1 - k); })
+      .then(() => new Promise(r => setTimeout(r, 1300)))
+      .then(() => tween(260, k => { v.alpha = 1 - k; }))
+      .then(() => v.destroy({ children: true }));
+  }
+
+  // ---- options (menu_option_drama_dialog_ui, extended with sound and the home music) ----
+  openSettings() {
+    const d = this.dialog(t('adv_menu_setting'), { height: 1640 });
+    let y = 10;
+    const section = title => {
+      labelAt(d.body, title, 0, y + 31, { size: 40, color: '#51505a', w: 720 });
+      d.body.addChild(imgAt('img_line_01', 0, y + 64, 790, 4));
+      y += 80;
+    };
+    // 文字送り速度: the 3-slide cell
+    section(t('menu_adv_text_speed_title'));
+    d.body.addChild(this.slide3([t('menu_adv_text_speed_middle'), t('menu_adv_text_speed_high'), t('menu_adv_text_speed_all')],
+      settings.textSpeed, v => { settings.textSpeed = v; this.player.textOption = v; saveSettings(); }, y));
+    y += 170;
+    // play: auto and x5 at the start
+    section('プレイ');
+    d.body.addChild(this.check('オートモードで始める', settings.auto, v => { settings.auto = v; saveSettings(); }, y + 40));
+    d.body.addChild(this.check('×5 速度モードで始める', settings.speed, v => { settings.speed = v; saveSettings(); }, y + 120));
+    y += 180;
+    // sound
+    // (the client's sound labels are not in the text table: setting_dialog_sound_* are keys of the title screen's dialog)
+    section('サウンド');
+    for (const [key, name] of [['bgm', 'BGM'], ['se', 'SE'], ['voice', 'ボイス']]) {
+      d.body.addChild(this.slider(name, settings[key], v => { settings[key] = v; this.applyAudioSettings(); saveSettings(); }, y + 50));
+      y += 110;
+    }
+    y += 10;
+    // home music
+    section('ホームBGM');
+    const pick = new PIXI.Container();
+    pick.y = y + 50;
+    const nameL = labelAt(pick, '', 0, 0, { size: 34, color: '#51505a', w: 560, font: 'DB' });
+    const show = () => nameL.set(settings.homeBgm.replace(/^bgm_/, '') + (settings.homeBgm === 'bgm_sim_home' ? '（標準）' : ''));
+    const step = dir => {
+      const i = this.bgmList.indexOf(settings.homeBgm);
+      settings.homeBgm = this.bgmList[(i + dir + this.bgmList.length) % this.bgmList.length];
+      saveSettings(); show();
+      if (this.screen !== 'game') { this.stage.stopBgm(0.2); this.homeMusic(); }
+    };
+    for (const dir of [-1, 1]) {
+      const b = new PIXI.Container();
+      const face = new PIXI.Container();
+      const arrow = imgAt('img_choose_base_arrow', 0, 0, 40, 60);
+      if (dir < 0) arrow.scale.x *= -1, arrow.x += 40;
+      face.addChild(imgAt('btn_slider_02', 0, 0, 90, 90), imgAt('btn_slider_01', 0, -8, 90, 90));
+      labelAt(face, dir < 0 ? '◀' : '▶', 0, -8, { size: 34, color: '#51505a', w: 60 });
+      b.addChild(face);
+      b.x = dir * 340;
+      button(b, () => step(dir), { hit: new PIXI.Circle(0, 0, 60), press: face });
+      pick.addChild(b);
+    }
+    show();
+    d.body.addChild(pick);
+    y += 120;
+    const close = commonButton('閉じる', () => this.closeDialog(d), { w: 546 });
+    close.position.set(0, y + 70);
+    d.body.addChild(close);
+  }
+
+  // OptionSlider with 3 stops (menu_option_3slide_cell): titles above, the track with its stops, the round handle
+  slide3(names, value, onChange, y) {
+    const v = new PIXI.Container();
+    v.y = y;
+    const xs = [-303, 0, 303];
+    names.forEach((n, i) => labelAt(v, n, xs[i], 40, { size: 36, color: '#51505a', w: 222, font: 'DB' }));
+    v.addChild(imgAt('img_slider_01', 0, 108, 620, 5));
+    const dots = xs.map((x, i) => { const s = i === 1 ? 30 : 40; const g = imgAt('ic_check_off', x * 0.95, 108, s, s); v.addChild(g); return g; });
+    const handle = new PIXI.Container();
+    handle.addChild(imgAt('btn_slider_02', 0, 0, 78, 78), imgAt('btn_slider_01', 0, -10, 78, 78));
+    v.addChild(handle);
+    const set = (i, anim) => {
+      value = i;
+      const x = xs[i] * 0.95;
+      if (anim) { const x0 = handle.x; tween(150, k => { handle.x = x0 + (x - x0) * k; }); } else handle.x = x;
+      handle.y = 108;
+      dots.forEach((dt, j) => { dt.alpha = j === i ? 0 : 1; });
+    };
+    set(value, false);
+    v.interactive = true;
+    v.hitArea = new PIXI.Rectangle(-420, 0, 840, 165);
+    let drag = false;
+    const at = e => {
+      const p = e.data.getLocalPosition(v);
+      const i = xs.reduce((b, x, j) => (Math.abs(p.x - x) < Math.abs(p.x - xs[b]) ? j : b), 0);
+      if (i !== value) { set(i, true); click(); onChange(i); }
+    };
+    v.on('pointerdown', e => { drag = true; at(e); });
+    v.on('pointermove', e => { if (drag) at(e); });
+    v.on('pointerup', () => { drag = false; });
+    v.on('pointerupoutside', () => { drag = false; });
+    return v;
+  }
+
+  // a continuous volume slider in the same parts, 0..1 in tenths
+  slider(name, value, onChange, y) {
+    const v = new PIXI.Container();
+    v.y = y;
+    labelAt(v, name, -330, 0, { size: 36, color: '#51505a', w: 180, align: 'left', font: 'DB' });
+    const X0 = -200, X1 = 300;
+    v.addChild(imgAt('img_slider_01', (X0 + X1) / 2, 0, X1 - X0, 5));
+    const handle = new PIXI.Container();
+    handle.addChild(imgAt('btn_slider_02', 0, 0, 70, 70), imgAt('btn_slider_01', 0, -9, 70, 70));
+    v.addChild(handle);
+    const val = labelAt(v, '', 375, 0, { size: 34, color: '#51505a', w: 90, font: 'B' });
+    const set = x => {
+      value = Math.round(Math.max(0, Math.min(1, x)) * 10) / 10;
+      handle.x = X0 + (X1 - X0) * value;
+      val.set(String(Math.round(value * 10)));
+    };
+    set(value);
+    v.interactive = true;
+    v.hitArea = new PIXI.Rectangle(X0 - 50, -50, X1 - X0 + 100, 100);
+    let drag = false;
+    const at = e => { const p = e.data.getLocalPosition(v); const old = value; set((p.x - X0) / (X1 - X0)); if (value !== old) onChange(value); };
+    v.on('pointerdown', e => { e.stopPropagation(); drag = true; at(e); });
+    v.on('pointermove', e => { if (drag) at(e); });
+    v.on('pointerup', () => { if (drag) click(); drag = false; });
+    v.on('pointerupoutside', () => { drag = false; });
+    return v;
+  }
+
+  // menu_option_check_cell: the check box and its title
+  check(text, value, onChange, y) {
+    const v = new PIXI.Container();
+    v.y = y;
+    const off = imgAt('ic_check_off', -273 - 60, 0, 59, 59), on = imgAt('ic_check_on', -273 - 60, 0, 59, 59);
+    v.addChild(off, on);
+    labelAt(v, text, -273 - 60 + 383, 0, { size: 38, color: '#51505a', w: 669, align: 'left', font: 'DB' });
+    const set = b => { value = b; on.visible = b; off.visible = !b; };
+    set(value);
+    button(v, () => { set(!value); onChange(value); }, { hit: new PIXI.Rectangle(-380, -40, 760, 80) });
+    return v;
+  }
+
+  toggleFullscreen() {
+    const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    p?.catch?.(() => {});
+    setTimeout(() => { if (this.screen === 'home') this.show('home'); }, 300);
+  }
+
+  // ======================================================================================================================
+  // IN-GAME MENU (menu_dialog_ui with the ADV menu's entries)
+  openMenu() {
+    if (this.dialogs.length || this.screen !== 'game') return;
+    this.snapshot = this.capture();
+    const wasAuto = this.player.auto;
+    if (wasAuto) this.player.setAuto(false);                 // the story waits while the menu is open
+    const entries = [
+      ['セーブ', () => this.openSaves('save')],
+      ['ロード', () => this.openSaves('load')],
+      [t('adv_menu_setting'), () => this.openSettings()],
+      ['ログ', () => this.player.openLog?.()],
+      [t('adv_menu_resume'), () => this.goHome()],
+    ];
+    const d = this.dialog(t('adv_menu_title'), { height: 190 + entries.length * 125 + 170 });
+    entries.forEach(([txt, fn], i) => {
+      const b = commonButton(txt, () => {
+        if (i === 4 || i === 3) { this.closeDialog(d); fn(); } else fn();
+      }, { kind: i === 4 ? 'purple' : 'white', w: 614 });
+      b.position.set(0, 60 + i * 125);
+      d.body.addChild(b);
+    });
+    const close = commonButton('閉じる', () => this.closeDialog(d), { w: 400 });
+    close.position.set(0, 60 + entries.length * 125 + 40);
+    d.body.addChild(close);
+    d.onClose = () => { if (wasAuto && this.screen === 'game') this.player.setAuto(true); };
+  }
+
+  // ---- save / load ----
+  // the screen as a small JPEG for a save slot (the story stage only, no shell)
+  capture() {
+    try {
+      const vis = this.layer.visible;
+      this.layer.visible = false;
+      this.app.renderer.render(this.app.stage);
+      const src = this.app.view;
+      this.layer.visible = vis;
+      const c = document.createElement('canvas');
+      c.width = 240; c.height = 320;
+      c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+      return c.toDataURL('image/jpeg', 0.72);
+    } catch { return null; }
+  }
+
+  // the current point: section, line, the player's points, what the line says
+  point() {
+    const h = this.history?.at(-1);
+    if (!h?.section) return null;
+    const l = h.line || {};
+    return {
+      section: h.section.id, line: h.id, points: [...(h.points || this.player.points || [0, 0, 0, 0])],
+      speaker: l.msg_character || '', text: (l.msg_character ? `${l.msg_character}「${l.msg_text}」` : l.msg_text || '').replace(/\n/g, ''),
+      time: Date.now(),
+    };
+  }
+
+  autosave(withThumb = false) {
+    const p = this.point();
+    if (!p) return;
+    if (withThumb || !this.saves.auto?.thumb) p.thumb = withThumb ? this.capture() : null;
+    else p.thumb = this.saves.auto.thumb;
+    this.saves.auto = p;
+    this.persist();
+  }
+
+  persist() {
+    if (store.set(SAVE_KEY, this.saves)) return;
+    // full: drop the thumbnails of the oldest slots and retry
+    const slots = Object.entries(this.saves).filter(([, s]) => s?.thumb).sort((a, b) => a[1].time - b[1].time);
+    for (const [, s] of slots) { s.thumb = null; if (store.set(SAVE_KEY, this.saves)) return; }
+  }
+
+  markCleared(sectionId) {
+    this.progress.cleared[sectionId] = true;
+    store.set(PROGRESS_KEY, this.progress);
+  }
+
+  openSaves(mode) {
+    const d = this.dialog(mode === 'save' ? 'セーブ' : 'ロード', { height: 1700 });
+    const keys = [...(mode === 'load' ? ['auto'] : []), ...Array.from({ length: SLOTS }, (_, i) => `s${i + 1}`)];
+    const ROW = 190;
+    const list = new ScrollList({
+      x: -415, y: 10, w: 820, h: 1270, rowH: ROW, count: keys.length,
+      build: i => this.saveRow(keys[i], mode, () => {
+        const k = keys[i], s = this.saves[k];
+        if (mode === 'load') {
+          if (!s) return;
+          this.confirm('ロード', `${this.slotName(k)}をロードしますか？`, [['ロードする', () => { this.closeDialogs(); this.loadSave(s); }], ['キャンセル', null]]);
+        } else {
+          const doSave = () => {
+            const p = this.point();
+            if (!p) return;
+            p.thumb = this.snapshot || this.capture();
+            this.saves[k] = p;
+            this.persist();
+            list.refresh();
+            this.toast('セーブしました');
+          };
+          if (s) this.confirm('セーブ', `${this.slotName(k)}に上書きしますか？`, [['上書きする', doSave], ['キャンセル', null]]);
+          else doSave();
+        }
+      }),
+    });
+    d.body.addChild(list.view);
+    d.list = list;
+    const close = commonButton('閉じる', () => this.closeDialog(d), { w: 546 });
+    close.position.set(0, 1360);
+    d.body.addChild(close);
+    d.onClose = () => list.destroy();
+  }
+
+  slotName(k) { return k === 'auto' ? 'オートセーブ' : `No.${pad2(+k.slice(1))}`; }
+
+  saveRow(k, mode, onTap) {
+    const s = this.saves[k];
+    const v = new PIXI.Container();
+    const face = new PIXI.Container();
+    v.addChild(face);
+    face.addChild(imgAt('menu_home_chara_base', 410, 90, 810, 176));
+    // the thumbnail (3:4 stage) at the left
+    const th = new PIXI.Container();
+    th.position.set(80, 90);
+    th.addChild(imgAt('img_base_common_01', 0, 0, 118, 156, { tint: 0x2a2633 }));
+    if (s?.thumb) {
+      const sp = PIXI.Sprite.from(s.thumb);
+      sp.anchor.set(0.5); sp.width = 112; sp.height = 150;
+      th.addChild(sp);
+    }
+    face.addChild(th);
+    labelAt(face, this.slotName(k), 260, 40, { size: 34, color: k === 'auto' ? '#c0508a' : '#51505a', w: 200, align: 'left' });
+    if (s) {
+      const sec = this.story.find(x => x.id === s.section);
+      labelAt(face, stamp(s.time), 600, 40, { size: 28, color: '#8a8794', w: 360, align: 'right', font: 'DB' });
+      labelAt(face, sec ? this.sectionLabel(sec) : `#${s.section}`, 470, 88, { size: 32, color: '#51505a', w: 620, align: 'left', font: 'B' });
+      labelAt(face, clean(s.text).slice(0, 34) || '—', 470, 134, { size: 26, color: '#6c6878', w: 620, align: 'left', font: 'DB' });
+    } else {
+      labelAt(face, 'NO DATA', 470, 100, { size: 36, color: '#b0acbb', w: 620, align: 'left' });
+      if (mode === 'load') face.alpha = 0.6;
+    }
+    button(v, onTap, { hit: new PIXI.Rectangle(5, 2, 810, 176), press: face });
+    return v;
+  }
+
+  loadSave(s) {
+    const sec = this.story.find(x => x.id === s.section);
+    if (!sec) { this.toast('このセーブのセクションは見つかりません'); return; }
+    this.startStory(sec, s.line, { points: s.points, resume: true, loaded: true });
+  }
+
+  // keys while the shell has the input; returns true when handled
+  key(e) {
+    if (this.dialogs.length) {
+      const d = this.dialogs.at(-1);
+      if (e.key === 'Escape' || e.key === 'Backspace') { this.closeDialog(d); return true; }
+      if ((e.key === 'Enter' || e.key === ' ') && d.primary) { d.primary(); return true; }
+      return true;
+    }
+    if (this.screen === 'game') {
+      if (e.key === 'Escape' || e.key === 'm') { this.openMenu(); return true; }
+      return false;
+    }
+    if (this.current?.keys?.(e)) return true;
+    if (e.key === 'Escape' || e.key === 'Backspace') {
+      if (this.screen === 'sections') this.show('story');
+      else if (this.screen !== 'home') this.show('home');
+      return true;
+    }
+    if (e.key === 'f') { this.toggleFullscreen(); return true; }
+    return true;
+  }
+}
+
+// where each scene starts: the first line of the scene met walking the script from its first line (all branches, breadth first)
+export function sceneStarts(lines) {
+  const by = new Map(lines.map(x => [x.scenario_id, x]));
+  const first = new Map(), seen = new Set(), queue = [lines[0]?.scenario_id];
+  while (queue.length) {
+    const id = queue.shift();
+    if (seen.has(id) || !by.has(id)) continue;
+    seen.add(id);
+    const x = by.get(id), sc = x._src?.scene;
+    if (sc != null && !first.has(sc)) first.set(sc, id);
+    for (const b of x.branch_list) {
+      const tr = b.transition_list?.[0];
+      if (tr && tr.next_scenario_label !== 'FINISH') queue.push(tr.next_scenario_id);
+    }
+  }
+  for (const x of lines) if (x._src?.scene != null && !first.has(x._src.scene)) first.set(x._src.scene, x.scenario_id);
+  return first;
+}

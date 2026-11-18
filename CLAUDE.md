@@ -48,7 +48,9 @@ node viewer/tools/run.mjs detect "placement=keep&out=cards_x.json" --workers 4
 .venv/Scripts/python.exe -I -X utf8 analysis/scripts/frame_store.py build --workers 4
 .venv/Scripts/python.exe -I -X utf8 analysis/scripts/pipeline.py status
 
-# play the story: double-click play.bat (starts or reuses the viewer on 5180, opens the browser); ?dev = developer view
+# play: double-click run.bat (starts or reuses the viewer on 5180, opens the game's home screen); ?dev = developer view
+# the shell's menu assets (prefabs, sprites, clips, text table): after a fresh extraction
+.venv/Scripts/python.exe -I -X utf8 viewer/tools/extract_shell.py
 # interactive viewer (port 5180): use the preview tool, not a shell
 npm run dev --prefix viewer
 ```

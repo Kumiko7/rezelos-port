@@ -6,7 +6,7 @@ unattended run (`?compare=`, `?detect`, `?framing`) switches to it on its own, s
 
 ## Launcher
 
-`play.bat` at the repo root (CRLF, pinned by `.gitattributes`: `*.bat text eol=crlf`). Double-click it:
+`run.bat` at the repo root (was `play.bat`; the game shell replaced the story menu, `docs/notes/launcher.md`) (CRLF, pinned by `.gitattributes`: `*.bat text eol=crlf`). Double-click it:
 
 - If something on `http://localhost:5180/` already serves `data/index.json` (another window, or a session's preview),
   it opens that page and exits.

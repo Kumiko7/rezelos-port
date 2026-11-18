@@ -1,10 +1,10 @@
 @echo off
-rem Re:Zero Lost in Memories - story viewer. Double-click to play.
+rem Re:Zero Lost in Memories - opens the game (home menu, story select, in-game menu). Double-click to play.
 rem Starts the viewer (viewer\, Vite dev server on port 5180) and opens it in the default browser.
 rem A viewer already running on 5180 is reused. Close this window to stop the viewer.
 setlocal
 cd /d "%~dp0"
-title Re:Zero Lost in Memories - story viewer
+title Re:Zero Lost in Memories
 set "URL=http://localhost:5180/"
 
 rem already running (another window, or a Claude session's preview): just open the page
@@ -28,8 +28,8 @@ if not exist "viewer\node_modules\vite" (
   call npm install --prefix viewer || ( pause & exit /b 1 )
 )
 
-echo Starting the story viewer at %URL%
-echo The browser opens when it is ready. Close this window to stop the viewer.
+echo Starting Re:Zero Lost in Memories at %URL%
+echo The game opens in your browser when it is ready. Close this window to stop it.
 echo.
 call npm run dev --prefix viewer -- --open --strictPort
 if errorlevel 1 (
