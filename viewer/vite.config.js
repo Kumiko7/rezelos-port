@@ -15,24 +15,29 @@ function send(file, res, range) {
   stream.pipe(res);
 }
 
+// a file with Range support (video and audio seek with ranges)
+function serveFile(file, req, res, type) {
+  const size = fs.statSync(file).size;
+  const range = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+  if (!range) {
+    res.writeHead(200, { 'Content-Length': size, 'Content-Type': type, 'Accept-Ranges': 'bytes' });
+    return send(file, res);
+  }
+  const start = range[1] ? +range[1] : 0;
+  const end = range[2] ? +range[2] : Math.min(start + 8 * 1024 * 1024, size - 1);
+  res.writeHead(206, {
+    'Content-Range': `bytes ${start}-${end}/${size}`, 'Accept-Ranges': 'bytes',
+    'Content-Length': end - start + 1, 'Content-Type': type,
+  });
+  send(file, res, { start, end });
+}
+
 function recordings() {
   const setup = server => {
     server.middlewares.use('/recordings', (req, res, next) => {
       const file = path.join(RECORDINGS, decodeURIComponent(req.url.split('?')[0]));
       if (!file.startsWith(RECORDINGS) || !fs.existsSync(file)) return next();
-      const size = fs.statSync(file).size;
-      const range = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
-      if (!range) {
-        res.writeHead(200, { 'Content-Length': size, 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes' });
-        return send(file, res);
-      }
-      const start = range[1] ? +range[1] : 0;
-      const end = range[2] ? +range[2] : Math.min(start + 8 * 1024 * 1024, size - 1);
-      res.writeHead(206, {
-        'Content-Range': `bytes ${start}-${end}/${size}`, 'Accept-Ranges': 'bytes',
-        'Content-Length': end - start + 1, 'Content-Type': 'video/mp4',
-      });
-      send(file, res, { start, end });
+      serveFile(file, req, res, 'video/mp4');
     });
   };
   return { name: 'recordings', configureServer: setup, configurePreviewServer: setup };
@@ -93,17 +98,48 @@ function snaps() {
 
 // `vite preview` of a build (e.g. a long detection run, isolated from source edits):
 // public/ (~1 GB) is served from disk instead of being copied into the build.
+// The dev server does not watch public/ (30k files: the watcher held the first page for about 17 s), so Vite serves only
+// the files it listed at start-up; files written since (build_data.py while a server runs) are served from disk here.
 const PUBLIC = path.resolve(__dirname, 'public');
-const TYPES = { '.json': 'application/json', '.png': 'image/png', '.ogg': 'audio/ogg', '.webm': 'video/webm',
+const TYPES = { '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.ogg': 'audio/ogg', '.webm': 'video/webm',
                 '.js': 'text/javascript', '.fnt': 'text/xml', '.moc3': 'application/octet-stream' };
 
+function publicFile(req) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return null;
+  let file;
+  try { file = path.join(PUBLIC, decodeURIComponent(req.url.split('?')[0])); } catch { return null; }
+  if (!file.startsWith(PUBLIC + path.sep)) return null;
+  try { return fs.statSync(file).isFile() ? file : null; } catch { return null; }
+}
+
 function publicFromDisk() {
+  let known = null;                   // public/ as listed at start-up (Vite's own list is made at the same moment)
+  const list = async dir => {
+    const out = new Set();
+    const walk = async d => {
+      for (const e of await fs.promises.readdir(d, { withFileTypes: true })) {
+        const p = path.join(d, e.name);
+        if (e.isDirectory()) await walk(p); else out.add(p);
+      }
+    };
+    await walk(dir).catch(() => {});
+    return out;
+  };
   return {
     name: 'public-from-disk',
+    configureServer(server) {
+      const ready = list(PUBLIC).then(s => { known = s; });
+      server.middlewares.use(async (req, res, next) => {
+        if (!known) await ready;
+        const file = publicFile(req);
+        if (!file || known.has(file)) return next();
+        serveFile(file, req, res, TYPES[path.extname(file)] || 'application/octet-stream');
+      });
+    },
     configurePreviewServer(server) {
       server.middlewares.use((req, res, next) => {
-        const file = path.join(PUBLIC, decodeURIComponent(req.url.split('?')[0]));
-        if (!file.startsWith(PUBLIC) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return next();
+        const file = publicFile(req);
+        if (!file) return next();
         res.setHeader('Content-Type', TYPES[path.extname(file)] || 'application/octet-stream');
         send(file, res);
       });
@@ -143,7 +179,16 @@ function linearLive2D() {
 
 export default defineConfig({
   plugins: [recordings(), frames(), snaps(), publicFromDisk(), linearLive2D()],
-  server: { port: 5180 },
+  // Start-up (run.bat): the dependency scanner takes every .html under the root as an entry by default, and the builds in
+  // dist*/ made it crawl their bundles before the first page could load (16 s on a cold start). Only the page is an entry,
+  // the two libraries are pre-bundled from the cached metadata, and the generated folders are not watched.
+  optimizeDeps: { entries: ['index.html'], include: ['pixi.js', 'pixi-live2d-display/cubism4'] },
+  server: {
+    port: 5180,
+    watch: { ignored: ['**/public/**', '**/dist/**', '**/dist-*/**', '**/extract/**', '**/tools/**'] },
+    // the modules the home screen needs, transformed while the browser opens
+    warmup: { clientFiles: ['./src/main.js', './src/shell/*.js', './src/stage.js', './src/player.js', './src/unityui.js'] },
+  },
   build: { copyPublicDir: false },
   preview: { port: 5181 },
 });

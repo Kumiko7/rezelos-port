@@ -195,8 +195,12 @@ export class Animator {
     const exit = await nextState(this.id, name);
     const [m, w, idle] = await Promise.all([this.motion(name), exit ? this.motion(`AC_${this.id}_${exit[0]}`) : null,
       this.act ? null : this.motion(`AC_${this.id}_act_normal_w`)]);
-    if (!m || seq !== this.seq) return;                // a later play / idle (or a direct set: seq++) wins
+    if (seq !== this.seq) return;                      // a later play / idle (or a direct set: seq++) wins
     if (!this.act && idle) { this.act = idle; this.actT = 0; }     // a card that just came on: from its default state
+    // No such motion (AC_<id>__default, detection's name for the idle state, has no file): the state stays as it is. It
+    // used to return before the line above, so a card whose idle() this call superseded (its load still running: taps
+    // fast-forwarding the swap) was left with no state at all and stood frozen in its default pose.
+    if (!m) return;
     this.fade = this.act && fade > 0 ? { m: this.act, t: this.actT, el: 0, dur: fade } : null;
     this.act = m; this.actNext = w; this.actT = 0;
     this.actExit = exit ? exit[1] : ACT_EXIT; this.actBlend = exit ? exit[2] : LOOP_FADE;

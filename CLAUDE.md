@@ -51,6 +51,8 @@ node viewer/tools/run.mjs detect "placement=keep&out=cards_x.json" --workers 4
 # play: double-click run.bat (starts or reuses the viewer on 5180, opens the game's home screen); ?dev = developer view
 # the shell's menu assets (prefabs, sprites, clips, text table): after a fresh extraction
 .venv/Scripts/python.exe -I -X utf8 viewer/tools/extract_shell.py
+# the gallery's pictures (character cards, 記憶結晶) and the home backgrounds
+.venv/Scripts/python.exe -I -X utf8 viewer/tools/extract_gallery.py --workers 4
 # interactive viewer (port 5180): use the preview tool, not a shell
 npm run dev --prefix viewer
 ```

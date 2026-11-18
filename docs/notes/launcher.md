@@ -21,12 +21,13 @@ All layout is in the client's 1080 x 1920 GUI frame (SetCanvasBounds), scaled 0.
 the prefabs' RectTransforms converted to a top-left origin.
 
 - **Home** (`home_ui`, Stella.Scenes.Home2):
-  - the background, `adv_bg169a_memory`, the flat version of `home_bg000`'s atlas;
+  - the background chosen on the home-character screen (背景選択), by default `adv_bg169a_memory`, the flat version of
+    `home_bg000`'s atlas;
   - the home character at `live2d_root`, using the actual Live2D model from the story viewer, reacting to taps with character-specific motions and lip-synced speech in the balloon (`base_balloon_01`), with head and eyeball pointer tracking;
   - the diamond main buttons at `root_main_btn`: ストーリー, ロード, ホームキャラ (`btn_home_main_01` / `_02`, titles in
     Matisse 44 #f0eeff, deco 22 #cec8ff);
   - the round MENU button at `root_menu_btn`: 設定;
-  - a 全画面 sub button;
+  - a ギャラリー sub button (`ic_memory_card`) under it, opening the picture viewer (full screen is in the settings);
   - the mission banner at `root_mission`, used here as the resume point (CONTINUE, section, time, line, 再開する).
 
   Entry follows `home_ui_entry`: a scale from 0.97 and a fade, then the buttons.
@@ -94,8 +95,10 @@ Browsers keep audio off until the page is used, so the home music starts on the 
 | --- | --- |
 | Esc | Story: open or close the in-game menu. Shell: close the dialog, or go back a screen |
 | Enter / Space | The dialog's first button. In the story: advance |
-| ↑ ↓ | Move the chapter focus |
-| F | Full screen |
+| ↑ ↓ | Move the chapter focus. Picture viewer: switch 覚醒 / 通常 |
+| ← → | Picture viewer: the previous / next picture |
+| Ctrl | Story: a press goes straight to the next line (typing, transitions and a playing clip end); held for 0.3 s it skips line after line, 70 ms each, until a choice |
+| F | Full screen (also 全画面表示 in the settings) |
 | L, Backspace, the wheel | As before in the story (log, step back) |
 
 ## The home character
@@ -128,6 +131,76 @@ Each step skips what is already there:
 4. Extracts 23 UI clips.
 5. Writes the text table (`viewer/public/ui/text.json`) and `bg_common_01`.
 6. Writes `viewer/public/data/bgm_list.json`.
+
+The gallery and the home backgrounds come from a second script (1,470 pictures, 151 MB; a re-run extracts only what is
+missing; 0 failures on the first full run):
+
+```bash
+.venv/Scripts/python.exe -I -X utf8 viewer/tools/extract_gallery.py --workers 4     # --limit 3 for a test run
+```
+
+1. The flat home pictures `home_bg001a_memory`, `home_bg002a_memory_door`, `home_bg003a_memory_outerrim` into
+   `viewer/public/bg`, and `data/home_bgs.json`: those, `home_bg000` (`adv_bg169a_memory`) and every
+   `home_bg_adv_bg*` / `home_bg_bg*` prefab whose story background is in `viewer/public/bg` (15 in all; `onsen`,
+   `castle_queen`, `baseball` and `demoncastle` have no flat picture in the bundles).
+2. Character cards: `cardlarge_<id>a/b` as JPEG 1440 high in `gallery/card/`, `cardface_<id>a/b` as 200 x 200 thumbnails
+   in `gallery/thumb/`. 192 of the 194 `cardlarge` ids are `BattleCard` ids in the cached master data
+   (`type=Card`), which gives the name, rarity and `card_character_id` (`BattleCardCharacter`: the character's name).
+   `cardlarge_<id>c` (21) is an overlay layer, 14 % opaque, not a picture of its own, and is left out.
+3. 記憶結晶 (`memorycardlarge_<id>`, 360) as JPEG 1440 wide in `gallery/memory/`, thumbnails from `memorycardface`.
+4. `data/gallery.json`: 49 characters with 192 cards, then the 360 記憶結晶.
+
+## Second pass (2026-11-18): fixes and additions
+
+- **The home character after the home-character screen.** Both screens show the same cached model (`Stage.model`). `show()`
+  builds the next screen first, which takes the model over, and then detached the old screen's model, which took it off
+  the new home screen; it came back only on a reload. `detachModel` now detaches a model only while it is still inside the
+  screen being left.
+- **The preview's mask.** A Graphics mask (scissor / stencil) does not clip a Live2D model, which draws with its own GL
+  state, so the preview character showed through the whole list. A sprite mask (a filter pass) clips it.
+- **Scrollbars** (`ScrollList`) work as on a PC: the handle can be dragged, and pressing the track above or below it moves
+  a page. The grip is 44 units wide; the handle lights while held.
+- **背景選択** (`gallery_bg_select_title`) on the home-character screen: the home backgrounds three to a row, the current
+  one marked 設定中; the preview shows the chosen background behind the character, and home uses it
+  (`settings.homeBg`, an id from `home_bgs.json`).
+- **Gallery** (`gallery_title_label`), the home screen's sub button in place of 全画面: the characters in a list on the left
+  with their card counts, then 記憶結晶 (`gallery_tab_support`); the cards four to a row with their rarity; a tap opens the
+  picture over the screen, with ◀ ▶ through the group and 覚醒 / 通常 for a card's two pictures. Thumbnail textures are freed
+  with their rows, a picture's with the viewer. The layout is not the client's gallery screen.
+- **Full screen** moved into the settings (プレイ: 全画面表示, following the browser's own state, Esc and F11 included). F still
+  toggles it.
+- **Ctrl in the story** (`Player.skipNow`, `setHoldSkip`): see the keys above. A clip is stopped (`Stage.stopMovie`), so
+  `showMovie` moves on. Choices always wait.
+- **Live2D freezing after quick taps.** `Animator.play(name)` returned before giving a card its idle state when the motion
+  did not exist. The player asks for `AC_<id>__default` (detection's name for the idle state, which has no file) on every
+  card that comes on screen, right after `setCharacter` started the card's `idle()`. When that idle load was still running
+  (taps fast-forward the swap to the next tick; a model's first load takes longer), `play` superseded it and set nothing,
+  and the card stood frozen in its default pose until another motion came. `play` now sets the idle state first and
+  returns only after. Checked: `idle()` followed at once by `play('AC_<id>__default')` on four freshly loaded models left
+  all four in their idle loop; 25 s of random taps on 1003 (53 lines, 35 card changes) left no card without a state.
+- **Ticker callbacks that throw** (`main.js`): Pixi's `Ticker.update` walks its callbacks with no catch, so one that throws
+  every frame stopped every callback after it (Live2D updates included) and, from the animation frame, the ticker itself.
+  Such a callback is now logged and removed. The first one caught was the home balloon's tween on a home screen already
+  left; the shell's `tween` and `clip` now end by themselves when their target is destroyed.
+- **Start-up.** From run.bat to the home screen:
+  - the dev server (`vite.config.js`): the file watcher over `viewer/public` (30,575 files) held the first module for
+    about 17 s on a cold start. `public/` is no longer watched; Vite serves the files it lists at start-up, and a
+    middleware serves files written since (with ranges). The dependency scan takes only `index.html` as an entry (it
+    also crawled the builds in `dist*/`), the two libraries are named, and the home screen's modules are warmed up.
+    Cold start, first module: 17 s → a few ms.
+  - the fonts (`unityui.js loadUI`): `PIXI.Loader` took about 5 s for the three BMFonts (an XHR document parse of each
+    1.1 MB `.fnt` before it requested the page, then the page). Fetched, parsed and installed directly, they are ready
+    at about 1.1 s.
+  - play mode shows the home screen once the fonts, the index and the home character are in. The story's GUI
+    (`player.init`), the log, the clip list and the comparison code (developer view only, now a dynamic import) load
+    behind it; `startStory` waits for them. Home on a warm page: 6.2 s → 2.6 s.
+  - the MessageChannel pump runs only in the developer view (it never stops and keeps a core busy). Play mode has a
+    33 ms timer that renders only when animation frames stop (a covered window, an embedded pane).
+  - leaving the story for home turns ×5 off, which also scaled the home character's animation and the menus' inertia.
+
+Checked in the browser preview: each item above. `node viewer/tools/run.mjs compare 1010:83-90` still runs (8 lines;
+its two 404s are the idle motions that have no file, as in earlier logs). `?dev` loads (796 sections). Not checked:
+full screen from the settings check (needs a real click), a phone-sized window.
 
 ## Checked (preview on a separate port; the 5180 viewer belonged to another session)
 

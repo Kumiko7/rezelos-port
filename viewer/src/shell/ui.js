@@ -171,13 +171,14 @@ export const ease = {
   back: t => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2,
 };
 
-// real-time tween (menus run on real time, never the story's speed mode)
+// real-time tween (menus run on real time, never the story's speed mode). A screen can be left while its tweens run: one
+// whose target has been destroyed (Pixi throws on its transform) just ends.
 export function tween(ms, fn, easing = ease.out) {
   return new Promise(resolve => {
     const t0 = performance.now();
     const step = () => {
       const k = Math.min(1, (performance.now() - t0) / ms);
-      fn(easing(k));
+      try { fn(easing(k)); } catch { PIXI.Ticker.shared.remove(step); resolve(); return; }
       if (k >= 1) { PIXI.Ticker.shared.remove(step); resolve(); }
     };
     PIXI.Ticker.shared.add(step);
@@ -195,6 +196,7 @@ export async function clip(name, targets) {
   return new Promise(resolve => {
     const step = () => {
       const tt = (performance.now() - t0) / 1000;
+      if (curves.some(({ o }) => o.destroyed)) { PIXI.Ticker.shared.remove(step); resolve(); return; }   // the screen was left
       for (const { cv, o } of curves) {
         const v = cv.values[Math.min(cv.values.length - 1, Math.floor(tt * c.fps))];
         // a scale multiplies the target's own (a frame container is already scaled into the stage), about its centre
@@ -210,7 +212,9 @@ export async function clip(name, targets) {
   });
 }
 
-// ---- a vertical scroll list (ScrollRect + Scrollbar): drag, wheel, inertia; rows are built lazily as they come into view
+// ---- a vertical scroll list (ScrollRect + Scrollbar): drag, wheel, inertia; rows are built lazily as they come into view.
+// The scrollbar works as on a PC: drag the handle, or press the track above / below it for a page.
+const GRIP = 44;                                           // the scrollbar's hit width beside the list (frame units)
 export class ScrollList {
   constructor({ x, y, w, h, rowH, count, build, pad = 0, bar = true }) {
     Object.assign(this, { w, h, rowH, count, build, pad });
@@ -222,15 +226,9 @@ export class ScrollList {
     this.content.mask = mask;
     this.rows = new Map();
     this.y = 0; this.v = 0;
-    if (bar && count * rowH + pad * 2 > h) {
-      this.track = img('img_scroll_02', 5, h - 40, { sliced: false });
-      this.track.position.set(w + 14, 20);
-      this.handle = img('img_scroll_01', 6, 60, { sliced: false });
-      this.handle.x = w + 13.5;
-      this.view.addChild(this.track, this.handle);
-    }
+    if (bar && count * rowH + pad * 2 > h) this.makeBar();
     this.view.interactive = true;
-    this.view.hitArea = new PIXI.Rectangle(0, 0, w + 30, h);
+    this.view.hitArea = new PIXI.Rectangle(0, 0, w + GRIP, h);
     let drag = null;
     this.view.on('pointerdown', e => { drag = { y: e.data.global.y, t: performance.now() }; this.v = 0; });
     this.view.on('pointermove', e => {
@@ -251,6 +249,41 @@ export class ScrollList {
     };
     PIXI.Ticker.shared.add(this.tick);
     this.layout();
+  }
+
+  makeBar() {
+    const { w, h } = this;
+    const bar = this.bar = new PIXI.Container();
+    this.track = img('img_scroll_02', 5, h - 40, { sliced: false });
+    this.track.position.set(w + 14, 20);
+    this.handle = img('img_scroll_01', 6, 60, { sliced: false });
+    this.handle.x = w + 13.5;
+    bar.addChild(this.track, this.handle);
+    this.view.addChild(bar);
+    bar.interactive = true;
+    bar.cursor = 'pointer';
+    bar.hitArea = new PIXI.Rectangle(w, 0, GRIP, h);
+    let grab = null;
+    const at = e => e.data.getLocalPosition(this.view).y;
+    const lit = on => { this.handle.tint = on ? 0xd8c8ff : 0xffffff; };
+    bar.on('pointerdown', e => {
+      if (e.data.button === 2) return;
+      e.stopPropagation();                                 // not a drag of the content
+      this.v = 0;
+      const y = at(e), top = this.handle.y, bottom = top + this.handle.height;
+      if (y < top || y > bottom) this.scrollTo(this.y + Math.sign(y - top) * this.h * 0.9);   // the track: a page
+      grab = { y0: y, s0: this.y };
+      lit(true);
+    });
+    bar.on('pointermove', e => {
+      if (!grab) return;
+      const free = Math.max(1, this.h - 40 - this.handle.height);
+      this.scrollTo(grab.s0 + (at(e) - grab.y0) * this.max / free);
+    });
+    const release = () => { grab = null; lit(false); };
+    bar.on('pointerup', release);
+    bar.on('pointerupoutside', release);
+    bar.on('pointertap', e => e.stopPropagation());
   }
 
   get max() { return Math.max(0, this.count * this.rowH + this.pad * 2 - this.h); }
@@ -291,7 +324,7 @@ export class ScrollList {
 const SETTINGS_KEY = 'rezelos.settings';
 export const settings = {
   textSpeed: 0, auto: false, speed: false, bgm: 0.8, se: 0.8, voice: 1, homeBgm: 'bgm_sim_home', homeChara: null,
-  fullscreen: false,
+  homeBg: 'home_bg000',
 };
 try { Object.assign(settings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}')); } catch { /* private window */ }
 export function saveSettings() {

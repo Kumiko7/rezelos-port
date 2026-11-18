@@ -2,11 +2,30 @@ import * as PIXI from 'pixi.js';
 import { loadUI } from './unityui.js';
 import { Stage, W, H } from './stage.js';
 import { Player } from './player.js';
-import { Compare } from './compare.js';
 import { Backlog } from './backlog.js';
 import { Shell } from './shell/shell.js';
+import { settings } from './shell/ui.js';
+import { getCharacter } from './shell/characters.js';
 
 window.PIXI = PIXI;   // pixi-live2d-display expects it
+
+// Pixi's Ticker.update walks its callbacks with no catch: one that throws ends that frame's walk, so every callback after it
+// (each Live2D model's update among them) stops running, and from the animation frame it stops the ticker altogether. A
+// callback that throws is logged and dropped instead; the rest of the frame goes on.
+{
+  const Listener = PIXI.Ticker.shared._head.constructor;
+  const emit = Listener.prototype.emit;
+  Listener.prototype.emit = function (deltaTime) {
+    try {
+      return emit.call(this, deltaTime);
+    } catch (e) {
+      console.error('a ticker callback threw and was removed', e);
+      const next = this.next;
+      this.destroy(true);
+      return next;
+    }
+  };
+}
 
 const $ = s => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -27,23 +46,45 @@ async function main() {
   // Keep the ticker going from a MessageChannel loop, which isn't throttled.
   // A covered pane isn't "hidden" but gets about one frame a second, so the pump steps in
   // whenever the ticker has fallen behind, hidden or not.
-  const pump = new MessageChannel();
-  pump.port1.onmessage = () => {
-    const now = performance.now();
-    if (now - PIXI.Ticker.shared.lastTime >= 16) { PIXI.Ticker.shared.update(now); app.render(); }
+  // That loop runs without pause and keeps a core busy, so play mode uses a light timer instead: about 30 frames a second
+  // whenever the animation frames stop (a covered window, an embedded pane), nothing while they run.
+  if (dev) {
+    const pump = new MessageChannel();
+    pump.port1.onmessage = () => {
+      const now = performance.now();
+      if (now - PIXI.Ticker.shared.lastTime >= 16) { PIXI.Ticker.shared.update(now); app.render(); }
+      pump.port2.postMessage(0);
+    };
     pump.port2.postMessage(0);
-  };
-  pump.port2.postMessage(0);
-  await loadUI();
+  } else {
+    setInterval(() => {
+      const now = performance.now();
+      if (now - PIXI.Ticker.shared.lastTime >= 40) { PIXI.Ticker.shared.update(now); app.render(); }
+    }, 33);
+  }
+  // Start-up, all at once: the fonts and sprites, the section index, the stage's tables, and in play mode the home
+  // character's model. Play mode shows the home screen as soon as those are in; the story's GUI (player.init), the log and
+  // the clip list load behind it (gameReady), and a story waits for them.
+  const uiReady = loadUI();
+  const json = u => fetch(u).then(r => r.json());
+  const indexReady = json('/data/index.json');
   const stage = new Stage(app);
+  if (!dev) stage.model(getCharacter(settings.homeChara)?.id);
   const ui = new PIXI.Container();
   app.stage.addChild(stage.root, ui);
   const player = new Player(app, stage, ui);
-  await player.init();
   // play mode: the talk log over the scene (backlog.js) and the history of lines shown (stepping back, the log's content)
   const backlog = new Backlog(app);
-  if (!dev) await backlog.init();
   player.backlog = backlog;
+  let movies = [];
+  const gameReady = (async () => {
+    const moviesReady = json('/data/movies.json');
+    await uiReady;
+    await player.init();
+    if (!dev) await backlog.init();
+    movies = await moviesReady;
+  })();
+  if (dev) await gameReady;
   const history = [];
   const lineHistory = history;
   window.viewer = { app, stage, player, backlog, history };   // for debugging from the console
@@ -53,9 +94,9 @@ async function main() {
     $('#status').textContent = `${current?.id ?? ''} · line ${l.scenario_id}` + (l._src?.video ? ` · ref ${l._src.video} @ ${l._src.t?.toFixed?.(1)}s` : '');
   });
 
-  const index = await (await fetch('/data/index.json')).json();
-  const movies = await (await fetch('/data/movies.json')).json();
-  const compare = new Compare(app, player, index);
+  const index = await indexReady;
+  // the comparison pane's code loads only in the developer view
+  const compare = dev ? new (await import('./compare.js')).Compare(app, player, index) : null;
   let current = null;
   let shell = null;                       // play mode: the game shell (home, story select, menus: shell/shell.js)
   const cache = new Map();
@@ -78,6 +119,7 @@ async function main() {
   }
 
   async function play(section, startId = null, endId = null, opts = {}) {
+    await gameReady;
     const { lines, videos } = await load(section);
     if (dev) location.hash = `s=${section.id}` + (startId ? `&l=${startId}` : '');
     if (mode === 'compare') return compare.run(section, lines, videos, movies, startId, endId);
@@ -536,24 +578,42 @@ async function main() {
     // a section's first background (chapter and section thumbnails)
     const sectionBg = async section => (await fetchSection(section)).lines.find(x => x.bg_picture)?.bg_picture?.trim() || null;
     shell = new Shell({
-      app, stage, player, story, chapters: index, history: lineHistory,
+      app, stage, player, story, chapters: index, history: lineHistory, gameReady,
       play: (s, startId, endId, opts = {}) => play(s, startId, endId, opts),
       sectionBg, sectionFile: fetchSection,
     });
+    await uiReady;
     await shell.init();
     shell.history = lineHistory;
     window.viewer.shell = shell;
     player.menuAlways = true;                          // the in-game MENU button, prologue included
     player.openMenu = () => shell.openMenu();
     player.blockInput = () => shell.active;            // taps on the shell never reach the story
-    player.gui.view.visible = false;
+    gameReady.then(() => { if (shell.screen !== 'game') player.gui.view.visible = false; });
     // the resume point follows the story line by line (its thumbnail is taken when leaving for home)
     player.addEventListener('line', () => { if (shell.screen === 'game') shell.autosave(false); });
     await shell.show('home');
   }
 
+  // ---- Ctrl in the story (play mode): a press skips to the next line, holding it skips line after line ----
+  const HOLD_MS = 300;
+  let ctrlTimer = null;
+  const storyHasKeys = () => shell && shell.screen === 'game' && !shell.active && !backlog.isOpen && overlay.hidden;
+  const ctrlUp = () => { clearTimeout(ctrlTimer); ctrlTimer = null; if (player.holdSkip) player.setHoldSkip(false); };
+  if (!dev) {
+    window.addEventListener('keyup', e => { if (e.key === 'Control') ctrlUp(); });
+    window.addEventListener('blur', ctrlUp);
+  }
+
   const ROW_STEP = 234, PAGE_STEP = 234 * 6;            // the backlog's row (ReuseScroll size) and a page of rows
   window.addEventListener('keydown', e => {
+    if (!dev && e.key === 'Control') {
+      if (!e.repeat && !ctrlTimer && storyHasKeys()) {
+        player.skipNow();
+        ctrlTimer = setTimeout(() => { if (storyHasKeys()) player.setHoldSkip(true); }, HOLD_MS);
+      }
+      return;
+    }
     if (e.ctrlKey || e.altKey || e.metaKey) return;
     // play mode: the shell's screens and dialogs take the keys; in the story, Esc opens the in-game menu
     if (shell && !backlog.isOpen && (shell.active || e.key === 'Escape')) {

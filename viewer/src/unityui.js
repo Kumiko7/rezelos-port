@@ -18,12 +18,27 @@ const DEFAULT_FONT = 'FOT-NewRodinProN-DB';
 let SPRITES = {};
 const prefabCache = new Map();
 
+// The fonts: BMFont XML + a 4096 x 4096 page each. Fetched and parsed here rather than through PIXI.Loader, which took
+// about 5 s for the three (an XHR document parse before it even asked for the page, then the page's load); this way they
+// load in parallel in about a quarter of a second each.
+async function loadFont(name) {
+  const [xml, tex] = await Promise.all([
+    fetch(`/fonts/${name}.fnt`).then(r => r.text()).then(t => new DOMParser().parseFromString(t, 'text/xml')),
+    (async () => {
+      const img = new Image();
+      img.src = `/fonts/${name}.png`;
+      await img.decode();
+      return PIXI.Texture.from(img);
+    })(),
+  ]);
+  PIXI.BitmapFont.install(xml, tex, true);
+}
+
 export async function loadUI() {
-  SPRITES = await (await fetch('/ui/sprites.json')).json();
-  await Promise.all(Object.values(FONT_MAP).map(name => new Promise((resolve, reject) => {
-    const loader = new PIXI.Loader();
-    loader.add(name, `/fonts/${name}.fnt`).load((_, res) => (res[name].error ? reject(res[name].error) : resolve()));
-  })));
+  await Promise.all([
+    fetch('/ui/sprites.json').then(r => r.json()).then(s => { SPRITES = s; }),
+    ...Object.values(FONT_MAP).map(loadFont),
+  ]);
 }
 
 export async function loadPrefab(name) {

@@ -34,6 +34,8 @@ reuse path, with it down it takes the start path. The `--` arguments reach Vite 
 
 - Click or tap the stage, or press Space / Enter, to advance. The in-game AUTO and ×5 buttons work, and so does the
   toolbar under the stage: Menu (Esc), Auto (A), ×5 (S), text speed normal / fast / instant (T), full screen (F).
+  Ctrl goes straight to the next line (a clip included); held, it skips line after line until a choice
+  (`docs/notes/launcher.md`, second pass).
 - **Choices** use the game's own choice UI (`Player.dialogueChoice`). They always wait for the player, even in auto
   mode (`player.askChoices`), as the game does. To choose, tap a side of the screen, or press ← / → or 1 / 2. The
   scenario continues at `branch_list[pick].transition_list[0].next_scenario_id` (client-spec section 5).

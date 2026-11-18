@@ -26,6 +26,8 @@ const CHOICE_DEFAULT = 3;
 // from the centre (collider_l/_r). In the recordings the band spans the whole screen, not
 // the 1080-wide SafeFrame, and the released handle rests 576 from the centre (02 10:00.5)
 const SLIDER_W = 1080, SLIDER_H = 140, HANDLE_SELECT = 340, HANDLE_END = 576;
+// Ctrl held (play mode): how long each line stays up while skipping (real ms)
+const HOLD_SKIP_MS = 70;
 
 // ADVChoice.GetSelectIconName (docs/client-spec.md section 4): the stat with the largest |gain_points|
 // (strictly greater, so ties go to the lowest index); up when that value is >= 1, else down, so an all-zero
@@ -174,12 +176,28 @@ export class Player extends EventTarget {
     if (this.tapSkips) setSkipping(true);
   }
 
+  // Ctrl (play mode): straight to the next line. The typing, the transitions and a playing clip end at once; a line that is
+  // up (typing or waiting) advances without a further tap. Choices still wait for the player.
+  skipNow() {
+    if (this.pendingChoice) return;
+    if (this.lineUp) this.skipLine = true;
+    if (this.stage.movie) this.stage.stopMovie();      // showMovie sees the clip gone and moves on
+    setSkipping(true);
+    this.wake?.('tap');
+  }
+
+  // Ctrl held: line after line, each shown for HOLD_SKIP_MS, until a choice or the section's end
+  setHoldSkip(on) {
+    this.holdSkip = !!on;
+    if (on) this.skipNow();
+  }
+
   // wait until a tap (manual) or `ms` elapse (auto); resolves with the reason
   waitAdvance(ms) {
     return new Promise(resolve => {
       let timer = null;
       // the line is ready: the fast-forward a tap started ends here; with instant text the tap that advances starts the next one
-      if (this.tapSkips) setSkipping(false);
+      if (this.tapSkips && !this.holdSkip) setSkipping(false);
       const done = why => {
         timer?.();
         this.wake = null;
@@ -187,13 +205,16 @@ export class Player extends EventTarget {
         resolve(why);
       };
       this.wake = why => { if (why === 'tap' || this.auto) done(why || 'auto'); };
-      if (this.auto && ms != null) timer = after(ms, () => done('auto'));
+      if (this.skipLine) { this.skipLine = false; setSkipping(true); done('tap'); }
+      else if (this.holdSkip) timer = after(HOLD_SKIP_MS, () => { setSkipping(true); done('tap'); });
+      else if (this.auto && ms != null) timer = after(ms, () => done('auto'));
     });
   }
 
   stop() {
     this.token++;
     setSkipping(false);
+    this.lineUp = this.skipLine = false;
     this.wake?.('stop');
     // a choice waiting for the player: release it (its coroutine sees the new token) and take the slider down
     this.pendingChoice?.(0);
@@ -287,6 +308,7 @@ export class Player extends EventTarget {
     // the line's setup and before the card. The card view (background + character) only changes with the card, so a wipe-out in
     // this slot covers the previous picture, and the background is set under it.
     this.cmds.reset();
+    if (this.holdSkip) setSkipping(true);         // Ctrl held: on through the transitions (also after a choice)
     // the black fog lasts while every line repeats playfxstate: the first line without it clears it (probe_fog, probe_keep)
     if (!hasCommand(line, 'playfxstate')) st.setEffect(null);
     await this.cmds.run(line, 0, token);
@@ -405,6 +427,7 @@ export class Player extends EventTarget {
       : this.textOption === 1 ? T.text_speed_high * 10 : T.text_speed_middle * 10;
     const len = body.text.length;
     const lineStart = performance.now();
+    this.lineUp = true;                              // Ctrl now skips past this line (skipNow)
     // the moment the recordings date a line by (its bubble appears and typing starts)
     this.dispatchEvent(new CustomEvent('textStart', { detail: { line, t: lineStart } }));
     if ((this.textOption === 2 || skipping()) && !fullVoice) body.text.reveal(Infinity);
@@ -459,6 +482,7 @@ export class Player extends EventTarget {
       if (token !== this.token) return null;
       await this.waitAdvance(waitMs);
     }
+    this.lineUp = this.skipLine = false;
     st.playVoice(null);
     arrow?.show(false);
     const following = this.byId.get(this.nextOf(line, pick));
@@ -611,6 +635,7 @@ export class Player extends EventTarget {
       await sleep(Math.max(0, until));
     } else {
       if (this.tapSkips) setSkipping(false);          // the choice waits for the player: a fast-forward ends here
+      this.skipLine = false;
       pick = await new Promise(resolve => { this.pendingChoice = resolve; });
       this.pendingChoice = null;
     }
@@ -807,6 +832,7 @@ export class Player extends EventTarget {
     this.menu.show(false);                       // the game hides LOG/AUTO/SPEED during clips
     await this.cmds.run(line, 1, token);         // Movie_Init: card in, command[1], then the clip
     const video = st.playMovie(line.video, meta?.geometry);
+    if (this.holdSkip) st.stopMovie();           // Ctrl held: past the clip
     this.dispatchEvent(new CustomEvent('textStart', { detail: { line, t: performance.now() } }));   // the clip starts
     let i = 0;
     await new Promise(resolve => {
