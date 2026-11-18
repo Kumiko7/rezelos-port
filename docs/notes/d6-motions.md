@@ -451,3 +451,19 @@ The variants also cost coverage. An exact twin (Subaru odoroku/odoroku2, Emilia 
 - `check_structure.py`: 2 hard errors, as before. `diff_fields.py` against the backup: only `motion` (763 lines) and the motion `_src` keys moved. Two apply runs are identical.
 
 The truth captures are cleaner than story footage, so 0.006 is proven on the client's own frames only. What is left is mostly act against no new act, which the leads cannot separate.
+
+## Every line takes a D6 decision (2026-11-18)
+
+Until now the 1,903 lines without a confident decision (1,757 below the lead, 146 with confident sightings disagreeing) kept the card step's one-frame decision. For straightbet references (1,601 of them) that decision compared the act at 1 s with a frame 1 s into the recording, which is 5 s of game time in speed mode. D6's own best agreed with it on 27% of those lines (くりあ: 43%).
+
+On real-client truth, below the lead (groups, lead 0.006):
+
+| Pick | ×1 | ×5 |
+| --- | --- | --- |
+| D6 trajectory (8 moments) | 10/16 | 10/15 |
+| one moment (game 1.1 s, as close to one-frame as the scores allow) | 9/16 | 5/15 |
+
+So these lines now take D6's decision too: the sighting leading most, skipping one the dominance filter flags unless it is the only one. It is marked `_src.motion_d6[1]` = `low: below lead` / `low: conflict`.
+- 5,148 lines take a D6 decision: 3,245 confident, 1,903 low. The 91 `subaru_butler02` lines still have no motions to score.
+- Low picks: no new act 845 (44%), then nayamu 106, unazuku 98, tameiki 85; no act dominates.
+- `diff_fields.py` against `archive/backup/d6low_before/`: only `motion` (1,436 lines) and the motion `_src` keys moved. `check_structure.py`: 2 hard errors, as before. Two apply runs are identical.

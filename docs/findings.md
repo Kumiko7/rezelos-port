@@ -355,7 +355,8 @@ The viewer replays rebuilt sections with the game's own UI, models and effects. 
       renders keep their accuracy down to a lead of about 0.006 (docs/notes/d6-motions.md).
     - **Variant groups (2026-11-18).** Acts whose renders differ by at most 0.01 at the production moments are one class
       (`motion_variants.py`, 43 groups on 19 cards: exact twins such as odoroku/odoroku2 and the named variants), and the
-      leads are 0.006 at both speeds. On real-client truth: x1 82/83, x5 32/32. Applied on 3,245 of 5,148 lines.
+      leads are 0.006 at both speeds. On real-client truth: x1 82/83, x5 32/32. Applied on 3,245 of 5,148 lines. The other 1,903 lines take D6's best too, marked low (truth below the lead: 10/16 and 10/15, against 9/16
+      and 5/15 for one moment); they had kept the one-frame decision, which for straightbet read the wrong game time.
     - **Scoring variants did not help.** Pixel-weighted and mean-deviation scores gave no more coverage at the same
       agreement. The deviation scores are best on the clean client captures but disagree across sources.
     - **Noise compensation did not help.** Tried at matched coverage: blur against compression, per-channel

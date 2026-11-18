@@ -834,25 +834,31 @@ def d6_dominance(d6_all):
 def d6_decision(e, src):
     """A line's motion from motions_d6.json (D6): each sighting's D6_VARIANT decision, where it leads by its speed's
     D6_LEAD; the class all those confident sightings agree on ('none' = carry / idle / loop; a variant group = the act
-    of the group scoring best summed over those sightings). Returns (class or act or None, 'confident' / 'below lead' /
-    'conflict', the reference sighting's own best hypothesis: idle or not for 'none').
+    of the group scoring best summed over those sightings). Without such agreement ('below lead', 'conflict') the line
+    still takes a decision, the one of its sighting leading most (one the dominance filter flags only when it is the
+    only one), marked low: on real-client truth those are right on 10/16 (x1) and 10/15 (x5) against 9/16 and 5/15 for
+    one moment alone, and the card step's one-frame decision they replace read straightbet's frames at the wrong game
+    time (2026-11-18). Returns (class or act, 'confident' / 'low: below lead' / 'low: conflict', the reference
+    sighting's own best hypothesis: idle or not for 'none').
     """
-    sure, own, total = [], None, collections.Counter()
+    sure, own, total, every = [], None, collections.Counter(), []
     for sg in e['sightings']:
         res = sg['v'][D6_VARIANT]
         best, c, lead = d6_sighting(e['card'], res)
         if (sg['video'], round(sg['t'], 2)) == (src.get('video'), round(src.get('t', -1), 2)):
             own = best
         speed = 5 if sg['video'].startswith('sb_') else 1
-        if lead >= D6_LEAD[speed] and (sg['video'], e['card'], c) not in d6_dominant:
+        dominated = (sg['video'], e['card'], c) in d6_dominant
+        every.append((dominated, -lead, sg['video'], best, c))
+        if lead >= D6_LEAD[speed] and not dominated:
             sure.append(c)
             for h, x in res['hyps'].items():
                 if d6_class(e['card'], h) == c:
                     total[h] += x
-    if not sure:
-        return None, 'below lead', own
-    if len(set(sure)) > 1:
-        return None, 'conflict', own
+    if not sure or len(set(sure)) > 1:
+        how = 'low: below lead' if not sure else 'low: conflict'
+        _, _, _, best, c = min(every)
+        return ('none' if c == 'none' else best), how, own
     if sure[0] == 'none':
         return 'none', 'confident', own
     return max(sorted(total), key=lambda h: total[h]), 'confident', own
@@ -1069,9 +1075,9 @@ def main():
                         d6_stats['changed'] += 1
                     x['motion'] = NL.join(motions) if any(m.strip() for m in motions) else ''
                     d6_stats['applied'] += 1
-                    d6_stats[f'applied, {len(e["sightings"])} sighting(s)'] += 1
-                else:
-                    d6_stats[how] += 1
+                    d6_stats[f'applied, {how}'] += 1
+                    if how == 'confident':
+                        d6_stats[f'confident, {len(e["sightings"])} sighting(s)'] += 1
         apply_shown_cards(lines, speaker_fam, tagged, shown_stats)
         apply_scene_outfits(lines, votes, groups, outfit_stats)
         strip_commands(lines)           # (before apply_bgm / apply_sfx, which rebuild stopbgm / stopse in the free slots)
