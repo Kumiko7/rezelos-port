@@ -1,7 +1,7 @@
 // Scenario playback engine: walks a scenario_list (ScenarioData[]) the way
 // Stella.Scenes.ADV2.ADVPlayer does, with timings from ui/behaviour.json.
 import * as PIXI from 'pixi.js';
-import { after, sleep, everyTick } from './clock.js';
+import { after, sleep, everyTick, skipping, setSkipping } from './clock.js';
 import { instantiate, TMPText, animate } from './unityui.js';
 import { W, H, REC, family } from './stage.js';
 import { CommandRunner, hasCommand, parseCommand } from './commands.js';
@@ -56,6 +56,11 @@ export class Player extends EventTarget {
     // play mode: the points bar keeps the player's own totals (start value, plus the gain of each choice made) instead of
     // showing, line by line, what the recording's player had (_src.points, which follows that player's choices)
     this.ownPoints = false;
+    // play mode: a tap between lines fast-forwards the transitions to the next line (clock.js setSkipping), and with instant text
+    // the tap that advances does so too; preloadAhead lines on every branch have their assets loaded while the current one plays
+    this.tapSkips = false;
+    this.preloadAhead = 0;
+    this.preloaded = new WeakSet();
     this.token = 0;
     this.cmds = new CommandRunner(this);     // command[0..2] of each line (commands.js)
     this.heldPanel = null;                   // the bubble kept up through the next line's wipe-out
@@ -152,14 +157,29 @@ export class Player extends EventTarget {
       const side = p.x < 540 ? 0 : 1;
       return this.pendingChoice(side);
     }
-    this.wake?.('tap');
+    this.tap();
+  }
+
+  // a tap (or Space / Enter): finishes the typing, advances a line that waits for the player; between lines (play mode) it
+  // fast-forwards the transitions until the next line is ready. A choice is picked by side (onTap), not by this.
+  tap() {
+    if (this.pendingChoice) return;
+    if (this.wake) return this.wake('tap');
+    if (this.tapSkips) setSkipping(true);
   }
 
   // wait until a tap (manual) or `ms` elapse (auto); resolves with the reason
   waitAdvance(ms) {
     return new Promise(resolve => {
       let timer = null;
-      const done = why => { timer?.(); this.wake = null; resolve(why); };
+      // the line is ready: the fast-forward a tap started ends here; with instant text the tap that advances starts the next one
+      if (this.tapSkips) setSkipping(false);
+      const done = why => {
+        timer?.();
+        this.wake = null;
+        if (why === 'tap' && this.tapSkips && this.textOption === 2) setSkipping(true);
+        resolve(why);
+      };
       this.wake = why => { if (why === 'tap' || this.auto) done(why || 'auto'); };
       if (this.auto && ms != null) timer = after(ms, () => done('auto'));
     });
@@ -167,6 +187,7 @@ export class Player extends EventTarget {
 
   stop() {
     this.token++;
+    setSkipping(false);
     this.wake?.('stop');
     // a choice waiting for the player: release it (its coroutine sees the new token) and take the slider down
     this.pendingChoice?.(0);
@@ -192,6 +213,8 @@ export class Player extends EventTarget {
     this.videos = new Map((videos || []).map(v => [v.name, v]));
     this.movies = new Map((movies || []).map(m => [m.clip, m]));
     let line = (startId && this.byId.get(startId)) || lines[0];
+    this.preloaded = new WeakSet();
+    this.preload(line);
     // starting mid-section: restore the latest background / music / character before it
     if (line !== lines[0]) {
       const before = lines.slice(0, lines.indexOf(line));
@@ -216,6 +239,7 @@ export class Player extends EventTarget {
       this.setPoints(opts.points || (before || lines.find(x => x._src?.points))?._src.points || [0, 0, 0, 0]);
     } else this.setPoints(lines.find(x => x._src?.points)?._src.points || [0, 0, 0, 0]);
     while (line && token === this.token) {
+      this.preload(line);
       // a new scene opens with its title card (adv_scene_start_ui)
       const scene = line._src?.scene;
       if (scene != null && scene !== this.scene) {
@@ -354,7 +378,7 @@ export class Player extends EventTarget {
     else if (voices.length) {                        // the cue's clip, without the stage's voice lip sync
       st.voice?.pause();
       const cue = voices[0].includes(',') ? voices[0].split(',')[1].trim() : voices[0];
-      st.voice = new Audio(`/voice/${cue}.ogg`);
+      st.voice = st.takeAudio(`/voice/${cue}.ogg`);
       st.voice.play().catch(() => {});
     }
     // the shown character mouths unvoiced lines it speaks (LipMotion.PlayForText)
@@ -372,7 +396,7 @@ export class Player extends EventTarget {
     const lineStart = performance.now();
     // the moment the recordings date a line by (its bubble appears and typing starts)
     this.dispatchEvent(new CustomEvent('textStart', { detail: { line, t: lineStart } }));
-    if (this.textOption === 2 && !fullVoice) body.text.reveal(Infinity);
+    if ((this.textOption === 2 || skipping()) && !fullVoice) body.text.reveal(Infinity);
     else {
       body.text.reveal(0);
       const start = lineStart;
@@ -575,6 +599,7 @@ export class Player extends EventTarget {
       const until = (shown - CHOICE_TIMES.press) * 1000 / this.timeScale - (performance.now() - lineStart);
       await sleep(Math.max(0, until));
     } else {
+      if (this.tapSkips) setSkipping(false);          // the choice waits for the player: a fast-forward ends here
       pick = await new Promise(resolve => { this.pendingChoice = resolve; });
       this.pendingChoice = null;
     }
@@ -714,6 +739,44 @@ export class Player extends EventTarget {
     this.gui.view.addChild(card.view);
     await animate(card.find('anim_root'), 'adv_scene_start_ui_entry_01');
     this.gui.view.removeChild(card.view);
+  }
+
+  // Load what the coming lines need while this one plays, so that the next line does not wait for it: backgrounds (Pixi's
+  // texture cache), Live2D models (Stage.model keeps them), the voice, sound and music clips (Stage.takeAudio hands them out).
+  // Every branch, preloadAhead lines deep; each line once per play.
+  preload(line) {
+    if (!this.preloadAhead || !line) return;
+    const seen = new Set();
+    let frontier = [line];
+    for (let d = 0; d <= this.preloadAhead && frontier.length; d++) {
+      const next = [];
+      for (const x of frontier) {
+        if (!x || seen.has(x.scenario_id)) continue;
+        seen.add(x.scenario_id);
+        if (!this.preloaded.has(x)) { this.preloaded.add(x); this.preloadLine(x); }
+        for (const b of x.branch_list) {
+          const t = b.transition_list?.[0];
+          if (t && t.next_scenario_label !== 'FINISH') next.push(this.byId.get(t.next_scenario_id));
+        }
+      }
+      frontier = next;
+    }
+  }
+
+  preloadLine(x) {
+    const st = this.stage;
+    if (x.bg_picture) st.preloadBackground(x.bg_picture);
+    // the cards show() can put up: the line's `character` entries, the detected card, the speaker's model
+    const ids = new Set((x.character || '').split('\n').map(c => c.split(':')[0].trim().toLowerCase()).filter(Boolean));
+    if (typeof x._src?.card === 'string') ids.add(x._src.card);
+    const speaker = this.speakers?.[x.msg_character];
+    if (speaker) ids.add(speaker);
+    for (const id of ids) st.model(id);
+    // the voice show() plays: a story clip by its name, a cue (vo_adv_<bank>,<cue>) by its cue
+    const v = (x.voice || '').split('\n').map(s => s.trim()).find(Boolean);
+    if (v) st.preloadAudio(`/voice/${v.includes('advs_') ? v : v.includes(',') ? v.split(',')[1].trim() : v}.ogg`);
+    if (x.se) st.preloadAudio(`/se/${x.se}.ogg`);
+    if (x.bg_music) st.preloadAudio(`/bgm/${x.bg_music}.ogg`);
   }
 
   nextOf(line, branchIndex) {

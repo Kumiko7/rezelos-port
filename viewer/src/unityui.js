@@ -6,6 +6,7 @@
 //   pivot pos  = lerp(anchorMin, anchorMax, pivot) * parent size + anchoredPosition
 // Each node becomes a Container whose origin is its rect's top-left (Pixi y down).
 import * as PIXI from 'pixi.js';
+import { skipping } from './clock.js';
 
 const FONT_MAP = {
   'FOT-NewRodinProN-DB SDF': 'FOT-NewRodinProN-DB',
@@ -339,14 +340,15 @@ export async function animate(node, clipName, cancel = null) {
   const frames = Math.max(1, ...clip.curves.map(c => c.values.length));
   return new Promise(resolve => {
     let t = 0;
-    const step = dt => {
+    const step = (dt, first = false) => {
       t += dt / 60;
+      if (!first && skipping()) t = clip.duration;          // fast-forward: the clip's last frame, ending at this tick
       const f = Math.min(frames - 1, Math.floor(t * clip.fps));
       for (const { c, n } of targets) applyCurve(n, c.attr, c.values[Math.min(f, c.values.length - 1)]);
       if (t >= clip.duration || cancel?.stop) { PIXI.Ticker.shared.remove(step); resolve(); }
     };
     PIXI.Ticker.shared.add(step);
-    step(0);
+    step(0, true);
   });
 }
 

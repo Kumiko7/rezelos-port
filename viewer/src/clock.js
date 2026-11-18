@@ -16,7 +16,24 @@ export function after(ms, fn) {
   return () => PIXI.Ticker.shared.remove(tick);
 }
 
-export const sleep = ms => new Promise(r => after(ms, r));
+// Fast-forward (play mode): a tap during the transitions between lines turns it on, and the player turns it off when the next
+// line is ready for the player. While it is on, sleeps end at the next tick and tweens, UI clips and wipes jump to their end
+// (each checks skipping()). Comparison and detection runs never turn it on. Ending at the next tick rather than at once keeps a
+// looping clip (the 分岐発生 banner's pulse) from spinning without yielding.
+let fastForward = false;
+export const skipping = () => fastForward;
+export function setSkipping(on) { fastForward = !!on; }
+
+// a sleep a fast-forward ends early
+export const sleep = ms => new Promise(r => {
+  const end = performance.now() + ms;
+  const tick = () => {
+    if (performance.now() < end && !fastForward) return;
+    PIXI.Ticker.shared.remove(tick);
+    r();
+  };
+  PIXI.Ticker.shared.add(tick);
+});
 
 // call fn on every tick until it returns false
 export function everyTick(fn) {

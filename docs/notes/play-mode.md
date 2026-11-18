@@ -57,6 +57,26 @@ reuse path, with it down it takes the start path. The `--` arguments reach Vite 
   Checked: on 1041 from line 4, taking the right option each time gave 0/0/0/5 → 2/3/0/5 → 7/3/0/10 → 7/3/15/10 →
   7/3/20/15, held on the lines in between. Totals set before 1041's end were still there in 1042. Compare and `?dev`
   still show the recorded values line by line.
+- **Preloading** (`player.preloadAhead`, 6 in play mode). At each line, the player loads what the next 6 lines on every
+  branch need:
+  - the background (Pixi's texture cache, plus the bgfx JSON);
+  - the Live2D models (`character` entries, the detected card, the speaker; `Stage.model` keeps them);
+  - the voice, sound and music clips, as buffering `Audio` elements that `Stage.takeAudio` hands out once.
+
+  Checked on 1002: 6 lines ahead, every background and model was already loaded and the voices were buffered.
+- **Taps skip transitions** (`player.tapSkips`, `clock.js` `setSkipping`). A tap between lines (wake null, no choice
+  pending) turns the fast-forward on. Sleeps end at the next tick, and `Stage.tween`, the card dissolve, UI clips
+  (`animate`) and wipes jump to their end. The next line's text appears complete. The fast-forward ends when that line
+  waits for the player (`waitAdvance`) or a choice waits, and `stop()` clears it. With instant text, the advancing tap
+  turns it on as well, so each click lands on the next line.
+
+  Measured on 1002, tap to the next line's text:
+  - instant text: 5–54 ms, one line per tap;
+  - normal text, a single tap: about 0.7 s (transitions play in full);
+  - normal text, a second tap 60 ms in: 70–85 ms.
+
+  40 quick taps went through 20 lines in order. Movies (anime clips) are not skipped. Compare and `?dev` never turn the
+  fast-forward on.
 - `player.stop()` now releases a pending choice and hides the slider and the 分岐発生 banner. Before this, restarting
   during a choice left the slider on screen and the next tap was swallowed.
 

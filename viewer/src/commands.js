@@ -12,7 +12,7 @@
 // ends: the client's slot-2 cut-in in cl_lib_b00 (cutin|2) shows at 1.37 s on a 13-character line, and a slot-2
 // `wait,N` makes the auto interval 0.101 x chars + N + 0.05 s on 178 library lines (docs/notes/v1-effects.md).
 import * as PIXI from 'pixi.js';
-import { everyTick, sleep } from './clock.js';
+import { everyTick, sleep, skipping } from './clock.js';
 import { W, H, REC } from './stage.js';
 
 export function parseCommand(cell) {
@@ -185,7 +185,7 @@ export class CommandRunner {
     await new Promise(resolve => {
       const t0 = performance.now();
       everyTick(() => {
-        const s = Math.min(dur, (performance.now() - t0) / 1000);
+        const s = skipping() ? dur : Math.min(dur, (performance.now() - t0) / 1000);
         this.setCover(out ? pAt(s) : pAt(dur - s));
         if (s >= dur) { resolve(); return false; }
       });

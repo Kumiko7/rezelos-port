@@ -78,6 +78,8 @@ async function main() {
     player.askChoices = !dev;
     player.skipUnlabelled = !dev;
     player.ownPoints = !dev;
+    player.tapSkips = !dev;                // a tap between lines fast-forwards the transitions
+    player.preloadAhead = dev ? 0 : 6;     // the coming lines' assets load while one plays
     if (!dev) {
       hideOverlay();
       player.stop();
@@ -444,7 +446,7 @@ async function main() {
       if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); overlay.querySelector('button.primary')?.click(); }
       return;
     }
-    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); player.wake?.('tap'); }
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (dev) player.wake?.('tap'); else player.tap(); }
     if (player.pendingChoice && (e.key === 'ArrowLeft' || e.key === '1')) player.pendingChoice(0);
     if (player.pendingChoice && (e.key === 'ArrowRight' || e.key === '2')) player.pendingChoice(1);
     if (e.key === 'a') player.setAuto(!player.auto);

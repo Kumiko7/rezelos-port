@@ -1,6 +1,7 @@
 // Scene layers below the UI: background, Live2D character card, anime movie.
 // Plus audio: looping BGM (loop points from the .awb) and voice with lip sync.
 import * as PIXI from 'pixi.js';
+import { skipping } from './clock.js';
 import { Live2DModel } from 'pixi-live2d-display/cubism4';
 import { Animator } from './live2d_motion.js';
 import { BackgroundFx } from './bgfx.js';
@@ -285,7 +286,7 @@ export class Stage {
     const pic = name.startsWith('adv_pic_');
     const [tex, fx] = await Promise.all([
       PIXI.Texture.fromURL(pic ? `/pic/${name}.png` : `/bg/${name}.png`).catch(() => null),
-      this.fxNames.has(name) ? fetch(`/bgfx/${name}.json`).then(r => r.json()) : null,
+      this.fxNames.has(name) ? this.bgfxJson(name) : null,
     ]);
     if (name !== this.bgName) return;                  // superseded while loading
     this.fx?.destroy();
@@ -431,6 +432,7 @@ export class Stage {
       let t = 0;
       const step = () => {
         t += PIXI.Ticker.shared.deltaMS;
+        if (skipping()) t = ms;                        // fast-forward (clock.js): straight to the end
         f(Math.min(1, t / ms));
         if (t >= ms) { PIXI.Ticker.shared.remove(step); resolve(); }
       };
@@ -510,6 +512,7 @@ export class Stage {
       let t = 0;
       const step = () => {
         t += PIXI.Ticker.shared.deltaMS;
+        if (skipping()) t = ms;                        // fast-forward (clock.js): straight to the end
         f(Math.min(1, t / ms));
         if (t >= ms) { PIXI.Ticker.shared.remove(step); resolve(); }
       };
@@ -595,12 +598,45 @@ export class Stage {
     this.movieLayer.removeChildren();
   }
 
+  // ---- preloading (play mode: Player.preload, a few lines ahead) -----------------------------------------
+  bgfxJson(name) {
+    const cache = this.bgfxCache ||= new Map();
+    if (!cache.has(name)) cache.set(name, fetch(`/bgfx/${name}.json`).then(r => r.json()).catch(() => null));
+    return cache.get(name);
+  }
+
+  // the texture lands in Pixi's cache (Texture.fromURL), so setBackground finds it loaded
+  async preloadBackground(name) {
+    if (!name) return;
+    await this.ready;
+    PIXI.Texture.fromURL(name.startsWith('adv_pic_') ? `/pic/${name}.png` : `/bg/${name}.png`).catch(() => null);
+    if (this.fxNames?.has(name)) this.bgfxJson(name);
+  }
+
+  // an audio element buffering ahead; takeAudio hands it out once (an element plays once, and a voice's is wired to its analyser)
+  preloadAudio(url) {
+    const cache = this.audioCache ||= new Map();
+    if (cache.has(url)) return;
+    const a = new Audio();
+    a.preload = 'auto';
+    a.src = url;
+    cache.set(url, a);
+    while (cache.size > 60) cache.delete(cache.keys().next().value);
+  }
+
+  takeAudio(url) {
+    const a = this.audioCache?.get(url);
+    if (!a) return new Audio(url);
+    this.audioCache.delete(url);
+    return a;
+  }
+
   // ---- audio -------------------------------------------------------------------
   playBgm(name) {
     if (!name || name === this.bgmName) return;
     this.bgmName = name;
     this.bgm?.pause();
-    const a = new Audio(`/bgm/${name}.ogg`);
+    const a = this.takeAudio(`/bgm/${name}.ogg`);
     const loop = this.loops[name];
     a.volume = 0.5;
     a.addEventListener('timeupdate', () => {
@@ -614,7 +650,7 @@ export class Stage {
   // ADV sound effects (se on a line, detect_sfx.py): one-shots play over each other; a
   // *_loop effect (ambience, a carriage) loops until the stopse command
   playSe(name) {
-    const a = new Audio(`/se/${name}.ogg`);
+    const a = this.takeAudio(`/se/${name}.ogg`);
     a.volume = 0.6;
     a.loop = name.endsWith('_loop');
     if (a.loop) (this.seLoops ||= []).push(a);
@@ -639,7 +675,7 @@ export class Stage {
   playVoice(clip) {
     this.voice?.pause();
     if (!clip) return Promise.resolve(0);
-    const a = new Audio(`/voice/${clip}.ogg`);
+    const a = this.takeAudio(`/voice/${clip}.ogg`);
     this.voice = a;
     const ctx = this.audioCtx ||= new AudioContext();
     const src = ctx.createMediaElementSource(a);
