@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Build a later chapter's skeleton from its straightbet8095 recordings, staged apart from the published data
+# (2026-11-19, chapter 2 first). Run after fetch_sb.sh has read every recording of the chapter's playlist.
+#
+#   1. scene cards   -> archive/scene_cards_sb_chN.json   (sections and scenes per recording, from the master data)
+#   2. anime clips   -> archive/movie_matches_sb_chN.json, movie_subs_sb_chN.json
+#   3. voices        -> archive/voice/asr_ch0N.json (Whisper, GPU), archive/detect/voice_hits.json (merged, CPU)
+#   4. build         -> archive/scenario_build_chN (staging), archive/build_report_chN.json
+#   5. choices, voice placement, a scratch publish to archive/rebuild_chN/{scenario,rebuild/annotated}, structure
+#
+# Nothing here touches archive/scenario_build, archive/scenario or archive/rebuild/annotated: the chapter is published
+# once its detection passes are ready (docs/notes/x2-chapter2-build.md). Voice packs must be decoded first
+# (archive/voice/wav/advs_chapter0N_section*; cpk_extract.py + vgmstream-cli).
+#
+# usage: analysis/scripts/build_chapter.sh <N>     (from the project root)
+set -e
+N=$1
+P=".venv/Scripts/python.exe -I -X utf8"
+BASE="archive/server/common_GetBaseData/type=Adv,key=0.decoded.json"
+PL=archive/playlist_sb_ch$N.txt
+ids=$(cut -d'|' -f1 "$PL")
+missing=$(for id in $ids; do [ -f "archive/ocr_units/sb_$id.json" ] || echo "$id"; done)
+if [ -n "$missing" ]; then echo "not read yet: $missing"; exit 1; fi
+
+echo "== scene cards"
+$P analysis/scripts/scene_cards.py "$BASE" "$N" archive/scene_cards_sb_ch$N.json $(for id in $ids; do echo archive/ocr_raw/sb_$id.jsonl; done) | tail -n +1 > archive/detect/scene_cards_ch$N.log
+echo "== anime clips"
+$P analysis/scripts/match_movies.py archive/movies/thumbs_6fps_48.npz archive/movie_matches_sb_ch$N.json \
+  $(for id in $ids; do echo archive/ocr_raw/sb_$id.thumbs.npy; done) > archive/detect/movies_ch$N.log
+$P analysis/scripts/clip_subs.py archive/movie_matches_sb_ch$N.json archive/ocr_raw archive/movie_subs_sb_ch$N.json >> archive/detect/movies_ch$N.log
+echo "== voices: transcription"
+$P analysis/scripts/asr_voices.py archive/voice/asr_ch0$N.json archive/voice/wav/advs_chapter0${N}_section* > archive/detect/asr_ch$N.log 2>&1
+echo "== voices: search in the recordings"
+secs=$($P -c "
+import json
+b = json.load(open('$BASE', encoding='utf-8'))
+print(' '.join(str(s['id']) for c in b['AdventureSection'] if c['chapter_id'] == $N for s in c['section_list']))")
+$P analysis/scripts/locate_voices.py $secs > archive/detect/locate_voices_ch$N.log 2>&1
+echo "== build"
+B=archive/scenario_build_ch$N
+rm -rf "$B"
+$P analysis/scripts/build_sections.py "$B" archive/build_report_ch$N.json --chapter "$N" > archive/detect/build_ch$N.log 2>&1
+$P analysis/scripts/minor_choices.py "$B" >> archive/detect/build_ch$N.log 2>&1
+python -I -X utf8 analysis/scripts/apply_voices.py "$B" archive/voice/asr_ch0$N.json archive/voice_report_ch$N.json >> archive/detect/build_ch$N.log 2>&1
+grep "^heard" archive/detect/build_ch$N.log || true
+$P analysis/scripts/finalize_rebuild.py "$B" --out archive/rebuild_ch$N
+$P analysis/scripts/check_structure.py archive/rebuild_ch$N/scenario --chapter "$N" --json archive/detect/structure_ch$N.json | tail -3

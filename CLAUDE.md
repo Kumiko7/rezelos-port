@@ -48,6 +48,10 @@ node viewer/tools/run.mjs detect "placement=keep&out=cards_x.json" --workers 4
 .venv/Scripts/python.exe -I -X utf8 analysis/scripts/frame_store.py build --workers 4
 .venv/Scripts/python.exe -I -X utf8 analysis/scripts/pipeline.py status
 
+# a later chapter: fetch + OCR its recordings, then build it staged (docs/notes/x2-chapter2-build.md)
+analysis/scripts/fetch_sb.sh archive/playlist_sb_ch2.txt /e/Projects/rezelos/recordings_sb
+analysis/scripts/build_chapter.sh 2
+
 # play: double-click run.bat (starts or reuses the viewer on 5180, opens the game's home screen); ?dev = developer view
 # the shell's menu assets (prefabs, sprites, clips, text table): after a fresh extraction
 .venv/Scripts/python.exe -I -X utf8 viewer/tools/extract_shell.py

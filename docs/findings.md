@@ -823,6 +823,7 @@ Since 2026-11-16, the following also apply:
 - `fog_states.py` reads each line's card, so it runs after card detection is applied, then `review_commands.py` and `apply_detections.py` again.
 8. Check the affected scenes: `node viewer/tools/run.mjs compare <section>@<scene>,… [--workers N]`
 9. `pipeline.py status` lists the stages whose inputs changed since they last ran.
+10. A later chapter (2026-11-19, `docs/notes/x2-chapter2-build.md`): `fetch_sb.sh archive/playlist_sb_chN.txt <download dir>` (download, normalise, OCR, segment), extract and decode its voice packs, then `build_chapter.sh N` (scene cards, clips, Whisper, voice search, `build_sections.py --chapter N` into `archive/scenario_build_chN`, choices, voices, a scratch publish to `archive/rebuild_chN`, `check_structure.py --chapter N`). Publishing it (into `archive/scenario_build`, then the detection passes and `apply_detections.py`) is a separate step.
 
 The project is a git repository: code, docs, the scenario archive, the rebuild and the current detection results are tracked; game files, recordings, caches and generated viewer data are ignored (`.gitignore`).
 

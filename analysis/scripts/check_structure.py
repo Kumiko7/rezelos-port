@@ -1,6 +1,6 @@
 """Structure checker for the published chapter 0-1 scenario files (read-only).
 
-usage: check_structure.py [archive/scenario] [--sections 1014,1029] [--json out.json] [-v]
+usage: check_structure.py [archive/scenario] [--sections 1014,1029] [--chapter 2] [--json out.json] [-v]
 
 Encoding of the files, as read from the data and the master data:
   * a line continues through branch_list[*].transition_list[0].next_scenario_id (ids are
@@ -217,13 +217,15 @@ def main():
         return v
     only = opt('--sections')
     jpath = opt('--json')
+    chapter = opt('--chapter')            # (2026-11-19) another chapter's files, e.g. a staged rebuild of chapter 2
     verbose = '-v' in args
     args = [a for a in args if a != '-v']
     root = args[0] if args else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive', 'scenario')
     annd = os.path.join(root, '..', 'rebuild', 'annotated')
     only = {int(x) for x in only.split(',')} if only else None
     secs, scenes = master()
-    files = [p for p in sorted(glob.glob(os.path.join(root, 'ch00[01]_s*.json')), key=lambda p: (os.path.basename(p)[:5], int(re.findall(r'_s(\d+)', p)[0])))
+    pat = f'ch{int(chapter):03d}_s*.json' if chapter else 'ch00[01]_s*.json'
+    files = [p for p in sorted(glob.glob(os.path.join(root, pat)), key=lambda p: (os.path.basename(p)[:5], int(re.findall(r'_s(\d+)', p)[0])))
              if not p.endswith('.videos.json') and (not os.path.basename(p).startswith('ch000') or p.endswith('ch000_s1.json'))]
     data = {int(re.findall(r'_s(\d+)', p)[0]): json.load(open(p, encoding='utf-8')) for p in files}
     names = {n for n, c in Counter(l['msg_character'] for ls in data.values() for l in ls).items() if c >= 3 and n and '?' not in n}
@@ -232,7 +234,7 @@ def main():
     for sec, lines in data.items():
         if only and sec not in only:
             continue
-        ap = os.path.join(annd, f'ch{0 if sec < 1000 else 1:03d}_s{sec}.json')
+        ap = os.path.join(annd, f'ch{0 if sec < 1000 else sec // 1000:03d}_s{sec}.json')
         ann = {x['scenario_id']: x for x in json.load(open(ap, encoding='utf-8'))} if os.path.exists(ap) else {}
         src = lambda l: (ann.get(l['scenario_id']) or {}).get('_src') or {}
         for l in lines:

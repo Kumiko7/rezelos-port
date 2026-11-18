@@ -15,7 +15,12 @@ just skipped, and a play that departs from the backbone at a choice becomes a
 branch (rejoining if it comes back). The resulting graph is written as a
 server-style scenario_list (single scene, sequential ids, transitions).
 
-usage: build_sections.py <out_dir> <report.json>
+usage: build_sections.py <out_dir> <report.json> [--chapter N]
+
+--chapter N (2026-11-19, N >= 2): build chapter N's sections from the straightbet8095 recordings of
+archive/playlist_sb_chN.txt, with their scene cards (scene_cards_sb_chN.json) and clip subtitles
+(movie_subs_sb_chN.json), and chapter N's server files as the metadata donor. Without it: chapters 0-1 (the original
+くりあ recordings chained, plus playlist_sb.txt). Only the chapter's own sections are written.
 """
 import copy, glob, itertools, json, os, re, sys
 from rapidfuzz import fuzz, process
@@ -34,6 +39,21 @@ ORIGINAL = CHAIN + ['07_E4zK5O4jaoc', '08_WvmNEhkuZVs']
 SECOND = sorted('sb_' + l.split('|')[0] for l in open(os.path.join(ROOT, 'playlist_sb.txt'), encoding='utf-8') if l.strip()
                 and os.path.exists(os.path.join(ROOT, 'ocr_units', 'sb_' + l.split('|')[0] + '.json')))
 VIDEOS = ORIGINAL + SECOND
+CARDS = ('scene_cards.json', 'scene_cards_sb.json')          # scene title cards per video (scene_cards.py)
+MOVIE_SUBS = ('movie_subs.json', 'movie_subs_sb.json')       # clip matches with subtitles (clip_subs.py)
+SERVER_GLOB = 'ch00[01]_s*.json'                             # the chapter's server files (metadata donor)
+
+
+def set_chapter(n):
+    """Point the build at chapter n >= 2: its straightbet recordings only (no chained originals, no prologue)."""
+    global CHAIN, ORIGINAL, SECOND, VIDEOS, CARDS, MOVIE_SUBS, SERVER_GLOB
+    CHAIN, ORIGINAL = [], []
+    SECOND = sorted('sb_' + l.split('|')[0] for l in open(os.path.join(ROOT, f'playlist_sb_ch{n}.txt'), encoding='utf-8')
+                    if l.strip() and os.path.exists(os.path.join(ROOT, 'ocr_units', 'sb_' + l.split('|')[0] + '.json')))
+    VIDEOS = SECOND
+    CARDS = (f'scene_cards_sb_ch{n}.json',)
+    MOVIE_SUBS = (f'movie_subs_sb_ch{n}.json',)
+    SERVER_GLOB = f'ch{n:03d}_s*.json'
 PROLOGUE = (1, 1)                     # ch0 section 1: everything in video 01 before its first card
 SAME = 85                             # two OCR'd lines are "the same line" at this fuzz ratio
 META = ('bg_picture', 'bg_music', 'se', 'character', 'character_image', 'motion', 'talk_chara', 'position')
@@ -57,7 +77,7 @@ def key(t):
 def plays():
     """{(sec, scene): [ (video, [items]) ]} where items are units or movie markers, in time order."""
     cards = {}
-    for f in ('scene_cards.json', 'scene_cards_sb.json'):
+    for f in CARDS:
         if os.path.exists(os.path.join(ROOT, f)):
             cards.update(json.load(open(os.path.join(ROOT, f), encoding='utf-8')))
     movies = load_movies()
@@ -69,7 +89,7 @@ def plays():
         items.sort(key=lambda u: u['start'])
         ev = [e for e in cards.get(v, []) if e.get('sec') is not None or e['clear']]
         label = carry if v in CHAIN else None
-        if v == CHAIN[0]:
+        if CHAIN and v == CHAIN[0]:
             label = PROLOGUE
         bounds = [(e['start'], e['end'], None if e['clear'] else (e['sec'], e['scene'])) for e in ev]
         replays = replay_starts(items, bounds) if v in SECOND else {}
@@ -208,7 +228,7 @@ def distinctive(it):
 def load_movies():
     """Clip matches with subtitles, original recordings first (movie_subs_sb.json: straightbet)."""
     out = []
-    for f in ('movie_subs.json', 'movie_subs_sb.json'):
+    for f in MOVIE_SUBS:
         p = os.path.join(ROOT, f)
         if os.path.exists(p):
             out += json.load(open(p, encoding='utf-8'))
@@ -317,7 +337,7 @@ def collapse_false_forks(g, log=None):
 
 def server_index():
     lines = []
-    for p in glob.glob(os.path.join(SERVER, 'ch00[01]_s*.json')):
+    for p in glob.glob(os.path.join(SERVER, SERVER_GLOB)):
         sid = int(re.findall(r'_s(\d+)', p)[0])
         for i, x in enumerate(json.load(open(p, encoding='utf-8'))):
             lines.append(dict(x, _sec=sid, _idx=i))
@@ -531,7 +551,12 @@ def branch(branch_id, uid, nxt, label):
 
 
 def main():
-    out_dir, rep_path = sys.argv[1], sys.argv[2]
+    args = sys.argv[1:]
+    if '--chapter' in args:
+        i = args.index('--chapter')
+        set_chapter(int(args[i + 1]))
+        del args[i:i + 2]
+    out_dir, rep_path = args[0], args[1]
     os.makedirs(out_dir, exist_ok=True)
     by_scene = plays()
     # a play of a section = consecutive scenes of that section within one video

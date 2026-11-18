@@ -9,7 +9,7 @@ heard twice (全選択肢 replays) gives two peaks.
 Output: archive/detect/voice_hits.json
   {clip: [{"video", "t" (s, clip start in the recording), "votes"}...]}   best first
 
-usage: locate_voices.py [section...]
+usage: locate_voices.py [section...]     (no sections: chapters 0-1; existing hits of other clips are kept)
 """
 import collections, glob, json, os, sys
 import numpy as np
@@ -25,15 +25,18 @@ FPS = SR / HOP
 
 def recordings_of(sec):
     """sb recordings whose scene cards show the section."""
-    cards = json.load(open(os.path.join(ARCHIVE, 'scene_cards_sb.json'), encoding='utf-8'))
+    cards = {}
+    for f in glob.glob(os.path.join(ARCHIVE, 'scene_cards_sb*.json')):     # chapters 0-1, and scene_cards_sb_chN.json
+        cards.update(json.load(open(f, encoding='utf-8')))
     return sorted(v for v, ev in cards.items() if any(e.get('sec') == sec for e in ev))
 
 
 def main():
     out_path = os.path.join(ARCHIVE, 'detect', 'voice_hits.json')
     hits = json.load(open(out_path, encoding='utf-8')) if os.path.exists(out_path) else {}
-    packs = sorted(glob.glob(os.path.join(ARCHIVE, 'voice', 'wav', 'advs_chapter0[01]_section*')))
     want = {int(s) for s in sys.argv[1:]}
+    # chapters 0-1 by default; named sections from any chapter (2026-11-19: 2011 ...)
+    packs = sorted(glob.glob(os.path.join(ARCHIVE, 'voice', 'wav', 'advs_chapter*_section*' if want else 'advs_chapter0[01]_section*')))
     for pack in packs:
         name = os.path.basename(pack)
         sec = int(name[12:14]) * 1000 + int(name[-3:])
