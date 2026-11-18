@@ -45,7 +45,10 @@ PLACE = re.compile(r'.+・(朝|昼|夕刻|夕方|夜|深夜|早朝)$')
 
 
 def key(t):
-    return flat(t).replace('―', '').replace('…', '')
+    # (D9, 2026-11-18) also without what one reading has and another drops: the dots the OCR adds to a closing ……
+    # ("ら、む…….ッ"), a thought line's brackets, a final 。. On a short line each cost the 92 a match needs, so two
+    # recordings' readings of a line the build had not seen before became two parallel copies and an unlabelled fork.
+    return re.sub(r'[.()（）]|。$', '', flat(t).replace('―', '').replace('…', '').replace('~', '〜'))
 
 
 def plays():

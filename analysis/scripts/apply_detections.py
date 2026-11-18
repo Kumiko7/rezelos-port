@@ -1042,7 +1042,11 @@ def apply_line_overrides(lines, entries, stats):
     """Hand corrections (analysis/overrides/lines.json 'lines'), applied last. Each names a line by its sighting (video, t)
     and checks its scenario_id; 'set' gives published fields. The value it replaced is kept in _src.override. A character
     set without a motion takes the line's motion over to the new model (motion_for)."""
-    by_key = {(x.get('_src', {}).get('video'), round(x.get('_src', {}).get('t', -1), 2)): x for x in lines}
+    by_key = {}             # every sighting of a line: a rebuild may move a line's first sighting to another recording
+    for x in lines:
+        s = x.get('_src') or {}
+        for c in s.get('copies') or ([{'video': s.get('video'), 't': s['t']}] if s.get('t') is not None else []):
+            by_key.setdefault((c['video'], round(c['t'], 2)), x)
     for e in entries:
         x = by_key.get((e['video'], round(e['t'], 2)))
         if not x or ('scenario_id' in e and x['scenario_id'] != e['scenario_id']):

@@ -42,6 +42,11 @@ def good_unit(u):
     # names and tutorial popups sit elsewhere
     if len(t) < 2 or u["samples"] < 4 or not (140 <= x0 <= 300 and 90 <= y0 <= 260):
         return False
+    # (D9, 2026-11-18) the OCR reads a thought line's brackets as ASCII ( ) and the dots of a closing …… as …. ; on a
+    # short line those two or three characters took the share under 0.9 (and a wave dash read as ~), and 117 units were
+    # dropped, among them
+    # Subaru's thoughts at every death in 1024-1029 ("(……あ、死んだ)"). They count as Japanese punctuation here.
+    t = re.sub(r'(?<=…)\.+', '', t.replace('(', '（').replace(')', '）').replace('~', '〜'))
     return sum(1 for c in t if JP.match(c)) / len(t) >= 0.9
 
 
