@@ -53,6 +53,19 @@ function cover(url, { dim = 0 } = {}) {
   return c;
 }
 
+// a card face (gallery/thumb, 200 x 200) in a diamond of half-diagonal r, for the list icons. The icons have their own
+// textures (?icon): the gallery's grid frees its rows' textures, which a list showing the same face would lose.
+function faceDiamond(url, r) {
+  const c = new PIXI.Container();
+  const mask = new PIXI.Graphics().beginFill(0xffffff).drawPolygon([0, -r, r, 0, 0, r, -r, 0]).endFill();
+  const sp = PIXI.Sprite.from(url.includes('?') ? url : `${url}?icon`);
+  sp.anchor.set(0.5);
+  sp.width = sp.height = r * 2;
+  c.addChild(sp, mask);
+  sp.mask = mask;
+  return c;
+}
+
 // the gallery's icon (the client has none for it): a framed picture, a sun and two hills, in one tint
 function pictureIcon(tint) {
   const g = new PIXI.Graphics();
@@ -62,6 +75,24 @@ function pictureIcon(tint) {
   return g;
 }
 
+// The dated home greetings (home_<kind> cues: every card's bank has newyear, valentine, christmas and birthday, about half
+// of them the rest), on their day in Japan; home_birthday on the player's birthday (settings.birthday, 'MM-DD'), as the
+// client's profile birthday
+const DATED = {
+  '01-01': 'newyear', '01-02': 'newyear', '01-03': 'newyear', '02-03': 'setsubun', '02-14': 'valentine', '03-14': 'whiteday',
+  '04-01': 'aprilfool', '07-07': 'tanabata', '10-31': 'halloween', '12-24': 'christmas', '12-25': 'christmas',
+  '12-31': 'newyeareve',
+};
+// the greeting cues to try in order when arriving home: the day's, then the hour's (morning 5-11, noon 11-18, night)
+function greetKinds(now = new Date()) {
+  const md = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const h = now.getHours();
+  return [md === settings.birthday ? 'birthday' : null, DATED[md], h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 18 ? 'noon' : 'night']
+    .filter(Boolean);
+}
+
+// the home-character screen: the preview window (the top half of the frame) and the model's scale in it
+const PREVIEW_TOP = 160, PREVIEW_H = 800, PREVIEW_K = 0.8;
 const pad2 = n => String(n).padStart(2, '0');
 const stamp = ms => { const d = new Date(ms); return `${d.getFullYear()}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
 const clean = s => String(s || '').replace(/\[♪\]/g, '').trim();
@@ -82,12 +113,17 @@ export class Shell {
   async init() {
     await Promise.all([initUI(), this.stage.ready]);
     const json = u => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
-    [this.bgmList, this.homeBgs, this.homeVoices] = await Promise.all([json('/data/bgm_list.json'), json('/data/home_bgs.json'),
-      json('/data/home_voices.json')]);
+    [this.bgmList, this.homeBgs, this.homeVoices, this.sectionBgs] = await Promise.all([json('/data/bgm_list.json'),
+      json('/data/home_bgs.json'), json('/data/home_voices.json'), json('/data/section_bgs.json')]);
+    this.sectionBgs ||= {};
+    // each home look's card face (extract_thumbs.py: model_faces.json -> gallery/thumb); fetched with the list's first use
+    this.modelFaces = json('/data/model_faces.json').then(x => x || {});
     this.bgmList ||= [settings.homeBgm];
     // the home backgrounds (extract_gallery.py): home_bg000's flat picture first, the client's default
     this.homeBgs ||= [{ id: 'home_bg000', bg: 'adv_bg169a_memory' }];
     if (!this.homeBgs.some(b => b.id === settings.homeBg)) settings.homeBg = this.homeBgs[0].id;
+    // extract_thumbs.py writes section_bgs.json and a thumbnail of each background in it and of each home background
+    this.thumbs = Object.keys(this.sectionBgs).length ? new Set([...Object.values(this.sectionBgs), ...this.homeBgs.map(b => b.bg)]) : new Set();
     if (!CHARACTERS.some(c => c.id === settings.homeChara)) settings.homeChara = DEFAULT_CHARACTER;
     this.app.stage.addChild(this.layer);
     this.applyAudioSettings();
@@ -220,6 +256,7 @@ export class Shell {
   }
 
   async startStory(section, startId = null, opts = {}) {
+    this.remember(section);
     await this.gameReady;                        // the story's GUI, log and clip list load behind the home screen
     this.hide();
     this.player.gui.view.visible = true;
@@ -228,6 +265,24 @@ export class Shell {
     this.player.textOption = settings.textSpeed;
     return this.play(section, startId, null, opts);
   }
+
+  // The chapter and section last opened or played (kept with the progress): the chapter select opens on that chapter and
+  // the section select scrolls to that section and marks it
+  remember(section, chapterId = section?.chapter?.id) {
+    const last = this.progress.last ||= {};
+    if (chapterId != null) last.chapter = chapterId;
+    if (section) last.section = section.id;
+    store.set(PROGRESS_KEY, this.progress);
+  }
+
+  // a section's first background: from section_bgs.json (extract_thumbs.py), else from its file
+  bgOf(section) {
+    const b = this.sectionBgs[section.id];
+    return b ? Promise.resolve(b) : this.sectionBg(section);
+  }
+
+  // a background's small picture (bg_thumb, extract_thumbs.py) where there is one, else the full one
+  thumbUrl(name) { return this.thumbs?.has(name) ? `/bg_thumb/${name}.jpg` : `/bg/${name}.png`; }
 
   // ---- the home character: actual Live2D models from the story viewer ----
   placeHomeModel(m, id) {
@@ -252,9 +307,9 @@ export class Shell {
     const c = this.stage.placementClient[id] || this.stage.placement[family(id)] || this.stage.card;
     const origH = m.internalModel?.originalHeight || 2048;
     const baseScale = c.height / origH;
-    m.scale.set(baseScale * 0.58);
+    m.scale.set(baseScale * PREVIEW_K);
     m.anchor.set(0.5, 0);
-    m.position.set(FW / 2 + (c.centerX - 540) * 0.58, 200);
+    m.position.set(FW / 2 + (c.centerX - 540) * PREVIEW_K, 190);
   }
 
   // Models are shared (Stage.model caches one per id), so the next screen may already have taken this screen's model: it is
@@ -385,6 +440,7 @@ export class Shell {
     };
     this.app.stage.on('pointermove', look);
     screen.leave = () => {
+      this.pendingGreet = null;
       this.app.stage.off('pointermove', look);
       window.removeEventListener('pointerdown', onInput, true);
       window.removeEventListener('keydown', onInput, true);
@@ -432,12 +488,17 @@ export class Shell {
       const y0 = main.y;
       await tween(220, k => { main.alpha = k; banner.alpha = k; main.y = y0 + 20 * (1 - k); });
       // OnHome: arriving home (first time, or with another character), the card's cue for the time of day
+      // (before the first press the page has no sound: the greeting waits for it, and is dropped if home is left first)
       if (!this.greeted || this.lastChara !== settings.homeChara) {
-        this.greeted = true;
-        this.lastChara = settings.homeChara;
-        const h = new Date().getHours();
-        if (this.unlocked) react(h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 18 ? 'noon' : 'night', false);
-        else this.pendingGreet = () => react(h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 18 ? 'noon' : 'night', false);
+        const greet = () => {
+          if (this.current !== screen) return;
+          this.greeted = true;
+          this.lastChara = settings.homeChara;
+          const kinds = greetKinds();
+          react(kinds.find(k => voices?.[k]?.length) || kinds.at(-1), false);
+        };
+        if (this.unlocked) greet();
+        else this.pendingGreet = greet;
       }
     };
     this.homeView = screen;
@@ -471,6 +532,7 @@ export class Shell {
     a.onended = done;
     a.onerror = done;
     a.play().then(() => { if (level && m?.animator) m.animator.startTalk(null, level); }).catch(done);
+    if (!balloon) return;
     if (x.t) this.say(balloon, x.t);
     else if (balloon.visible) { clearTimeout(balloon.timer); balloon.visible = false; }
   }
@@ -535,7 +597,7 @@ export class Shell {
 
   async buildStory(focusId = null) {
     const chapters = this.chapters.filter(c => c.id !== 99);
-    let focus = Math.max(0, chapters.findIndex(c => c.id === (focusId ?? this.lastChapter ?? 1)));
+    let focus = Math.max(0, chapters.findIndex(c => c.id === (focusId ?? this.progress.last?.chapter ?? 1)));
     const view = new PIXI.Container();
     const bgHolder = new PIXI.Container();
     view.addChild(bgHolder);
@@ -574,7 +636,7 @@ export class Shell {
       const c = this.chapterCell(ch, () => {
         if (i !== focus) { setFocus(i); return; }
         if (!this.playable(ch)) { this.toast(t('adv_select_root_locked')); return; }
-        this.lastChapter = ch.id;
+        if (this.progress.last?.chapter !== ch.id) this.remember(null, ch.id);
         this.show('sections', ch);
       });
       list.addChild(c);
@@ -646,7 +708,7 @@ export class Shell {
     this.bgCache ??= new Map();
     if (!this.bgCache.has(ch.id)) {
       const s = this.story.find(x => x.chapter.id === ch.id) || ch.sections?.[0];
-      this.bgCache.set(ch.id, s ? this.sectionBg(s).catch(() => null).then(n => n || 'adv_bg169a_memory') : Promise.resolve('adv_bg169a_memory'));
+      this.bgCache.set(ch.id, s ? this.bgOf(s).catch(() => null).then(n => n || 'adv_bg169a_memory') : Promise.resolve('adv_bg169a_memory'));
     }
     return this.bgCache.get(ch.id);
   }
@@ -664,8 +726,8 @@ export class Shell {
     face.addChild(thumb);
     this.chapterBg(ch).then(name => {
       if (v.destroyed) return;
-      const s = PIXI.Sprite.from(`/bg/${name}.png`);
-      const fit = () => { const k = 360 / Math.min(s.texture.width, s.texture.height); s.scale.set(k); s.anchor.set(0.5); };
+      const s = PIXI.Sprite.from(this.thumbUrl(name));
+      const fit = () => { if (s.destroyed) return; const k = 360 / Math.min(s.texture.width, s.texture.height); s.scale.set(k); s.anchor.set(0.5); };
       if (s.texture.valid) fit(); else s.texture.once('update', fit);
       thumb.addChild(s);
     });
@@ -730,6 +792,8 @@ export class Shell {
     const COLS = 2, ROW = 330;
     const rows = Math.ceil(secs.length / COLS);
     const top = 380;
+    const lastId = () => this.progress.last?.section;
+    const markLast = () => list.refresh();
     const list = new ScrollList({
       x: VIS_X0 + 40, y: top, w: VIS_W - 110, h: FH - top - 230, rowH: ROW, count: rows, pad: 20,
       build: r => {
@@ -737,7 +801,7 @@ export class Shell {
         for (let c = 0; c < COLS; c++) {
           const s = secs[r * COLS + c];
           if (!s) continue;
-          const card = this.sectionCard(s, () => this.openSection(s));
+          const card = this.sectionCard(s, () => { this.remember(s); markLast(); this.openSection(s); }, s.id === lastId());
           card.position.set((VIS_W - 110) / 2 + (c ? 300 : -300), ROW / 2);
           row.addChild(card);
         }
@@ -745,17 +809,33 @@ export class Shell {
       },
     });
     f.addChild(list.view);
+    // the section last opened or played: in view (its row about a third down) and marked
+    const at = secs.findIndex(s => s.id === lastId());
+    if (at >= 0) list.scrollTo(Math.max(0, Math.floor(at / COLS) * ROW - ROW * 0.6));
     this.backButtons(f, () => this.show('story', ch.id));
     const screen = { view, list, leave: () => list.destroy() };
     screen.enter = () => clip('adv_section_select_ui_entry', { safe_area: f });
     return screen;
   }
 
-  sectionCard(s, onTap) {
+  sectionCard(s, onTap, last = false) {
     const v = new PIXI.Container();
     const face = new PIXI.Container();
     v.addChild(face);
+    if (last) {
+      // the section last opened: a soft violet glow round the card (the selecting colour of the client's cells)
+      const glow = new PIXI.Graphics();
+      for (let k = 0; k < 4; k++) glow.lineStyle(14 - k * 3, 0xc9a2ff, 0.18 + k * 0.16).drawRoundedRect(-268 + k * 2, -137 + k * 2, 536 - k * 4, 274 - k * 4, 22);
+      face.addChild(glow);
+    }
     face.addChild(imgAt('img_section_base_01', 0, 0, 525, 262));
+    if (last) {
+      const tag = new PIXI.Container();
+      tag.position.set(196, -97);
+      tag.addChild(imgAt('menu_home_chara_selecting', 0, 0, 120, 40));
+      labelAt(tag, '前回', 0, -1, { size: 24, color: '#ffffff', w: 110 });
+      face.addChild(tag);
+    }
     const route = s.route === '本編' ? '本編ルート' : s.route.replace(/^本編：/, '');
     labelAt(face, route, 0, -114, { size: 24, color: /IF/.test(route) ? '#ffb3d1' : '#b8afbe', w: 470 });
     labelAt(face, s.chapter.id === 0 ? 'プロローグ' : clean(s.name), 0, -79, { size: 32, color: '#ffffff', w: 470 });
@@ -767,10 +847,10 @@ export class Shell {
     th.addChild(mask);
     th.mask = mask;
     face.addChild(th);
-    this.sectionBg(s).then(name => {
+    this.bgOf(s).then(name => {
       if (v.destroyed || !name) return;
-      const sp = PIXI.Sprite.from(`/bg/${name}.png`);
-      const fit = () => { const k = Math.max(324 / sp.texture.width, 136 / sp.texture.height); sp.scale.set(k); sp.anchor.set(0.5); };
+      const sp = PIXI.Sprite.from(this.thumbUrl(name));
+      const fit = () => { if (sp.destroyed) return; const k = Math.max(324 / sp.texture.width, 136 / sp.texture.height); sp.scale.set(k); sp.anchor.set(0.5); };
       if (sp.texture.valid) fit(); else sp.texture.once('update', fit);
       th.addChild(sp);
     }).catch(() => {});
@@ -839,7 +919,7 @@ export class Shell {
 
     // the preview, above the list, over the home background it will stand on
     const prevHolder = new PIXI.Container();
-    const PREV = new PIXI.Rectangle(VIS_X0, 160, VIS_W, 435);
+    const PREV = new PIXI.Rectangle(VIS_X0, PREVIEW_TOP, VIS_W, PREVIEW_H);
     // a sprite mask (a filter pass): a Graphics mask (scissor / stencil) does not clip the Live2D model, which draws with its
     // own GL state, so the character showed through the whole list below
     const prevMask = new PIXI.Sprite(PIXI.Texture.WHITE);
@@ -861,7 +941,7 @@ export class Shell {
       };
       if (s.texture.valid) fit(); else s.texture.once('update', fit);
       for (const c of prevBg.removeChildren()) c.destroy();
-      const dim = fill(VIS_W, 435, 0x000000, 0.15);
+      const dim = fill(VIS_W, PREVIEW_H, 0x000000, 0.15);
       dim.position.set(PREV.x, PREV.y);
       prevBg.addChild(s, dim);
     };
@@ -869,7 +949,7 @@ export class Shell {
     f.addChild(prevHolder);
     // 背景選択 (gallery_bg_select_title): the home background, as the client's home-character screen offers it
     const bgBtn = commonButton(t('gallery_bg_select_title'), () => this.openBgSelect(showBg), { kind: 'purple', w: 300, h: 80, size: 38 });
-    bgBtn.position.set(VIS_X0 + VIS_W - 200, 545);
+    bgBtn.position.set(VIS_X0 + VIS_W - 200, PREVIEW_TOP + PREVIEW_H - 55);
     f.addChild(bgBtn);
 
     const list = CHARACTERS;
@@ -879,10 +959,13 @@ export class Shell {
     let previewModel = null;
     const screen = { view };
 
-    const setPreview = async (id, react = false) => {
+    // A tap on a row (or 設定する) shows that look and it says one of its touch lines as it comes on (Home2.Voice Touch)
+    const setPreview = async (id, react = false, voice = false) => {
       previewId = id;
+      if (voice) this.stopHomeVoice();
       const m = await this.stage.model(id);
-      if (view.destroyed || previewId !== id) return;
+      // (a model still loading when the screen is left must not be put back in it: it may be the next screen's)
+      if (view.destroyed || screen.left || previewId !== id) return;
       if (previewModel && previewModel !== m) {
         if (previewModel.animator) previewModel.animator.override = null;
         prevHolder.removeChild(previewModel);
@@ -899,16 +982,24 @@ export class Shell {
         } else {
           m.animator?.idle();
         }
+        const list = voice && this.homeVoices?.models?.[id]?.touch;
+        if (list?.length) {
+          let x;
+          do x = list[Math.floor(Math.random() * list.length)]; while (list.length > 1 && x === screen.lastVoice);
+          screen.lastVoice = x;
+          this.homeVoice(m, x, null);
+        }
       }
     };
 
+    const faces = await this.modelFaces;
     await setPreview(current, false);
 
     const look = e => {
       if (this.screen === 'chara' && !this.dialogs.length && previewModel && !previewModel.destroyed) {
         const p = f.toLocal(e.data.global);
         const dx = Math.max(-1, Math.min(1, (p.x - FW / 2) / 320));
-        const dy = Math.max(-1, Math.min(1, (p.y - 380) / 320));
+        const dy = Math.max(-1, Math.min(1, (p.y - 480) / 320));
         if (previewModel.animator) {
           previewModel.animator.override = {
             add: {
@@ -923,23 +1014,26 @@ export class Shell {
     };
     this.app.stage.on('pointermove', look);
 
+    const LIST_Y = PREVIEW_TOP + PREVIEW_H + 10;
     const scroll = new ScrollList({
-      x: VIS_X0 + (VIS_W - 1040) / 2 - 10, y: 600, w: 1040, h: FH - 600 - 220, rowH: ROW, count: list.length, pad: 10,
+      x: VIS_X0 + (VIS_W - 1040) / 2 - 10, y: LIST_Y, w: 1040, h: FH - LIST_Y - 220, rowH: ROW, count: list.length, pad: 10,
       build: i => this.charaCell(list[i], () => current, id => {
         current = settings.homeChara = id;
         saveSettings();
-        setPreview(id, true);
+        setPreview(id, true, true);
         scroll.refresh();
         this.toast(t('menu_home_character_set_msg', list[i].title));
       }, id => {
-        setPreview(id, false);
-      }),
+        setPreview(id, false, true);
+      }, faces),
     });
     f.addChild(scroll.view);
     scroll.reveal(Math.max(0, list.findIndex(c => c.id === current)));
     this.backButtons(f, () => this.show('home'), false);
     screen.list = scroll;
     screen.leave = () => {
+      screen.left = true;
+      this.stopHomeVoice();
       this.app.stage.off('pointermove', look);
       scroll.destroy();
       if (previewModel?.animator) previewModel.animator.override = null;
@@ -948,7 +1042,7 @@ export class Shell {
     return screen;
   }
 
-  charaCell(c, current, onSet, onPreview) {
+  charaCell(c, current, onSet, onPreview, faces = {}) {
     const v = new PIXI.Container();
     const base = imgAt('menu_home_chara_base', 520, 112, 1018, 224);
     v.addChild(base);
@@ -957,12 +1051,19 @@ export class Shell {
     const ic = new PIXI.Container();
     ic.position.set(520 - 389, 114);
     ic.addChild(imgAt('img_adv_quest_base_01', 0, 0, 170, 175));
-    const badge = new PIXI.Graphics();
-    badge.beginFill(c.color || 0x7c6ff0, 0.88);
-    badge.drawPolygon([0, -56, 56, 0, 0, 56, -56, 0]);
-    badge.endFill();
-    ic.addChild(badge);
-    labelAt(ic, c.initial || c.name[0], 0, -2, { size: 54, color: '#ffffff', font: 'B' });
+    const face = faces[c.id];
+    if (face) {
+      // the look's card face (model_faces.json) in the diamond
+      ic.addChild(faceDiamond(`/gallery/thumb/${face}.jpg`, 66));
+    } else {
+      // no card drawn with this look (2 of 126): its monogram
+      const badge = new PIXI.Graphics();
+      badge.beginFill(c.color || 0x7c6ff0, 0.88);
+      badge.drawPolygon([0, -56, 56, 0, 0, 56, -56, 0]);
+      badge.endFill();
+      ic.addChild(badge);
+      labelAt(ic, c.initial || c.name[0], 0, -2, { size: 54, color: '#ffffff', font: 'B' });
+    }
     v.addChild(ic);
     labelAt(v, c.title, 520 + 105, 112 - 66 + 4, { size: 42, color: '#51505a', w: 710, align: 'left', spacing: 1 });
     labelAt(v, c.quote || 'タップでプレビュー', 520 - 59 + 40, 112 + 0, { size: 28, color: '#8a8794', w: 460, align: 'left', font: 'DB' });
@@ -1050,8 +1151,10 @@ export class Shell {
     const screen = { view };
     // groups: each character, then the 記憶結晶
     const groups = [
-      ...data.characters.map(g => ({ name: g.name, items: g.cards.map(c => ({ ...c, kind: 'card' })) })),
-      ...(data.memory.length ? [{ name: t('gallery_tab_support'), items: data.memory.map(m => ({ ...m, kind: 'memory', variants: [''] })) }] : []),
+      ...data.characters.map(g => ({ name: g.name, items: g.cards.map(c => ({ ...c, kind: 'card' })),
+        icon: g.cards[0] ? `/gallery/thumb/${g.cards[0].id}${g.cards[0].variants[0]}.jpg?icon` : null })),
+      ...(data.memory.length ? [{ name: t('gallery_tab_support'), items: data.memory.map(m => ({ ...m, kind: 'memory', variants: [''] })),
+        icon: `/gallery/thumb/m${data.memory[0].id}.jpg?icon` }] : []),
     ];
     if (!groups.length) {
       labelAt(f, 'ギャラリーのデータがありません（viewer/tools/extract_gallery.py）', FW / 2, FH / 2, { size: 36, color: '#51505a', w: 1100, font: 'DB' });
@@ -1071,7 +1174,13 @@ export class Shell {
         const row = new PIXI.Container();
         const face = new PIXI.Container();
         face.addChild(imgAt(i === sel ? 'btn_common_m_01' : 'btn_common_m_02', LW / 2, LROW / 2, LW - 10, LROW - 14));
-        labelAt(face, g.name, LW / 2 - 20, LROW / 2 - 4, { size: 32, color: i === sel ? '#ffffff' : '#51505a', w: LW - 90, font: 'DB' });
+        // the group's face: its first card's (the 記憶結晶: the first crystal's; its own texture: the grid frees its rows' textures)
+        if (g.icon) {
+          const ic = faceDiamond(g.icon, 34);
+          ic.position.set(48, LROW / 2);
+          face.addChild(ic);
+        }
+        labelAt(face, g.name, LW / 2 + 18, LROW / 2 - 4, { size: 30, color: i === sel ? '#ffffff' : '#51505a', w: LW - 160, font: 'DB' });
         labelAt(face, String(g.items.length), LW - 45, LROW / 2 - 4, { size: 26, color: i === sel ? '#f0e0ff' : '#8a8794', w: 60, font: 'B' });
         row.addChild(face);
         button(row, () => { if (i !== sel) { sel = this.galleryGroup = i; names.refresh(); showGrid(); } },
@@ -1176,7 +1285,15 @@ export class Shell {
       else return false;
       return true;
     };
-    d.onClose = () => { el.classList.add('out'); setTimeout(() => el.remove(), 180); };
+    // the picture fills the window; its controls stay inside the game's own window (the canvas), like the rest of the game
+    const ui = $('.pv-ui');
+    const fit = () => {
+      const r = this.app.view.getBoundingClientRect();
+      Object.assign(ui.style, { inset: 'auto', left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    d.onClose = () => { window.removeEventListener('resize', fit); el.classList.add('out'); setTimeout(() => el.remove(), 180); };
     this.layer.addChild(d.view);
     this.dialogs.push(d);
     requestAnimationFrame(() => el.classList.add('shown'));
@@ -1265,7 +1382,7 @@ export class Shell {
 
   // ---- options (menu_option_drama_dialog_ui, extended with sound and the home music) ----
   openSettings() {
-    const d = this.dialog(t('adv_menu_setting'), { height: 1720 });
+    const d = this.dialog(t('adv_menu_setting'), { height: 1820 });
     let y = 10;
     const section = title => {
       labelAt(d.body, title, 0, y + 31, { size: 40, color: '#51505a', w: 720 });
@@ -1307,6 +1424,19 @@ export class Shell {
     pick.y = y + 50;
     d.body.addChild(pick);
     y += 120;
+    // the player's birthday (the client's profile birthday): the home character greets with its home_birthday cue that day
+    labelAt(d.body, '誕生日', -330, y + 40, { size: 36, color: '#51505a', w: 180, align: 'left', font: 'DB' });
+    const [bm, bd] = settings.birthday ? settings.birthday.split('-').map(Number) : [0, 0];
+    let month = bm, day = bd;
+    const setBirthday = () => { settings.birthday = month && day ? `${pad2(month)}-${pad2(day)}` : ''; saveSettings(); };
+    const months = this.dropdown(d, Array.from({ length: 13 }, (_, i) => i), month, n => (n ? `${n}月` : '—'),
+      n => { month = n; if (!n) { day = 0; days.setValue(0); } setBirthday(); }, { w: 250, rows: 7 });
+    months.position.set(-20, y + 40);
+    const days = this.dropdown(d, Array.from({ length: 32 }, (_, i) => i), day, n => (n ? `${n}日` : '—'),
+      n => { day = n; setBirthday(); }, { w: 250, rows: 7 });
+    days.position.set(250, y + 40);
+    d.body.addChild(months, days);
+    y += 100;
     const close = commonButton('閉じる', () => this.closeDialog(d), { w: 546 });
     close.position.set(0, y + 70);
     d.body.addChild(close);
@@ -1360,6 +1490,7 @@ export class Shell {
       v.parent.addChild(pop);
     };
     button(v, open, { hit: new PIXI.Rectangle(-w / 2, -43, w, 86), press: face });
+    v.setValue = x => { value = x; cur.set(name(x)); };
     return v;
   }
 

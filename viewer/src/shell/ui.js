@@ -329,7 +329,7 @@ export class ScrollList {
 const SETTINGS_KEY = 'rezelos.settings';
 export const settings = {
   textSpeed: 0, auto: false, speed: false, bgm: 0.8, se: 0.8, voice: 1, homeBgm: 'bgm_sim_home', homeChara: null,
-  homeBg: 'home_bg000',
+  homeBg: 'home_bg000', birthday: '',          // birthday: 'MM-DD', the player's (the home character's home_birthday greeting)
 };
 try { Object.assign(settings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}')); } catch { /* private window */ }
 export function saveSettings() {

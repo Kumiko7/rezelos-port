@@ -7,11 +7,12 @@ cached master data) holding the home cues by name. So:
 
   1. home models (viewer/src/shell/characters.js ids) -> the cards using that model (BattleCard.live2d_filename) -> their
      banks; a model with none borrows the banks of its family's first model that has some
-  2. the cues used: home_nrm01..03 (a touch), home_ignore_nrm (left idle), home_morning/noon/night_nrm (arriving home),
+  2. the cues used (CUES: every home_* cue of the bank: touch, idle, the hour's greeting, the dated greetings, present),
      decoded with vgmstream into archive/voice/vo_sim_home/<bank>__<cue>.wav and as Opus into viewer/public/voice/home/
   3. the balloon text: a Whisper transcript of each clip (analysis/scripts/asr_voices.py, GPU; a candidate, not the
-     client's msg), archive/voice/vo_sim_home/asr.json
-  4. viewer/public/data/home_voices.json: {model: {touch, idle, morning, noon, night: [{v: <file>, t: <text>}]}}, text_src asr
+     client's msg), archive/voice/vo_sim_home/asr.json, then the hand fixes in viewer/tools/home_voice_fixes.json
+     ({clip: text}: misheard words, punctuation), which win
+  4. viewer/public/data/home_voices.json: {model: {<kind>: [{v: <file>, t: <text>}]}} (kinds: CUES), text_src asr
 
 Each step skips what exists. usage: extract_home_voices.py [--no-asr] [--limit N]
 """
@@ -27,8 +28,18 @@ CHARS = os.path.join(ROOT, 'viewer', 'src', 'shell', 'characters.js')
 VGM = os.path.join(ROOT, 'tools', 'vgmstream', 'vgmstream-cli.exe')
 FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
 ASR = os.path.join(ROOT, 'analysis', 'scripts', 'asr_voices.py')
-CUES = {'touch': ['home_nrm01', 'home_nrm02', 'home_nrm03'], 'idle': ['home_ignore_nrm'],
-        'morning': ['home_morning_nrm'], 'noon': ['home_noon_nrm'], 'night': ['home_night_nrm']}
+FIXES = os.path.join(ROOT, 'viewer', 'tools', 'home_voice_fixes.json')
+# Every home cue a card's bank holds (vo_sim_*.acb: 37 cues, 28 of them home_*). The client's server picked among them
+# (likeup ones after the bond level rose, growup ones for an awakened card, the dated ones on their day); everything is
+# unlocked here, so a touch draws from nrm + likeup + growup, the idle from ignore_nrm + ignore_growup, a greeting from the
+# hour's nrm + likeup, and on a dated day its cue greets instead (home_birthday: the player's birthday, a setting).
+CUES = {'touch': ['home_nrm01', 'home_nrm02', 'home_nrm03', 'home_likeup01', 'home_likeup02', 'home_likeup03',
+                  'home_growup01', 'home_growup02'],
+        'idle': ['home_ignore_nrm', 'home_ignore_growup01', 'home_ignore_growup02'],
+        'morning': ['home_morning_nrm', 'home_morning_likeup'], 'noon': ['home_noon_nrm', 'home_noon_likeup'],
+        'night': ['home_night_nrm', 'home_night_likeup'], 'present': ['home_present'],
+        **{d: [f'home_{d}'] for d in ['newyear', 'setsubun', 'valentine', 'whiteday', 'aprilfool', 'tanabata', 'halloween',
+                                      'christmas', 'newyeareve', 'birthday']}}
 WANT = {c for cs in CUES.values() for c in cs}
 family = lambda i: re.match(r'[a-z]+', i).group(0)
 
@@ -85,13 +96,16 @@ def main():
     print(f'-- {len(wavs)} clips decoded', flush=True)
     asr_file = os.path.join(WAVS, 'asr.json')
     if not a.no_asr:
+        # only this script's clips (the folder can hold others): asr_voices.py skips what asr.json already has
         subprocess.run([sys.executable, '-I', '-X', 'utf8', ASR, asr_file, WAVS], check=True)
     asr = json.load(open(asr_file, encoding='utf-8')) if os.path.exists(asr_file) else {}
+    fixes = json.load(open(FIXES, encoding='utf-8')) if os.path.exists(FIXES) else {}
+    text = lambda k: fixes.get(k, asr.get(k, {}).get('text', ''))
     data = {}
     for m, bs in models.items():
         e = {}
         for kind, cues in CUES.items():
-            e[kind] = [{'v': f'{b}__{c}', 't': asr.get(f'{b}__{c}', {}).get('text', '')}
+            e[kind] = [{'v': f'{b}__{c}', 't': text(f'{b}__{c}')}
                        for b in bs for c in cues if os.path.exists(os.path.join(OUT, f'{b}__{c}.ogg'))]
         if any(e.values()):
             data[m] = e

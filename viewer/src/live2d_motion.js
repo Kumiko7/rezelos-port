@@ -191,10 +191,14 @@ export class Animator {
   // fade: seconds of crossfade from the current pose (the controller's Any State transitions: 0.25 s); 0 sets it at once
   async play(name, fade = ACT_FADE) {
     const seq = ++this.seq;
-    // the state the controller goes to after this one (tools/extract_motion_graph.py); without a graph entry, <name>_w
-    const exit = await nextState(this.id, name);
-    const [m, w, idle] = await Promise.all([this.motion(name), exit ? this.motion(`AC_${this.id}_${exit[0]}`) : null,
-      this.act ? null : this.motion(`AC_${this.id}_act_normal_w`)]);
+    this.busy = (this.busy || 0) + 1;
+    let exit, m, w, idle;
+    try {
+      // the state the controller goes to after this one (tools/extract_motion_graph.py); without a graph entry, <name>_w
+      exit = await nextState(this.id, name);
+      [m, w, idle] = await Promise.all([this.motion(name), exit ? this.motion(`AC_${this.id}_${exit[0]}`) : null,
+        this.act ? null : this.motion(`AC_${this.id}_act_normal_w`)]);
+    } finally { this.busy--; }
     if (seq !== this.seq) return;                      // a later play / idle (or a direct set: seq++) wins
     if (!this.act && idle) { this.act = idle; this.actT = 0; }     // a card that just came on: from its default state
     // No such motion (AC_<id>__default, detection's name for the idle state, has no file): the state stays as it is. It
@@ -210,7 +214,9 @@ export class Animator {
   async idle() {
     const seq = ++this.seq;
     this.act = null; this.actNext = null; this.fade = null;      // what it played when last shown is gone
-    const m = await this.motion(`AC_${this.id}_act_normal_w`);
+    this.busy = (this.busy || 0) + 1;
+    let m;
+    try { m = await this.motion(`AC_${this.id}_act_normal_w`); } finally { this.busy--; }
     if (m && seq === this.seq) { this.act = m; this.actNext = null; this.actT = 0; this.fade = null; }
     return !!m;
   }
@@ -246,6 +252,13 @@ export class Animator {
         }
       }
     };
+    // A model left with no state stands frozen in its default pose: an idle whose motion request failed (loadMotion gives
+    // null when the server is busy, as when rapid taps start many model loads at once) or a play that superseded it and
+    // threw. With nothing loading, it goes back to its idle loop (at most once a second; not in detection renders).
+    if (!this.act && !this.busy && !this.instant && this.timeScale !== 0 && now - (this.healAt || 0) > 1000) {
+      this.healAt = now;
+      this.idle();
+    }
     if (this.act) {
       this.actT += dt;
       const exit = this.instant ? 1 : (this.actExit ?? ACT_EXIT);

@@ -57,6 +57,10 @@ analysis/scripts/build_chapter.sh 2
 .venv/Scripts/python.exe -I -X utf8 viewer/tools/extract_shell.py
 # the gallery's pictures (character cards, 記憶結晶) and the home backgrounds
 .venv/Scripts/python.exe -I -X utf8 viewer/tools/extract_gallery.py --workers 4
+# the select screens' thumbnails, section backgrounds and list faces (after build_data.py or extract_gallery.py)
+.venv/Scripts/python.exe -I -X utf8 viewer/tools/extract_thumbs.py
+# the home character's voices (all home cues; Whisper for the balloon text, GPU; hand fixes in viewer/tools/home_voice_fixes.json)
+.venv/Scripts/python.exe -I -X utf8 viewer/tools/extract_home_voices.py
 # interactive viewer (port 5180): use the preview tool, not a shell
 npm run dev --prefix viewer
 ```

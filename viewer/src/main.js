@@ -15,15 +15,31 @@ window.PIXI = PIXI;   // pixi-live2d-display expects it
 {
   const Listener = PIXI.Ticker.shared._head.constructor;
   const emit = Listener.prototype.emit;
+  let renderErrorAt = 0;
   Listener.prototype.emit = function (deltaTime) {
     try {
       return emit.call(this, deltaTime);
     } catch (e) {
+      // the application's own render (context: the app): kept, or nothing would be drawn again; logged at most every 5 s
+      if (this.context?.renderer && this.context?.stage) {
+        const now = performance.now();
+        if (now - renderErrorAt > 5000) { renderErrorAt = now; console.error('a frame failed to render', e); }
+        return this.next;
+      }
       console.error('a ticker callback threw and was removed', e);
       const next = this.next;
       this.destroy(true);
       return next;
     }
+  };
+}
+// A sprite whose texture was destroyed (a list freeing its rows' thumbnails while another screen shows the same picture)
+// throws in every render, which ends that frame's drawing: it is skipped instead.
+{
+  const render = PIXI.Sprite.prototype._render;
+  PIXI.Sprite.prototype._render = function (renderer) {
+    if (!this._texture?._uvs || !this._texture.baseTexture) return;
+    render.call(this, renderer);
   };
 }
 

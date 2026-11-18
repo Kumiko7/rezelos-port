@@ -37,8 +37,14 @@ reuse path, with it down it takes the start path. The `--` arguments reach Vite 
   Ctrl goes straight to the next line (a clip included); held, it skips line after line until a choice
   (`docs/notes/launcher.md`, second pass).
 - **Choices** use the game's own choice UI (`Player.dialogueChoice`). They always wait for the player, even in auto
-  mode (`player.askChoices`), as the game does. To choose, tap a side of the screen, or press ← / → or 1 / 2. The
-  scenario continues at `branch_list[pick].transition_list[0].next_scenario_id` (client-spec section 5).
+  mode (`player.askChoices`), as the game does. To choose, hold and drag as on the phone (`Player.holdChoice`, 2026-11-19):
+  a press anywhere above the menu row presses the slider (the scene shrinks into a card); the handle follows the pointer,
+  and past an option's collider (340 GUI units) that option is selected, its reply opening in the large bubble
+  (`selected_entry`, `adv_tell_large_entry_*`); dragging back or across switches (`selected_back`, `adv_tell_large_back_*`).
+  Releasing with an option selected picks it and plays the rest (the card drops, the other option leaves, the decide);
+  releasing with none, or after dragging more than 220 units up, undoes the press (`stage.cardUnpress`, the `back` clips)
+  and the choice waits again with its 分岐発生 banner. ← / → or 1 / 2 still pick while nothing is held. The scenario
+  continues at `branch_list[pick].transition_list[0].next_scenario_id` (client-spec section 5).
 - **Unlabelled forks** (18 two-way forks, plus 1002 line 1 with three ways) are left over from the rebuild: play entry
   points and OCR variants (findings, "Structure fixes"). Play mode does not offer them as choices
   (`player.skipUnlabelled`) and takes branch 0. Three choices have a third, unlabelled successor; only the two labelled

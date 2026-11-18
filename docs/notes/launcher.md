@@ -246,6 +246,53 @@ sections, story, gallery and the picture; F11 / Alt+Enter handled; セクショ�
 the autosave; a tap played `emilia005__home_nrm03` with the mouth moving; first settings frame 19 ms). Not checked: real
 full screen from F11 (needs a real key press), the idle and greeting cues by ear.
 
+## Fourth pass (2026-11-19)
+
+- **The last chapter and section are remembered** (`progress.last` in `rezelos.progress`; `Shell.remember`): set when a
+  chapter or section is opened and when a story starts (セクション選択へ and resumes included). The chapter select opens
+  on that chapter; the section select scrolls it into view and marks it with a violet glow and a 前回 tag.
+- **First visits to the chapter and section selects no longer stall.** Each chapter cell and section card fetched a whole
+  scenario file (up to 1.4 MB, 34 for chapter 1) to read its first background, then decoded the 2048 x 2048 PNG for a
+  360-wide thumbnail. `viewer/tools/extract_thumbs.py` writes `data/section_bgs.json` (796 sections) and 512-px JPEGs
+  in `bg_thumb/` (62 backgrounds, 3.2 MB; the home backgrounds too); the shell reads them (`bgOf`, `thumbUrl`) and falls
+  back to the old path for a section not in the file. Building either screen now takes about 9 ms.
+- **Every home cue is used.** A card's bank holds 28 `home_*` cues (`vo_sim_*.acb`), not the 7 used before:
+  `nrm01-03`, `likeup01-03` (after the bond rose), `growup01-02` (awakened), `ignore_nrm`, `ignore_growup01-02`,
+  `morning/noon/night_nrm` and `_likeup`, `present`, and the dated `newyear, setsubun, valentine, whiteday, aprilfool,
+  tanabata, halloween, christmas, newyeareve, birthday` (every bank has newyear, valentine, christmas, birthday; about half
+  the others). The client's server chose among them by bond, awakening and date; everything is unlocked here, so a touch
+  draws from nrm + likeup + growup, the idle line from ignore_nrm + ignore_growup, and arriving home greets with the day's
+  cue on its day (1/1-3, 2/3, 2/14, 3/14, 4/1, 7/7, 10/31, 12/24-25, 12/31), on the player's birthday with
+  `home_birthday` (a new 誕生日 setting, month and day: the client's profile birthday, `USER_BIRTHDAY_INVALID` in the
+  dump), else with the hour's cue. 3,391 clips (215 MB). `home_present` (a present waiting) has nothing to trigger it here
+  and is not played.
+- **Balloon text**: `extract_home_voices.py` transcribes the clips with Whisper (`asr_voices.py`) and applies hand fixes
+  from `viewer/tools/home_voice_fixes.json` (`{clip: text}`), which win over the transcript.
+- **Home-character screen**: the preview window is the top half of the frame (800 high; the model at 0.8); a tap on a row
+  or 設定する shows the look and it says one of its touch lines as it comes on, mouth moving. Each row's icon is the look's
+  card face (`data/model_faces.json`: the lowest-numbered card drawn with that Live2D model, else a sibling look's; 124 of
+  126, the other two keep the monogram).
+- **Gallery**: the character list shows each group's first card face; the picture viewer's arrows, count, title and
+  buttons stay inside the game's window (the canvas) while the picture fills the window.
+- **The Live2D freeze on rapid taps.** Two causes. (1) A model could be left with no state: `idle()` clears the state
+  and waits for its motion, and a request that failed while the server was busy (many models loading at once) left it
+  empty, the model frozen in its default pose. `Animator.applyLayers` now sends a model with no state and nothing loading
+  back to its idle loop (once a second at most; not in detection renders). (2) The gallery's grid freed its rows'
+  textures, and the home-character list showed the same card faces: those sprites threw in every render, and the ticker
+  guard (main.js) dropped the throwing callback, which here was the application's render, so nothing was drawn again. The
+  guard now keeps the application's render (and logs every 5 s), a sprite with a destroyed texture is skipped, and the list
+  icons have their own textures. A model still loading when the home-character screen is left is no longer put back into
+  it (it could take the next screen's model away).
+- **The arrival greeting** waits for the first press (the page has no sound before it); it is now dropped if home was left
+  meanwhile (it played over the next screen's voice).
+
+Checked in the preview: the section select of chapter 1 scrolled to 第10話 ミミVer. and marked it; screen build 9 ms;
+a row tap on the home-character screen played `emilia005__home_likeup02` on the hood look with its mouth moving; 250
+random taps on rows and 設定する left the preview model animating; a model's state cleared by hand came back within a
+second; the birthday set to today greeted with `home_birthday`; story → gallery → chara → gallery → chara → home with no
+console errors; the picture viewer's controls inside the canvas. Not checked: the transcripts (Whisper waits for the
+GPU), the dated greetings by ear, timings in a focused window (the preview pane was throttled to a few frames a second).
+
 ## Checked (preview on a separate port; the 5180 viewer belonged to another session)
 
 - Home: renders Live2D model (default `emilia01`); reacts to taps with character-specific motions and lip-synced balloon lines; head and eyes track pointer.

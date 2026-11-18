@@ -26,6 +26,8 @@ const CHOICE_DEFAULT = 3;
 // from the centre (collider_l/_r). In the recordings the band spans the whole screen, not
 // the 1080-wide SafeFrame, and the released handle rests 576 from the centre (02 10:00.5)
 const SLIDER_W = 1080, SLIDER_H = 140, HANDLE_SELECT = 340, HANDLE_END = 576;
+// play mode: a held choice is let go of without picking when dragged this far up (GUI units)
+const CANCEL_UP = 220;
 // Ctrl held (play mode): how long each line stays up while skipping (real ms)
 const HOLD_SKIP_MS = 70;
 
@@ -161,10 +163,9 @@ export class Player extends EventTarget {
       if (hit(this.btnAuto)) return this.setAuto(!this.auto);
       if (hit(this.btnSpeed)) return this.setSpeed(!this.speed);
     }
-    if (this.pendingChoice) {
-      const side = p.x < 540 ? 0 : 1;
-      return this.pendingChoice(side);
-    }
+    // a choice is held and dragged (holdChoice); the tap that ends the drag which picked it is not a tap
+    if (this.swallowTap) { this.swallowTap = false; return; }
+    if (this.pendingChoice) return;
     this.tap();
   }
 
@@ -542,11 +543,22 @@ export class Player extends EventTarget {
     // that were never rebuilt (no _src: raw server data, which dropped every command) keep the old inference from the branches.
     const route = this.cmds.junction || (!line._src && (c.route || nexts.size > 1));
     const banner = route ? this.gui.find('root_appearance_branch') : null;
-    const pulse = { stop: false };
+    let pulse = { stop: false };
     const lr = ['l', 'r'];
     const sides = [this.choose.find('root_subaru_l'), this.choose.find('root_subaru_r')];
     const large = [this.gui.find('adv_tell_large_l'), this.gui.find('adv_tell_large_r')];
-    const anim = (i, state) => animate(sides[i]?.find('anim_root'), `adv_subaru_tell_${lr[i]}_${state}`);
+    // one clip at a time per option and per reply bubble: a new one ends the one running (a drag switches sides at will)
+    const running = [null, null], runningL = [null, null];
+    const anim = (i, state) => {
+      if (running[i]) running[i].stop = true;
+      const c = running[i] = { stop: false };
+      return animate(sides[i]?.find('anim_root'), `adv_subaru_tell_${lr[i]}_${state}`, c);
+    };
+    const animL = (i, name) => {
+      if (runningL[i]) runningL[i].stop = true;
+      const c = runningL[i] = { stop: false };
+      return animate(large[i]?.find('anim_root'), name, c);
+    };
     const handle = this.choose.find('handle');
     const slider = this.choose.find('slider_base');
     if (handle.baseX == null) {
@@ -614,20 +626,55 @@ export class Player extends EventTarget {
     moveHandle(0);
     this.choose.show(true);
     // a route choice announces itself with the 分岐発生 banner (adv_appearance_branch)
-    if (banner) {
-      // entry, then the pulse (loop_entry once, loop repeating) until the handle is pressed
+    // entry, then the pulse (loop_entry once, loop repeating) until the handle is pressed; again after a press let go of
+    const startBanner = () => {
+      if (!banner) return;
+      const p = pulse = { stop: false };
       banner.show(true);
       const root = banner.find('anim_root');
       (async () => {
-        await animate(root, 'adv_appearance_branch_entry', pulse);
-        await animate(root, 'adv_appearance_branch_loop_entry', pulse);
-        while (!pulse.stop) await animate(root, 'adv_appearance_branch_loop', pulse);
+        await animate(root, 'adv_appearance_branch_entry', p);
+        await animate(root, 'adv_appearance_branch_loop_entry', p);
+        while (!p.stop) await animate(root, 'adv_appearance_branch_loop', p);
       })();
-    }
+    };
+    const stopBanner = () => {
+      if (!banner) return;
+      const p = pulse;
+      p.stop = true;
+      animate(banner.find('anim_root'), 'adv_appearance_branch_out').then(() => { if (pulse === p) banner.show(false); });
+    };
+    startBanner();
     animate(slider, 'adv_slider_base_entry');
     animate(handle.find('anim_root'), 'adv_choose_handle_entry');
     await Promise.all([anim(0, 'entry'), anim(1, 'entry')]);
-    let pick;
+    const st = this.stage;
+    // press: the scene becomes a card, the slider switches to its pressed states
+    const press = () => {
+      stopBanner();
+      return Promise.all([
+        st.cardPress(),
+        animate(slider, 'adv_slider_base_entry_pressed'),
+        animate(handle.find('anim_root'), 'adv_choose_handle_entry_pressed'),
+        anim(0, 'entry_pressed'), anim(1, 'entry_pressed'),
+      ]);
+    };
+    // the handle past an option's collider selects it (its Subaru grows, its reply opens); back inside, it lets go of it
+    let selected = -1;
+    const select = s => {
+      if (s === selected) return;
+      const old = selected;
+      selected = s;
+      if (old >= 0) {
+        anim(old, 'selected_back');
+        if (replies[old]) animL(old, `adv_tell_large_back_${lr[old]}`).then(() => { if (selected !== old) large[old].show(false); });
+      }
+      if (s >= 0) {
+        anim(s, 'selected_entry');
+        if (replies[s]) { large[s].show(true); animL(s, `adv_tell_large_entry_${lr[s]}`); }
+      }
+    };
+    let pick, stopGlow = null;
     if ((this.auto || this.chooser) && !this.askChoices) {
       pick = this.chooser ? this.chooser(line, line.branch_list) : c.taken;
       const shown = c.shown ?? CHOICE_DEFAULT + CHOICE_TIMES.press + (performance.now() - lineStart) / 1000;
@@ -636,39 +683,24 @@ export class Player extends EventTarget {
     } else {
       if (this.tapSkips) setSkipping(false);          // the choice waits for the player: a fast-forward ends here
       this.skipLine = false;
-      pick = await new Promise(resolve => { this.pendingChoice = resolve; });
+      const r = await this.holdChoice({ token, press, select, getSelected: () => selected, anim, slider, handle, moveHandle, startBanner });
+      pick = r.pick;
+      stopGlow = r.stopGlow;
       this.pendingChoice = null;
     }
-    if (token !== this.token) { pulse.stop = true; return pick; }
-    // press: the scene becomes a card, the slider switches to its pressed states
-    const st = this.stage;
-    if (banner) {
-      pulse.stop = true;
-      animate(banner.find('anim_root'), 'adv_appearance_branch_out').then(() => banner.show(false));
+    if (token !== this.token) { pulse.stop = true; stopGlow?.(); return pick; }
+    if (!stopGlow) {
+      // auto, or a key: the press, then the handle dragged to the chosen end
+      await press();
+      stopGlow = this.handleGlow(handle);
+      const dir = pick ? 1 : -1;
+      const dragMs = (CHOICE_TIMES.press - CHOICE_TIMES.select) * 1000 / this.timeScale - 100;
+      await st.tween(Math.max(100, dragMs), t => {
+        const x = HANDLE_END * t * t;
+        moveHandle(dir * x);
+        if (x >= HANDLE_SELECT) select(pick);
+      });
     }
-    await Promise.all([
-      st.cardPress(),
-      animate(slider, 'adv_slider_base_entry_pressed'),
-      animate(handle.find('anim_root'), 'adv_choose_handle_entry_pressed'),
-      anim(0, 'entry_pressed'), anim(1, 'entry_pressed'),
-    ]);
-    const stopGlow = this.handleGlow(handle);
-    // drag to the chosen end; crossing the option's collider selects it
-    const dir = pick ? 1 : -1;
-    const dragMs = (CHOICE_TIMES.press - CHOICE_TIMES.select) * 1000 / this.timeScale - 100;
-    let selected = false;
-    await st.tween(Math.max(100, dragMs), t => {
-      const x = HANDLE_END * t * t;
-      moveHandle(dir * x);
-      if (!selected && x >= HANDLE_SELECT) {
-        selected = true;
-        anim(pick, 'selected_entry');
-        if (replies[pick]) {
-          large[pick].show(true);
-          animate(large[pick].find('anim_root'), `adv_tell_large_entry_${lr[pick]}`);
-        }
-      }
-    });
     // release: the card drops (05 1:02.0 still shows it with the reply up), the slider and
     // the other option leave, then the reply's decide effect
     st.cardDrop(pick);
@@ -679,7 +711,7 @@ export class Player extends EventTarget {
     await sleep((CHOICE_TIMES.select - CHOICE_TIMES.decide) * 1000 / this.timeScale);
     await Promise.all([
       anim(pick, 'decide'),
-      replies[pick] ? animate(large[pick].find('anim_root'), `adv_tell_large_decide_${lr[pick]}`)
+      replies[pick] ? animL(pick, `adv_tell_large_decide_${lr[pick]}`)
                     : sleep(CHOICE_TIMES.decide * 1000 / this.timeScale),
     ]);
     this.choose.show(false);
@@ -689,6 +721,86 @@ export class Player extends EventTarget {
     this.pendingGain = line.branch_list[pick]?.gain_points;   // shown during the hold after the choice
     this.dispatchEvent(new CustomEvent('choice', { detail: { line, options, pick } }));
     return pick;
+  }
+
+  // Play mode: the player holds the choice and drags, as on the phone (ADVSliderManager OnPointerDown / OnBeginDrag): a press
+  // anywhere above the menu row presses the slider (the scene shrinks into a card); the handle follows the pointer, and past
+  // an option's collider it selects it, its reply opening in the large bubble; dragging back or across switches. Released
+  // with an option selected, that option is picked (the caller plays the rest: the card drops, the reply's decide). Released
+  // with none, or after dragging up (CANCEL_UP), the press is undone and the choice waits again. Left / right and 1 / 2
+  // still pick by key while nothing is held. Resolves with { pick, stopGlow } (stopGlow null when picked by key: the caller
+  // then plays the whole press and drag).
+  holdChoice({ token, press, select, getSelected, anim, slider, handle, moveHandle, startBanner }) {
+    return new Promise(resolve => {
+      const stage = this.app.stage;
+      const at = e => e.data.getLocalPosition(this.gui.view);
+      let hold = null, busy = false, stopGlow = null;
+      const off = () => {
+        stage.off('pointerdown', down); stage.off('pointermove', move);
+        stage.off('pointerup', up); stage.off('pointerupoutside', up);
+        this.pendingChoice = null;
+      };
+      const done = (pick, glow) => { off(); resolve({ pick, stopGlow: glow }); };
+      // keys (main.js), and stop() (a new token: the scene, the pressed card with it, is being cleared)
+      this.pendingChoice = side => {
+        if (token !== this.token) { stopGlow?.(); this.stage.cardUnpress(); done(side, null); return; }
+        if (hold || busy) return;
+        done(side, null);
+      };
+      const down = e => {
+        if (hold || busy || e.data.button === 2 || this.backlog?.isOpen || this.blockInput?.()) return;
+        const p = at(e);
+        if (p.y > 1920 - 260) return;                 // the menu row (onTap)
+        hold = { x0: p.x, y0: p.y, released: false, cancel: false };
+        busy = true;
+        stopGlow = this.handleGlow(handle);
+        press().then(() => { busy = false; if (hold?.released) letGo(); });
+      };
+      const move = e => {
+        if (!hold) return;
+        const p = at(e);
+        hold.cancel = hold.y0 - p.y > CANCEL_UP;
+        const x = hold.cancel ? 0 : Math.max(-HANDLE_END, Math.min(HANDLE_END, p.x - hold.x0));
+        moveHandle(x);
+        select(hold.cancel ? -1 : x >= HANDLE_SELECT ? 1 : x <= -HANDLE_SELECT ? 0 : -1);
+      };
+      const up = () => {
+        if (!hold) return;
+        hold.released = true;
+        if (!busy) letGo();
+      };
+      const letGo = () => {
+        const s = getSelected();
+        const h = hold;
+        hold = null;
+        if (s >= 0 && !h.cancel) {
+          this.swallowTap = true;                     // the pointertap that follows this release
+          setTimeout(() => { this.swallowTap = false; }, 300);
+          done(s, stopGlow);
+          return;
+        }
+        // nothing picked: back to the waiting slider
+        busy = true;
+        select(-1);
+        stopGlow?.();
+        stopGlow = null;
+        const x0 = handle.view.x - handle.baseX;
+        Promise.all([
+          this.stage.cardUnpress(),
+          animate(slider, 'adv_slider_base_back'),
+          animate(handle.find('anim_root'), 'adv_choose_handle_back'),
+          anim(0, 'back'), anim(1, 'back'),
+          this.stage.tween(120, t => moveHandle(x0 * (1 - t))),
+        ]).then(() => {
+          busy = false;
+          if (token === this.token) startBanner();
+        });
+      };
+      stage.on('pointerdown', down);
+      stage.on('pointermove', move);
+      stage.on('pointerup', up);
+      stage.on('pointerupoutside', up);
+    });
   }
 
   // The handle's glow while it is held (adv_choose_handle_eff_on: its particle system):

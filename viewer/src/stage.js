@@ -472,7 +472,7 @@ export class Stage {
     card.addChild(frame, pic);
     card.pivot.set(W * k / 2, rows * k / 2);
     card.position.set(W / 2, 360 * REC + rows * k / 2);
-    this.pressCard = { card, shot };
+    this.pressCard = { card, shot, prevFilters: this.bgLayer.filters };
     const blur = new PIXI.filters.BlurFilter(0, 4), dim = new PIXI.filters.ColorMatrixFilter();
     this.bgLayer.filters = [blur, dim];
     this.cardLayer.alpha = 0;
@@ -483,6 +483,25 @@ export class Stage {
       dim.brightness(1 - 0.4 * t, false);
       card.scale.set(1 / k + (1 - 1 / k) * t);
     });
+  }
+
+  // the press undone (play mode: a choice let go of with no option selected, or cancelled by dragging up): the card grows
+  // back into the scene as the blur clears, and the scene is as it was
+  async cardUnpress() {
+    const p = this.pressCard;
+    if (!p) return;
+    this.pressCard = null;
+    const [blur, dim] = this.bgLayer.filters || [];
+    const k = 0.661;
+    await this.tween(100, t => {
+      if (blur) blur.blur = 24 * (1 - t);
+      dim?.brightness?.(0.6 + 0.4 * t, false);
+      p.card.scale.set(1 + (1 / k - 1) * t);
+    });
+    this.bgLayer.filters = p.prevFilters || [];
+    this.cardLayer.alpha = this.effectLayer.alpha = 1;
+    p.card.destroy({ children: true });
+    p.shot.destroy(true);
   }
 
   // the card falls toward the chosen side and fades (02 10:00.5-10:00.6)
