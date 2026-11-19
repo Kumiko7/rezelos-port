@@ -10,7 +10,7 @@ or comparison pane. The developer view (`?dev`, and every unattended run) is unc
 | --- | --- |
 | `viewer/src/shell/shell.js` | The screens, dialogs, save slots, autosave, settings, keys |
 | `viewer/src/shell/ui.js` | Widgets in the client's GUI frame: sliced images, TMP text, buttons, clips, scroll list, settings store |
-| `viewer/src/shell/characters.js` | The game's characters and looks (126 characters): Live2D IDs, quotes, greetings, tap lines & motions |
+| `viewer/src/shell/characters.js` | The game's characters and looks (182: 129 written by hand, 53 from the cards, 3 pairs): Live2D IDs, quotes, greetings, tap lines & motions |
 | `viewer/tools/extract_shell.py` | Extracts the client's menu prefabs, sprites, UI clips, text table, `bg_common_01`, and writes the music list |
 | `viewer/src/main.js` | Play mode starts the shell; section-end cards become shell dialogs (`notice`); Esc opens the in-game menu |
 | `viewer/src/player.js` | The in-game MENU button (`btn_common_sub_04`) calls `openMenu`; `blockInput` keeps taps on the shell away from the story |
@@ -419,6 +419,23 @@ Follow-ups the same day:
     スバル&ベアトリス, ホーム1 played _1, then _2 after it ended. 攻撃1 alternated its two takes. Closing the picture
     stopped the voice. No console errors.
   - **Not checked.** Every clip by ear.
+- **Every card's look on home**:
+  - **Question.** Do models shared by several cards play only one card's home lines? No. `banks_by_model` gives a model
+    every card that uses it: emilia01 draws on emilia001, 002, 003 and 004; rem01 on rem001, 002 and 003.
+  - **The real gap.** 53 gallery cards use a look that was never added to the hand-written list in `characters.js`, so
+    their home lines (about 1,170 clips) played nowhere.
+  - **The fix.** Those looks are now in the list, each beside its family. The generated entries carry `card` (the card
+    id), `name` (from the family's first entry), `outfit` (the card's 【title】), `initial`, `color`, and `tapMotions` (the
+    default motions the model has).
+  - **New families.** Nine looks are of characters the list had no entry for: プラム, アルコル, ライラ ×3, メィリィ ×2,
+    レグルス and ティセラ. They are grouped before the pairs.
+  - **Readiness.** Every new look has its model, motions and client placement. `extract_thumbs.py` made a list face
+    for each: 177 of 182, the 5 without being the pairs and the two looks with no card.
+  - **Voices.** `extract_home_voices.py` decoded the new banks: 180 models, 5,288 clips.
+  - **Checked in the preview.** エミリア（温泉名物の卓球）, emilia_spa01, stood at the client's placement, and a tap
+    played emilia018's lines. No console errors.
+  - **Transcripts.** The new clips' Whisper run waits for the long batch's OCR step, since GPU jobs run one at a time.
+    Until it ends, the new looks' balloons have no text.
 - **Chapter select lag**:
   - **The cause.** The first open drew 13 chapter thumbnails (512×512) and the focused chapter's background
     (2048×2048) in one frame, a 56 ms stall. The build itself takes 2-3 ms.

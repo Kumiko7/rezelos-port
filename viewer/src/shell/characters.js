@@ -92,6 +92,10 @@ export const CHARACTERS = [
     tapLines: ['背筋がピンと伸びるわね', 'どんな過去も受け止めてみせるよ', 'ふふっ、頼もしいでしょ？'],
     tapMotions: ['act_egao', 'act_unazuku', 'act_doya'],
   },
+  { id: 'emilia_2ndidle01', card: 10116001, name: 'エミリア', outfit: '軽やかな歌謡', initial: 'エ', color: 0x8a7cf8, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
+  { id: 'emilia_spa01', card: 10117001, name: 'エミリア', outfit: '温泉名物の卓球', initial: 'エ', color: 0x8a7cf8, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
+  { id: 'emilia_queen01', card: 10119001, name: 'エミリア', outfit: '氷雪に輝く王冠', initial: 'エ', color: 0x8a7cf8, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
+  { id: 'emilia_magical01', card: 10121001, name: 'エミリア', outfit: '魔法少女シルバーリリィ', initial: 'エ', color: 0x8a7cf8, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
 
   // --- Rem ---
   {
@@ -178,6 +182,11 @@ export const CHARACTERS = [
     tapLines: ['えへへ、ポーズ決まってましたか？', 'ステッキを振るとハートが出るんですよ！', 'スバルくんの笑顔がレムの魔法です！'],
     tapMotions: ['act_egao', 'act_bikkuri', 'act_doya'],
   },
+  { id: 'rem_kenkibanka01', card: 10411001, name: 'レム', outfit: '過去をなぎ払う鉄球', initial: 'レ', color: 0x4fa8ff, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
+  { id: 'rem_quest01', card: 10412001, name: 'レム', outfit: '楽にしてくれる僧侶', initial: 'レ', color: 0x4fa8ff, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
+  { id: 'rem_2ndidle01', card: 10416001, name: 'レム', outfit: '噴き上がる喝采', initial: 'レ', color: 0x4fa8ff, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
+  { id: 'rem_sports01', card: 10418001, name: 'レム', outfit: 'ひたむきなチアガール', initial: 'レ', color: 0x4fa8ff, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
+  { id: 'rem_amusementpark01', card: 10419001, name: 'レム', outfit: '至福の観覧車', initial: 'レ', color: 0x4fa8ff, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
 
   // --- Ram ---
   {
@@ -236,6 +245,12 @@ export const CHARACTERS = [
     tapLines: ['私の魔法で一撃よ', 'バルスは荷物持ちでもやっていなさい', 'さっさと冒険を進めるわよ'],
     tapMotions: ['act_doya', 'act_ikaru', 'act_egao'],
   },
+  { id: 'ram_hood01', card: 11102001, name: 'ラム', outfit: '侵入者排除', initial: 'ラ', color: 0xff6b8b, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
+  { id: 'ram_chocolatier01', card: 11109001, name: 'ラム', outfit: '姉様おすすめスイーツ', initial: 'ラ', color: 0xff6b8b, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
+  { id: 'ram_2ndidle01', card: 11112001, name: 'ラム', outfit: '赤鬼ロックンロール', initial: 'ラ', color: 0xff6b8b, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
+  { id: 'ram_sports01', card: 11113001, name: 'ラム', outfit: '強気なチアガール', initial: 'ラ', color: 0xff6b8b, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
+  { id: 'ram_amusementpark01', card: 11114001, name: 'ラム', outfit: '絶叫コースター', initial: 'ラ', color: 0xff6b8b, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
+  { id: 'ram_magical01', card: 11115001, name: 'ラム', outfit: '魔法少女レッドライム', initial: 'ラ', color: 0xff6b8b, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
 
   // --- Subaru ---
   {
@@ -294,6 +309,7 @@ export const CHARACTERS = [
     tapLines: ['甘っちょろいことは言ってられないんだよ', '失ったものは、もう二度と戻らない…', 'だが、進むしかないんだ'],
     tapMotions: ['act_ikaru', 'act_unazuku', 'act_tameiki'],
   },
+  { id: 'subaru_quest01', card: 10307001, name: 'スバル', outfit: '制御不能の遊び心', initial: 'ス', color: 0xf59e0b, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
 
   // --- Beatrice ---
   {
@@ -338,6 +354,8 @@ export const CHARACTERS = [
     tapLines: ['ベティーの陰魔法に恐れ慄くがいいかしら！', 'ふん、お前のことも守ってやるのよ', '頼りにしていいかしら！'],
     tapMotions: ['act_doya', 'act_egao', 'act_unazuku'],
   },
+  { id: 'beatrice_after20y01', card: 11305001, name: 'ベアトリス', outfit: '取り残された者', initial: 'ベ', color: 0xf472b6, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
+  { id: 'beatrice_2ndidle01', card: 11307001, name: 'ベアトリス', outfit: 'しゃぼん玉といっしょ', initial: 'ベ', color: 0xf472b6, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
 
   // --- Felt ---
   {
@@ -389,6 +407,7 @@ export const CHARACTERS = [
     tapLines: ['ホームラン打ってやるぜ！', 'ベースランニングなら秒殺だ！', 'へへっ、ナイスキャッチ！'],
     tapMotions: ['act_doya', 'act_egao', 'act_unazuku'],
   },
+  { id: 'felt_girl_festival01', card: 10207001, name: 'フェルト', outfit: '今日はお淑やかにお雛様', initial: 'フ', color: 0xfacc15, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
 
   // --- Reinhard ---
   {
@@ -405,6 +424,10 @@ export const CHARACTERS = [
     tapLines: ['君をお守りするのが、僕の役目だ', 'ふふ、少し畏まりすぎたかな？', 'いつでも声をかけてくれ'],
     tapMotions: ['act_egao', 'act_hohoemu', 'act_unazuku'],
   },
+  { id: 'reinhard_newyear01', card: 11203001, name: 'ラインハルト', outfit: '剣客・迎春', initial: 'ラ', color: 0xef4444, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
+  { id: 'reinhard_tigeryear01', card: 11204001, name: 'ラインハルト', outfit: '赤髪の執事', initial: 'ラ', color: 0xef4444, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
+  { id: 'reinhard_sports01', card: 11205001, name: 'ラインハルト', outfit: '野球でも最強', initial: 'ラ', color: 0xef4444, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
+  { id: 'reinhard_idle01', card: 11206001, name: 'ラインハルト', outfit: '卯年を飾るスター', initial: 'ラ', color: 0xef4444, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
 
   // --- Crusch ---
   {
@@ -449,6 +472,7 @@ export const CHARACTERS = [
     tapLines: ['波の音に耳を傾けていると心が洗われる', 'フェリスがはしゃぎすぎて困るよ', '君も一緒に泳がないか？'],
     tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri'],
   },
+  { id: 'crusch_girl_festival01', card: 12207001, name: 'クルシュ', outfit: '左近の桜とお雛様', initial: 'ク', color: 0x10b981, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
 
   // --- Ferris ---
   {
@@ -472,6 +496,7 @@ export const CHARACTERS = [
     tapLines: ['袖をひらひら〜、どうかにゃ？', '帯がぎゅってなってて細身が際立つでしょ？', '甘えちゃってもいいかにゃ〜？'],
     tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri'],
   },
+  { id: 'ferris_after20y01', card: 11604001, name: 'フェリス', outfit: '忘却の治癒術師', initial: 'フ', color: 0x38bdf8, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
 
   // --- Julius ---
   {
@@ -502,6 +527,7 @@ export const CHARACTERS = [
     tapLines: ['君の口に合えば嬉しいのだが', 'ふっ、甘い香りに包まれるのも悪くない', '一口どうぞ、我が友よ'],
     tapMotions: ['act_egao', 'act_hohoemu', 'act_doya'],
   },
+  { id: 'julius_kimono01', card: 12002001, name: 'ユリウス', outfit: '花は桜木、人は騎士', initial: 'ユ', color: 0xa855f7, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
 
   // --- Anastasia ---
   {
@@ -576,6 +602,8 @@ export const CHARACTERS = [
     tapLines: ['陽光が妾の肌を焦がすことなどあり得ん', 'ふっ、見惚れて言葉も出ぬか', '良き風が吹いておるのう'],
     tapMotions: ['act_doya', 'act_egao', 'act_hohoemu'],
   },
+  { id: 'priscilla_nemaki01', card: 12702001, name: 'プリシラ', outfit: '夜半の誘惑', initial: 'プ', color: 0xe11d48, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
+  { id: 'priscilla_xmas01', card: 12703001, name: 'プリシラ', outfit: '聖夜の装い', initial: 'プ', color: 0xe11d48, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
 
   // --- Al ---
   {
@@ -610,6 +638,8 @@ export const CHARACTERS = [
     tapLines: ['ふふ〜ん、道化の化粧がないと新鮮か〜い？', '私の方針に揺らぎはないよ〜ぅ', '期待しているよ、我が友〜よ'],
     tapMotions: ['act_egao', 'act_hohoemu', 'act_unazuku'],
   },
+  { id: 'roswaal_halloween01', card: 11503001, name: 'ロズワール', outfit: '月夜の吸血鬼', initial: 'ロ', color: 0x7c3aed, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
+  { id: 'roswaal_quest01', card: 11504001, name: 'ロズワール', outfit: '魔王という宿業', initial: 'ロ', color: 0x7c3aed, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
 
   // --- Pack ---
   {
@@ -656,6 +686,7 @@ export const CHARACTERS = [
     tapLines: ['プレゼント、喜んでもらえるといいな', 'えへへ、雪が降ってきましたね！', 'スバル様と過ごせて嬉しいです！'],
     tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri'],
   },
+  { id: 'petra_valentine01', card: 13103001, name: 'ペトラ', outfit: 'ハッピーバレンタイン', initial: 'ペ', color: 0xfb7185, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
 
   // --- Wilhelm ---
   {
@@ -679,6 +710,7 @@ export const CHARACTERS = [
     tapLines: ['白鯨への一撃、魂に刻み込みました', '妻の仇を討つまで、私は倒れぬ', '研ぎ澄まされた刃の気迫をお感じくだされ'],
     tapMotions: ['act_shinken', 'act_unazuku', 'act_sakebu'],
   },
+  { id: 'wilhelm_kenkibanka01', card: 12104001, name: 'ヴィルヘルム', outfit: '過去と対峙する剣鬼', initial: 'ヴ', color: 0x475569, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
 
   // --- Theresia ---
   {
@@ -702,6 +734,8 @@ export const CHARACTERS = [
     tapLines: ['龍剣レイドが、光を放っています', '私にできること、全てを尽くします', '恐れずに進みましょう'],
     tapMotions: ['act_shinken', 'act_egao', 'act_unazuku'],
   },
+  { id: 'theresia_halloween', card: 12504001, name: 'テレシア', outfit: 'はじらう小悪魔', initial: 'テ', color: 0xf43f5e, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
+  { id: 'theresia_xmas01', card: 12505001, name: 'テレシア', outfit: '気持ちを込めた贈り物', initial: 'テ', color: 0xf43f5e, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
 
   // --- Ricardo, Mimi, Hetaro, Tibby ---
   {
@@ -732,6 +766,7 @@ export const CHARACTERS = [
     tapLines: ['えいえいおー！勝利の雄叫びだ〜！', 'ミミの太刀筋、見切れるかにゃ？', 'へへっ、かっこいいでしょ！'],
     tapMotions: ['act_egao', 'act_doya', 'act_bikkuri'],
   },
+  { id: 'mimi_halloween01', card: 11703001, name: 'ミミ', outfit: '腹ぺこ赤ずきん', initial: 'ミ', color: 0xf97316, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
   {
     id: 'hetaro01', name: 'ヘータロー', outfit: '傭兵', initial: 'ヘ', color: 0xeab308,
     quote: 'お姉ちゃんを支えるヘータローです',
@@ -769,6 +804,8 @@ export const CHARACTERS = [
     tapLines: ['この頃の私、どんな風に見えるかな？', '大切な人たちを守りたかったんだ', '今のあなたに出会えて、本当によかった'],
     tapMotions: ['act_hohoemu', 'act_egao', 'act_kanashimu'],
   },
+  { id: 'shion_spa01', card: 14103001, name: 'シオン', outfit: '紅葉舞う温泉', initial: 'シ', color: 0x22c55e, tapMotions: ['act_egao', 'act_unazuku'] },
+  { id: 'shion_bunny01', card: 14104001, name: 'シオン', outfit: '跳ね回る給仕バニー', initial: 'シ', color: 0x22c55e, tapMotions: ['act_egao', 'act_unazuku'] },
 
   // --- Elsa ---
   {
@@ -799,6 +836,8 @@ export const CHARACTERS = [
     tapLines: ['永遠の誓い…あなたのはらわたと共に', 'ふふっ、愛を誓うナイフを受け取って', '美しい夜を始めましょう…'],
     tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri'],
   },
+  { id: 'elsa_magician01', card: 10804001, name: 'エルザ', outfit: '妖艶なる奇術', initial: 'エ', color: 0x881337, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
+  { id: 'elsa_xmas01', card: 10805001, name: 'エルザ', outfit: '真紅の贈り物', initial: 'エ', color: 0x881337, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
 
   // --- Petelgeuse ---
   {
@@ -831,6 +870,8 @@ export const CHARACTERS = [
     tapLines: ['成分を分析してみるかい？愛情も含まれているはずだよ', 'ふふっ、キミの反応を観察するのは実に興味深い', '甘いひとときを堪能しようじゃないか'],
     tapMotions: ['act_egao', 'act_hohoemu', 'act_doya'],
   },
+  { id: 'echidna_summer01', card: 18404001, name: 'エキドナ', outfit: '眩しい夏のひととき', initial: 'エ', color: 0xffffff, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
+  { id: 'echidna_magical01', card: 18406001, name: 'エキドナ', outfit: '魔法少女ホワイトグロキシニア', initial: 'エ', color: 0xffffff, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
 
   // --- Garfiel & Frederica ---
   {
@@ -840,6 +881,7 @@ export const CHARACTERS = [
     tapLines: ['つんつんすんなって！牙で噛み砕くぞ！', 'へっ、鍛え方が違うんだよ！', 'ラムの姐さんのためなら何だってやってやるぜ！'],
     tapMotions: ['act_doya', 'act_ikaru', 'act_egao', 'act_sakebu'],
   },
+  { id: 'garfiel_tigeryear01', card: 15702001, name: 'ガーフィール', outfit: '執事兼用心棒', initial: 'ガ', color: 0xd97706, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
   {
     id: 'frederica01', name: 'フレデリカ', outfit: 'メイド', initial: 'フ', color: 0xd97706,
     quote: 'ロズワール邸のメイド長、フレデリカです',
@@ -847,6 +889,7 @@ export const CHARACTERS = [
     tapLines: ['牙を隠す礼儀は心得ております', 'ふふっ、お屋敷の規律はお任せください', '弟のガーフィールがお騒がせしていませんか？'],
     tapMotions: ['act_hohoemu', 'act_egao', 'act_unazuku'],
   },
+  { id: 'frederica_tigeryear01', card: 15102001, name: 'フレデリカ', outfit: '和装のメイド長', initial: 'フ', color: 0xd97706, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
 
   // --- Witches ---
   {
@@ -863,6 +906,7 @@ export const CHARACTERS = [
     tapLines: ['殴って治す！これが私のやり方よ！', 'あんた、怪我はない！？大丈夫！？', '理不尽な悲しみなんて、私が全部ぶっ飛ばしてやるわ！'],
     tapMotions: ['act_ikaru', 'act_egao', 'act_bikkuri'],
   },
+  { id: 'minerva_xmas01', card: 19302001, name: 'ミネルヴァ', outfit: '笑顔を願う贈り物', initial: 'ミ', color: 0xf43f5e, tapMotions: ['act_bikkuri', 'act_unazuku'] },
   {
     id: 'daphne01', name: 'ダフネ', outfit: '暴食の魔女', initial: 'ダ', color: 0x78716c,
     quote: 'お腹が空いたのです…',
@@ -942,6 +986,16 @@ export const CHARACTERS = [
     tapLines: ['誠実な商売をモットーにしているのさ', '旅は危険も多いが、実りも大きいよ', '君との縁に感謝しよう'],
     tapMotions: ['act_hohoemu', 'act_egao', 'act_unazuku'],
   },
+  // --- looks from the cards (the gallery cards whose model had no entry; card: the card id) ---
+  { id: 'green01', card: 12601001, name: 'プラム', outfit: '心からのお礼', initial: 'プ', color: 0x7c6ff0, tapMotions: ['act_egao', 'act_bikkuri', 'act_unazuku'] },
+  { id: 'alcor01', card: 13901001, name: 'アルコル', outfit: '過去を捨てた者', initial: 'ア', color: 0x7c6ff0, tapMotions: ['act_hohoemu', 'act_unazuku'] },
+  { id: 'lilac01', card: 14201001, name: 'ライラ', outfit: '妖しき夢幻術師', initial: 'ラ', color: 0x7c6ff0, tapMotions: ['act_hohoemu', 'act_unazuku', 'act_odoroku'] },
+  { id: 'lilac_spa01', card: 14202001, name: 'ライラ', outfit: '月明かりの温泉', initial: 'ラ', color: 0x7c6ff0, tapMotions: ['act_hohoemu', 'act_unazuku', 'act_odoroku'] },
+  { id: 'lilac_bunny01', card: 14203001, name: 'ライラ', outfit: 'シックな宵闇バニー', initial: 'ラ', color: 0x7c6ff0, tapMotions: ['act_hohoemu', 'act_unazuku', 'act_odoroku'] },
+  { id: 'mary_robe01', card: 15602001, name: 'メィリィ', outfit: '小さな魔獣使い', initial: 'メ', color: 0x7c6ff0, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
+  { id: 'mary_magician01', card: 15603001, name: 'メィリィ', outfit: '魔獣召喚の奇術', initial: 'メ', color: 0x7c6ff0, tapMotions: ['act_egao', 'act_hohoemu', 'act_bikkuri', 'act_unazuku', 'act_odoroku'] },
+  { id: 'regulus01', card: 19001001, name: 'レグルス', outfit: '無欲と言い張る強欲', initial: 'レ', color: 0x7c6ff0, tapMotions: ['act_egao', 'act_hohoemu', 'act_unazuku', 'act_odoroku'] },
+  { id: 'tesera01', card: 20501001, name: 'ティセラ', outfit: '可能性を広げる精霊', initial: 'テ', color: 0x7c6ff0, tapMotions: ['act_hohoemu', 'act_unazuku', 'act_odoroku'] },
   // --- Pairs: the cards drawn with two models (Home2.Voice.IsPairChara: live2d_filename holds both, '<BR>' between), the
   // first at live2d_root2_left, the second at live2d_root2_right; their lines are said in turn (PairVoiceControl) ---
   { id: 'ramrem_idol01', pair: ['ram_idol01', 'rem_idol01'], card: 22902001, name: 'ラム&レム', outfit: 'アイドル姉妹', initial: 'ラ', color: 0xd27ab0 },
