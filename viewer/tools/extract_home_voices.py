@@ -17,6 +17,7 @@ cached master data) holding the home cues by name. So:
 
 Each step skips what exists. usage: extract_home_voices.py [--no-asr] [--limit N]
 """
+from concurrent.futures import ThreadPoolExecutor
 import argparse, base64, glob, gzip, json, os, re, shutil, subprocess, sys, tempfile, wave
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -31,6 +32,10 @@ FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
 ASR = os.path.join(ROOT, 'analysis', 'scripts', 'asr_voices.py')
 FIXES = os.path.join(ROOT, 'viewer', 'tools', 'home_voice_fixes.json')
 SPEAKERS = os.path.join(WAVS, 'pair_speakers.json')
+# The banks are HCA at 96 kbps (48 kHz mono, a few 32 kHz). Opus at 64k re-coded the noise-like high band of breathy and
+# sibilant speech audibly (6-20 kHz distortion -12 dB against the HCA decode, 2026-11-19); at 128k, above the source's own
+# rate, -19 to -20 dB. The OGGs are re-encoded when this changes (OUT/.bitrate).
+BITRATE = '128k'
 # Every home cue a card's bank holds (vo_sim_*.acb: 37 cues, 28 of them home_*). The client's server picked among them
 # (likeup ones after the bond level rose, growup ones for an awakened card, the dated ones on their day); everything is
 # unlocked here, so a touch draws from nrm + likeup + growup, the idle from ignore_nrm + ignore_growup, a greeting from the
@@ -119,10 +124,16 @@ def main():
         decode(b, PART_WANT)
     banks += sorted({b for b, _ in pairs.values()})
     wavs = sorted(f for f in glob.glob(os.path.join(WAVS, '*.wav')) if os.path.basename(f).split('__')[0] in banks)
-    for w in wavs:
+    mark = os.path.join(OUT, '.bitrate')
+    stale = (open(mark).read().strip() if os.path.exists(mark) else '64k') != BITRATE
+
+    def encode(w):
         ogg = os.path.join(OUT, os.path.basename(w)[:-4] + '.ogg')
-        if not os.path.exists(ogg):
-            subprocess.run([FFMPEG, '-v', 'error', '-y', '-i', w, '-c:a', 'libopus', '-b:a', '64k', ogg], check=True)
+        if stale or not os.path.exists(ogg):
+            subprocess.run([FFMPEG, '-v', 'error', '-y', '-i', w, '-c:a', 'libopus', '-b:a', BITRATE, ogg], check=True)
+    with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
+        list(ex.map(encode, wavs))
+    open(mark, 'w').write(BITRATE)
     print(f'-- {len(wavs)} clips decoded', flush=True)
     asr_file = os.path.join(WAVS, 'asr.json')
     if not a.no_asr:

@@ -173,11 +173,11 @@ export class Shell {
       'btn_slider_02', 'ic_check_on', 'ic_check_off', 'btn_common_m_01', 'btn_common_m_02', 'btn_common_m_03', 'img_scroll_01',
       'img_scroll_02', 'menu_home_chara_base', 'img_base_common_01', 'img_section_frame', 'img_base_title_01', 'btn_back_home'];
     const texs = await Promise.all(names.map(n => PIXI.Texture.fromURL(`/ui/${n}.png`).catch(() => null)));
-    const prepare = this.app.renderer.plugins.prepare;
-    for (const tx of texs) if (tx) prepare.add(tx.baseTexture);
+    const bts = texs.filter(Boolean).map(tx => tx.baseTexture);
     // the fonts' 4096 x 4096 pages: one the home screen does not use (Rodin B) otherwise goes up on its first dialog
-    for (const font of Object.values(PIXI.BitmapFont.available)) for (const pt of Object.values(font.pageTextures)) prepare.add(pt.baseTexture);
-    await new Promise(r => prepare.upload(r));
+    for (const font of Object.values(PIXI.BitmapFont.available)) for (const pt of Object.values(font.pageTextures)) bts.push(pt.baseTexture);
+    this.pin(bts);
+    await this.upload(bts);
     // and one draw of the parts (sliced images, the three fonts) off screen: the first one also built their GPU programs
     const c = new PIXI.Container();
     names.forEach((n, i) => { const g = img(n, 60, 60); g.position.set((i % 8) * 64, Math.floor(i / 8) * 64); c.addChild(g); });
@@ -187,6 +187,58 @@ export class Shell {
     this.app.renderer.render(c, { renderTexture: rt });
     c.destroy({ children: true });
     rt.destroy(true);
+    await this.warmStory();
+  }
+
+  // The chapter select's pictures, put on the GPU ahead: its first open drew 13 chapter thumbnails (512 x 512) and the
+  // focused chapter's background (2048 x 2048) in one frame, a 56 ms stall. Called again on each return home (the chapter
+  // it opens on follows the progress).
+  async warmStory() {
+    const chapters = this.chapters.filter(c => c.id !== 99);
+    const focus = chapters.find(c => c.id === (this.progress.last?.chapter ?? 1)) || chapters[0];
+    const thumbs = await Promise.all(chapters.map(ch => this.chapterBg(ch).then(n => this.thumbUrl(n))));
+    const ui = ['img_adv_quest_caption_base', 'img_adv_quest_base_01', 'img_adv_quest_base_02', 'img_adv_quest_base_03',
+      'img_adv_quest_label', 'ic_lock_01', 'ic_back', 'ic_home', 'img_section_base_01', 'img_section_base_02', 'ic_anim_tag',
+      'ic_chart', 'img_end_line', 'img_base_title_02', 'menu_home_chara_selecting'].map(n => `/ui/${n}.png`);
+    const bg = focus ? `/bg/${await this.chapterBg(focus)}.png` : null;
+    const load = u => PIXI.Texture.fromURL(u).then(tx => tx.baseTexture).catch(() => null);
+    const bts = (await Promise.all([...thumbs, ...ui].map(load))).filter(Boolean);
+    const bgBt = bg && await load(bg);
+    if (this.pinnedBg && this.pinnedBg !== bgBt) this.pinned.delete(this.pinnedBg);     // one big background held, not 13
+    this.pinnedBg = bgBt;
+    this.pin(bgBt ? [...bts, bgBt] : bts);
+    await this.upload(this.pinned);
+  }
+
+  // BaseTextures onto the GPU, two a frame. (renderer.plugins.prepare queued none of them: its hooks take a Texture or a
+  // display object, item.baseTexture, never a bare BaseTexture; so the dialogs' warm-up only ever got its textures up
+  // through the off-screen draw that follows.)
+  upload(bts) {
+    const r = this.app.renderer, uid = r.CONTEXT_UID;
+    const todo = [...bts].filter(bt => bt.valid && !bt._glTextures[uid]);
+    return new Promise(done => {
+      const step = () => {
+        for (let n = 0; n < 2 && todo.length; n++) { const bt = todo.shift(); if (!bt.destroyed) r.texture.bind(bt); }
+        if (!todo.length) { PIXI.Ticker.shared.remove(step); done(); }
+      };
+      PIXI.Ticker.shared.add(step);
+    });
+  }
+
+  // Pixi's texture GC (auto, maxIdle 3600 frames) frees a texture's GPU copy after a minute unused: what the warm-ups put up
+  // was gone again after a minute on the home screen, and the next dialog or chapter select stalled as on the first. The
+  // shell's own textures are kept: its sprites, the font pages, the chapter thumbnails and one background.
+  pin(bts) {
+    const gc = this.app.renderer.textureGC;
+    if (!this.pinned) {
+      this.pinned = new Set();
+      const run = gc.run.bind(gc);
+      gc.run = () => {
+        for (const bt of this.pinned) if (bt.destroyed) this.pinned.delete(bt); else bt.touched = gc.count;
+        run();
+      };
+    }
+    for (const bt of bts) this.pinned.add(bt);
   }
 
   // ---- audio settings: volume gains on every element the stage hands out (the stage keeps its own levels and fades) ----
@@ -242,6 +294,7 @@ export class Shell {
     next.view.alpha = 0;
     await Promise.all([tween(200, k => { next.view.alpha = k; }), next.enter?.()]);
     this.homeMusic();
+    if (name === 'home' && this.pinned) this.warmStory();     // (the first time, warm() does it)
   }
 
   // leave the shell for the story
@@ -615,6 +668,7 @@ export class Shell {
         .then(() => { if (screen.zoomed === on) for (const c of chrome) if (!c.destroyed) c.visible = !on; });
     };
     screen.zoomBack = () => { if (!screen.zoomed) return false; setZoom(false); return true; };
+    screen.zoomToggle = () => setZoom(!screen.zoomed);
 
     screen.enter = async () => {
       // home_ui_entry: the whole UI scales up and fades in; the buttons follow (btn_home_main_entry)
@@ -2199,11 +2253,16 @@ export class Shell {
 
   // back (a right click, Esc, Backspace) while the shell has the input: an open dropdown, else the top dialog, else the
   // screen before (sections -> story -> home; the other screens -> home)
-  back() {
+  // (toggle: a right click, which on home hides or shows the menus; Esc only brings them back)
+  back({ toggle = false } = {}) {
     const d = this.dialogs.at(-1);
     if (d?.closePopup) { d.closePopup(); return; }
     if (d) { this.closeDialog(d); return; }
-    if (this.screen === 'home' && this.current?.zoomBack?.()) return;   // the zoomed home: the menus come back
+    if (this.screen === 'home') {
+      if (toggle) this.current?.zoomToggle?.();
+      else this.current?.zoomBack?.();
+      return;
+    }
     if (this.screen === 'sections') this.show('story');
     else if (this.screen && this.screen !== 'home' && this.screen !== 'game') { click('cancel'); this.show('home'); }
   }

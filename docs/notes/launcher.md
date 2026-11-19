@@ -378,6 +378,37 @@ Follow-ups the same day:
   comes with that message is a GPU reset.
 - **Choice drag**: an option is selected from 140 GUI units on (play-mode.md, Choices). Checked by dragging in 1001:
   the reply opened at 150 and not at 130, on either side; dragging up still cancelled; releasing at 180 picked.
+- **Right click on home** hides or shows the menus (the zoomed home), the same toggle as the UI非表示 button.
+  `Shell.back({ toggle })`: Esc on home only brings the menus back. On every other screen a right click still goes back.
+  Checked: three right clicks gave zoomed / not / zoomed; Esc gave not zoomed, then stayed on home; a right click on the
+  story select went home.
+- **Voice noise** (the user heard a low-quality noise in some lines, e.g. エミリア's home_nrm03 and エミリア＆レム's nrm02_1):
+  - **Not a decryption fault.** The banks are HCA cipher type 56. A wrong key scrambles every byte of a frame, so a clip
+    would come out as noise, not as speech that Whisper transcribes word for word.
+  - **The decode is not unusual.** The two clips' spectrograms and noise floors look like those of clean clips from
+    other banks (rem001, emilia001), and playback adds no gain (media element → analyser → output).
+  - **Our transcode was the added damage.** Opus at 64k re-coded the noise-like high band of breathy and sibilant speech:
+    against the HCA decode, the voiced frames' 6-20 kHz magnitude error was -12 dB. At 128k, above the banks' own
+    96 kbps, it is -19 to -20 dB.
+  - **Re-encoded at 128k**: the home voices (`extract_home_voices.py` BITRATE, re-encoded when `voice/home/.bitrate`
+    differs; 3,521 clips, 414 MB) and the story voices (`convert_media.py` VOICE_BITRATE, `voice/.bitrate`; 13,985
+    clips). home_voices.json is unchanged.
+  - **Duplicates in the story voices**: 300 clip names appear in more than one section. Each set is byte-identical, and
+    the now-parallel encode takes one per name. A sample of 200 OGGs decodes without errors.
+  - **Not judged by ear.** If the noise is still there, it is in the original recordings.
+- **Chapter select lag**:
+  - **The cause.** The first open drew 13 chapter thumbnails (512×512) and the focused chapter's background
+    (2048×2048) in one frame, a 56 ms stall. The build itself takes 2-3 ms.
+  - **Why the earlier warm-up did not help.** Pixi's texture GC (auto, maxIdle 3600 frames) frees a texture's GPU copy
+    after about a minute unused. Also, `renderer.plugins.prepare` never queued the dialogs' BaseTextures: its hooks read
+    `item.baseTexture`, so a bare BaseTexture never matches. That warm-up only worked through its off-screen draw.
+  - **The fix.** `Shell.upload` binds BaseTextures two a frame. `warmStory` (after `warm`, and again on each return
+    home) loads the thumbnails, the select and section sprites, and the background of the chapter the select opens on.
+    `Shell.pin` keeps the shell's textures out of the GC by touching them before each pass: its sprites, the font pages,
+    the thumbnails, and one background.
+  - **Checked in the preview, pane in view.** All 52 pinned textures were on the GPU while home idled. The first open's
+    worst frame was 18 ms (56 before). After a forced GC pass (+5000 frames), all 34 pinned textures that were up
+    survived; the same set unpinned dropped to 0. The section map's worst frame was 23 ms.
 
 ## Checked (preview on a separate port; the 5180 viewer belonged to another session)
 

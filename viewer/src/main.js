@@ -651,11 +651,12 @@ async function main() {
 
   const ROW_STEP = 234, PAGE_STEP = 234 * 6;            // the backlog's row (ReuseScroll size) and a page of rows
   // right click, play mode: back in the shell (the open dropdown or dialog, else the screen before; the picture viewer handles
-  // its own); in the story it only closes the log (backlog.js). The browser's menu never opens over the game.
+  // its own; on home it shows and hides the menus, the zoomed home); in the story it only closes the log (backlog.js). The
+  // browser's menu never opens over the game.
   if (!dev) {
     window.addEventListener('contextmenu', e => {
       e.preventDefault();
-      if (shell?.active && !backlog.isOpen) shell.back();
+      if (shell?.active && !backlog.isOpen) shell.back({ toggle: true });
     });
   }
 

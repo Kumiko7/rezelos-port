@@ -17,6 +17,12 @@ ASSETS = os.path.join(ROOT, 'archive', 'files', 'AssetBundle', 'assets')
 OUT = os.path.join(ROOT, 'viewer', 'public')
 FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
 VGM = os.path.join(ROOT, 'tools', 'vgmstream', 'vgmstream-cli.exe')
+# Voices: the banks are HCA at 96 kbps; Opus at 64k re-coded the noise-like high band of breathy and sibilant speech
+# audibly (6-20 kHz -12 dB against the decode; 128k, above the source's rate, -19 to -20 dB; 2026-11-19, the same as
+# extract_home_voices.py). voice/.bitrate records what the OGGs were made at; a change re-encodes them.
+VOICE_BITRATE = '128k'
+_VOICE_MARK = os.path.join(OUT, 'voice', '.bitrate')
+VOICE_STALE = (open(_VOICE_MARK).read().strip() if os.path.exists(_VOICE_MARK) else '64k') != VOICE_BITRATE
 
 
 def todo(path):
@@ -82,26 +88,36 @@ def se():
     print('se', n)
 
 
+def encode_voices(jobs):
+    from concurrent.futures import ThreadPoolExecutor
+    run = lambda j: subprocess.run([FFMPEG, '-v', 'error', '-y', '-i', j[0], '-c:a', 'libopus', '-b:a', VOICE_BITRATE, j[1]])
+    jobs = list({out: (f, out) for f, out in reversed(jobs)}.values())   # a name in several sections: the first (identical)
+    with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
+        list(ex.map(run, jobs))
+    return len(jobs)
+
+
 def voices():
-    n = 0
+    jobs = []
     for f in sorted(glob.glob(os.path.join(ROOT, 'archive', 'voice', 'wav', '*', '*.wav'))):
         out = os.path.join(OUT, 'voice', os.path.basename(f)[:-4] + '.ogg')
-        if todo(out):
-            subprocess.run([FFMPEG, '-v', 'error', '-y', '-i', f, '-c:a', 'libopus', '-b:a', '64k', out])
-            n += 1
+        if todo(out) or VOICE_STALE:
+            jobs.append((f, out))
+    n = encode_voices(jobs)
     print('voices', n)
 
 
 def cues():
     """vo_adv_<bank> cue sheets (archive/voice/vo_adv/<bank>/<cue>.wav, D7): a line's voice `vo_adv_<bank>,<cue>`
     plays voice/<cue>.ogg (cue names are unique across the 87 banks)"""
-    n = 0
+    jobs = []
     for f in sorted(glob.glob(os.path.join(ROOT, 'archive', 'voice', 'vo_adv', '*', '*.wav'))):
         out = os.path.join(OUT, 'voice', os.path.basename(f)[:-4] + '.ogg')
-        if todo(out):
-            subprocess.run([FFMPEG, '-v', 'error', '-y', '-i', f, '-c:a', 'libopus', '-b:a', '64k', out])
-            n += 1
+        if todo(out) or VOICE_STALE:
+            jobs.append((f, out))
+    n = encode_voices(jobs)
     print('cues', n)
+    open(_VOICE_MARK, 'w').write(VOICE_BITRATE)      # (after both voice steps: voices then cues)
 
 
 def movies():
