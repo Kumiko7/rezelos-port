@@ -468,10 +468,18 @@ Follow-ups the same day:
     its sound (`captureStream()` → MediaStreamSource → analyser, connected to nothing). The context is created with
     `latencyHint: 'playback'`. Used by `Stage.playVoice` (story) and `Shell.homeVoice` (home).
   - **Firefox.** The user confirmed the fix in Chrome, but Firefox still sounded bad when its voices were routed
-    through Web Audio. Firefox has no `captureStream`, and its `mozCaptureStream` takes the sound from the element's
-    output. So there the level is read off a twin element: the same file, started and paused with the voice, played
-    into the analyser only (a gain of 0 to the output). Checked in Chrome with an element's `captureStream` hidden:
-    the voice played and the twin metered 0.12. Not checked in Firefox itself.
+    through Web Audio. A silent twin element metered through Web Audio (the voice itself playing plain) still sounded
+    bad there. So Firefox, which has no `captureStream`, gets no AudioContext at all: the voice plays like the file
+    opened on its own, and the mouth follows a talking rhythm while the clip plays (`voiceMeter`'s synthetic level,
+    0 once paused). Checked in Chrome with an element's `captureStream` hidden: no AudioContext was made, the clip
+    played, and the level moved between 0.04 and 0.20 while playing. Not checked in Firefox itself.
+  - **Bitrate.** Once the routing was found, 64k was tried again: the user judged it as good as 128k by ear, then chose
+    to keep 128k.
+  - **Server crash.** A run back to 64k, cancelled part way, made files smaller while the game streamed them. The
+    viewer's range handler (`serveFile` in vite.config.js) then got a range past a file's end, `createReadStream` threw
+    out of the middleware, and the dev server died. Such a range is now answered 416, and `bytes=-N` (the last N bytes)
+    is handled. Checked with curl: past the end gave 416, `-100` gave 206 with 100 bytes, `0-9` gave 10 bytes, and the
+    server stayed up. Home and story voices were re-encoded back to 128k; the card voices had not been touched.
   - **Checked.** On a home tap the mouth level followed the voice (peak 0.35, back to 0 at the end), and a story clip
     metered too (0.17). No console errors.
   - **Not checked.** The sound by ear (the user's), and `run.mjs compare` (lip sync in renders).

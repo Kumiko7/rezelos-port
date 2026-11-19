@@ -9,13 +9,16 @@ const RECORDINGS = path.resolve(__dirname, '../archive/recordings');
 // Seeking aborts the previous range request; close its file then, or a long
 // detection run exhausts file handles (EMFILE) and the server dies.
 function send(file, res, range) {
-  const stream = fs.createReadStream(file, range);
+  let stream;
+  try { stream = fs.createReadStream(file, range); } catch { res.destroy(); return; }
   res.on('close', () => stream.destroy());
   stream.on('error', () => res.destroy());
   stream.pipe(res);
 }
 
 // a file with Range support (video and audio seek with ranges)
+// A range past the end (a file made smaller while a page still held its old size: the voices re-encoded while the game
+// streamed them, 2026-11-19) is answered 416; createReadStream threw on it, out of the middleware, and the server died.
 function serveFile(file, req, res, type) {
   const size = fs.statSync(file).size;
   const range = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
@@ -23,8 +26,13 @@ function serveFile(file, req, res, type) {
     res.writeHead(200, { 'Content-Length': size, 'Content-Type': type, 'Accept-Ranges': 'bytes' });
     return send(file, res);
   }
-  const start = range[1] ? +range[1] : 0;
-  const end = range[2] ? +range[2] : Math.min(start + 8 * 1024 * 1024, size - 1);
+  let start = range[1] ? +range[1] : 0;
+  let end = range[2] ? Math.min(+range[2], size - 1) : Math.min(start + 8 * 1024 * 1024, size - 1);
+  if (!range[1] && range[2]) { start = Math.max(0, size - +range[2]); end = size - 1; }    // bytes=-N: the last N
+  if (start >= size || start > end) {
+    res.writeHead(416, { 'Content-Range': `bytes */${size}`, 'Content-Type': type });
+    return res.end();
+  }
   res.writeHead(206, {
     'Content-Range': `bytes ${start}-${end}/${size}`, 'Accept-Ranges': 'bytes',
     'Content-Length': end - start + 1, 'Content-Type': type,

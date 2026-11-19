@@ -701,37 +701,33 @@ export class Stage {
   // and the level is read off a copy of its sound (captureStream). It used to be routed through Web Audio
   // (createMediaElementSource -> analyser -> output) to be measured, and in play it sounded worse than the same file
   // opened on its own, with the music off too (2026-11-19): what it then played through was Web Audio's own output.
-  // Firefox has no captureStream (its mozCaptureStream takes the element's sound away from its output), and routing the
-  // voice through Web Audio sounded as bad there: the level is read off a twin element instead, the same file played
-  // alongside it into the analyser only (a gain of 0 to the output keeps the graph running).
+  // Firefox has no captureStream (mozCaptureStream takes the element's sound away from its output), and its voices still
+  // sounded bad with a silent twin element metered through Web Audio: there the page makes no AudioContext at all, and
+  // the mouth follows a talking rhythm while the clip plays instead of its level.
   voiceMeter(a) {
+    if (typeof a.captureStream !== 'function') {
+      const t0 = performance.now(), seed = Math.random() * 1000;
+      return () => {
+        if (a.paused) return 0;
+        const t = performance.now() - t0 + seed;
+        return Math.max(0, 0.12 + 0.1 * Math.sin(t / 70) * Math.sin(t / 23) + 0.04 * Math.sin(t / 151));
+      };
+    }
     let an = null, buf = null, src = null;
     try {
       const ctx = this.audioCtx ||= new AudioContext({ latencyHint: 'playback' });
       an = ctx.createAnalyser();
       an.fftSize = 512;
       buf = new Float32Array(an.fftSize);
-      if (typeof a.captureStream === 'function') {
-        // the stream has its audio track once the element plays
-        const hook = () => {
-          if (src) return;
-          const s = a.captureStream();
-          if (!s.getAudioTracks().length) return;
-          src = ctx.createMediaStreamSource(s);
-          src.connect(an);
-        };
-        a.addEventListener('playing', () => { try { hook(); } catch { /* no level */ } });
-      } else {
-        const twin = new Audio(a.src);
-        twin.preload = 'auto';
-        src = ctx.createMediaElementSource(twin);
-        const mute = ctx.createGain();
-        mute.gain.value = 0;
-        src.connect(an); an.connect(mute); mute.connect(ctx.destination);
-        a.addEventListener('playing', () => { twin.currentTime = a.currentTime; twin.play().catch(() => {}); });
-        a.addEventListener('pause', () => twin.pause());
-        a.addEventListener('ended', () => twin.pause());
-      }
+      // the stream has its audio track once the element plays
+      const hook = () => {
+        if (src) return;
+        const st = a.captureStream();
+        if (!st.getAudioTracks().length) return;
+        src = ctx.createMediaStreamSource(st);
+        src.connect(an);
+      };
+      a.addEventListener('playing', () => { try { hook(); } catch { /* no level */ } });
     } catch { return null; }
     return () => {
       if (a.paused || !src) return 0;
