@@ -343,7 +343,26 @@ Follow-ups the same day:
     plate off to the left (imgAt places by the top-left corner) and left the text on the sky. It is now the client's
     cell: base_balloon_01 sliced to 457 x 181, centred at (FW/2 - 286.7, 315.3); txt_talk 367 x 99, Matisse 36, line
     spacing 13. The client cut longer text off (overflow ellipsis, a cell laid out for 20 characters); the transcripts
-    run 20-60, so the text shrinks to the prefab's 20 minimum first. The zoomed home is not built.
+    run 20-60, so the text shrinks to the prefab's 20 minimum first.
+  - **The zoomed home (built the same day)**: `Home2.View.ZoomLive2D(zoom_in)` (decompiled) only fires the home
+    animator's `balloon_entry` / `balloon_out`. The controller's callback takes the common header and footer away, or
+    makes them again. The models are not scaled (the clips set `live2d_root*` to the value they have). The viewer:
+    - a 「UI非表示」 button (adv_menu_hide_ui) under the gallery, in its style; the client's button (mZoomInButton) is
+      a reference the prefab dump left empty, so where it stood was not found;
+    - zooming fades out the settings, gallery, zoom, main buttons and mission banner (1/3 s, as the clips);
+    - while zoomed, lines go to the large balloon: home_big_balloon sliced to 1050 x 237 (twice, as img_base and its
+      inner copy), centred 386 above the bottom, the blur behind it, txt_tell Matisse 40 (auto 18-40) in 880,
+      left-aligned. Its tail (parts_l 241 in from the left, or parts_r mirrored) sits above the top edge, on the
+      speaker's side (a single card: left, Show's is_right false);
+    - a tap on the characters still talks (tap_collider_2 is on in the clip). A tap elsewhere, right click or Esc
+      zooms back out; how the client left zoom was not read.
+  - **The balloon is held until the voice ends** (Serif.Control: the voice's end calls Out), then fades 0.8 s later.
+    The next part of a pair line, 0.5 s on, keeps it up. Before this it faded after a fixed 2.6 s, often while the
+    voice was still going. A line without a voice (the two looks with no bank) still fades after 2.6 s.
+  - **Checked in the preview**: the zoom button hid the menus; a tap on エミリア showed her line in the large balloon,
+    tail on the left; Esc brought the menus back and stayed on home. With ラム&レム zoomed, a line's two parts showed
+    the tail on the right for レム, then on the left for ラム; the balloon stayed up between the parts and faded 1.2 s
+    after the end. No console errors.
   - **Motions**: スバル (subaru_butler02) and ベアトリス (beatrice02) have no motions in the bundles. They are driven by
     subaru_butler01 / beatrice01 (`MOTION_DONOR` in live2d_motion.js), which have the same rigs (all 107 / 96 parameter
     ids shared).

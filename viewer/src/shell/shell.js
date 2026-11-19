@@ -76,6 +76,17 @@ function pictureIcon(tint) {
   return g;
 }
 
+// UI非表示 (adv_menu_hide_ui): a frame with its corners, the menus cleared away (drawn: the client's zoom button was not found)
+function hideIcon(tint) {
+  const g = new PIXI.Graphics();
+  g.lineStyle(6, tint, 1);
+  for (const [x, y, dx, dy] of [[-30, -24, 1, 1], [30, -24, -1, 1], [-30, 24, 1, -1], [30, 24, -1, -1]]) {
+    g.moveTo(x, y + dy * 14).lineTo(x, y).lineTo(x + dx * 16, y);
+  }
+  g.lineStyle(0).beginFill(tint).drawCircle(0, 0, 9).endFill();
+  return g;
+}
+
 // The dated home greetings (home_<kind> cues: every card's bank has newyear, valentine, christmas and birthday, about half
 // of them the rest), on their day in Japan; home_birthday on the player's birthday (settings.birthday, 'MM-DD'), as the
 // client's profile birthday
@@ -351,7 +362,7 @@ export class Shell {
       if (this.homeSeq !== seq) return;
       const sp = models[p.who] || models[0];
       if (motion) this.homeGesture(sp, chara, state);
-      await this.homeVoice(sp?.m, p, balloon, true);
+      await this.homeVoice(sp?.m, p, balloon, true, p.who);
       if (this.homeSeq !== seq) return;
       if (i < x.parts.length - 1) await new Promise(r => setTimeout(r, 500));
     }
@@ -376,18 +387,39 @@ export class Shell {
   // the home background's picture (settings.homeBg: a home_bgs.json id)
   homeBgName(id = settings.homeBg) { return (this.homeBgs.find(b => b.id === id) || this.homeBgs[0]).bg; }
 
-  // the home balloon (root_balloon: base_balloon_01, txt_talk in Matisse 36): a short line, then it fades
-  say(balloon, text) {
-    balloon.text.set(text);
-    clearTimeout(balloon.timer);
-    balloon.visible = true;
+  // The home balloon: the small cell (root_balloon), or the large one (root_balloon_l, balloon.large) while the home is
+  // zoomed, its tail on the speaker's side (who: 1 right, else left: Serif.View.Show's is_right). A voiced line holds it
+  // until the voice ends (Serif.Control: the voice's end calls Out); a line with no voice fades after 2.6 s.
+  say(balloon, text, who = -1, hold = false) {
+    const b = balloon.zoomed?.() ? balloon.large : balloon;
+    for (const o of [balloon, balloon.large]) {
+      if (!o || o === b) continue;
+      clearTimeout(o.timer); o.fadeSeq = (o.fadeSeq || 0) + 1; o.visible = false;
+    }
+    b.text.set(text);
+    b.side?.(who);
+    clearTimeout(b.timer);
+    b.fadeSeq = (b.fadeSeq || 0) + 1;
+    const shown = b.visible && b.alpha > 0.5;
+    b.visible = true;
     // (the screen can be left, and the balloon destroyed, while these run)
-    tween(180, k => { if (!balloon.destroyed) { balloon.alpha = k; balloon.scale.set(0.9 + 0.1 * k); } }, ease.back);
-    balloon.timer = setTimeout(() => {
-      if (balloon.destroyed) return;
-      tween(300, k => { if (!balloon.destroyed) balloon.alpha = 1 - k; })
-        .then(() => { if (!balloon.destroyed && balloon.alpha < 0.01) balloon.visible = false; });
-    }, 2600);
+    if (!shown) tween(180, k => { if (!b.destroyed) { b.alpha = k; b.scale.set(0.9 + 0.1 * k); } }, ease.back);
+    else { b.alpha = 1; b.scale.set(1); }
+    if (!hold) b.timer = setTimeout(() => this.unsay(balloon), 2600);
+  }
+
+  // the balloon fades out (after `delay` ms; a line said meanwhile keeps it)
+  unsay(balloon, delay = 0) {
+    for (const b of [balloon, balloon?.large]) {
+      if (!b || b.destroyed) continue;
+      clearTimeout(b.timer);
+      b.timer = setTimeout(() => {
+        if (b.destroyed || !b.visible) return;
+        const seq = b.fadeSeq = (b.fadeSeq || 0) + 1;
+        tween(300, k => { if (!b.destroyed && b.fadeSeq === seq) b.alpha = 1 - k; })
+          .then(() => { if (!b.destroyed && b.fadeSeq === seq) b.visible = false; });
+      }, delay);
+    }
   }
 
   // ======================================================================================================================
@@ -424,6 +456,37 @@ export class Shell {
     balloon.text = labelAt(balloon, '', -4, -24, { size: 36, min: 20, color: '#51505a', w: 367, h: 99, wrap: true, lineSpacing: 13 });
     balloon.visible = false;
     f.addChild(balloon);
+    // root_balloon_l, the zoomed home's balloon (home_balloon_l): home_big_balloon sliced to 1050 wide and 237 high (its
+    // minimum: padding 40 around txt_tell), its centre 386 above the bottom, the sprite twice (img_base and its inner
+    // copy), the blur behind it 600 x 300 larger; txt_tell Matisse 40 (auto 18-40) in 880, left-aligned, line spacing 9;
+    // the tail above the top edge, parts_l 241 in from the left or parts_r (mirrored) 241 in from the right
+    const LW = 1050, LH = 237;
+    const large = new PIXI.Container();
+    large.position.set(FW / 2, FH - 386);
+    const blur = img('home_big_balloon_blur', LW + 600, LH + 300);
+    blur.position.set(-(LW + 600) / 2, -(LH + 300) / 2);
+    large.addChild(blur);
+    for (let i = 0; i < 2; i++) large.addChild(imgAt('home_big_balloon', 0, 0, LW, LH));
+    const tails = [1, -1].map(sx => {
+      const s = img('home_big_balloon_parts', 64, 87);
+      s.anchor.set(0.5);
+      s.scale.x *= sx;
+      s.position.set(-sx * (LW / 2 - 241), -LH / 2 - 43.5);
+      large.addChild(s);
+      return s;
+    });
+    large.text = labelAt(large, '', 0, 0, { size: 40, min: 18, color: '#51505a', w: 880, h: LH - 80, align: 'left', wrap: true, lineSpacing: 9 });
+    large.side = who => { tails[0].visible = who !== 1; tails[1].visible = who === 1; };
+    large.visible = false;
+    f.addChild(large);
+    balloon.large = large;
+    balloon.zoomed = () => !!screen.zoomed;
+
+    // the zoomed home: a tap away from the characters brings the menus back
+    const exit = new PIXI.Container();
+    exit.hitArea = new PIXI.Rectangle(0, 0, FW, FH);
+    exit.on('pointertap', e => { if (e.data.button !== 2) setZoom(false); });
+    f.addChild(exit);
 
     // The client's colliders (home_ui fix_root, in the 1080 x 1920 frame): tap_collider, 680 x 570 around the upper body
     // (x 200-880, y 250-820), and tap_collider_2, the whole width below y 757; the buttons over them take their own taps.
@@ -510,6 +573,12 @@ export class Shell {
       { size: 150, base: 'btn_common_sub_01', color: '#4a4953', font: 24, iconY: -20, titleY: 34, titleW: 118, shadow: 0.31 });
     gal.position.set(FW - 123, 499 + 30);
     f.addChild(gal);
+    // UI非表示: the zoomed home (Home2.View.mZoomInButton, onClick_ZoomLive2dButton; where the client put the button was
+    // not found, so it takes the next sub-button slot, in the gallery's style)
+    const zoomBtn = roundButton(t('adv_menu_hide_ui'), hideIcon(0x8e889a), () => setZoom(true),
+      { size: 150, base: 'btn_common_sub_01', color: '#4a4953', font: 24, iconY: -20, titleY: 34, titleW: 118, shadow: 0.31 });
+    zoomBtn.position.set(FW - 123, 499 + 30 + 180);
+    f.addChild(zoomBtn);
 
     // root_main_btn (836 x 392, centred 936 up from the bottom): story left, load right, home character below
     const main = new PIXI.Container();
@@ -527,6 +596,25 @@ export class Shell {
     const banner = this.resumeBanner();
     banner.position.set(FW / 2, FH - 370 + 60);
     f.addChild(banner);
+
+    // The zoomed home (View.ZoomLive2D: the home animator's balloon_entry / balloon_out, home_ui_balloon_*, 1/3 s): the
+    // menus, mission and small balloon fade out (the client also takes the common header and footer away) and the large
+    // balloon takes the lines; tap_collider_2 is on, so the characters still answer a tap. A tap anywhere else, right
+    // click or Esc fades the menus back (how the client left it was not read).
+    const chrome = [opt, gal, zoomBtn, main, banner];
+    screen.zoomed = false;
+    const setZoom = on => {
+      if (screen.zoomed === on || this.current !== screen) return;
+      screen.zoomed = on;
+      click(on ? 'decide' : 'cancel');
+      this.unsay(balloon);
+      exit.interactive = on;
+      const from = chrome.map(c => c.alpha);
+      for (const c of chrome) { c.visible = true; c.interactiveChildren = !on; }
+      tween(333, k => chrome.forEach((c, i) => { if (!c.destroyed) c.alpha = on ? from[i] * (1 - k) : from[i] + (1 - from[i]) * k; }))
+        .then(() => { if (screen.zoomed === on) for (const c of chrome) if (!c.destroyed) c.visible = !on; });
+    };
+    screen.zoomBack = () => { if (!screen.zoomed) return false; setZoom(false); return true; };
 
     screen.enter = async () => {
       // home_ui_entry: the whole UI scales up and fades in; the buttons follow (btn_home_main_entry)
@@ -556,7 +644,7 @@ export class Shell {
   // story's voices are (Stage.playVoice); its line in the balloon when the data has one (a transcript; the client's text
   // came with the server's home data, which was not kept)
   // (inLine: a part of a pair line, which must not end the line it belongs to.) Resolves when the clip ends or is cut.
-  homeVoice(m, x, balloon, inLine = false) {
+  homeVoice(m, x, balloon, inLine = false, who = -1) {
     if (inLine) this.stopHomeAudio(); else this.stopHomeVoice();
     let finished;
     const ended = new Promise(r => { finished = r; });
@@ -582,14 +670,15 @@ export class Shell {
       if (this.homeAudio === a) this.homeAudio = null;
       // (a clip cut short too: with a pair the other model is not given a new voice that would replace this one)
       if (level && m?.animator?.voiceLevel === level) m.animator.stopTalk();
+      if (balloon) this.unsay(balloon, 800);       // (the next part of a pair line, 0.5 s on, keeps it)
       finished();
     };
     a.onended = done;
     a.onerror = done;
     a.play().then(() => { if (level && m?.animator) m.animator.startTalk(null, level); }).catch(done);
     if (balloon) {
-      if (x.t) this.say(balloon, x.t);
-      else if (balloon.visible) { clearTimeout(balloon.timer); balloon.visible = false; }
+      if (x.t) this.say(balloon, x.t, who, true);
+      else this.unsay(balloon);
     }
     return ended;
   }
@@ -2114,6 +2203,7 @@ export class Shell {
     const d = this.dialogs.at(-1);
     if (d?.closePopup) { d.closePopup(); return; }
     if (d) { this.closeDialog(d); return; }
+    if (this.screen === 'home' && this.current?.zoomBack?.()) return;   // the zoomed home: the menus come back
     if (this.screen === 'sections') this.show('story');
     else if (this.screen && this.screen !== 'home' && this.screen !== 'game') { click('cancel'); this.show('home'); }
   }
