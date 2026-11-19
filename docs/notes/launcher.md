@@ -434,8 +434,14 @@ Follow-ups the same day:
   - **Voices.** `extract_home_voices.py` decoded the new banks: 180 models, 5,288 clips.
   - **Checked in the preview.** エミリア（温泉名物の卓球）, emilia_spa01, stood at the client's placement, and a tap
     played emilia018's lines. No console errors.
-  - **Transcripts.** The new clips' Whisper run waits for the long batch's OCR step, since GPU jobs run one at a time.
-    Until it ends, the new looks' balloons have no text.
+  - **Transcripts.** Whisper ran after the long batch's OCR step ended (18:35-18:51), and 1,173 clips got text.
+    Unfamiliar katakana words were read in context and 31 rules were added to `home_voice_fixes.json`. Examples:
+    アルコール → アルコル (ティセラ's lines), フカシーマ → ふかし芋, ケンキタルコ → 犬鬼タルコ, アジーン戦争 → 亜人戦争,
+    ヴィルヘルモ → ヴィルヘルム, メイリー → メィリィ, ギザ銃 → ギザ十, ピーマル → ピーマン, 湯治, 辺境伯, 干支.
+  - **Matching rules.** Rules run on Whisper's raw text, before `punctuate()`, so a rule that ends at a mark matches the
+    ASCII one (`(?=[!！])`).
+  - **Punctuation fix.** `punctuate()` no longer adds 。 after a line ending in an ASCII full stop ('Thank you.').
+  - **Result.** All 369 rules apply, and no clip is left without text.
 - **Chapter select lag**:
   - **The cause.** The first open drew 13 chapter thumbnails (512×512) and the focused chapter's background
     (2048×2048) in one frame, a 56 ms stall. The build itself takes 2-3 ms.

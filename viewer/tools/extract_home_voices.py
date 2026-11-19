@@ -211,7 +211,7 @@ def punctuate(t):
     t = re.sub(rf'(?<=[^\sA-Za-z0-9、。{q}{x}…])\s+(?=[^\sA-Za-z0-9])', '、', t)
     t = re.sub(rf'(?<=[、。{q}{x}…])\s+', '', t)
     t = re.sub(r'\s+', ' ', t).replace('、' + q, q).replace('、' + x, x)
-    if t and not re.search(rf'[。{q}{x}…〜ー~♪」』)]$', t):
+    if t and not re.search(rf'[。{q}{x}…〜ー~♪」』).]$', t):     # (. : a line ending in English, 'Thank you.')
         t += '。'
     return t
 
