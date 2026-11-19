@@ -22,10 +22,13 @@ const advances = line => hasCommand(line, 'wait', 2) || hasCommand(line, 'cardou
   || parseCommand(line.command?.[2]).some(a => a[0] === 'playfx' && /^adv_cutin_item\d+$/.test((a[1] || '').trim()));
 // a choice no recording timed (server-only sections): open this long before pressing
 const CHOICE_DEFAULT = 3;
-// the slider (GUI units): slide area width and height; an option's collider starts 340
-// from the centre (collider_l/_r). In the recordings the band spans the whole screen, not
-// the 1080-wide SafeFrame, and the released handle rests 576 from the centre (02 10:00.5)
-const SLIDER_W = 1080, SLIDER_H = 140, HANDLE_SELECT = 340, HANDLE_END = 576;
+// the slider (GUI units): slide area width and height; an option's collider (collider_l/_r, a
+// GraphicCast rect) is 400 wide centred 340 from the centre, so the handle is over it from 140
+// on, just inside the small Subaru at 200 (root_subaru_l/_r). In the recordings the band spans
+// the whole screen, not the 1080-wide SafeFrame, and the released handle rests 576 from the
+// centre (02 10:00.5)
+const SLIDER_W = 1080, SLIDER_H = 140, COLLIDER_X = 340, COLLIDER_W = 400, HANDLE_END = 576;
+const HANDLE_SELECT = COLLIDER_X - COLLIDER_W / 2;
 // play mode: a held choice is let go of without picking when dragged this far up (GUI units)
 const CANCEL_UP = 220;
 // Ctrl held (play mode): how long each line stays up while skipping (real ms)
@@ -526,8 +529,8 @@ export class Player extends EventTarget {
 
   // A dialogue choice as the game plays it (ADVChoice / ADVHandle / ADVSlider, driven by
   // ADVSliderManager): the slider opens centred with both options; pressing the handle
-  // shrinks the scene into a card (stage.cardPress); dragging past an option's collider
-  // (340 GUI units from the centre) selects it: its Subaru grows and its reply opens in
+  // shrinks the scene into a card (stage.cardPress); dragging onto an option's collider
+  // (HANDLE_SELECT, 140 GUI units from the centre) selects it: its Subaru grows and its reply opens in
   // the large bubble (adv_tell_large_l/r); on release the card drops, the slider leaves
   // and the bubble plays its decide effect. Auto playback presses at the recorded time
   // (the player's pace, CHOICE_TIMES before the line went out); manually, tap a side.

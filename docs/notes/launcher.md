@@ -304,6 +304,22 @@ and the rules that apply to all characters audited by the characters they touche
 the audio line by line, the dated greetings by ear, timings in a focused window (the preview pane was throttled to a few
 frames a second).
 
+Follow-ups the same day:
+- **The balloon does not move in the client either.** `Stella.Scenes.Home2.Serif.View.Show(msg, is_right)` (decompiled)
+  turns the balloon on, sets its text and starts its entry clip. Neither it nor `Control` positions the balloon, so it
+  stays where `home_ui` puts it (`root_balloon` in fix_root). The one variable part is the large balloon's tail
+  (`home_balloon_l`: `parts_l` / `parts_r`, mArrowLeft / mArrowRight), shown on the left or right by `is_right`. That flag
+  comes from the two-character homes (`Voice.IsPairChara`, `PairVoiceControl`: two models at `live2d_root_left` /
+  `_right` taking turns), which the viewer does not have. Which of the two balloons a single character used was not settled.
+- **Live2D freezes.** The ticker guard (main.js) removed any callback the first time it threw, so a model whose update
+  failed once (a starved GPU, a motion that did not load) lost its update for good and froze. A callback is now skipped
+  for the frame it throws on and removed only after 60 throws in a row. Checked: a callback that threw once kept running
+  (181 calls in 6 s); one that threw every frame was removed after 60. A lost WebGL context is now logged
+  (`WebGL context lost` / `restored`): the Live2D models cannot upload their textures again after one, so a freeze that
+  comes with that message is a GPU reset.
+- **Choice drag**: an option is selected from 140 GUI units on (play-mode.md, Choices). Checked by dragging in 1001:
+  the reply opened at 150 and not at 130, on either side; dragging up still cancelled; releasing at 180 picked.
+
 ## Checked (preview on a separate port; the 5180 viewer belonged to another session)
 
 - Home: renders Live2D model (default `emilia01`); reacts to taps with character-specific motions and lip-synced balloon lines; head and eyes track pointer.

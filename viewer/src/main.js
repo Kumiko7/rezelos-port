@@ -11,25 +11,32 @@ window.PIXI = PIXI;   // pixi-live2d-display expects it
 
 // Pixi's Ticker.update walks its callbacks with no catch: one that throws ends that frame's walk, so every callback after it
 // (each Live2D model's update among them) stops running, and from the animation frame it stops the ticker altogether. A
-// callback that throws is logged and dropped instead; the rest of the frame goes on.
+// callback that throws is logged and skipped for that frame instead; the rest of the frame goes on. It is dropped only once
+// it has thrown on DROP_AFTER frames in a row (a tween left on a destroyed object throws every frame): a one-off error (a
+// Live2D model's update while the GPU is starved, a motion that failed to load) used to remove the model's update for good,
+// and the model froze in its pose. The application's own render is never dropped, or nothing would be drawn again.
 {
   const Listener = PIXI.Ticker.shared._head.constructor;
   const emit = Listener.prototype.emit;
-  let renderErrorAt = 0;
+  const DROP_AFTER = 60;
+  let errorAt = 0;
   Listener.prototype.emit = function (deltaTime) {
     try {
-      return emit.call(this, deltaTime);
-    } catch (e) {
-      // the application's own render (context: the app): kept, or nothing would be drawn again; logged at most every 5 s
-      if (this.context?.renderer && this.context?.stage) {
-        const now = performance.now();
-        if (now - renderErrorAt > 5000) { renderErrorAt = now; console.error('a frame failed to render', e); }
-        return this.next;
-      }
-      console.error('a ticker callback threw and was removed', e);
-      const next = this.next;
-      this.destroy(true);
+      const next = emit.call(this, deltaTime);
+      if (this._errors) this._errors = 0;
       return next;
+    } catch (e) {
+      const now = performance.now();
+      const app = this.context?.renderer && this.context?.stage;
+      this._errors = (this._errors || 0) + 1;
+      if (!app && this._errors >= DROP_AFTER) {
+        console.error(`a ticker callback threw on ${DROP_AFTER} frames in a row and was removed`, e);
+        const next = this.next;
+        this.destroy(true);
+        return next;
+      }
+      if (now - errorAt > 5000) { errorAt = now; console.error(app ? 'a frame failed to render' : 'a ticker callback threw', e); }
+      return this.next;
     }
   };
 }
@@ -57,6 +64,10 @@ async function main() {
   const app = new PIXI.Application({ width: W, height: H, backgroundColor: 0x000000, preserveDrawingBuffer: true,
                                      antialias: true, autoDensity: false });
   $('#stage').appendChild(app.view);
+  // The GPU dropping the page's WebGL context (a reset under heavy load) stops all drawing until it is restored, and the
+  // Live2D models keep no copy of their textures to upload again: logged, so a freeze can be told apart from one
+  app.view.addEventListener('webglcontextlost', () => console.warn('WebGL context lost'));
+  app.view.addEventListener('webglcontextrestored', () => console.warn('WebGL context restored'));
   // A hidden page gets no animation frames, which would freeze the UI clips and
   // the ticker-driven playback (unattended comparison runs, a covered pane).
   // Keep the ticker going from a MessageChannel loop, which isn't throttled.

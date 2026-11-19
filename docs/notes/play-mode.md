@@ -39,7 +39,9 @@ reuse path, with it down it takes the start path. The `--` arguments reach Vite 
 - **Choices** use the game's own choice UI (`Player.dialogueChoice`). They always wait for the player, even in auto
   mode (`player.askChoices`), as the game does. To choose, hold and drag as on the phone (`Player.holdChoice`, 2026-11-19):
   a press anywhere above the menu row presses the slider (the scene shrinks into a card); the handle follows the pointer,
-  and past an option's collider (340 GUI units) that option is selected, its reply opening in the large bubble
+  and once over an option's collider (collider_l/_r: 400 wide, centred 340 from the centre, so from 140 GUI units on, just
+  inside the small Subaru at 200; until 2026-11-19 the collider's centre was taken for its edge, and the handle had to go
+  most of the way to the big face) that option is selected, its reply opening in the large bubble
   (`selected_entry`, `adv_tell_large_entry_*`); dragging back or across switches (`selected_back`, `adv_tell_large_back_*`).
   Releasing with an option selected picks it and plays the rest (the card drops, the other option leaves, the decide);
   releasing with none, or after dragging more than 220 units up, undoes the press (`stage.cardUnpress`, the `back` clips)
