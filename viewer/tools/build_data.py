@@ -31,6 +31,10 @@ def main():
     scenes = {s['section_id']: s['scene_list'] for s in base['AdventureScene']}
     chapters = json.load(open(os.path.join(A, 'server', 'AdventureChapterListView', 'all.json'), encoding='utf-8'))['chapter_list']
     rebuilt = {os.path.basename(p) for p in glob.glob(os.path.join(A, 'rebuild', 'annotated', 'ch*_s*.json'))}
+    # chapters the story menu offers from the server data as it is (2026-11-19): 新章4 was never released; its 28
+    # sections hold the notice and the synopsis the game data kept, on a black screen. `rebuilt` stays false (the
+    # detection tools read only rebuilt sections); `playable` puts them in the menu
+    server_playable = {9}
     index = []
     for ch in chapters:
         lst = json.load(open(os.path.join(A, 'server', 'AdventureSectionListView', f"chapter_id={ch['id']}.json"),
@@ -49,7 +53,8 @@ def main():
             m = master.get(sid, {})
             secs.append({'id': sid, 'file': fname, 'name': m.get('name', ''), 'route': m.get('route_name', ''),
                          'summary': m.get('summary', ''), 'next': m.get('next_section_id', []),
-                         'rebuilt': fname in rebuilt, 'videos': os.path.exists(vid),
+                         'rebuilt': fname in rebuilt, 'playable': fname in rebuilt or ch['id'] in server_playable,
+                         'videos': os.path.exists(vid),
                          'scenes': [{'num': x['scene_num'], 'name': x['name'], 'anime': bool(x.get('is_anime'))}
                                     for x in scenes.get(sid, [])]})
         index.append({'id': ch['id'], 'name': ch['name'], 'title': ch['title'], 'sections': secs})

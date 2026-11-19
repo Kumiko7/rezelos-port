@@ -167,9 +167,10 @@ async function main() {
   }
 
   // ---- story menu (play) ----
-  // the story sections: rebuilt from the recordings (index.json `rebuilt`); calibration (chapter 99) and server-only data left out
+  // the story sections: rebuilt from the recordings (index.json `rebuilt`), and server-only chapters build_data.py marks
+  // `playable` (新章4: never released, its synopsis as the game data kept it); calibration (chapter 99) left out
   const storyChapters = index.filter(ch => ch.id !== 99)
-    .map(ch => ({ ...ch, sections: ch.sections.filter(s => s.rebuilt && s.route !== 'calibration').sort(byStory) }))
+    .map(ch => ({ ...ch, sections: ch.sections.filter(s => (s.playable ?? s.rebuilt) && s.route !== 'calibration').sort(byStory) }))
     .filter(ch => ch.sections.length);
   const story = storyChapters.flatMap(ch => ch.sections.map(s => ({ ...s, chapter: ch })));
   const storyById = new Map(story.map(s => [s.id, s]));

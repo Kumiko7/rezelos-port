@@ -60,8 +60,10 @@ episode number).
 | 9 新章4 名探偵スバル | 28 | 0 | 0 | 28 |
 | 910-920 events, short stories, quests, tutorial | 498 | 22-28 per event where straightbet has it | all | 0 |
 
-- **新章4** has server files (28) but no recording on either channel, no voice packs in this client (packs stop at
-  chapter 8), and no search hit. It is a candidate for the no-video tier (X5) or was never shipped in this client.
+- **新章4 was never released.** Its 28 server files are placeholders: on a black screen, 「このストーリーは製品版では
+  公開されませんでした。」 (and an English line), then the synopsis the game data kept (179 lines in all, no cast, no
+  voice). No recording or voice pack exists. The viewer offers it as it is: `build_data.py` marks chapter 9
+  `playable` (server data, `rebuilt` stays false), and the story menu lists playable sections (2026-11-19).
 - **Chapter 1 gets a second source.** The story channel has 99 chapter-1 videos, one per choice path. These may hold
   the two unrecorded scenes (1001 scene 20, 1026 scene 24).
 
