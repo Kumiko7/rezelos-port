@@ -311,6 +311,15 @@ Follow-ups the same day:
   (`home_balloon_l`: `parts_l` / `parts_r`, mArrowLeft / mArrowRight), shown on the left or right by `is_right`. That flag
   comes from the two-character homes (`Voice.IsPairChara`, `PairVoiceControl`: two models at `live2d_root_left` /
   `_right` taking turns), which the viewer does not have. Which of the two balloons a single character used was not settled.
+- **Two-character homes are pair cards, not a setting.** Three cards draw two models: 【アイドル姉妹】ラム&レム (22902001,
+  `AC_ram_idol01<BR>AC_rem_idol01`, bank `ramrem001`), 【花火見物の妙案】スバル&ベアトリス (24902001, `subarubeatrice001`) and
+  【二人揃ってお雛様】エミリア＆レム (25102001, `emiliarem001`): their `live2d_filename` holds both models separated by `<BR>`.
+  `Home2.Voice.Setup` splits that name (`CharaAction.Separate`): two names make a pair (`IsPairChara`), the models
+  standing at `live2d_root_left` / `_right`. A home line's voice is several cues split on `/`, and `PairVoiceControl`
+  plays them in turn (0.5 s apart), each with its own message and the speaker's motion (`MotionInfo.mPosition`), the
+  balloon's tail on the speaker's side. The banks hold each home cue in parts (`home_nrm01_1`, `_2`; 42 home cues, 63
+  for ラム&レム). The six models are in the game files but in none of the viewer's home lists (characters.js), and the
+  extraction does not read the split cues; not built.
 - **Live2D freezes.** The ticker guard (main.js) removed any callback the first time it threw, so a model whose update
   failed once (a starved GPU, a motion that did not load) lost its update for good and froze. A callback is now skipped
   for the frame it throws on and removed only after 60 throws in a row. Checked: a callback that threw once kept running
