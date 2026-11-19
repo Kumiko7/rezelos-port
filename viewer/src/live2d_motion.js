@@ -162,11 +162,16 @@ export class EyeBlink {
   }
 }
 
+// Models the game ships with no motions of their own (the pair cards' Subaru and Beatrice: no ac_<id>_*.anim in the
+// bundles), driven by another look of the same character with the same rig (every parameter id shared)
+const MOTION_DONOR = { subaru_butler02: 'subaru_butler01', beatrice02: 'beatrice01' };
+
 // Drives one Live2DModel with the layers above.
 export class Animator {
   constructor(model, id) {
     this.model = model;
-    this.id = id;
+    this.id = MOTION_DONOR[id] || id;   // the motions' id (the model's own, or its donor's)
+    this.ownPrefix = this.id !== id ? `AC_${id}_` : null;
     this.core = model.internalModel.coreModel;
     this.act = null; this.actT = 0; this.fade = null; this.seq = 0;
     this.instant = false;            // detection renders: no transitions (the act, then its loop at the act's end)
@@ -190,6 +195,7 @@ export class Animator {
 
   // fade: seconds of crossfade from the current pose (the controller's Any State transitions: 0.25 s); 0 sets it at once
   async play(name, fade = ACT_FADE) {
+    if (this.ownPrefix && name.startsWith(this.ownPrefix)) name = `AC_${this.id}_` + name.slice(this.ownPrefix.length);
     const seq = ++this.seq;
     this.busy = (this.busy || 0) + 1;
     let exit, m, w, idle;

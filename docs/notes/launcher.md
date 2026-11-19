@@ -318,8 +318,31 @@ Follow-ups the same day:
   standing at `live2d_root_left` / `_right`. A home line's voice is several cues split on `/`, and `PairVoiceControl`
   plays them in turn (0.5 s apart), each with its own message and the speaker's motion (`MotionInfo.mPosition`), the
   balloon's tail on the speaker's side. The banks hold each home cue in parts (`home_nrm01_1`, `_2`; 42 home cues, 63
-  for ラム&レム). The six models are in the game files but in none of the viewer's home lists (characters.js), and the
-  extraction does not read the split cues; not built.
+  for ラム&レム). Built the same day:
+  - **List**: the three are at the end of the home-character list (characters.js `pair: [left, right]`, `card` for the
+    row's picture, the card's own thumbnail).
+  - **Clips**: `extract_home_voices.py` finds the pair cards in the master data and decodes their parts (126 clips; in
+    ramrem001 a stream carries two names, `home_nrm01; home_nrm01_1`, so every name a stream has is tried). Transcribed
+    and fixed as the others (21 more rules). Four single-card cues the old name match had missed came out too, all of
+    them silent placeholders (21 left out now).
+  - **Speakers**: the server's per-part positions were not kept. `viewer/tools/pair_speakers.py` tells the two voices
+    apart: MFCC statistics and a two-class linear discriminant fitted on each character's single-card home clips. Held
+    out one bank at a time it scores 0.985 (ラム / レム), 1.0 (スバル / ベアトリス) and 0.975 (エミリア / レム). Read against
+    the transcripts, every one of the 63 lines is said in turn, so each two-part line takes the order its two scores
+    favour together. Scored part by part, 5 of エミリア＆レム's lines had come out as Rem twice, each because of a part said
+    by Emilia that scored near zero. Output: `archive/voice/vo_sim_home/pair_speakers.json`; `home_voice_fixes.json`
+    `speakers` overrides it. In home_voices.json a pair line is `{parts: [{v, t, who}]}`.
+  - **Screens**: home, story select and the home-character preview stand the two at ±200 (the story select ±130, or the
+    left one is cut by the frame). A line's parts play in turn (`Shell.homeLine`): each part's speaker gestures and mouths
+    it, the balloon's tail turns to that speaker (the small balloon mirrored; the client may have used the large one), and
+    there is 0.5 s between parts. Both models' eyes follow the pointer.
+  - **Motions**: スバル (subaru_butler02) and ベアトリス (beatrice02) have no motions in the bundles. They are driven by
+    subaru_butler01 / beatrice01 (`MOTION_DONOR` in live2d_motion.js), which have the same rigs (all 107 / 96 parameter
+    ids shared).
+  - **Checked in the preview**: the pair on home, story select and the preview. A tap played a line's two parts in turn
+    with the tail on each speaker's side and the speaker's mouth moving. Subaru and Beatrice animate on the borrowed
+    motions. No console errors.
+  - **Not checked**: every pair line by ear.
 - **Live2D freezes.** The ticker guard (main.js) removed any callback the first time it threw, so a model whose update
   failed once (a starved GPU, a motion that did not load) lost its update for good and froze. A callback is now skipped
   for the frame it throws on and removed only after 60 throws in a row. Checked: a callback that threw once kept running

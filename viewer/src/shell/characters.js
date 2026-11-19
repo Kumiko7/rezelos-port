@@ -942,6 +942,11 @@ export const CHARACTERS = [
     tapLines: ['誠実な商売をモットーにしているのさ', '旅は危険も多いが、実りも大きいよ', '君との縁に感謝しよう'],
     tapMotions: ['act_hohoemu', 'act_egao', 'act_unazuku'],
   },
+  // --- Pairs: the cards drawn with two models (Home2.Voice.IsPairChara: live2d_filename holds both, '<BR>' between), the
+  // first at live2d_root2_left, the second at live2d_root2_right; their lines are said in turn (PairVoiceControl) ---
+  { id: 'ramrem_idol01', pair: ['ram_idol01', 'rem_idol01'], card: 22902001, name: 'ラム&レム', outfit: 'アイドル姉妹', initial: 'ラ', color: 0xd27ab0 },
+  { id: 'subarubeatrice01', pair: ['subaru_butler02', 'beatrice02'], card: 24902001, name: 'スバル&ベアトリス', outfit: '花火見物の妙案', initial: 'ス', color: 0xc8a050 },
+  { id: 'emiliarem_girl_festival01', pair: ['emilia_girl_festival01', 'rem_girl_festival01'], card: 25102001, name: 'エミリア＆レム', outfit: '二人揃ってお雛様', initial: 'エ', color: 0xe08aa0 },
 ];
 
 // Compute display title for each character

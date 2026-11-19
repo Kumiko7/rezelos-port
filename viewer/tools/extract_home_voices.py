@@ -30,6 +30,7 @@ VGM = os.path.join(ROOT, 'tools', 'vgmstream', 'vgmstream-cli.exe')
 FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
 ASR = os.path.join(ROOT, 'analysis', 'scripts', 'asr_voices.py')
 FIXES = os.path.join(ROOT, 'viewer', 'tools', 'home_voice_fixes.json')
+SPEAKERS = os.path.join(WAVS, 'pair_speakers.json')
 # Every home cue a card's bank holds (vo_sim_*.acb: 37 cues, 28 of them home_*). The client's server picked among them
 # (likeup ones after the bond level rose, growup ones for an awakened card, the dated ones on their day); everything is
 # unlocked here, so a touch draws from nrm + likeup + growup, the idle from ignore_nrm + ignore_growup, a greeting from the
@@ -50,6 +51,8 @@ def banks_by_model():
     have = {n[7:-4] for n in os.listdir(ASSETS) if n.startswith('vo_sim_') and n.endswith('.awb')}
     by = {}
     for c in sorted(o['BattleCard'], key=lambda c: c['id']):
+        if '<BR>' in (c.get('live2d_filename') or ''):
+            continue                       # a pair card (pair_banks)
         m = (c.get('live2d_filename') or '').split('AC_')[-1].lower()
         if c.get('sound_name') in have and c['sound_name'] not in by.setdefault(m, []):
             by[m].append(c['sound_name'])
@@ -62,17 +65,39 @@ def banks_by_model():
     return out
 
 
-def decode(bank):
+def pair_banks():
+    """The pair cards (Home2.Voice.IsPairChara): live2d_filename holds two models, '<BR>' between (ラム&レム, スバル&ベアトリス,
+    エミリア＆レム), the first at live2d_root2_left and the second at live2d_root2_right. Their banks hold each home cue in parts
+    (home_nrm01_1, _2: PairVoiceControl plays a line's cues in turn). {pair id (characters.js `pair:`): (bank, [models])}"""
+    o = json.loads(gzip.decompress(base64.b64decode(json.load(open(MASTER, encoding='utf-8'))['data'])))
+    ids = {(a, b): i for i, a, b in re.findall(r"id: '([a-z0-9_]+)'[^}]*?pair: \['([a-z0-9_]+)', '([a-z0-9_]+)'\]",
+                                                open(CHARS, encoding='utf-8').read())}
+    out = {}
+    for c in sorted(o['BattleCard'], key=lambda c: c['id']):
+        f = c.get('live2d_filename') or ''
+        if '<BR>' in f and c.get('sound_name'):
+            ms = tuple(x.split('AC_')[-1].lower() for x in f.split('<BR>'))
+            if ms in ids:
+                out.setdefault(ids[ms], (c['sound_name'], list(ms)))
+    return out
+
+
+PART_WANT = {f'{c}_{n}' for c in WANT for n in (1, 2, 3)}
+
+
+def decode(bank, want=WANT):
     """the wanted cues of one bank -> WAVS/<bank>__<cue>.wav"""
-    if all(os.path.exists(os.path.join(WAVS, f'{bank}__{c}.wav')) for c in WANT):
+    if all(os.path.exists(os.path.join(WAVS, f'{bank}__{c}.wav')) for c in want if c[-2:] != '_3'):
         return
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run([VGM, '-S', '0', '-o', os.path.join(tmp, '?n.wav'), os.path.join(ASSETS, f'vo_sim_{bank}.awb')],
                        capture_output=True)
-        for c in WANT:
-            src = os.path.join(tmp, c + '.wav')
-            if os.path.exists(src):
-                shutil.move(src, os.path.join(WAVS, f'{bank}__{c}.wav'))
+        # a stream can carry several cue names, '; ' between (ramrem001: 'home_nrm01; home_nrm01_1', the part named
+        # after the whole line too)
+        for name in os.listdir(tmp):
+            for c in name[:-4].split('; '):
+                if c in want:
+                    shutil.copy(os.path.join(tmp, name), os.path.join(WAVS, f'{bank}__{c}.wav'))
 
 
 def main():
@@ -85,10 +110,14 @@ def main():
     models = banks_by_model()
     if a.limit:
         models = dict(list(models.items())[:a.limit])
+    pairs = {} if a.limit else pair_banks()
     banks = sorted({b for bs in models.values() for b in bs})
-    print(f'-- {len(models)} home models, {len(banks)} voice banks', flush=True)
+    print(f'-- {len(models)} home models, {len(banks)} voice banks, {len(pairs)} pairs', flush=True)
     for b in banks:
         decode(b)
+    for b, _ in pairs.values():
+        decode(b, PART_WANT)
+    banks += sorted({b for b, _ in pairs.values()})
     wavs = sorted(f for f in glob.glob(os.path.join(WAVS, '*.wav')) if os.path.basename(f).split('__')[0] in banks)
     for w in wavs:
         ogg = os.path.join(OUT, os.path.basename(w)[:-4] + '.ogg')
@@ -104,10 +133,10 @@ def main():
     rules = [(f, re.compile(p), r) for f, p, r in fixes.get('rules', [])]
     used = set()
 
-    def text(k):
+    def text(k, fam=None):
         if k in fixes.get('clips', {}):
             return fixes['clips'][k]
-        t, fam = asr.get(k, {}).get('text', ''), family(k)
+        t, fam = asr.get(k, {}).get('text', ''), fam or family(k)
         for _ in range(2):   # a rule may only match after another has run
             for i, (f, p, r) in enumerate(rules):
                 if f in ('*', fam) and p.search(t):
@@ -125,9 +154,27 @@ def main():
                        if os.path.exists(os.path.join(OUT, f'{b}__{c}.ogg')) and f'{b}__{c}' not in silent]
         if any(e.values()):
             data[m] = e
+    # a pair's line: its parts in order, each said by one of the two (who: 0 left, 1 right). The client had the speaker of
+    # each part from the server (CharaAction motion positions), which was not kept: pair_speakers.py tells the two voices
+    # apart (archive/voice/vo_sim_home/pair_speakers.json), and home_voice_fixes.json `speakers` ({clip: 0|1}) wins
+    found = json.load(open(SPEAKERS, encoding='utf-8')) if os.path.exists(SPEAKERS) else {}
+    who = lambda k, i: fixes.get('speakers', {}).get(k, found.get(k, {}).get('who', i % 2))
+    for pid, (b, ms) in pairs.items():
+        e = {}
+        for kind, cues in CUES.items():
+            e[kind] = []
+            for c in cues:
+                ks = [f'{b}__{c}_{n}' for n in (1, 2, 3) if os.path.exists(os.path.join(OUT, f'{b}__{c}_{n}.ogg'))]
+                ks = [k for k in ks if k not in silent]
+                if ks:
+                    e[kind].append({'parts': [{'v': k, 'who': who(k, i), 't': text(k, family(ms[who(k, i)]))}
+                                              for i, k in enumerate(ks)]})
+        if any(e.values()):
+            data[pid] = e
     json.dump({'text_src': 'asr', 'models': data}, open(DATA, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-    n = sum(len(v) for e in data.values() for v in e.values())
-    blank = sum(1 for e in data.values() for v in e.values() for x in v if not x['t'])
+    flat = [p for e in data.values() for v in e.values() for x in v for p in x.get('parts', [x])]
+    n = len(flat)
+    blank = sum(1 for x in flat if not x['t'])
     print(f'-- home_voices.json: {len(data)} models, {n} clips, {blank} without text, {len(silent)} silent clips left out',
           flush=True)
     if rules and not a.limit:

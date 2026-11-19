@@ -96,7 +96,7 @@ async function main() {
   const json = u => fetch(u).then(r => r.json());
   const indexReady = json('/data/index.json');
   const stage = new Stage(app);
-  if (!dev) stage.model(getCharacter(settings.homeChara)?.id);
+  if (!dev) { const c = getCharacter(settings.homeChara); for (const id of c?.pair || [c?.id]) stage.model(id); }
   const ui = new PIXI.Container();
   app.stage.addChild(stage.root, ui);
   const player = new Player(app, stage, ui);

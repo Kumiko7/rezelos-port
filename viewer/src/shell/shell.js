@@ -94,6 +94,9 @@ function greetKinds(now = new Date()) {
 
 // the home-character screen: the preview window (the top half of the frame) and the model's scale in it
 const PREVIEW_TOP = 160, PREVIEW_H = 800, PREVIEW_K = 0.8;
+// a pair card's models (home_ui fix_root: live2d_root2_left / _right at -200 / 200 from live2d_root)
+const PAIR_DX = 200;
+const pairDx = slot => (slot < 0 ? 0 : slot ? PAIR_DX : -PAIR_DX);
 const pad2 = n => String(n).padStart(2, '0');
 const stamp = ms => { const d = new Date(ms); return `${d.getFullYear()}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
 const clean = s => String(s || '').replace(/\[♪\]/g, '').trim();
@@ -289,38 +292,78 @@ export class Shell {
   thumbUrl(name) { return this.thumbs?.has(name) ? `/bg_thumb/${name}.jpg` : `/bg/${name}.png`; }
 
   // ---- the home character: actual Live2D models from the story viewer ----
-  placeHomeModel(m, id) {
+  // slot: -1 a single look at live2d_root; 0 / 1 a pair card's left / right model (live2d_root2_left / _right, PAIR_DX
+  // either side of live2d_root, same height and scale)
+  placeHomeModel(m, id, slot = -1) {
     const c = this.stage.placementClient[id] || this.stage.placement[family(id)] || this.stage.card;
     const origH = m.internalModel?.originalHeight || 2048;
     const baseScale = c.height / origH;
     m.scale.set(baseScale);
     m.anchor.set(0.5, 0);
-    m.position.set(FW / 2 + (c.centerX - 540), c.top / K + 30);
+    m.position.set(FW / 2 + (c.centerX - 540) + pairDx(slot), c.top / K + 30);
   }
 
-  placeStoryModel(m, id) {
+  placeStoryModel(m, id, slot = -1) {
     const c = this.stage.placementClient[id] || this.stage.placement[family(id)] || this.stage.card;
     const origH = m.internalModel?.originalHeight || 2048;
     const baseScale = c.height / origH;
     m.scale.set(baseScale * 0.8);
     m.anchor.set(0.5, 0);
-    m.position.set(FW / 2 - 220 + (c.centerX - 540) * 0.8, c.top / K + 60);
+    // (a pair a little closer than at home: the left one would be cut by the frame's edge)
+    m.position.set(FW / 2 - 220 + (c.centerX - 540) * 0.8 + pairDx(slot) * 0.65, c.top / K + 60);
   }
 
-  placePreviewModel(m, id) {
+  placePreviewModel(m, id, slot = -1) {
     const c = this.stage.placementClient[id] || this.stage.placement[family(id)] || this.stage.card;
     const origH = m.internalModel?.originalHeight || 2048;
     const baseScale = c.height / origH;
     m.scale.set(baseScale * PREVIEW_K);
     m.anchor.set(0.5, 0);
-    m.position.set(FW / 2 + (c.centerX - 540) * PREVIEW_K, 190);
+    m.position.set(FW / 2 + ((c.centerX - 540) + pairDx(slot)) * PREVIEW_K, 190);
+  }
+
+  // the home character's models: a look's own, or a pair card's two (left, right); [{ id, m, slot }]
+  async homeModels(chara) {
+    const ids = chara.pair || [chara.id];
+    const ms = await Promise.all(ids.map(id => this.stage.model(id)));
+    return ids.map((id, i) => ({ id, m: ms[i], slot: chara.pair ? i : -1 })).filter(x => x.m);
+  }
+
+  // a gesture for one of the home models (the look's tap motions, not the one just played)
+  homeGesture(x, chara, state) {
+    if (!x?.m?.animator) return;
+    const motions = chara.tapMotions?.length ? chara.tapMotions : ['act_egao', 'act_hohoemu', 'act_bikkuri'];
+    let mo;
+    do mo = motions[Math.floor(Math.random() * motions.length)]; while (motions.length > 1 && mo === state.lastMotion);
+    state.lastMotion = mo;
+    x.m.animator.play('AC_' + x.id + '_' + mo);
+  }
+
+  // A home line: a single clip, or a pair card's parts said in turn (Home2.Serif.PairVoiceControl: each part by its
+  // speaker, with its motion, the balloon's tail on that side, 0.5 s between parts). Resolves when it ends or is cut.
+  async homeLine(models, chara, x, balloon, state, motion = true) {
+    if (!x.parts) {
+      if (motion) this.homeGesture(models[0], chara, state);
+      balloon?.side?.(-1);
+      return this.homeVoice(models[0]?.m, x, balloon);
+    }
+    const seq = this.homeSeq = (this.homeSeq || 0) + 1;
+    for (const [i, p] of x.parts.entries()) {
+      if (this.homeSeq !== seq) return;
+      const sp = models[p.who] || models[0];
+      if (motion) this.homeGesture(sp, chara, state);
+      balloon?.side?.(p.who);
+      await this.homeVoice(sp?.m, p, balloon, true);
+      if (this.homeSeq !== seq) return;
+      if (i < x.parts.length - 1) await new Promise(r => setTimeout(r, 500));
+    }
   }
 
   // Models are shared (Stage.model caches one per id), so the next screen may already have taken this screen's model: it is
   // detached only while it is still inside this screen. (Detaching it unconditionally took the home character off the
   // freshly built home screen when coming back from the home-character screen, which shows the same model.)
   detachModel(screen) {
-    for (const key of ['charaModel', 'prevModel']) {
+    for (const key of ['charaModel', 'charaModel2', 'prevModel', 'prevModel2']) {
       const m = screen?.[key];
       if (!m) continue;
       screen[key] = null;
@@ -358,21 +401,26 @@ export class Shell {
     view.addChild(f);
     const screen = { view };
 
-    // live2d_root: the home character using actual game Live2D model
+    // live2d_root: the home character using actual game Live2D model (a pair card: both, live2d_root2_left / _right)
     const chara = getCharacter(settings.homeChara);
-    const m = await this.stage.model(chara.id);
-    if (m) {
-      this.placeHomeModel(m, chara.id);
-      f.addChild(m);
-      screen.charaModel = m;
-      m.animator?.idle();
+    const models = await this.homeModels(chara);
+    for (const x of models) {
+      this.placeHomeModel(x.m, x.id, x.slot);
+      f.addChild(x.m);
+      x.m.animator?.idle();
     }
+    const m = models[0]?.m || null;
+    screen.charaModel = m;
+    screen.charaModel2 = models[1]?.m || null;
 
-    // the balloon above its left shoulder
+    // the balloon above its left shoulder (root_balloon: it does not move, Serif.View.Show only fills it); with a pair its
+    // tail turns to the one speaking (the client's large balloon: parts_l / parts_r by is_right)
     const balloon = new PIXI.Container();
     balloon.position.set(FW / 2 - 250, 250);
-    balloon.addChild(imgAt('base_balloon_01', 0, 0, 540, 223));
+    const bimg = imgAt('base_balloon_01', 0, 0, 540, 223);
+    balloon.addChild(bimg);
     balloon.text = labelAt(balloon, '', -4, -24, { size: 36, color: '#51505a', w: 440, h: 99, wrap: true });
+    balloon.side = who => { bimg.scale.x = Math.abs(bimg.scale.x) * (who === 1 ? -1 : 1); };
     balloon.visible = false;
     f.addChild(balloon);
 
@@ -386,21 +434,15 @@ export class Shell {
     // Stella.Scenes.Home2.Voice: a touch plays one of the card's home_nrm cues, not the one just played, with a gesture
     const voices = this.homeVoices?.models?.[chara.id];
     const react = (kind, motion = true) => {
-      if (m?.animator && motion) {
-        const motions = chara.tapMotions?.length ? chara.tapMotions : ['act_egao', 'act_hohoemu', 'act_bikkuri'];
-        let mo;
-        do mo = motions[Math.floor(Math.random() * motions.length)]; while (motions.length > 1 && mo === screen.lastMotion);
-        screen.lastMotion = mo;
-        m.animator.play('AC_' + chara.id + '_' + mo);
-      }
       const list = voices?.[kind];
       if (list?.length) {
         let x;
         do x = list[Math.floor(Math.random() * list.length)]; while (list.length > 1 && x === screen.lastVoice);
         screen.lastVoice = x;
-        this.homeVoice(m, x, balloon);
+        this.homeLine(models, chara, x, balloon, screen, motion);
         return;
       }
+      if (motion) this.homeGesture(models[0], chara, screen);
       if (voices) return;                       // a card with no such cue: silent, as in the client
       // no voice bank for this look (2 of 126): the look's quote, mouthed
       const line = chara.quote;
@@ -424,22 +466,22 @@ export class Shell {
     };
     PIXI.Ticker.shared.add(idleTick);
 
-    // its eyes follow the pointer
+    // its eyes follow the pointer (each of a pair from where it stands)
     const look = e => {
-      if (this.screen === 'home' && !this.dialogs.length && m && !m.destroyed) {
-        const p = f.toLocal(e.data.global);
-        const dx = Math.max(-1, Math.min(1, (p.x - FW / 2) / 320));
+      if (this.screen !== 'home' || this.dialogs.length) return;
+      const p = f.toLocal(e.data.global);
+      for (const x of models) {
+        if (x.m.destroyed || !x.m.animator) continue;
+        const dx = Math.max(-1, Math.min(1, (p.x - FW / 2 - pairDx(x.slot)) / 320));
         const dy = Math.max(-1, Math.min(1, (p.y - 540) / 320));
-        if (m.animator) {
-          m.animator.override = {
-            add: {
-              ParamEyeBallX: dx,
-              ParamEyeBallY: -dy,
-              ParamAngleX: dx * 14,
-              ParamAngleY: -dy * 10,
-            },
-          };
-        }
+        x.m.animator.override = {
+          add: {
+            ParamEyeBallX: dx,
+            ParamEyeBallY: -dy,
+            ParamAngleX: dx * 14,
+            ParamAngleY: -dy * 10,
+          },
+        };
       }
     };
     this.app.stage.on('pointermove', look);
@@ -451,7 +493,7 @@ export class Shell {
       PIXI.Ticker.shared.remove(idleTick);
       clearTimeout(balloon.timer);
       this.stopHomeVoice();
-      if (m?.animator) m.animator.override = null;
+      for (const x of models) if (x.m.animator) x.m.animator.override = null;
     };
 
     // root_menu_btn (menu_btn: btn_common_sub_02 200, shadow 0.39 10 below, icon 90 31.9 up, title Matisse 40 #eff4f6
@@ -512,8 +554,11 @@ export class Shell {
   // A home voice clip (extract_home_voices.py: voice/home/<bank>__<cue>.ogg) with the card mouthing it by its level, as the
   // story's voices are (Stage.playVoice); its line in the balloon when the data has one (a transcript; the client's text
   // came with the server's home data, which was not kept)
-  homeVoice(m, x, balloon) {
-    this.stopHomeVoice();
+  // (inLine: a part of a pair line, which must not end the line it belongs to.) Resolves when the clip ends or is cut.
+  homeVoice(m, x, balloon, inLine = false) {
+    if (inLine) this.stopHomeAudio(); else this.stopHomeVoice();
+    let finished;
+    const ended = new Promise(r => { finished = r; });
     const a = this.stage.takeAudio(`/voice/home/${x.v}.ogg`);
     this.homeAudio = a;
     let level = null;
@@ -532,16 +577,29 @@ export class Shell {
         return Math.sqrt(r / buf.length);
       };
     } catch { /* no Web Audio: no lip sync */ }
-    const done = () => { if (this.homeAudio === a) { this.homeAudio = null; if (m?.animator?.voiceLevel === level) m.animator.stopTalk(); } };
+    const done = () => {
+      if (this.homeAudio === a) this.homeAudio = null;
+      // (a clip cut short too: with a pair the other model is not given a new voice that would replace this one)
+      if (level && m?.animator?.voiceLevel === level) m.animator.stopTalk();
+      finished();
+    };
     a.onended = done;
     a.onerror = done;
     a.play().then(() => { if (level && m?.animator) m.animator.startTalk(null, level); }).catch(done);
-    if (!balloon) return;
-    if (x.t) this.say(balloon, x.t);
-    else if (balloon.visible) { clearTimeout(balloon.timer); balloon.visible = false; }
+    if (balloon) {
+      if (x.t) this.say(balloon, x.t);
+      else if (balloon.visible) { clearTimeout(balloon.timer); balloon.visible = false; }
+    }
+    return ended;
   }
 
+  // ends the clip playing and any pair line in progress
   stopHomeVoice() {
+    this.homeSeq = (this.homeSeq || 0) + 1;
+    this.stopHomeAudio();
+  }
+
+  stopHomeAudio() {
     const a = this.homeAudio;
     this.homeAudio = null;
     if (a) { a.pause(); a.onended?.(); }
@@ -615,13 +673,14 @@ export class Shell {
     const screen = { view };
     // the home character on the left (live2D_chara: -162, 337 from the centre)
     const chara = getCharacter(settings.homeChara);
-    const m = await this.stage.model(chara.id);
-    if (m) {
-      this.placeStoryModel(m, chara.id);
-      f.addChild(m);
-      screen.charaModel = m;
-      m.animator?.idle();
+    const models = await this.homeModels(chara);
+    for (const x of models) {
+      this.placeStoryModel(x.m, x.id, x.slot);
+      f.addChild(x.m);
+      x.m.animator?.idle();
     }
+    screen.charaModel = models[0]?.m || null;
+    screen.charaModel2 = models[1]?.m || null;
     // chapter caption (img_chapter_title_base, 279 high, 124 below the centre, across the screen)
     const cap = new PIXI.Container();
     cap.position.set(0, FH / 2 + 124);
@@ -703,7 +762,7 @@ export class Shell {
     this.backButtons(f, () => this.show('home'));
     screen.leave = () => {
       PIXI.Ticker.shared.remove(tick);
-      if (m?.animator) m.animator.override = null;
+      for (const x of models) if (x.m.animator) x.m.animator.override = null;
     };
     screen.enter = () => clip('adv_select_ui_entry', { SafeArea: f });
     screen.keys = e => {
@@ -1221,39 +1280,39 @@ export class Shell {
     const ROW = 234;
     let current = settings.homeChara;
     let previewId = current;
-    let previewModel = null;
+    let previewModels = [];
     const screen = { view };
 
-    // A tap on a row (or 設定する) shows that look and it says one of its touch lines as it comes on (Home2.Voice Touch)
+    // A tap on a row (or 設定する) shows that look and it says one of its touch lines as it comes on (Home2.Voice Touch;
+    // a pair card's line in turn, each part by its speaker)
     const setPreview = async (id, react = false, voice = false) => {
       previewId = id;
       if (voice) this.stopHomeVoice();
-      const m = await this.stage.model(id);
+      const chara = getCharacter(id);
+      const models = await this.homeModels(chara);
       // (a model still loading when the screen is left must not be put back in it: it may be the next screen's)
       if (view.destroyed || screen.left || previewId !== id) return;
-      if (previewModel && previewModel !== m) {
-        if (previewModel.animator) previewModel.animator.override = null;
-        prevHolder.removeChild(previewModel);
+      const keep = new Set(models.map(x => x.m));
+      for (const old of previewModels) {
+        if (keep.has(old.m)) continue;
+        if (old.m.animator) old.m.animator.override = null;
+        if (old.m.parent === prevHolder) prevHolder.removeChild(old.m);
       }
-      previewModel = m;
-      screen.prevModel = m;
-      if (m) {
-        this.placePreviewModel(m, id);
-        if (m.parent !== prevHolder) prevHolder.addChild(m);
-        if (react) {
-          const chara = getCharacter(id);
-          const motion = chara.tapMotions?.[0] || 'act_egao';
-          m.animator?.play('AC_' + id + '_' + motion);
-        } else {
-          m.animator?.idle();
-        }
-        const list = voice && this.homeVoices?.models?.[id]?.touch;
-        if (list?.length) {
-          let x;
-          do x = list[Math.floor(Math.random() * list.length)]; while (list.length > 1 && x === screen.lastVoice);
-          screen.lastVoice = x;
-          this.homeVoice(m, x, null);
-        }
+      previewModels = models;
+      screen.prevModel = models[0]?.m || null;
+      screen.prevModel2 = models[1]?.m || null;
+      for (const x of models) {
+        this.placePreviewModel(x.m, x.id, x.slot);
+        if (x.m.parent !== prevHolder) prevHolder.addChild(x.m);
+        if (react) x.m.animator?.play('AC_' + x.id + '_' + (chara.tapMotions?.[0] || 'act_egao'));
+        else x.m.animator?.idle();
+      }
+      const list = voice && this.homeVoices?.models?.[id]?.touch;
+      if (list?.length && models.length) {
+        let x;
+        do x = list[Math.floor(Math.random() * list.length)]; while (list.length > 1 && x === screen.lastVoice);
+        screen.lastVoice = x;
+        this.homeLine(models, chara, x, null, screen, false);
       }
     };
 
@@ -1261,20 +1320,20 @@ export class Shell {
     await setPreview(current, false);
 
     const look = e => {
-      if (this.screen === 'chara' && !this.dialogs.length && previewModel && !previewModel.destroyed) {
-        const p = f.toLocal(e.data.global);
-        const dx = Math.max(-1, Math.min(1, (p.x - FW / 2) / 320));
+      if (this.screen !== 'chara' || this.dialogs.length) return;
+      const p = f.toLocal(e.data.global);
+      for (const x of previewModels) {
+        if (x.m.destroyed || !x.m.animator) continue;
+        const dx = Math.max(-1, Math.min(1, (p.x - FW / 2 - pairDx(x.slot) * PREVIEW_K) / 320));
         const dy = Math.max(-1, Math.min(1, (p.y - 480) / 320));
-        if (previewModel.animator) {
-          previewModel.animator.override = {
-            add: {
-              ParamEyeBallX: dx,
-              ParamEyeBallY: -dy,
-              ParamAngleX: dx * 14,
-              ParamAngleY: -dy * 10,
-            },
-          };
-        }
+        x.m.animator.override = {
+          add: {
+            ParamEyeBallX: dx,
+            ParamEyeBallY: -dy,
+            ParamAngleX: dx * 14,
+            ParamAngleY: -dy * 10,
+          },
+        };
       }
     };
     this.app.stage.on('pointermove', look);
@@ -1301,7 +1360,7 @@ export class Shell {
       this.stopHomeVoice();
       this.app.stage.off('pointermove', look);
       scroll.destroy();
-      if (previewModel?.animator) previewModel.animator.override = null;
+      for (const x of previewModels) if (x.m.animator) x.m.animator.override = null;
     };
     screen.enter = () => clip('menu_home_chara_ui_entry', { safe_area: f });
     return screen;
@@ -1316,7 +1375,7 @@ export class Shell {
     const ic = new PIXI.Container();
     ic.position.set(520 - 389, 114);
     ic.addChild(imgAt('img_adv_quest_base_01', 0, 0, 170, 175));
-    const face = faces[c.id];
+    const face = faces[c.id] || (c.card ? `${c.card}a` : null);   // a pair card: its own picture
     if (face) {
       // the look's card face (model_faces.json) in the diamond
       ic.addChild(faceDiamond(`/gallery/thumb/${face}.jpg`, 66));
