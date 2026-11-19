@@ -459,8 +459,19 @@ Follow-ups the same day:
   - **With the music.** Over the home music (bgm_sim_home at 0.4, its own peak 1.10) the loudest clip
     (emilia005__home_nrm03, peak 0.91) goes over full scale at about a third of offsets, but only for a few samples
     (worst 1.14). That would be an occasional click, not a constant loss.
-  - **Status.** The cause was not found in the viewer. Suggested to the user: play the clip's URL alone in the same
-    browser, and the game with the music off.
+  - **The user's test.** The clip's URL opened alone sounded fine, but the game still sounded worse, with the music
+    off too.
+  - **The difference.** The game routed the voice through Web Audio (MediaElementSource → analyser →
+    `ctx.destination`) to read its level for lip sync, so what was heard was Web Audio's output (a low-latency stream
+    that the page's own load can disturb). The file opened alone plays as a plain element.
+  - **The fix.** `Stage.voiceMeter(a)`: the element plays as any `<audio>` does, and the level is read off a copy of
+    its sound (`captureStream()` → MediaStreamSource → analyser, connected to nothing). The context is created with
+    `latencyHint: 'playback'`. Firefox has no `captureStream` (its `mozCaptureStream` takes the sound from the
+    element's output), so there the voice is routed as before. Used by `Stage.playVoice` (story) and
+    `Shell.homeVoice` (home).
+  - **Checked.** On a home tap the mouth level followed the voice (peak 0.35, back to 0 at the end), and a story clip
+    metered too (0.17). No console errors.
+  - **Not checked.** The sound by ear (the user's), and `run.mjs compare` (lip sync in renders).
 - **Chapter select lag**:
   - **The cause.** The first open drew 13 chapter thumbnails (512×512) and the focused chapter's background
     (2048×2048) in one frame, a 56 ms stall. The build itself takes 2-3 ms.

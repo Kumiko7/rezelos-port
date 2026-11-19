@@ -697,26 +697,51 @@ export class Stage {
     this.tween(fade * 1000, t => { a.volume = v0 * (1 - t); }).then(() => a.pause());
   }
 
+  // A voice's level for lip sync (RMS over the last 512 samples; 0 once paused). The element plays as any <audio> does,
+  // and the level is read off a copy of its sound (captureStream). It used to be routed through Web Audio
+  // (createMediaElementSource -> analyser -> output) to be measured, and in play it sounded worse than the same file
+  // opened on its own, with the music off too (2026-11-19): what it then played through was Web Audio's own output.
+  // Firefox's mozCaptureStream takes the element's sound away from its output, so there it is routed as before.
+  voiceMeter(a) {
+    let an = null, buf = null, src = null;
+    try {
+      const ctx = this.audioCtx ||= new AudioContext({ latencyHint: 'playback' });
+      an = ctx.createAnalyser();
+      an.fftSize = 512;
+      buf = new Float32Array(an.fftSize);
+      if (typeof a.captureStream === 'function') {
+        // the stream has its audio track once the element plays
+        const hook = () => {
+          if (src) return;
+          const s = a.captureStream();
+          if (!s.getAudioTracks().length) return;
+          src = ctx.createMediaStreamSource(s);
+          src.connect(an);
+        };
+        a.addEventListener('playing', () => { try { hook(); } catch { /* no level */ } });
+      } else {
+        src = ctx.createMediaElementSource(a);
+        src.connect(an); an.connect(ctx.destination);
+      }
+    } catch { return null; }
+    return () => {
+      if (a.paused || !src) return 0;
+      an.getFloatTimeDomainData(buf);
+      let rms = 0;
+      for (const v of buf) rms += v * v;
+      return Math.sqrt(rms / buf.length);
+    };
+  }
+
   // returns a promise that resolves when the voice ends (or immediately if missing)
   playVoice(clip) {
     this.voice?.pause();
     if (!clip) return Promise.resolve(0);
     const a = this.takeAudio(`/voice/${clip}.ogg`);
     this.voice = a;
-    const ctx = this.audioCtx ||= new AudioContext();
-    const src = ctx.createMediaElementSource(a);
-    const an = ctx.createAnalyser();
-    an.fftSize = 512;
-    src.connect(an); an.connect(ctx.destination);
-    const buf = new Float32Array(an.fftSize);
     // voice RMS feeds the game's LipSync filter (live2d_motion.js) via the talk layer
-    const level = () => {
-      if (this.voice !== a || a.paused) return 0;
-      an.getFloatTimeDomainData(buf);
-      let rms = 0;
-      for (const v of buf) rms += v * v;
-      return Math.sqrt(rms / buf.length);
-    };
+    const meter = this.voiceMeter(a);
+    const level = () => (this.voice !== a || !meter ? 0 : meter());
     const anim = this.animator;
     return new Promise(resolve => {
       const done = d => { if (anim?.voiceLevel === level) anim.stopTalk(); resolve(d); };

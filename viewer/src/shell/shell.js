@@ -727,22 +727,9 @@ export class Shell {
     const ended = new Promise(r => { finished = r; });
     const a = this.stage.takeAudio(`/voice/home/${x.v}.ogg`);
     this.homeAudio = a;
-    let level = null;
-    try {
-      const ctx = this.stage.audioCtx ||= new AudioContext();
-      const src = ctx.createMediaElementSource(a);
-      const an = ctx.createAnalyser();
-      an.fftSize = 512;
-      src.connect(an); an.connect(ctx.destination);
-      const buf = new Float32Array(an.fftSize);
-      level = () => {
-        if (this.homeAudio !== a || a.paused) return 0;
-        an.getFloatTimeDomainData(buf);
-        let r = 0;
-        for (const v of buf) r += v * v;
-        return Math.sqrt(r / buf.length);
-      };
-    } catch { /* no Web Audio: no lip sync */ }
+    // the element plays as it is; the level is read off a copy of its sound (Stage.voiceMeter)
+    const meter = this.stage.voiceMeter(a);
+    const level = meter && (() => (this.homeAudio !== a ? 0 : meter()));
     const done = () => {
       if (this.homeAudio === a) this.homeAudio = null;
       // (a clip cut short too: with a pair the other model is not given a new voice that would replace this one)
