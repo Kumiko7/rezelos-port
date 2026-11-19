@@ -137,3 +137,15 @@ body.play #stage canvas { cursor: default; touch-action: none; user-select: none
 #picview .pv-bar { position: absolute; bottom: 18px; left: 0; right: 0; display: flex; gap: 14px; justify-content: center; }
 #picview .pv-bar button { min-width: 132px; height: 42px; border-radius: 21px; font-size: 16px; letter-spacing: .1em; }
 #picview .pv-close { background: linear-gradient(#f4f2f8, #d9d5e3) !important; color: #4a4953 !important; }
+#picview .pv-voices { position: absolute; top: 70px; bottom: 76px; right: 18px; width: 236px; display: none; flex-direction: column;
+  gap: 6px; padding: 10px; overflow-y: auto; pointer-events: auto; cursor: default; border-radius: 14px; background: #120e1ad0;
+  box-shadow: 0 4px 18px #0009; scrollbar-width: thin; scrollbar-color: #8f74d9 transparent; }
+#picview.voices .pv-voices { display: flex; }
+#picview.voices .pv-next { right: 276px; }
+#picview .pv-vh { color: #cfc6e8; font-size: 13px; letter-spacing: .12em; padding: 6px 4px 2px; border-bottom: 1px solid #ffffff22; }
+#picview .pv-voices button { flex: none; display: flex; justify-content: space-between; align-items: center; height: 34px;
+  padding: 0 14px; border-radius: 17px; font-size: 14px; text-align: left; background: #2a2338; box-shadow: none; }
+#picview .pv-voices button span { color: #b9a8ea; font-size: 12px; }
+#picview .pv-voices button.on { background: linear-gradient(#8f74d9, #5b46a6); }
+#picview .pv-voices button.on::after { content: '\266a'; margin-left: 8px; }
+#picview .pv-voices button.on span { display: none; }

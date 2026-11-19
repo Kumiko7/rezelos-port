@@ -64,6 +64,8 @@ analysis/scripts/build_chapter.sh 2
 .venv/Scripts/python.exe -I -X utf8 viewer/tools/extract_thumbs.py
 # the home character's voices (all home cues; Whisper for the balloon text, GPU; hand fixes in viewer/tools/home_voice_fixes.json)
 .venv/Scripts/python.exe -I -X utf8 viewer/tools/extract_home_voices.py
+# a gallery card's voices for the picture viewer (BattleCardVoice list + battle voices; after extract_gallery.py)
+.venv/Scripts/python.exe -I -X utf8 viewer/tools/extract_card_voices.py
 # the pair cards' speakers per line part (after extract_home_voices.py; then run it again with --no-asr)
 .venv/Scripts/python.exe -I -X utf8 viewer/tools/pair_speakers.py
 # interactive viewer (port 5180): use the preview tool, not a shell

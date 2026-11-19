@@ -396,6 +396,29 @@ Follow-ups the same day:
   - **Duplicates in the story voices**: 300 clip names appear in more than one section. Each set is byte-identical, and
     the now-parallel encode takes one per name. A sample of 200 OGGs decodes without errors.
   - **Not judged by ear.** If the noise is still there, it is in the original recordings.
+- **Gallery voices**: a card's picture has a ボイス button (and V) that opens the card's voices beside the picture.
+  - **The client's list.** The card screen listed each card's voices from the master data,
+    `BattleCardVoice.voice_list` (cached in type=Card). There are 17 per card in a fixed order, each with its cue, its
+    name and the 親愛度 level that unlocked it: LVアップ, 進化 (train_rarityup), ボード開放, ホーム1-3, 待機,
+    バトル開始, 戦闘不能, 勝利, 敗北, スペシャル技1-2, 一定LV到達, スキルレベル強化, 限界突破 (train_mergecards),
+    最大LVアップ. The client's sound enum (`Stella.Sound.VO_SIM_*`, 37 cues) confirms the bank layout.
+  - **Battle voices.** These use the text table's labels (`card_grow_battle_voice_label_<cue>`): バトル開始, 攻撃1-2,
+    支援1-5, 被ダメージ, スペシャル技1-4, 勝利, 敗北 and so on.
+  - **Where the cues are.** A card's two banks (`BattleCard.sound_name`): vo_sim_* (home, train, gacha) and vo_btl_*
+    (battle, several cues in two takes).
+  - **Additions.** 獲得時予告 / 獲得時 (gacha_introduce / gacha_greeting) are in every bank, but the client lists them
+    for only one card (18402001). They are added to every card that has them; 15 cards' banks do not.
+  - **Pair cards.** スバル&ベアトリス and エミリア＆レム have their home lines in two parts, one per speaker. Those are
+    played in turn, 0.5 s apart.
+  - **Unlocks.** Everything is unlocked.
+  - **No line text.** The clips were not transcribed.
+  - **Extraction.** `viewer/tools/extract_card_voices.py` covers all 192 gallery cards and 376 banks: 7,618 clips at
+    Opus 128k, 305 MB, in `voice/card/`, plus `data/card_voices.json`. Every cue on the client's lists was found.
+  - **Checked in the preview.** On 【夕闇の幻想】エミリア the panel listed the 19 list entries and the 18 battle cues
+    (37 buttons). 進化 played train_rarityup, its button lit while playing and cleared at the end. On
+    スバル&ベアトリス, ホーム1 played _1, then _2 after it ended. 攻撃1 alternated its two takes. Closing the picture
+    stopped the voice. No console errors.
+  - **Not checked.** Every clip by ear.
 - **Chapter select lag**:
   - **The cause.** The first open drew 13 chapter thumbnails (512×512) and the focused chapter's background
     (2048×2048) in one frame, a 56 ms stall. The build itself takes 2-3 ms.

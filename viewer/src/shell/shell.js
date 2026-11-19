@@ -1607,6 +1607,7 @@ export class Shell {
   // screen: the groups in a list on the left, the cards as a grid of thumbnails, a tap opens the picture.
   async buildGallery() {
     this.galleryData ??= await fetch('/data/gallery.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
+    this.cardVoices ??= await fetch('/data/card_voices.json').then(r => (r.ok ? r.json() : null)).catch(() => null) || {};
     const data = this.galleryData || { characters: [], memory: [] };
     const view = new PIXI.Container();
     view.addChild(cover('/ui/bg_common_01.png'));
@@ -1709,7 +1710,7 @@ export class Shell {
 
   // One picture over the whole window (not just the game frame): a click hides or shows the UI around it, a right click,
   // Esc or 閉じる closes; ◀ ▶ (and ← →, the wheel) step through the group; 覚醒 / 通常 (and ↑ ↓) switch a card's two
-  // pictures (cardlarge a / b). Drawn in the page (picview in style.css), registered as a dialog so keys and the story's
+  // pictures (cardlarge a / b); ボイス (and V) shows the card's voices beside it. Drawn in the page (picview in style.css), registered as a dialog so keys and the story's
   // input stay with the shell.
   openPicture(items, index) {
     const d = { view: new PIXI.Container() };
@@ -1717,13 +1718,72 @@ export class Shell {
     el.id = 'picview';
     el.innerHTML = '<img alt=""><div class="pv-ui"><div class="pv-title"></div><button class="pv-prev" title="←">◀</button>'
       + '<button class="pv-next" title="→">▶</button><div class="pv-bar"><button class="pv-awake"></button>'
-      + `<button class="pv-close">${t('gallery_bg_select_close')}</button></div><div class="pv-count"></div></div>`;
+      + `<button class="pv-voice" title="V">${t('menu_option_sound_voice')}</button>`
+      + `<button class="pv-close">${t('gallery_bg_select_close')}</button></div><div class="pv-count"></div>`
+      + '<div class="pv-voices"></div></div>';
     document.body.appendChild(el);
     const $ = q => el.querySelector(q);
     const imgEl = $('img');
     let k = index, variant = 0;
+    // The card's voices (extract_card_voices.py: data/card_voices.json): the client's card-screen list (BattleCardVoice:
+    // LVアップ, 進化, ボード開放, ホーム, 待機, スペシャル技, 限界突破, ...) and the battle voices under the client's labels.
+    // A tap plays one (a pair card's home line: its parts in turn, 0.5 s apart); a battle voice with two takes alternates
+    // them; a tap on the one playing stops it.
+    let audio = null, playing = null, seq = 0;
+    const stopVoice = () => {
+      seq++;
+      audio?.pause(); audio = null;
+      playing?.classList.remove('on'); playing = null;
+    };
+    const playVoice = async (btn, files) => {
+      const was = playing;
+      stopVoice();
+      if (was === btn) return;
+      const my = seq;
+      playing = btn; btn.classList.add('on');
+      for (let i = 0; i < files.length && my === seq; i++) {
+        if (i) await new Promise(r => setTimeout(r, 500));
+        if (my !== seq) return;
+        const a = audio = this.stage.takeAudio(`/voice/card/${files[i]}.ogg`);
+        await new Promise(r => { a.onended = r; a.onerror = r; a.play().catch(r); });
+      }
+      if (my === seq) { playing?.classList.remove('on'); playing = null; audio = null; }
+    };
+    const voicePanel = it => {
+      const box = $('.pv-voices');
+      box.textContent = '';
+      const cv = it.kind === 'card' && this.cardVoices?.[it.id];
+      $('.pv-voice').hidden = !cv;
+      el.classList.toggle('voices', !!cv && !!this.pvVoices);
+      if (!cv) return;
+      const add = (label, onTap, extra = '') => {
+        const b = document.createElement('button');
+        b.textContent = label;
+        if (extra) { const x = document.createElement('span'); x.textContent = extra; b.appendChild(x); }
+        b.onclick = e => { e.stopPropagation(); onTap(b); };
+        box.appendChild(b);
+      };
+      const head = text => { const h = document.createElement('div'); h.className = 'pv-vh'; h.textContent = text; box.appendChild(h); };
+      head(t('menu_option_sound_voice'));
+      for (const x of cv.list) add(x.n, b => playVoice(b, x.v));
+      head('バトル');
+      for (const x of cv.battle) {
+        let take = 0;
+        add(t(`card_grow_battle_voice_label_${x.c}`), b => { playVoice(b, [x.v[take % x.v.length]]); take++; },
+          x.v.length > 1 ? `×${x.v.length}` : '');
+      }
+    };
+    const toggleVoices = () => {
+      if ($('.pv-voice').hidden) return;
+      this.pvVoices = !this.pvVoices;
+      el.classList.toggle('voices', this.pvVoices);
+      click();
+    };
+    $('.pv-voices').onwheel = e => e.stopPropagation();          // the list scrolls; elsewhere the wheel steps the cards
+    $('.pv-voices').onclick = e => e.stopPropagation();
     const load = () => {
       const it = items[k];
+      voicePanel(it);
       const v = it.variants[Math.min(variant, it.variants.length - 1)];
       const stars = '★'.repeat(it.rarity || 0);
       $('.pv-title').textContent = `${it.kind === 'memory' ? t('gallery_tab_support') : it.name}　${stars}`;
@@ -1734,12 +1794,13 @@ export class Shell {
       imgEl.onload = () => imgEl.classList.add('in');
       imgEl.src = it.kind === 'memory' ? `/gallery/memory/${it.id}.jpg` : `/gallery/card/${it.id}${v}.jpg`;
     };
-    const step = dir => { k = (k + dir + items.length) % items.length; variant = 0; click(); load(); };
+    const step = dir => { k = (k + dir + items.length) % items.length; variant = 0; stopVoice(); click(); load(); };
     const flip = () => { if (items[k].variants.length > 1) { variant = 1 - variant; click(); load(); } };
     const stop = f => e => { e.stopPropagation(); f(); };
     $('.pv-prev').onclick = stop(() => step(-1));
     $('.pv-next').onclick = stop(() => step(1));
     $('.pv-awake').onclick = stop(flip);
+    $('.pv-voice').onclick = stop(toggleVoices);
     $('.pv-close').onclick = stop(() => this.closeDialog(d));
     $('.pv-prev').hidden = $('.pv-next').hidden = items.length < 2;
     el.onclick = () => el.classList.toggle('bare');            // only the picture
@@ -1750,6 +1811,7 @@ export class Shell {
       else if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') flip();
       else if (e.key === ' ' || e.key === 'Enter') el.classList.toggle('bare');
+      else if (e.key === 'v' || e.key === 'V') toggleVoices();
       else return false;
       return true;
     };
@@ -1761,7 +1823,7 @@ export class Shell {
     };
     fit();
     window.addEventListener('resize', fit);
-    d.onClose = () => { window.removeEventListener('resize', fit); el.classList.add('out'); setTimeout(() => el.remove(), 180); };
+    d.onClose = () => { stopVoice(); window.removeEventListener('resize', fit); el.classList.add('out'); setTimeout(() => el.remove(), 180); };
     this.layer.addChild(d.view);
     this.dialogs.push(d);
     requestAnimationFrame(() => el.classList.add('shown'));
