@@ -48,6 +48,9 @@ node viewer/tools/run.mjs detect "placement=keep&out=cards_x.json" --workers 4
 .venv/Scripts/python.exe -I -X utf8 analysis/scripts/frame_store.py build --workers 4
 .venv/Scripts/python.exe -I -X utf8 analysis/scripts/pipeline.py status
 
+# the long batch: downloads and reading as two hidden lanes in parallel; starts what is not running, skips what is
+# done, prints where each lane is (batch.bat status | stop). Reads straightbet only; builds chapters 2-8 staged
+batch.bat
 # a later chapter: fetch + OCR its recordings, then build it staged (docs/notes/x2-chapter2-build.md)
 analysis/scripts/fetch_sb.sh archive/playlist_sb_ch2.txt /e/Projects/rezelos/recordings_sb
 analysis/scripts/build_chapter.sh 2

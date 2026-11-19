@@ -78,6 +78,16 @@ episode number).
   3. the story channel's remaining chapters.
 
   The log is `archive/detect/download_all.log`.
+- **`batch.bat`** (`analysis/scripts/batch.sh`, 2026-11-19) runs all of it unattended as two lanes in parallel:
+  - downloads in the order above, at most 1920 high for the story channel;
+  - reading (normalise, OCR, segment) of every downloaded straightbet video, then a staged build
+    (`build_chapter.sh`) of each chapter 2-8 once all its recordings are read.
+
+  Run it any time: it starts a lane that is not running, skips finished items, redoes a step that was cut off, and
+  prints each lane's current item. `batch.bat status` only prints; `batch.bat stop` stops both. The process lane waits
+  while another GPU job runs (Whisper, OCR, detection). On YouTube's bot block the download lane waits 30 min, growing
+  to 2 h, and does not give up. State and logs are in `archive/detect/batch/`. The story channel is downloaded, not
+  read: add `st` to `READABLE` in `batch.sh` once its geometry is supported.
 - **Voices**: every story voice pack in the client, extracted (`cpk_extract.py`) to `archive/voice/hca/` and decoded
   (`vgmstream-cli`) to `archive/voice/wav/`: chapters 1-8 (`advs_chapterNN_sectionSSS`), plus 26 `advs_stage8xxxxx`
   packs (event or quest stages). No Whisper runs (GPU, per chapter when it is processed).

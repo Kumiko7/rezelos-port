@@ -8,11 +8,17 @@
 # Throttled (sleeps between requests and videos). After ~200 unthrottled downloads on 2026-11-19 YouTube answered
 # "Sign in to confirm you're not a bot" for a few hours: on that answer the script waits 30 min and retries, and stops
 # after 3 such blocks in a row. MAXH caps the height (story channel 1920: ~0.7 GB/h instead of ~1.1 GB/h at 2400).
+# MAX_BLOCKS=0 never stops (batch.sh): the wait grows by 30 min a block, up to 2 h.
+# STATUS=<file>: the current video is written there ("i/total id playlist", or the block it is waiting out); batch.sh
+# shows it.
 dir=$1; shift
 mkdir -p "$dir"
 failed=()
 n=0
 blocks=0
+i=0
+total=$(cat "$@" | cut -d'|' -f1 | grep -c .)
+say() { [ -z "$STATUS" ] || echo "$*" > "$STATUS"; }
 get() {
   yt-dlp -q --no-progress --no-warnings --js-runtimes node --sleep-requests 1 --sleep-interval 5 --max-sleep-interval 20 \
     -f "bv*[height<=${MAXH:-2400}]+ba/b" --merge-output-format mp4 -o "$dir/%(id)s.%(ext)s" -- "$1" </dev/null 2>&1 >/dev/null
@@ -20,17 +26,22 @@ get() {
 for pl in "$@"; do
   for id in $(cut -d'|' -f1 "$pl"); do
     [ -n "$id" ] || continue
+    i=$((i+1))
     [ -f "$dir/$id.mp4" ] && continue
+    say "$i/$total $id ($(basename "$pl"))"
     while true; do
       err=$(get "$id") && { n=$((n+1)); blocks=0; break; }
       rm -f "$dir/$id".*.part "$dir/$id".f*.*
       if echo "$err" | grep -q "not a bot"; then
         blocks=$((blocks+1))
-        if [ $blocks -ge 3 ]; then
-          echo "blocked 3 times in a row; stopping at $id ($(basename "$pl")). downloaded $n"
+        if [ "${MAX_BLOCKS:-3}" -gt 0 ] && [ $blocks -ge "${MAX_BLOCKS:-3}" ]; then
+          echo "blocked $blocks times in a row; stopping at $id ($(basename "$pl")). downloaded $n"
+          say "stopped $(date '+%m-%d %H:%M'): YouTube blocked $blocks times in a row at $i/$total $id; start again later"
           exit 2
         fi
-        sleep 1800
+        wait=$((blocks * 30 > 120 ? 120 : blocks * 30))
+        say "$i/$total $id ($(basename "$pl")): YouTube's bot block (${blocks} in a row), retrying at $(date -d "+$wait min" '+%H:%M')"
+        sleep $((wait * 60))
         continue
       fi
       failed+=("$id ($(basename "$pl")): $(echo "$err" | grep ERROR | head -1 | cut -c1-120)")

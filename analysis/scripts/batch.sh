@@ -1,0 +1,198 @@
+#!/usr/bin/env bash
+# The long batch in one command (2026-11-19): downloading and reading run as two lanes in parallel. Each lane is
+# started if it is not running, finished items are skipped, so this can be run again at any time to restart or check.
+#
+#   batch.bat            start the lanes that are not running, then print where each one is
+#   batch.bat status     print where each lane is, start nothing
+#   batch.bat stop       stop both lanes (an item cut off halfway is redone on the next start)
+#
+# Lanes run as hidden background processes (they outlive the window); logs and state are in archive/detect/batch/.
+#   download  straightbet8095 (archive/playlist_sb_ch*.txt) into recordings_sb, then the story channel
+#             (archive/playlist_st_ch*.txt, height <= 1920) into recordings_st. download_playlists.sh: throttled; on
+#             YouTube's bot block it waits and retries (30 min, growing to 2 h while the block lasts); it does not
+#             give up.
+#   process   every downloaded video of a source the pipeline can read (READABLE): normalise, OCR, segment, one at a
+#             time, waiting while another GPU job runs. A chapter (2-8) whose straightbet recordings are all read is
+#             then built, staged (build_chapter.sh: archive/scenario_build_chN, archive/rebuild_chN; nothing published).
+#             Once everything downloaded is read it waits for the download lane, and ends when that has ended.
+#
+# The story channel (st) is downloaded but not read yet: its phone captures need their own geometry
+# (docs/notes/x1-coverage.md). When normalise/OCR support it, add st to READABLE; read_one already takes the source.
+cd "$(dirname "$0")/../.." || exit 1
+B=archive/detect/batch
+mkdir -p "$B"
+READABLE="sb"
+SB_DIR=/e/Projects/rezelos/recordings_sb
+ST_DIR=/e/Projects/rezelos/recordings_st
+SB_ORDER="2 3 4 910 912 915 916 917"                                # then any other playlist_sb_ch*.txt
+ST_ORDER="5 6 7 8 911 913 914 918 919 920 912 1 2 3 4 910 915 916 917"  # chapters with no straightbet video first
+GPU_JOBS='asr_voices|extract_home_voices|ocr_video|run\.mjs detect|frame_store'
+
+lists_of() {          # a source's playlists in download / reading order
+  local order f n seen=" "
+  [ "$1" = sb ] && order=$SB_ORDER || order=$ST_ORDER
+  for n in $order; do
+    f=archive/playlist_$1_ch$n.txt; [ -f "$f" ] && { echo "$f"; seen="$seen$f "; }
+  done
+  for f in archive/playlist_$1_ch*.txt; do case "$seen" in *" $f "*) ;; *) echo "$f" ;; esac; done
+}
+ids_of() { cat $(lists_of "$1") | cut -d'|' -f1 | tr -d '\r' | awk 'NF && !seen[$0]++'; }
+dir_of() { [ "$1" = sb ] && echo "$SB_DIR" || echo "$ST_DIR"; }
+is_read() { [ -f "archive/ocr_units/$1_$2.json" ]; }
+now() { echo "$*" > "$B/$LANE.now"; }
+ps_count() { powershell -NoProfile -Command "$1" | tr -d '\r'; }
+lane_running() {
+  [ "$(ps_count "@(Get-CimInstance Win32_Process -Filter \"Name='bash.exe'\" | ? { \$_.CommandLine -match 'batch\.sh lane $1' }).Count")" != 0 ]
+}
+gpu_others() {
+  ps_count "@(Get-CimInstance Win32_Process | ? { \$_.Name -match '^(python|node)' -and \$_.CommandLine -match '$GPU_JOBS' } | % { \$n = (\$_.CommandLine -split ' ' | ? { \$_ -match '\.(py|mjs)\$' } | select -first 1) -replace '.*[/\\\\]',''; if (\$n) { \$n } else { \$_.Name } } | select -unique) -join ', '"
+}
+wait_gpu() {
+  local o
+  while o=$(gpu_others) && [ -n "$o" ]; do now "waiting for the GPU (another job runs: $o)"; sleep 120; done
+}
+
+# ---- download lane
+lane_download() {
+  echo "== started $(date)"
+  MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1440 analysis/scripts/download_playlists.sh "$SB_DIR" $(lists_of sb) || exit
+  MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1920 analysis/scripts/download_playlists.sh "$ST_DIR" $(lists_of st) || exit
+  now "finished $(date '+%m-%d %H:%M')"
+  echo "== finished $(date)"
+}
+
+# ---- process lane
+STEP=$B/process.step      # "src id step" while a step runs: if the lane is cut off, that step's output is partial
+undo_partial() {
+  [ -f "$STEP" ] || return 0
+  read -r src id step < "$STEP"
+  echo "redoing $step of ${src}_$id (cut off last time)"
+  case $step in
+    normalise) rm -f "archive/recordings/${src}_$id.mp4" ;;
+    ocr) rm -f "archive/ocr_raw/${src}_$id.jsonl" "archive/ocr_raw/${src}_$id.thumbs.npy" ;;
+    segment) rm -f "archive/ocr_units/${src}_$id.json" ;;
+  esac
+  rm -f "$STEP"
+}
+run_step() {              # run_step <src> <id> <step> <command...>
+  local src=$1 id=$2 step=$3; shift 3
+  echo "$src $id $step" > "$STEP"
+  "$@" </dev/null || { echo "FAILED $step ${src}_$id"; undo_partial >/dev/null; echo "${src}_$id $step" >> "$B/process.failed"; return 1; }
+  rm -f "$STEP"
+}
+read_one() {              # read_one <src> <id>: normalise, OCR, segment (the source decides the geometry)
+  local src=$1 id=$2 v="archive/recordings/$1_$2.mp4"
+  export PYTHONIOENCODING=utf-8
+  [ -f "$v" ] || run_step "$src" "$id" normalise python -I analysis/scripts/normalize_recording.py "${src}_" "$(dir_of "$src")/$id.mp4" || return 1
+  [ -f "archive/ocr_raw/${src}_$id.jsonl" ] || run_step "$src" "$id" ocr .venv/Scripts/python -I analysis/scripts/ocr_video.py "$v" archive/ocr_raw || return 1
+  run_step "$src" "$id" segment python -I analysis/scripts/segment_ocr.py "archive/ocr_raw/${src}_$id.jsonl" "archive/ocr_units/${src}_$id.json"
+}
+build_ready() {           # chapters 2-8 whose straightbet recordings are all read, not yet built with all of them
+  local f n ids cnt
+  for f in $(lists_of sb); do
+    n=${f##*_ch}; n=${n%.txt}
+    case $n in [2-8]) ;; *) continue ;; esac
+    ids=$(cut -d'|' -f1 "$f" | tr -d '\r' | awk NF)
+    cnt=$(echo "$ids" | wc -l)
+    for id in $ids; do is_read sb "$id" || continue 2; done
+    [ "$(cat "$B/built_ch$n" 2>/dev/null)" = "$cnt" ] && continue
+    grep -qx "build ch$n" "$B/process.failed" 2>/dev/null && continue
+    wait_gpu
+    now "building chapter $n, staged (build_chapter.sh; log archive/detect/build_chapter_ch$n.log)"
+    echo "build chapter $n $(date)"
+    if analysis/scripts/build_chapter.sh "$n" > "archive/detect/build_chapter_ch$n.log" 2>&1; then
+      echo "$cnt" > "$B/built_ch$n"
+    else
+      echo "FAILED build chapter $n"; echo "build ch$n" >> "$B/process.failed"
+    fi
+  done
+}
+lane_process() {
+  echo "== started $(date)"
+  : > "$B/process.failed"
+  undo_partial
+  while true; do
+    local src id i total left=0
+    for src in $READABLE; do
+      total=$(ids_of "$src" | wc -l); i=0
+      for id in $(ids_of "$src"); do
+        i=$((i+1))
+        is_read "$src" "$id" && continue
+        grep -q "^${src}_$id " "$B/process.failed" && continue
+        [ -f "$(dir_of "$src")/$id.mp4" ] || { left=$((left+1)); continue; }
+        wait_gpu
+        now "reading $src $i/$total $id"
+        echo "read ${src}_$id $(date '+%H:%M')"
+        read_one "$src" "$id"
+      done
+    done
+    build_ready
+    [ $left -eq 0 ] && break
+    if lane_running download; then
+      now "waiting for downloads ($left recordings to read once they are downloaded)"; sleep 300
+    else
+      now "stopped $(date '+%m-%d %H:%M'): $left recordings are not downloaded and the download lane is not running"
+      echo "== stopped $(date)"; return
+    fi
+  done
+  now "finished $(date '+%m-%d %H:%M')"
+  echo "== finished $(date)"
+}
+
+# ---- front end
+start_lane() {
+  local bash_exe; bash_exe="$(cygpath -w /)bin\\bash.exe"
+  [ -f "$(cygpath -u "$bash_exe")" ] || bash_exe=$(cygpath -w "$BASH")
+  powershell -NoProfile -Command "Start-Process -WindowStyle Hidden -FilePath '$bash_exe' -WorkingDirectory '$(cygpath -w "$PWD")' -ArgumentList 'analysis/scripts/batch.sh lane $1'"
+}
+stop_lanes() {
+  powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name='bash.exe'\" | ? { \$_.CommandLine -match 'batch\.sh lane' } | % { taskkill /T /F /PID \$_.ProcessId 2>\$null | Out-Null; \$_.ProcessId }" | tr -d '\r' | sed 's/^/stopped pid /'
+}
+status() {
+  local src lane total got read f n ids cnt r
+  echo "== batch $(date '+%Y-%m-%d %H:%M')   (logs: $B/)"
+  for lane in download process; do
+    if lane_running $lane; then s=running; else s="not running"; fi
+    printf '%-9s %-12s %s\n' "$lane" "[$s]" "$(cat "$B/$lane.now" 2>/dev/null)"
+  done
+  for src in sb st; do
+    total=0; got=0; read=0
+    for id in $(ids_of "$src"); do
+      total=$((total+1)); [ -f "$(dir_of "$src")/$id.mp4" ] && got=$((got+1)); is_read "$src" "$id" && read=$((read+1))
+    done
+    [ "$src" = sb ] && name="straightbet8095" || name="story channel  "
+    case " $READABLE " in *" $src "*) r="read $read/$total" ;; *) r="not read (no setup for this source yet)" ;; esac
+    echo "$name  downloaded $got/$total, $r"
+  done
+  line="chapters "
+  for f in $(lists_of sb); do
+    n=${f##*_ch}; n=${n%.txt}
+    ids=$(cut -d'|' -f1 "$f" | tr -d '\r' | awk NF); cnt=$(echo "$ids" | wc -l); read=0
+    for id in $ids; do is_read sb "$id" && read=$((read+1)); done
+    case $n in
+      [2-8]) if [ "$(cat "$B/built_ch$n" 2>/dev/null)" = "$cnt" ]; then b=", built"; elif grep -qx "build ch$n" "$B/process.failed" 2>/dev/null; then b=", BUILD FAILED"; else b=""; fi ;;
+      *) b="" ;;
+    esac
+    line="$line  ch$n $read/$cnt$b"
+  done
+  echo "$line"
+  [ -s "$B/process.failed" ] && echo "failed (retried on the next start): $(tr '\n' ' ' < "$B/process.failed")"
+  grep -h "^  " "$B/download.log" 2>/dev/null | tail -5 | sed 's/^/download failed:/'
+  return 0
+}
+
+case "$1" in
+  lane)
+    LANE=$2
+    exec >> "$B/$LANE.log" 2>&1
+    lane_$LANE ;;
+  status) status ;;
+  stop) stop_lanes; LANE=download; now "stopped by hand $(date '+%m-%d %H:%M')"; LANE=process; now "stopped by hand $(date '+%m-%d %H:%M')" ;;
+  "")
+    for lane in download process; do
+      if lane_running $lane; then echo "$lane lane already running"; else start_lane $lane; echo "$lane lane started"; fi
+    done
+    sleep 3
+    status ;;
+  *) echo "usage: batch.bat [status|stop]"; exit 1 ;;
+esac
