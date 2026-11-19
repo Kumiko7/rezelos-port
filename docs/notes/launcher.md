@@ -467,12 +467,17 @@ Follow-ups the same day:
   - **The fix.** `Stage.voiceMeter(a)`: the element plays as any `<audio>` does, and the level is read off a copy of
     its sound (`captureStream()` → MediaStreamSource → analyser, connected to nothing). The context is created with
     `latencyHint: 'playback'`. Used by `Stage.playVoice` (story) and `Shell.homeVoice` (home).
-  - **Firefox.** The user confirmed the fix in Chrome, but Firefox still sounded bad when its voices were routed
-    through Web Audio. A silent twin element metered through Web Audio (the voice itself playing plain) still sounded
-    bad there. So Firefox, which has no `captureStream`, gets no AudioContext at all: the voice plays like the file
-    opened on its own, and the mouth follows a talking rhythm while the clip plays (`voiceMeter`'s synthetic level,
-    0 once paused). Checked in Chrome with an element's `captureStream` hidden: no AudioContext was made, the clip
-    played, and the level moved between 0.04 and 0.20 while playing. Not checked in Firefox itself.
+  - **Firefox.** The user confirmed the fix in Chrome; in Firefox the voices still sound worse. Two attempts were
+    reverted:
+    - a silent twin element metered through Web Audio, the voice itself playing plain: still sounded bad;
+    - no AudioContext at all, with the mouth on a talking rhythm: still sounded bad, and broken lip sync was not
+      acceptable.
+    Firefox (no `captureStream`; `mozCaptureStream` takes the element's sound from its output) keeps the routed path
+    with true lip sync. `run.bat` opens the game in Chrome when it is installed (Program Files, Program Files (x86) or
+    LocalAppData). An already-running viewer is opened with `start "" chrome.exe URL`. A new one gets `BROWSER=<chrome>`,
+    which Vite's `--open` honours. Without Chrome, the default browser is used as before. Checked: the detection found
+    `C:\Program Files\Google\Chrome\Application\chrome.exe` and set BROWSER to it, and in the preview the Chrome
+    meter read 0.17. Not checked: a full run.bat launch, which would open a window.
   - **Bitrate.** Once the routing was found, 64k was tried again: the user judged it as good as 128k by ear, then chose
     to keep 128k.
   - **Server crash.** A run back to 64k, cancelled part way, made files smaller while the game streamed them. The
