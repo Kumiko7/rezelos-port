@@ -800,6 +800,19 @@ offered as choices in play mode.
 - **No save slots.** The client has a single resume point (保存してホームへ, `adv_resume_*`). The shell's save slots are
   its own, drawn with the client's dialog parts.
 
+### Progression locks and the chapter chart (2026-11-19, `docs/notes/viewer-locks-chart.md`)
+
+- **Lock rules live on the server.** `AdventureSectionUnlockCondition` sends only `{id, text, type}`. The client's one
+  use of `type` is `SectionIcon.HasUnknownType`: types 1 and 2 (clear the episode before) show the cell as `?`, the
+  others show 開放条件. What each type asks for comes from the 231 texts: 1/2 clear a section; 3 clear it ending on a route
+  (「…」でクリア); 7 clear a route (…ルートをクリア); 4 any of several; 5 a main quest; 8 hold a section key. All 231 resolve
+  to sections of the same chapter. Branch keys (`AdventureScenarioBranchCondition`) are the prizes of
+  `AdventureChallenge` (prize type 7, `prize_id` = key id). A key opens the choice option leading to the scene it is
+  named after. Chapter conditions are main-quest battle stages (`QuestBattleStage` 200130 = 「1-30 謎の男」).
+- **The chart's grid.** `Stella.Scenes.ADVSectionChartMap.Settings`: sections sit at x = 290·sec_pos_x and
+  y = −100 − 325·sec_pos_y (scenes: 320 / −240). The section map opens at scale 1.15. Route lines are `RouteChip`
+  pieces (`chart_map_line_A/B/C`, 30-unit chips with an 8-unit bar): #dbe1ef, and #34ffdb for a route passed.
+
 ## Re-running the pipeline
 
 Run Python scripts with `python -I` (isolated: a script folder must never shadow a standard module).

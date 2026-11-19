@@ -538,6 +538,11 @@ export class Player extends EventTarget {
     // 2026-11-04 put the label in msg_quote
     const options = line.branch_list.map(b => b.msg_quote_subject || b.msg_quote);
     const replies = line.branch_list.map(b => (b.msg_quote_subject ? b.msg_quote : ''));
+    // play mode: options that need a key (shell/progress.js): [null | { name, how }] per option. A locked option shows its
+    // lock (root_locked, the label row's ic_lock) and, selected, the locked panel (root_tell_locked_*: 開放条件が未達成です, the
+    // key, 入手方法) instead of the reply; it cannot be picked
+    const locks = this.choiceLock?.(line) || null;
+    const isLocked = i => !!locks?.[i];
     const nexts = new Set(line.branch_list.map(b => b.transition_list?.[0]?.next_scenario_id));
     // the 分岐発生 telop: setjunction (command) sets View.mIsShowJunction and View.ShowUI draws the telop with the choice UI. Sections
     // that were never rebuilt (no _src: raw server data, which dropped every command) keep the old inference from the branches.
@@ -610,6 +615,25 @@ export class Player extends EventTarget {
       }
     }
     sides.forEach((side, i) => side?.find('txt_tell')?.text?.set(options[i] || ''));
+    sides.forEach((side, i) => {
+      const lk = isLocked(i);
+      const rl = side?.find('root_locked');
+      rl?.show(lk);
+      if (lk) { rl.find('unlocked')?.show(false); rl.find('locked')?.show(true); rl.find('anim_eff_01')?.show(false); }
+      // ic_lock (ic_lock_02 #3b3a40, 30 x 37) before the label, which the row centres with it
+      const row = side?.find('root_tell'), tt = side?.find('txt_tell')?.text;
+      if (row && !side.lockIcon) {
+        side.lockIcon = PIXI.Sprite.from('/ui/ic_lock_02.png');
+        side.lockIcon.tint = 0x3b3a40;
+        side.lockIcon.width = 30; side.lockIcon.height = 37;
+        row.view.addChild(side.lockIcon);
+      }
+      if (side?.lockIcon) {
+        side.lockIcon.visible = lk;
+        const w = lk && tt?.lay ? tt.measure(tt.lay.lines[0] || '', tt.lay.size) : 0;
+        side.lockIcon.position.set(row.rect.w / 2 - w / 2 - 40, (row.rect.h - 37) / 2);
+      }
+    });
     // each option's Subaru face follows its gain_points (ADVChoice.SetFaceIcon); the faces read from the
     // recordings (faces.json) are not used: they agree with the wiki's points no better than chance
     sides.forEach((side, i) => {
@@ -619,7 +643,21 @@ export class Player extends EventTarget {
     });
     large.forEach((l, i) => {
       l?.find('txt_tell')?.text?.set(replies[i] || '');
-      for (const n of ['img_reward_base', 'root_tell_locked_left', 'root_tell_locked_right']) l?.find(n)?.show(false);
+      l?.find('img_reward_base')?.show(false);
+      // the reply, or for a locked option the locked panel (ADVChoice.SwitchLargeTellPanel), with the key's one condition
+      const side = i ? 'right' : 'left', lk = locks?.[i];
+      l?.find(`root_tell_large_${side}`)?.show(!lk);
+      const lp = l?.find(`root_tell_locked_${side}`);
+      lp?.show(!!lk);
+      if (lk && lp) {
+        lp.find('txt_title')?.text?.set('開放条件が未達成です');            // adv_lock_condition_title_txt
+        for (const n of ['root_exist_condition_one', 'root_none_condition_one', 'root_both_condition_two', 'root_fellow_condition_two',
+          'root_none_condition_two']) lp.find(n)?.show(n === 'root_exist_condition_one');
+        const one = lp.find('root_exist_condition_one');
+        one?.find('txt_ex_01')?.text?.set(`${lk.name}を入手する`);
+        one?.find('txt_obtain_title')?.text?.set('入手方法');                // adv_how_to_get_txt
+        one?.find('txt_obtain_ex')?.text?.set(lk.how.replace(/\s+/g, ' '));
+      }
       l?.show(false);
     });
     const moveHandle = x => { handle.view.x = handle.baseX + x; };
@@ -667,23 +705,24 @@ export class Player extends EventTarget {
       selected = s;
       if (old >= 0) {
         anim(old, 'selected_back');
-        if (replies[old]) animL(old, `adv_tell_large_back_${lr[old]}`).then(() => { if (selected !== old) large[old].show(false); });
+        if (replies[old] || isLocked(old)) animL(old, `adv_tell_large_back_${lr[old]}`).then(() => { if (selected !== old) large[old].show(false); });
       }
       if (s >= 0) {
         anim(s, 'selected_entry');
-        if (replies[s]) { large[s].show(true); animL(s, `adv_tell_large_entry_${lr[s]}`); }
+        if (replies[s] || isLocked(s)) { large[s].show(true); animL(s, `adv_tell_large_entry_${lr[s]}`); }
       }
     };
     let pick, stopGlow = null;
     if ((this.auto || this.chooser) && !this.askChoices) {
       pick = this.chooser ? this.chooser(line, line.branch_list) : c.taken;
+      if (isLocked(pick) && !isLocked(1 - pick)) pick = 1 - pick;
       const shown = c.shown ?? CHOICE_DEFAULT + CHOICE_TIMES.press + (performance.now() - lineStart) / 1000;
       const until = (shown - CHOICE_TIMES.press) * 1000 / this.timeScale - (performance.now() - lineStart);
       await sleep(Math.max(0, until));
     } else {
       if (this.tapSkips) setSkipping(false);          // the choice waits for the player: a fast-forward ends here
       this.skipLine = false;
-      const r = await this.holdChoice({ token, press, select, getSelected: () => selected, anim, slider, handle, moveHandle, startBanner });
+      const r = await this.holdChoice({ token, press, select, getSelected: () => selected, anim, slider, handle, moveHandle, startBanner, isLocked });
       pick = r.pick;
       stopGlow = r.stopGlow;
       this.pendingChoice = null;
@@ -730,7 +769,7 @@ export class Player extends EventTarget {
   // with none, or after dragging up (CANCEL_UP), the press is undone and the choice waits again. Left / right and 1 / 2
   // still pick by key while nothing is held. Resolves with { pick, stopGlow } (stopGlow null when picked by key: the caller
   // then plays the whole press and drag).
-  holdChoice({ token, press, select, getSelected, anim, slider, handle, moveHandle, startBanner }) {
+  holdChoice({ token, press, select, getSelected, anim, slider, handle, moveHandle, startBanner, isLocked = () => false }) {
     return new Promise(resolve => {
       const stage = this.app.stage;
       const at = e => e.data.getLocalPosition(this.gui.view);
@@ -745,6 +784,7 @@ export class Player extends EventTarget {
       this.pendingChoice = side => {
         if (token !== this.token) { stopGlow?.(); this.stage.cardUnpress(); done(side, null); return; }
         if (hold || busy) return;
+        if (isLocked(side)) { this.stage.playSe?.('sel_locked'); return; }      // a key: a locked option is not picked
         done(side, null);
       };
       const down = e => {
@@ -773,7 +813,9 @@ export class Player extends EventTarget {
         const s = getSelected();
         const h = hold;
         hold = null;
-        if (s >= 0 && !h.cancel) {
+        // released on a locked option: its lock sounds (cue sheet locked, sel_locked) and the choice waits again
+        if (s >= 0 && !h.cancel && isLocked(s)) this.stage.playSe?.('sel_locked');
+        if (s >= 0 && !h.cancel && !isLocked(s)) {
           this.swallowTap = true;                     // the pointertap that follows this release
           setTimeout(() => { this.swallowTap = false; }, 300);
           done(s, stopGlow);

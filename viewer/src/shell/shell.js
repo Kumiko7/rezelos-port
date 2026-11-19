@@ -14,6 +14,7 @@
 // home-character screen. The text table and the sprites come from the extraction (extract_shell.py).
 import * as PIXI from 'pixi.js';
 import { CHARACTERS, DEFAULT_CHARACTER, getCharacter } from './characters.js';
+import { Progression } from './progress.js';
 import { W, H, family, talkTime } from '../stage.js';
 import {
   FW, FH, K, VIS_X0, VIS_W, initUI, t, img, imgAt, fill, label, labelAt, button, commonButton, roundButton, tween, ease,
@@ -113,8 +114,11 @@ export class Shell {
   async init() {
     await Promise.all([initUI(), this.stage.ready]);
     const json = u => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
-    [this.bgmList, this.homeBgs, this.homeVoices, this.sectionBgs] = await Promise.all([json('/data/bgm_list.json'),
-      json('/data/home_bgs.json'), json('/data/home_voices.json'), json('/data/section_bgs.json')]);
+    let progression;
+    [this.bgmList, this.homeBgs, this.homeVoices, this.sectionBgs, progression] = await Promise.all([json('/data/bgm_list.json'),
+      json('/data/home_bgs.json'), json('/data/home_voices.json'), json('/data/section_bgs.json'), json('/data/progression.json')]);
+    // the progression locks (progress.js): sections, choice keys, chapters, kept in the progress store
+    this.prog = new Progression(progression, this.story, this.chapters, this.progress, () => store.set(PROGRESS_KEY, this.progress));
     this.sectionBgs ||= {};
     // each home look's card face (extract_thumbs.py: model_faces.json -> gallery/thumb); fetched with the list's first use
     this.modelFaces = json('/data/model_faces.json').then(x => x || {});
@@ -141,7 +145,7 @@ export class Shell {
       if (!this.active) return;
       e.preventDefault();
       e.stopImmediatePropagation();
-      (this.dialogs.at(-1)?.list || this.wheelTarget)?.wheel(e.deltaY * 1.4);
+      (this.dialogs.at(-1)?.list || this.wheelTarget)?.wheel(e.deltaY * 1.4, e);
     }, { passive: false, capture: true });
   }
 
@@ -589,6 +593,11 @@ export class Shell {
   // ======================================================================================================================
   // STORY: chapter select (adv_select_ui, adv_select_cell)
   chapterLabel(ch) { return ch.id === 0 ? '序章' : t('adv_select_cell_title', ch.id) || ch.title; }
+  // the chapter's full title: 第N章 and its name, or the name as it is for chapters that are not numbered (新章4 名探偵スバル)
+  chapterTitle(ch) {
+    if (ch.id === 0) return 'プロローグ';
+    return /^第\d+章/.test(ch.name) ? `${this.chapterLabel(ch)}　${ch.name.replace(/^第\d+章\s*/, '')}` : ch.name;
+  }
   sectionLabel(s) {
     const route = s.route && s.route !== '本編' ? `　${s.route.replace(/^本編：/, '')}` : '';
     return `${s.chapter.id === 0 ? 'プロローグ' : `${this.chapterLabel(s.chapter)} ${clean(s.name)}`}${route}`;
@@ -636,6 +645,7 @@ export class Shell {
       const c = this.chapterCell(ch, () => {
         if (i !== focus) { setFocus(i); return; }
         if (!this.playable(ch)) { this.toast(t('adv_select_root_locked')); return; }
+        if (!this.prog.chapterOpen(ch)) { this.openCondition(null, { chapter: ch }); return; }
         if (this.progress.last?.chapter !== ch.id) this.remember(null, ch.id);
         this.show('sections', ch);
       });
@@ -659,9 +669,12 @@ export class Shell {
       focus = Math.max(0, Math.min(chapters.length - 1, i));
       target = focus;
       const ch = chapters[focus];
-      capTitle.set(ch.id === 0 ? 'プロローグ' : `${this.chapterLabel(ch)}　${ch.name.replace(/^第\d+章\s*/, '')}`);
+      capTitle.set(this.chapterTitle(ch));
       const secs = this.story.filter(s => s.chapter.id === ch.id);
-      capEx.set(this.playable(ch) ? clean(ch.sections?.[0]?.summary || '').replace(/\n/g, '') : '未収録：このチャプターのストーリーデータはまだ復元されていません。');
+      const locked = this.playable(ch) && !this.prog.chapterOpen(ch);
+      capEx.set(!this.playable(ch) ? '未収録：このチャプターのストーリーデータはまだ復元されていません。'
+        : locked ? `${t('adv_select_cell_lock_condition')}：${this.prog.chapterLockTexts(ch).join(' ')}`
+        : clean(ch.sections?.[0]?.summary || '').replace(/\n/g, ''));
       const cleared = secs.filter(s => this.progress.cleared[s.id]).length;
       capClear.set(this.playable(ch) ? `クリア済みセクション　${cleared}/${secs.length}` : '');
       this.chapterBg(ch).then(name => {
@@ -734,10 +747,11 @@ export class Shell {
     face.addChild(imgAt('img_adv_quest_base_03', 0, 116, 368, 185));
     labelAt(face, this.chapterLabel(ch), 0, 66, { size: 40, color: '#eefeff', w: 220 });
     labelAt(face, 'story', 0, 109, { size: 22, color: '#ffffff', w: 144, spacing: 3 });
-    if (!this.playable(ch)) {
+    if (!this.playable(ch) || !this.prog.chapterOpen(ch)) {
+      // 未収録, or locked by its condition (adv_select_cell: the lock and 開放条件)
       face.addChild(imgAt('img_adv_quest_base_02', 0, -6, 431, 431, { alpha: 0.92 }));
       face.addChild(imgAt('ic_lock_01', 0, -43, 54, 63));
-      labelAt(face, '未収録', 0, 24, { size: 36, color: '#eaeaea', w: 250, font: 'DB' });
+      labelAt(face, this.playable(ch) ? t('adv_select_cell_lock_condition') : '未収録', 0, 24, { size: 36, color: '#eaeaea', w: 250, font: 'DB' });
     } else {
       const secs = this.story.filter(s => s.chapter.id === ch.id);
       const n = secs.filter(s => this.progress.cleared[s.id]).length;
@@ -771,51 +785,302 @@ export class Shell {
   }
 
   // ======================================================================================================================
-  // SECTIONS (adv_section_select_ui, adv_section_part_ui_01)
+  // SECTIONS: the chapter's chart (adv_section_select_ui: ScrollViewSections, cells adv_section_part_ui_01 / _02 for IF routes)
+  //
+  // Read from the client: a section's cell sits on the grid of Settings.SectionParam (start (0, -100), width 290, height -325:
+  // x = 290 sec_pos_x, y = 100 + 325 sec_pos_y down from the top, SceneNode.CalcPos); next_section_id joins cells with route
+  // lines (ScrollViewBase, RouteChip: chart_map_line_* chips 30 units with an 8-unit bar, #dbe1ef, #34ffdb on a route passed);
+  // the map opens at scale 1.15 (mapScaleStart; 0.2-1.5), SCROLL_MARGIN 300 x 240. A locked cell (SectionIcon.SetLockView)
+  // covers its thumbnail (#3a383f) with ? when its condition is the episode before (types 1, 2), else the lock and 開放条件;
+  // a tap on it opens the condition (ShowSectionCondition). An END cell has the end line, 章：END and its route below.
   async buildSections(ch) {
+    const SX = 290, SY = 325, Y0 = 100, CW = 525, CH = 262, END_Y = 264;
     const view = new PIXI.Container();
     const name = await this.chapterBg(ch);
     view.addChild(cover(`/bg/${name}.png`, { dim: 0.45 }));
     const f = frame();
     view.addChild(f);
-    const secs = this.story.filter(s => s.chapter.id === ch.id);
-    // the header (img_base_title_02: 1010 x 184, 296 down)
+    const P = this.prog;
+    const playable = new Map(this.story.filter(s => s.chapter.id === ch.id).map(s => [s.id, s]));
+    // the chapter's cells: every section of the chapter (未収録 ones covered); the prologue's tutorial sections share cells,
+    // so it shows its playable section only
+    const nodes = (ch.id === 0 ? [...playable.values()] : (ch.sections || []).map(s => playable.get(s.id) || { ...s, chapter: ch }))
+      .filter(s => s.pos);
+    const byId = new Map(nodes.map(s => [s.id, s]));
+    const at = s => ({ x: SX * s.pos[0], y: Y0 + SY * s.pos[1] });
+    const cleared = s => !!this.progress.cleared[s.id];
+
+    const map = new PIXI.Container();
+    const lines = new PIXI.Graphics(), cells = new PIXI.Container();
+    map.addChild(lines, cells);
+    f.addChild(map);
+    // the map shows from the header's top edge down (the client's scroll view fills the screen under the header; above it
+    // the phone's status area)
+    const clipMask = fill(VIS_W, FH - 204, 0xffffff);
+    clipMask.position.set(VIS_X0, 204);
+    f.addChild(clipMask);
+    map.mask = clipMask;
+    // route lines: down from the parent to the gap below its row, across, down into the child (the chips meet in T and +)
+    const W8 = 8, GREY = 0xdbe1ef, PASSED = 0x34ffdb;
+    const seg = (x0, y0, x1, y1, c) => {
+      lines.beginFill(c);
+      if (x0 === x1) lines.drawRect(x0 - W8 / 2, Math.min(y0, y1) - W8 / 2, W8, Math.abs(y1 - y0) + W8);
+      else lines.drawRect(Math.min(x0, x1) - W8 / 2, y0 - W8 / 2, Math.abs(x1 - x0) + W8, W8);
+      lines.endFill();
+    };
+    const edges = [];
+    for (const s of nodes) for (const n of s.next || []) if (byId.has(n)) edges.push([s, byId.get(n)]);
+    // grey first, the passed routes over them
+    for (const pass of [false, true]) {
+      for (const [a, b] of edges) {
+        const passed = cleared(a) && cleared(b);
+        if (passed !== pass) continue;
+        const p = at(a), c = at(b), ym = p.y + SY / 2, col = passed ? PASSED : GREY;
+        if (p.x === c.x) seg(p.x, p.y, c.x, c.y, col);
+        else { seg(p.x, p.y, p.x, ym, col); seg(p.x, ym, c.x, ym, col); seg(c.x, ym, c.x, c.y, col); }
+      }
+      for (const s of nodes) if (s.end && cleared(s) === pass) seg(at(s).x, at(s).y, at(s).x, at(s).y + END_Y, pass ? PASSED : GREY);
+    }
+    const lastId = this.progress.last?.section;
+    const openDetail = s => {
+      if (!playable.has(s.id)) { this.toast('未収録：このセクションはまだ復元されていません'); return; }
+      if (!P.sectionOpen(s)) { this.openCondition(s); return; }
+      this.remember(s);
+      this.openSection(s);
+    };
+    for (const s of nodes) {
+      const p = at(s);
+      const cell = this.sectionCell(s, { playable: playable.has(s.id), open: !playable.has(s.id) || P.sectionOpen(s),
+        lock: playable.has(s.id) ? P.lockView(s) : null, last: s.id === lastId }, () => openDetail(s));
+      cell.position.set(p.x, p.y);
+      cells.addChild(cell);
+      if (s.end) {
+        // root_chapter_end: img_end_line 362 x 22, 章：END above, the route below
+        const e = new PIXI.Container();
+        e.position.set(p.x, p.y + END_Y);
+        e.addChild(imgAt('img_end_line', 0, -3.6, 362, 22));
+        labelAt(e, t('adv_section_chart_txt_chapter_end_route'), 0, -27, { size: 28, color: '#ffffff', w: 330 });
+        labelAt(e, s.route, 0, 24, { size: 28, color: '#ffffff', w: 450 });
+        cells.addChild(e);
+      }
+    }
+
+    // the header (img_base_title_02, 296 down): title, 章END到達ルート and コンプ済み話数 over the chapter's playable sections
+    const secs = [...playable.values()];
+    const ends = secs.filter(s => s.end);
     const head = new PIXI.Container();
-    head.position.set(FW / 2, 250);
+    head.position.set(FW / 2, 296);
     head.addChild(imgAt('img_base_title_02', 0, 0, 1010, 184));
-    labelAt(head, ch.id === 0 ? 'プロローグ' : `${this.chapterLabel(ch)}　${ch.name.replace(/^第\d+章\s*/, '')}`, 0, -50, { size: 40, color: '#eff4f6', w: 920 });
-    const cleared = secs.filter(s => this.progress.cleared[s.id]).length;
-    labelAt(head, `クリア済みセクション　${cleared}/${secs.length}`, -150, 22, { size: 32, color: '#b6adbc', w: 600, align: 'left', font: 'DB' });
-    labelAt(head, `シーン数　${secs.reduce((n, s) => n + s.scenes.length, 0)}`, -150, 61, { size: 32, color: '#b6adbc', w: 600, align: 'left', font: 'DB' });
+    head.addChild(imgAt('fill', 0, -10, 956, 2, { tint: 0x888692 }));
+    labelAt(head, this.chapterTitle(ch), 0, -50, { size: 40, color: '#eff4f6', w: 920 });
+    const row = (title, n, max, y) => {
+      labelAt(head, title, -449 + 150, y, { size: 32, color: '#b6adbc', w: 300, align: 'left', font: 'DB' });
+      labelAt(head, `${n}/${max}`, -139.3 + 136, y, { size: 32, color: n === max && max ? '#34ffdb' : '#b6adbc', w: 272, align: 'left', font: 'DB' });
+    };
+    row(t('adv_section_chart_txt_chapter_end'), ends.filter(cleared).length, ends.length, 22);
+    row(t('adv_section_chart_txt_complete_num'), secs.filter(cleared).length, secs.length, 61);
     f.addChild(head);
-    // two columns of section cards, story order
-    const COLS = 2, ROW = 330;
-    const rows = Math.ceil(secs.length / COLS);
-    const top = 380;
-    const lastId = () => this.progress.last?.section;
-    const markLast = () => list.refresh();
-    const list = new ScrollList({
-      x: VIS_X0 + 40, y: top, w: VIS_W - 110, h: FH - top - 230, rowH: ROW, count: rows, pad: 20,
-      build: r => {
-        const row = new PIXI.Container();
-        for (let c = 0; c < COLS; c++) {
-          const s = secs[r * COLS + c];
-          if (!s) continue;
-          const card = this.sectionCard(s, () => { this.remember(s); markLast(); this.openSection(s); }, s.id === lastId());
-          card.position.set((VIS_W - 110) / 2 + (c ? 300 : -300), ROW / 2);
-          row.addChild(card);
-        }
-        return row;
-      },
-    });
-    f.addChild(list.view);
-    // the section last opened or played: in view (its row about a third down) and marked
-    const at = secs.findIndex(s => s.id === lastId());
-    if (at >= 0) list.scrollTo(Math.max(0, Math.floor(at / COLS) * ROW - ROW * 0.6));
     this.backButtons(f, () => this.show('story', ch.id));
-    const screen = { view, list, leave: () => list.destroy() };
+
+    // ---- panning and zoom: drag (DOM pointer events, so a drag that starts on a cell pans too; past 12 px the cell's tap is
+    // cancelled), two fingers pinch, the wheel scrolls (Shift: across), Ctrl + wheel or + / - zoom, arrows pan
+    const xs = nodes.map(s => at(s).x), ys = nodes.map(s => at(s).y);
+    const bounds = { x0: Math.min(...xs, 0) - CW / 2 - 300, x1: Math.max(...xs, 0) + CW / 2 + 300,
+                     y0: Math.min(...ys, Y0) - CH / 2 - 240, y1: Math.max(...ys, Y0) + END_Y + 240 };
+    const TOP = 400, VIEW_H = FH - TOP - 200;                 // the map's window under the header, above the back buttons
+    let zoom = 1.15;
+    const clamp = () => {
+      zoom = Math.max(0.3, Math.min(1.5, zoom));
+      map.scale.set(zoom);
+      const w = (bounds.x1 - bounds.x0) * zoom, h = (bounds.y1 - bounds.y0) * zoom;
+      const left = VIS_X0, right = VIS_X0 + VIS_W;
+      map.x = w <= VIS_W ? (left + right) / 2 - (bounds.x0 + bounds.x1) / 2 * zoom
+        : Math.min(left - bounds.x0 * zoom, Math.max(right - bounds.x1 * zoom, map.x));
+      map.y = h <= VIEW_H ? TOP + VIEW_H / 2 - (bounds.y0 + bounds.y1) / 2 * zoom
+        : Math.min(TOP - bounds.y0 * zoom, Math.max(TOP + VIEW_H - bounds.y1 * zoom, map.y));
+    };
+    const zoomAt = (k, fx = FW / 2, fy = TOP + VIEW_H / 2) => {
+      const mx = (fx - map.x) / zoom, my = (fy - map.y) / zoom;
+      zoom *= k;
+      zoom = Math.max(0.3, Math.min(1.5, zoom));
+      map.x = fx - mx * zoom; map.y = fy - my * zoom;
+      clamp();
+    };
+    // open on the section last played, else the root (firstRootPosY: near the top)
+    const focus = byId.get(lastId) || nodes.find(s => s.root) || nodes[0];
+    if (focus) { const p = at(focus); map.x = FW / 2 - p.x * zoom; map.y = TOP + (byId.has(lastId) ? VIEW_H * 0.4 : CH / 2 * zoom + 32) - p.y * zoom; }
+    clamp();
+    const canvas = this.app.view;
+    const toFrame = e => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W / f.scale.x - f.x / f.scale.x, y: (e.clientY - r.top) / r.height * H / f.scale.y - f.y / f.scale.y }; };
+    const ptrs = new Map();
+    let pinch = null, vel = { x: 0, y: 0 }, last = 0;
+    const down = e => {
+      if (this.dialogs.length || e.button === 2) return;
+      ptrs.set(e.pointerId, toFrame(e));
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: zoom }; }
+      vel = { x: 0, y: 0 };
+    };
+    const move = e => {
+      if (!ptrs.has(e.pointerId)) return;
+      const p = toFrame(e), o = ptrs.get(e.pointerId);
+      ptrs.set(e.pointerId, p);
+      if (pinch && ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()];
+        const k = pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / Math.max(1, pinch.d) / zoom;
+        zoomAt(k, (a.x + b.x) / 2, (a.y + b.y) / 2);
+        return;
+      }
+      map.x += p.x - o.x; map.y += p.y - o.y;
+      const now = performance.now();
+      vel = { x: (p.x - o.x) / Math.max(1, now - last) * 16, y: (p.y - o.y) / Math.max(1, now - last) * 16 };
+      last = now;
+      clamp();
+    };
+    const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; };
+    canvas.addEventListener('pointerdown', down);
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    const tick = () => {
+      if (ptrs.size || (Math.abs(vel.x) < 0.2 && Math.abs(vel.y) < 0.2)) return;
+      map.x += vel.x; map.y += vel.y; vel.x *= 0.92; vel.y *= 0.92;
+      clamp();
+    };
+    PIXI.Ticker.shared.add(tick);
+    const screen = { view };
+    screen.list = { wheel: (dy, e) => {
+      if (e?.ctrlKey) { zoomAt(dy > 0 ? 1 / 1.1 : 1.1); return; }
+      if (e?.shiftKey) map.x -= dy; else map.y -= dy;
+      clamp();
+    } };
+    screen.keys = e => {
+      const step = 160;
+      if (e.key === '+' || e.key === '=') zoomAt(1.15);
+      else if (e.key === '-') zoomAt(1 / 1.15);
+      else if (e.key === 'ArrowUp') map.y += step;
+      else if (e.key === 'ArrowDown') map.y -= step;
+      else if (e.key === 'ArrowLeft') map.x += step;
+      else if (e.key === 'ArrowRight') map.x -= step;
+      else return false;
+      clamp();
+      return true;
+    };
+    screen.leave = () => {
+      PIXI.Ticker.shared.remove(tick);
+      canvas.removeEventListener('pointerdown', down);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+    };
+    screen.map = map;
     screen.enter = () => clip('adv_section_select_ui_entry', { safe_area: f });
     return screen;
+  }
+
+  // a chart cell (adv_section_part_ui_01, _02 for an IF route): route and title above, the thumbnail (or its lock cover), the
+  // anime tag, the チャート button where root_btn_reward sits, the Clear badge
+  sectionCell(s, { playable, open, lock, last }, onTap) {
+    const v = new PIXI.Container();
+    const face = new PIXI.Container();
+    v.addChild(face);
+    if (last) {
+      const glow = new PIXI.Graphics();
+      for (let k = 0; k < 4; k++) glow.lineStyle(14 - k * 3, 0xc9a2ff, 0.18 + k * 0.16).drawRoundedRect(-268 + k * 2, -137 + k * 2, 536 - k * 4, 274 - k * 4, 22);
+      face.addChild(glow);
+    }
+    face.addChild(imgAt(s.if ? 'img_section_base_02' : 'img_section_base_01', 0, 0, 525, 262));
+    if (last) {
+      const tag = new PIXI.Container();
+      tag.position.set(196, -97);
+      tag.addChild(imgAt('menu_home_chara_selecting', 0, 0, 120, 40));
+      labelAt(tag, '前回', 0, -1, { size: 24, color: '#ffffff', w: 110 });
+      face.addChild(tag);
+    }
+    const route = s.route === '本編' ? '本編ルート' : s.route;
+    labelAt(face, route, 0, -114, { size: 24, color: s.if ? '#beae86' : '#b8afbe', w: 370 });
+    labelAt(face, s.chapter.id === 0 ? 'プロローグ' : clean(s.name), 0, -79, { size: 32, color: '#ffffff', w: 370 });
+    // img_thumbnail_mask (324 x 136 at -74, 30) and its cover
+    const th = new PIXI.Container();
+    th.position.set(-74, 30);
+    const mask = fill(324, 136, 0xffffff);
+    mask.position.set(-162, -68);
+    th.addChild(mask);
+    th.mask = mask;
+    face.addChild(th);
+    const covered = !playable || !open;
+    if (!covered) {
+      this.bgOf(s).then(name => {
+        if (v.destroyed || !name) return;
+        const sp = PIXI.Sprite.from(this.thumbUrl(name));
+        const fit = () => { if (sp.destroyed) return; const k = Math.max(324 / sp.texture.width, 136 / sp.texture.height); sp.scale.set(k); sp.anchor.set(0.5); };
+        if (sp.texture.valid) fit(); else sp.texture.once('update', fit);
+        th.addChildAt(sp, 1);
+      }).catch(() => {});
+    } else {
+      // adv_section_lock_cover_01: lock_base #3a383f; ??? (an unknown section) or the condition (ic_lock_01, 開放条件)
+      const c = fill(324, 136, 0x3a383f);
+      c.position.set(-162, -68);
+      th.addChild(c);
+      if (!playable) labelAt(th, '未収録', 0, 0, { size: 32, color: '#bebebe', w: 270 });
+      else if (lock?.unknown) labelAt(th, t('adv_section_chart_txt_unknown_section'), 0, 0, { size: 32, color: '#bebebe', w: 270 });
+      else {
+        th.addChild(imgAt('ic_lock_01', 0, -20, 54, 63));
+        labelAt(th, t('adv_section_chart_txt_open_condition'), 0, 20, { size: 24, color: '#bebebe', w: 270 });
+      }
+    }
+    face.addChild(imgAt('img_section_frame', -74, 30, 324, 136));
+    if (!covered && s.scenes?.some(x => x.anime)) face.addChild(imgAt('ic_anim_tag', -74 - 131, 30 + 50, 50, 24));
+    // root_btn_reward's button (btn_common_sub_01 130, ic_chart 74 x 36 #a89dbf, チャート 31.2 #4a4953): the scene list here
+    const btn = new PIXI.Container();
+    btn.position.set(175, 56);
+    btn.addChild(imgAt('btn_common_sub_01', 3, 10, 130, 130, { tint: 0x000000, alpha: 0.31 }));
+    const bf = new PIXI.Container();
+    bf.addChild(imgAt('btn_common_sub_01', 0, 0, 130, 130));
+    bf.addChild(imgAt('ic_chart', 0, -25, 74, 36, { tint: 0xa89dbf }));
+    labelAt(bf, t('adv_section_detail_btn_root_txt_title'), 0, 20, { size: 31.2, color: '#4a4953', w: 156 });
+    btn.addChild(bf);
+    if (covered) btn.alpha = 0.5;
+    face.addChild(btn);
+    if (playable && this.progress.cleared[s.id]) {
+      const b = new PIXI.Container();
+      b.position.set(-196, -40);
+      b.addChild(imgAt('img_adv_quest_label', 0, 0, 150, 40));
+      labelAt(b, 'Clear', 0, -2, { size: 26, color: '#5b4f86', w: 140 });
+      face.addChild(b);
+    }
+    if (!playable) face.alpha = 0.75;
+    button(v, onTap, { hit: new PIXI.Rectangle(-262, -131, 525, 262), press: face });
+    return v;
+  }
+
+  // a locked section's or chapter's conditions (ShowSectionCondition / adv_condition_ui): what each asks for, 達成 / 未達成
+  openCondition(s, { chapter = null } = {}) {
+    const P = this.prog;
+    const conds = chapter
+      ? P.chapterConditions(chapter).map(c => ({ text: c.text, met: P.chapterReached(c.after) }))
+      : P.conditions(s).map(c => ({ text: c.text, met: P.condMet(c) }));
+    const sc = chapter && P.data.chapters[chapter.id]?.shortcut;
+    if (sc) conds.push({ text: `「${sc.name}」を入手する`, met: false, or: true });
+    const rowH = 150;
+    const h = 190 + 150 + conds.length * rowH + 200;
+    const d = this.dialog(t('adv_condition__title'), { height: Math.min(1700, h) });
+    labelAt(d.body, chapter ? this.chapterLabel(chapter) : this.sectionLabel(s), 0, 30, { size: 36, color: '#51505a', w: 760, font: 'B' });
+    labelAt(d.body, t(chapter ? 'adv_condition__ex_Battle' : 'adv_condition__ex_Section'), 0, 90, { size: 30, color: '#6c6878', w: 760, font: 'DB' });
+    d.body.addChild(imgAt('img_line_01', 0, 130, 790, 4));
+    conds.forEach((c, i) => {
+      const y = 150 + i * rowH;
+      d.body.addChild(imgAt('menu_home_chara_base', 0, y + rowH / 2 - 6, 800, rowH - 16));
+      labelAt(d.body, `${c.or ? 'または　' : ''}${c.text}`, -60, y + rowH / 2 - 6, { size: 30, color: '#51505a', w: 620, h: rowH - 30, align: 'left', font: 'DB', wrap: true });
+      const tag = new PIXI.Container();
+      tag.position.set(320, y + rowH / 2 - 6);
+      tag.addChild(imgAt(c.met ? 'btn_common_m_01' : 'btn_common_m_02', 0, 0, 130, 56));
+      labelAt(tag, t(c.met ? 'adv_condition__achieved' : 'adv_condition__not_achieved'), 0, -2, { size: 28, color: c.met ? '#ffffff' : '#8a84a0', w: 120 });
+      d.body.addChild(tag);
+    });
+    const close = commonButton('閉じる', () => this.closeDialog(d), { w: 400 });
+    close.position.set(0, 150 + conds.length * rowH + 80);
+    d.body.addChild(close);
+    d.primary = () => this.closeDialog(d);
   }
 
   sectionCard(s, onTap, last = false) {
@@ -1381,26 +1646,46 @@ export class Shell {
   }
 
   // ---- options (menu_option_drama_dialog_ui, extended with sound and the home music) ----
-  openSettings() {
+  openSettings(tab = 0) {
     const d = this.dialog(t('adv_menu_setting'), { height: 1820 });
+    // two tabs (btn_common_tab_left / _right: _02 the selected one, violet; _01 the other): 基本 (play, sound, home) and
+    // ストーリー (the locks)
+    const pages = [new PIXI.Container(), new PIXI.Container()];
+    const tabs = ['基本', 'ストーリー'].map((name, i) => {
+      const v = new PIXI.Container();
+      v.position.set(i ? 200 : -200, 20);
+      const on = imgAt(`btn_common_tab_${i ? 'right' : 'left'}_02`, 0, 0, 400, 86), off = imgAt(`btn_common_tab_${i ? 'right' : 'left'}_01`, 0, 0, 400, 86);
+      let txt = null;
+      v.addChild(on, off);
+      v.set = sel => { on.visible = sel; off.visible = !sel; txt?.view.destroy(); txt = labelAt(v, name, 0, -2, { size: 38, color: sel ? '#ffffff' : '#51505a', w: 360 }); };
+      button(v, () => select(i), { hit: new PIXI.Rectangle(-200, -43, 400, 86) });
+      d.body.addChild(v);
+      return v;
+    });
+    const select = i => {
+      d.closePopup?.();
+      pages.forEach((p, j) => { p.visible = i === j; tabs[j].set(i === j); });
+    };
+    pages.forEach(p => { p.y = 90; d.body.addChild(p); });
+    const body = pages[0];
     let y = 10;
-    const section = title => {
-      labelAt(d.body, title, 0, y + 31, { size: 40, color: '#51505a', w: 720 });
-      d.body.addChild(imgAt('img_line_01', 0, y + 64, 790, 4));
+    const section = (title, into = body) => {
+      labelAt(into, title, 0, y + 31, { size: 40, color: '#51505a', w: 720 });
+      into.addChild(imgAt('img_line_01', 0, y + 64, 790, 4));
       y += 80;
     };
     // 文字送り速度: the 3-slide cell
     section(t('menu_adv_text_speed_title'));
-    d.body.addChild(this.slide3([t('menu_adv_text_speed_middle'), t('menu_adv_text_speed_high'), t('menu_adv_text_speed_all')],
+    body.addChild(this.slide3([t('menu_adv_text_speed_middle'), t('menu_adv_text_speed_high'), t('menu_adv_text_speed_all')],
       settings.textSpeed, v => { settings.textSpeed = v; this.player.textOption = v; saveSettings(); }, y));
     y += 170;
     // play: auto and x5 at the start
     section('プレイ');
-    d.body.addChild(this.check('オートモードで始める', settings.auto, v => { settings.auto = v; saveSettings(); }, y + 40));
-    d.body.addChild(this.check('×5 速度モードで始める', settings.speed, v => { settings.speed = v; saveSettings(); }, y + 120));
+    body.addChild(this.check('オートモードで始める', settings.auto, v => { settings.auto = v; saveSettings(); }, y + 40));
+    body.addChild(this.check('×5 速度モードで始める', settings.speed, v => { settings.speed = v; saveSettings(); }, y + 120));
     // full screen (a page state, not a setting: the check follows the browser, Esc or F11 included)
     const full = this.check('全画面表示', !!document.fullscreenElement, () => this.toggleFullscreen(), y + 200);
-    d.body.addChild(full);
+    body.addChild(full);
     const syncFull = () => full.set(!!document.fullscreenElement);
     document.addEventListener('fullscreenchange', syncFull);
     y += 260;
@@ -1408,7 +1693,7 @@ export class Shell {
     // (the client's sound labels are not in the text table: setting_dialog_sound_* are keys of the title screen's dialog)
     section('サウンド');
     for (const [key, name] of [['bgm', 'BGM'], ['se', 'SE'], ['voice', 'ボイス']]) {
-      d.body.addChild(this.slider(name, settings[key], v => { settings[key] = v; this.applyAudioSettings(); saveSettings(); }, y + 50));
+      body.addChild(this.slider(name, settings[key], v => { settings[key] = v; this.applyAudioSettings(); saveSettings(); }, y + 50));
       y += 110;
     }
     y += 10;
@@ -1422,10 +1707,10 @@ export class Shell {
         if (this.screen !== 'game') { this.stage.stopBgm(0.2); this.homeMusic(); }
       }, { w: 660 });
     pick.y = y + 50;
-    d.body.addChild(pick);
+    body.addChild(pick);
     y += 120;
     // the player's birthday (the client's profile birthday): the home character greets with its home_birthday cue that day
-    labelAt(d.body, '誕生日', -330, y + 40, { size: 36, color: '#51505a', w: 180, align: 'left', font: 'DB' });
+    labelAt(body, '誕生日', -330, y + 40, { size: 36, color: '#51505a', w: 180, align: 'left', font: 'DB' });
     const [bm, bd] = settings.birthday ? settings.birthday.split('-').map(Number) : [0, 0];
     let month = bm, day = bd;
     const setBirthday = () => { settings.birthday = month && day ? `${pad2(month)}-${pad2(day)}` : ''; saveSettings(); };
@@ -1435,11 +1720,42 @@ export class Shell {
     const days = this.dropdown(d, Array.from({ length: 32 }, (_, i) => i), day, n => (n ? `${n}日` : '—'),
       n => { day = n; setBirthday(); }, { w: 250, rows: 7 });
     days.position.set(250, y + 40);
-    d.body.addChild(months, days);
-    y += 100;
+    body.addChild(months, days);
+
+    // ストーリー: the progression locks (progress.js) and the reset
+    const story = pages[1];
+    y = 10;
+    section('開放条件', story);
+    const P = this.prog;
+    const lockCheck = (text, key, note) => {
+      story.addChild(this.check(text, P[key], v => { settings[key] = v; saveSettings(); }, y + 40));
+      labelAt(story, note, 30, y + 120, { size: 28, color: '#8a8794', w: 700, h: 90, align: 'left', font: 'DB', wrap: true });
+      y += 200;
+    };
+    lockCheck('ストーリーの開放条件', 'storyLocks',
+      'ON：ゲームと同じく、話は開放条件を満たすと、鍵の要る選択肢は鍵を入手すると選べます。');
+    lockCheck('章の開放条件', 'chapterLocks',
+      'ON：前の章でENDに到達すると次の章が開放されます（ゲームではメインクエストのクリアが条件でした）。');
+    section('プレイ状況', story);
+    const p = this.progress;
+    const count = () => `クリア済みセクション ${Object.keys(p.cleared || {}).length}　鍵 ${Object.keys(p.keys || {}).length}`;
+    const status = labelAt(story, count(), 0, y + 30, { size: 32, color: '#51505a', w: 760, font: 'DB' });
+    const reset = commonButton('プレイ状況をリセット', () => this.confirm('プレイ状況のリセット',
+      'クリア状況・入手した鍵・オートセーブを消去します。\nセーブスロットと設定はそのままです。\nこの操作は取り消せません。',
+      [['リセットする', () => {
+        P.reset();
+        delete this.saves.auto;
+        this.persist();
+        status.set(count());
+        this.toast('プレイ状況をリセットしました');
+      }], ['キャンセル', null]]), { w: 560 });
+    reset.position.set(0, y + 130);
+    story.addChild(reset);
+
     const close = commonButton('閉じる', () => this.closeDialog(d), { w: 546 });
-    close.position.set(0, y + 70);
+    close.position.set(0, 1460);
     d.body.addChild(close);
+    select(tab);
     d.onClose = () => document.removeEventListener('fullscreenchange', syncFull);
   }
 
@@ -1649,10 +1965,16 @@ export class Shell {
     for (const [, s] of slots) { s.thumb = null; if (store.set(SAVE_KEY, this.saves)) return; }
   }
 
-  markCleared(sectionId) {
-    this.progress.cleared[sectionId] = true;
-    store.set(PROGRESS_KEY, this.progress);
+  // a section reached its END (main.js sectionEnd): cleared on the route of the scene it ended in; the keys it earns are
+  // announced (prize_name_adv_branch_key)
+  markCleared(section, last = null) {
+    const got = this.prog.onClear(section, last);
+    got.forEach((k, i) => setTimeout(() => this.toast(`${k.name}を入手しました`), 300 + i * 1900));
+    return got;
   }
+
+  // a line announcing a key (「…」の鍵を入手): the key is earned there
+  lineShown(section, line) { this.prog.onLine(section, line); }
 
   openSaves(mode) {
     const d = this.dialog(mode === 'save' ? 'セーブ' : 'ロード', { height: 1700 });

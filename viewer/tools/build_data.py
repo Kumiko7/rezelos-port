@@ -23,6 +23,171 @@ def write_json(path, obj, **kw):
     open(path, 'w', encoding='utf-8').write(text)
 
 
+def norm(s):
+    return re.sub(r'\[♪\]|\s', '', s or '')
+
+
+# A section reference in an unlock text: "<route>  <section name>" (two spaces), e.g. 本編：ミミVer.  第7話-前編
+REF = r'(\S+)\s+(第\S+?)'
+COND_RES = {
+    'clear': re.compile(rf'^{REF}をクリアする$'),                              # types 1, 2
+    'with': re.compile(rf'^{REF}を「([^」]+)」でクリアする$'),                 # type 3
+    'route': re.compile(rf'^{REF}の(.+)ルートをクリアする$'),                  # type 7
+    'any': re.compile(rf'『{REF}「([^」]+)」』'),                               # type 4 (findall)
+    'quest': re.compile(r'メインクエスト「(.+)」をクリアする'),                 # type 5
+}
+
+
+def progression(base, rebuilt):
+    """The game's progression locks, from the master data (docs/notes/viewer-locks-chart.md):
+
+    sections   AdventureSectionUnlockCondition, each text parsed into what it asks for: `all` conditions, each met by
+               `any` of [section, route]; route null = the section cleared at all, else cleared ending in a scene of that
+               route (本編：ユリウスVer. ...). The client evaluates none of this (the server did); SectionIcon.SetLockView
+               shows types 1 and 2 as an unknown section (?), the rest as 開放条件 with the text.
+    keys       AdventureScenarioBranchCondition: a key (key_name) opens a choice option in scene `source` leading to
+               scene `target` (the scene the key is named after). Earned from the AdventureChallenge whose prize it is,
+               else (medal exchange, a branch taken, ???) on clearing the section holding the locked option.
+    locks      per rebuilt section: {scenario_id: {option: key id}}, the options whose path enters a key's target scene
+    keyLines   per rebuilt section: {scenario_id: key id}, lines announcing 「…」の鍵を入手
+    chapters   AdventureChapterUnlockCondition (condition 5: a main-quest stage, QuestBattleStage) and the shortcut key
+    """
+    import difflib
+    from collections import defaultdict
+    master = {s['id']: (ch['chapter_id'], s) for ch in base['AdventureSection'] for s in ch['section_list']}
+    scene_of = {x['id']: (s['section_id'], x) for s in base['AdventureScene'] for x in s['scene_list']}
+    scene_routes = defaultdict(set)
+    for sec, x in scene_of.values():
+        scene_routes[sec].add(x.get('route_name', ''))
+    by_name = defaultdict(dict)
+    for sid, (c, s) in master.items():
+        by_name[c].setdefault((s['route_name'], norm(s['name'])), sid)
+
+    def find(chap, route, name, cleared=None):
+        # exact (route, name) in the chapter; else the section of that name on the route it is cleared with (type 4 names
+        # 『本編  第7話[♪]「本編：ヴィルヘルムVer.」』 for 本編：ヴィルヘルムVer. 第7話[♪]); else one whose route extends the
+        # given one; else exact in another chapter
+        d, n = by_name[chap], norm(name)
+        cands = [d.get((route, n)), d.get((cleared, n)) if cleared else None]
+        cands += [sid for (r, nm), sid in d.items() if nm == n and norm(r).startswith(norm(route))]
+        cands = [c for c in dict.fromkeys(cands) if c is not None]
+        # with a route to clear it with, the candidate that has scenes on that route (本編 第7話-後編 has no ミミVer. scene;
+        # 本編：ミミVer. 第7話-後編 does)
+        hit = next((c for c in cands if cleared in scene_routes.get(c, ())), cands[0] if cands else None)
+        if hit is None:
+            hit = next((dd[(route, n)] for dd in by_name.values() if (route, n) in dd), None)
+        return hit
+
+    prev = defaultdict(list)                          # sections listing this one as next
+    for sid, (c, s) in master.items():
+        for n in s.get('next_section_id', []):
+            prev[n].append(sid)
+    sections, unresolved = {}, []
+    for u in base['AdventureSectionUnlockCondition']:
+        sid = u['section_id']
+        chap = master.get(sid, (sid // 1000, None))[0]
+        conds = []
+        for c in u['unlock_condition_list']:
+            text, t = c['text'], c['type']
+            cond = {'type': t, 'text': text}
+            m = COND_RES['with'].match(text) or COND_RES['route'].match(text)
+            if m:
+                cond['any'] = [[find(chap, m[1], m[2], m[3]), m[3]]]
+            elif (m := COND_RES['clear'].match(text)):
+                cond['any'] = [[find(chap, m[1], m[2]), None]]
+            elif t == 4:
+                cond['any'] = [[find(chap, r, n, r2), r2] for r, n, r2 in COND_RES['any'].findall(text)]
+            elif (m := COND_RES['quest'].match(text)):
+                # a battle (メインクエスト): the viewer has none; met once a section leading here is cleared
+                cond['quest'] = m[1]
+                cond['any'] = [[p, None] for p in prev.get(sid, [])]
+            elif t == 8:
+                cond['key'] = text.split('\n')[0]
+            if 'any' in cond and (not cond['any'] or any(a[0] is None for a in cond['any'])):
+                unresolved.append((sid, text))
+                cond['any'] = [a for a in cond['any'] if a[0] is not None]
+            conds.append(cond)
+        sections[sid] = {'all': conds}
+
+    # keys and the challenges that give them (AdventureChallenge prize type 7 = an AdventureScenarioBranchCondition id)
+    challenge = {x['prize']['prize_id']: x for x in base['AdventureChallenge'] if x['prize']['type'] == 7}
+    for x in base['AdventureChallenge']:
+        sections.setdefault(x['section_id'], {'all': []}).setdefault('challenges', []).append(
+            {'id': x['id'], 'text': x['text'], 'key': x['prize']['prize_id'] if x['prize']['type'] == 7 else None})
+    keys = {}
+    for k in base['AdventureScenarioBranchCondition']:
+        src_sec = k['scene_id'] // 10000
+        target = None
+        mm = re.search(r'「(.+)」の鍵', k.get('key_name', ''))
+        if mm:
+            cands = [i for i, (sec, x) in scene_of.items() if sec == src_sec and norm(x['name']) == norm(mm[1])]
+            target = min(cands) if cands else None
+        ch = challenge.get(k['id'])
+        keys[k['id']] = {'name': k.get('key_name', ''), 'how': k['unlock_condition'], 'type': k['unlock_type'],
+                         'source': k['scene_id'], 'section': src_sec, 'target': target,
+                         'challenge': {'id': ch['id'], 'section': ch['section_id'], 'text': ch['text']} if ch else None}
+
+    # rebuilt sections: which choice options lead into a key's target scene, and which lines announce a key
+    targets = defaultdict(dict)                       # section -> {target scene num: key id}
+    for kid, k in keys.items():
+        if k['target'] and k['type'] >= 7:
+            targets[k['section']][k['target'] % 10000] = kid
+    locks, key_lines = {}, {}
+    for fname in sorted(f for f in rebuilt if re.fullmatch(r'ch\d+_s\d+\.json', f)):
+        sid = int(re.search(r'_s(\d+)', fname)[1])
+        lines = json.load(open(os.path.join(A, 'rebuild', 'annotated', fname), encoding='utf-8'))
+        by = {x['scenario_id']: x for x in lines}
+        for x in lines:
+            mk = re.search(r'「(.+)」の鍵を入手', x.get('msg_text', ''))
+            if mk:   # the key of this section's challenges whose name is closest (the rebuild's OCR may differ by a character)
+                cand = [kid for kid, k in keys.items() if k['challenge'] and k['challenge']['section'] == sid]
+                best = max(cand, key=lambda kid: difflib.SequenceMatcher(None, keys[kid]['name'], mk[0]).ratio(), default=None)
+                if best:
+                    key_lines.setdefault(sid, {})[x['scenario_id']] = best
+            if len(x['branch_list']) < 2 or sid not in targets:
+                continue
+            here = x.get('_src', {}).get('scene')
+            for opt, b in enumerate(x['branch_list']):
+                # follow the option's single path a few lines, past the lines left in the choice's own scene
+                n, seen = b['transition_list'][0]['next_scenario_id'], []
+                for _ in range(8):
+                    y = by.get(n)
+                    if not y:
+                        break
+                    sc = y.get('_src', {}).get('scene')
+                    if sc is not None and sc != here and sc not in seen:
+                        seen.append(sc)
+                    if len(y['branch_list']) != 1 or len(seen) >= 2:
+                        break
+                    n = y['branch_list'][0]['transition_list'][0]['next_scenario_id']
+                kid = next((targets[sid][s] for s in seen if s in targets[sid]), None)
+                if kid and keys[kid]['source'] % 10000 == here:
+                    locks.setdefault(sid, {}).setdefault(x['scenario_id'], {})[opt] = kid
+
+    # chapters: condition 5 = a main-quest stage cleared (QuestBattleStage, area = the story chapter it follows)
+    quest = {}
+    p = os.path.join(A, 'server', 'common_GetBaseData', 'type=AdventureSection,key=1.decoded.json')
+    if os.path.exists(p):
+        for area in json.load(open(p, encoding='utf-8')).get('QuestBattleStage', []):
+            for st in area.get('stage_list', []):
+                quest[st['id']] = st['name']
+    chapters = {}
+    for u in base['AdventureChapterUnlockCondition']:
+        conds = []
+        for c in u['unlock_condition_list']:
+            name = quest.get(c['condition_val2'], str(c['condition_val2']))
+            conds.append({'quest': name, 'text': f'メインクエスト「{name}」をクリアする',
+                          'after': (c['condition_val2'] // 100) % 100})
+        chapters[u['chapter_id']] = {'all': conds}
+    for s in base.get('AdventureChapterShortcut', []):
+        chapters.setdefault(s['chapter_id'], {'all': []})['shortcut'] = {'name': s['name'], 'msg': s['msg']}
+    print(f"progression: {len(sections)} sections ({len(unresolved)} conditions unresolved), {len(keys)} keys, "
+          f"{sum(len(v) for v in locks.values())} locked choices, {sum(len(v) for v in key_lines.values())} key lines")
+    for sid, text in unresolved:
+        print('   unresolved', sid, text.replace('\n', ' '))
+    return {'sections': sections, 'keys': keys, 'locks': locks, 'keyLines': key_lines, 'chapters': chapters}
+
+
 def main():
     os.makedirs(os.path.join(OUT, 'scenario'), exist_ok=True)
     os.makedirs(os.path.join(OUT, 'reference'), exist_ok=True)
@@ -51,11 +216,15 @@ def main():
             if os.path.exists(vid):
                 shutil.copy2(vid, os.path.join(OUT, 'scenario', os.path.basename(vid)))
             m = master.get(sid, {})
+            # the chart (ScrollViewSections): grid cell sec_pos_x / sec_pos_y, root, chapter END, IF route (cell prefab 02)
             secs.append({'id': sid, 'file': fname, 'name': m.get('name', ''), 'route': m.get('route_name', ''),
                          'summary': m.get('summary', ''), 'next': m.get('next_section_id', []),
                          'rebuilt': fname in rebuilt, 'playable': fname in rebuilt or ch['id'] in server_playable,
                          'videos': os.path.exists(vid),
-                         'scenes': [{'num': x['scene_num'], 'name': x['name'], 'anime': bool(x.get('is_anime'))}
+                         'pos': [m.get('sec_pos_x', 0), m.get('sec_pos_y', 0)], 'root': bool(m.get('is_root')),
+                         'end': bool(m.get('is_end')), 'if': m.get('route_type') == 1,
+                         'scenes': [{'num': x['scene_num'], 'name': x['name'], 'anime': bool(x.get('is_anime')),
+                                     'id': x['id'], 'route': x.get('route_name', ''), 'end': bool(x.get('is_end'))}
                                     for x in scenes.get(sid, [])]})
         index.append({'id': ch['id'], 'name': ch['name'], 'title': ch['title'], 'sections': secs})
     # calibration sections (make_calibration.py), with _src pointing at real-client captures where one has been
@@ -73,6 +242,7 @@ def main():
     if cal:
         index.append({'id': 99, 'name': 'calibration', 'title': 'calibration', 'sections': cal})
     write_json(os.path.join(OUT, 'index.json'), index, indent=1)
+    write_json(os.path.join(OUT, 'progression.json'), progression(base, rebuilt), indent=1)
 
     # speaker name -> Live2D character id, from the game's own speaker tags: each server
     # line flags its speaking cast slot in talk_chara ("0\n1": the second of two), set on

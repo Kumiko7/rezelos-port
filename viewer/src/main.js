@@ -381,9 +381,9 @@ async function main() {
     if (!cands.length && s.chapter.id === 0) cands = story.filter(x => x.chapter.id > 0).slice(0, 1);
     const scene = last?._src?.scene;
     const firstScene = x => Math.min(...x.scenes.map(c => c.num));
-    const follows = cands.filter(x => scene != null && x.route.startsWith('本編') && firstScene(x) === scene + 1);
+    let follows = cands.filter(x => scene != null && x.route.startsWith('本編') && firstScene(x) === scene + 1);
     const lastScene = Math.max(...s.scenes.map(c => c.num));
-    const pick = follows.length === 1 ? follows[0] : cands.length === 1 ? cands[0] : null;
+    let pick = follows.length === 1 ? follows[0] : cands.length === 1 ? cands[0] : null;
     // button labels: English on the developer card, Japanese in the game shell
     const L = (en, jp) => ({ en, jp, toString: () => en });
     const again = [L('Play this section again', 'もう一度プレイ'), () => (shell ? shell.startStory(section, null, { titleCard: true }) : play(section, null, null, { titleCard: true })), 'secondary'];
@@ -406,7 +406,16 @@ async function main() {
           again, menu]);
       return;
     }
-    shell?.markCleared(section.id);
+    // cleared on the route of the scene it ended in (shell/progress.js: section locks, keys); with the story locks on, only
+    // the sections that this opens (or that were open) are offered
+    if (shell) {
+      shell.markCleared(s, last);
+      const open = x => shell.prog.sectionOpen(x);
+      cands = cands.filter(open);
+      follows = follows.filter(open);
+      if (pick && !open(pick)) pick = null;
+      if (!pick) pick = follows.length === 1 ? follows[0] : cands.length === 1 ? cands[0] : null;
+    }
     const kicker = label(s);
     if (pick) {
       notice({ kicker, title: 'Section clear', text: `Next: <b>${esc(label(pick))}</b>`, jpTitle: 'セクションクリア', jpText: `次は ${label(pick)}` },
@@ -608,7 +617,13 @@ async function main() {
     player.blockInput = () => shell.active;            // taps on the shell never reach the story
     gameReady.then(() => { if (shell.screen !== 'game') player.gui.view.visible = false; });
     // the resume point follows the story line by line (its thumbnail is taken when leaving for home)
-    player.addEventListener('line', () => { if (shell.screen === 'game') shell.autosave(false); });
+    player.addEventListener('line', e => {
+      if (shell.screen !== 'game') return;
+      shell.autosave(false);
+      shell.lineShown(current, e.detail.line);        // a line announcing a key earns it
+    });
+    // choice options that need a key (shell/progress.js): the player shows them locked and does not let them be picked
+    player.choiceLock = line => shell.prog.choiceLocks(current, line);
     await shell.show('home');
     shell.warm();
   }
