@@ -11,12 +11,13 @@ cached master data) holding the home cues by name. So:
      decoded with vgmstream into archive/voice/vo_sim_home/<bank>__<cue>.wav and as Opus into viewer/public/voice/home/
   3. the balloon text: a Whisper transcript of each clip (analysis/scripts/asr_voices.py, GPU; a candidate, not the
      client's msg), archive/voice/vo_sim_home/asr.json, then the hand fixes in viewer/tools/home_voice_fixes.json
-     ({clip: text}: misheard words, punctuation), which win
+     (rules: [character, regex, replacement] for misheard names and words; clips: {clip: text}) and punctuate();
+     the silent placeholder cues are left out
   4. viewer/public/data/home_voices.json: {model: {<kind>: [{v: <file>, t: <text>}]}} (kinds: CUES), text_src asr
 
 Each step skips what exists. usage: extract_home_voices.py [--no-asr] [--limit N]
 """
-import argparse, base64, glob, gzip, json, os, re, shutil, subprocess, sys, tempfile
+import argparse, base64, glob, gzip, json, os, re, shutil, subprocess, sys, tempfile, wave
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 ASSETS = os.path.join(ROOT, 'archive', 'files', 'AssetBundle', 'assets')
@@ -100,19 +101,61 @@ def main():
         subprocess.run([sys.executable, '-I', '-X', 'utf8', ASR, asr_file, WAVS], check=True)
     asr = json.load(open(asr_file, encoding='utf-8')) if os.path.exists(asr_file) else {}
     fixes = json.load(open(FIXES, encoding='utf-8')) if os.path.exists(FIXES) else {}
-    text = lambda k: fixes.get(k, asr.get(k, {}).get('text', ''))
+    rules = [(f, re.compile(p), r) for f, p, r in fixes.get('rules', [])]
+    used = set()
+
+    def text(k):
+        if k in fixes.get('clips', {}):
+            return fixes['clips'][k]
+        t, fam = asr.get(k, {}).get('text', ''), family(k)
+        for _ in range(2):   # a rule may only match after another has run
+            for i, (f, p, r) in enumerate(rules):
+                if f in ('*', fam) and p.search(t):
+                    t = p.sub(r, t)
+                    used.add(i)
+        return punctuate(t)
+
+    silent = {k for k in asr if silent_wav(os.path.join(WAVS, k + '.wav'))}
     data = {}
     for m, bs in models.items():
         e = {}
         for kind, cues in CUES.items():
             e[kind] = [{'v': f'{b}__{c}', 't': text(f'{b}__{c}')}
-                       for b in bs for c in cues if os.path.exists(os.path.join(OUT, f'{b}__{c}.ogg'))]
+                       for b in bs for c in cues
+                       if os.path.exists(os.path.join(OUT, f'{b}__{c}.ogg')) and f'{b}__{c}' not in silent]
         if any(e.values()):
             data[m] = e
     json.dump({'text_src': 'asr', 'models': data}, open(DATA, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     n = sum(len(v) for e in data.values() for v in e.values())
     blank = sum(1 for e in data.values() for v in e.values() for x in v if not x['t'])
-    print(f'-- home_voices.json: {len(data)} models, {n} clips, {blank} without text', flush=True)
+    print(f'-- home_voices.json: {len(data)} models, {n} clips, {blank} without text, {len(silent)} silent clips left out',
+          flush=True)
+    if rules and not a.limit:
+        unused = [fixes['rules'][i] for i in range(len(rules)) if i not in used]
+        print(f'-- fixes: {len(used)} of {len(rules)} rules applied' + (f'; unused: {unused}' if unused else ''), flush=True)
+
+
+def silent_wav(path):
+    """a cue the bank holds as a placeholder: all-zero samples (17 of them, all 0.5 s; Whisper made up a line for each)"""
+    if not os.path.exists(path):
+        return False
+    with wave.open(path) as w:
+        return not any(w.readframes(w.getnframes()).strip(b'\0'))
+
+
+def punctuate(t):
+    """the transcript's punctuation as the game writes its lines: full-width ? and !, a pause where Whisper left a space
+    (a line spaced word by word is joined up), and a closing 。 where the line ends without a mark"""
+    q, x = '？', '！'   # full-width ? !
+    t = t.strip().replace('?', q).replace('!', x)
+    if t.count(' ') >= 6 and t.count(' ') > len(t) / 6:
+        t = t.replace(' ', '')
+    t = re.sub(rf'(?<=[^\sA-Za-z0-9、。{q}{x}…])\s+(?=[^\sA-Za-z0-9])', '、', t)
+    t = re.sub(rf'(?<=[、。{q}{x}…])\s+', '', t)
+    t = re.sub(r'\s+', ' ', t).replace('、' + q, q).replace('、' + x, x)
+    if t and not re.search(rf'[。{q}{x}…〜ー~♪」』)]$', t):
+        t += '。'
+    return t
 
 
 if __name__ == '__main__':

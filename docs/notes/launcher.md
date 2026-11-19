@@ -266,8 +266,16 @@ full screen from F11 (needs a real key press), the idle and greeting cues by ear
   `home_birthday` (a new 誕生日 setting, month and day: the client's profile birthday, `USER_BIRTHDAY_INVALID` in the
   dump), else with the hour's cue. 3,391 clips (215 MB). `home_present` (a present waiting) has nothing to trigger it here
   and is not played.
-- **Balloon text**: `extract_home_voices.py` transcribes the clips with Whisper (`asr_voices.py`) and applies hand fixes
-  from `viewer/tools/home_voice_fixes.json` (`{clip: text}`), which win over the transcript.
+- **Balloon text**: `extract_home_voices.py` transcribes the clips with Whisper (`asr_voices.py`, large-v3; 3,391 clips,
+  2,048 distinct lines, about 2 h 15 min with a game on the same GPU) and applies `viewer/tools/home_voice_fixes.json`:
+  317 rules (`[character, regex, replacement]`, `*` for all, applied in order twice) written after reading every line by
+  character. They correct misheard names and terms (卿 heard as K / ケイ, 凡愚 as ボング, ベティー, にーちゃ, 禁書庫,
+  ヴィルヘルム, テュフォン, ダフネ, ヘータロー, ロム爺, 王都, 王選, 亜人, 地竜, 剣聖, 白鯨, 微精霊, 大瀑布, 菓子 heard as 歌詞) and
+  obvious word errors. `clips` (`{clip: text}`) can replace a single line outright; none does yet. `punctuate()` then
+  converts ? and ! to full-width, turns Whisper's spaces into 、 (a line spaced word by word is joined), and adds a closing
+  。 to the ~800 lines without one. The 17 all-zero placeholder cues (16 `home_birthday`, one `home_tanabata`, 0.5 s
+  each, which Whisper transcribed as ご視聴ありがとうございました) are left out. Still a transcript, not the client's text: a word
+  that was unclear and not obviously wrong was left as heard (some terms, such as ホロウ and 初巻, were not resolved).
 - **Home-character screen**: the preview window is the top half of the frame (800 high; the model at 0.8); a tap on a row
   or 設定する shows the look and it says one of its touch lines as it comes on, mouth moving. Each row's icon is the look's
   card face (`data/model_faces.json`: the lowest-numbered card drawn with that Live2D model, else a sibling look's; 124 of
@@ -290,8 +298,11 @@ Checked in the preview: the section select of chapter 1 scrolled to 第10話 ミ
 a row tap on the home-character screen played `emilia005__home_likeup02` on the hood look with its mouth moving; 250
 random taps on rows and 設定する left the preview model animating; a model's state cleared by hand came back within a
 second; the birthday set to today greeted with `home_birthday`; story → gallery → chara → gallery → chara → home with no
-console errors; the picture viewer's controls inside the canvas. Not checked: the transcripts (Whisper waits for the
-GPU), the dated greetings by ear, timings in a focused window (the preview pane was throttled to a few frames a second).
+console errors; the picture viewer's controls inside the canvas; after the transcripts, a home tap showed its line in the
+balloon with no console errors, every rule applied at least once, no line left with a space or without a closing mark,
+and the rules that apply to all characters audited by the characters they touched. Not checked: the transcripts against
+the audio line by line, the dated greetings by ear, timings in a focused window (the preview pane was throttled to a few
+frames a second).
 
 ## Checked (preview on a separate port; the 5180 viewer belonged to another session)
 
