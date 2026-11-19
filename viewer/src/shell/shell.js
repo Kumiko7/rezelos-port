@@ -340,11 +340,10 @@ export class Shell {
   }
 
   // A home line: a single clip, or a pair card's parts said in turn (Home2.Serif.PairVoiceControl: each part by its
-  // speaker, with its motion, the balloon's tail on that side, 0.5 s between parts). Resolves when it ends or is cut.
+  // speaker, with its motion, its text in the same balloon, 0.5 s between parts). Resolves when it ends or is cut.
   async homeLine(models, chara, x, balloon, state, motion = true) {
     if (!x.parts) {
       if (motion) this.homeGesture(models[0], chara, state);
-      balloon?.side?.(-1);
       return this.homeVoice(models[0]?.m, x, balloon);
     }
     const seq = this.homeSeq = (this.homeSeq || 0) + 1;
@@ -352,7 +351,6 @@ export class Shell {
       if (this.homeSeq !== seq) return;
       const sp = models[p.who] || models[0];
       if (motion) this.homeGesture(sp, chara, state);
-      balloon?.side?.(p.who);
       await this.homeVoice(sp?.m, p, balloon, true);
       if (this.homeSeq !== seq) return;
       if (i < x.parts.length - 1) await new Promise(r => setTimeout(r, 500));
@@ -413,14 +411,17 @@ export class Shell {
     screen.charaModel = m;
     screen.charaModel2 = models[1]?.m || null;
 
-    // the balloon above its left shoulder (root_balloon: it does not move, Serif.View.Show only fills it); with a pair its
-    // tail turns to the one speaking (the client's large balloon: parts_l / parts_r by is_right)
+    // The balloon (home_ui fix_root/root_balloon, top-centre anchor, pivot at its left edge: 540 x 223 at -556.7, -315.3,
+    // with home_balloon_cell, base_balloon_01 sliced to 457 x 181, centred in it). It does not move (Serif.View.Show only
+    // fills it) and has no left/right form: with a pair it stays as it is. (The large balloon with a tail turned to the
+    // speaker, root_balloon_l / parts_l / parts_r, belongs to the zoomed home, home_ui_balloon: the menus faded out, the
+    // balloon low on the screen; normal home fades it to nothing.) txt_talk: Matisse 36 in 367 x 99, 24 above the
+    // centre, wrapped; the client cut longer text off (ellipsis), here it shrinks to its 20 minimum first (the lines are
+    // transcripts of the voices, most 20-60 characters: the cell was laid out for 20).
     const balloon = new PIXI.Container();
-    balloon.position.set(FW / 2 - 250, 250);
-    const bimg = imgAt('base_balloon_01', 0, 0, 540, 223);
-    balloon.addChild(bimg);
-    balloon.text = labelAt(balloon, '', -4, -24, { size: 36, color: '#51505a', w: 440, h: 99, wrap: true });
-    balloon.side = who => { bimg.scale.x = Math.abs(bimg.scale.x) * (who === 1 ? -1 : 1); };
+    balloon.position.set(FW / 2 - 556.7 + 540 / 2, 315.3);
+    balloon.addChild(imgAt('base_balloon_01', 0, 0, 457, 181));
+    balloon.text = labelAt(balloon, '', -4, -24, { size: 36, min: 20, color: '#51505a', w: 367, h: 99, wrap: true, lineSpacing: 13 });
     balloon.visible = false;
     f.addChild(balloon);
 

@@ -334,8 +334,16 @@ Follow-ups the same day:
     `speakers` overrides it. In home_voices.json a pair line is `{parts: [{v, t, who}]}`.
   - **Screens**: home, story select and the home-character preview stand the two at ±200 (the story select ±130, or the
     left one is cut by the frame). A line's parts play in turn (`Shell.homeLine`): each part's speaker gestures and mouths
-    it, the balloon's tail turns to that speaker (the small balloon mirrored; the client may have used the large one), and
-    there is 0.5 s between parts. Both models' eyes follow the pointer.
+    it, its text in the same balloon, 0.5 s between parts. Both models' eyes follow the pointer.
+  - **Balloon (corrected the same day)**: `root_balloon`'s View points at both balloons (mActive = the small
+    home_balloon_cell, mActiveLarge = root_balloon_l, arrows parts_l / parts_r). The large one belongs to the zoomed home
+    (`home_ui_balloon` entry: the menus, mission and small balloon fade out, root_balloon_l fades in, 386 above the
+    bottom, its tail pointing up to the speaker); the out clip fades it to nothing again. On the normal home the small
+    balloon is the one seen, single or pair, with no left/right form. The first pair build mirrored it, which swung the
+    plate off to the left (imgAt places by the top-left corner) and left the text on the sky. It is now the client's
+    cell: base_balloon_01 sliced to 457 x 181, centred at (FW/2 - 286.7, 315.3); txt_talk 367 x 99, Matisse 36, line
+    spacing 13. The client cut longer text off (overflow ellipsis, a cell laid out for 20 characters); the transcripts
+    run 20-60, so the text shrinks to the prefab's 20 minimum first. The zoomed home is not built.
   - **Motions**: スバル (subaru_butler02) and ベアトリス (beatrice02) have no motions in the bundles. They are driven by
     subaru_butler01 / beatrice01 (`MOTION_DONOR` in live2d_motion.js), which have the same rigs (all 107 / 96 parameter
     ids shared).
