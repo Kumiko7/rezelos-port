@@ -466,9 +466,12 @@ Follow-ups the same day:
     that the page's own load can disturb). The file opened alone plays as a plain element.
   - **The fix.** `Stage.voiceMeter(a)`: the element plays as any `<audio>` does, and the level is read off a copy of
     its sound (`captureStream()` → MediaStreamSource → analyser, connected to nothing). The context is created with
-    `latencyHint: 'playback'`. Firefox has no `captureStream` (its `mozCaptureStream` takes the sound from the
-    element's output), so there the voice is routed as before. Used by `Stage.playVoice` (story) and
-    `Shell.homeVoice` (home).
+    `latencyHint: 'playback'`. Used by `Stage.playVoice` (story) and `Shell.homeVoice` (home).
+  - **Firefox.** The user confirmed the fix in Chrome, but Firefox still sounded bad when its voices were routed
+    through Web Audio. Firefox has no `captureStream`, and its `mozCaptureStream` takes the sound from the element's
+    output. So there the level is read off a twin element: the same file, started and paused with the voice, played
+    into the analyser only (a gain of 0 to the output). Checked in Chrome with an element's `captureStream` hidden:
+    the voice played and the twin metered 0.12. Not checked in Firefox itself.
   - **Checked.** On a home tap the mouth level followed the voice (peak 0.35, back to 0 at the end), and a story clip
     metered too (0.17). No console errors.
   - **Not checked.** The sound by ear (the user's), and `run.mjs compare` (lip sync in renders).

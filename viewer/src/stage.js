@@ -701,7 +701,9 @@ export class Stage {
   // and the level is read off a copy of its sound (captureStream). It used to be routed through Web Audio
   // (createMediaElementSource -> analyser -> output) to be measured, and in play it sounded worse than the same file
   // opened on its own, with the music off too (2026-11-19): what it then played through was Web Audio's own output.
-  // Firefox's mozCaptureStream takes the element's sound away from its output, so there it is routed as before.
+  // Firefox has no captureStream (its mozCaptureStream takes the element's sound away from its output), and routing the
+  // voice through Web Audio sounded as bad there: the level is read off a twin element instead, the same file played
+  // alongside it into the analyser only (a gain of 0 to the output keeps the graph running).
   voiceMeter(a) {
     let an = null, buf = null, src = null;
     try {
@@ -720,8 +722,15 @@ export class Stage {
         };
         a.addEventListener('playing', () => { try { hook(); } catch { /* no level */ } });
       } else {
-        src = ctx.createMediaElementSource(a);
-        src.connect(an); an.connect(ctx.destination);
+        const twin = new Audio(a.src);
+        twin.preload = 'auto';
+        src = ctx.createMediaElementSource(twin);
+        const mute = ctx.createGain();
+        mute.gain.value = 0;
+        src.connect(an); an.connect(mute); mute.connect(ctx.destination);
+        a.addEventListener('playing', () => { twin.currentTime = a.currentTime; twin.play().catch(() => {}); });
+        a.addEventListener('pause', () => twin.pause());
+        a.addEventListener('ended', () => twin.pause());
       }
     } catch { return null; }
     return () => {
