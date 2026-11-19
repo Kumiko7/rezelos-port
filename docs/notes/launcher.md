@@ -442,6 +442,25 @@ Follow-ups the same day:
     ASCII one (`(?=[!！])`).
   - **Punctuation fix.** `punctuate()` no longer adds 。 after a line ending in an ASCII full stop ('Thank you.').
   - **Result.** All 369 rules apply, and no clip is left without text.
+- **Gallery wheel**: the wheel scrolls the list under the pointer, the group list on the left or the cards on the
+  right. Before this the cards' grid took every wheel event. Checked: over the group list it scrolled 280 and left the
+  grid alone; over the 記憶結晶 grid (360) it scrolled the grid and left the list alone.
+- **First tap on home**: the first tap waited on what it plays. Its motions (the act, the state it goes on to, the talk
+  face) are each fetched and parsed on first use, and its clip was an element made on the spot. `Shell.warmHomeLines`
+  loads them when home is built: the look's tap motions with their exits (`nextState`; for a MOTION_DONOR look, the
+  donor's motions), and its touch and idle clips (`stage.preloadAudio`, a pair's parts too). Checked: 11 clips and 7
+  motions were loaded while home idled, and a first tap's voice started 16 ms after the tap.
+- **Voice quality in play** (the user still heard low quality in the game, with the cache cleared):
+  - **Recording test.** The game's own path was recorded through a ScriptProcessor tap: `takeAudio`, then
+    MediaElementSource, analyser and output. It matched the file decoded directly within 0.4 dB in each band from
+    0-1k to 16-20 kHz, with the same peak (0.910).
+  - **Rest of the path.** The AudioContext runs at 48 kHz, the voice's element volume is 1.0, and one tap starts one
+    clip. There is no service worker, and the server sends the 128k file (118,775 bytes, `no-cache`).
+  - **With the music.** Over the home music (bgm_sim_home at 0.4, its own peak 1.10) the loudest clip
+    (emilia005__home_nrm03, peak 0.91) goes over full scale at about a third of offsets, but only for a few samples
+    (worst 1.14). That would be an occasional click, not a constant loss.
+  - **Status.** The cause was not found in the viewer. Suggested to the user: play the clip's URL alone in the same
+    browser, and the game with the music off.
 - **Chapter select lag**:
   - **The cause.** The first open drew 13 chapter thumbnails (512×512) and the focused chapter's background
     (2048×2048) in one frame, a 56 ms stall. The build itself takes 2-3 ms.

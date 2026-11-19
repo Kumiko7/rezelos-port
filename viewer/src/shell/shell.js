@@ -16,6 +16,7 @@ import * as PIXI from 'pixi.js';
 import { CHARACTERS, DEFAULT_CHARACTER, getCharacter } from './characters.js';
 import { Progression } from './progress.js';
 import { W, H, family, talkTime } from '../stage.js';
+import { nextState } from '../live2d_motion.js';
 import {
   FW, FH, K, VIS_X0, VIS_W, initUI, t, img, imgAt, fill, label, labelAt, button, commonButton, roundButton, tween, ease,
   clip, ScrollList, settings, saveSettings, click,
@@ -403,6 +404,27 @@ export class Shell {
     x.m.animator.play('AC_' + x.id + '_' + mo);
   }
 
+  // The first tap on the home character waited on what it plays: the gesture's motions (the act, the state it goes on
+  // to, the talk face; each fetched and parsed on first use) and the clip (an element made on the spot, its file not yet
+  // fetched). Loaded ahead when home is built: the look's tap motions and its touch and idle clips (a pair's parts too).
+  async warmHomeLines(models, chara, voices) {
+    const motions = chara.tapMotions?.length ? chara.tapMotions : ['act_egao', 'act_hohoemu', 'act_bikkuri'];
+    for (const kind of ['touch', 'idle']) {
+      for (const x of voices?.[kind] || []) for (const v of x.parts ? x.parts.map(p => p.v) : [x.v]) this.stage.preloadAudio(`/voice/home/${v}.ogg`);
+    }
+    for (const x of models) {
+      const an = x.m?.animator;
+      if (!an) continue;
+      const names = [`AC_${an.id}_face_talk_normal`];       // (an.id: the model whose motions it plays, MOTION_DONOR)
+      for (const mo of motions) {
+        names.push(`AC_${an.id}_${mo}`);
+        const exit = await nextState(an.id, `AC_${an.id}_${mo}`).catch(() => null);
+        if (exit) names.push(`AC_${an.id}_${exit[0]}`);
+      }
+      await Promise.all(names.map(n => an.motion(n)));
+    }
+  }
+
   // A home line: a single clip, or a pair card's parts said in turn (Home2.Serif.PairVoiceControl: each part by its
   // speaker, with its motion, its text in the same balloon, 0.5 s between parts). Resolves when it ends or is cut.
   async homeLine(models, chara, x, balloon, state, motion = true) {
@@ -571,6 +593,7 @@ export class Shell {
       idleAt = performance.now();
       react('touch');
     });
+    this.warmHomeLines(models, chara, voices);
     f.addChild(tap);
     // IdleTime: left alone for 30 s (Control.IDLE_INTERVAL), the card's home_ignore cue, then again 30 s later
     let idleAt = performance.now();
@@ -1660,6 +1683,19 @@ export class Shell {
     f.addChild(names.view);
     const holder = new PIXI.Container();
     f.addChild(holder);
+    // the wheel scrolls the list under the pointer: the groups on the left, the cards elsewhere
+    const wheelList = {
+      wheel: (dy, e) => {
+        let onNames = false;
+        if (e && names.view.hitArea) {
+          const p = new PIXI.Point();
+          this.app.renderer.plugins.interaction.mapPositionToPoint(p, e.clientX, e.clientY);
+          const l = names.view.toLocal(p);
+          onNames = names.view.hitArea.contains(l.x, l.y);
+        }
+        (onNames ? names : grid)?.wheel(dy);
+      },
+    };
     const showGrid = () => {
       grid?.destroy();
       const items = groups[sel].items;
@@ -1681,8 +1717,8 @@ export class Shell {
         },
       });
       holder.addChild(grid.view);
-      screen.list = grid;
-      this.wheelTarget = grid;
+      screen.list = wheelList;
+      this.wheelTarget = wheelList;
     };
     showGrid();
     names.reveal(sel);
