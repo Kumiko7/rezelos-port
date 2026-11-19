@@ -11,6 +11,7 @@
 # MAX_BLOCKS=0 never stops (batch.sh): the wait grows by 30 min a block, up to 2 h.
 # STATUS=<file>: the current video is written there ("i/total id playlist", or the block it is waiting out); batch.sh
 # shows it.
+{ # the whole script is one block, read before it runs: editing the file cannot break a running copy
 dir=$1; shift
 mkdir -p "$dir"
 failed=()
@@ -51,3 +52,5 @@ for pl in "$@"; do
 done
 echo "downloaded $n into $dir; failed ${#failed[@]}"
 for f in "${failed[@]}"; do echo "  $f"; done
+exit
+}

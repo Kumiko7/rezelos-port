@@ -18,6 +18,7 @@
 #
 # The story channel (st) is downloaded but not read yet: its phone captures need their own geometry
 # (docs/notes/x1-coverage.md). When normalise/OCR support it, add st to READABLE; read_one already takes the source.
+{ # the whole script is one block, read before it runs: editing the file cannot break a running copy
 cd "$(dirname "$0")/../.." || exit 1
 B=archive/detect/batch
 mkdir -p "$B"
@@ -56,7 +57,13 @@ wait_gpu() {
 lane_download() {
   echo "== started $(date)"
   MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1440 analysis/scripts/download_playlists.sh "$SB_DIR" $(lists_of sb) || exit
-  MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1920 analysis/scripts/download_playlists.sh "$ST_DIR" $(lists_of st) || exit
+  local f
+  for f in $(lists_of st); do
+    # straightbet videos that failed (a clash, a network error) are retried before each story-channel playlist, so a
+    # chapter being read does not wait for the whole story channel
+    MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1440 analysis/scripts/download_playlists.sh "$SB_DIR" $(lists_of sb) || exit
+    MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1920 analysis/scripts/download_playlists.sh "$ST_DIR" "$f" || exit
+  done
   now "finished $(date '+%m-%d %H:%M')"
   echo "== finished $(date)"
 }
@@ -145,8 +152,8 @@ start_lane() {
   [ -f "$(cygpath -u "$bash_exe")" ] || bash_exe=$(cygpath -w "$BASH")
   powershell -NoProfile -Command "Start-Process -WindowStyle Hidden -FilePath '$bash_exe' -WorkingDirectory '$(cygpath -w "$PWD")' -ArgumentList 'analysis/scripts/batch.sh lane $1'"
 }
-stop_lanes() {
-  powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name='bash.exe'\" | ? { \$_.CommandLine -match 'batch\.sh lane' } | % { taskkill /T /F /PID \$_.ProcessId 2>\$null | Out-Null; \$_.ProcessId }" | tr -d '\r' | sed 's/^/stopped pid /'
+stop_lanes() {   # the lanes and what they started: Git Bash does not keep every child in the lane's process tree
+  powershell -NoProfile -Command "Get-CimInstance Win32_Process | ? { (\$_.Name -eq 'bash.exe' -and \$_.CommandLine -match 'batch\.sh lane|download_playlists\.sh|build_chapter\.sh') -or \$_.Name -eq 'yt-dlp.exe' -or (\$_.Name -eq 'python.exe' -and \$_.CommandLine -match 'normalize_recording|ocr_video|segment_ocr') } | % { taskkill /T /F /PID \$_.ProcessId 2>\$null | Out-Null; \$_.ProcessId }" | tr -d '\r' | sed 's/^/stopped pid /'
 }
 status() {
   local src lane total got read f n ids cnt r
@@ -177,7 +184,9 @@ status() {
   done
   echo "$line"
   [ -s "$B/process.failed" ] && echo "failed (retried on the next start): $(tr '\n' ' ' < "$B/process.failed")"
-  grep -h "^  " "$B/download.log" 2>/dev/null | tail -5 | sed 's/^/download failed:/'
+  # failures of the lane's latest start only (download_playlists.sh lists them indented after each playlist set)
+  awk '/^== started/ { buf = "" } /^  / { buf = buf "download failed:" $0 "
+" } END { printf "%s", buf }' "$B/download.log" 2>/dev/null | tail -5
   return 0
 }
 
@@ -196,3 +205,5 @@ case "$1" in
     status ;;
   *) echo "usage: batch.bat [status|stop]"; exit 1 ;;
 esac
+exit
+}
