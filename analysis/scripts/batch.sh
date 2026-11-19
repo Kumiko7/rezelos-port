@@ -11,8 +11,8 @@
 #             (archive/playlist_st_ch*.txt, height <= 1920) into recordings_st. download_playlists.sh: throttled; on
 #             YouTube's bot block it waits and retries (30 min, growing to 2 h while the block lasts); it does not
 #             give up.
-#   process   every downloaded video of a source the pipeline can read (READABLE): normalise, OCR, segment, one at a
-#             time, waiting while another GPU job runs. A chapter (2-8) whose straightbet recordings are all read is
+#   process   every downloaded video of a source the pipeline can read (READABLE): normalise, OCR, segment, by two
+#             workers in parallel; OCR waits while another GPU job runs (its own OCR is marked --by batch). A chapter (2-8) whose straightbet recordings are all read is
 #             then built, staged (build_chapter.sh: archive/scenario_build_chN, archive/rebuild_chN; nothing published).
 #             Once everything downloaded is read it waits for the download lane, and ends when that has ended.
 #
@@ -40,13 +40,13 @@ lists_of() {          # a source's playlists in download / reading order
 ids_of() { cat $(lists_of "$1") | cut -d'|' -f1 | tr -d '\r' | awk 'NF && !seen[$0]++'; }
 dir_of() { [ "$1" = sb ] && echo "$SB_DIR" || echo "$ST_DIR"; }
 is_read() { [ -f "archive/ocr_units/$1_$2.json" ]; }
-now() { echo "$*" > "$B/$LANE.now"; }
+now() { echo "$*" > "$B/$LANE${W:+.w$W}.now"; }   # a worker (W set) has its own line
 ps_count() { powershell -NoProfile -Command "$1" | tr -d '\r'; }
 lane_running() {
   [ "$(ps_count "@(Get-CimInstance Win32_Process -Filter \"Name='bash.exe'\" | ? { \$_.CommandLine -match 'batch\.sh lane $1' }).Count")" != 0 ]
 }
 gpu_others() {
-  ps_count "@(Get-CimInstance Win32_Process | ? { \$_.Name -match '^(python|node)' -and \$_.CommandLine -match '$GPU_JOBS' } | % { \$n = (\$_.CommandLine -split ' ' | ? { \$_ -match '\.(py|mjs)\$' } | select -first 1) -replace '.*[/\\\\]',''; if (\$n) { \$n } else { \$_.Name } } | select -unique) -join ', '"
+  ps_count "@(Get-CimInstance Win32_Process | ? { \$_.Name -match '^(python|node)' -and \$_.CommandLine -match '$GPU_JOBS' -and \$_.CommandLine -notmatch '--by batch' } | % { \$n = (\$_.CommandLine -split ' ' | ? { \$_ -match '\.(py|mjs)\$' } | select -first 1) -replace '.*[/\\\\]',''; if (\$n) { \$n } else { \$_.Name } } | select -unique) -join ', '"
 }
 wait_gpu() {
   local o
@@ -69,30 +69,69 @@ lane_download() {
 }
 
 # ---- process lane
-STEP=$B/process.step      # "src id step" while a step runs: if the lane is cut off, that step's output is partial
-undo_partial() {
-  [ -f "$STEP" ] || return 0
-  read -r src id step < "$STEP"
-  echo "redoing $step of ${src}_$id (cut off last time)"
-  case $step in
-    normalise) rm -f "archive/recordings/${src}_$id.mp4" ;;
-    ocr) rm -f "archive/ocr_raw/${src}_$id.jsonl" "archive/ocr_raw/${src}_$id.thumbs.npy" ;;
-    segment) rm -f "archive/ocr_units/${src}_$id.json" ;;
-  esac
-  rm -f "$STEP"
+# WORKERS workers each take one video through normalise -> OCR -> segment. One is usually normalising (CPU) while the
+# other runs OCR, and two OCRs at once read ~15% more than one (2026-11-19, docs/notes/x1-coverage.md: speed).
+WORKERS=2
+undo_partial() {          # a step file per worker, "src id step" while the step runs: a cut-off step's output is partial
+  local f src id step
+  for f in "$B"/process.step*; do
+    [ -f "$f" ] || continue
+    read -r src id step < "$f"
+    echo "redoing $step of ${src}_$id (cut off last time)"
+    drop_output "$src" "$id" "$step"
+    rm -f "$f"
+  done
 }
-run_step() {              # run_step <src> <id> <step> <command...>
-  local src=$1 id=$2 step=$3; shift 3
-  echo "$src $id $step" > "$STEP"
-  "$@" </dev/null || { echo "FAILED $step ${src}_$id"; undo_partial >/dev/null; echo "${src}_$id $step" >> "$B/process.failed"; return 1; }
-  rm -f "$STEP"
+drop_output() {           # drop_output <src> <id> <step>
+  case $3 in
+    normalise) rm -f "archive/recordings/$1_$2.mp4" ;;
+    ocr) rm -f "archive/ocr_raw/$1_$2.jsonl" "archive/ocr_raw/$1_$2.thumbs.npy" ;;
+    segment) rm -f "archive/ocr_units/$1_$2.json" ;;
+  esac
+}
+run_step() {              # run_step <src> <id> <step> <command...>   (in a worker: W is set)
+  local src=$1 id=$2 step=$3 f="$B/process.step.w$W"; shift 3
+  echo "$src $id $step" > "$f"
+  if ! "$@" </dev/null; then
+    echo "FAILED $step ${src}_$id"
+    drop_output "$src" "$id" "$step"
+    rm -f "$f"; echo "${src}_$id $step" >> "$B/process.failed"; return 1
+  fi
+  rm -f "$f"
 }
 read_one() {              # read_one <src> <id>: normalise, OCR, segment (the source decides the geometry)
   local src=$1 id=$2 v="archive/recordings/$1_$2.mp4"
   export PYTHONIOENCODING=utf-8
   [ -f "$v" ] || run_step "$src" "$id" normalise python -I analysis/scripts/normalize_recording.py "${src}_" "$(dir_of "$src")/$id.mp4" || return 1
-  [ -f "archive/ocr_raw/${src}_$id.jsonl" ] || run_step "$src" "$id" ocr .venv/Scripts/python -I analysis/scripts/ocr_video.py "$v" archive/ocr_raw || return 1
+  if [ ! -f "archive/ocr_raw/${src}_$id.jsonl" ]; then
+    wait_gpu
+    now "reading $src $id: OCR"
+    run_step "$src" "$id" ocr .venv/Scripts/python -I analysis/scripts/ocr_video.py "$v" archive/ocr_raw --by batch || return 1
+  fi
   run_step "$src" "$id" segment python -I analysis/scripts/segment_ocr.py "archive/ocr_raw/${src}_$id.jsonl" "archive/ocr_units/${src}_$id.json"
+}
+todo_ids() {              # todo_ids <src>: "i total id" of downloaded, unread, not failed videos
+  local total i=0 id
+  total=$(ids_of "$1" | wc -l)
+  for id in $(ids_of "$1"); do
+    i=$((i+1))
+    is_read "$1" "$id" && continue
+    grep -q "^$1_$id " "$B/process.failed" && continue
+    [ -f "$(dir_of "$1")/$id.mp4" ] && echo "$i $total $id"
+  done
+}
+worker() {                # in a subshell with W set: claims videos (a directory per video; mkdir is atomic) until none is left
+  local src i total id
+  for src in $READABLE; do
+    while read -r i total id; do
+      mkdir "$B/claim/${src}_$id" 2>/dev/null || continue
+      is_read "$src" "$id" && continue
+      now "reading $src $i/$total $id"
+      echo "w$W read ${src}_$id $(date '+%H:%M')"
+      read_one "$src" "$id"
+    done < <(todo_ids "$src")
+  done
+  rm -f "$B/process.w$W.now"
 }
 build_ready() {           # chapters 2-8 whose straightbet recordings are all read, not yet built with all of them
   local f n ids cnt
@@ -117,23 +156,20 @@ build_ready() {           # chapters 2-8 whose straightbet recordings are all re
 lane_process() {
   echo "== started $(date)"
   : > "$B/process.failed"
+  rm -f "$B"/process.w*.now
   undo_partial
   while true; do
-    local src id i total left=0
+    local src id left=0 w
+    rm -rf "$B/claim"; mkdir -p "$B/claim"
+    now "reading with $WORKERS workers"
+    for w in $(seq 1 $WORKERS); do ( W=$w; worker ) & done
+    wait
+    build_ready
     for src in $READABLE; do
-      total=$(ids_of "$src" | wc -l); i=0
       for id in $(ids_of "$src"); do
-        i=$((i+1))
-        is_read "$src" "$id" && continue
-        grep -q "^${src}_$id " "$B/process.failed" && continue
-        [ -f "$(dir_of "$src")/$id.mp4" ] || { left=$((left+1)); continue; }
-        wait_gpu
-        now "reading $src $i/$total $id"
-        echo "read ${src}_$id $(date '+%H:%M')"
-        read_one "$src" "$id"
+        is_read "$src" "$id" || grep -q "^${src}_$id " "$B/process.failed" || left=$((left+1))
       done
     done
-    build_ready
     [ $left -eq 0 ] && break
     if lane_running download; then
       now "waiting for downloads ($left recordings to read once they are downloaded)"; sleep 300
@@ -161,6 +197,9 @@ status() {
   for lane in download process; do
     if lane_running $lane; then s=running; else s="not running"; fi
     printf '%-9s %-12s %s\n' "$lane" "[$s]" "$(cat "$B/$lane.now" 2>/dev/null)"
+    if [ "$s" = running ]; then
+      for f in "$B/$lane".w*.now; do [ -f "$f" ] && printf '  worker %-13s %s\n' "$(basename "$f" .now | sed 's/.*\.w//')" "$(cat "$f")"; done
+    fi
   done
   for src in sb st; do
     total=0; got=0; read=0

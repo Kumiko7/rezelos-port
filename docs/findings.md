@@ -379,6 +379,33 @@ Merging the two sources (`build_sections.py`):
 
 Trial build with 22 of 35 straightbet videos: 16 new sections. Mixed sections grow by the other branches and replies: 1002 281 → 580 lines, 1009 95 → 125, 1010 205 → 250, 1014 80 → 88, 1019 147 → 187. There are 194 dialogue choices, 159 of them with each option's own replies. Sections from くりあ only are unchanged except where the larger bigram corpus settles a one-character OCR disagreement differently (1025: ねえ → ねー). Known leftovers: short lines (< 12 characters) are not distinctive enough to rejoin from a distance, so a few straightbet copies stay as separate tails (1009: 5, 1010: 3). The first choice's reply in 1014 picks up the メモリーPT tutorial popup.
 
+### Reading speed (2026-11-19, `docs/notes/x1-coverage.md`, "Speed")
+
+Measured on three straightbet chapter-3 recordings (4.5-7 min), the GPU otherwise idle:
+- **Where the time goes.** A 4.5-min video:
+  - normalise 27 s (libx264 medium, CPU);
+  - OCR 60 s (27-30 samples/s at 6/s; per sample, recognition 18.7 ms, detection 9.5 ms + 3.2 ms preprocessing,
+    decoding under 1 ms);
+  - segment 0.15 s.
+
+  The lane read slower (10-35 samples/s) whenever a game, video playback or another session's Whisper shared the
+  GPU.
+- **Adopted.**
+  - A line cache in `ocr_video.py`: a line in the same box as the previous sample, with pixels within 6, reuses its
+    recognition. +5-26%. No segmented unit changed on the three recordings; at a tolerance of 12 one did.
+  - Two reading workers in `batch.sh`: normalising overlaps OCR, and two OCRs read about 15% more than one. Three or
+    four add nothing.
+- **Rejected.**
+  - Detection on 4 samples per call: different numerics, 110 samples changed and one unit got worse (手段 read as 手設).
+  - Unpadded recognition batches: CUDA re-tunes every new shape, more than 10× slower.
+  - Fewer samples for auto-speed recordings: segmenting くりあ's at 3/s or 2/s lost or changed 16% / 22% of 4,229
+    units. `segment_ocr.py` is tuned for 6/s.
+  - NVENC for normalising: not needed once normalising overlaps OCR.
+  - Whisper (`asr_voices.py`):
+    - beam 1, or no timestamps: the same best-matching line for 212-216 of 238 chapter-1 clips, against 235 for a
+      re-run of the current settings;
+    - batching: faster-whisper batches within one file, and the clips are seconds long.
+
 ## Recreating the presentation
 
 The viewer replays rebuilt sections with the game's own UI, models and effects. What the server data never said is recovered from the recordings by rendering candidates and keeping the best match, or read directly from the game code and assets.

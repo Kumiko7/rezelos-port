@@ -92,6 +92,16 @@ episode number).
   (`vgmstream-cli`) to `archive/voice/wav/`: chapters 1-8 (`advs_chapterNN_sectionSSS`), plus 26 `advs_stage8xxxxx`
   packs (event or quest stages). No Whisper runs (GPU, per chapter when it is processed).
 
+## Speed (2026-11-19)
+
+Reading a straightbet video costs normalise about 0.1× its length (CPU) plus OCR about 0.2× (GPU). Tests and numbers
+are in `docs/findings.md` ("Reading speed"). Adopted:
+- the line cache in `ocr_video.py` (`--cache`, default 6; `-1` gives the earlier output exactly);
+- two workers in `batch.sh` (`WORKERS`), each taking a video through all three steps.
+
+Their OCR carries `--by batch`, so the GPU check waits only for other jobs. The story channel stays at 6 samples a
+second: fewer lost units on auto-speed recordings.
+
 ## Still to do per chapter (when it is processed)
 
 - **Story-channel recordings need their own geometry.** `normalize_recording.py` and the OCR box filters assume
