@@ -40,6 +40,7 @@ What stays manual is in docs/notes/x4-chapter-pipeline.md. State: archive/detect
 <stage>.log; a stage that is done is skipped, a failed stage stops the stages after it (fix, then run again).
 
 usage: chapter_pipeline.py run <N> [--sections 2011,2711] [--only stage,stage] [--verbose]
+       chapter_pipeline.py motions01      chapters 0-1: their motions only (lock open for motions; see motions01)
          --sections: a test on some sections; state in ch<N>_test/, outputs named *_ch<N>_test*, backup kept for
                      restore
        chapter_pipeline.py restore <backup dir>     undo a publish (a test): the files backed up come back, the
@@ -447,6 +448,94 @@ def status(n):
             print(f'  {s:12s} {"done" if os.path.exists(os.path.join(st, s + ".done")) else "-"}')
 
 
+class Ctx01:
+    """Chapters 0-1 (locked, rebuilt by hand): only their motions are redone (motions01)."""
+    def __init__(self):
+        self.tag = 'ch01'
+        self.state = os.path.join(D, 'batch', 'ch01')
+        os.makedirs(self.state, exist_ok=True)
+        self.files = sorted(os.path.basename(p) for p in glob.glob(os.path.join(A, 'scenario', 'ch00[01]_s*.json')))
+
+    def videos(self):
+        v = set()
+        for f in self.files:
+            p = os.path.join(A, 'rebuild', 'annotated', f)
+            for x in json.load(open(p, encoding='utf-8')) if os.path.exists(p) else []:
+                s = x.get('_src') or {}
+                v.update(c['video'] for c in (s.get('copies') or [{'video': s.get('video')}]) if c.get('video'))
+        return sorted(x for x in v if os.path.exists(os.path.join(A, 'frames', x + '.json'))
+                      or os.path.exists(os.path.join(A, 'recordings', x + '.mp4')))
+
+
+def motions01():
+    """Redo chapters 0-1's motions only (2026-11-20, docs/notes/d6-x1-faces.md): their D6 motions were read with
+    straightbet at x5. The chapter-1 lock is opened for the motion field only (apply_detections.py --open-motions), so
+    the apply stops if anything else would change; relock by hand afterwards (--relock, after checking the diff).
+    Stages, each skipped once done (archive/detect/batch/ch01/<stage>.done; logs <stage>.log):
+      backup       archive/backup/ch01_motions_<stamp>/ (published and annotated chapter 0-1 files, motions_d6.json)
+      frame_store  the recordings' frame stores (straightbet's x1 moments)
+      motions      run.mjs detect motions=traj ... over every chapter 0-1 section -> motions_ch01.json, merged
+      apply        apply_detections.py --open-motions, build_data.py
+      final        check_structure.py on chapters 0-1; diff_fields.py chapter 0-1 annotated files against the backup
+    """
+    ctx = Ctx01()
+    done = lambda s: os.path.exists(os.path.join(ctx.state, s + '.done'))
+    mark = lambda s: open(os.path.join(ctx.state, s + '.done'), 'w').write(datetime.datetime.now().isoformat())
+    print(f'chapters 0-1 motions: {len(ctx.files)} sections; state {os.path.relpath(ctx.state, ROOT)}', flush=True)
+    try:
+        if not done('backup'):
+            bk = os.path.join(A, 'backup', f'ch01_motions_{datetime.datetime.now():%Y%m%d_%H%M}')
+            for sub_, src in (('scenario', os.path.join(A, 'scenario')), ('annotated', os.path.join(A, 'rebuild', 'annotated'))):
+                os.makedirs(os.path.join(bk, sub_), exist_ok=True)
+                for f in ctx.files:
+                    if os.path.exists(os.path.join(src, f)):
+                        shutil.copy2(os.path.join(src, f), os.path.join(bk, sub_, f))
+            shutil.copy2(os.path.join(D, 'motions_d6.json'), os.path.join(bk, 'motions_d6.json'))
+            open(os.path.join(ctx.state, 'backup'), 'w').write(bk)
+            mark('backup')
+        if not done('frame_store'):
+            note(ctx, 'frame_store running')
+            run(ctx, 'frame_store', py('frame_store.py', 'build', *ctx.videos(), '--workers', '4'))
+            mark('frame_store')
+        if not done('motions'):
+            out = 'motions_ch01.json'
+            with GPU_LOCK:
+                wait_gpu(ctx, 'motions')
+                note(ctx, 'motions: run.mjs detect')
+                run(ctx, 'motions', ['node', 'viewer/tools/run.mjs', 'detect',
+                                     f'motions=traj&placement=keep&sightings=all&ss=1&ssres=0.5&smooth=high'
+                                     f'&files={",".join(ctx.files)}&out={out}', '--workers', '4'])
+            with PUBLISH_LOCK:
+                merge('motions_d6.json', out)
+            mark('motions')
+        if not done('apply'):
+            note(ctx, 'apply running')
+            with PUBLISH_LOCK:
+                run(ctx, 'apply', py('apply_detections.py', '--open-motions'))
+                run(ctx, 'apply', py('viewer/tools/build_data.py'))
+            mark('apply')
+        if not done('final'):
+            note(ctx, 'final running')
+            bk = open(os.path.join(ctx.state, 'backup')).read().strip()
+            run(ctx, 'final', py('check_structure.py', 'archive/scenario', '--json', 'archive/detect/structure_ch01.json'), ok=(0, 1))
+            now_dir = os.path.join(ctx.state, 'annotated_now')
+            shutil.rmtree(now_dir, ignore_errors=True)
+            os.makedirs(now_dir)
+            for f in ctx.files:
+                p = os.path.join(A, 'rebuild', 'annotated', f)
+                if os.path.exists(p):
+                    shutil.copy2(p, os.path.join(now_dir, f))
+            run(ctx, 'final', py('diff_fields.py', os.path.join(bk, 'annotated'), now_dir), ok=(0, 1))
+            mark('final')
+        note(ctx, 'finished: motions redone; check final.log (diff_fields), then relock: apply_detections.py --relock')
+        print('finished', flush=True)
+        return 0
+    except Exception as e:
+        note(ctx, f'stopped: {e}')
+        print(f'FAILED: {e}', flush=True)
+        return 1
+
+
 def main():
     a = sys.argv[1:]
     if not a:
@@ -457,6 +546,8 @@ def main():
         secs = {int(x) for x in a[a.index('--sections') + 1].split(',')} if '--sections' in a else set()
         only = set(a[a.index('--only') + 1].split(',')) if '--only' in a else set()
         sys.exit(run_chapter(int(a[1]), secs, only))
+    if a[0] == 'motions01':
+        sys.exit(motions01())
     if a[0] == 'restore':
         return restore(a[1])
     if a[0] == 'status':

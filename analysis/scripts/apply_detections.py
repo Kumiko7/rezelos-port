@@ -55,6 +55,9 @@ OVERRIDES = os.path.join(ARCHIVE, '..', 'analysis', 'overrides', 'lines.json')
 # Chapter 1 is locked (2026-11-18, docs/notes/ch1-lock.md): its detections are final and corrections go in by hand
 # (OVERRIDES). LOCK holds a hash of each locked section's published file; an apply that would change one stops before
 # writing anything, unless run with --relock (after an intended change: new overrides, a rule meant for every chapter).
+# --open-motions (2026-11-20) opens the lock for the motion field only: it records each locked file's hash with every
+# line's motion blanked, and while open an apply may change motions there but stops on any other change. --relock
+# closes it (docs/notes/ch1-lock.md, "Motions only").
 LOCK = os.path.join(ARCHIVE, '..', 'analysis', 'overrides', 'ch1_lock.json')
 LOCKED = re.compile(r'ch00[01]_s\d+\.json$')
 CARD_MIN, CARD_MARGIN = 0.6, 0.03
@@ -1508,8 +1511,29 @@ def main():
     # the chapter-1 lock, checked before anything is written
     lock = json.load(open(LOCK, encoding='utf-8')) if os.path.exists(LOCK) else {'sections': {}}
     digest = lambda text: hashlib.sha256(text.encode('utf-8')).hexdigest()
+
+    def no_motion(text):                        # the published file with every line's motion blanked
+        ls = json.loads(text)
+        for x in ls:
+            x['motion'] = ''
+        return digest(json.dumps(ls, ensure_ascii=False, indent=2))
+    if '--open-motions' in args and not scratch and lock.get('open') != 'motions':
+        # taken from the files as published now, before this apply
+        lock['motions_only'] = {n: no_motion(open(os.path.join(scenario, n), encoding='utf-8').read())
+                                for n in lock['sections'] if os.path.exists(os.path.join(scenario, n))}
+        lock['open'] = 'motions'
+        write_json(LOCK, dict(sorted(lock.items())))
+        print('lock opened for motions on', len(lock['motions_only']), 'sections')
     moved = [os.path.basename(q) for _, _, q, t in pending
              if LOCKED.search(q) and os.path.basename(q) in lock['sections'] and lock['sections'][os.path.basename(q)] != digest(t)]
+    if lock.get('open') == 'motions' and '--relock' not in args:
+        beyond = [n for n in moved if lock['motions_only'].get(n) != no_motion(next(t for _, _, q, t in pending if os.path.basename(q) == n))]
+        if beyond and not scratch:
+            sys.exit(f'locked sections would change beyond their motions: {", ".join(beyond)} (the lock is open for motions '
+                     'only; nothing written)')
+        if moved:
+            print(f'lock open for motions: {len(moved)} locked sections change their motions only')
+        moved = []
     if moved and not scratch and '--relock' not in args:
         sys.exit(f'locked sections would change: {", ".join(moved)} (nothing written; see docs/notes/ch1-lock.md, '
                  'or --relock after an intended change)')
@@ -1519,6 +1543,8 @@ def main():
                 open(path, 'w', encoding='utf-8').write(text)
     if '--relock' in args and not scratch:
         lock['sections'] = {os.path.basename(q): digest(t) for _, _, q, t in pending if LOCKED.search(q)}
+        lock.pop('open', None)
+        lock.pop('motions_only', None)
         lock['_doc'] = 'Hashes of the locked chapter-0/1 published files (apply_detections.py LOCK). Rewritten by --relock.'
         write_json(LOCK, dict(sorted(lock.items())))
         print('relocked', len(lock['sections']), 'sections' + (f' ({len(moved)} changed: {", ".join(moved)})' if moved else ''))

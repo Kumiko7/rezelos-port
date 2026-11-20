@@ -63,8 +63,8 @@ reads at 1 s of recording time and is not affected.
 
 ## Not done
 
-- **Chapters 0-1** keep their D6 motions read at x5: they are locked (ch1-lock.md), so a re-run is a decision of its own
-  (then `--relock` with a key-matched diff).
+- **Chapters 0-1**: redone by the batch's chapters lane first (`chapter_pipeline.py motions01`), with the lock open for
+  motions only (ch1-lock.md, "Motions only"); relocked by hand after reading the diff.
 - **Act variant tables** (`motion_variants.shard*.json`, `motion_groups.json`) were rendered with straightbet's old
   offset (+0.8 at x5 moments); the variants stage only renders cards with no table. Regrouping changes chapter 1's apply,
   so it waits with chapters 0-1.

@@ -160,3 +160,18 @@ afterwards passes the lock with identical files.
 - 164 motion conflicts and 2,058 near-tie motions, left as they are;
 - the D9 lines;
 - the bald thug of 1002:26 (no model found).
+
+## Motions only (2026-11-20)
+
+`apply_detections.py --open-motions` opens the lock for the motion field alone: it stores each locked file's hash with
+every line's `motion` blanked (`motions_only` in `ch1_lock.json`, `open: motions`), taken from the files as published
+then. While open, an apply may change motions in locked sections and stops on any other change ("would change beyond
+their motions", nothing written). `--relock` writes the new full hashes and closes it.
+
+Used for redoing chapters 0-1's D6 motions after straightbet turned out to be x1 (docs/notes/d6-x1-faces.md): the
+batch's chapters lane runs `chapter_pipeline.py motions01` once, before chapter 2 (state and logs in
+`archive/detect/batch/ch01/`: backup, frame_store, motions, apply, final). Afterwards: read `final.log` (diff_fields:
+only motion fields should have moved), then `apply_detections.py --relock`.
+
+Tested on a copy of the lock: opening it leaves today's files as they are; a changed motion keeps the blanked hash, a
+changed text breaks it.

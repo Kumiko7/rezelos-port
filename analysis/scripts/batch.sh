@@ -17,7 +17,8 @@
 #             workers in parallel; OCR waits while another GPU job runs (its own OCR is marked --by batch), so the
 #             chapter lane's GPU stages go first. Once everything downloaded is read it waits for the download lane,
 #             and ends when that has ended.
-#   chapters  chapter by chapter (CHAPTERS, in order; one is finished before the next starts): waits until its
+#   chapters  first, once: chapters 0-1's motions only (chapter_pipeline.py motions01; the lock opens for motions only,
+#             relocked by hand afterwards). Then chapter by chapter (CHAPTERS, in order; one is finished before the next starts): waits until its
 #             straightbet recordings are read, builds it (build_chapter.sh, staged), then runs chapter_pipeline.py:
 #             publish, backgrounds, frame store, cards, motions, audio and effect scans, text verification (the
 #             automated heavy stages; docs/notes/x4-chapter-pipeline.md lists what stays manual). A failed stage stops
@@ -149,6 +150,16 @@ chapter_read() {        # chapter_read <N>: "read total" of the chapter's straig
 lane_chapters() {
   echo "== started $(date)"
   local n r t cnt
+  # chapters 0-1 (locked, built by hand): their motions only, redone once (2026-11-20, straightbet read at x1 and face
+  # motions; the lock opens for the motion field only and is closed by hand: apply_detections.py --relock)
+  if [ ! -f "$B/ch01/final.done" ]; then
+    now "chapters 0-1: motions only (chapter_pipeline.py motions01; archive/detect/batch/ch01/)"
+    echo "motions chapters 0-1 $(date)"
+    if ! .venv/Scripts/python.exe -I -X utf8 analysis/scripts/chapter_pipeline.py motions01; then
+      now "stopped $(date '+%m-%d %H:%M'): chapters 0-1 motions: $(cat "$B/ch01/now" 2>/dev/null)"
+      echo "== chapters 0-1 stopped $(date)"; return
+    fi
+  fi
   for n in $CHAPTERS; do
     [ -f "archive/playlist_sb_ch$n.txt" ] || { echo "chapter $n: no straightbet playlist (story channel only; not readable yet), stopping here"; break; }
     while read -r r t < <(chapter_read "$n") && [ "$r" != "$t" ]; do
