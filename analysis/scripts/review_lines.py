@@ -1,0 +1,536 @@
+"""The override review: a cheap model reads a section's script, flags lines that look wrong, checks them against the
+recording on screenshots, proposes fixes and checks each fix on a fresh screenshot (docs/notes/override-review.md).
+
+Everything the reviewer does goes through this script; its workspace is archive/review/<section id>/ (state.json,
+script.txt, shots/). Accepted fixes are candidates: `export` turns them into analysis/overrides/lines.json entries for
+a stronger model to check and apply (docs/notes/manual-overrides.md).
+
+usage (section: 1019 or ch001_s1019.json):
+  review_lines.py script <section>                      write the text script (script.txt) and print its path
+  review_lines.py flag <section> <id> <kind> "<why>"    flag a line (kind: text speaker cast outfit expression bg other)
+  review_lines.py shots <section>                       render what is pending: flagged lines, proposed fixes
+  review_lines.py motions <model>                       the expressions (motions) a character model has
+  review_lines.py outfits <family>                      the models (outfits) of a character family, e.g. emilia
+  review_lines.py bgs <section>                         the backgrounds of the section and its chapter
+  review_lines.py fix <section> <id> field=value ... --why "<why>"   propose a fix (fields below; \\n = new line)
+  review_lines.py decide <section> <id> <ok|accept|reject|escalate> "<note>"
+  review_lines.py status <section>                      what is flagged, shot, fixed and decided
+  review_lines.py export <section>                      accepted fixes as override entries (for the stronger model)
+
+fix fields: msg_text, msg_character, character (model ids, up to 3, left to right, \\n between), motion (one per
+character entry, AC_<model>_act_<name>, '' for the idle pose), talk_chara, bg_picture
+"""
+import collections, glob, json, os, re, subprocess, sys
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+ANN = os.path.join(ROOT, 'archive', 'rebuild', 'annotated')
+PUB = os.path.join(ROOT, 'viewer', 'public')
+REVIEW = os.path.join(ROOT, 'archive', 'review')
+FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
+PANEL = (552, 814, 1080)          # x, w, h of the game panel in the normalised recordings
+SPEED = {'sb_': 5}                # straightbet's recordings run the game's x5 speed mode
+FIELDS = ('msg_text', 'msg_character', 'character', 'motion', 'talk_chara', 'bg_picture')
+KINDS = ('text', 'speaker', 'cast', 'outfit', 'expression', 'bg', 'other')
+MAX_FIXES = 3
+
+# the motions' act names (romaji) in English, for the script and the motion lists
+GLOSS = {
+    'normal': 'neutral', 'talk': 'talking', 'egao': 'big smile/laugh', 'hohoemu': 'gentle smile', 'ikaru': 'angry',
+    'punpun': 'pouting/annoyed', 'nayamu': 'troubled', 'odoroku': 'shocked', 'bikkuri': 'surprised',
+    'tameiki': 'sigh', 'unazuku': 'nod', 'uru': 'teary', 'shinken': 'serious', 'kangaeru': 'thinking',
+    'suneru': 'sulking', 'kanashimu': 'sad', 'doya': 'smug', 'cheek': 'blushing', 'kurushimu': 'in pain',
+    'kurusimu': 'in pain', 'kanrui': 'moved to tears', 'sakebu': 'shouting', 'kyodatsu': 'dazed/drained',
+    'komaru': 'perplexed', 'komatta': 'perplexed', 'zityou': 'self-mocking', 'zuboshi': 'caught out',
+    'syosou': 'impatient', 'konwaku': 'confused', 'kessin': 'determined', 'zetsubou': 'despair', 'zetubou': 'despair',
+    'oioi': 'exasperated', 'kandou': 'moved', 'kuyashii': 'frustrated', 'kuyasii': 'frustrated',
+    'kuyashigaru': 'frustrated', 'kuyamu': 'regretful', 'aseru': 'flustered', 'aseri': 'flustered',
+    'sumashi': 'composed', 'odoshi': 'threatening', 'kyun': 'smitten', 'gununu': 'grinding teeth', 'gekido': 'furious',
+    'tere': 'embarrassed', 'tereru': 'embarrassed', 'kyoton': 'blank/puzzled', 'itazura': 'mischievous',
+    'nedaru': 'pleading', 'kouyou': 'elated', 'akire': 'fed up', 'akireru': 'fed up', 'hukigen': 'displeased',
+    'utsumuku': 'looking down', 'akirame': 'resigned', 'katsu': 'scolding', 'attack': 'attacking', 'damage': 'hurt',
+    'tears': 'crying', 'naku': 'crying', 'shinpai': 'worried', 'huan': 'uneasy', 'kyohu': 'afraid', 'kyouhu': 'afraid',
+    'ikaku': 'menacing', 'nakiikari': 'crying in anger', 'uresinaki': 'happy tears', 'daikanki': 'overjoyed',
+    'shitoyaka': 'graceful', 'yubisashi': 'pointing', 'udekumi': 'arms folded', 'banzai': 'cheering',
+    'shinitakunai': "doesn't want to die", 'tsurai': 'pained', 'akubi': 'yawning', 'perori': 'licking lips',
+    'cyouhatu': 'taunting', 'kyorokyoro': 'looking around', 'koufun': 'excited', 'hoeru': 'roaring',
+    'furueru': 'trembling', 'shock': 'shocked', 'metozi': 'eyes closed', 'metoji': 'eyes closed', 'option': 'option',
+}
+
+
+def py(*a):
+    return [sys.executable, '-I', '-X', 'utf8', os.path.abspath(__file__), *a]
+
+
+# ---- data ----
+
+def section(sec):
+    sec = str(sec)
+    pat = sec if sec.endswith('.json') else f'ch*_s{sec}.json'
+    p = glob.glob(os.path.join(ANN, pat))
+    if not p:
+        sys.exit(f'no section {sec}')
+    name = os.path.basename(p[0])
+    sid = int(re.search(r'_s(\d+)', name).group(1))
+    lines = [x for x in json.load(open(p[0], encoding='utf-8')) if 'scenario_id' in x]
+    return name, sid, lines
+
+
+def workspace(sid):
+    d = os.path.join(REVIEW, str(sid))
+    os.makedirs(os.path.join(d, 'shots'), exist_ok=True)
+    return d
+
+
+def load_state(sid):
+    p = os.path.join(workspace(sid), 'state.json')
+    if os.path.exists(p):
+        return json.load(open(p, encoding='utf-8'))
+    return {'section': sid, 'lines': {}}
+
+
+def save_state(sid, st):
+    p = os.path.join(workspace(sid), 'state.json')
+    json.dump(st, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
+def models():
+    return set(os.listdir(os.path.join(PUB, 'live2d')))
+
+
+def family(model):
+    return re.match(r'[a-z]+', model).group(0) if model else ''
+
+
+def act(motion):
+    m = re.match(r'(?i)AC_.+?_(?:act|face)_(.*)$', (motion or '').strip())
+    return m.group(1) if m else ''
+
+
+def gloss(name):
+    base = re.sub(r'(_w|_soft|\d+)+$', '', name).rstrip('_')
+    base = re.sub(r'_soft$', '', base)
+    return GLOSS.get(base, '')
+
+
+def nxt(b):
+    t = (b.get('transition_list') or [{}])[0]
+    return t.get('next_scenario_label') or t.get('next_scenario_id')
+
+
+def one_line(s):
+    return (s or '').replace('\n', '／')
+
+
+# ---- script ----
+
+def cast_text(x):
+    """The cast the viewer draws: `character` for lines whose card was read or set, else the speaker's model."""
+    chars = [c.strip() for c in x['character'].split('\n') if c.strip()]
+    mots = (x.get('motion') or '').split('\n')
+    out = []
+    for i, c in enumerate(chars):
+        a = act(mots[i] if i < len(mots) else '')
+        out.append(c + (f' {a}({gloss(a)})' if a else ''))
+    return ' + '.join(out) if out else 'nobody'
+
+
+def norm(s):
+    return re.sub(r'\s', '', s or '')
+
+
+def partial_copy(x, by):
+    """The line that follows x when x looks like a partly typed copy of it: same speaker, a shorter text that the next
+    one starts with (its first glyphs; a frame taken mid-typing), seen less than 3 s before it. The build made a line
+    of the half-typed reading (2026-11-20: about a dozen in chapters 0-1). Not fixable by a field: the line should go."""
+    br = x['branch_list']
+    if len(br) != 1:
+        return None
+    y = by.get(nxt(br[0]))
+    if not y or y['msg_character'] != x['msg_character']:
+        return None
+    a, b = norm(x['msg_text']), norm(y['msg_text'])
+    head = 4 if len(a) >= 4 else len(a)
+    ta, tb = (x.get('_src') or {}).get('t'), (y.get('_src') or {}).get('t')
+    if head >= 2 and len(a) < len(b) and b.startswith(a[:head]) and ta is not None and tb is not None and 0 < tb - ta < 3:
+        return y['scenario_id']
+    return None
+
+
+def cmd_script(sec):
+    name, sid, lines = section(sec)
+    by = {x['scenario_id']: x for x in lines}
+    spk = json.load(open(os.path.join(PUB, 'data', 'speakers.json'), encoding='utf-8'))
+    out = []
+    names = collections.OrderedDict()
+    for x in lines:
+        if x['msg_character']:
+            names.setdefault(x['msg_character'], spk.get(x['msg_character']) or '')
+    out.append(f'# section {sid} ({name}): {len(lines)} lines')
+    out.append('# speakers (name -> usual model): ' + ', '.join(f'{k}={v or "?"}' for k, v in names.items()))
+    out.append('# format: #id speaker: text   [cast drawn: model act(expression)]   ／ = line break in the bubble')
+    out.append('# ▶ marks a change: BG (background), OUTFIT (a character\'s model differs from its last appearance), BGM')
+    out.append('# lines run in id order unless "-> #n" says where the next line is; a choice lists its options')
+    out.append('# ⚠PARTIAL COPY: the line looks like a half-typed reading of the next one (a build artefact): flag it')
+    out.append('#   (kind other) and escalate it; its screenshot shows typing in progress, which is not the line\'s text')
+    out.append('')
+    bg, scene, outfit, bgm = None, None, {}, None
+    for x in lines:
+        src = x.get('_src') or {}
+        marks = []
+        if src.get('scene') != scene:
+            scene = src.get('scene')
+            out.append(f'== scene {scene} ==')
+        if x.get('bg_picture') and x['bg_picture'] != bg:
+            marks.append(f'▶BG {x["bg_picture"]}' + ('' if bg is None else f' (was {bg})'))
+            bg = x['bg_picture']
+        if x.get('bg_music') and x['bg_music'] != bgm:
+            marks.append(f'▶BGM {x["bg_music"]}')
+            bgm = x['bg_music']
+        for c in [c.strip() for c in x['character'].split('\n') if c.strip()]:
+            f = family(c)
+            if f in outfit and outfit[f] != c:
+                marks.append(f'▶OUTFIT {f}: {outfit[f]} -> {c}')
+            outfit[f] = c
+        if x.get('video'):
+            out.append(f'#{x["scenario_id"]} [anime clip {x["video"]}]' + (' ' + ' '.join(marks) if marks else ''))
+            continue
+        cmds = [c for c in x.get('command') or [] if c and c not in ('setjunction',)]
+        sp = x['msg_character'] or '(narration)'
+        s = f'#{x["scenario_id"]} {sp}: {one_line(x["msg_text"])}   [{cast_text(x)}]'
+        if marks:
+            s += '  ' + ' '.join(marks)
+        p = partial_copy(x, by)
+        if p:
+            s += f'  ⚠PARTIAL COPY of #{p}? (escalate, do not fix the text)'
+        if any('quake' in c or 'playfx' in c for c in cmds):
+            s += '  {' + '; '.join(c.replace('<br>', ' ') for c in cmds if 'quake' in c or 'playfx' in c) + '}'
+        br = x['branch_list']
+        targets = [nxt(b) for b in br]
+        if len(br) > 1:
+            s += '\n    choice: ' + ' | '.join(f'「{one_line(b.get("msg_quote_subject") or b.get("msg_quote"))}」-> #{t}' for b, t in zip(br, targets))
+        elif targets and targets[0] != x['scenario_id'] + 1:
+            s += f'   -> #{targets[0] or "END"}'
+        out.append(s)
+    p = os.path.join(workspace(sid), 'script.txt')
+    open(p, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+    print(p)
+    print(f'{len(lines)} lines')
+
+
+# ---- flags, fixes, decisions ----
+
+def line_by_id(lines, i):
+    for x in lines:
+        if x['scenario_id'] == i:
+            return x
+    sys.exit(f'no line {i}')
+
+
+def cmd_flag(sec, i, kind, why):
+    name, sid, lines = section(sec)
+    x = line_by_id(lines, int(i))
+    if kind not in KINDS:
+        sys.exit(f'kind must be one of {KINDS}')
+    st = load_state(sid)
+    e = st['lines'].setdefault(str(i), {'flags': [], 'fixes': [], 'decision': None})
+    e['flags'].append({'kind': kind, 'why': why})
+    save_state(sid, st)
+    note = '' if (x.get('_src') or {}).get('video') else ' (this line has no recording: no screenshots)'
+    print(f'flagged #{i} ({kind}){note}')
+
+
+def validate(field, value, x):
+    have = models()
+    if field == 'character':
+        for c in [c.strip() for c in value.split('\n') if c.strip()]:
+            if c not in have:
+                fam = [m for m in sorted(have) if family(m) == family(c)]
+                return f'no model {c!r}; models of {family(c)!r}: {", ".join(fam) or "none"}'
+        if value.count('\n') > 2:
+            return 'at most 3 characters'
+    if field == 'motion':
+        for m in [m.strip() for m in value.split('\n') if m.strip()]:
+            mm = re.match(r'AC_(.+?)_((?:act|face)_.*)$', m)
+            if not mm or not os.path.exists(os.path.join(PUB, 'live2d', mm.group(1), 'motions', m + '.motion3.json')):
+                return f'no motion {m!r} (list them with: motions <model>)'
+    if field == 'bg_picture' and value and not os.path.exists(os.path.join(PUB, 'bg', value + '.png')):
+        return f'no background {value!r} (list them with: bgs <section>)'
+    return None
+
+
+def cmd_fix(sec, i, args):
+    name, sid, lines = section(sec)
+    x = line_by_id(lines, int(i))
+    why = None
+    if '--why' in args:
+        k = args.index('--why')
+        why = args[k + 1] if k + 1 < len(args) else None
+        args = args[:k] + args[k + 2:]
+    if not why:
+        sys.exit('a fix needs --why "<what the recording shows>"')
+    p = partial_copy(x, {y['scenario_id']: y for y in lines})
+    if p and any(a.startswith('msg_text=') for a in args):
+        sys.exit(f'#{i} looks like a partly typed copy of #{p}: the recording shows the text while it is typed. '
+                 f'Do not fix its text; escalate it: decide {sid} {i} escalate "partial copy of #{p}"')
+    sets = {}
+    for a in args:
+        if '=' not in a:
+            sys.exit(f'not field=value: {a!r}')
+        f, v = a.split('=', 1)
+        if f not in FIELDS:
+            sys.exit(f'field must be one of {FIELDS}')
+        v = v.replace('\\n', '\n')
+        err = validate(f, v, x)
+        if err:
+            sys.exit(err)
+        sets[f] = v
+    if 'character' in sets and 'motion' in sets and sets['motion'] and \
+            len(sets['motion'].split('\n')) != len([c for c in sets['character'].split('\n') if c.strip()]):
+        sys.exit('give one motion per character entry (\\n between, \'\' for idle)')
+    st = load_state(sid)
+    e = st['lines'].setdefault(str(i), {'flags': [], 'fixes': [], 'decision': None})
+    # fixes build on the line's accepted one (a background fixed, then the face): the new fix carries its fields too
+    base = next((f['set'] for f in reversed(e['fixes']) if f['status'] == 'accepted'), {})
+    sets = {**base, **sets}
+    if sum(f['status'] != 'accepted' for f in e['fixes']) >= MAX_FIXES:
+        sys.exit(f'#{i} has had {MAX_FIXES} fixes: decide it (accept the best one or escalate)')
+    if e['fixes'] and e['fixes'][-1].get('status') == 'proposed' and not e['fixes'][-1].get('shot'):
+        e['fixes'].pop()           # an unrendered proposal is replaced
+    e['fixes'].append({'n': len(e['fixes']) + 1, 'set': sets, 'why': why, 'status': 'proposed', 'shot': None})
+    e['decision'] = None
+    save_state(sid, st)
+    print(f'fix {len(e["fixes"])} for #{i} recorded: {json.dumps(sets, ensure_ascii=False)}; run shots to see it')
+
+
+def cmd_decide(sec, i, what, note):
+    name, sid, lines = section(sec)
+    st = load_state(sid)
+    e = st['lines'].get(str(i))
+    if not e:
+        sys.exit(f'#{i} is not flagged')
+    if what not in ('ok', 'accept', 'reject', 'escalate'):
+        sys.exit('decide: ok | accept | reject | escalate')
+    if what == 'accept':
+        if not e['fixes'] or not e['fixes'][-1].get('shot'):
+            sys.exit('accept takes the latest fix after its screenshots were rendered (run shots)')
+        e['fixes'][-1]['status'] = 'accepted'
+    if what == 'reject' and e['fixes']:
+        e['fixes'][-1]['status'] = 'rejected'
+    e['decision'] = {'what': what, 'note': note}
+    save_state(sid, st)
+    print(f'#{i}: {what}')
+
+
+# ---- screenshots ----
+
+def reference(video):
+    p = os.path.join(PUB, 'data', 'reference', video + '.json')
+    return json.load(open(p, encoding='utf-8'))['lines'] if os.path.exists(p) else []
+
+
+def rec_times(x):
+    """The recording and the times of its frames that match the viewer's two shots: 1 s of game time into the line,
+    and the end of the line (text in full)."""
+    src = x.get('_src') or {}
+    v, t = src.get('video'), src.get('t')
+    if not v or t is None:
+        return None
+    ref = reference(v)
+    u = min(ref, key=lambda r: abs(r['t'] - t)) if ref else {'t': t, 'end': t + 2}
+    speed = next((k for p, k in SPEED.items() if v.startswith(p)), 1)
+    end = max(u['t'], u['end'] - 0.15)
+    return v, min(u['t'] + 1 / speed, end), end
+
+
+def grab(video, t, out):
+    if os.path.exists(out):
+        return True
+    rec = os.path.join(ROOT, 'archive', 'recordings', video + '.mp4')
+    x, w, h = PANEL
+    r = subprocess.run([FFMPEG, '-v', 'error', '-y', '-ss', f'{t:.3f}', '-i', rec, '-frames:v', '1',
+                        '-vf', f'crop={w}:{h}:{x}:0', out], capture_output=True)
+    return r.returncode == 0 and os.path.exists(out)
+
+
+BUBBLE = (0, 76, 814, 330)        # the speech bubble in the panel (x0, y0, x1, y1), shown full size under the grid
+
+
+def sheet(cols, out, title):
+    """A grid: one column per (label, [early, full] image paths); rows: 1 s into the line, the line's end. Under it,
+    each column's bubble at the line's end at full size, to read the text."""
+    from PIL import Image, ImageDraw, ImageFont
+    W, H, HEAD = 407, 540, 34
+    try:
+        font = ImageFont.truetype('meiryo.ttc', 20)
+    except OSError:
+        font = ImageFont.load_default()
+    bw, bh = BUBBLE[2] - BUBBLE[0], BUBBLE[3] - BUBBLE[1]
+    grid_h = HEAD * 2 + H * 2
+    img = Image.new('RGB', (max(W * len(cols), bw), grid_h + len(cols) * (HEAD + bh)), (30, 30, 30))
+    d = ImageDraw.Draw(img)
+    d.text((8, 6), title, fill=(255, 255, 255), font=font)
+    for c, (label, paths) in enumerate(cols):
+        d.text((c * W + 8, HEAD + 6), label, fill=(255, 220, 120), font=font)
+        for r, p in enumerate(paths):
+            if p and os.path.exists(p):
+                img.paste(Image.open(p).convert('RGB').resize((W, H)), (c * W, HEAD * 2 + r * H))
+            else:
+                d.text((c * W + 8, HEAD * 2 + r * H + 8), 'missing', fill=(255, 80, 80), font=font)
+        if c:
+            d.line([(c * W, HEAD), (c * W, grid_h)], fill=(200, 200, 200), width=2)
+        y = grid_h + c * (HEAD + bh)
+        d.text((8, y + 6), f'{label}: text bubble at the end of the line', fill=(255, 220, 120), font=font)
+        if paths[-1] and os.path.exists(paths[-1]):
+            img.paste(Image.open(paths[-1]).convert('RGB').crop(BUBBLE), (0, y + HEAD))
+    d.line([(0, HEAD * 2 + H), (W * len(cols), HEAD * 2 + H)], fill=(200, 200, 200), width=2)
+    img.save(out)
+
+
+def cmd_shots(sec):
+    name, sid, lines = section(sec)
+    st = load_state(sid)
+    d = workspace(sid)
+    sd = os.path.join(d, 'shots')
+    by = {x['scenario_id']: x for x in lines}
+    orig, fixes = [], []
+    for k, e in st['lines'].items():
+        i = int(k)
+        if e.get('decision'):
+            continue
+        if not rec_times(by[i]) or by[i].get('video'):
+            continue
+        if not e.get('shot'):
+            orig.append(i)
+        f = e['fixes'][-1] if e['fixes'] else None
+        if f and f['status'] == 'proposed' and not f.get('shot'):
+            fixes.append((i, f))
+            if not os.path.exists(os.path.join(sd, f'orig_{i}_full.png')):
+                orig.append(i)
+    orig = sorted(set(orig))
+    if not orig and not fixes:
+        print('nothing pending (flag a line or propose a fix first)')
+        return
+    pages = [{'name': 'orig', 'ids': orig, 'patch': {}}] if orig else []
+    if fixes:
+        pages.append({'name': 'fixes', 'ids': [i for i, _ in fixes], 'patch': {str(i): f['set'] for i, f in fixes}})
+    job = os.path.join(d, 'job.json')
+    json.dump({'sid': sid, 'file': name, 'out': sd, 'pages': pages}, open(job, 'w', encoding='utf-8'))
+    r = subprocess.run(['node', os.path.join(ROOT, 'viewer', 'tools', 'review_shots.mjs'), job], cwd=ROOT,
+                       capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if r.returncode:
+        print('render problems:', (r.stdout + r.stderr).strip()[-1500:])
+    for i in orig:
+        v, te, tf = rec_times(by[i])
+        rec = [os.path.join(sd, f'rec_{i}_{k}.png') for k in ('early', 'full')]
+        grab(v, te, rec[0]) and grab(v, tf, rec[1])
+        out = os.path.join(sd, f'line_{i}.png')
+        sheet([('RECORDING (truth)', rec), ('VIEWER (current data)', [os.path.join(sd, f'orig_{i}_{k}.png') for k in ('early', 'full')])],
+              out, f'#{i}  top: 1 s into the line   bottom: end of the line')
+        st['lines'][str(i)]['shot'] = out
+        print(f'#{i}: {out}')
+    for i, f in fixes:
+        n = f['n']
+        for k in ('early', 'full'):
+            p = os.path.join(sd, f'fixes_{i}_{k}.png')
+            if os.path.exists(p):
+                os.replace(p, os.path.join(sd, f'fix{n}_{i}_{k}.png'))
+        rec = [os.path.join(sd, f'rec_{i}_{k}.png') for k in ('early', 'full')]
+        out = os.path.join(sd, f'line_{i}_fix{n}.png')
+        sheet([('RECORDING (truth)', rec),
+               ('VIEWER now', [os.path.join(sd, f'orig_{i}_{k}.png') for k in ('early', 'full')]),
+               (f'VIEWER with fix {n}', [os.path.join(sd, f'fix{n}_{i}_{k}.png') for k in ('early', 'full')])],
+              out, f'#{i} fix {n}: ' + ', '.join(f'{k}={v!r}'[:60] for k, v in f['set'].items()))
+        st['lines'][str(i)]['fixes'][n - 1]['shot'] = out
+        print(f'#{i} fix {n}: {out}')
+    save_state(sid, st)
+
+
+# ---- lists ----
+
+def cmd_motions(model):
+    p = os.path.join(PUB, 'live2d', model, 'motions')
+    if not os.path.isdir(p):
+        sys.exit(f'no model {model!r}')
+    names = sorted(n[:-len('.motion3.json')] for n in os.listdir(p) if '_act_' in n and not n.endswith('_w.motion3.json'))
+    for n in names:
+        print(f'{n}  ({gloss(act(n)) or "?"})')
+    print(f"(and '' for the idle pose)")
+
+
+def cmd_outfits(fam):
+    for m in sorted(models()):
+        if family(m) == fam:
+            print(m)
+
+
+def cmd_bgs(sec):
+    name, sid, lines = section(sec)
+    here = collections.Counter(x['bg_picture'] for x in lines if x.get('bg_picture'))
+    print('in this section:', ', '.join(f'{k} ({v} lines)' for k, v in here.most_common()))
+    ch = name.split('_')[0]
+    other = collections.Counter()
+    for p in glob.glob(os.path.join(ANN, f'{ch}_s*.json')):
+        if p.endswith('.videos.json'):
+            continue
+        for x in json.load(open(p, encoding='utf-8')):
+            if x.get('bg_picture') and x['bg_picture'] not in here:
+                other[x['bg_picture']] += 1
+    print('elsewhere in the chapter:', ', '.join(k for k, _ in other.most_common()))
+
+
+def cmd_status(sec):
+    name, sid, lines = section(sec)
+    st = load_state(sid)
+    for k, e in sorted(st['lines'].items(), key=lambda kv: int(kv[0])):
+        fl = '; '.join(f'{f["kind"]}: {f["why"]}' for f in e['flags'])
+        fx = ' | '.join(f'fix{f["n"]} {f["status"]}{" (shot)" if f.get("shot") else ""}' for f in e['fixes'])
+        dec = e['decision'] and f'{e["decision"]["what"]}: {e["decision"]["note"]}'
+        print(f'#{k}: {fl}\n    shot: {"yes" if e.get("shot") else "no"}  {fx}  -> {dec or "UNDECIDED"}')
+
+
+def cmd_export(sec):
+    name, sid, lines = section(sec)
+    st = load_state(sid)
+    by = {x['scenario_id']: x for x in lines}
+    out = []
+    for k, e in sorted(st['lines'].items(), key=lambda kv: int(kv[0])):
+        acc = [f for f in e['fixes'] if f['status'] == 'accepted']      # (a line escalated after a fix keeps it)
+        if not acc:
+            continue
+        x = by[int(k)]
+        s = x['_src']
+        c = (s.get('copies') or [{'video': s.get('video'), 't': s.get('t')}])[0]
+        out.append({'section': name, 'scenario_id': x['scenario_id'], 'video': c['video'], 't': round(c['t'], 2),
+                    'set': acc[-1]['set'], 'tag': 'review',
+                    'reason': f'review ({acc[-1]["why"]}); checked on {os.path.relpath(acc[-1]["shot"], ROOT)}'})
+    p = os.path.join(workspace(sid), 'overrides_proposed.json')
+    json.dump(out, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(f'{len(out)} entries: {p}')
+    esc = [{'id': int(k), 'flags': e['flags'], 'note': e['decision']['note'], 'sheets': [e.get('shot')] + [f.get('shot') for f in e['fixes']]}
+           for k, e in sorted(st['lines'].items(), key=lambda kv: int(kv[0])) if (e.get('decision') or {}).get('what') == 'escalate']
+    p = os.path.join(workspace(sid), 'escalated.json')
+    json.dump(esc, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(f'{len(esc)} escalated: {p}')
+
+
+def main():
+    a = sys.argv[1:]
+    if len(a) < 2:
+        sys.exit(__doc__)
+    cmd = a[0]
+    if cmd == 'script': cmd_script(a[1])
+    elif cmd == 'flag' and len(a) == 5: cmd_flag(a[1], a[2], a[3], a[4])
+    elif cmd == 'shots': cmd_shots(a[1])
+    elif cmd == 'motions': cmd_motions(a[1])
+    elif cmd == 'outfits': cmd_outfits(a[1])
+    elif cmd == 'bgs': cmd_bgs(a[1])
+    elif cmd == 'fix' and len(a) >= 4: cmd_fix(a[1], a[2], a[3:])
+    elif cmd == 'decide' and len(a) == 5: cmd_decide(a[1], a[2], a[3], a[4])
+    elif cmd == 'status': cmd_status(a[1])
+    elif cmd == 'export': cmd_export(a[1])
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == '__main__':
+    main()

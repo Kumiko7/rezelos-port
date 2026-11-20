@@ -1,0 +1,114 @@
+# Override review: a cheap model checks a section (2026-11-20)
+
+A small model (Haiku) reads a section's script as text, flags lines that look wrong, then checks each flag against
+the recording on screenshots, proposes fixes, and checks each fix on a fresh screenshot. What it accepts is a
+candidate: a stronger model turns it into `analysis/overrides/lines.json` entries (`manual-overrides.md`) after
+looking at the sheets itself.
+
+The reviewer touches nothing but `analysis/scripts/review_lines.py` and the files it writes under
+`archive/review/<section id>/`. If it cannot do the job with what that script gives it, the script is what gets
+improved, not the reviewer's reach.
+
+## Tools
+
+- `analysis/scripts/review_lines.py`: every step (`script`, `flag`, `shots`, `motions`, `outfits`, `bgs`, `fix`,
+  `decide`, `status`, `export`). State in `archive/review/<sid>/state.json`.
+- `viewer/tools/review_shots.mjs`: the viewer, headless, playing chosen lines one at a time in compare mode with the
+  section's lines patched as the override would set them (`apply_line_overrides`, plus the act motion played, which
+  the viewer otherwise plays only where detection read one). Its own build (`viewer/dist-review`) and port (5187),
+  so it runs beside `run.mjs` and the batch's chapter lane. Writes nothing into `archive/detect`.
+- Sheets: recording | viewer now | viewer with fix, at 1 s of game time into the line and at its end, with the three
+  bubbles at full size underneath. The recording frames are cut with ffmpeg from `archive/recordings` (the line's
+  main sighting; 1 s of game time is 0.2 s in straightbet's ×5 recordings). A render takes ~10 s for a handful of
+  lines once the build exists (first build ~25 s).
+
+## The reviewer's brief
+
+The prompt given to the subagent (model haiku), with `<SEC>` filled in:
+
+> You are checking one section of a rebuilt visual-novel script (Re:Zero, Japanese) for data errors. You may only run
+> `.venv/Scripts/python.exe -I -X utf8 analysis/scripts/review_lines.py <command> ...` from `C:/Projects/rezelos`
+> (Bash) and read the files it prints (Read). Do not open, search or edit anything else, and do not write files.
+>
+> 1. `review_lines.py script <SEC>`, then read the script it prints. Look for lines where something seems wrong:
+>    - text: OCR slips (wrong kanji, stray characters such as 「..0」 「D。」 「4？」, a line cut off or repeated);
+>    - speaker: the name does not fit who is talking;
+>    - cast: the character drawn does not fit (someone absent from the scene, the speaker missing when they should be
+>      there);
+>    - outfit: ▶OUTFIT changes that the story does not explain (a change of clothes mid-conversation);
+>    - bg: ▶BG changes that the story does not explain (a room change mid-conversation, a background that flips for one
+>      line and back). `adv_pic_*` are event pictures and `adv_bg001_black/white` fades: those are normal;
+>    - expression: an act that clearly contradicts the line (laughing at bad news, angry while thanking).
+>    Flag only what looks wrong, not what is merely unusual: `flag <SEC> <id> <kind> "<why>"`. 5-25 flags is typical.
+> 2. `shots <SEC>`, then read every sheet it prints. The RECORDING is the truth: the data is right when the viewer
+>    matches it, however odd the story. Ignore differences that are not data: the points bar numbers, the AUTO/SPEED
+>    buttons, slight zoom or brightness, where the text sits vertically in the bubble, blinks, mouth and the phase of
+>    a motion. Compare: bubble text (character by character), speaker name, which characters are on screen and their
+>    clothes, background, facial expression.
+>    - viewer matches the recording: `decide <SEC> <id> ok "<what you compared>"`;
+>    - they differ: propose a fix with `fix <SEC> <id> field=value ... --why "<what the recording shows>"`. Fields:
+>      `msg_text` (exactly as the recording's bubble, ／ is not used: write \n for a line break), `msg_character`,
+>      `character` (model ids; `outfits <family>` lists them), `motion` (`motions <model>` lists them; one per
+>      character), `bg_picture` (`bgs <SEC>` lists them). Then `shots <SEC>` and read the new sheet.
+>    A line marked ⚠PARTIAL COPY is a half-typed reading of the next line: flag it (kind other) and escalate it
+>    without a fix; its screenshot shows typing in progress, which is not its text.
+> 3. For each fix sheet: accept only if the "with fix" column matches the recording in **every** field the fix sets
+>    (`decide <SEC> <id> accept "<what now matches>"`). An expression matches only if it is clearly the same face
+>    (eyes, brows, mouth), not merely closer. If one field matches and another does not, propose a new fix with only
+>    the matching field, accept that, then `decide <SEC> <id> escalate "<what is left, e.g. the face: furrowed brows,
+>    wide eyes; tried odoroku>"`. If you cannot get it right in 3 fixes, or the problem is not one these fields can
+>    fix (a line that should not exist, a missing line, a wrong link), escalate it with what is wrong and what you
+>    tried. A fix you judge wrong: `decide ... reject`.
+> 4. Every flagged line ends with a decision (`status <SEC>` shows any left). Report: the counts (flags, ok, accepted,
+>    escalated) and one line per accepted or escalated id; and anything the tools did not let you do.
+
+## Test on 1019 (2026-11-20)
+
+Two Haiku runs on 1019 (169 lines), each about 4 minutes and 130-160k tokens. Nothing was applied: the workspaces are
+`archive/review/1019_run1` and `archive/review/1019` (run 2, with `overrides_proposed.json` and `escalated.json`).
+Every accepted fix below was checked by hand, on its sheet and against `_src.server_text` where the line has one.
+
+**Run 1** (first brief): 10 flags, 7 accepted, 3 ok. 4 accepted fixes are right (OCR slips: #70 一 → ――, #100
+思うせ → 思うぜ and the small ぁ the screen shows, #110 じゃてね → じゃね, #154 a stray ぐ). 3 are wrong: #16, #61 and #149
+are **half-typed copies of the next line** (「いやぁ、心当た」 before 「いやぁ、心当たりはねぇな…」, 0.8 s apart, same
+speaker), and Haiku trimmed their text to match the frame, which shows typing in progress. #154's motion was accepted
+as "close" while the face in the recording differs.
+
+What changed after run 1:
+- `script` marks partial copies (⚠PARTIAL COPY of #n: same speaker, the next line starts with this text, < 3 s
+  apart), and `fix` refuses a text fix on them. Across chapters 0-1 the rule marks about a dozen lines (1001:47,
+  1002:287, 1010:78, 1014:15, 1019:16/61/149, 1025:123, 1028:24, ...). That is a build artefact (a mid-typing reading
+  kept as a line), so it should be fixed in the build rule rather than by overrides, then relocked.
+- The brief requires every field of a fix to match, and an expression to be clearly the same face; a partial match
+  is split (accept the matching field, escalate the rest).
+- Fixes are cumulative: one after an accepted fix carries that fix's fields (a background, then the face).
+- `export` also writes `escalated.json` (flags, notes, sheets) for the stronger model.
+
+**Run 2** (current brief): 14 flags; 1 ok, 5 accepted, 8 escalated. All accepted fixes are right: the OCR slips
+#70, #93 (尻尾」 → 尻尾！, the server agrees), #100, #110, and **three one-line background flips** (#72, #75, #96 show
+adv_bg003a for one line inside a 022a scene; the recording shows 022a throughout). Text kept by escalated lines:
+#83 (水路一 → 水路――) and #154. Escalated: the three partial copies; #72, #75, #83 and #154 for the face (described
+for each: eyes closed and frowning, a worried frown, a hand to the mouth, wide eyes with furrowed brows); #67, where
+the recording shows a choice after the line that the data does not have.
+
+### Verdict
+
+Worth using as a first pass. The text read finds what the detectors leave: OCR slips the text verification left
+alone, backgrounds that flip for one line, partial copies, a missing choice. The screenshots stop false fixes: run 1's
+only false accepts came from one blind spot (frames mid-typing), and the tooling now handles it. Haiku's limits are
+expressions (it can tell that a face differs and describe it, but does not find the matching motion) and anything
+structural; both go to the escalation list.
+
+Throughput: about 4 minutes and 150k Haiku tokens per 170-line section, plus a stronger model reading the sheets of
+the accepted and escalated lines (~10-20 a section). Run 1 flagged 10 lines and run 2 flagged 14, with different
+picks, so one pass does not catch everything.
+
+### Taking the results in
+
+1. `review_lines.py export <sec>`: `overrides_proposed.json` holds the accepted fixes as `lines.json` entries
+   (tag `review`, the reason with the sheet).
+2. Look at each sheet, then merge the entries into `analysis/overrides/lines.json` and apply them as
+   `manual-overrides.md` section 4 describes (backup, `--relock`, `diff_fields.py`, `check_structure.py`, a second
+   apply).
+3. Escalations: faces through `fix` + `shots` (a stronger model picks the motion), partial copies through the build
+   rule, missing choices and links as in `manual-overrides.md` section 3.

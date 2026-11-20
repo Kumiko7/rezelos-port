@@ -1,0 +1,135 @@
+// Viewer screenshots of chosen lines, for the override review (analysis/scripts/review_lines.py, docs/notes/override-review.md).
+//
+//   node viewer/tools/review_shots.mjs <job.json>
+//
+// job.json: { "sid": 1019, "file": "ch001_s1019.json", "out": "<dir>",
+//             "pages": [ { "name": "orig", "ids": [11, 25], "patch": {} },
+//                        { "name": "fix1", "ids": [25], "patch": { "25": { "character": "emilia02", ... } } } ] }
+//
+// Each page plays every id on its own (the viewer's compare mode, ×5, auto) with the section's lines patched as the
+// override would set them (apply_detections.apply_line_overrides), and saves the viewer's panel 1 s of game time into
+// the line and once its text is typed in full: <out>/<page>_<id>_early.png, <out>/<page>_<id>_full.png.
+// Nothing is written into archive/detect (the compare report is dropped). Its own build (viewer/dist-review, rebuilt
+// when viewer/src is newer) and port (5187), so it runs beside run.mjs.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build, preview } from 'vite';
+import { chromium } from 'playwright-core';
+
+const VIEWER = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT_DIR = 'dist-review';
+const PORT = 5187;
+const config = { configFile: path.join(VIEWER, 'vite.config.js'), root: VIEWER, logLevel: 'error' };
+
+const job = JSON.parse(fs.readFileSync(process.argv[2], 'utf-8'));
+fs.mkdirSync(job.out, { recursive: true });
+
+function newest(dir) {
+  let t = 0;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    t = Math.max(t, e.isDirectory() ? newest(p) : fs.statSync(p).mtimeMs);
+  }
+  return t;
+}
+
+// the override as apply_detections applies it, plus what the viewer needs to play a set motion
+function motionFor(model, motion) {
+  const m = /^AC_.+?_((?:act|face)_.*)$/i.exec(motion.trim());
+  if (!m) return motion;
+  const name = `AC_${model}_${m[1]}`;
+  return fs.existsSync(path.join(VIEWER, 'public', 'live2d', model, 'motions', name + '.motion3.json')) ? name : '';
+}
+function patched(lines, patch) {
+  for (const x of lines) {
+    const set = patch[String(x.scenario_id)];
+    if (!set) continue;
+    const src = x._src ||= {};
+    const old = { ...x };
+    Object.assign(x, set);
+    if ('character' in set) src.shown = 'override';
+    if ('character' in set && set.character !== old.character && !('motion' in set) && x.motion) {
+      const cast = x.character.split('\n'), motions = x.motion.split('\n');
+      x.motion = cast.map((c, i) => (c.trim() && (motions[i] || '').trim() ? motionFor(c.trim(), motions[i]) : motions[i] || '')).join('\n');
+    }
+    // the viewer plays a published act only where detection read one (card_motion); a reviewed motion is one
+    if ('motion' in set) {
+      const m = (set.motion || '').split('\n')[0].trim();
+      if (m) src.card_motion = 'ac_' + m.slice(3); else { delete src.card_motion; src.card_idle = true; }
+    }
+  }
+  return lines;
+}
+
+// collects the panel at 1 s of game time into each line and once its text is typed in full (as compare.js times them)
+const CAPTURE = () => {
+  window.__shots = {};
+  const hook = () => {
+    const p = window.viewer?.player;
+    if (!p) return setTimeout(hook, 50);
+    p.addEventListener('textStart', e => {
+      const line = e.detail.line, id = line.scenario_id;
+      const shot = key => {
+        const c = document.createElement('canvas');
+        c.width = 814; c.height = 1080;
+        c.getContext('2d').drawImage(window.viewer.app.view, 0, 0, 814, 1080);
+        (window.__shots[id] ||= {})[key] = c.toDataURL('image/png');
+      };
+      const chars = (line.msg_text || '').replace(/\n/g, '').length;
+      setTimeout(() => shot('early'), 1000 / p.timeScale);
+      setTimeout(() => shot('full'), (chars / 10 + 0.6) * 1000 / p.timeScale);
+    });
+  };
+  hook();
+};
+
+async function main() {
+  const dist = path.join(VIEWER, OUT_DIR, 'index.html');
+  if (!fs.existsSync(dist) || fs.statSync(dist).mtimeMs < newest(path.join(VIEWER, 'src'))) {
+    console.log('building the viewer (viewer/dist-review) ...');
+    await build({ ...config, build: { outDir: OUT_DIR, emptyOutDir: true } });
+  }
+  const server = await preview({ ...config, build: { outDir: OUT_DIR }, preview: { port: PORT, strictPort: true } });
+  const browser = await chromium.launch({
+    channel: 'chrome', headless: true,
+    args: ['--autoplay-policy=no-user-gesture-required', '--use-angle=d3d11', '--enable-gpu', '--mute-audio'],
+  });
+  const original = fs.readFileSync(path.join(VIEWER, 'public', 'data', 'scenario', job.file), 'utf-8');
+  let failed = 0;
+  try {
+    for (const pg of job.pages) {
+      if (!pg.ids.length) continue;
+      const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+      page.on('pageerror', e => console.log(`[page error] ${e.message}`));
+      await page.addInitScript(CAPTURE);
+      await page.route(`**/data/scenario/${job.file}`, r => r.fulfill({ contentType: 'application/json',
+        body: JSON.stringify(patched(JSON.parse(original), pg.patch || {})) }));
+      await page.route('**/__save**', r => r.fulfill({ body: 'ok' }));
+      const items = pg.ids.map(id => `${job.sid}:${id}-${id}`).join(',');
+      await page.goto(`http://localhost:${PORT}/?compare=${items}`);
+      const t0 = Date.now();
+      let done = null;
+      while (!(done = await page.evaluate(() => window.__done || null))) {
+        if (Date.now() - t0 > 30 * 60_000) { done = { error: 'timed out' }; break; }
+        await page.waitForTimeout(500);
+      }
+      if (done.error) console.log(`[${pg.name}] ${done.error}`);
+      const shots = await page.evaluate(() => window.__shots);
+      for (const id of pg.ids) {
+        for (const key of ['early', 'full']) {
+          const url = shots[id]?.[key];
+          if (!url) { console.log(`[${pg.name}] line ${id}: no ${key} shot`); failed++; continue; }
+          fs.writeFileSync(path.join(job.out, `${pg.name}_${id}_${key}.png`), Buffer.from(url.split(',')[1], 'base64'));
+        }
+      }
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+    await new Promise(r => server.httpServer.close(r));
+  }
+  process.exit(failed ? 1 : 0);
+}
+
+main().catch(e => { console.error(e); process.exit(1); });
