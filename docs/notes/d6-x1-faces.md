@@ -69,3 +69,26 @@ reads at 1 s of recording time and is not affected.
   offset (+0.8 at x5 moments); the variants stage only renders cards with no table. Regrouping changes chapter 1's apply,
   so it waits with chapters 0-1.
 - Eye-level face detection (winks): a crop of the eyes at a higher resolution would be needed.
+
+## Checked against the real client (2026-11-20, capture `faces_x1`)
+
+Calibration set `faces` (`make_calibration.py faces`, section 9909, 48-character lines, x1 auto) captured in the
+emulator client (`client_capture.py archive/calibration/cal_faces.json faces_x1`; reference `cl_faces_x1`), and the
+viewer rendered on the same file at x1 (`review_shots.mjs`, `query: play=1&mscale=1`; `run: true` plays lines 1-7 on
+in one item, so what a line leaves on carries). Sheets: `archive/review/faces_x1/faces_sheet.png` (each line alone),
+`carry_sheet.png` (played on).
+
+| Line | Motion | Client | Viewer | card / face correlation |
+| --- | --- | --- | --- | --- |
+| F01 | act_zuboshi,face_doya, card comes on | wink held | wink from ~0.8 s, held | (no reference time: the capture starts after line 1's text) |
+| F02 | none | the wink stays | stays (played on) | 0.95 / 0.93 |
+| F03 | act_egao alone | the face cleared, egao | the same | 0.91 / 0.87 |
+| F04 | act_hohoemu,face_kanrui | blush, tears | the same | 0.93 / 0.90 |
+| F05 | face_konwaku alone | sweat, wide eyes, no act | the same | 0.96 / 0.94 |
+| F06 | elsa act_nayamu,face_shitanamezuri, card change | half-lidded smile | the same | 0.90 / 0.88 |
+| F07 | none | the face stays | stays | 0.89 / 0.90 |
+
+The viewer's face layer does what the client does: a face named with an act (or alone) shows at once and holds through
+its `_w` loop, a line without a motion keeps it, the next motion call clears it. The scores sit at the renderer's
+measured fidelity on client captures (renderer-fidelity.md: face 0.93, card 0.97 held out). Blinks keep their random
+timer (one viewer blink on F07 at 0.8 s).

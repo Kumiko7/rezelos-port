@@ -115,7 +115,9 @@ async function main() {
         } catch {}
         return r.fulfill({ body: 'ok' });
       });
-      const items = pg.ids.map(id => `${job.sid}:${id}-${id}`).join(',');
+      // pg.run: the lines played on in one item (what a line leaves on carries to the next), else each line alone
+      const items = pg.run ? `${job.sid}:${Math.min(...pg.ids)}-${Math.max(...pg.ids)}`
+        : pg.ids.map(id => `${job.sid}:${id}-${id}`).join(',');
       // job.query: extra compare options (e.g. play=1&mscale=1: straightbet played at x1, docs/findings.md speed mode)
       await page.goto(`http://localhost:${PORT}/?compare=${items}${job.query ? '&' + job.query : ''}`);
       const t0 = Date.now();

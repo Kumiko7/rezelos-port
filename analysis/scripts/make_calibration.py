@@ -19,6 +19,9 @@ uses (quake, profileset, other playfx, lensflare); they matter only if data gain
            speed mode (x5: about 1.2 s a line, like straightbet's tapped-through lines), and a line without a motion
            after every third act (the act's loop carrying on); captured at x1 and x5 as known truth for motion detection
   mlong5   the same lines as section 9908, for the x5 capture (client_capture.py --speed), so each capture has its section
+  faces    (2026-11-20) the face layer: an act with a face_ motion in one entry (comma list), what a line without a motion
+           leaves on, an act alone after a face, a face named alone, on a card that comes on (the wink of 1005:4) and on
+           a card change (Elsa's lip-lick); 48-character lines at x1, so each face plays out
 
 usage: make_calibration.py [set ...]      -> archive/calibration/cal_<set>.json
 """
@@ -28,7 +31,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 OUT = os.path.join(ROOT, 'archive', 'calibration')
 AB = os.path.join(ROOT, 'archive', 'files', 'AssetBundle', 'ab_list.txt')
 BG, BG2, BGM, BGM2 = 'adv_bg012a_street', 'adv_bg003a_castletown', 'bgm_adv_every01_cd2_04', 'bgm_adv_fuon01_cd2_03'
-SETS = ['cards', 'motions', 'text', 'flow', 'extra', 'cont', 'mlong', 'mlong5']
+SETS = ['cards', 'motions', 'text', 'flow', 'extra', 'cont', 'mlong', 'mlong5', 'faces']
 NAMES = {'subaru01': 'スバル', 'emilia01': 'エミリア', 'ram01': 'ラム', 'felt01': 'フェルト'}
 FILL = 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん'
 
@@ -193,6 +196,19 @@ def make(name, names):
             L(sized('K10 two lip E', 24, 2), [S, E], ['', ''], [0, 1], 'エミリア'),
             L('K11 終わり'),
         ]
+    if name == 'faces':
+        EL = 'elsa01'
+        both = lambda c, a, f: f'{ac(c, a)},{ac(c, f)}'
+        return [
+            L(sized('F01 zuboshi+doya on', 48, 3), [S], [both(S, 'act_zuboshi', 'face_doya')], [1], 'スバル'),
+            L(sized('F02 none', 48, 3), [S], [''], [1], 'スバル'),
+            L(sized('F03 egao alone', 48, 3), [S], [ac(S, 'act_egao')], [1], 'スバル'),
+            L(sized('F04 hohoemu+kanrui', 48, 3), [S], [both(S, 'act_hohoemu', 'face_kanrui')], [1], 'スバル'),
+            L(sized('F05 face konwaku alone', 48, 3), [S], [ac(S, 'face_konwaku')], [1], 'スバル'),
+            L(sized('F06 elsa nayamu+shitanamezuri', 48, 3), [EL], [both(EL, 'act_nayamu', 'face_shitanamezuri')], [1], 'エルザ'),
+            L(sized('F07 elsa none', 48, 3), [EL], [''], [1], 'エルザ'),
+            L('F08 終わり'),
+        ]
     raise SystemExit(f'unknown set {name}')
 
 
@@ -202,7 +218,7 @@ def main():
     for s in sys.argv[1:] or SETS:
         section = 9901 + SETS.index(s)
         lines = chain(section, make(s, names))
-        missing = sorted({v for x in lines for v in x['motion'].split('\n') if v and v.lower() not in names})
+        missing = sorted({v for x in lines for e in x['motion'].split('\n') for v in e.split(',') if v and v.lower() not in names})
         json.dump(lines, open(os.path.join(OUT, f'cal_{s}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print(f'{s}: {len(lines)} lines, section {section}' + (f'; MISSING motions {missing}' if missing else ''))
 
