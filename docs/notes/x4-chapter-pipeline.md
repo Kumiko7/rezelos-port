@@ -151,3 +151,44 @@ on chapter-1 drift (above) and resumed after each fix, the finished stages skipp
 | 1006 | 0.40 | 0.33 | 0.30 | 0.84 | 0.98 |
 
   The best-fitting zoom is 1.111, as for chapter 1's straightbet recordings.
+
+## Chapter 2, full run (2026-11-20)
+
+46 sections, 7,467 lines, 46 recordings. The run began at 09:30 and finished at 15:06. One stop: the background check failed on section
+2063. Its switches were real (an event-picture sequence, one picture per line), so the check no longer counts switches
+to `adv_pic_*` (0f7d170). After the restart the stages already done were skipped.
+
+| Stage | Time |
+| --- | --- |
+| publish | 0.7 min |
+| effects | 21 min |
+| audio | 71 min |
+| text | 89 min |
+| frame store | 24 min (134,049 frames, 0 failed) |
+| cards | 24 min |
+| motions | 152 min |
+| final | 0.1 min |
+
+| Measure | Chapter 2 | Chapter 1 |
+| --- | --- | --- |
+| cards: median score | 0.861 | 0.889 |
+| cards: median margin over the runner-up | 0.025 | 0.038 |
+| cards: lines below 0.8 | 30% | 24% |
+| cards: `check_detect --cards` | 138/138 ok | 102/102 ok |
+| motions: lead quartiles | 0.0013 / 0.0038 / 0.0090 | 0.0032 / 0.0091 / 0.0224 |
+| motions: lines given an act | 66% | 52% |
+| text: verified / corrected / unresolved | 73% / 18% / 9% | 69% / 17% / 13% (straightbet 9%) |
+| points: readings rejected | 0 | 0 |
+| `check_structure` hard errors | 0 | 2 |
+
+- Cards are a little weaker than chapter 1's, as the 2512 test showed. Near-identical outfit models are the usual
+  runner-up.
+- Motion leads are about half of chapter 1's. Every line has a single ×5 sighting; chapter 1 also has the くりあ ×1
+  recordings. 5,509 of the motions applied are marked "low: below lead", so they are the first candidates for review.
+- Lines given an act are up from 52% to 66%. Some of that may be weak sightings picking an act over idle. A compare
+  of a few scenes will show it.
+- The cards log's "motion failed to load …__default" warnings are known. Chapter 1's run had 451, and the strict render
+  skips those candidates.
+- In `diff_fields`, chapter 1 lines moved since the publish backup: 16 lines removed and about 65 overrides. These are
+  the override reviews committed at the same time by another session (1005, 1012, 1019, 1020 and partial-copy
+  removals), not this pipeline.
