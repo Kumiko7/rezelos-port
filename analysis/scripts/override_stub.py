@@ -7,6 +7,7 @@ Paste the printed entry into the file, fill in 'set' or the reason, and run appl
 usage: override_stub.py line <section> <id> [field=value ...]        a 'lines' entry ('set' from the fields given)
        override_stub.py link <section> <id> <target id>              a 'links' entry: the FINISH branch goes to target
        override_stub.py drop <section> <id> <target id>              a 'links' entry: remove the branch to target
+       override_stub.py remove <section> <id>                         a 'remove' entry: take the line out (a partly typed copy)
        override_stub.py show <section> <id>[-<id>] ...               the lines, their links and sightings
        (section: 1045 or ch001_s1045.json; values: \\n for a newline)
 
@@ -66,6 +67,8 @@ def main():
     e = {'section': name, **key(x)}
     if cmd == 'line':
         e['set'] = {k: v.replace('\\n', '\n') for k, v in (a.split('=', 1) for a in sys.argv[4:])}
+    elif cmd == 'remove':
+        pass
     elif cmd in ('link', 'drop'):
         e['to' if cmd == 'link' else 'drop'] = key(by[int(sys.argv[4])])
     else:

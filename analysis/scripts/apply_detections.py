@@ -1098,6 +1098,53 @@ def apply_links(lines, entries, stats):
         src['override']['reason'] = '; '.join(r for r in (src['override'].get('reason'), e['reason']) if r)
 
 
+CARRY = ('voice', 'bg_music', 'se')        # what a removed line hands on to its successor when that one has none
+
+
+def apply_removals(lines, entries, stats):
+    """Lines to take out (analysis/overrides/lines.json 'remove', 2026-11-20): a half-typed reading of the next line that
+    the build kept as a line of its own (docs/notes/override-review.md). The line goes from the file; every transition to
+    it continues at its one successor; its voice, music and sound effect and its non-empty command slots go to the
+    successor where that has none. The successor's _src.override.removed keeps the line. Returns the lines left."""
+    by_key = line_keys(lines)
+    gone = {}
+    for e in entries:
+        x = find_line(by_key, e, stats, 'removed line')
+        if not x:
+            continue
+        nxt = [(b.get('transition_list') or [{}])[0].get('next_scenario_id') for b in x['branch_list']]
+        y = next((z for z in lines if z['scenario_id'] == nxt[0]), None) if len(nxt) == 1 else None
+        if not y or x.get('is_root'):
+            stats['remove: not one successor'] += 1
+            print('override: cannot remove', e['section'], x['scenario_id'], '(a root, or not exactly one successor)')
+            continue
+        gone[x['scenario_id']] = (x, y, e['reason'])
+    for i, (x, y, reason) in gone.items():
+        while y['scenario_id'] in gone:            # two removed in a row: the first continues past the second
+            y = gone[y['scenario_id']][1]
+        moved = {}
+        for k in CARRY:
+            if x.get(k) and not y.get(k):
+                y[k] = moved[k] = x[k]
+        for s, c in enumerate(x.get('command') or []):
+            if c and not y['command'][s]:
+                y['command'][s] = c
+                moved[f'command[{s}]'] = c
+        for z in lines:
+            for b in z['branch_list']:
+                for t in b.get('transition_list') or []:
+                    if t.get('next_scenario_id') == i and not t.get('next_scenario_label'):
+                        t['next_scenario_id'] = y['scenario_id']
+            ch = (z.get('_src') or {}).get('choice')
+            if ch and ch.get('next'):
+                ch['next'] = [y['scenario_id'] if n == i else n for n in ch['next']]
+        ov = y.setdefault('_src', {}).setdefault('override', {})
+        ov.setdefault('removed', []).append({'scenario_id': i, 'msg_text': x['msg_text'], 'video': x['_src'].get('video'),
+                                            't': x['_src'].get('t'), 'moved': moved, 'reason': reason})
+        stats['line removed'] += 1
+    return [x for x in lines if x['scenario_id'] not in gone]
+
+
 def apply_line_overrides(lines, entries, stats):
     """Hand corrections (analysis/overrides/lines.json 'lines'), applied last. Each names a line by its sighting (video, t)
     and checks its scenario_id; 'set' gives published fields. The value it replaced is kept in _src.override. A character
@@ -1183,6 +1230,9 @@ def main():
         line_ovr[e['section']].append(e)
     for e in ovr.get('links', []):
         link_ovr[e['section']].append(e)
+    remove_ovr = collections.defaultdict(list)
+    for e in ovr.get('remove', []):
+        remove_ovr[e['section']].append(e)
     ovr_stats = collections.Counter()
     if load('placement.json') and not scratch:
         shutil.copy2(os.path.join(ARCHIVE, 'detect', 'placement.json'), os.path.join(LIVE2D, 'placement.json'))
@@ -1375,6 +1425,8 @@ def main():
         apply_se_slot2(lines, cmd_stats)
         apply_line_overrides(lines, line_ovr.get(name, []), ovr_stats)
         apply_links(lines, link_ovr.get(name, []), ovr_stats)
+        if remove_ovr.get(name):
+            lines[:] = apply_removals(lines, remove_ovr[name], ovr_stats)
         ann_text = json.dumps(lines, ensure_ascii=False, indent=2)
         for x in lines:
             x.pop('_src', None)

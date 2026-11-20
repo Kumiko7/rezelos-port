@@ -125,11 +125,44 @@ async function main() {
       }
       await page.close();
     }
+    if (job.atlas) failed += await atlas(browser, job);
   } finally {
     await browser.close();
     await new Promise(r => server.httpServer.close(r));
   }
   process.exit(failed ? 1 : 0);
+}
+
+// job.atlas: { line: <id to start the viewer on>, items: [{ name, model, motion? }] } -> <out>/<name>.png, the panel with
+// that model alone on a black background, 1.6 s after the motion starts (an act has crossfaded into its held loop by
+// then: exit at 0.9 of the act, AnimatorController); no motion: the model's idle pose
+async function atlas(browser, job) {
+  const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+  page.on('pageerror', e => console.log(`[page error] ${e.message}`));
+  await page.route('**/__save**', r => r.fulfill({ body: 'ok' }));
+  await page.goto(`http://localhost:${PORT}/?compare=${job.sid}:${job.atlas.line}-${job.atlas.line}`);
+  while (!(await page.evaluate(() => window.__done || null))) await page.waitForTimeout(300);
+  let failed = 0;
+  for (const it of job.atlas.items) {
+    const url = await page.evaluate(async ({ model, motion }) => {
+      const st = window.viewer.stage, wait = ms => new Promise(r => setTimeout(r, ms));
+      if (st.castKey !== model) {
+        await st.setBackground('adv_bg001_black');
+        await st.swapCharacter([model]);
+        await wait(600);
+      }
+      if (motion) st.playMotion(motion);
+      await wait(1600);
+      const c = document.createElement('canvas');
+      c.width = 814; c.height = 1080;
+      c.getContext('2d').drawImage(window.viewer.app.view, 0, 0, 814, 1080);
+      return c.toDataURL('image/png');
+    }, it).catch(e => { console.log(`[atlas] ${it.name}: ${e.message}`); return null; });
+    if (!url) { failed++; continue; }
+    fs.writeFileSync(path.join(job.out, `${it.name}.png`), Buffer.from(url.split(',')[1], 'base64'));
+  }
+  await page.close();
+  return failed;
 }
 
 main().catch(e => { console.error(e); process.exit(1); });

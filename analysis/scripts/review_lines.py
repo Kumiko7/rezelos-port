@@ -140,7 +140,7 @@ def norm(s):
 
 def partial_copy(x, by):
     """The line that follows x when x looks like a partly typed copy of it: same speaker, a shorter text that the next
-    one starts with (its first glyphs; a frame taken mid-typing), seen less than 3 s before it. The build made a line
+    one starts with (its first glyphs; a frame taken mid-typing), seen less than 4 s before it. The build made a line
     of the half-typed reading (2026-11-20: about a dozen in chapters 0-1). Not fixable by a field: the line should go."""
     br = x['branch_list']
     if len(br) != 1:
@@ -151,7 +151,7 @@ def partial_copy(x, by):
     a, b = norm(x['msg_text']), norm(y['msg_text'])
     head = 4 if len(a) >= 4 else len(a)
     ta, tb = (x.get('_src') or {}).get('t'), (y.get('_src') or {}).get('t')
-    if head >= 2 and len(a) < len(b) and b.startswith(a[:head]) and ta is not None and tb is not None and 0 < tb - ta < 3:
+    if head >= 2 and len(a) < len(b) and b.startswith(a[:head]) and ta is not None and tb is not None and 0 < tb - ta < 4:
         return y['scenario_id']
     return None
 

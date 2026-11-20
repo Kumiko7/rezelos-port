@@ -1,5 +1,5 @@
 {
-  "_doc": "Hand corrections to published chapter-1 data (2026-11-18, docs/notes/ch1-lock.md), applied by apply_detections.py after every detection overlay. 'scenes': a family's outfit for a whole scene (section, _src.scene). 'lines': published fields of one line, keyed by its first sighting (_src video, t) with scenario_id as a check; 'set' holds the fields, and a character set without a motion takes the line's motion over to the new model. Every entry says what the frames show. 'links': scene links, where a path ends in FINISH that the story carries on ('to': the line it continues with) or a false branch to remove ('drop': its target); lines are named as in 'lines'. Guide: docs/notes/manual-overrides.md.",
+  "_doc": "Hand corrections to published chapter-1 data (2026-11-18, docs/notes/ch1-lock.md), applied by apply_detections.py after every detection overlay. 'scenes': a family's outfit for a whole scene (section, _src.scene). 'lines': published fields of one line, keyed by its first sighting (_src video, t) with scenario_id as a check; 'set' holds the fields, and a character set without a motion takes the line's motion over to the new model. Every entry says what the frames show. 'links': scene links, where a path ends in FINISH that the story carries on ('to': the line it continues with) or a false branch to remove ('drop': its target); lines are named as in 'lines'. Guide: docs/notes/manual-overrides.md. 'remove': lines to take out (a partly typed copy of the next line kept as a line by the build); transitions to it continue at its one successor, which takes its voice, music, sound effect and command slots where it has none.",
   "scenes": [
     {
       "section": "ch001_s1006.json",
@@ -851,6 +851,113 @@
         "t": 2368.33
       },
       "reason": "The build hung this stretch off the first line (no line led to it); the replies it follows now link to it."
+    }
+  ],
+  "remove": [
+    {
+      "section": "ch000_s1.json",
+      "scenario_id": 45,
+      "video": "01_72eR71cgL-o",
+      "t": 254.67,
+      "reason": "a partly typed copy of #46: the recording (01_72eR71cgL-o 254.667) shows 「違う違う違う！　ごめんね！／いい名前だわ」 still typing (no page arrow), and #46 completes it 2.17 s later (archive/review/partials, 2026-11-20)"
+    },
+    {
+      "section": "ch000_s1.json",
+      "scenario_id": 78,
+      "video": "01_72eR71cgL-o",
+      "t": 413.5,
+      "reason": "a partly typed copy of #79: the recording (01_72eR71cgL-o 413.5) shows 「驚いてるよ！　渾身の驚愕だよ！／それ、」 still typing (no page arrow), and #79 completes it 2.17 s later (archive/review/partials, 2026-11-20)"
+    },
+    {
+      "section": "ch001_s1001.json",
+      "scenario_id": 9,
+      "video": "01_72eR71cgL-o",
+      "t": 552.17,
+      "reason": "a partly typed copy of #10: the recording (01_72eR71cgL-o 552.167) shows 「おお――一つ、」 still typing (no page arrow), and #10 completes it 0.67 s later (archive/review/partials, 2026-11-20)"
+    },
+    {
+      "section": "ch001_s1001.json",
+      "scenario_id": 47,
+      "video": "02_l329-FAlroM",
+      "t": 132.67,
+      "reason": "a partly typed copy of #48: the recording (02_l329-FAlroM 132.667) shows 「お金みっけ！　お金だよなこれ？／これで」 still typing (no page arrow), and #48 completes it 2.17 s later (archive/review/partials, 2026-11-20)"
+    },
+    {
+      "section": "ch001_s1001.json",
+      "scenario_id": 88,
+      "video": "02_l329-FAlroM",
+      "t": 320.33,
+      "reason": "a partly typed copy of #89: the recording (02_l329-FAlroM 320.333) shows 「はい！　遠慮はいりません！」 still typing (no page arrow), and #89 completes it 1.67 s later (archive/review/partials, 2026-11-20)"
+    },
+    {
+      "section": "ch001_s1002.json",
+      "scenario_id": 287,
+      "video": "05_XBX05ziMNiU",
+      "t": 856.5,
+      "reason": "a partly typed copy of #288: the recording (05_XBX05ziMNiU 856.5) shows 「誰か！／誰かい、」 still typing (no page arrow), and #288 completes it 0.67 s later (archive/review/partials, 2026-11-20)"
+    },
+    {
+      "section": "ch001_s1009.json",
+      "scenario_id": 76,
+      "video": "05_XBX05ziMNiU",
+      "t": 438.0,
+      "reason": "a partly typed copy of #77: the recording (05_XBX05ziMNiU 438.0) shows 「(う、で……？」 still typing (no page arrow), and #77 completes it 1.00 s later (archive/review/partials, 2026-11-20)"
+    },
+    {
+      "section": "ch001_s1010.json",
+      "scenario_id": 78,
+      "video": "04__mvM4cpWQ48",
+      "t": 386.33,
+      "reason": "a partly typed copy of #79: the recording (04__mvM4cpWQ48 386.333) shows 「つか、そのお嬢ってったか？／その人は保護者か何かなのか？」 still typing (no page arrow), and #79 completes it 3.00 s later (archive/review/partials, 2026-11-20)"
+    },
+    {
+      "section": "ch001_s1010.json",
+      "scenario_id": 89,
+      "video": "04__mvM4cpWQ48",
+      "t": 434.0,
+      "reason": "a partly typed copy of #90: the recording (04__mvM4cpWQ48 434.0) shows 「そんなわけあるかい！」 still typing (no page arrow), and #90 completes it 1.17 s later (archive/review/partials, 2026-11-20)"
+    },
+    {
+      "section": "ch001_s1014.json",
+      "scenario_id": 15,
+      "video": "02_l329-FAlroM",
+      "t": 562.83,
+      "reason": "a partly typed copy of #16: the recording (02_l329-FAlroM 562.833) shows 「――って」 still typing (no page arrow), and #16 completes it 0.67 s later (archive/review/partials, 2026-11-20)"
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 16,
+      "video": "03_ec0zpaCmzBI",
+      "t": 98.67,
+      "reason": "a partly typed copy of #17: the recording (03_ec0zpaCmzBI 98.667) shows 「パック！／パック！／とに」 still typing (no page arrow), and #17 completes it 0.83 s later (archive/review/partials, 2026-11-20)"
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 61,
+      "video": "03_ec0zpaCmzBI",
+      "t": 367.67,
+      "reason": "a partly typed copy of #62: the recording (03_ec0zpaCmzBI 367.667) shows 「いやぁ、心当た」 still typing (no page arrow), and #62 completes it 0.83 s later (archive/review/partials, 2026-11-20)"
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 149,
+      "video": "03_ec0zpaCmzBI",
+      "t": 866.17,
+      "reason": "a partly typed copy of #150: the recording (03_ec0zpaCmzBI 866.167) shows 「そっか……／んじゃ」 still typing (no page arrow), and #150 completes it 0.83 s later (archive/review/partials, 2026-11-20)"
+    },
+    {
+      "section": "ch001_s1025.json",
+      "scenario_id": 123,
+      "video": "08_WvmNEhkuZVs",
+      "t": 1239.17,
+      "reason": "a partly typed copy of #124: the recording (08_WvmNEhkuZVs 1239.167) shows 「残念ね。／あとー」 still typing (no page arrow), and #124 completes it 0.83 s later (archive/review/partials, 2026-11-20)"
+    },
+    {
+      "section": "ch001_s1028.json",
+      "scenario_id": 24,
+      "video": "07_E4zK5O4jaoc",
+      "t": 1017.33,
+      "reason": "a partly typed copy of #25: the recording (07_E4zK5O4jaoc 1017.333) shows 「――？　なんだよ。／ア」 still typing (no page arrow), and #25 completes it 1.17 s later (archive/review/partials, 2026-11-20)"
     }
   ]
 }
