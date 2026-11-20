@@ -35,14 +35,14 @@ const AT = 1.0;                                 // seconds into a clip where its
 const OFFSETS = (new URLSearchParams(location.search).get('frames') || '0.5,1,1.5,2').split(',').map(Number);
 // &ref=sb|kr: compare against the sighting of that source (straightbet's sb_* or the くりあ 01_-08_ set)
 // listed in a line's _src.copies instead of its main one (the paired experiment, v-baseline-triage);
-// &mscale=auto|1: auto divides the moments' offsets by the recording's speed factor (sb_*: x5), so that
+// &mscale=auto|1: auto divides the moments' offsets by the recording's speed factor (cl_mlong_x5: x5), so that
 // the viewer's game time at N s is set against the recording's game time at N s, not 5 N s
 const QUERY = new URLSearchParams(location.search);
 const PREFER = QUERY.get('ref');
 const MSCALE = QUERY.get('mscale') || 'auto';
 // &play=1: play at x1 instead of the speed mode (V2 timing: at x5 every frame the player awaits costs 5 frames of game time)
 const PLAY_X1 = QUERY.get('play') === '1';
-const SPEEDUP = { sb_: 5, cl_mlong_x5: 5 };     // (the real-client capture played in the speed mode)
+const SPEEDUP = { cl_mlong_x5: 5 };     // the real-client capture played in the speed mode (straightbet: x1, 2026-11-20)
 const speedOf = video => (MSCALE === 'auto' ? Object.entries(SPEEDUP).find(([k]) => (video || '').startsWith(k))?.[1] : null) || 1;
 const isSb = video => (video || '').startsWith('sb_');
 // くりあ's uploads (01_-08_) hold full-range values flagged as limited range, so decoded they come out expanded,

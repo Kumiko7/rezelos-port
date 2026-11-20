@@ -1,0 +1,71 @@
+# D6 at x1 for straightbet, a card-on offset, and face motions (2026-11-20)
+
+straightbet played at x1, not in the speed mode (`docs/notes/straightbet-speed.md`). D6 had read its recordings as x5:
+moments at game time / 5 (0.06-0.6 s of real time for moments meant to span 0.3-3.0 s). Fixed here, and D6 gains face
+motions (the face layer the client turns on only for a `face_` name in a line's motion entry).
+
+## Changes
+
+- **Time model.** `motion_traj.js` `speedOf`: x5 only for `*_x5` real-client captures (`?sbspeed=5` brings back the old
+  reading for evaluations). The client framing comes from the source (`clientFramed`: `sb_*`, `cl_*`), not from the
+  speed. Same rule in `motion_traj.py`, `motion_eval_runs.py`, `frame_store.py` (moments; compare offsets), `compare.js`
+  (`SPEEDUP`), `review_lines.py` (`SPEED`), `fidelity.js`, `detect.js` (framing), `apply_detections.py` (`D6_LEAD` key).
+- **straightbet's offset**: −0.3 (was +0.8 at x5), the same as くりあ's; both take a line's time from the OCR's first
+  sighting.
+- **Card on** (`CARD_ON` = 0.3, `motion_traj.js`; `Scorer.card_on`): a card that has just come on has run 0.3 s more
+  at the line's reference time (its motion starts as the card is set, before the fade-in and the wait to the text;
+  motion-start.md).
+- **Faces** (`motion_run.js`): the best act of each variant is also rendered with each face motion no act covers
+  (`extraFaces`: `face_<x>` with no `act_<x>`, not talk / cheek / option; median 1 per model, subaru01 14), the face
+  layer from the act's start (weight over 0.25 s, the `_w` loop from 0.9 of the clip). `out[v].face = {act, name, gain,
+  mixed}`: gain on the face region alone (the face layer changes only the face), mixed on face + card.
+- **Apply** (`apply_detections.py` `d6_face`): on a confident act, the face every sighting that chose that act agrees on,
+  each with gain ≥ `D6_FACE_LEAD` 0.02, is appended to the motion entry (`AC_x_act_y,AC_x_face_z`; `_src.motion_face`).
+  The viewer's face layer plays it.
+- **Frame store** `build`: a store counts as up to date only if it holds every frame the moments want now (95 of 106
+  straightbet stores lack the x1 moments and are rebuilt by the next frame_store stage, about 47 s each).
+- `motion_traj.py` `Scorer` offsets can be keyed by source (`kr`, `sb`, `cl`, `x5`; `source_of`).
+- `review_shots.mjs`: `job.query` (compare options, e.g. `play=1&mscale=1`).
+
+## Subset checks
+
+**Speed and offset**: cross-source halves (chapter-1 lines seen by both くりあ and straightbet; no truth, agreement of the
+two sightings), score caches rebuilt with today's renders (`mc_cross{0,1}_{x1,x5}.shard*.bin`), face + card, くりあ −0.3:
+
+| | x5 reading (+0.8) | x1, sb −0.3 | x1, sb −0.3, card on +0.3 |
+| --- | --- | --- | --- |
+| tuning half, all lines | 112/159 (cache partial) | 175/212 | 178/212 |
+| tuning half, both lead ≥ 0.015 | 54/59 | 121/123 | 127/130 |
+| held-out half, all lines | 149/212 (d6-motions.md) | 169/212 | 178/212 |
+| held-out half, both lead ≥ 0.015 | 57/60 (d6-motions.md) | 109/109 | 116/118 |
+
+The x1 sb offset sweep on the tuning half (all lines): +0.8 144, +0.4 115, 0.0 162, −0.2 177, −0.3 175, −0.4 177;
+card on +0.2..+0.4 best (178-181).
+
+**Faces** (`faces_eval3.shard*.json`: the evaluation set; `faces_pos3.json`: lines around the known winks):
+- Real-client captures (145 lines, scenarios with no face motions): face-region gain ≥ 0.02 on 0 lines (≥ 0.01: 2).
+- Story footage (724 sightings): fires on 92 at 0.02; where both sightings of a line fire, they name the same face on
+  18 of 23 (at 0.03: 7/10). Most frequent: Elsa's `face_shitanamezuri` (both sources, many lines).
+- 1028:93 (Elsa) looked at at x1 (`archive/review/faceat/elsa/elsa.png`): the recording shows half-lidded eyes and a
+  smile; the data's act_nayamu closes her eyes; with face_shitanamezuri the face matches.
+- **Winks are not detected.** On 1005:4 face_doya is the best face but gains 0.008; on 1005:99 and 1012:114 other faces
+  win narrowly. One closed eye is a few pixels at detection's compare size, and the acts of these lines are not
+  confidently read. The three known wink lines need overrides (`motion: AC_subaru01_act_<x>,AC_subaru01_face_doya`).
+
+**Apply** with the new code over the current overlays: every published file unchanged (the D6 outputs held hold no
+faces yet; chapters 0-1 locked, check passed). Backup `archive/backup/d6x1_before_1120_2258/`.
+
+## Batch reset
+
+Chapters 2 and 3 (`archive/detect/batch/ch2`, `ch3`): `frame_store`, `motions` and `final` cleared; the next `batch.bat`
+rebuilds the straightbet frame stores, runs the motions at x1 with faces, applies, and runs `final` again. Card detection
+reads at 1 s of recording time and is not affected.
+
+## Not done
+
+- **Chapters 0-1** keep their D6 motions read at x5: they are locked (ch1-lock.md), so a re-run is a decision of its own
+  (then `--relock` with a key-matched diff).
+- **Act variant tables** (`motion_variants.shard*.json`, `motion_groups.json`) were rendered with straightbet's old
+  offset (+0.8 at x5 moments); the variants stage only renders cards with no table. Regrouping changes chapter 1's apply,
+  so it waits with chapters 0-1.
+- Eye-level face detection (winks): a crop of the eyes at a higher resolution would be needed.

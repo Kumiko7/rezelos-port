@@ -38,7 +38,12 @@ NL = '\n'
 
 
 def speed_of(video):
-    return 5 if video.startswith('sb_') or video.endswith('_x5') else 1
+    return 5 if video.endswith('_x5') else 1        # straightbet played at x1 (docs/notes/straightbet-speed.md)
+
+
+def source_of(video):
+    """'x5' (real-client captures in the speed mode), 'cl' (real-client captures at x1), 'sb' (straightbet), 'kr' (くりあ)."""
+    return 'x5' if video.endswith('_x5') else 'cl' if video.startswith('cl_') else 'sb' if video.startswith('sb_') else 'kr'
 
 
 def reference(video):
@@ -174,18 +179,23 @@ def load(paths):
 
 
 class Scorer:
-    def __init__(self, step=0.1, region=0, offset=0.0, kmax=8, gmax=9.0, free_loops=True):
+    def __init__(self, step=0.1, region=0, offset=0.0, kmax=8, gmax=9.0, free_loops=True, card_on=0.3):
         self.step, self.region, self.offset, self.kmax, self.gmax = step, region, offset, kmax, gmax
         self.free_loops = free_loops
+        self.card_on = card_on          # game s more where the card has just come on (motion_traj.js CARD_ON)
+        self._new = False
 
     def off(self, e):
-        return self.offset.get(speed_of(e['video']), 0.0) if isinstance(self.offset, dict) else self.offset
+        # a dict: keyed by source ('kr', 'sb', 'cl', 'x5'), else by speed (1, 5)
+        if not isinstance(self.offset, dict):
+            return self.offset
+        return self.offset.get(source_of(e['video']), self.offset.get(speed_of(e['video']), 0.0))
 
     def S(self, r):
         return r['S'].mean(axis=1) if self.region == 2 else r['S'][:, self.region, :]
 
     def moments(self, e):
-        g = e['g'][:self.kmax] + self.off(e)
+        g = e['g'][:self.kmax] + self.off(e) + (self.card_on if self._new else 0.0)
         keep = g <= self.gmax
         return np.flatnonzero(keep), g[keep]
 
@@ -227,6 +237,7 @@ class Scorer:
 
     def hypotheses(self, e, prev=None):
         """{label: score}; prev = (act, elapsed game s at this line's start) of the previous line's motion, same card."""
+        self._new = bool(prev and prev[0] == 'new')
         ks, g = self.moments(e)
         if not len(ks):
             return {}

@@ -2,14 +2,18 @@
 //
 // A scenario motion starts on its line and plays out over the following seconds: the act, at 0.9 of its clip a 0.1 s
 // blend into the state the controller names (motion_graph.json), and that state's loop. Detection used to compare one
-// frame 1 s of *recording* time into the line with the act at 1 s; straightbet played in speed mode, where the client sets
-// Time.timeScale to 5 (ADVPlayer.UpdateTimeScale), so 1 s of its recording is 5 s of game time and the act was long over.
-// Here a hypothesis is a pose as a function of game time, compared with the recording at several moments, each at game
-// time = speed x (recording time - line start).
+// frame 1 s of *recording* time into the line with the act at 1 s. Here a hypothesis is a pose as a function of game time,
+// compared with the recording at several moments, each at game time = speed x (recording time - line start). Only the
+// real-client captures made in the speed mode run at x5 (Time.timeScale 5); straightbet's recordings, taken to be x5
+// until 2026-11-20, played at x1 (SPEED off: docs/notes/straightbet-speed.md).
 import { loadMotion, nextState } from './live2d_motion.js';
 
-// the recordings played in speed mode (x5): straightbet's, and real-client captures made with client_capture.py --speed
-export const speedOf = video => (/^sb_|_x5$/.test(video || '') ? 5 : 1);
+// the recordings played in speed mode (x5): real-client captures made with client_capture.py --speed
+// (?sbspeed=5: straightbet read as x5 again, the reading before 2026-11-20, for before/after evaluations)
+const SBSPEED = +(new URLSearchParams(typeof location === 'undefined' ? '' : location.search).get('sbspeed') || 1);
+export const speedOf = video => (/_x5$/.test(video || '') ? 5 : /^sb_/.test(video || '') ? SBSPEED : 1);
+// the client's framing (background zoomed 1/0.9): straightbet's client and the real client; くりあ's older client is KR
+export const clientFramed = video => /^sb_|^cl_/.test(video || '');
 export const FPS = 30;                                      // the normalised recordings and the client captures
 export const STEP = 0.1;                                    // cache grid, game seconds
 export const ACT_SPAN = 3.6;                                // act rows cover 0..ACT_SPAN s of game time; beyond, the loop
@@ -19,15 +23,23 @@ export const MOTION_G = [0.3, 0.55, 0.8, 1.1, 1.4, 1.8, 2.3, 3.0];   // game sec
 export const LATE_G = [3.8, 4.8, 6.0, 7.5];
 // game seconds the motion has run at a line's reference time, per source (D6, motion_traj.py): the reference time is how
 // each source was segmented, so the offset belongs to the source, not only to the speed.
-//   x5 (straightbet, OCR first sighting; the client at x5, bubble appearance): +0.8 (client truth best at 0.8-0.9;
-//        on straightbet against くりあ, 0.4-0.8 agree alike)
+//   x5 real-client captures (bubble appearance): +0.8 (client truth best at 0.8-0.9)
+//   straightbet (OCR first sighting, x1): -0.3, fitted 2026-11-20 on the cross-source tuning half (plateau -0.4..-0.2:
+//        175-177/212 lines agree with くりあ) and checked on the held-out half: 169/212 (x5 reading: 149/212), both
+//        leading by 0.015: 109/109 (x5: 57/60). The same as くりあ's, whose line times are taken the same way
 //   real-client captures at x1 (client_lines.py first ink): +0.4 (cal_motions 34/38, mlong_x1 39/45 on the card region)
 //   くりあ recordings (OCR first sighting): -0.3, fitted on the cross-source tuning half (+0.4 there agreed on 117/212
 //        lines, -0.3 on 146-149/212) and checked on the held-out half (confident pairs 57/60 at lead 0.015)
-// (?off5= / ?off1= / ?offkr= override them, for refitting: straightbet x5 / real-client x1 captures / くりあ)
+// (?off5= / ?off1= / ?offkr= / ?offsb= override them, for refitting)
 const OQ = new URLSearchParams(typeof location === 'undefined' ? '' : location.search);
 const ofs = (k, d) => (OQ.has(k) ? +OQ.get(k) : d);
-export const offsetOf = video => (speedOf(video) === 5 ? ofs('off5', 0.8) : /^cl_/.test(video || '') ? ofs('off1', 0.4) : ofs('offkr', -0.3));
+const OFFSB = -0.3;
+export const offsetOf = video => (speedOf(video) === 5 ? ofs('off5', 0.8) : /^cl_/.test(video || '') ? ofs('off1', 0.4)
+  : /^sb_/.test(video || '') ? ofs('offsb', OFFSB) : ofs('offkr', -0.3));
+// a card that has just come on: its motion started as the card was set, before the dissolve's fade-in and the wait to
+// the text (motion-start.md), so it has run CARD_ON more game seconds at the line's reference time. Fitted 2026-11-20 on
+// the cross-source tuning half (+0.2..+0.4: 178-181/212 against 175 without), held-out half 169 -> 178/212
+export const CARD_ON = 0.3;
 export const LOOP_STEP = 0.2;                               // phase grid of the loops in the production run
 
 const url = (id, state) => `/live2d/${id}/motions/AC_${id}_${state}.motion3.json`;

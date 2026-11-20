@@ -14,6 +14,10 @@
 //        the best state per moment (blinks and lip-sync have no phase we could know)
 //   a    the recording's crop aligned once per sighting (shift and zoom, coordinate search on the best act's score)
 //   all  b + cn + n + a
+//   face (every variant, 2026-11-20) the best act also rendered with each face motion no act covers (face_<x> with no
+//        act_<x>: face_doya's wink, face_kanrui's tears, ...) on the face layer from the act's start: the client gives
+//        the face layer weight only for a face_ name in the line's motion entry (Motion.PlayMotion), as the original data
+//        did on lines such as 1005:4 (docs/notes/straightbet-speed.md). out[v].face = {name, gain: over the act alone}
 //   t    the client's talk layer (LipMotion.PlayForText, client-spec): on an unvoiced line the speaking card's mouth is
 //        face_talk_normal (faded in over 0.25 s from closed) for CalcTalkTime = max(0.1 x chars, 0.5) / time scale game
 //        seconds from the line's start, then the act's mouth again. Moments in that window are rendered with it.
@@ -26,12 +30,25 @@
 // Output archive/detect/<out>: files: {file: [{scenario_id, card, sightings: [{video, t, v: {variant: {best, lead,
 // hyps}}}]}]}; set: {entries: [{...entry, v: {...}}]}.
 import { vec, dot, CARD_REGION, FACE_REGION, SW, SH } from './detect.js';
-import { speedOf, offsetOf, LOOP_STEP, chain, poseAt, moments, MOTION_G, LATE_G } from './motion_traj.js';
+import { speedOf, offsetOf, clientFramed, CARD_ON, LOOP_STEP, chain, poseAt, moments, MOTION_G, LATE_G } from './motion_traj.js';
 import { frameStats } from './frames.js';
 import * as PIXI from 'pixi.js';
 import { W, H, CLIENT_FRAME, KR_FRAME, family, talkTime } from './stage.js';
 
 const NONE = ['carry', 'idle', 'loop'];
+const FACE_EXIT = 0.9, FACE_FADE = 0.25;     // a face clip leaves for its _w loop at 0.9 (as the acts); weight ramps 0.25 s
+// the face motions of a model that no act covers (the face layer's own expressions)
+export function extraFaces(list, id) {
+  const acts = new Set(list.filter(m => m.includes('_act_') && !m.endsWith('_w')).map(m => m.split('_act_')[1]));
+  return list.filter(m => m.includes('_face_') && !m.endsWith('_w')).map(m => m.split('_face_')[1])
+    .filter(f => !acts.has(f) && !/^(talk|cheek|option)/.test(f)).map(f => `face_${f}`);
+}
+// the face layer at game time g of a face motion started with the act: {m, w} -> Animator.face
+const facePose = (f, g) => {
+  const cut = f.m.duration * FACE_EXIT;
+  return g < cut || !f.w ? { m: f.m, next: null, t: Math.max(0, g), el: Math.max(0, g), fade: FACE_FADE }
+    : { m: f.w, next: null, t: g - cut, el: g, fade: FACE_FADE };
+};
 const cls = k => (NONE.includes(k) ? 'none' : k);
 const STATES = [{}, { eye: 0 }, { mouth: 0.6 }, { eye: 0, mouth: 0.6 }];   // nuisance states of eyes and mouth (n, all)
 
@@ -159,8 +176,9 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
   };
   // one render's features: the plain pose (every kind), and in evaluation the eye / mouth states (v0 and bcn kinds)
   // tk: the talk layer's time at this render (variant t), or null; onlyTalk: just that render (the loops' talk grid)
-  const render = (a, segs, g, tk = null, onlyTalk = false) => {
+  const render = (a, segs, g, tk = null, onlyTalk = false, face = null) => {
     poseAt(a, segs, g);
+    a.face = face ? facePose(face, g) : null;
     const shot = (o, kinds) => {
       a.override = o;
       stage.current.model.update(1);
@@ -183,7 +201,10 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
     const speed = speedOf(s.video);
     const ms = moments(s.t, s.end, speed);
     if (!ms.length) return null;
-    const g = ms.map(m => m.g + offsetOf(s.video));
+    // the card has just come on (the line before in this recording showed another card, or none): CARD_ON more
+    const p0 = prev?.[VARIANTS[0]];
+    const on = !!p0 && p0.card !== id;
+    const g = ms.map(m => m.g + offsetOf(s.video) + (on ? CARD_ON : 0));
     const K = g.length;
     // variant t: the talk layer's time at moment k (the talk starts with the line's motion), or null outside the window
     const tw = need('t') ? talkOf(s.line, id, speed) : null;
@@ -191,7 +212,7 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
     // the scene's framing: straightbet's client and the real client zoom the background 1/0.9 (CLIENT_FRAME), the
     // くりあ recordings' older client does not (KR_FRAME); cards keep their size in both (stage.js, S4 9901 fit).
     // &framing=kr renders every sighting in KR_FRAME, as detection did before.
-    const frame = params.get('framing') !== 'kr' && (speed === 5 || /^cl_/.test(s.video)) ? CLIENT_FRAME : KR_FRAME;
+    const frame = params.get('framing') !== 'kr' && clientFramed(s.video) ? CLIENT_FRAME : KR_FRAME;
     if (stage.frame !== frame) stage.setFraming(frame);
     // the recording: stored frames are kept to crop again for the alignment
     const shots = [];
@@ -279,6 +300,38 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
     }
     const idle = await grid('act_normal_w');
     if (idle) base.idle = loopPM(idle);
+    // faces (see the header): on the act scoring best per variant, each extra face; the best one and its gain
+    const faceOut = {};
+    if (params.get('faces') !== '0') {
+      const names = extraFaces(models[id], id);
+      const mean = arr => arr.reduce((x, y) => x + y, 0) / arr.length;
+      const bestActOf = v => Object.keys(actR).reduce((p, q) => (!p || mean(base[q][v]) > mean(base[p][v]) ? q : p), null);
+      const acts = new Set(VARIANTS.map(bestActOf));
+      // a face changes only the face: it is chosen on the face region alone (fs: plain features, face region), and
+      // its gain there is the decision's; gain (face + card, the act's own measure) is kept for reference
+      const fs = R => mean(R.map((r, k) => dot(T[k].v0[0], r.base.v0[0])));
+      const faceR = {};
+      for (const st of acts) {
+        faceR[st] = fs(actR[st]);
+        for (const f of names) {
+          const [m, w] = await Promise.all([a.motion(`AC_${id}_${f}`), a.motion(`AC_${id}_${f}_w`)]);
+          if (!m) continue;
+          const R = g.map((gg, k) => render(a, chains[st], gg, tkOf(k), false, { m, w }));
+          const pm = perMoment(R);
+          faceR[`${st}|${f}`] = { ...Object.fromEntries(VARIANTS.map(v => [v, mean(pm.map(x => x[v]))])), fs: fs(R) };
+        }
+      }
+      a.face = null;
+      for (const v of VARIANTS) {
+        const st = bestActOf(v), ref = mean(base[st][v]);
+        let best = null;
+        for (const f of names) {
+          const r = faceR[`${st}|${f}`];
+          if (r && (!best || r.fs > best.fs)) best = { name: f, fs: r.fs, s: r[v] };
+        }
+        if (best) faceOut[v] = { act: st, name: best.name, gain: +(best.fs - faceR[st]).toFixed(4), mixed: +(best.s - ref).toFixed(4) };
+      }
+    }
     let loopAll = null;
     const out = {};
     for (const v of VARIANTS) {
@@ -308,6 +361,7 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
       const hyps = Object.fromEntries(Object.entries(km).map(([h, pm]) => [h, pm.reduce((x, y) => x + y, 0) / K]));
       const { best, lead, order } = decide(hyps);
       out[v] = { best, lead: +lead.toFixed(4), hyps: Object.fromEntries(order.map(([k, x]) => [k, +x.toFixed(4)])) };
+      if (faceOut[v]) out[v].face = faceOut[v];
       if (evalMode) out[v].km = Object.fromEntries(Object.entries(km).map(([h, pm]) => [h, pm.map(x => +x.toFixed(4))]));
     }
     return out;
@@ -342,7 +396,7 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
       const tl = (await timeline(e.video)).get(e.t.toFixed(2));
       const ms = moments(e.t, tl?.end, speed).filter((_, k) => k === 2 || k === 5);
       if (!ms.length) continue;
-      const frame = params.get('framing') !== 'kr' && (speed === 5 || /^cl_/.test(e.video)) ? CLIENT_FRAME : KR_FRAME;
+      const frame = params.get('framing') !== 'kr' && clientFramed(e.video) ? CLIENT_FRAME : KR_FRAME;
       if (stage.frame !== frame) stage.setFraming(frame);
       if (e.bg) await stage.setBackground(e.bg);
       await stage.reloadCharacter(e.card);
@@ -467,7 +521,7 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
         const shots = [];
         for (const m of ms) shots.push(await rec.stored(video, m.r));
         if (!shots.every(Boolean)) { shots.forEach(x => x?.img.close()); continue; }
-        const frame = params.get('framing') !== 'kr' && (speed === 5 || /^cl_/.test(video)) ? CLIENT_FRAME : KR_FRAME;
+        const frame = params.get('framing') !== 'kr' && clientFramed(video) ? CLIENT_FRAME : KR_FRAME;
         if (stage.frame !== frame) stage.setFraming(frame);
         if (s0.bg) await stage.setBackground(s0.bg);
         await stage.reloadCharacter(s0.card);
@@ -551,6 +605,7 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
         const row = { scenario_id: x.scenario_id, card: src.card || null, sightings: [] };
         for (const c of sights) {
           if (params.get('video') && c.video !== params.get('video')) continue;   // &video=: one recording only
+          if (params.get('lines') && !params.get('lines').split(',').includes(String(x.scenario_id))) continue;   // &lines=: these only
           const tl = (await timeline(c.video)).get(c.t.toFixed(2));
           const l = last.get(c.video);
           // the line before in this recording: its timeline entry at most 3 back (straightbet's hold extra entries)
@@ -562,7 +617,7 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
           row.sightings.push({ video: c.video, t: c.t, v: r });
           last.set(c.video, { i: tl?.i ?? -9, prev: next(r, { t: c.t, card: src.card }, prev) });
         }
-        if (usable && !(params.get('video') && !row.sightings.length)) res.push(row.sightings.length ? row : { ...row, skipped: 'no motions' });
+        if (usable && !((params.get('video') || params.get('lines')) && !row.sightings.length)) res.push(row.sightings.length ? row : { ...row, skipped: 'no motions' });
       }
       console.log('motions', file, res.length);
       await save(out);                 // after every section: a page that fails later keeps what it had done

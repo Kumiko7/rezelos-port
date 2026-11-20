@@ -14,7 +14,7 @@ import * as PIXI from 'pixi.js';
 import { Stage, W, H, family, KR_FRAME, CLIENT_FRAME } from './stage.js';
 import { loadMotion, nextState } from './live2d_motion.js';
 import { storedFrame, frameStats } from './frames.js';
-import { speedOf, STEP, ACT_SPAN, chain, poseAt, moments } from './motion_traj.js';
+import { speedOf, clientFramed, STEP, ACT_SPAN, chain, poseAt, moments } from './motion_traj.js';
 import { motionTraj } from './motion_run.js';
 
 export const PANEL = { x: 552, w: 814, h: 1080 };
@@ -214,7 +214,7 @@ export async function run(app, status) {
   // (CLIENT_FRAME, refitted on the real client); the くりあ recordings' older client does not (KR_FRAME). Card detection
   // used KR_FRAME for every line until 2026-11-18 (bg_check: straightbet's empty screens 0.61 there, 0.92 in its own).
   // &framing=kr keeps the old behaviour.
-  const frameOf = video => (params.get('framing') !== 'kr' && (speedOf(video) === 5 || /^cl_/.test(video || '')) ? CLIENT_FRAME : KR_FRAME);
+  const frameOf = video => (params.get('framing') !== 'kr' && clientFramed(video) ? CLIENT_FRAME : KR_FRAME);
   const setFrame = video => { const f = frameOf(video); if (stage.frame !== f) stage.setFraming(f); };
 
   // Shortlist (2026-11-18). The candidates used to be the section's, the line's cast and the speaker's families, plus

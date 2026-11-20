@@ -450,7 +450,7 @@ export async function fidelity({ app, stage, rec, status }) {
       const chars = (x.msg_text || '').replace(/<br>/gi, '\n').replace(/<[^>]*>/g, '').length;
       if (i >= 0 && (x.talk_chara || '').split('\n')[i]?.trim() === '1') tw = talkTime(chars, speed);
     }
-    stage.setFraming(speed === 5 || /^cl_/.test(e.video) ? CLIENT_FRAME : KR_FRAME);
+    stage.setFraming(/^sb_|^cl_/.test(e.video) ? CLIENT_FRAME : KR_FRAME);
     if (e.bg) await stage.setBackground(e.bg);
     await stage.reloadCharacter(e.card);
     stage.place();

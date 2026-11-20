@@ -7,10 +7,10 @@ moment they read is decoded once, in one sequential ffmpeg pass per recording, a
 
 Moments, per line of each recording's reference timeline (viewer/public/data/reference/<video>.json, build_data.py):
   start + 1.0 s                        detection (detect.js AT, recording time), comparison of clips
-  start + 0.5 / 1.5 / 2.0 s            comparison OFFSETS (straightbet: + 0.1 / 0.2 / 0.3 / 0.4 s, its x5 game time)
+  start + 0.5 / 1.5 / 2.0 s            comparison OFFSETS (the x5 capture: + 0.1 / 0.2 / 0.3 / 0.4 s, its x5 game time)
   max(start, end - 0.15 s)             comparison: the bubble at the end of the line, and the fallback moment
-  start + g / speed, g in MOTION_G     motion trajectories (D6, motion_traj.js: game seconds 0.3 .. 3.0; speed 5 for
-                                       straightbet, which played in speed mode)
+  start + g / speed, g in MOTION_G     motion trajectories (D6, motion_traj.js: game seconds 0.3 .. 3.0; speed 5 only for
+                                       the x5 client capture: straightbet played at x1)
 A time maps to the frame shown at it: index floor(t * fps + 1e-6) (frame_index; the browser shows the frame whose
 interval contains t). A moment that is not in the store is a miss: the viewer seeks the video for it, as before.
 
@@ -35,7 +35,7 @@ REFERENCE = os.path.join(ROOT, 'viewer', 'public', 'data', 'reference')
 STORE = os.path.join(ROOT, 'archive', 'frames')
 CROP = (552, 0, 814, 1080)                      # the game panel (detect.js / compare.js PANEL)
 AT = 1.0
-OFFSETS = {'sb_': (0.1, 0.2, 0.3, 0.4)}         # compare.js OFFSETS 0.5..2 divided by the speed factor (SPEEDUP)
+OFFSETS = {'cl_mlong_x5': (0.1, 0.2, 0.3, 0.4)}  # compare.js OFFSETS 0.5..2 divided by the speed factor (SPEEDUP)
 OFFSETS_X1 = (0.5, 1.5, 2.0)
 END_LEAD = 0.15
 MOTION_G = (0.3, 0.55, 0.8, 1.1, 1.4, 1.8, 2.3, 3.0, 3.8, 4.8, 6.0, 7.5)   # motion_traj.js MOTION_G + LATE_G (game s)
@@ -56,7 +56,7 @@ def moments(video):
         out.add(t + AT)
         out.update(t + o for o in offs)
         out.add(max(t, end - END_LEAD))
-        speed = 5 if video.startswith('sb_') or video.endswith('_x5') else 1
+        speed = 5 if video.endswith('_x5') else 1      # (straightbet played at x1: docs/notes/straightbet-speed.md)
         out.update(t + g / speed for g in MOTION_G if t + g / speed <= end)
     return sorted(out)
 
@@ -88,9 +88,18 @@ def natural_size(path):
 def build(video, force=False):
     src = os.path.join(RECORDINGS, video + '.mp4')
     pack, index = os.path.join(STORE, video + '.pack'), os.path.join(STORE, video + '.json')
+    probed = None
     if not force and os.path.exists(index) and os.path.getmtime(index) >= os.path.getmtime(src):
-        return video, 'up to date', 0
-    fps, duration = probe(src)
+        # up to date only if it holds every frame the moments want now (they change with the time model: straightbet's
+        # moments moved from x5 to x1 game time on 2026-11-20); otherwise the recording is decoded again
+        have = json.load(open(index, encoding='utf-8'))
+        stored = {int(k) for k in have['frames']}
+        if {frame_index(t, have['fps']) for t in moments(video)} <= stored:
+            return video, 'up to date', 0
+        probed = probe(src)
+        if {frame_index(t, probed[0]) for t in moments(video) if t < probed[1]} <= stored:
+            return video, 'up to date', 0
+    fps, duration = probed or probe(src)
     nw, nh = natural_size(src)
     want = sorted({frame_index(t, fps) for t in moments(video) if t < duration})
     tmp = tempfile.mkdtemp(prefix=f'frames_{video}_')

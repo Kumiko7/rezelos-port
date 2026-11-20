@@ -9,7 +9,7 @@ import glob, json, os, sys, collections
 D = sys.argv[1]
 NONE = {'carry', 'idle', 'loop'}
 cls = lambda h: 'none' if h in NONE else h
-sp = lambda e: 5 if e['video'].startswith('sb_') or e['video'].endswith('_x5') else 1
+sp = lambda e: 5 if e['video'].endswith('_x5') else 1
 
 
 def load(name):

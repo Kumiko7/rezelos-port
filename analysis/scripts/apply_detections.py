@@ -963,6 +963,23 @@ def apply_slot2_waits(lines, overlay, stats):
 
 
 d6_dominant = set()                     # (video, card, act): see d6_dominance
+D6_FACE_LEAD = 0.02                     # a face motion with the line's act (motion_run.js face): its gain over the act alone
+                                        # on every sighting that chose that act (set 2026-11-20, docs/notes/d6-faces.md)
+
+
+def d6_face(e, act):
+    """The face motion for the line's act: the face every sighting that chose this act agrees on, each gaining at least
+    D6_FACE_LEAD over the act alone (motions_d6.json face, 2026-11-20); None otherwise."""
+    faces = []
+    for sg in e['sightings']:
+        res = sg['v'][D6_VARIANT]
+        f = res.get('face')
+        if res['best'] != act and d6_class(e['card'], res['best']) != d6_class(e['card'], act):
+            continue
+        if not f or f.get('act') != res['best'] or f['gain'] < D6_FACE_LEAD:
+            return None
+        faces.append(f['name'])
+    return faces[0] if faces and len(set(faces)) == 1 else None
 
 
 def d6_class(card, h):
@@ -994,7 +1011,7 @@ def d6_dominance(d6_all):
         for r in rows:
             for sg in r.get('sightings', []):
                 _, c, lead = d6_sighting(r['card'], sg['v'][D6_VARIANT])
-                if lead >= D6_LEAD[5 if sg['video'].startswith('sb_') else 1]:
+                if lead >= D6_LEAD[5 if sg['video'].endswith('_x5') else 1]:
                     by[(sg['video'], r['card'])][c] += 1
     out = set()
     for (video, card), c in by.items():
@@ -1021,7 +1038,7 @@ def d6_decision(e, src):
         best, c, lead = d6_sighting(e['card'], res)
         if (sg['video'], round(sg['t'], 2)) == (src.get('video'), round(src.get('t', -1), 2)):
             own = best
-        speed = 5 if sg['video'].startswith('sb_') else 1
+        speed = 5 if sg['video'].endswith('_x5') else 1
         dominated = (sg['video'], e['card'], c) in d6_dominant
         every.append((dominated, -lead, sg['video'], best, c))
         if lead >= D6_LEAD[speed] and not dominated:
@@ -1445,6 +1462,12 @@ def main():
                         src.pop('card_idle', None)
                         src['card_motion'] = f"ac_{e['card']}_{best}"
                         new = motion_for(cid, f"AC_{e['card']}_{best}") or f"AC_{e['card']}_{best}"
+                        face = d6_face(e, best) if how == 'confident' else None
+                        src.pop('motion_face', None)
+                        if face and motion_for(cid, f"AC_{e['card']}_{face}"):
+                            new += ',' + motion_for(cid, f"AC_{e['card']}_{face}")
+                            src['motion_face'] = face
+                            d6_stats['face'] += 1
                     if motions[slot].strip() != new:
                         src.setdefault('data_motion', x['motion'])
                         motions[slot] = new
