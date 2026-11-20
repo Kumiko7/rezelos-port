@@ -406,6 +406,19 @@ Measured on three straightbet chapter-3 recordings (4.5-7 min), the GPU otherwis
       re-run of the current settings;
     - batching: faster-whisper batches within one file, and the clips are seconds long.
 
+### A chapter's heavy stages, automated (X4, 2026-11-20, `docs/notes/x4-chapter-pipeline.md`)
+
+`chapter_pipeline.py` runs one chapter's machine-heavy stages after its build:
+- publish, backgrounds and points, frame store, cards, motions;
+- audio and effect scans, text verification;
+- final checks.
+
+`batch.sh`'s chapter lane runs it for chapters 2-8 in order. Detectors that re-read every section (`detect_points.py`,
+`check_empty_settled.py`) drift slightly on chapter 1 from run to run, which the lock stops; they now take the
+chapter's sections and merge. On section 2512 the results compare with chapter 1's straightbet scenes:
+- scene 0.61 / card 0.68 / face 0.68 in the comparison, against 0.40-0.66 / 0.33-0.63 / 0.30-0.50;
+- the same best-fit zoom (1.111).
+
 ## Recreating the presentation
 
 The viewer replays rebuilt sections with the game's own UI, models and effects. What the server data never said is recovered from the recordings by rendering candidates and keeping the best match, or read directly from the game code and assets.

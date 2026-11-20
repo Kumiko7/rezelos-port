@@ -8,9 +8,11 @@ read at MOMENTS after it appears, each box keeping its best match; readings whos
 (the bar can be covered, fading or mid-animation).
 
 Output: archive/detect/points.json = {section file: [{t, video, points, score}]}
-usage: detect_points.py
+usage: detect_points.py [annotated section files...]
+  (with files: only those sections, merged into points.json; a later chapter must not re-read the locked
+  chapters 0-1, whose readings vary slightly from run to run: 2026-11-20, three chapter-1 sections moved)
 """
-import collections, glob, json, os, re
+import collections, glob, json, os, re, sys
 import cv2
 import numpy as np
 
@@ -95,7 +97,7 @@ class Frames:
 
 def main():
     G = glyphs()
-    files = sorted(glob.glob(os.path.join(ARCHIVE, 'rebuild', 'annotated', 'ch00[1-9]_s*[0-9].json')))
+    files = sys.argv[1:] or sorted(glob.glob(os.path.join(ARCHIVE, 'rebuild', 'annotated', 'ch00[1-9]_s*[0-9].json')))
     # every sighting of every line: the main one gives the bar per line; the others
     # (straightbet replays of other options) give each option's reward
     want = collections.defaultdict(set)                # video -> {sighting t}
@@ -128,7 +130,10 @@ def main():
         print(v, f'{n}/{len(want[v])} sightings read', flush=True)
     for f in out:
         out[f].sort(key=lambda r: (r['video'], r['t']))
-    json.dump(out, open(os.path.join(ARCHIVE, 'detect', 'points.json'), 'w'), indent=1)
+    path = os.path.join(ARCHIVE, 'detect', 'points.json')
+    if sys.argv[1:] and os.path.exists(path):          # a partial run updates those sections only
+        out = {**json.load(open(path)), **out}
+    json.dump(out, open(path, 'w'), indent=1)
 
 
 if __name__ == '__main__':

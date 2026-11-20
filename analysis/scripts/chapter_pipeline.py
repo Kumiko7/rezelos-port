@@ -1,0 +1,376 @@
+"""Chapter pipeline (2026-11-19): the automated, processing-heavy stages for one chapter after build_chapter.sh.
+
+batch.sh's chapter lane runs it chapter by chapter; it can also be run by hand. Stages and order (each needs those
+before the arrow; the three chains run in parallel, GPU stages one at a time):
+
+  publish ─> backgrounds ─> frame_store ─> cards ─> motions ──┐   GPU chain (frame store itself is CPU)
+          ├> audio ─────────────────────────────────────────────┤   CPU chain 1
+          └> effects ─> text ───────────────────────────────────┴> final
+
+  publish      backup (archive/backup/ch<N>_publish_<stamp>/), the chapter's staged build (archive/scenario_build_chN)
+               copied into archive/scenario_build, apply_detections.py (its lock stops on any chapter 0-1 change),
+               build_data.py, check_structure.py --chapter N
+  backgrounds  detect_bg.py on the chapter's sections (bg.json, merged per section), detect_points.py on the same
+               sections (points.json, merged), check_detect.py --bg --points, apply
+  frame_store  frame_store.py build <the chapter's recordings>
+  cards        run.mjs detect placement=keep (cards_ch<N>.json; check_detect.py runs inside), merged into cards.json;
+               check_empty_settled.py; apply
+  motions      run.mjs detect motions=traj ... sightings=all (motions_ch<N>.json; motion_traj.py check runs inside),
+               merged into motions_d6.json; apply
+  audio        audio_cache.py rec, detect_bgm.py and detect_sfx.py on the chapter's recordings (applied files, merged
+               per recording), detect_sfx_residual.py, score_voice_gaps.py cache (inputs of the manual D7 steps)
+  effects      survey_events.py tracks, fx_proxy.py build, detect_fx.py events, detect_quake.py scan on the chapter's
+               recordings (inputs of the manual D4 review steps)
+  text         verify_text.py run --sections (text_verify_ch<N>.json), text_fix.py build with
+               archive/detect/text_precision.json (chapter 1's measured table) into text_fix_ch<N>.json, review sheets
+               in archive/detect/text_review_ch<N>/. Not merged into text_fix.json: that is a manual step
+  final        apply, build_data.py, check_structure.py, diff_fields.py against the backup (summary in the log)
+
+What stays manual is in docs/notes/x4-chapter-pipeline.md. State: archive/detect/batch/ch<N>/<stage>.done and
+<stage>.log; a stage that is done is skipped, a failed stage stops the stages after it (fix, then run again).
+
+usage: chapter_pipeline.py run <N> [--sections 2011,2711] [--only stage,stage] [--verbose]
+         --sections: a test on some sections; state in ch<N>_test/, outputs named *_ch<N>_test*, backup kept for
+                     restore
+       chapter_pipeline.py restore <backup dir>     undo a publish (a test): the files backed up come back, the
+                                                    section files it added go, build_data.py runs
+       chapter_pipeline.py status <N>
+"""
+import datetime, glob, json, os, re, shutil, subprocess, sys, threading, time
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+A = os.path.join(ROOT, 'archive')
+D = os.path.join(A, 'detect')
+PY = [os.path.join(ROOT, '.venv', 'Scripts', 'python.exe'), '-I', '-X', 'utf8']
+SYS_PY = ['python', '-I', '-X', 'utf8']            # audio_fp.py needs scipy, which the venv does not have
+VERBOSE = False                                     # --verbose: each command and its result's last lines on stdout
+S = os.path.join(ROOT, 'analysis', 'scripts')
+GPU_JOBS = r'asr_voices|extract_home_voices|ocr_video|run\.mjs'     # other GPU work to wait for (not --by batch OCR)
+STAGES = {        # stage: stages it needs
+    'publish': [], 'backgrounds': ['publish'], 'frame_store': ['backgrounds'], 'cards': ['frame_store'],
+    'motions': ['cards'], 'audio': ['publish'], 'effects': ['publish'], 'text': ['effects'],
+    'final': ['motions', 'audio', 'text'],
+}
+PUBLISH_LOCK = threading.Lock()     # apply_detections / build_data and the writers of applied files, one at a time
+GPU_LOCK = threading.Lock()
+
+
+class Ctx:
+    def __init__(self, n, sections):
+        self.n, self.test = n, bool(sections)
+        self.build = os.path.join(A, f'scenario_build_ch{n}')
+        all_secs = sorted(int(re.search(r'_s(\d+)\.json$', p).group(1))
+                          for p in glob.glob(os.path.join(self.build, f'ch{n:03d}_s*[0-9].json')))
+        self.sections = [s for s in all_secs if not sections or s in sections]
+        self.files = [f'ch{n:03d}_s{s}.json' for s in self.sections]
+        self.tag = f'ch{n}_test' if self.test else f'ch{n}'
+        self.state = os.path.join(D, 'batch', self.tag)
+        os.makedirs(self.state, exist_ok=True)
+
+    def videos(self):
+        """The recordings that show the chapter's (or the test's) published lines."""
+        vids = set()
+        for f in self.files:
+            p = os.path.join(A, 'rebuild', 'annotated', f)
+            for x in json.load(open(p, encoding='utf-8')) if os.path.exists(p) else []:
+                src = x.get('_src') or {}
+                for c in src.get('copies') or ([{'video': src['video']}] if src.get('video') else []):
+                    vids.add(c['video'])
+        if not vids:
+            raise RuntimeError('no recordings found for the sections (are they published?); '
+                               'an empty list would make the scripts run on every recording')
+        return sorted(vids)
+
+
+def run(ctx, stage, cmd, ok=(0,)):
+    """Run one command, its output appended to the stage's log; a failure raises."""
+    log = os.path.join(ctx.state, stage + '.log')
+    with open(log, 'a', encoding='utf-8') as fh:
+        fh.write(f'\n$ {" ".join(cmd)}   [{datetime.datetime.now():%H:%M:%S}]\n'); fh.flush()
+        t = time.time()
+        r = subprocess.run(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                           env=dict(os.environ, PYTHONIOENCODING='utf-8'))
+        fh.write(f'[exit {r.returncode} after {time.time() - t:.0f} s]\n')
+    if VERBOSE:
+        i = next((k for k, c in enumerate(cmd) if c.endswith(('.py', '.mjs'))), 0)
+        args = ' '.join(c if len(c) < 40 else c[:37] + '...' for c in cmd[i + 1:])
+        print(f'    [{stage}] {os.path.basename(cmd[i])} {args[:110]}  -> exit {r.returncode}, {time.time() - t:.0f} s', flush=True)
+        tail = [l for l in open(log, encoding='utf-8', errors='replace').read().splitlines() if l.strip()][-4:-1]
+        for l in tail:
+            print(f'        | {l[:160]}', flush=True)
+    if r.returncode not in ok:
+        raise RuntimeError(f'{os.path.basename(cmd[len(PY)] if cmd[0] == PY[0] else cmd[0])} exited {r.returncode} (see {os.path.relpath(log, ROOT)})')
+
+
+def sys_py(script, *a):
+    return SYS_PY + [os.path.join(S, script)] + list(a)
+
+
+def py(script, *a):
+    return PY + [os.path.join(S, script) if not os.path.isabs(script) and os.sep not in script and '/' not in script
+                 else os.path.join(ROOT, script)] + list(a)
+
+
+def publish_step(ctx, stage):
+    """apply_detections.py from the build and the overlays, then the viewer's data."""
+    with PUBLISH_LOCK:
+        run(ctx, stage, py('apply_detections.py'))
+        run(ctx, stage, py('viewer/tools/build_data.py'))
+
+
+def merge(name, part):
+    """Merge a chapter's result file (keyed by section file or recording) into the applied file."""
+    p, q = os.path.join(D, name), os.path.join(D, part)
+    full = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+    full.update(json.load(open(q, encoding='utf-8')))
+    json.dump(full, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
+def gpu_others():
+    ps = ("@(Get-CimInstance Win32_Process | ? { $_.Name -match '^(python|node)' -and $_.CommandLine -match '%s' "
+          "-and $_.CommandLine -notmatch '--by batch' } | %% { $_.ProcessId }).Count" % GPU_JOBS)
+    r = subprocess.run(['powershell', '-NoProfile', '-Command', ps], capture_output=True, text=True)
+    return int((r.stdout or '0').strip() or 0)
+
+
+def wait_gpu(ctx, stage):
+    while gpu_others():
+        note(ctx, f'{stage}: waiting for the GPU (another job runs)')
+        time.sleep(120)
+
+
+def note(ctx, msg):
+    open(os.path.join(ctx.state, 'now'), 'w', encoding='utf-8').write(msg + '\n')
+
+
+# ---- stages
+def place(src, name):
+    """A staged section file into the build, and an annotated copy: apply_detections.py publishes the sections that
+    have one (finalize_rebuild.py used to make it). Clip subtitles (.videos.json) also go to archive/scenario."""
+    shutil.copy2(src, os.path.join(A, 'scenario_build', name))
+    shutil.copy2(src, os.path.join(A, 'rebuild', 'annotated', name))
+    if name.endswith('.videos.json'):
+        shutil.copy2(src, os.path.join(A, 'scenario', name))
+
+
+def st_publish(ctx):
+    rec = os.path.join(ctx.state, 'backup')
+    if os.path.exists(rec) and os.path.isdir(open(rec).read().strip()):
+        # a publish cut off or failed after its backup: the backup holds the state before it, keep that one
+        bk = open(rec).read().strip()
+        m = json.load(open(os.path.join(bk, 'manifest.json'), encoding='utf-8'))
+        for f in ctx.files:
+            for name in (f, f[:-5] + '.videos.json'):
+                if os.path.exists(os.path.join(ctx.build, name)):
+                    place(os.path.join(ctx.build, name), name)
+        publish_step(ctx, 'publish')
+        run(ctx, 'publish', py('check_structure.py', 'archive/scenario', '--sections', ','.join(map(str, ctx.sections)),
+                               '--json', f'archive/detect/structure_{ctx.tag}_published.json'), ok=(0, 1))
+        return
+    stamp = datetime.datetime.now().strftime('%Y%m%d_%H%M')
+    bk = os.path.join(A, 'backup', f'{ctx.tag}_publish_{stamp}')
+    os.makedirs(bk)
+    shutil.copytree(os.path.join(A, 'rebuild', 'annotated'), os.path.join(bk, 'annotated'))
+    for sub in ('scenario', 'scenario_build'):
+        os.makedirs(os.path.join(bk, sub))
+        for p in glob.glob(os.path.join(A, sub, f'ch{ctx.n:03d}_s*')):
+            shutil.copy2(p, os.path.join(bk, sub))
+    os.makedirs(os.path.join(bk, 'detect'))
+    for p in glob.glob(os.path.join(D, '*.json')):
+        shutil.copy2(p, os.path.join(bk, 'detect'))
+    added = []
+    for f in ctx.files:
+        for name in (f, f[:-5] + '.videos.json'):
+            src = os.path.join(ctx.build, name)
+            if os.path.exists(src):
+                if not os.path.exists(os.path.join(A, 'scenario_build', name)):
+                    added.append(name)
+                place(src, name)
+    json.dump({'chapter': ctx.n, 'sections': ctx.sections, 'test': ctx.test, 'added_to_scenario_build': added,
+               'outputs': [], 'made': stamp}, open(os.path.join(bk, 'manifest.json'), 'w', encoding='utf-8'), indent=1)
+    open(os.path.join(ctx.state, 'backup'), 'w').write(bk)
+    publish_step(ctx, 'publish')
+    run(ctx, 'publish', py('check_structure.py', 'archive/scenario', '--sections', ','.join(map(str, ctx.sections)),
+                           '--json', f'archive/detect/structure_{ctx.tag}_published.json'), ok=(0, 1))
+
+
+def outputs(ctx, *names):
+    """Record the files a test writes, for restore."""
+    bk = open(os.path.join(ctx.state, 'backup')).read().strip()
+    m = json.load(open(os.path.join(bk, 'manifest.json'), encoding='utf-8'))
+    m['outputs'] = sorted(set(m['outputs']) | set(names))
+    json.dump(m, open(os.path.join(bk, 'manifest.json'), 'w', encoding='utf-8'), indent=1)
+
+
+def st_backgrounds(ctx):
+    ann = [os.path.join('archive', 'rebuild', 'annotated', f) for f in ctx.files]
+    with PUBLISH_LOCK:
+        run(ctx, 'backgrounds', py('detect_bg.py', *ann))
+        run(ctx, 'backgrounds', py('detect_points.py', *ann))   # the chapter's choice points, merged into points.json
+    run(ctx, 'backgrounds', py('check_detect.py', '--bg', 'archive/detect/bg.json', '--points', 'archive/detect/points.json'))
+    publish_step(ctx, 'backgrounds')
+
+
+def st_frame_store(ctx):
+    run(ctx, 'frame_store', py('frame_store.py', 'build', *ctx.videos(), '--workers', '4'))
+
+
+def detect_query(ctx, query, out, stage):
+    workers = str(min(4, len(ctx.files)))
+    with GPU_LOCK:
+        wait_gpu(ctx, stage)
+        note(ctx, f'{stage}: run.mjs detect')
+        run(ctx, stage, ['node', 'viewer/tools/run.mjs', 'detect', f'{query}&files={",".join(ctx.files)}&out={out}',
+                         '--workers', workers])
+
+
+def st_cards(ctx):
+    out = f'cards_{ctx.tag}.json'
+    outputs(ctx, out)
+    detect_query(ctx, 'placement=keep', out, 'cards')
+    with PUBLISH_LOCK:
+        merge('cards.json', out)
+        run(ctx, 'cards', py('check_empty_settled.py', *ctx.files))     # the chapter's readings only, merged
+    publish_step(ctx, 'cards')
+
+
+def st_motions(ctx):
+    out = f'motions_{ctx.tag}.json'
+    outputs(ctx, out)
+    detect_query(ctx, 'motions=traj&placement=keep&sightings=all&ss=1&ssres=0.5&smooth=high', out, 'motions')
+    with PUBLISH_LOCK:
+        merge('motions_d6.json', out)
+    publish_step(ctx, 'motions')
+
+
+def st_audio(ctx):
+    v = ctx.videos()
+    run(ctx, 'audio', py('audio_cache.py', '--workers', '4', 'rec'))
+    with PUBLISH_LOCK:        # bgm_music.json and sfx_hits.json are read by every apply
+        run(ctx, 'audio', sys_py('detect_bgm.py', *v))
+        run(ctx, 'audio', sys_py('detect_sfx.py', *v))
+    run(ctx, 'audio', sys_py('detect_sfx_residual.py', *v, '--workers', '4'))
+    run(ctx, 'audio', sys_py('score_voice_gaps.py', 'cache', '--workers', '4'))
+
+
+def st_effects(ctx):
+    v = ctx.videos()
+    run(ctx, 'effects', py('survey_events.py', 'tracks', '--videos', ','.join(v), '--procs', '4'))
+    run(ctx, 'effects', py('fx_proxy.py', 'build', '--videos', *v, '--procs', '4'))
+    run(ctx, 'effects', py('detect_fx.py', 'events', '--videos', ','.join(v), '--procs', '4'))
+    run(ctx, 'effects', py('detect_quake.py', 'scan', '--videos', *v, '--workers', '4'))
+
+
+def st_text(ctx):
+    res, fix = f'archive/detect/text_verify_{ctx.tag}.json', f'archive/detect/text_fix_{ctx.tag}.json'
+    outputs(ctx, os.path.basename(res), os.path.basename(fix))
+    run(ctx, 'text', py('verify_text.py', 'run', res, '--sections', ','.join(map(str, ctx.sections)), '--native',
+                        '--workers', '8'))
+    run(ctx, 'text', py('text_fix.py', 'build', res, 'archive/detect/text_precision.json', fix, '--workers', '8'))
+    run(ctx, 'text', py('text_fix.py', 'sheets', fix, f'archive/detect/text_review_{ctx.tag}'))
+
+
+def st_final(ctx):
+    publish_step(ctx, 'final')
+    run(ctx, 'final', py('check_structure.py', 'archive/scenario', '--sections', ','.join(map(str, ctx.sections)),
+                         '--json', f'archive/detect/structure_{ctx.tag}.json'), ok=(0, 1))
+    bk = open(os.path.join(ctx.state, 'backup')).read().strip()
+    run(ctx, 'final', py('diff_fields.py', os.path.join(bk, 'annotated'), 'archive/rebuild/annotated'), ok=(0, 1))
+
+
+def run_chapter(n, sections, only):
+    ctx = Ctx(n, sections)
+    if not ctx.files:
+        sys.exit(f'chapter {n}: no staged build in {ctx.build} (build_chapter.sh {n} first)')
+    print(f'chapter {n}{" (test)" if ctx.test else ""}: {len(ctx.files)} sections; state {os.path.relpath(ctx.state, ROOT)}',
+          flush=True)
+    done = lambda s: os.path.exists(os.path.join(ctx.state, s + '.done'))
+    failed, started, threads = {}, set(), []
+    lock = threading.Lock()
+
+    def work(stage):
+        t = time.time()
+        try:
+            globals()['st_' + stage](ctx)
+            open(os.path.join(ctx.state, stage + '.done'), 'w').write(datetime.datetime.now().isoformat())
+            print(f'  {stage} done in {(time.time() - t) / 60:.1f} min', flush=True)
+        except Exception as e:
+            with lock:
+                failed[stage] = str(e)
+            print(f'  {stage} FAILED: {e}', flush=True)
+
+    while True:
+        with lock:
+            blocked = set(failed)
+        ready = [s for s in STAGES if not done(s) and s not in started and (not only or s in only)
+                 and all(done(d) or (only and d not in only) for d in STAGES[s])]
+        for s in ready:
+            started.add(s)
+            note(ctx, f'{s} running')
+            th = threading.Thread(target=work, args=(s,))
+            th.start(); threads.append(th)
+        if not any(th.is_alive() for th in threads):
+            break
+        time.sleep(5)
+    left = [s for s in STAGES if not done(s) and (not only or s in only)]
+    note(ctx, 'finished' if not left else f'stopped: {", ".join(f"{s} failed" for s in failed) or "waiting"}; '
+                                           f'not done: {", ".join(left)}')
+    print('finished' if not left else f'not done: {", ".join(left)}', flush=True)
+    return 0 if not left else 1
+
+
+def restore(bk):
+    m = json.load(open(os.path.join(bk, 'manifest.json'), encoding='utf-8'))
+    n = m['chapter']
+    for name in m['added_to_scenario_build']:
+        p = os.path.join(A, 'scenario_build', name)
+        if os.path.exists(p):
+            os.remove(p)
+    for sub in ('scenario', 'scenario_build'):
+        for p in glob.glob(os.path.join(bk, sub, '*')):
+            shutil.copy2(p, os.path.join(A, sub))
+    ann = os.path.join(A, 'rebuild', 'annotated')
+    for p in glob.glob(os.path.join(ann, f'ch{n:03d}_s*')):
+        if not os.path.exists(os.path.join(bk, 'annotated', os.path.basename(p))):
+            os.remove(p)
+    shutil.copytree(os.path.join(bk, 'annotated'), ann, dirs_exist_ok=True)
+    for p in glob.glob(os.path.join(bk, 'detect', '*.json')):
+        shutil.copy2(p, D)
+    for name in m['outputs']:
+        p = os.path.join(D, name)
+        if os.path.exists(p) and not os.path.exists(os.path.join(bk, 'detect', name)):
+            os.remove(p)
+    subprocess.run(py('viewer/tools/build_data.py'), cwd=ROOT, check=True)
+    print('restored from', bk)
+
+
+def status(n):
+    for tag in (f'ch{n}', f'ch{n}_test'):
+        st = os.path.join(D, 'batch', tag)
+        if not os.path.isdir(st):
+            continue
+        now = open(os.path.join(st, 'now'), encoding='utf-8').read().strip() if os.path.exists(os.path.join(st, 'now')) else ''
+        print(f'{tag}: {now}')
+        for s in STAGES:
+            print(f'  {s:12s} {"done" if os.path.exists(os.path.join(st, s + ".done")) else "-"}')
+
+
+def main():
+    a = sys.argv[1:]
+    if not a:
+        sys.exit(__doc__)
+    global VERBOSE
+    VERBOSE = '--verbose' in a
+    if a[0] == 'run':
+        secs = {int(x) for x in a[a.index('--sections') + 1].split(',')} if '--sections' in a else set()
+        only = set(a[a.index('--only') + 1].split(',')) if '--only' in a else set()
+        sys.exit(run_chapter(int(a[1]), secs, only))
+    if a[0] == 'restore':
+        return restore(a[1])
+    if a[0] == 'status':
+        return status(int(a[1]))
+    sys.exit(__doc__)
+
+
+if __name__ == '__main__':
+    main()

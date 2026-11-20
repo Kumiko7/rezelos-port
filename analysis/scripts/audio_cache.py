@@ -62,7 +62,7 @@ def logmel(x):
 
 def recordings():
     vids = set()
-    for p in glob.glob(os.path.join(ARCHIVE, 'rebuild', 'annotated', 'ch00*_s*[0-9].json')):
+    for p in glob.glob(os.path.join(ARCHIVE, 'rebuild', 'annotated', 'ch*_s*[0-9].json')):     # every rebuilt chapter
         for x in json.load(open(p, encoding='utf-8')):
             src = x.get('_src') or {}
             for c in src.get('copies') or ([{'video': src['video']}] if src.get('t') is not None else []):

@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# The long batch in one command (2026-11-19): downloading and reading run as two lanes in parallel. Each lane is
-# started if it is not running, finished items are skipped, so this can be run again at any time to restart or check.
+# The long batch in one command (2026-11-19): downloading, reading and the chapters' heavy stages run as three lanes in
+# parallel. Each lane is started if it is not running, finished items are skipped, so this can be run again at any time
+# to restart or check.
 #
 #   batch.bat            start the lanes that are not running, then print where each one is
 #   batch.bat status     print where each lane is, start nothing
-#   batch.bat stop       stop both lanes (an item cut off halfway is redone on the next start)
+#   batch.bat stop       stop the lanes (an item cut off halfway is redone on the next start)
 #
 # Lanes run as hidden background processes (they outlive the window); logs and state are in archive/detect/batch/.
 #   download  straightbet8095 (archive/playlist_sb_ch*.txt) into recordings_sb, then the story channel
@@ -12,9 +13,14 @@
 #             YouTube's bot block it waits and retries (30 min, growing to 2 h while the block lasts); it does not
 #             give up.
 #   process   every downloaded video of a source the pipeline can read (READABLE): normalise, OCR, segment, by two
-#             workers in parallel; OCR waits while another GPU job runs (its own OCR is marked --by batch). A chapter (2-8) whose straightbet recordings are all read is
-#             then built, staged (build_chapter.sh: archive/scenario_build_chN, archive/rebuild_chN; nothing published).
-#             Once everything downloaded is read it waits for the download lane, and ends when that has ended.
+#             workers in parallel; OCR waits while another GPU job runs (its own OCR is marked --by batch), so the
+#             chapter lane's GPU stages go first. Once everything downloaded is read it waits for the download lane,
+#             and ends when that has ended.
+#   chapters  chapter by chapter (CHAPTERS, in order; one is finished before the next starts): waits until its
+#             straightbet recordings are read, builds it (build_chapter.sh, staged), then runs chapter_pipeline.py:
+#             publish, backgrounds, frame store, cards, motions, audio and effect scans, text verification (the
+#             automated heavy stages; docs/notes/x4-chapter-pipeline.md lists what stays manual). A failed stage stops
+#             the lane at that chapter: fix it, then start again (done stages are skipped).
 #
 # The story channel (st) is downloaded but not read yet: its phone captures need their own geometry
 # (docs/notes/x1-coverage.md). When normalise/OCR support it, add st to READABLE; read_one already takes the source.
@@ -27,7 +33,8 @@ SB_DIR=/e/Projects/rezelos/recordings_sb
 ST_DIR=/e/Projects/rezelos/recordings_st
 SB_ORDER="2 3 4 910 912 915 916 917"                                # then any other playlist_sb_ch*.txt
 ST_ORDER="5 6 7 8 911 913 914 918 919 920 912 1 2 3 4 910 915 916 917"  # chapters with no straightbet video first
-GPU_JOBS='asr_voices|extract_home_voices|ocr_video|run\.mjs detect|frame_store'
+GPU_JOBS='asr_voices|extract_home_voices|ocr_video|run\.mjs detect'
+CHAPTERS="2 3 4 5 6 7 8"     # chapters with a build (build_chapter.sh); 5-8 need the story channel read first
 
 lists_of() {          # a source's playlists in download / reading order
   local order f n seen=" "
@@ -133,25 +140,45 @@ worker() {                # in a subshell with W set: claims videos (a directory
   done
   rm -f "$B/process.w$W.now"
 }
-build_ready() {           # chapters 2-8 whose straightbet recordings are all read, not yet built with all of them
-  local f n ids cnt
-  for f in $(lists_of sb); do
-    n=${f##*_ch}; n=${n%.txt}
-    case $n in [2-8]) ;; *) continue ;; esac
-    ids=$(cut -d'|' -f1 "$f" | tr -d '\r' | awk NF)
-    cnt=$(echo "$ids" | wc -l)
-    for id in $ids; do is_read sb "$id" || continue 2; done
-    [ "$(cat "$B/built_ch$n" 2>/dev/null)" = "$cnt" ] && continue
-    grep -qx "build ch$n" "$B/process.failed" 2>/dev/null && continue
-    wait_gpu
-    now "building chapter $n, staged (build_chapter.sh; log archive/detect/build_chapter_ch$n.log)"
-    echo "build chapter $n $(date)"
-    if analysis/scripts/build_chapter.sh "$n" > "archive/detect/build_chapter_ch$n.log" 2>&1; then
-      echo "$cnt" > "$B/built_ch$n"
-    else
-      echo "FAILED build chapter $n"; echo "build ch$n" >> "$B/process.failed"
+chapter_read() {        # chapter_read <N>: "read total" of the chapter's straightbet recordings
+  local f=archive/playlist_sb_ch$1.txt id r=0 t=0
+  for id in $(cut -d'|' -f1 "$f" | tr -d '\r' | awk NF); do t=$((t+1)); is_read sb "$id" && r=$((r+1)); done
+  echo "$r $t"
+}
+lane_chapters() {
+  echo "== started $(date)"
+  local n r t cnt
+  for n in $CHAPTERS; do
+    [ -f "archive/playlist_sb_ch$n.txt" ] || { echo "chapter $n: no straightbet playlist (story channel only; not readable yet), stopping here"; break; }
+    while read -r r t < <(chapter_read "$n") && [ "$r" != "$t" ]; do
+      if lane_running process; then
+        now "chapter $n: waiting for its reading ($r/$t read)"; sleep 300
+      else
+        now "stopped $(date '+%m-%d %H:%M'): chapter $n has $r/$t recordings read and the reading lane is not running"
+        echo "== stopped $(date)"; return
+      fi
+    done
+    cnt=$t
+    if [ "$(cat "$B/built_ch$n" 2>/dev/null)" != "$cnt" ]; then
+      wait_gpu
+      now "chapter $n: building, staged (build_chapter.sh; log archive/detect/build_chapter_ch$n.log)"
+      echo "build chapter $n $(date)"
+      if analysis/scripts/build_chapter.sh "$n" > "archive/detect/build_chapter_ch$n.log" 2>&1; then
+        echo "$cnt" > "$B/built_ch$n"
+      else
+        now "stopped $(date '+%m-%d %H:%M'): chapter $n's build FAILED (archive/detect/build_chapter_ch$n.log)"
+        echo "== build chapter $n FAILED $(date)"; return
+      fi
+    fi
+    now "chapter $n: heavy stages (chapter_pipeline.py; archive/detect/batch/ch$n/)"
+    echo "pipeline chapter $n $(date)"
+    if ! .venv/Scripts/python.exe -I -X utf8 analysis/scripts/chapter_pipeline.py run "$n"; then
+      now "stopped $(date '+%m-%d %H:%M'): chapter $n: $(cat "$B/ch$n/now" 2>/dev/null)"
+      echo "== chapter $n stopped $(date)"; return
     fi
   done
+  now "finished $(date '+%m-%d %H:%M')"
+  echo "== finished $(date)"
 }
 lane_process() {
   echo "== started $(date)"
@@ -164,7 +191,6 @@ lane_process() {
     now "reading with $WORKERS workers"
     for w in $(seq 1 $WORKERS); do ( W=$w; worker ) & done
     wait
-    build_ready
     for src in $READABLE; do
       for id in $(ids_of "$src"); do
         is_read "$src" "$id" || grep -q "^${src}_$id " "$B/process.failed" || left=$((left+1))
@@ -189,14 +215,20 @@ start_lane() {
   powershell -NoProfile -Command "Start-Process -WindowStyle Hidden -FilePath '$bash_exe' -WorkingDirectory '$(cygpath -w "$PWD")' -ArgumentList 'analysis/scripts/batch.sh lane $1'"
 }
 stop_lanes() {   # the lanes and what they started: Git Bash does not keep every child in the lane's process tree
-  powershell -NoProfile -Command "Get-CimInstance Win32_Process | ? { (\$_.Name -eq 'bash.exe' -and \$_.CommandLine -match 'batch\.sh lane|download_playlists\.sh|build_chapter\.sh') -or \$_.Name -eq 'yt-dlp.exe' -or (\$_.Name -eq 'python.exe' -and \$_.CommandLine -match 'normalize_recording|ocr_video|segment_ocr') } | % { taskkill /T /F /PID \$_.ProcessId 2>\$null | Out-Null; \$_.ProcessId }" | tr -d '\r' | sed 's/^/stopped pid /'
+  powershell -NoProfile -Command "Get-CimInstance Win32_Process | ? { (\$_.Name -eq 'bash.exe' -and \$_.CommandLine -match 'batch\.sh lane|download_playlists\.sh|build_chapter\.sh') -or \$_.Name -eq 'yt-dlp.exe' -or (\$_.Name -eq 'python.exe' -and \$_.CommandLine -match 'normalize_recording|ocr_video|segment_ocr|chapter_pipeline') -or (\$_.Name -eq 'node.exe' -and \$_.CommandLine -match 'run\.mjs detect') } | % { taskkill /T /F /PID \$_.ProcessId 2>\$null | Out-Null; \$_.ProcessId }" | tr -d '\r' | sed 's/^/stopped pid /'
 }
 status() {
   local src lane total got read f n ids cnt r
   echo "== batch $(date '+%Y-%m-%d %H:%M')   (logs: $B/)"
-  for lane in download process; do
+  for lane in download process chapters; do
     if lane_running $lane; then s=running; else s="not running"; fi
     printf '%-9s %-12s %s\n' "$lane" "[$s]" "$(cat "$B/$lane.now" 2>/dev/null)"
+    if [ "$lane" = chapters ]; then
+      for f in "$B"/ch[0-9]*/now; do
+        case "$f" in *_test/*) continue ;; esac
+        [ -f "$f" ] && printf '  %-20s %s\n' "$(basename "$(dirname "$f")")" "$(cat "$f")"
+      done
+    fi
     if [ "$s" = running ]; then
       for f in "$B/$lane".w*.now; do [ -f "$f" ] && printf '  worker %-13s %s\n' "$(basename "$f" .now | sed 's/.*\.w//')" "$(cat "$f")"; done
     fi
@@ -235,9 +267,12 @@ case "$1" in
     exec >> "$B/$LANE.log" 2>&1
     lane_$LANE ;;
   status) status ;;
-  stop) stop_lanes; LANE=download; now "stopped by hand $(date '+%m-%d %H:%M')"; LANE=process; now "stopped by hand $(date '+%m-%d %H:%M')" ;;
+  start)            # start one lane only: batch.bat start download
+    case " download process chapters " in *" $2 "*) ;; *) echo "usage: batch.bat start download|process|chapters"; exit 1 ;; esac
+    if lane_running "$2"; then echo "$2 lane already running"; else start_lane "$2"; echo "$2 lane started"; fi ;;
+  stop) stop_lanes; for LANE in download process chapters; do now "stopped by hand $(date '+%m-%d %H:%M')"; done ;;
   "")
-    for lane in download process; do
+    for lane in download process chapters; do
       if lane_running $lane; then echo "$lane lane already running"; else start_lane $lane; echo "$lane lane started"; fi
     done
     sleep 3

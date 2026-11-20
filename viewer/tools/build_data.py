@@ -280,13 +280,16 @@ def main():
         parts = line.strip().split('|')
         if len(parts) == 4 and parts[0].isdigit():
             titles[f'{int(parts[0]):02d}_{parts[1]}'] = {'youtube': parts[1], 'title': parts[3], 'duration': parts[2]}
-    # straightbet8095 recordings (sb_<id>, analysis/scripts/normalize_recording.py)
-    for line in open(os.path.join(A, 'playlist_sb.txt'), encoding='utf-8'):
-        parts = line.strip().split('|')
-        if len(parts) == 3 and os.path.exists(os.path.join(A, 'ocr_units', f'sb_{parts[0]}.json')):
-            titles[f'sb_{parts[0]}'] = {'youtube': parts[0], 'title': parts[2], 'duration': parts[1]}
+    # straightbet8095 recordings (sb_<id>, analysis/scripts/normalize_recording.py): chapter 1's playlist_sb.txt and
+    # every later chapter's playlist_sb_ch<N>.txt (2026-11-19: chapter 2 on), those read so far; recordings of
+    # chapters not yet published only add timelines, which nothing reads until their sections are rebuilt
+    for pl in [os.path.join(A, 'playlist_sb.txt')] + sorted(glob.glob(os.path.join(A, 'playlist_sb_ch*.txt'))):
+        for line in open(pl, encoding='utf-8'):
+            parts = line.strip().split('|')
+            if len(parts) == 3 and os.path.exists(os.path.join(A, 'ocr_units', f'sb_{parts[0]}.json')):
+                titles.setdefault(f'sb_{parts[0]}', {'youtube': parts[0], 'title': parts[2], 'duration': parts[1]})
     cards = {}
-    for f in ('scene_cards.json', 'scene_cards_sb.json'):
+    for f in ['scene_cards.json', 'scene_cards_sb.json'] + sorted(os.path.basename(p) for p in glob.glob(os.path.join(A, 'scene_cards_sb_ch*.json'))):
         if os.path.exists(os.path.join(A, f)):
             cards.update(json.load(open(os.path.join(A, f), encoding='utf-8')))
     for v in titles:

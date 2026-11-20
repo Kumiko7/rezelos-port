@@ -71,9 +71,13 @@ def geometry(video, native):
     return G_KURIA
 
 
+REC_SB_LATER = 'E:/Projects/rezelos/recordings_sb'     # chapters 2 on: the originals stay on E: (batch.sh SB_DIR)
+
+
 def video_path(video, native):
     if video.startswith('sb_') and native:
-        return os.path.join(REC_SB, video[3:] + '.mp4')
+        p = os.path.join(REC_SB, video[3:] + '.mp4')
+        return p if os.path.exists(p) else os.path.join(REC_SB_LATER, video[3:] + '.mp4')
     return os.path.join(REC, video + '.mp4')
 
 

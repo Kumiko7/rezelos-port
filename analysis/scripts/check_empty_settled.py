@@ -7,7 +7,10 @@ same line (0.7 of the way to the next line, at least 1.5 s in, at most 0.3 s bef
 region at 1/4 size >= SETTLED. Writes archive/detect/empty_settled.json keyed "video|t" with both correlations, for
 apply_detections.py, which clears a line's characters only on a settled empty reading.
 
-usage: check_empty_settled.py   (reads archive/detect/cards.json and archive/rebuild/annotated)
+usage: check_empty_settled.py [section files...]   (reads archive/detect/cards.json and archive/rebuild/annotated)
+  with section files (names such as ch002_s2011.json): only their readings, merged into empty_settled.json. A later
+  chapter must not re-check the locked chapters 0-1: the seeks vary slightly from run to run (2026-11-20, two
+  chapter-1 sections moved)
 """
 import collections, glob, json, os, sys
 import cv2
@@ -43,7 +46,10 @@ def main():
             if s.get('t') is not None:
                 lines.setdefault((os.path.basename(p), round(s['t'], 2)), []).append(x)
     todo = []
+    only = {os.path.basename(a) for a in sys.argv[1:]}
     for name, rs in cards.items():
+        if only and name not in only:
+            continue
         for r in rs:
             if r.get('skipped') or r.get('card') or r.get('t') is None:
                 continue
@@ -73,6 +79,9 @@ def main():
             settled = corr is not None and t2 > t + AT + 0.2 and corr >= SETTLED
             out[f'{v}|{t}'] = {'corr': None if corr is None else round(corr, 3), 'later_t': round(t2, 3), 'settled': settled}
             hist[round(corr, 1) if corr is not None else None] += 1
+    path = os.path.join(ARCHIVE, 'detect', 'empty_settled.json')
+    if only and os.path.exists(path):                  # a partial run updates those sections' readings only
+        out = {**json.load(open(path, encoding='utf-8'))['lines'], **out}
     json.dump({'about': __doc__.strip().splitlines()[0], 'settled_min': SETTLED, 'lines': out},
               open(os.path.join(ARCHIVE, 'detect', 'empty_settled.json'), 'w', encoding='utf-8'), indent=1)
     print('readings', len(out), 'settled', sum(o['settled'] for o in out.values()))

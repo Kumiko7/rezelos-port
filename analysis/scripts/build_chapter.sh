@@ -35,7 +35,8 @@ secs=$($P -c "
 import json
 b = json.load(open('$BASE', encoding='utf-8'))
 print(' '.join(str(s['id']) for c in b['AdventureSection'] if c['chapter_id'] == $N for s in c['section_list']))")
-$P analysis/scripts/locate_voices.py $secs > archive/detect/locate_voices_ch$N.log 2>&1
+# the system Python: audio_fp.py needs scipy, which the venv does not have (2026-11-19: chapter 2's build stopped here)
+python -I -X utf8 analysis/scripts/locate_voices.py $secs > archive/detect/locate_voices_ch$N.log 2>&1
 echo "== build"
 B=archive/scenario_build_ch$N
 rm -rf "$B"
