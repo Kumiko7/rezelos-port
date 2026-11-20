@@ -64,3 +64,6 @@ recording shows 0.77 s). The wink's source on the four unmatched lines stays ope
 two lines lower by about 0.02 at one moment each, lines whose motion did not change; another run of the same viewer put
 the dip on a different line (#5 instead of #3 and #8), so it reads as the random blink timer, not the change.
 Reports: `archive/detect/compare_<item>_ms_<variant>.json` (after, afterts, card, cardts, setup, setupts, setup2ts, final).
+
+Note (same day): straightbet played at x1 (`docs/notes/straightbet-speed.md`), so the 1005:1-12 rows above were played and
+compared at x5 against x1 footage; the client-capture rows (9901, 9906, 9908) are unaffected.

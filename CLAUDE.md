@@ -15,7 +15,7 @@ Read before working:
 | `archive/scenario/` | Published scenario files, one per section, in the server's wire format. ch000–ch001 are rebuilt; the rest is raw server data |
 | `archive/rebuild/annotated/` | The same lines with provenance in `_src` (`video`, `t`, `copies`, scores) |
 | `archive/detect/` | Detection results (overlays) and comparison reports |
-| `archive/recordings/` | Recordings normalised to 1920×1080 with the game panel at x=552, 814×1080, 30 fps. `01_`–`08_` are くりあ (auto mode ×1, voices off); `sb_*` are straightbet8095 (tapped through, ×5 speed mode, voices on) |
+| `archive/recordings/` | Recordings normalised to 1920×1080 with the game panel at x=552, 814×1080, 30 fps. `01_`–`08_` are くりあ (auto mode ×1, voices off); `sb_*` are straightbet8095 (tapped through at ×1, voices on; not the speed mode, which earlier work assumed: docs/notes/straightbet-speed.md) |
 | `archive/recordings_sb/` | straightbet originals, 1080×1440, 60 fps. Use these when resolution matters |
 | `archive/frames/` | Frame store: the recording frames detection and comparison read, as the browser shows them (`frame_store.py`) |
 | `archive/files/AssetBundle/assets/` | The game's asset bundles (31k files). `apk/` holds the APKs |
