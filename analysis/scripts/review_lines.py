@@ -522,9 +522,10 @@ def cmd_shots(sec):
     if not orig and not fixes:
         print('nothing pending (flag a line or propose a fix first)')
         return
-    pages = [{'name': 'orig', 'ids': orig, 'patch': {}}] if orig else []
-    if fixes:
-        pages.append({'name': 'fixes', 'ids': [i for i, _ in fixes], 'patch': {str(i): f['set'] for i, f in fixes}})
+    # one page per line: a line played after another in the same page starts from that one's card and motion (a motion
+    # carried over from the previous fix showed on 1012:115), which the real playback never does
+    pages = [{'name': 'orig', 'ids': [i], 'patch': {}} for i in orig]
+    pages += [{'name': 'fixes', 'ids': [i], 'patch': {str(i): f['set']}} for i, f in fixes]
     job = os.path.join(d, 'job.json')
     json.dump({'sid': sid, 'file': name, 'out': sd, 'pages': pages}, open(job, 'w', encoding='utf-8'))
     r = subprocess.run(['node', os.path.join(ROOT, 'viewer', 'tools', 'review_shots.mjs'), job], cwd=ROOT,

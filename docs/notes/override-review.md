@@ -124,6 +124,29 @@ Applied: 11 line fixes (tag `review`), 1 choice, 1 link, 1 removal. Chapters 0-1
 backgrounds, #52's branches and command, #66's link, #67 gone; hard errors still 2; `find_dead_ends.py` leaves only
 1019:151's real jump to 1010; relocked, the second apply passes the lock.
 
+### Second test: 1012 (2026-11-20)
+
+Haiku, current brief: 25 lines flagged, 18 accepted, 2 ok, 5 escalated; ~11 minutes, 237k tokens. Checked by hand on
+recording-vs-fix crops:
+
+- **Text (10 accepted): 9 right, 1 incomplete.** Brackets 「』 → 『』 (22, 175, 180), lost closing parentheses (34,
+  36, 37, 38), a stray 」 (49), 倉欲 → 貪欲 (127), 一 → ー (183), 服 → 腸 (175). #175 dropped the closing ―― the bubble
+  shows. Its escalated #179 had the text wrong too (ゆ、夢か; the bubble reads ゆ、夢、か).
+- **Backgrounds (3): all right.** A night slum for #38, the carriage for #68 (a one-line flip to the highroad), the
+  hall for #168.
+- **Faces (6 accepted): 2 right** (#167 `zetsubou`, #174 idle), **4 wrong** (#110, #117, #129, #138: a different face,
+  "closer" than the data's). Of the 9 faces then retried by the stronger model, 7 match (#94 `kyouhu`, #110 `shinken`,
+  #115 idle, #117 `oioi`, #125 `tameiki`, #129 idle, #138 `egao02`); #114 (a grin and a wink) and #179 (a wide stare)
+  do not, and stay as they were.
+- A rendering artefact: lines rendered one after another in one page carried a motion over (#115). Each line now gets
+  its own page.
+
+Applied: 22 line fixes (11 texts, 9 faces, 3 backgrounds); hard errors still 2; relocked, the second apply passes.
+
+**What this says about the split:** Haiku is reliable on text and backgrounds and finds the face problems, but its
+face fixes need the stronger model's check (4 of 6 wrong here). With the held-pose atlas the stronger model fixes most
+of them in one batch of renders. The cost per section is a Haiku run plus ~15 minutes of checking.
+
 ### What the script shows (and the reviewer checks)
 
 Every published field a line carries, in words:

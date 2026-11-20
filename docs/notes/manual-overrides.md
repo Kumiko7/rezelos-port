@@ -251,7 +251,7 @@ line holds), fix the rule that dropped it (`assemble.good_unit`, `build_sections
 | Background | 8 | the lines the 2026-11-19 rebuild restored (「NPCモブ」 ×2, 「聖金貨5000枚」, 「2対2」, 「4倍強かよ」 ×2, 「何言ってんだ？」, 「FOE」) |
 | Links | 31 | every mid-section dead end that was not a route jump, in 18 sections (2026-11-19, below) |
 | Removed lines | 15 | partly typed copies (2026-11-20, all checked on the bubble, no page arrow): 0:45, 0:78, 1001:9/47/88, 1002:287, 1009:76, 1010:78/89, 1014:15, 1019:16/61/149, 1025:123, 1028:24. Not removed: 1003:46, 1004:232, 1013:238 (finished lines that the next line repeats in part); 0:46/47 are the same finished line twice (a duplicate, left) |
-| Review fixes | 11 | 1019 (2026-11-20, `override-review.md`, tag `review`): text 70/83/93/100/110/154, faces 63/72/75/83/119, backgrounds 72/75/96 |
+| Review fixes | 33 | 1019 (11: text 70/83/93/100/110/154, faces 63/72/75/83/119, backgrounds 72/75/96) and 1012 (22: 11 texts, 9 faces, 3 backgrounds); 2026-11-20, `override-review.md`, tag `review` |
 | Choices | 1 | 1019:52, the 路上へ / 酒場へ route choice; its replay copy 1019:67 removed, and 1019:66 (end of 路上へ) linked to 1019:115, the start of scene 9 (inferred: no recording plays on after 66) |
 | Dropped branches | 7 | 1001:7 (a copy of 「止まれ」), 1001:20 (the newer client's tutorial screens), 1004:62 (a replay's copy), 1009:102 (an OCR copy), and the line-1 forks of 1002, 1010, 1045 once their stretch was linked |
 
