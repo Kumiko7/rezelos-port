@@ -466,6 +466,7 @@ def text_verdict(x, new_text):
     out, scored on the frame where the line is fully typed): unexplained = the largest patch of the frame's ink the fix
     does not account for (a dropped ―― or 、 leaves one), better = the fix fits the frame better than the current text.
     None when the line cannot be checked (no reading unit, a clip)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # python -I leaves the script's folder out
     import verify_text as vt
     s = x.get('_src') or {}
     if not s.get('video') or x.get('video'):

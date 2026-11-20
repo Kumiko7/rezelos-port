@@ -147,6 +147,25 @@ Applied: 22 line fixes (11 texts, 9 faces, 3 backgrounds); hard errors still 2; 
 face fixes need the stronger model's check (4 of 6 wrong here). With the held-pose atlas the stronger model fixes most
 of them in one batch of renders. The cost per section is a Haiku run plus ~15 minutes of checking.
 
+### The text check, and a third test: 1005 (2026-11-20)
+
+Haiku's text errors on 1012 (a dropped ――, a dropped 、) were small marks it did not compare. A pixel difference of the
+two bubbles was tried and dropped: the bubble is translucent (the background shows through as ink) and the ×5
+recordings misfire (thousands of pixels on a matching text). What works is `verify_text.py`'s renderer: the fix is laid
+out in the game font as the client lays it out and scored on the recording's typed frame. On the known cases every
+right fix leaves 0 px of the frame's text unexplained; the dropped ―― leaves 55, the dropped 、 224 (verify_text's own
+threshold, 100, is for a whole chapter; the review uses 30). `shots` prints the check for each text fix and `accept`
+refuses a failing one.
+
+1005 (Haiku; 10 flags, ~8 minutes, 176k tokens): the text check could not run (`python -I` leaves the script's folder
+off the import path; Haiku reported it, fixed), so Haiku escalated its two text fixes instead of accepting them,
+as intended. Afterwards both passed the check: #32 (the bubble ends in ……, the data had ……――) and #63 (a stray 、,
+つまんねー). Its accepted fixes were all right: #138's background, #32 `ikaru`, #139 and #151 `nayamu`. Of its 4
+escalated faces the stronger model matched #108 (`hohoemu`) and #56 (`tameiki`, the closest); #4 and #99, a grin
+with a wink like 1012:114, match no subaru01 act tried and stay as they were.
+
+Applied: 7 line fixes (2 texts, 5 faces, 1 background). Haiku's accept rate improved over 1012: 4 of 4 right.
+
 ### What the script shows (and the reviewer checks)
 
 Every published field a line carries, in words:
