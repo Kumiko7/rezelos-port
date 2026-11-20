@@ -77,6 +77,11 @@ Fixes build on each other: a fix after an accepted one keeps the accepted fields
 
 ## 4. Decide each fix
 
+For a text fix, `R shots` prints a **TEXT CHECK**: the game's font renders your text and it is compared with the
+recording's bubble. If it FAILS, the bubble has a mark your text lacks (often 、 。 ―― …… or a bracket at the end) or
+your text fits worse than the current one: read the bubble again, character by character, and propose a corrected fix.
+`accept` refuses a text fix whose check fails; if you cannot find the difference, escalate the line.
+
 Accept only if the "VIEWER with fix" column matches the recording in **every** field the fix sets:
 `R decide <SEC> <id> accept "<what now matches>"`. A face matches only if it is clearly the same expression, not merely
 closer. If one field matches and another does not, make a fix with only the matching field, accept it after its sheet,

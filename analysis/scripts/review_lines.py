@@ -399,6 +399,9 @@ def cmd_decide(sec, i, what, note):
     if what == 'accept':
         if not e['fixes'] or not e['fixes'][-1].get('shot'):
             sys.exit('accept takes the latest fix after its screenshots were rendered (run shots)')
+        if 'msg_text' in e['fixes'][-1]['set'] and not text_check_ok(e['fixes'][-1].get('text_check')):
+            sys.exit(f'#{i}: the text check fails ({text_check_note(e["fixes"][-1].get("text_check"))}). Propose a corrected '
+                     'fix, or escalate the line')
         e['fixes'][-1]['status'] = 'accepted'
     if what == 'reject' and e['fixes']:
         e['fixes'][-1]['status'] = 'rejected'
@@ -458,6 +461,34 @@ BUBBLE = (0, 76, 814, 330)        # the speech bubble in the panel (x0, y0, x1, 
 FACE = (247, 300, 567, 660)        # head and shoulders of a centred card, full size in the details
 
 
+def text_verdict(x, new_text):
+    """A text fix against the recording, with verify_text.py's renderer (the game's font laid out as the client lays it
+    out, scored on the frame where the line is fully typed): unexplained = the largest patch of the frame's ink the fix
+    does not account for (a dropped ―― or 、 leaves one), better = the fix fits the frame better than the current text.
+    None when the line cannot be checked (no reading unit, a clip)."""
+    import verify_text as vt
+    s = x.get('_src') or {}
+    if not s.get('video') or x.get('video'):
+        return None
+    line = dict(video=s['video'], t=s['t'], section=0, index=0, text=x['msg_text'], speaker=x['msg_character'], clip=False, alts=[])
+    native = s['video'].startswith('sb_') and os.path.exists(os.path.join(vt.REC_SB, s['video'][3:] + '.mp4'))
+    try:
+        bf = vt.best_frame(line, native)
+    except Exception as e:                  # a recording without a reading unit, an unreadable frame
+        return {'error': str(e)[:80]}
+    if bf is None:
+        return None
+    cur, _ = bf
+    fit = vt.Fit(cur.fr, vt.plain(new_text))
+    blob, left = fit.blob(), fit.leftover()
+    m = vt.pair_margin(cur.fr, vt.plain(new_text), cur.text) if vt.plain(new_text) != cur.text else 0.0
+    return {'unexplained': round(blob), 'leftover': round(left, 3), 'better': round(m, 3),
+            'ok': blob <= vt.TAU_BLOB and left <= vt.TAU_LEFT and m >= 0}
+
+
+REVIEW_BLOB = 30    # native px^2 of the frame's text a text fix may leave unexplained (right fixes: 0; a dropped ―― 55, 、 224)
+
+
 def sheet(cols, out, title):
     """A grid: one column per (label, [early, full] image paths); rows: 1 s into the line, the line's end. Under it,
     each column's bubble at the line's end at full size, to read the text."""
@@ -485,17 +516,33 @@ def sheet(cols, out, title):
     # the details, full size: per column its bubble at the line's end, and the face 1 s in and at the end
     bw, bh = BUBBLE[2] - BUBBLE[0], BUBBLE[3] - BUBBLE[1]
     fw, fh = FACE[2] - FACE[0], FACE[3] - FACE[1]
-    row_h = HEAD + max(bh, fh)
-    det = Image.new('RGB', (bw + 2 * fw, HEAD + len(cols) * row_h), (30, 30, 30))
+    heights = [HEAD + max(bh, fh)] * len(cols)
+    det = Image.new('RGB', (bw + 2 * fw, HEAD + sum(heights)), (30, 30, 30))
     d = ImageDraw.Draw(det)
     d.text((8, 6), title + '   details: bubble at the end | face 1 s in | face at the end', fill=(255, 255, 255), font=font)
+    y = HEAD
     for c, (label, paths) in enumerate(cols):
-        y = HEAD + c * row_h
         d.text((8, y + 6), label, fill=(255, 220, 120), font=font)
-        for k, (p, box, x) in enumerate(((paths[-1], BUBBLE, 0), (paths[0], FACE, bw), (paths[-1], FACE, bw + fw))):
+        for p, box, x in ((paths[-1], BUBBLE, 0), (paths[0], FACE, bw), (paths[-1], FACE, bw + fw)):
             if p and os.path.exists(p):
                 det.paste(Image.open(p).convert('RGB').crop(box), (x, y + HEAD))
+        y += heights[c]
     det.save(out.replace('.png', '_detail.png'))
+
+
+def text_check_ok(v):
+    return v is None or 'error' in v or (v['unexplained'] <= REVIEW_BLOB and v['better'] >= 0)
+
+
+def text_check_note(v):
+    if v is None or 'error' in v:
+        return 'TEXT CHECK: not possible here (judge the bubble yourself)'
+    if text_check_ok(v):
+        return 'TEXT CHECK: passes (the game font renders the fix as the recording shows it)'
+    if v['unexplained'] > REVIEW_BLOB:
+        return (f"TEXT CHECK: FAILS: the recording's bubble has text this fix does not have ({v['unexplained']} px): "
+                'a dropped mark (、 。 ―― ……), bracket or character; read the bubble again')
+    return 'TEXT CHECK: FAILS: the current text fits the recording better than this fix'
 
 
 def cmd_shots(sec):
@@ -554,7 +601,12 @@ def cmd_shots(sec):
                (f'VIEWER with fix {n}', [os.path.join(sd, f'fix{n}_{i}_{k}.png') for k in ('early', 'full')])],
               out, f'#{i} fix {n}: ' + ', '.join(f'{k}={v!r}'[:60] for k, v in f['set'].items()))
         st['lines'][str(i)]['fixes'][n - 1]['shot'] = out
-        print(f'#{i} fix {n}: {out}  details: {out[:-4]}_detail.png')
+        note = ''
+        if 'msg_text' in f['set']:
+            v = text_verdict(by[i], f['set']['msg_text'])
+            st['lines'][str(i)]['fixes'][n - 1]['text_check'] = v
+            note = '  ' + text_check_note(v)
+        print(f'#{i} fix {n}: {out}  details: {out[:-4]}_detail.png{note}')
     save_state(sid, st)
 
 
