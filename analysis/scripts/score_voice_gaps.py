@@ -298,6 +298,9 @@ def decide():
     out = {'placed': [], 'unplaced': []}
     taken = {}
     for c in sorted(sc, key=lambda c: -(c['lines'][0]['z'] if c['lines'] else -99)):
+        if 'asr' not in c:      # nothing to score (e.g. 'section not in the build': chapter 3's 3056, 2026-11-20)
+            out['unplaced'].append({'clip': c['clip'], 'sec': c['sec'], 'why': c.get('why', 'not scored'), 'n_cands': 0})
+            continue
         base = {'clip': c['clip'], 'sec': c['sec'], 'asr': c['asr'], 'dur': c['dur'], 'n_cands': c['n_cands']}
         words = punct.sub('', c['asr'] or '')
         # a transcript worth comparing with the text: six distinct Japanese characters, from a clip long
