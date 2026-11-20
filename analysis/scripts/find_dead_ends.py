@@ -3,6 +3,8 @@
 A FINISH before the section's last scene is either
   jump  the route continues in another section: a section in the master data's next list (viewer index.json `next`)
         starts at the following scene (1002 scene 23 -> 1026 ヴィルヘルムVer. at 24). The viewer follows these; leave them.
+  route end  a FINISH an override marks as reviewed ('links' entry with "finish": true): the route goes on in
+        another section, while later scenes of this one belong to another route
   gap   no recording carried the path on: in a 全選択肢 replay the recorder plays reply A, reloads, plays reply B and
         goes on, so A's path stops. It needs a 'links' entry in analysis/overrides/lines.json (the line A rejoins).
 For a gap the script names a candidate: the first line on a sibling branch (from the nearest choice) with the same
@@ -43,6 +45,10 @@ def main():
     else:
         print('(no viewer index: run viewer/tools/build_data.py; jumps cannot be told from gaps)')
     counts = collections.Counter()
+    # lines a 'links' override ends on purpose ("finish": true, a reviewed route end): not gaps (2026-11-20)
+    ov = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'overrides', 'lines.json')
+    reviewed = {(e['section'], e['scenario_id']) for e in (json.load(open(ov, encoding='utf-8')).get('links', [])
+                                                              if os.path.exists(ov) else []) if e.get('finish')}
     for p in sorted(glob.glob(os.path.join(ann, 'ch*_s*.json'))):
         m = re.search(r'_s(\d+)\.json$', p)
         if not m:
@@ -80,7 +86,8 @@ def main():
             if s is None or last is None or (s >= last and not every):
                 continue
             jump = [n for n in nexts.get(sec, []) if starts.get(n) == s + 1]
-            kind = 'jump' if jump else 'end' if s >= last else 'gap'
+            kind = ('jump' if jump else 'end' if s >= last
+                    else 'route end' if (os.path.basename(p), x['scenario_id']) in reviewed else 'gap')
             counts[kind] += 1
             line = f"{sec}:{x['scenario_id']} scene {s}/{last} {kind}{' -> ' + str(jump) if jump else ''} {x['msg_text'][:24]!r}"
             if kind == 'gap':

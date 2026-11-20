@@ -6,6 +6,7 @@
 #   batch.bat            start the lanes that are not running, then print where each one is
 #   batch.bat status     print where each lane is, start nothing
 #   batch.bat stop       stop the lanes (an item cut off halfway is redone on the next start)
+#   batch.bat stop chapters   stop one lane only (chapters: the chapter pipeline and its detection; download, process)
 #
 # Lanes run as hidden background processes (they outlive the window); logs and state are in archive/detect/batch/.
 #   download  straightbet8095 (archive/playlist_sb_ch*.txt) into recordings_sb, then the story channel
@@ -217,6 +218,16 @@ start_lane() {
 stop_lanes() {   # the lanes and what they started: Git Bash does not keep every child in the lane's process tree
   powershell -NoProfile -Command "Get-CimInstance Win32_Process | ? { (\$_.Name -eq 'bash.exe' -and \$_.CommandLine -match 'batch\.sh lane|download_playlists\.sh|build_chapter\.sh') -or \$_.Name -eq 'yt-dlp.exe' -or (\$_.Name -eq 'python.exe' -and \$_.CommandLine -match 'normalize_recording|ocr_video|segment_ocr|chapter_pipeline') -or (\$_.Name -eq 'node.exe' -and \$_.CommandLine -match 'run\.mjs detect') } | % { taskkill /T /F /PID \$_.ProcessId 2>\$null | Out-Null; \$_.ProcessId }" | tr -d '\r' | sed 's/^/stopped pid /'
 }
+stop_lane() {    # stop_lane <lane>: that lane and what it started (2026-11-20)
+  local m
+  case "$1" in
+    download) m="(\$_.Name -eq 'bash.exe' -and \$_.CommandLine -match 'batch\.sh lane download|download_playlists\.sh') -or \$_.Name -eq 'yt-dlp.exe'" ;;
+    process) m="(\$_.Name -eq 'bash.exe' -and \$_.CommandLine -match 'batch\.sh lane process') -or (\$_.Name -eq 'python.exe' -and \$_.CommandLine -match 'normalize_recording|ocr_video|segment_ocr')" ;;
+    chapters) m="(\$_.Name -eq 'bash.exe' -and \$_.CommandLine -match 'batch\.sh lane chapters|build_chapter\.sh') -or (\$_.Name -eq 'python.exe' -and \$_.CommandLine -match 'chapter_pipeline') -or (\$_.Name -eq 'node.exe' -and \$_.CommandLine -match 'run\.mjs detect')" ;;
+    *) echo "usage: batch.bat stop [download|process|chapters]"; exit 1 ;;
+  esac
+  powershell -NoProfile -Command "Get-CimInstance Win32_Process | ? { $m } | % { taskkill /T /F /PID \$_.ProcessId 2>\$null | Out-Null; \$_.ProcessId }" | tr -d '' | sed 's/^/stopped pid /'
+}
 status() {
   local src lane total got read f n ids cnt r
   echo "== batch $(date '+%Y-%m-%d %H:%M')   (logs: $B/)"
@@ -270,7 +281,9 @@ case "$1" in
   start)            # start one lane only: batch.bat start download
     case " download process chapters " in *" $2 "*) ;; *) echo "usage: batch.bat start download|process|chapters"; exit 1 ;; esac
     if lane_running "$2"; then echo "$2 lane already running"; else start_lane "$2"; echo "$2 lane started"; fi ;;
-  stop) stop_lanes; for LANE in download process chapters; do now "stopped by hand $(date '+%m-%d %H:%M')"; done ;;
+  stop)
+    if [ -n "$2" ]; then stop_lane "$2"; LANE=$2; now "stopped by hand $(date '+%m-%d %H:%M')"
+    else stop_lanes; for LANE in download process chapters; do now "stopped by hand $(date '+%m-%d %H:%M')"; done; fi ;;
   "")
     for lane in download process chapters; do
       if lane_running $lane; then echo "$lane lane already running"; else start_lane $lane; echo "$lane lane started"; fi

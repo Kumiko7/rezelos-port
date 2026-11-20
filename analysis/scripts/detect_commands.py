@@ -36,7 +36,7 @@ ROOT = se.ROOT
 DETECT = se.DETECT
 CI = se.CI
 FPS = 30.0
-SCRATCH = r'C:\Users\edwin\AppData\Local\Temp\claude\f65cd2a248c9944a\3da6aa0e-849f-4170-95ca-2a7cc4320fe3\scratchpad\d4b'
+SCRATCH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive', 'work', 'commands'))   # 2026-11-20: was an old session's temp folder; archive/work is git-ignored and kept
 
 BANNER_CORR = 0.6          # survey_events THRESH['telop']
 BANNER_FRAMES = 30         # frames above it in one run (1 s); the template blips on other lines are 1-2 frames

@@ -33,7 +33,7 @@ voice_cues.json: {"<video>|<t>": {sec, sid, cue, bank, corr, lag, sightings, agr
 by the line's own key (_src.video, _src.t).
 
 usage: detect_barks.py [video...] [--out path]
-       detect_barks.py decide
+       detect_barks.py decide [--chapter N]     (N: only that chapter's lines are decided, the rest kept)
 """
 import collections, glob, json, os, re, sys
 import numpy as np
@@ -164,7 +164,10 @@ def detect(video, bmap=None, mx=None):
 ACCEPT, AGREE = 0.8, 0.7
 
 
-def decide():
+def decide(chapter=None):
+    """chapter: decide that chapter's lines only and keep the other entries of voice_cues.json. barks.json names
+    lines by (section, scenario id), which an override's 'remove' shifts in a locked chapter, so an earlier chapter's
+    searches are not re-decided (2026-11-20: a full re-decide moved 627 chapter-1 cues)."""
     D = am.load_data()
     res = json.load(open(os.path.join(ARCHIVE, 'detect', 'barks.json'), encoding='utf-8'))
     by = collections.defaultdict(list)
@@ -172,7 +175,13 @@ def decide():
         for r in rows:
             by[(r['sec'], r['sid'])].append({**r, 'video': v})
     out = {}
+    p = os.path.join(ARCHIVE, 'detect', 'voice_cues.json')
+    if chapter is not None:
+        old = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+        out = {k: v for k, v in old.items() if v['sec'] // 1000 != chapter}
     for (sec, sid), sights in by.items():
+        if chapter is not None and sec // 1000 != chapter:
+            continue
         sights.sort(key=lambda r: -r['corr'])
         b = sights[0]
         agree = [r for r in sights[1:] if r['cue'] == b['cue'] and r['corr'] >= AGREE]
@@ -180,7 +189,9 @@ def decide():
         if not ok:
             continue
         lines = D['secs'][sec]
-        x = next(y for y in lines if y['scenario_id'] == sid)
+        x = next((y for y in lines if y['scenario_id'] == sid), None)
+        if x is None:          # the line is gone since the search (an override's 'remove'; 2026-11-20)
+            continue
         src = x.get('_src') or {}
         if src.get('t') is None:
             continue
@@ -191,7 +202,6 @@ def decide():
             'sightings': len(sights), 'agree': len(agree),
             'disagree': sum(1 for r in sights[1:] if r['cue'] != b['cue'] and r['corr'] >= ACCEPT),
             'applied': not story, **({'older_client': True} if story else {})}
-    p = os.path.join(ARCHIVE, 'detect', 'voice_cues.json')
     json.dump(out, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f"voice cues: {sum(v['applied'] for v in out.values())} lines get a cue, "
           f"{sum(not v['applied'] for v in out.values())} heard on story-voiced lines (older client, not applied); "
@@ -201,7 +211,7 @@ def decide():
 def main():
     a = sys.argv[1:]
     if a and a[0] == 'decide':
-        return decide()
+        return decide(int(a[a.index('--chapter') + 1]) if '--chapter' in a else None)
     out = os.path.join(ARCHIVE, 'detect', 'barks.json')
     if '--out' in a:
         out = a[a.index('--out') + 1]

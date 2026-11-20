@@ -82,12 +82,34 @@ def script_order(lines):
     return rank
 
 
+def all_asr():
+    """Every chapter's transcripts (asr_ch01.json, asr_ch02.json, ...), one dict keyed by clip (2026-11-20: was ch01 only)."""
+    out = {}
+    for p in sorted(glob.glob(os.path.join(ARCHIVE, 'voice', 'asr_ch0*.json'))):
+        out.update(json.load(open(p, encoding='utf-8')))
+    return out
+
+
+def all_reports():
+    """Every chapter's apply_voices.py report (voice_report.json is chapter 1's, voice_report_chN.json the later ones),
+    the lists joined (2026-11-20: was chapter 1's only)."""
+    out = {}
+    for p in [os.path.join(ARCHIVE, 'voice_report.json')] + sorted(glob.glob(os.path.join(ARCHIVE, 'voice_report_ch*.json'))):
+        if os.path.exists(p):
+            for k, v in json.load(open(p, encoding='utf-8')).items():
+                if isinstance(v, list):
+                    out.setdefault(k, []).extend(v)
+                else:
+                    out.setdefault(k, v)
+    return out
+
+
 def load():
     secs = {}
     for p in sorted(glob.glob(os.path.join(ANN, 'ch00*_s*[0-9].json'))):
         secs[int(re.findall(r'_s(\d+)\.json$', p)[0])] = json.load(open(p, encoding='utf-8'))
-    asr = json.load(open(os.path.join(ARCHIVE, 'voice', 'asr_ch01.json'), encoding='utf-8'))
-    rep = json.load(open(os.path.join(ARCHIVE, 'voice_report.json'), encoding='utf-8'))
+    asr = all_asr()
+    rep = all_reports()
     return secs, asr, rep
 
 

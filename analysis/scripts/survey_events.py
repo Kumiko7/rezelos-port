@@ -32,7 +32,7 @@ ANN = os.path.join(ROOT, 'archive', 'rebuild', 'annotated')
 DETECT = os.path.join(ROOT, 'archive', 'detect')
 OUT_JSON = os.path.join(DETECT, 'events_survey.json')
 SHEETS = os.path.join(DETECT, 'events_survey_sheets')
-SCRATCH = r'C:\Users\edwin\AppData\Local\Temp\claude\f65cd2a248c9944a\3da6aa0e-849f-4170-95ca-2a7cc4320fe3\scratchpad\d4'
+SCRATCH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive', 'work', 'survey'))   # 2026-11-20: was an old session's temp folder; archive/work is git-ignored and kept
 TRACKS = os.path.join(SCRATCH, 'tracks')
 FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
 

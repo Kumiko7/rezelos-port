@@ -3,9 +3,9 @@
 batch.sh's chapter lane runs it chapter by chapter; it can also be run by hand. Stages and order (each needs those
 before the arrow; the three chains run in parallel, GPU stages one at a time):
 
-  publish ─> backgrounds ─> frame_store ─> cards ─> motions ──┐   GPU chain (frame store itself is CPU)
-          ├> audio ─────────────────────────────────────────────┤   CPU chain 1
-          └> effects ─> text ───────────────────────────────────┴> final
+  publish ─> backgrounds ─> frame_store ─> cards ─> variants ─> motions ─┐   GPU chain (frame store itself is CPU)
+          ├> audio ─> voices ───────────────────────────────────────────────┤   CPU chain 1
+          └> effects ─> text, commands (also after cards) ──────────────────┴> final
 
   publish      backup (archive/backup/ch<N>_publish_<stamp>/), the chapter's staged build (archive/scenario_build_chN)
                copied into archive/scenario_build, apply_detections.py (its lock stops on any chapter 0-1 change),
@@ -15,12 +15,22 @@ before the arrow; the three chains run in parallel, GPU stages one at a time):
   frame_store  frame_store.py build <the chapter's recordings>
   cards        run.mjs detect placement=keep (cards_ch<N>.json; check_detect.py runs inside), merged into cards.json;
                check_empty_settled.py; apply
+  variants     the act variant tables (run.mjs detect motions=traj&variants=1&only=...) of the chapter's cards that no
+               table has yet, then motion_variants.py groups (motion_groups.json). The groups only change how the
+               apply scores a motion's lead (apply_detections.d6_class), not the detection, so they come before the
+               motions' apply and the motions never run twice
   motions      run.mjs detect motions=traj ... sightings=all (motions_ch<N>.json; motion_traj.py check runs inside),
                merged into motions_d6.json; apply
   audio        audio_cache.py rec, detect_bgm.py and detect_sfx.py on the chapter's recordings (applied files, merged
                per recording), detect_sfx_residual.py, score_voice_gaps.py cache (inputs of the manual D7 steps)
   effects      survey_events.py tracks, fx_proxy.py build, detect_fx.py events, detect_quake.py scan on the chapter's
                recordings (inputs of the manual D4 review steps)
+  voices       D7, decided by their measured thresholds (no per-item review): detect_barks.py on the chapter's
+               recordings and decide (voice_cues.json), locate_grunts.py (voice_grunts.json), score_voice_gaps.py score
+               and decide (voice_gaps.json); all chapters' reports, earlier chapters' results come out the same
+  commands     D4 detectors that decide by their own validated thresholds: detect_commands.py detect (setjunction,
+               wipes), detect_cutin.py commands (item cut-ins); only the chapter's entries of commands.json are taken,
+               the others kept; check_detect.py. Quake verdicts, fog episodes and the flash / sound sweeps need a review: manual
   text         verify_text.py run --sections (text_verify_ch<N>.json), text_fix.py build with
                archive/detect/text_precision.json (chapter 1's measured table) into text_fix_ch<N>.json, review sheets
                in archive/detect/text_review_ch<N>/. Not merged into text_fix.json: that is a manual step
@@ -48,8 +58,9 @@ S = os.path.join(ROOT, 'analysis', 'scripts')
 GPU_JOBS = r'asr_voices|extract_home_voices|ocr_video|run\.mjs'     # other GPU work to wait for (not --by batch OCR)
 STAGES = {        # stage: stages it needs
     'publish': [], 'backgrounds': ['publish'], 'frame_store': ['backgrounds'], 'cards': ['frame_store'],
-    'motions': ['cards'], 'audio': ['publish'], 'effects': ['publish'], 'text': ['effects'],
-    'final': ['motions', 'audio', 'text'],
+    'variants': ['cards'], 'motions': ['variants'], 'audio': ['publish'], 'voices': ['audio'],
+    'effects': ['publish'], 'text': ['effects'], 'commands': ['effects', 'cards'],
+    'final': ['motions', 'voices', 'text', 'commands'],
 }
 PUBLISH_LOCK = threading.Lock()     # apply_detections / build_data and the writers of applied files, one at a time
 GPU_LOCK = threading.Lock()
@@ -82,14 +93,14 @@ class Ctx:
         return sorted(vids)
 
 
-def run(ctx, stage, cmd, ok=(0,)):
+def run(ctx, stage, cmd, ok=(0,), env=None):
     """Run one command, its output appended to the stage's log; a failure raises."""
     log = os.path.join(ctx.state, stage + '.log')
     with open(log, 'a', encoding='utf-8') as fh:
         fh.write(f'\n$ {" ".join(cmd)}   [{datetime.datetime.now():%H:%M:%S}]\n'); fh.flush()
         t = time.time()
         r = subprocess.run(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                           env=dict(os.environ, PYTHONIOENCODING='utf-8'))
+                           env=dict(os.environ, PYTHONIOENCODING='utf-8', **(env or {})))
         fh.write(f'[exit {r.returncode} after {time.time() - t:.0f} s]\n')
     if VERBOSE:
         i = next((k for k, c in enumerate(cmd) if c.endswith(('.py', '.mjs'))), 0)
@@ -237,6 +248,79 @@ def st_cards(ctx):
     publish_step(ctx, 'cards')
 
 
+def st_variants(ctx):
+    tables = set()
+    for p in glob.glob(os.path.join(D, 'motion_variants.shard*.json')):
+        if not p.endswith('.timing.json'):
+            tables |= set(json.load(open(p, encoding='utf-8')))
+    cards = json.load(open(os.path.join(D, f'cards_{ctx.tag}.json'), encoding='utf-8'))
+    new = sorted({r['card'] for rows in cards.values() for r in rows if r.get('card')} - tables)
+    if new:
+        out = f'motion_variants.shard_{ctx.tag}.json'
+        outputs(ctx, out, 'motion_groups.json')
+        with GPU_LOCK:
+            wait_gpu(ctx, 'variants')
+            note(ctx, f'variants: run.mjs detect ({len(new)} cards)')
+            run(ctx, 'variants', ['node', 'viewer/tools/run.mjs', 'detect',
+                                  f'motions=traj&variants=1&ss=1&ssres=0.5&smooth=high&only={",".join(new)}&out={out}'])
+    with PUBLISH_LOCK:
+        run(ctx, 'variants', py('motion_variants.py', 'groups'))
+
+
+def st_voices(ctx):
+    # only this chapter's lines and clips: the scripts keep the other chapters' entries (their line ids move under a
+    # locked chapter's overrides, so re-deciding them would move published voices)
+    v, env = ctx.videos(), {'VOICE_CHAPTER': str(ctx.n)}
+    run(ctx, 'voices', sys_py('detect_barks.py', *v))
+    with PUBLISH_LOCK:
+        run(ctx, 'voices', sys_py('detect_barks.py', 'decide', '--chapter', str(ctx.n)))
+    with PUBLISH_LOCK:
+        run(ctx, 'voices', sys_py('locate_grunts.py'), env=env)
+    run(ctx, 'voices', sys_py('score_voice_gaps.py', 'score'), env=env)
+    with PUBLISH_LOCK:
+        run(ctx, 'voices', sys_py('score_voice_gaps.py', 'decide'), env=env)
+
+
+def st_commands(ctx):
+    # detect_commands.py reads every published recording's survey tracks: fill in any that are missing (the eight
+    # くりあ tracks were lost with an old temp folder, 2026-11-20), and the cut-in item textures detect_cutin.py matches
+    sys.path.insert(0, S)
+    import survey_events
+    vids = set()
+    for p in glob.glob(os.path.join(A, 'rebuild', 'annotated', 'ch*_s*[0-9].json')):
+        for x in json.load(open(p, encoding='utf-8')):
+            src = x.get('_src') or {}
+            for c in src.get('copies') or ([{'video': src['video']}] if src.get('video') else []):
+                vids.add(c['video'])
+    missing = sorted(v for v in vids if not os.path.exists(os.path.join(survey_events.TRACKS, v + '.npy'))
+                     and os.path.exists(os.path.join(A, 'recordings', v + '.mp4')))
+    if missing:
+        run(ctx, 'commands', py('survey_events.py', 'tracks', '--videos', ','.join(missing), '--procs', '4'))
+    import detect_fx
+    if not glob.glob(os.path.join(detect_fx.SCRATCH, 'cutin', 'ADV_cutin_item*.png')):     # the item textures only
+        run(ctx, 'commands', PY + ['-c', f'import sys; sys.path.insert(0, {S!r}); import detect_cutin; detect_cutin.extract()'])
+    # the detectors rewrite commands.json for every published section; only this chapter's entries are taken, every
+    # other entry stays as it was (a locked chapter's lines carry scenario ids its overrides have since moved, and its
+    # reviewed classes come from review_commands.py, which only re-merges those reviews: 2026-11-20, a full rewrite left
+    # 94 of chapter 1's 514 entries). review_commands.py is part of the manual review step.
+    p = os.path.join(D, 'commands.json')
+    with PUBLISH_LOCK:
+        before = json.load(open(p, encoding='utf-8'))
+        try:
+            run(ctx, 'commands', py('detect_commands.py', 'detect'))
+            run(ctx, 'commands', py('detect_cutin.py'))              # item scores of new events (fx_cutin.json, merged)
+            run(ctx, 'commands', py('detect_cutin.py', 'commands'))
+            new = json.load(open(p, encoding='utf-8'))
+        finally:
+            after = json.load(open(p, encoding='utf-8'))
+            mine = set(ctx.files)
+            keep = {k: e for k, e in before['lines'].items() if e.get('section') not in mine}
+            got = {k: e for k, e in after['lines'].items() if e.get('section') in mine}
+            json.dump({**before, 'lines': {**keep, **got}}, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        note(ctx, f'commands: {len(got)} lines of the chapter, {len(keep)} others kept')
+    run(ctx, 'commands', py('check_detect.py'))
+
+
 def st_motions(ctx):
     out = f'motions_{ctx.tag}.json'
     outputs(ctx, out)
@@ -248,7 +332,9 @@ def st_motions(ctx):
 
 def st_audio(ctx):
     v = ctx.videos()
-    run(ctx, 'audio', py('audio_cache.py', '--workers', '4', 'rec'))
+    # every kind: the residuals subtract the chapter's voice clips and anime clips, so those must be decoded too
+    # (2026-11-20: chapter 2's 0 voice clips were cached, its residuals kept its story voices)
+    run(ctx, 'audio', py('audio_cache.py', '--workers', '4', 'rec', 'voice', 'movie', 'se', 'bgm', 'bark'))
     with PUBLISH_LOCK:        # bgm_music.json and sfx_hits.json are read by every apply
         run(ctx, 'audio', sys_py('detect_bgm.py', *v))
         run(ctx, 'audio', sys_py('detect_sfx.py', *v))
@@ -259,6 +345,9 @@ def st_audio(ctx):
 def st_effects(ctx):
     v = ctx.videos()
     run(ctx, 'effects', py('survey_events.py', 'tracks', '--videos', ','.join(v), '--procs', '4'))
+    # the per-line survey (events_survey.json) detect_fx.py takes its sightings from: without it a new chapter gets no
+    # effect events, strips or cut-ins (2026-11-20: chapter 2's first run wrote none)
+    run(ctx, 'effects', py('survey_events.py', 'features'))
     run(ctx, 'effects', py('fx_proxy.py', 'build', '--videos', *v, '--procs', '4'))
     run(ctx, 'effects', py('detect_fx.py', 'events', '--videos', ','.join(v), '--procs', '4'))
     run(ctx, 'effects', py('detect_quake.py', 'scan', '--videos', *v, '--workers', '4'))

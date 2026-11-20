@@ -38,14 +38,21 @@ def load_items():
 
 
 def main():
-    if '--extract' in sys.argv:
+    if '--extract' in sys.argv:       # the item textures, then a scoring run
         extract()
     items = load_items()
     data = json.load(open(d.OUT_EVENTS, encoding='utf-8'))
     out = {}
     ev = [x for x in d.owned_events(data) if 0.08 <= x[2]['area_peak'] <= 0.5 and x[2]['dur'] >= 0.8]
     print(len(items), 'items;', len(ev), 'candidate events')
+    # events scored before keep their scores: their strips may be gone (temp folders), and a re-score of the same strip
+    # gives the same numbers (2026-11-20: a full run without the strips left 7 of 2,820 entries)
+    p = os.path.join(d.DETECT, 'fx_cutin.json')
+    prev = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
     for n, (k, e, x) in enumerate(ev):
+        if f'{k}#{e}' in prev:
+            out[f'{k}#{e}'] = prev[f'{k}#{e}']
+            continue
         im = cv2.imread(d.strip_path(k, e))
         if im is None:
             continue
@@ -56,7 +63,7 @@ def main():
                 sc.append((max(float(cv2.matchTemplate(fr, t, cv2.TM_CCOEFF_NORMED).max()) for t in ts), name, f))
         best = {}
         for s, name, f in sc:
-            if s > best.get(name, (0,))[0]:
+            if s > best.get(name, (-2,))[0]:     # -2: a strip every item matches at or below 0 still ranks them
                 best[name] = (s, f)
         order = sorted(best.items(), key=lambda kv: -kv[1][0])
         out[f'{k}#{e}'] = dict(key=k, event=e, best=order[0][0], score=round(order[0][1][0], 3), second=order[1][0], score2=round(order[1][1][0], 3),
@@ -74,6 +81,8 @@ def rescore(out, items):
     for v in out.values():
         if 0.7 <= v['score'] < 0.85:
             im = cv2.imread(d.strip_path(v['key'], v['event']))
+            if im is None or v.get('rescored') is not None:     # strip gone (its score stands) or already looked at
+                continue
             b = max(float(cv2.matchTemplate(im[:, f * 204:(f + 1) * 204], t, cv2.TM_CCOEFF_NORMED).max()) for f in range(5) for t in items[v['best']])
             if b >= 0.85:
                 v['score'], v['rescored'] = round(b, 3), True

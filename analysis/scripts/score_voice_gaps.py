@@ -123,6 +123,8 @@ BANK_ALIAS = {'elsa': 'elsa'}
 def score_line(clip, cand, rng, bank_cues, add_back=False):
     """scores of one clip on one candidate line, over its straightbet sightings"""
     C = clip_db('voice', clip)
+    if C is None:              # not decoded (audio_cache.py voice): nothing to score
+        return None
     best = None
     for s in cand['sightings']:
         v, t = s
@@ -222,11 +224,31 @@ def decoys(it, secs, k, rng):
 DECOYS = 12
 
 
+# VOICE_CHAPTER=N (chapter_pipeline.py's voices stage, 2026-11-20): only chapter N's clips are searched, and the other
+# chapters' entries of the output are kept as they were, so a locked chapter's results never move.
+VOICE_CHAPTER = int(os.environ['VOICE_CHAPTER']) if os.environ.get('VOICE_CHAPTER') else None
+
+
+def in_chapter(sec):
+    return VOICE_CHAPTER is None or int(sec) // 1000 == VOICE_CHAPTER
+
+
+def keep_other_chapters(path, new):
+    """With VOICE_CHAPTER: every list in `new` keeps its chapter's entries, the old file gives the others'."""
+    if VOICE_CHAPTER is None or not os.path.exists(path):
+        return new
+    old = json.load(open(path, encoding='utf-8'))
+    for k, v in new.items():
+        if isinstance(v, list) and isinstance(old.get(k), list):
+            new[k] = [x for x in old[k] if not in_chapter(x['sec'])] + [x for x in v if in_chapter(x['sec'])]
+    return new
+
+
 def run(validation=False):
     rng = random.Random(11)
     bk = banks()
     res = []
-    its = items(validation)
+    its = [it for it in items(validation) if in_chapter(it['sec'])]
     if validation:
         import voice_skeleton as vs
         secs = vs.load()[0]
@@ -346,6 +368,7 @@ def decide():
     out['histogram'] = {'placed': dict(collections.Counter(p['confidence'] for p in out['placed'])),
                         'unplaced': dict(collections.Counter(u['why'] for u in out['unplaced']))}
     p = os.path.join(ARCHIVE, 'detect', 'voice_gaps.json')
+    out = keep_other_chapters(p, out)
     json.dump(out, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(out['histogram'], '->', p, flush=True)
 
@@ -359,7 +382,7 @@ def main():
     val = bool(a and a[0] == 'validate')
     res = run(val)
     p = os.path.join(ARCHIVE, 'detect', 'voice_gap_validation.json' if val else 'voice_gap_scores.json')
-    json.dump({'clips': res}, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(keep_other_chapters(p, {'clips': res}), open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(len(res), 'clips ->', p, flush=True)
 
 

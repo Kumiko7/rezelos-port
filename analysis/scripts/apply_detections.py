@@ -1245,7 +1245,7 @@ def main():
     wiki = (json.load(open(os.path.join(DETECT, 'choices_wiki.json'), encoding='utf-8')) if os.path.exists(os.path.join(DETECT, 'choices_wiki.json')) else {'entries': {}})['entries']
     wiki_by_section = collections.defaultdict(dict)
     for k, e in wiki.items():
-        wiki_by_section['ch001_s%d.json' % e['section']][k] = e
+        wiki_by_section['ch%03d_s%d.json' % (e['section'] // 1000, e['section'])][k] = e     # 1001 -> ch001, 2011 -> ch002
     wiki_stats = collections.Counter()
     sfx = load('sfx_hits.json')
     voice_cues = load('voice_cues.json') or {}

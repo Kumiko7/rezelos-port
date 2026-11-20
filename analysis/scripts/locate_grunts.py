@@ -16,10 +16,10 @@ with it. One clip per line, strongest hearing first.
 Output: archive/detect/voice_grunts.json
   {"placed": [{clip, sec, sid, video, t (line key: the sighting's t), at (clip start, s), corr, z, ...}],
    "unplaced": [{clip, sec, reason, ...}]}
-usage: locate_grunts.py [report.json]       (default archive/voice_report.json)
+usage: locate_grunts.py [report.json]       (default: every chapter's report, voice_report.json + voice_report_ch*.json)
        locate_grunts.py validate               (precision on short clips the fingerprints placed)
 """
-import collections, json, os, random, re, sys
+import collections, glob, json, os, random, re, sys
 import numpy as np
 from rapidfuzz import fuzz
 
@@ -71,11 +71,53 @@ def sliding_corr(R, C):
     return out
 
 
+def all_asr():
+    """Every chapter's transcripts (asr_ch01.json, asr_ch02.json, ...), one dict keyed by clip (2026-11-20: was ch01 only)."""
+    out = {}
+    for p in sorted(glob.glob(os.path.join(ARCHIVE, 'voice', 'asr_ch0*.json'))):
+        out.update(json.load(open(p, encoding='utf-8')))
+    return out
+
+
+def all_reports():
+    """Every chapter's apply_voices.py report (voice_report.json is chapter 1's, voice_report_chN.json the later ones),
+    the lists joined (2026-11-20: was chapter 1's only)."""
+    out = {}
+    for p in [os.path.join(ARCHIVE, 'voice_report.json')] + sorted(glob.glob(os.path.join(ARCHIVE, 'voice_report_ch*.json'))):
+        if os.path.exists(p):
+            for k, v in json.load(open(p, encoding='utf-8')).items():
+                if isinstance(v, list):
+                    out.setdefault(k, []).extend(v)
+                else:
+                    out.setdefault(k, v)
+    return out
+
+
+# VOICE_CHAPTER=N (chapter_pipeline.py's voices stage, 2026-11-20): only chapter N's clips are searched, and the other
+# chapters' entries of the output are kept as they were, so a locked chapter's results never move.
+VOICE_CHAPTER = int(os.environ['VOICE_CHAPTER']) if os.environ.get('VOICE_CHAPTER') else None
+
+
+def in_chapter(sec):
+    return VOICE_CHAPTER is None or int(sec) // 1000 == VOICE_CHAPTER
+
+
+def keep_other_chapters(path, new):
+    """With VOICE_CHAPTER: every list in `new` keeps its chapter's entries, the old file gives the others'."""
+    if VOICE_CHAPTER is None or not os.path.exists(path):
+        return new
+    old = json.load(open(path, encoding='utf-8'))
+    for k, v in new.items():
+        if isinstance(v, list) and isinstance(old.get(k), list):
+            new[k] = [x for x in old[k] if not in_chapter(x['sec'])] + [x for x in v if in_chapter(x['sec'])]
+    return new
+
+
 class Locator:
     def __init__(self):
         self.D = am.load_data()
         self.D['pending']['voice'] = {}                   # never mix this script's own previous output
-        self.asr =json.load(open(os.path.join(ARCHIVE, 'voice', 'asr_ch01.json'), encoding='utf-8'))
+        self.asr = all_asr()
         self.where = {}
         self.names = collections.defaultdict(set)         # speaker token -> display names
         for sec, lines in self.D['secs'].items():
@@ -200,10 +242,9 @@ class Locator:
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == 'validate':
         return validate()
-    rep_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ARCHIVE, 'voice_report.json')
-    rep = json.load(open(rep_path, encoding='utf-8'))
+    rep = json.load(open(sys.argv[1], encoding='utf-8')) if len(sys.argv) > 1 else all_reports()
     L = Locator()
-    todo = sorted((u for u in rep['unplaced'] if u['clip'] not in L.where), key=lambda u: u['sec'])
+    todo = sorted((u for u in rep['unplaced'] if u['clip'] not in L.where and in_chapter(u['sec'])), key=lambda u: u['sec'])
     found = []
     out = {'placed': [], 'unplaced': []}
     for u in todo:
@@ -264,6 +305,7 @@ def main():
             u['why'] = 'too short to hear'
             u['detail'] = (f"grunt or breath ({u['dur']:.2f} s) not distinguishable in the residual of its stretch "
                            f"(best z {u.get('z')}, {len(free)} candidate lines)")
+    out = keep_other_chapters(os.path.join(ARCHIVE, 'detect', 'voice_grunts.json'), out)
     json.dump(out, open(os.path.join(ARCHIVE, 'detect', 'voice_grunts.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     print('placed', len(out['placed']), 'unplaced', dict(collections.Counter(u['why'] for u in out['unplaced'])), flush=True)
@@ -273,7 +315,7 @@ def validate(n=80):
     """precision on short clips the fingerprints placed: each is taken out of the mix, its own
     placement forgotten, and searched like an unplaced clip."""
     L = Locator()
-    rep = json.load(open(os.path.join(ARCHIVE, 'voice_report.json'), encoding='utf-8'))
+    rep = all_reports()
     heard = [h for h in rep['heard'] if not h.get('weak') and h['clip'] in L.where
              and L.asr.get(h['clip'], {}).get('dur', 9) <= 1.2]
     random.Random(3).shuffle(heard)

@@ -393,7 +393,10 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
     const G = [...MOTION_G, ...LATE_G];
     const SRCS = { kr: { off: offsetOf('kr'), frame: KR_FRAME }, sb: { off: offsetOf('sb_x'), frame: CLIENT_FRAME } };
     const [k0, kn] = (params.get('shard') || '0/1').split('/').map(Number);
-    const cards = [...bgs.keys()].sort().filter((_, i) => i % kn === k0);
+    // only=a,b: just these cards (chapter_pipeline.py's variants stage: the cards no table has yet, so the tables of
+    // earlier chapters, and their groups, stay as they were)
+    const only = params.get('only') ? new Set(params.get('only').split(',')) : null;
+    const cards = [...bgs.keys()].sort().filter(c => !only || only.has(c)).filter((_, i) => i % kn === k0);
     const table = {};
     for (const [ci, id] of cards.entries()) {
       const bg = [...bgs.get(id).entries()].sort((p, q) => q[1] - p[1])[0][0];

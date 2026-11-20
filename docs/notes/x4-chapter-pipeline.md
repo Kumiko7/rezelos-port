@@ -17,9 +17,12 @@ The **chapters** lane (`analysis/scripts/batch.sh`):
 | backgrounds | `detect_bg.py` on the chapter's sections; `detect_points.py`; `check_detect.py --bg --points` | `bg.json`, `points.json` | yes |
 | frame_store | `frame_store.py build <the chapter's recordings>` | `archive/frames/` | (cache) |
 | cards (GPU) | `run.mjs detect placement=keep` (`check_detect.py` inside); merged into `cards.json`; `check_empty_settled.py` | `cards_chN.json`, `cards.json`, `empty_settled.json` | yes |
+| variants (GPU) | the act variant tables of the chapter's cards that no table has yet (`run.mjs detect motions=traj&variants=1&only=…`), then `motion_variants.py groups` | `motion_variants.shard_chN.json`, `motion_groups.json` | yes (through the motions' apply) |
 | motions (GPU) | `run.mjs detect motions=traj&placement=keep&sightings=all&ss=1&ssres=0.5&smooth=high` (`motion_traj.py check` inside); merged into `motions_d6.json` | `motions_chN.json`, `motions_d6.json` | yes |
-| audio | `audio_cache.py rec`; `detect_bgm.py` and `detect_sfx.py` on the chapter's recordings; `detect_sfx_residual.py`; `score_voice_gaps.py cache` | `bgm_music.json`, `sfx_hits.json` (merged per recording), `sfx_residual.json`, `archive/audio_cache/` | music and effects yes; the rest feeds the manual D7 steps |
-| effects | `survey_events.py tracks`; `fx_proxy.py build`; `detect_fx.py events`; `detect_quake.py scan` on the chapter's recordings | `archive/detect/tracks` / survey files, `archive/proxy/`, `fx_events.json`, `quake_events.json` | no: inputs of the manual D4 reviews |
+| audio | `audio_cache.py` every kind (recordings, and the voice and anime clips the residuals subtract); `detect_bgm.py` and `detect_sfx.py` on the chapter's recordings; `detect_sfx_residual.py`; `score_voice_gaps.py cache` | `bgm_music.json`, `sfx_hits.json` (merged per recording), `sfx_residual.json`, `archive/audio_cache/` | music and effects yes; the rest feeds the manual D7 steps |
+| effects | `survey_events.py tracks` and `features` (the per-line survey `detect_fx.py` reads its sightings from); `fx_proxy.py build`; `detect_fx.py events`; `detect_quake.py scan` on the chapter's recordings | `archive/detect/tracks` / survey files, `archive/proxy/`, `fx_events.json`, `quake_events.json` | no: inputs of the manual D4 reviews |
+| voices | D7, decided by measured thresholds: `detect_barks.py` on the chapter's recordings and `decide --chapter N`; `locate_grunts.py`, `score_voice_gaps.py score` and `decide` with `VOICE_CHAPTER=N` | `barks.json`, `voice_cues.json`, `voice_grunts.json`, `voice_gap_scores.json`, `voice_gaps.json` (other chapters' entries kept) | yes |
+| commands | D4 detectors that decide by their own validated thresholds: `detect_commands.py detect` (setjunction, wipes), `detect_cutin.py commands` (item cut-ins), `review_commands.py`, `check_detect.py`; missing survey tracks and the cut-in textures are made first | `commands_detect.json`, `commands.json`, `fx_cutin.json` | yes |
 | text | `verify_text.py run --sections … --native`; `text_fix.py build` with `archive/detect/text_precision.json` (chapter 1's measured table); `text_fix.py sheets` | `text_verify_chN.json`, `text_fix_chN.json`, `archive/detect/text_review_chN/` | no: merging into `text_fix.json` is manual |
 | final | `apply_detections.py`; `build_data.py`; `check_structure.py`; `diff_fields.py` against the backup | `structure_chN.json`; the summary in `final.log` | — |
 
@@ -31,12 +34,17 @@ The **chapters** lane (`analysis/scripts/batch.sh`):
 - `chapter_pipeline.py status N` lists the stages.
 
 **Order and parallel work.** Three chains run in parallel after publish:
-- GPU chain: backgrounds, frame store, cards, motions;
-- CPU chain 1: audio;
-- CPU chain 2: effects, then text.
+- GPU chain: backgrounds, frame store, cards, variants, motions;
+- CPU chain 1: audio, then voices;
+- CPU chain 2: effects, then text and commands (commands also waits for cards).
 
-`final` waits for all three. Applies and the writers of applied files hold one lock, and GPU stages run one at a time.
+`final` waits for all of them. Applies and the writers of applied files hold one lock, and GPU stages run one at a time.
 The reading lane's OCR waits while a chapter's Whisper or detection runs, so the chapter goes first.
+
+**Variants come before motions, and motions run once.** The variant groups (acts whose renders the matcher cannot
+tell apart) are read only by `apply_detections.py` (`d6_class`: a motion's lead is measured against the best act of
+another group). The detection run does not use them. So the groups are computed right after cards, before the motions'
+apply, and a chapter with new models never needs its motions run again (the old step 7 said it did; it was wrong).
 
 **Safety.**
 - `apply_detections.py` refuses any change to chapters 0-1 (the lock).
@@ -59,27 +67,23 @@ In roughly this order, after the chapter's lane stage shows `finished`:
    2. Merge `text_fix_chN.json`'s `lines` into `text_fix.json`; `--hold` any that are wrong.
    3. `apply_detections.py`.
 4. **Choices.**
-   - `reconcile_choices.py` and the wiki choice list: chapter 1 only so far (it globs `ch001_s*`, and the wiki list
-     covers chapter 1). A later chapter needs its wiki list in `archive/external/` and the section map in
-     `reconcile_choices.py`.
-   - `detect_arrows.py` from its requests.
-5. **Commands (D4).**
-   - `detect_commands.py detect`; `detect_cutin.py commands`;
-   - `fog_episodes.py`: its episodes are chapter 1's, listed by hand; a new chapter's fog needs adding;
-   - `detect_quake.py review` (`--unreviewed`, then verdicts);
-   - `fog_states.py`; `review_commands.py`;
-   - `fx_library.py scan` and `fx_review.py` for cut-ins and ranks.
-
-   Then `apply_detections.py`. The order is in `docs/findings.md` ("Re-running the pipeline", step 7).
-6. **Audio (D7).**
-   - Voice cues: `detect_barks.py`, then `decide`.
-   - Grunts: `locate_grunts.py`.
-   - Unplaced clips: `score_voice_gaps.py score` / `decide`.
-   - Music stops and gaps: `music_stops.py`, `music_gaps.py`.
-
-   Each has a review in `docs/notes/d7-audio*.md`.
-7. **Motion variant groups**, if the chapter brings new models: `run.mjs detect "motions=traj&variants=1&…"` and
-   `motion_variants.py groups`. Then re-run motions for the chapter (delete `motions.done`, run the batch).
+   - The wiki list: `archive/external/choices_chN.json` (the chapter's Gamerch episode pages; chapter 2's in
+     `docs/notes/x5-ch2-choices-links.md`), and the episode-to-section map in `reconcile_choices.py`
+     (`EPISODE_SECTIONS_CHN`, from label votes).
+   - `reconcile_choices.py --chapter N --requests archive/detect/arrow_requests_chN.json`, then
+     `detect_arrows.py archive/detect/arrow_requests_chN.json archive/detect/arrows_chN.json`, then
+     `reconcile_choices.py --chapter N --arrows archive/detect/arrows_chN.json` (replaces the chapter's entries in
+     `choices_wiki.json`, keeps the others').
+5. **Commands (D4), the reviewed part.** The automatic detectors run in the `commands` stage. Left for review:
+   - `detect_quake.py review --unreviewed`, then verdicts (`check_detect` wants a verdict on every event in a line window);
+   - `fog_episodes.py`: its episodes are chapter 1's, listed by hand; a new chapter's fog needs adding, then
+     `fog_states.py`;
+   - `fx_review.py` flash / sound / white sweeps and `fx_library.py scan` for cut-in ranks;
+   - then `review_commands.py` and `apply_detections.py`.
+6. **Audio (D7), the reviewed part.** Voice cues, grunts and gap clips run in the `voices` stage. Music stops and gaps
+   (`music_stops.py`, `music_gaps.py`) read the くりあ recordings only, so they have nothing to do for a straightbet-only
+   chapter.
+7. (Motion variant groups: now the `variants` stage.)
 8. **Check, lock and commit.**
    - `apply_detections.py` twice; the second run changes nothing.
    - `check_structure.py`.
@@ -192,3 +196,25 @@ to `adv_pic_*` (0f7d170). After the restart the stages already done were skipped
 - In `diff_fields`, chapter 1 lines moved since the publish backup: 16 lines removed and about 65 overrides. These are
   the override reviews committed at the same time by another session (1005, 1012, 1019, 1020 and partial-copy
   removals), not this pipeline.
+
+## Making the voices, commands and variants stages automatic (2026-11-20)
+
+Problems found while running them on chapter 2, and the fixes:
+- **A full re-decide would move chapter 1.** `barks.json`, `commands.json` and the voice overlays name lines by
+  (section, scenario id), and the overrides' `remove` shifts a locked chapter's ids. A full `detect_barks.py decide`
+  moved 627 chapter-1 cues. A full `detect_commands.py` and `detect_cutin.py` rewrite left 94 of chapter 1's 514
+  command entries, and `review_commands.py` stopped on the id mismatch.
+  - Fix: every one of these stages takes only its chapter's entries and keeps the rest (`decide --chapter N`,
+    `VOICE_CHAPTER=N`, the commands merge in `chapter_pipeline.py`).
+  - `review_commands.py` (the reviewed classes) is part of the manual review.
+- **Pipeline data in old sessions' temp folders.** The survey tracks, the effect strips and the cut-in textures were
+  kept there, and the 8 くりあ tracks and the textures were already gone. All three now live in `archive/work/`
+  (git-ignored), and the commands stage remakes missing tracks and textures.
+- **Steps the batch never ran.**
+  - `survey_events.py features` was missing, so chapter 2 got no effect events.
+  - The voice clips were not cached (`audio_cache.py rec` only), so the residuals kept the story voices. 9,392 clips
+    were decoded; the residuals of all 106 straightbet recordings were rebuilt.
+- **`detect_cutin.py` dropped what it could not re-score.** It re-scored every event and lost those whose strips were
+  gone. It now keeps earlier scores.
+- **Chapter 1 only:** `locate_grunts.py` and `voice_skeleton.py` read `asr_ch01.json` and `voice_report.json` only.
+  They now read every chapter's (`all_asr`, `all_reports`).

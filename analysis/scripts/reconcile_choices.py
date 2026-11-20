@@ -1,4 +1,4 @@
-"""Reconcile our choice lines with the fan-wiki list (archive/external/choices_ch1.json).
+"""Reconcile our choice lines with the fan-wiki list (archive/external/choices_ch<N>.json; --chapter N, default 1).
 
 Matches every wiki choice to a choice line of the rebuilt sections, classifies label and gain_points
 differences, checks the wiki's points against the detected face icons (client rule) and the detected
@@ -15,24 +15,38 @@ The wiki is a prior; the recordings decide. Evidence that can mark an option con
 Labels: label_status is 'ocr_raw_exact' when the wiki's spelling occurs verbatim in a raw OCR reading at the
 buttons' height in a sighting of the line (archive/ocr_raw).
 
-usage: reconcile_choices.py [--out archive/detect/choices_wiki.json] [--report <json>]
+A run replaces its chapter's entries in the overlay and keeps the other chapters' (2026-11-20, chapter 2).
+
+usage: reconcile_choices.py [--chapter N] [--out archive/detect/choices_wiki.json] [--report <json>]
 """
 import argparse, collections, difflib, glob, json, os, re, unicodedata
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 ANN = os.path.join(ROOT, 'archive', 'rebuild', 'annotated')
-WIKI = os.path.join(ROOT, 'archive', 'external', 'choices_ch1.json')
+CHAPTER = 1                 # --chapter
+WIKI = lambda: os.path.join(ROOT, 'archive', 'external', f'choices_ch{CHAPTER}.json')
 RAW = os.path.join(ROOT, 'archive', 'ocr_raw')
 STATS = ['int', 'courage', 'nori', 'charm']
 LABEL_Y = (430, 700)
 
 # wiki episode key -> our sections, derived from the sb_sections.json video titles and confirmed by label votes
-EPISODE_SECTIONS = {
+EPISODE_SECTIONS_CH1 = {
     '1': [1001], '2': [1014], '3': [1019], '4': [1010], '5': [1009], '6': [1002],
     '7前': [1021], '7後': [1029], '8': [1003], '9': [1004], '10': [1041], '11': [1042], '12': [1043], '13': [1049],
     'ヴィルヘルム7': [1026], 'ヴィルヘルム10': [1046], 'ラム7': [1028], 'ラム10': [1048],
     'ユリウス7': [1025], 'ユリウス10': [1045], 'ミミ7前': [1027], 'ミミ7後': [1024], 'ミミ10': [1047],
 }
+# chapter 2 (2026-11-20), from label votes of every wiki choice against every chapter-2 fork (docs/notes/x5-ch2-choices.md):
+# 2514-2517 replay 本編12-15 on the エミリア route with the same choices, 2511 holds 本編4's 王の理由 choices again,
+# 2013 opens with 本編2's 使用人の日々. Each section is matched on its own (one wiki choice can match in each).
+EPISODE_SECTIONS_CH2 = {
+    '本編1': [2011], '本編2': [2012, 2013], '本編3': [2013], '本編4': [2021, 2511], '本編5': [2022], '本編6': [2023],
+    '本編7': [2031], '本編8': [2032], '本編9': [2033], '本編10': [2041], '本編11': [2042], '本編12': [2051, 2514],
+    '本編13': [2052, 2515], '本編14': [2053, 2516], '本編15': [2054, 2517], '本編17': [2061], '本編18': [2062],
+    'エミリア5': [2024], 'エミリア6': [2025], 'エミリア11前編': [2043],
+    'ロズワール3': [2711], 'ロズワール4': [2712], 'ロズワール5': [2713], 'ラインハルト8': [2611],
+}
+EPISODE_SECTIONS = EPISODE_SECTIONS_CH1
 MATCH_MIN = 0.62
 # a detected face may confirm a wiki value only if, among the options whose gain the points bar confirmed, that face
 # is right at least FACE_PRECISION of the time with at least FACE_MIN_N such options (measured in main)
@@ -57,7 +71,7 @@ def face_of(g):
 
 def load_ours():
     out = []
-    for f in sorted(glob.glob(os.path.join(ANN, 'ch001_s*.json'))):
+    for f in sorted(glob.glob(os.path.join(ANN, f'ch{CHAPTER:03d}_s*.json'))):
         if f.endswith('videos.json'):
             continue
         sec = int(os.path.basename(f)[7:11])
@@ -123,10 +137,10 @@ def recover_unlabelled(wiki, ours, match):
     elimination (score 0). A candidate for the labels, not a match on evidence."""
     got = {(m[0]['section'], m[0]['sid']) for m in match.values()}
     for sec in {sec for secs in EPISODE_SECTIONS.values() for sec in secs}:
-        ws = [i for i, w in enumerate(wiki) if i not in match and sec in EPISODE_SECTIONS.get(w['episode'], []) and norm(w['right'])]
+        ws = [i for i, w in enumerate(wiki) if (i, sec) not in match and sec in EPISODE_SECTIONS.get(w['episode'], []) and norm(w['right'])]
         os_ = [o for o in ours if o['section'] == sec and (sec, o['sid']) not in got and not any(norm(l) for l in o['labels'])]
         if len(ws) == 1 and len(os_) == 1:
-            match[ws[0]] = (os_[0], 0.0, False)
+            match[(ws[0], sec)] = (os_[0], 0.0, False)
     return match
 
 
@@ -145,12 +159,13 @@ def assign(wiki, ours):
     done_w, done_o, match, ambiguous = set(), set(), {}, []
     for _, _, i, sid, sc, swap, o in cands:
         ok = (o['section'], sid)
-        if i in done_w or ok in done_o:
+        if (i, o['section']) in done_w or ok in done_o:      # one-to-one inside each section
             continue
-        rivals = [c for c in cands if c[2] == i and (c[6]['section'], c[3]) not in done_o and c[3] != sid and c[4] >= sc - 0.02]
+        rivals = [c for c in cands if c[2] == i and c[6]['section'] == o['section'] and (c[6]['section'], c[3]) not in done_o
+                  and c[3] != sid and c[4] >= sc - 0.02]
         if rivals:
             ambiguous.append(dict(wiki=i, section=o['section'], sid=sid, rivals=[(c[3], round(c[4], 3)) for c in rivals]))
-        done_w.add(i); done_o.add(ok); match[i] = (o, sc, swap)
+        done_w.add((i, o['section'])); done_o.add(ok); match[(i, o['section'])] = (o, sc, swap)
     return match, ambiguous
 
 
@@ -183,7 +198,8 @@ def raw_label_hits(o, wiki_label):
 POINTS = os.path.join(ROOT, 'archive', 'detect', 'points.json')
 LOOKBACK = 40.0        # s: the bar is read up to this long before the choice (it is not shown on every line)
 WINDOW = 45.0          # s of recording after a choice in which the bar's change is looked for
-MAX_GAIN = 50
+MAX_GAIN = 50          # chapter 1: its gains are at most 50
+max_gain = lambda: MAX_GAIN if CHAPTER == 1 else 250      # chapter 2's go to 200
 
 
 def window_rewards(ours):
@@ -198,7 +214,7 @@ def window_rewards(ours):
         by_sec[o['section']].append(o)
     for sec, lst in by_sec.items():
         reads = collections.defaultdict(list)
-        for r in pts.get('ch001_s%d.json' % sec, []):
+        for r in pts.get('ch%03d_s%d.json' % (CHAPTER, sec), []):
             if all(v is not None and v <= 999 for v in r['points']):
                 reads[r['video']].append((r['t'], r['points']))
         for v in reads:
@@ -229,7 +245,7 @@ def window_rewards(ours):
                 p = after[ch][1]
                 stable = ch + 1 >= len(after) or after[ch + 1][1] == p
                 g = [y - x for x, y in zip(b, p)]
-                out[(sec, o['sid'])][k].append(('change' if stable and all(abs(x) <= MAX_GAIN for x in g) else 'none:unstable', g, b))
+                out[(sec, o['sid'])][k].append(('change' if stable and all(abs(x) <= max_gain() for x in g) else 'none:unstable', g, b))
     return out
 
 
@@ -305,13 +321,17 @@ def label_class(ours, wiki):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument('--chapter', type=int, default=1)
     ap.add_argument('--out', default=os.path.join(ROOT, 'archive', 'detect', 'choices_wiki.json'))
     ap.add_argument('--report', default=None)
     ap.add_argument('--requests', default=None, help='write the arrow-detector requests (matched lines) here')
     ap.add_argument('--arrows', default=None, help='detect_arrows.py output to use')
     ap.add_argument('--no-raw', action='store_true', help='skip the raw OCR label check (slow)')
     a = ap.parse_args()
-    wiki = json.load(open(WIKI, encoding='utf-8'))['choices']
+    global CHAPTER, EPISODE_SECTIONS
+    CHAPTER = a.chapter
+    EPISODE_SECTIONS = {1: EPISODE_SECTIONS_CH1, 2: EPISODE_SECTIONS_CH2}[CHAPTER]
+    wiki = json.load(open(WIKI(), encoding='utf-8'))['choices']
     ours = load_ours()
     match, ambiguous = assign(wiki, ours)
     match = recover_unlabelled(wiki, ours, match)
@@ -325,7 +345,7 @@ def main():
     win = window_rewards(ours)
     rep = dict(n_wiki=len(wiki), n_ours=len(ours), matched=len(match))
     entries, flat = {}, []
-    for i, (o, sc, swap) in sorted(match.items(), key=lambda kv: (kv[1][0]['video'], kv[1][0]['t'])):
+    for (i, _sec), (o, sc, swap) in sorted(match.items(), key=lambda kv: (kv[1][0]['video'], kv[1][0]['t'])):
         w = wiki[i]
         key = f"{o['video']}@{o['t']}"
         e = entries.setdefault(key, dict(video=o['video'], t=o['t'], section=o['section'], scenario_id=o['sid'],
@@ -428,9 +448,14 @@ def main():
     rep['arrows_check'] = cnt(lambda o, w, p: p['arrows_check'])
     rep['evidence'] = cnt(lambda o, w, p: p['evidence'])
     rep['ambiguous'] = ambiguous
-    rep['wiki_only'] = [dict(i=i, **{k: wiki[i][k] for k in ('episode', 'section', 'choice', 'left', 'right')}) for i in range(len(wiki)) if i not in match]
+    got = {i for i, _ in match}
+    rep['wiki_only'] = [dict(i=i, **{k: wiki[i][k] for k in ('episode', 'section', 'choice', 'left', 'right')}) for i in range(len(wiki)) if i not in got]
     rep['ours_only'] = [dict(section=o['section'], sid=o['sid'], key=f"{o['video']}@{o['t']}", labels=o['labels']) for o in ours if (o['section'], o['sid']) not in used]
-    json.dump(dict(_about='Wiki reconciliation of chapter 1 choices (reconcile_choices.py), keyed by line key video@t. '
+    if os.path.exists(a.out):     # the other chapters' entries stay
+        old = json.load(open(a.out, encoding='utf-8'))['entries']
+        mine = {sec for secs in EPISODE_SECTIONS.values() for sec in secs} | {o['section'] for o in ours}
+        entries = {**{k: e for k, e in old.items() if e['section'] not in mine}, **entries}
+    json.dump(dict(_about='Wiki reconciliation of the choices (reconcile_choices.py --chapter N), keyed by line key video@t. '
                           'apply=true only for options whose status is confirmed_by_frame or confirmed_by_face_icon and whose gain differs from ours; '
                           'apply_label=true only where a raw OCR reading equals the wiki spelling. Not applied to archive/scenario.',
                    entries=entries), open(a.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
