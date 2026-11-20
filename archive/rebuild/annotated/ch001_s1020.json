@@ -247,7 +247,7 @@
     "voice": "vo_adv_subaru,advk_subaru_kougi02_normal",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "だ、だから違えっての！\nお前はここまできて、まだそんなことを……$",
+    "msg_text": "だ、だから違えっての！\nお前はここまできて、まだそんなことを……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -320,7 +320,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_text": "だ、だから違えっての！\nお前はここまできて、まだそんなことを……$"
+        },
+        "reason": "review (recording bubble has no trailing $; the rest matches); checked on archive\\review\\1020\\shots\\line_4_fix1.png"
+      }
     }
   },
   {
@@ -1403,12 +1409,12 @@
     "bg_picture": "adv_bg096b_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "roswaal01",
+    "character": "emilia01",
     "character_image": "",
-    "motion": "AC_roswaal01_act_ikaru",
+    "motion": "AC_emilia01_act_odoroku",
     "voice": "vo_adv_emilia,advg_emilia_gimon",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "え？",
     "msg_character": "エミリア",
     "command": [
@@ -1467,7 +1473,7 @@
       ],
       "card_motion": "ac_roswaal01_act_ikaru",
       "data_motion": "AC_emilia01_act_tameiki\n",
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "roswaal": {
           "outfit": "roswaal01"
@@ -1482,7 +1488,15 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "roswaal01",
+          "motion": "AC_roswaal01_act_ikaru",
+          "talk_chara": "0\n0"
+        },
+        "reason": "review (recording shows Emilia, surprised, mouth open (the earlier fixes lost the character change)); checked on archive\\review\\1020\\shots\\line_17_fix3.png"
+      }
     }
   },
   {
@@ -1851,7 +1865,7 @@
     "voice": "vo_adv_emilia,advk_emilia_ozuozu",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": ".？\nええと、あなたは……？",
+    "msg_text": "――？\nええと、あなたは……？",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -1924,7 +1938,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_text": ".？\nええと、あなたは……？"
+        },
+        "reason": "review (recording bubble reads ――? on line one, then ええと、あなたは……？); checked on archive\\review\\1020\\shots\\line_22_fix1.png"
+      }
     }
   },
   {
@@ -2929,7 +2949,7 @@
     "se": "",
     "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru_butler01_act_egao",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2992,7 +3012,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "motion": "AC_subaru_butler01_act_egao"
+        },
+        "reason": "review (recording: calm, eyes open, small closed mouth (the idle pose); the data's egao is clearly wrong); checked on archive\\review\\1020\\shots\\line_34_fix5.png"
+      }
     }
   },
   {
@@ -7992,7 +8018,7 @@
     "voice": "advs_subaru_001cru_020635",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "……それ、\nクルシュさんにー番似合わない答えだな",
+    "msg_text": "……それ、\nクルシュさんに一番似合わない答えだな",
     "msg_character": "スバル",
     "command": [
       "",
@@ -8053,7 +8079,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_text": "……それ、\nクルシュさんにー番似合わない答えだな"
+        },
+        "reason": "review (recording bubble reads 一番 (kanji), not ー); checked on archive\\review\\1020\\shots\\line_90_fix1.png"
+      }
     }
   },
   {
@@ -9451,7 +9483,7 @@
     "se": "",
     "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru_butler01_act_zetsubou",
+    "motion": "AC_subaru_butler01_act_zityou",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -9527,6 +9559,12 @@
           "ins:、"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "motion": "AC_subaru_butler01_act_zetsubou"
+        },
+        "reason": "review (recording face: half-closed smiling eyes, open mouth (wry); zetsubou shows wide despairing eyes); checked on archive\\review\\1020\\shots\\line_107_fix1.png"
       }
     }
   },
@@ -9540,12 +9578,12 @@
     "bg_picture": "adv_bg096b_roswaal",
     "bg_music": "bgm_adv_comical02_cd2_09",
     "se": "",
-    "character": "rom01",
+    "character": "felt01",
     "character_image": "",
-    "motion": "AC_rom01_act_nayamu",
+    "motion": "AC_felt01_act_odoroku",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "――げっ！",
     "msg_character": "フェルト",
     "command": [
@@ -9604,7 +9642,7 @@
       ],
       "card_motion": "ac_rom01_act_nayamu",
       "data_motion": "",
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "rom": {
           "outfit": "rom01"
@@ -9612,7 +9650,15 @@
       },
       "data_bg_music": "",
       "music": "bgm_adv_comical02_cd2_09",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "rom01",
+          "motion": "AC_rom01_act_nayamu",
+          "talk_chara": "0\n0"
+        },
+        "reason": "review (recording shows Felt (shocked), the data drew rom01); checked on archive\\review\\1020\\shots\\line_108_fix1.png"
+      }
     }
   },
   {

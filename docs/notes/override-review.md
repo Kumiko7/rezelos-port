@@ -166,6 +166,21 @@ with a wink like 1012:114, match no subaru01 act tried and stay as they were.
 
 Applied: 7 line fixes (2 texts, 5 faces, 1 background). Haiku's accept rate improved over 1012: 4 of 4 right.
 
+### Fourth test: 1020 (2026-11-20)
+
+Haiku: 9 flags, 6 accepted, 1 ok, 2 escalated (~6 minutes, 152k tokens). Its `shots` calls passed Bash's 2-minute limit
+and went to the background (the text check adds seconds per text fix); it waited for them correctly, and the brief now
+asks for a 10-minute foreground call.
+
+- **All 6 accepted fixes right.** Texts (renderer check passed): a stray `$` (#4), `.？` for `――？` (#22), `にー番` for
+  `一番` (#90). **Two wrong characters drawn**, a new kind for this review: Roswaal on Emilia's line (#17) and Rom on
+  Felt's (#108), each now the speaker with her face and mouth. One face, #107 `zityou`.
+- Escalated: #34's face (stronger model: idle is the closest; the data's big smile was clearly wrong) and #133's jump,
+  which is not an error (the second option's one-line reaction, stored at the end of the file, rejoining at #64).
+
+Applied: 7 line fixes. Over the last two sections Haiku's accepted fixes were 10 of 10 right; faces it cannot match
+still need the stronger model, and the wink grin (1005:4, 1005:99, 1012:114) matches no subaru01 act.
+
 ### What the script shows (and the reviewer checks)
 
 Every published field a line carries, in words:

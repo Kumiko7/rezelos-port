@@ -7,6 +7,8 @@ from gameplay recordings by detectors, so it has slips; the recordings are the t
 `C:/Projects/rezelos` (Bash, e.g. `cd /c/Projects/rezelos && .venv/Scripts/python.exe -I -X utf8
 analysis/scripts/review_lines.py script <SEC>`), and read the files it prints (Read; sheets are PNG images). Do not
 open, search or edit anything else, and do not write files. Below, `R` stands for that command.
+`R shots` can take several minutes (each line is rendered, each text fix checked): give its Bash call a timeout of
+600000 ms and wait for it in the foreground, never in the background.
 
 ## 1. Read the script and flag
 
