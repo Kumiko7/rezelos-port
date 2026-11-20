@@ -63,7 +63,7 @@ function patched(lines, patch) {
 }
 
 // collects the panel at 1 s of game time into each line and once its text is typed in full (as compare.js times them)
-const CAPTURE = () => {
+const CAPTURE = times => {
   window.__shots = {};
   const hook = () => {
     const p = window.viewer?.player;
@@ -79,6 +79,8 @@ const CAPTURE = () => {
       const chars = (line.msg_text || '').replace(/\n/g, '').length;
       setTimeout(() => shot('early'), 1000 / p.timeScale);
       setTimeout(() => shot('full'), (chars / 10 + 0.6) * 1000 / p.timeScale);
+      // job.times: extra moments, in seconds of game time from the text's start (t<seconds>)
+      for (const g of times || []) setTimeout(() => shot(`t${g}`), g * 1000 / p.timeScale);
     });
   };
   hook();
@@ -102,7 +104,7 @@ async function main() {
       if (!pg.ids.length) continue;
       const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
       page.on('pageerror', e => console.log(`[page error] ${e.message}`));
-      await page.addInitScript(CAPTURE);
+      await page.addInitScript(CAPTURE, job.times || null);
       await page.route(`**/data/scenario/${job.file}`, r => r.fulfill({ contentType: 'application/json',
         body: JSON.stringify(patched(JSON.parse(original), pg.patch || {})) }));
       // the compare report: kept per line (its rows' correlations with the recording: scene, card, face, bubble)
@@ -124,7 +126,7 @@ async function main() {
       if (done.error) console.log(`[${pg.name}] ${done.error}`);
       const shots = await page.evaluate(() => window.__shots);
       for (const id of pg.ids) {
-        for (const key of ['early', 'full']) {
+        for (const key of ['early', 'full', ...(job.times || []).map(g => `t${g}`)]) {
           const url = shots[id]?.[key];
           if (!url) { console.log(`[${pg.name}] line ${id}: no ${key} shot`); failed++; continue; }
           fs.writeFileSync(path.join(job.out, `${pg.name}_${id}_${key}.png`), Buffer.from(url.split(',')[1], 'base64'));
