@@ -311,6 +311,10 @@ export class Player extends EventTarget {
     // command[0] (stopbgm / stopse from detect_bgm.py / detect_sfx.py, wipeout, ... from detect_commands.py): the client runs it after
     // the line's setup and before the card. The card view (background + character) only changes with the card, so a wipe-out in
     // this slot covers the previous picture, and the background is set under it.
+    // a branch's motions start as its new card is set, before the card fades in (the client passes them with the card:
+    // ADVUtil.SetLive2D(character, motion)); with no card change, at once. Against the motion after the dissolve: real-client
+    // card lines (9901, x1) card 0.867 -> 0.879, 4 better, none worse (docs/notes/motion-start.md)
+    const withMotions = async (swap, start) => { if (!await swap(start)) start(); };
     this.cmds.reset();
     if (this.holdSkip) setSkipping(true);         // Ctrl held: on through the transitions (also after a choice)
     // the black fog lasts while every line repeats playfxstate: the first line without it clears it (probe_fog, probe_keep)
@@ -349,12 +353,13 @@ export class Player extends EventTarget {
       const before = this.swapping ? this.cardBefore : st.current?.id;
       await this.swapping;
       this.swapping = null;
-      await st.swapCharacter(ids);
       const id = ids[0], m = motions[0]?.trim();
-      if (id && seen && line._src.card) {
-        if (line._src.card_motion && m) st.playMotion(m);
-        else if (line._src.card_idle || id !== before) st.playMotion(`AC_${id}__default`);
-      } else if (id && m) st.playMotion(m);
+      await withMotions(f => st.swapCharacter(ids, f), () => {
+        if (id && seen && line._src.card) {
+          if (line._src.card_motion && m) st.playMotion(m);
+          else if (line._src.card_idle || id !== before) st.playMotion(`AC_${id}__default`);
+        } else if (id && m) st.playMotion(m);
+      });
     } else if (seen) {
       // detected from the recording (detect.js): who is on screen, and the motion it starts
       const before = this.swapping ? this.cardBefore : st.current?.id;
@@ -371,15 +376,16 @@ export class Player extends EventTarget {
       const ids = chars.map(c => c.split(':')[0].trim().toLowerCase());
       await this.swapping;
       this.swapping = null;
-      await st.swapCharacter(ids);
-      ids.forEach((id, i) => { if (motions[i]?.trim()) st.playMotion(motions[i]); });
+      await withMotions(f => st.swapCharacter(ids, f),
+        () => ids.forEach((id, i) => { if (motions[i]?.trim()) st.playMotion(motions[i]); }));
     } else {
       // the card shows the speaking character; narration and unknown speakers keep the current one
-      if (speaker) await st.swapCharacter(speaker);
-      else if (!st.current && chars.length && line.msg_character && line.msg_character !== '???') await st.swapCharacter(chars[0]);
-      const shown = st.current?.id;
-      const motion = motions.find(m => shown && m.toLowerCase().includes(`_${shown}_`));
-      if (motion) st.playMotion(motion);
+      const to = speaker || (!st.current && chars.length && line.msg_character && line.msg_character !== '???' ? chars[0] : null);
+      await withMotions(f => (to ? st.swapCharacter(to, f) : Promise.resolve(false)), () => {
+        const shown = st.current?.id;
+        const motion = motions.find(m => shown && m.toLowerCase().includes(`_${shown}_`));
+        if (motion) st.playMotion(motion);
+      });
     }
 
     if (st.pendingBg) await st.swapCharacter(st.cast.map(c => c.id));     // no branch above swapped: the dissolve for the background

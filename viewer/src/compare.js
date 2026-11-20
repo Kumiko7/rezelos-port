@@ -42,7 +42,7 @@ const PREFER = QUERY.get('ref');
 const MSCALE = QUERY.get('mscale') || 'auto';
 // &play=1: play at x1 instead of the speed mode (V2 timing: at x5 every frame the player awaits costs 5 frames of game time)
 const PLAY_X1 = QUERY.get('play') === '1';
-const SPEEDUP = { sb_: 5 };
+const SPEEDUP = { sb_: 5, cl_mlong_x5: 5 };     // (the real-client capture played in the speed mode)
 const speedOf = video => (MSCALE === 'auto' ? Object.entries(SPEEDUP).find(([k]) => (video || '').startsWith(k))?.[1] : null) || 1;
 const isSb = video => (video || '').startsWith('sb_');
 // くりあ's uploads (01_-08_) hold full-range values flagged as limited range, so decoded they come out expanded,

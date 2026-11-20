@@ -34,7 +34,7 @@ const NPC = /^(citizen|villager|yubisaki)_/;
 export const family = id => (NPC.test(id) ? id.replace(/\d+$/, '') : id.match(/^[a-z]+/)[0]);
 // LipMotion.CalcTalkTime: seconds of game time a text line moves the mouth (LIP_SPEED_VALUE 0.1 per character, at least
 // LIP_TIME_MIN 0.5), divided by ADVPlayer.GetTimeScale (the speed mode's 5, or 1)
-export const talkTime = (chars, timeScale = 1) => (chars > 0 ? Math.max(chars * 0.1, 0.5) / timeScale : 0);
+export const talkTime =(chars, timeScale = 1) => (chars > 0 ? Math.max(chars * 0.1, 0.5) / timeScale : 0);
 
 // Card placement on the 1080x1440 panel, calibrated against the recordings
 // (Shion, prologue 4:24: eyes at 38% of the height). Model is drawn `height`
@@ -343,6 +343,7 @@ export class Stage {
       this.models.set(id, Live2DModel.from(`/live2d/${id}/${id}.model3.json`, { autoInteract: false, autoUpdate: true })
         .then(m => {
           m.animator = new Animator(m, id);
+          m.animator.timeScale = this.timeScale;     // the speed mode's Time.timeScale, also for a model loaded after it was set
           // clipping masks (eyes, irises, mouth are drawn through them): pixi-live2d-display renders them into a
           // 256 x 256 buffer, which blurs those edges (?masksize= overrides, for fitting)
           m.internalModel.renderer?.setClippingMaskBufferSize?.(MASK_SIZE);
@@ -427,11 +428,14 @@ export class Stage {
     this.stopMovie();
   }
 
-  async swapCharacter(id) {
+  // onSet: called once the new cast is set, before it fades in: the line's motions start with the card, as the client passes
+  // them with it (ADVUtil.SetLive2D(character, motion)); returns whether it was called (an unchanged cast with no background
+  // to dissolve returns at once)
+  async swapCharacter(id, onSet = null) {
     const key = (Array.isArray(id) ? id : [id]).filter(Boolean).join('\n');
     const bg = this.pendingBg;
     this.pendingBg = null;
-    if (key === this.castKey && !bg) return;
+    if (key === this.castKey && !bg) return false;
     if (Array.isArray(id) && !id.length) id = null;
     const blur = new PIXI.filters.BlurFilter(0, 4);
     this.bgLayer.filters = [blur];
@@ -451,9 +455,11 @@ export class Stage {
       ...(Array.isArray(id) ? id : [id]).filter(Boolean).map(i => this.model(i))]);
     if (key === this.castKey) this.castKey = null;                  // a forced dissolve sets the same cast again
     await this.setCharacter(id);
+    onSet?.();
     await tween(133, k => { blur.blur = BLUR * (1 - k); this.cardLayer.alpha = k; });
     this.bgLayer.filters = [];
     this.cardLayer.alpha = 1;
+    return !!onSet;
   }
 
   // Dialogue choice (CardBehaviour, driven by the slider): on press the scene shrinks into a
