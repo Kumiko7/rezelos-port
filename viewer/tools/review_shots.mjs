@@ -116,7 +116,8 @@ async function main() {
         return r.fulfill({ body: 'ok' });
       });
       const items = pg.ids.map(id => `${job.sid}:${id}-${id}`).join(',');
-      await page.goto(`http://localhost:${PORT}/?compare=${items}`);
+      // job.query: extra compare options (e.g. play=1&mscale=1: straightbet played at x1, docs/findings.md speed mode)
+      await page.goto(`http://localhost:${PORT}/?compare=${items}${job.query ? '&' + job.query : ''}`);
       const t0 = Date.now();
       let done = null;
       while (!(done = await page.evaluate(() => window.__done || null))) {
