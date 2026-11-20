@@ -66,7 +66,9 @@ def check_bg(bg):
     for f, rs in sorted(bg.items()):
         seen = [r for r in rs if r.get('t') is not None]
         none = sum(1 for r in seen if r.get('score') is None)
-        switches = sum(1 for a, b in zip(seen, seen[1:]) if a['best'] != b['best'])
+        # a switch to an event picture (adv_pic_*) is not counted: the client shows CG sequences one picture per line
+        # (2026-11-20: section 2063, 28 real switches in 110 lines, 15% without its pictures; chapter 1-2 sections 10-17%)
+        switches = sum(1 for a, b in zip(seen, seen[1:]) if a['best'] != b['best'] and not b['best'].startswith('adv_pic_'))
         rate = switches / max(1, len(seen))
         bad = rate > MAX_SWITCH_RATE
         ok &= not bad

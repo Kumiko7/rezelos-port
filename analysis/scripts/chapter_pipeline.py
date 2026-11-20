@@ -204,9 +204,12 @@ def outputs(ctx, *names):
 
 def st_backgrounds(ctx):
     ann = [os.path.join('archive', 'rebuild', 'annotated', f) for f in ctx.files]
-    with PUBLISH_LOCK:
-        run(ctx, 'backgrounds', py('detect_bg.py', *ann))
-        run(ctx, 'backgrounds', py('detect_points.py', *ann))   # the chapter's choice points, merged into points.json
+    mark = os.path.join(ctx.state, 'backgrounds.detected')   # detection done: a failed check reruns only the check
+    if not os.path.exists(mark):
+        with PUBLISH_LOCK:
+            run(ctx, 'backgrounds', py('detect_bg.py', *ann))
+            run(ctx, 'backgrounds', py('detect_points.py', *ann))   # the chapter's choice points, merged into points.json
+        open(mark, 'w').write(time.strftime('%Y-%m-%d %H:%M'))
     run(ctx, 'backgrounds', py('check_detect.py', '--bg', 'archive/detect/bg.json', '--points', 'archive/detect/points.json'))
     publish_step(ctx, 'backgrounds')
 
