@@ -6,18 +6,20 @@ script.txt, shots/). Accepted fixes are candidates: `export` turns them into ana
 a stronger model to check and apply (docs/notes/manual-overrides.md).
 
 usage (section: 1019 or ch001_s1019.json):
+  review_lines.py brief <section>                       the reviewer's instructions (review_brief.md)
   review_lines.py script <section>                      write the text script (script.txt) and print its path
   review_lines.py flag <section> <id> <kind> "<why>"    flag a line (kind: text speaker cast outfit expression bg other)
   review_lines.py shots <section>                       render what is pending: flagged lines, proposed fixes
   review_lines.py motions <model>                       the expressions (motions) a character model has
-  review_lines.py outfits <family>                      the models (outfits) of a character family, e.g. emilia
+  review_lines.py outfits <family>                      the models (outfits) of a character family, as pictures
+  review_lines.py faces <model>                         a model's expressions (motions), as pictures
   review_lines.py bgs <section>                         the backgrounds of the section and its chapter
   review_lines.py fix <section> <id> field=value ... --why "<why>"   propose a fix (fields below; \\n = new line)
   review_lines.py decide <section> <id> <ok|accept|reject|escalate> "<note>"
   review_lines.py status <section>                      what is flagged, shot, fixed and decided
   review_lines.py export <section>                      accepted fixes as override entries (for the stronger model)
 
-fix fields: msg_text, msg_character, character (model ids, up to 3, left to right, \\n between), motion (one per
+fix fields: msg_text, msg_character, talk_chara, character (model ids, up to 3, left to right, \\n between), motion (one per
 character entry, AC_<model>_act_<name>, '' for the idle pose), talk_chara, bg_picture
 """
 import collections, glob, json, os, re, subprocess, sys
@@ -109,7 +111,10 @@ def act(motion):
 def gloss(name):
     base = re.sub(r'(_w|_soft|\d+)+$', '', name).rstrip('_')
     base = re.sub(r'_soft$', '', base)
-    return GLOSS.get(base, '')
+    if base in GLOSS:
+        return GLOSS[base]
+    head = base.split('_')[0]           # normal_hai, egao_kuzu: a variant of the expression its name starts with
+    return f'{GLOSS[head]}, a variant: look at it' if head in GLOSS else ''
 
 
 def nxt(b):
@@ -156,6 +161,50 @@ def partial_copy(x, by):
     return None
 
 
+# what the script shows about each field, in words (the names are the game's own)
+TIME = {'a': 'day', 'b': 'evening', 'c': 'night', 'd': 'night/dark'}
+MOOD = {'every': 'everyday', 'comical': 'comical', 'fuon': 'ominous', 'kinpaku': 'tense', 'battle': 'battle',
+        'heartwarm': 'heartwarming', 'only': 'emotional theme', 'btl_adv_win': 'victory jingle',
+        'sim_': 'MENU MUSIC (not story music)'}
+OUTFIT_WORDS = {'swimsuit': 'swimsuit', 'mizugi': 'swimsuit', 'bunny': 'bunny girl', 'nemaki': 'nightwear',
+                'xmas': 'Christmas', 'wedding': 'wedding dress', 'spa': 'hot-spring yukata', 'hood': 'hooded',
+                'dress': 'dress', 'queen': 'queen', 'magical': 'magical girl', 'girl_festival': 'festival',
+                'kenkibanka': 'event costume', 'pink': 'pink costume', 'quest': 'adventurer', '2ndidle': 'idol',
+                'beast': 'animal ears', 'butler': 'butler suit', 'formal': 'formal wear', 'tshirt': 't-shirt',
+                'maid': 'maid', 'kimono': 'kimono', 'chocolatier': 'chocolatier', 'yukata': 'yukata'}
+
+
+def bg_words(bg):
+    """adv_bg010a_backstreet -> 'backstreet, day'; event pictures and fades named as such."""
+    m = re.match(r'adv_bg\d+([a-z])\d*_(.+)$', bg or '')
+    if m:
+        return f'{m.group(2)}, {TIME.get(m.group(1), "variant " + m.group(1))}'
+    if (bg or '').startswith('adv_pic_'):
+        return 'event picture: fills the screen, no character card'
+    if (bg or '').startswith('adv_still_'):
+        return 'still illustration'
+    if 'black' in (bg or '') or 'white' in (bg or ''):
+        return 'plain fade'
+    return ''
+
+
+def bgm_words(m):
+    return next((v for k, v in MOOD.items() if k in (m or '')), '')
+
+
+def outfit_words(model):
+    rest = model[len(family(model)):].strip('_')
+    if re.fullmatch(r'\d+', rest):
+        return 'base outfit' if rest == '01' else f'outfit {rest}: see outfits {family(model)}'
+    return next((v for k, v in OUTFIT_WORDS.items() if k in rest), rest)
+
+
+def voice_owner(v):
+    """vo_adv_<bank>,<cue> (a generic cue of that character) or advs_<speaker>_... (a story clip)."""
+    m = re.match(r'vo_adv_([a-z]+)|advs_([a-z]+)_', v or '')
+    return (m.group(1) or m.group(2)) if m else ''
+
+
 def cmd_script(sec):
     name, sid, lines = section(sec)
     by = {x['scenario_id']: x for x in lines}
@@ -165,51 +214,86 @@ def cmd_script(sec):
     for x in lines:
         if x['msg_character']:
             names.setdefault(x['msg_character'], spk.get(x['msg_character']) or '')
+    used = collections.OrderedDict()
+    for x in lines:
+        for c in [c.strip() for c in x['character'].split('\n') if c.strip()]:
+            used.setdefault(c, outfit_words(c))
     out.append(f'# section {sid} ({name}): {len(lines)} lines')
     out.append('# speakers (name -> usual model): ' + ', '.join(f'{k}={v or "?"}' for k, v in names.items()))
-    out.append('# format: #id speaker: text   [cast drawn: model act(expression)]   ／ = line break in the bubble')
-    out.append('# ▶ marks a change: BG (background), OUTFIT (a character\'s model differs from its last appearance), BGM')
+    out.append('# models drawn (outfit): ' + ', '.join(f'{k} ({v})' for k, v in used.items()))
+    out.append('# format: #id speaker: text   [cast drawn, left to right: model act(expression); * = the one whose mouth')
+    out.append('#   moves]  voice=owner: whose voice clip plays   ／ = line break in the bubble')
+    out.append('# > marks a change: BG (background: place, time of day), OUTFIT (a model differs from its last')
+    out.append('#   appearance), BGM (music: its mood), SE (sound effect); {...} = screen effects (quake = the screen')
+    out.append('#   shakes, playfx = an effect or cut-in, wipein/wipeout = a transition, stopbgm = music stops)')
     out.append('# lines run in id order unless "-> #n" says where the next line is; a choice lists its options')
-    out.append('# ⚠PARTIAL COPY: the line looks like a half-typed reading of the next one (a build artefact): flag it')
-    out.append('#   (kind other) and escalate it; its screenshot shows typing in progress, which is not the line\'s text')
+    out.append('# !! marks what the script itself finds odd: check each one')
     out.append('')
+    # the next line in the file (ids have gaps where a line was removed): a jump is shown only when the story goes elsewhere
+    following = {a['scenario_id']: b['scenario_id'] for a, b in zip(lines, lines[1:])}
     bg, scene, outfit, bgm = None, None, {}, None
     for x in lines:
         src = x.get('_src') or {}
-        marks = []
+        marks, warn = [], []
         if src.get('scene') != scene:
             scene = src.get('scene')
             out.append(f'== scene {scene} ==')
         if x.get('bg_picture') and x['bg_picture'] != bg:
-            marks.append(f'▶BG {x["bg_picture"]}' + ('' if bg is None else f' (was {bg})'))
+            marks.append(f'>BG {x["bg_picture"]} ({bg_words(x["bg_picture"])})' + ('' if bg is None else f' was {bg}'))
             bg = x['bg_picture']
         if x.get('bg_music') and x['bg_music'] != bgm:
-            marks.append(f'▶BGM {x["bg_music"]}')
+            marks.append(f'>BGM {x["bg_music"]} ({bgm_words(x["bg_music"])})')
             bgm = x['bg_music']
-        for c in [c.strip() for c in x['character'].split('\n') if c.strip()]:
+            if 'sim_' in x['bg_music']:
+                warn.append('menu music in the story')
+        if x.get('se'):
+            marks.append(f'>SE {x["se"]}')
+        cast = [c.strip() for c in x['character'].split('\n') if c.strip()]
+        for c in cast:
             f = family(c)
             if f in outfit and outfit[f] != c:
-                marks.append(f'▶OUTFIT {f}: {outfit[f]} -> {c}')
+                marks.append(f'>OUTFIT {f}: {outfit[f]} -> {c} ({outfit_words(c)})')
             outfit[f] = c
         if x.get('video'):
             out.append(f'#{x["scenario_id"]} [anime clip {x["video"]}]' + (' ' + ' '.join(marks) if marks else ''))
             continue
-        cmds = [c for c in x.get('command') or [] if c and c not in ('setjunction',)]
+        cmds = [part for c in x.get('command') or [] for part in c.split('<br>')
+                if part and part.split(',')[0] not in ('setjunction', 'wait', 'se', 'stopse')]
         sp = x['msg_character'] or '(narration)'
-        s = f'#{x["scenario_id"]} {sp}: {one_line(x["msg_text"])}   [{cast_text(x)}]'
+        talk = [t.strip() for t in (x.get('talk_chara') or '').split('\n')]
+        ct = cast_text(x).split(' + ')
+        if len(cast) > 1:
+            ct = [c + ('*' if i < len(talk) and talk[i] not in ('', '0') else '') for i, c in enumerate(ct)]
+        s = f'#{x["scenario_id"]} {sp}: {one_line(x["msg_text"])}   [{" + ".join(ct)}]'
+        vo = voice_owner(x.get('voice'))
+        if vo:
+            s += f'  voice={vo}'
+            usual = family(spk.get(x['msg_character']) or '')
+            if usual and vo != usual and x['msg_character']:
+                warn.append(f"the voice is {vo}'s, the speaker is usually {usual}")
+            if not x['msg_character']:
+                warn.append('a voice on narration')
         if marks:
             s += '  ' + ' '.join(marks)
+        if cmds:
+            s += '  {' + '; '.join(cmds) + '}'
         p = partial_copy(x, by)
         if p:
-            s += f'  ⚠PARTIAL COPY of #{p}? (escalate, do not fix the text)'
-        if any('quake' in c or 'playfx' in c for c in cmds):
-            s += '  {' + '; '.join(c.replace('<br>', ' ') for c in cmds if 'quake' in c or 'playfx' in c) + '}'
+            warn.append(f'PARTIAL COPY of #{p}? (a half-typed reading of the next line: escalate, do not fix the text)')
+        prev = next((a for a, b in zip(lines, lines[1:]) if b is x), None)
+        if prev and norm(prev['msg_text']) == norm(x['msg_text']) and prev['msg_character'] == x['msg_character']:
+            warn.append(f'same text as #{prev["scenario_id"]}')
         br = x['branch_list']
         targets = [nxt(b) for b in br]
         if len(br) > 1:
-            s += '\n    choice: ' + ' | '.join(f'「{one_line(b.get("msg_quote_subject") or b.get("msg_quote"))}」-> #{t}' for b, t in zip(br, targets))
-        elif targets and targets[0] != x['scenario_id'] + 1:
+            labels = [one_line(b.get('msg_quote_subject') or b.get('msg_quote')) for b in br]
+            s += '\n    choice: ' + ' | '.join(f'「{l}」-> #{t}' for l, t in zip(labels, targets))
+            if not all(labels):
+                warn.append('a choice option without a label')
+        elif targets and targets[0] != following.get(x['scenario_id']):
             s += f'   -> #{targets[0] or "END"}'
+        if warn:
+            s += '\n    !! ' + '; '.join(warn)
         out.append(s)
     p = os.path.join(workspace(sid), 'script.txt')
     open(p, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
@@ -352,7 +436,8 @@ def grab(video, t, out):
     return r.returncode == 0 and os.path.exists(out)
 
 
-BUBBLE = (0, 76, 814, 330)        # the speech bubble in the panel (x0, y0, x1, y1), shown full size under the grid
+BUBBLE = (0, 76, 814, 330)        # the speech bubble in the panel (x0, y0, x1, y1), shown full size in the details
+FACE = (247, 300, 567, 660)        # head and shoulders of a centred card, full size in the details
 
 
 def sheet(cols, out, title):
@@ -364,9 +449,8 @@ def sheet(cols, out, title):
         font = ImageFont.truetype('meiryo.ttc', 20)
     except OSError:
         font = ImageFont.load_default()
-    bw, bh = BUBBLE[2] - BUBBLE[0], BUBBLE[3] - BUBBLE[1]
     grid_h = HEAD * 2 + H * 2
-    img = Image.new('RGB', (max(W * len(cols), bw), grid_h + len(cols) * (HEAD + bh)), (30, 30, 30))
+    img = Image.new('RGB', (W * len(cols), grid_h), (30, 30, 30))
     d = ImageDraw.Draw(img)
     d.text((8, 6), title, fill=(255, 255, 255), font=font)
     for c, (label, paths) in enumerate(cols):
@@ -378,12 +462,22 @@ def sheet(cols, out, title):
                 d.text((c * W + 8, HEAD * 2 + r * H + 8), 'missing', fill=(255, 80, 80), font=font)
         if c:
             d.line([(c * W, HEAD), (c * W, grid_h)], fill=(200, 200, 200), width=2)
-        y = grid_h + c * (HEAD + bh)
-        d.text((8, y + 6), f'{label}: text bubble at the end of the line', fill=(255, 220, 120), font=font)
-        if paths[-1] and os.path.exists(paths[-1]):
-            img.paste(Image.open(paths[-1]).convert('RGB').crop(BUBBLE), (0, y + HEAD))
     d.line([(0, HEAD * 2 + H), (W * len(cols), HEAD * 2 + H)], fill=(200, 200, 200), width=2)
     img.save(out)
+    # the details, full size: per column its bubble at the line's end, and the face 1 s in and at the end
+    bw, bh = BUBBLE[2] - BUBBLE[0], BUBBLE[3] - BUBBLE[1]
+    fw, fh = FACE[2] - FACE[0], FACE[3] - FACE[1]
+    row_h = HEAD + max(bh, fh)
+    det = Image.new('RGB', (bw + 2 * fw, HEAD + len(cols) * row_h), (30, 30, 30))
+    d = ImageDraw.Draw(det)
+    d.text((8, 6), title + '   details: bubble at the end | face 1 s in | face at the end', fill=(255, 255, 255), font=font)
+    for c, (label, paths) in enumerate(cols):
+        y = HEAD + c * row_h
+        d.text((8, y + 6), label, fill=(255, 220, 120), font=font)
+        for k, (p, box, x) in enumerate(((paths[-1], BUBBLE, 0), (paths[0], FACE, bw), (paths[-1], FACE, bw + fw))):
+            if p and os.path.exists(p):
+                det.paste(Image.open(p).convert('RGB').crop(box), (x, y + HEAD))
+    det.save(out.replace('.png', '_detail.png'))
 
 
 def cmd_shots(sec):
@@ -427,7 +521,7 @@ def cmd_shots(sec):
         sheet([('RECORDING (truth)', rec), ('VIEWER (current data)', [os.path.join(sd, f'orig_{i}_{k}.png') for k in ('early', 'full')])],
               out, f'#{i}  top: 1 s into the line   bottom: end of the line')
         st['lines'][str(i)]['shot'] = out
-        print(f'#{i}: {out}')
+        print(f'#{i}: {out}  details: {out[:-4]}_detail.png')
     for i, f in fixes:
         n = f['n']
         for k in ('early', 'full'):
@@ -441,8 +535,85 @@ def cmd_shots(sec):
                (f'VIEWER with fix {n}', [os.path.join(sd, f'fix{n}_{i}_{k}.png') for k in ('early', 'full')])],
               out, f'#{i} fix {n}: ' + ', '.join(f'{k}={v!r}'[:60] for k, v in f['set'].items()))
         st['lines'][str(i)]['fixes'][n - 1]['shot'] = out
-        print(f'#{i} fix {n}: {out}')
+        print(f'#{i} fix {n}: {out}  details: {out[:-4]}_detail.png')
     save_state(sid, st)
+
+
+# ---- atlases: what a model's expressions and a family's outfits look like ----
+
+ATLAS = os.path.join(REVIEW, 'atlas')
+BOOT = (1019, 'ch001_s1019.json', 11)        # any line: the viewer needs one played before it renders a model alone
+FACE_CROP = (120, 170, 694, 750)             # head and shoulders of a centred card in the 814 x 1080 panel
+BODY_CROP = (60, 120, 754, 1080)
+
+
+def acts(model):
+    p = os.path.join(PUB, 'live2d', model, 'motions')
+    return sorted(n[:-len('.motion3.json')] for n in os.listdir(p) if '_act_' in n and not n.endswith('_w.motion3.json'))
+
+
+def render_atlas(items):
+    """items: [(file name, model, motion or None)]; renders those not cached into archive/review/atlas/."""
+    os.makedirs(ATLAS, exist_ok=True)
+    todo = [{'name': n, 'model': m, **({'motion': mo} if mo else {})} for n, m, mo in items
+            if not os.path.exists(os.path.join(ATLAS, n + '.png'))]
+    if todo:
+        job = os.path.join(ATLAS, 'job.json')
+        json.dump({'sid': BOOT[0], 'file': BOOT[1], 'out': ATLAS, 'pages': [], 'atlas': {'line': BOOT[2], 'items': todo}},
+                  open(job, 'w', encoding='utf-8'))
+        r = subprocess.run(['node', os.path.join(ROOT, 'viewer', 'tools', 'review_shots.mjs'), job], cwd=ROOT,
+                           capture_output=True, text=True, encoding='utf-8', errors='replace')
+        if r.returncode:
+            print('render problems:', (r.stdout + r.stderr).strip()[-800:])
+
+
+def tiles(entries, crop, tile, cols, rows, out_base, title):
+    """entries: [(image path, label)] -> pages of labelled tiles; returns the page paths."""
+    from PIL import Image, ImageDraw, ImageFont
+    font = ImageFont.truetype('meiryo.ttc', 17)
+    big = ImageFont.truetype('meiryo.ttc', 22)
+    tw, th = tile
+    per = cols * rows
+    pages = []
+    for k in range(0, len(entries), per):
+        part = entries[k:k + per]
+        n_rows = (len(part) + cols - 1) // cols
+        img = Image.new('RGB', (cols * tw, 36 + n_rows * (th + 26)), (30, 30, 30))
+        d = ImageDraw.Draw(img)
+        d.text((8, 6), f'{title}  (page {k // per + 1} of {(len(entries) + per - 1) // per})', fill=(255, 255, 255), font=big)
+        for j, (p, label) in enumerate(part):
+            x, y = (j % cols) * tw, 36 + (j // cols) * (th + 26)
+            d.text((x + 4, y + 2), label, fill=(255, 220, 120), font=font)
+            if os.path.exists(p):
+                img.paste(Image.open(p).convert('RGB').crop(crop).resize((tw, th)), (x, y + 26))
+        out = f'{out_base}_{k // per + 1}.png'
+        img.save(out)
+        pages.append(out)
+    return pages
+
+
+def cmd_faces(model):
+    if model not in models():
+        sys.exit(f'no model {model!r}')
+    names = acts(model)
+    render_atlas([(f'{model}__idle', model, None)] + [(n, model, n) for n in names])
+    entries = [(os.path.join(ATLAS, f'{model}__idle.png'), "'' (idle)")] + \
+              [(os.path.join(ATLAS, n + '.png'), f'{act(n)} ({gloss(act(n)) or "?"})') for n in names]
+    for p in tiles(entries, FACE_CROP, (276, 313), 5, 4, os.path.join(ATLAS, f'faces_{model}'),
+                   f'{model}: expressions (motion AC_{model}_act_<name>), each held 1.6 s after it starts'):
+        print(p)
+
+
+def cmd_outfits(fam):
+    ms = [m for m in sorted(models()) if family(m) == fam]
+    if not ms:
+        sys.exit(f'no family {fam!r}')
+    render_atlas([(f'{m}__idle', m, None) for m in ms])
+    for m in ms:
+        print(m)
+    for p in tiles([(os.path.join(ATLAS, f'{m}__idle.png'), m) for m in ms], BODY_CROP, (260, 360), 5, 3,
+                   os.path.join(ATLAS, f'outfits_{fam}'), f'{fam}: outfits (character model ids)'):
+        print(p)
 
 
 # ---- lists ----
@@ -455,12 +626,6 @@ def cmd_motions(model):
     for n in names:
         print(f'{n}  ({gloss(act(n)) or "?"})')
     print(f"(and '' for the idle pose)")
-
-
-def cmd_outfits(fam):
-    for m in sorted(models()):
-        if family(m) == fam:
-            print(m)
 
 
 def cmd_bgs(sec):
@@ -523,6 +688,8 @@ def main():
     elif cmd == 'shots': cmd_shots(a[1])
     elif cmd == 'motions': cmd_motions(a[1])
     elif cmd == 'outfits': cmd_outfits(a[1])
+    elif cmd == 'faces': cmd_faces(a[1])
+    elif cmd == 'brief': print(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'review_brief.md'), encoding='utf-8').read().replace('<SEC>', a[1]))
     elif cmd == 'bgs': cmd_bgs(a[1])
     elif cmd == 'fix' and len(a) >= 4: cmd_fix(a[1], a[2], a[3:])
     elif cmd == 'decide' and len(a) == 5: cmd_decide(a[1], a[2], a[3], a[4])

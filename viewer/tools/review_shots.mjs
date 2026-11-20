@@ -146,7 +146,8 @@ async function atlas(browser, job) {
   for (const it of job.atlas.items) {
     const url = await page.evaluate(async ({ model, motion }) => {
       const st = window.viewer.stage, wait = ms => new Promise(r => setTimeout(r, ms));
-      if (st.castKey !== model) {
+      if (st.castKey !== model || !window.__atlasInit) {
+        window.__atlasInit = true;
         await st.setBackground('adv_bg001_black');
         await st.swapCharacter([model]);
         await wait(600);

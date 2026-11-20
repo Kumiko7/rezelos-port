@@ -1,0 +1,87 @@
+# Reviewing section <SEC>: the brief
+
+You are checking one section of a rebuilt visual-novel script (Re:Zero, Japanese) for data errors. The data was read
+from gameplay recordings by detectors, so it has slips; the recordings are the truth.
+
+**Your only tools:** run `.venv/Scripts/python.exe -I -X utf8 analysis/scripts/review_lines.py <command> ...` from
+`C:/Projects/rezelos` (Bash, e.g. `cd /c/Projects/rezelos && .venv/Scripts/python.exe -I -X utf8
+analysis/scripts/review_lines.py script <SEC>`), and read the files it prints (Read; sheets are PNG images). Do not
+open, search or edit anything else, and do not write files. Below, `R` stands for that command.
+
+## 1. Read the script and flag
+
+`R script <SEC>`, then read the whole script file it prints (its header explains the format). Flag every line where
+something looks wrong: `R flag <SEC> <id> <kind> "<why>"`, kind one of text, speaker, cast, outfit, expression, bg,
+other. Flag what looks wrong, not what is merely unusual. Go through the whole list:
+
+- **text**: OCR slips: a wrong kanji (背 for 貨), a dakuten lost or added (せ/ぜ), stray characters (「..0」 「D。」
+  「4？」, a lone kana at the end), a narration opening with 一 where ―― is meant, broken brackets (」 where ！ is
+  meant), a sentence cut off or repeated.
+- **speaker**: the name does not fit who is talking (Subaru's name on a line only Emilia would say), a garbled name or
+  a fragment of text used as a name, a name that changes for one line, narration given a speaker, dialogue with none.
+- **cast** (the models drawn): someone drawn who is not in the scene, the speaker missing while someone unrelated is
+  drawn, a card over an event picture, the cast changing for one line and back, `nobody` in the middle of a
+  conversation where the speaker should be visible.
+- **outfit**: the header lists every model drawn with its outfit. Flag a costume the story does not explain (bunny,
+  swimsuit, wedding dress, Christmas, nightwear, hot-spring wear in an ordinary scene), for the whole conversation
+  or for one line, and a change of clothes mid-scene (>OUTFIT).
+- **expression** (the act in brackets): a face that contradicts the line (laughing at bad news, angry while
+  thanking). No act (`[subaru01]`) is the idle pose: fine.
+- **cast, mouth**: with two or more cards, `*` marks whose mouth moves; it should be the speaker's card.
+- **bg**: the place or time of day does not fit: the scene's title card (――王都の裏通り・昼 = back street, day) or
+  the dialogue says one thing and the background another (night scene, day background); a background that flips for
+  one line and back. Event pictures, stills and black/white fades are normal.
+- **other**, for what screenshots cannot fix (escalate these with a description, no fix):
+  - music whose mood clearly contradicts the scene (comical music at a death), menu music in the story;
+  - a voice owned by someone other than the speaker;
+  - a screen effect (quake, cut-in) or sound effect where nothing happens;
+  - structure: the same line twice, a choice option without a label, a reply that does not fit its option, the
+    next line answering something never said (a missing line), a jump (`-> #n`) that skips part of the story;
+  - lines marked `!! PARTIAL COPY` (a half-typed reading of the next line): flag and escalate without a fix. If its
+    screenshot shows a finished bubble with the page arrow (◇ at the bubble's right), it is a real line: decide ok.
+- Every `!!` the script prints: check it and flag it if it is wrong.
+
+## 2. Check each flag on screenshots
+
+`R shots <SEC>`. For each line it prints a **sheet** (recording | viewer, 1 s into the line and at its end) and
+**details** (full-size bubble and face). Read both. The RECORDING is the truth: the data is right when the viewer
+matches it, however odd the story. Ignore what is not data: the points bar, the AUTO/SPEED/SKIP buttons, slight zoom
+or brightness, where the text sits in the bubble, blinks, mouths and the moment of a motion.
+
+- Viewer matches the recording: `R decide <SEC> <id> ok "<what you compared>"`.
+- They differ in a field you can fix: propose a fix (below), then `R shots <SEC>` and read the new sheet and details.
+- They differ in something you cannot fix, or you flagged it as other: `R decide <SEC> <id> escalate "<what is wrong>"`.
+
+## 3. Fixes
+
+`R fix <SEC> <id> field=value ... --why "<what the recording shows>"`. Fields:
+
+- `msg_text`: exactly as the recording's bubble, `\n` for each line break.
+- `msg_character`: the name as the recording's bubble shows it.
+- `character`: the model ids drawn, left to right, `\n` between (up to 3); `''` for nobody. `R outfits <family>`
+  shows every outfit of a character (e.g. `R outfits emilia`) as pictures with their ids: pick the one the recording
+  shows.
+- `motion`: one per character entry, `AC_<model>_act_<name>`, `''` for the idle pose. `R faces <model>` shows every
+  expression of that model as pictures with their names: compare the recording's face (eyes, brows, mouth, hands) with
+  them and pick the closest. Look at every picture, the variants and the ones without a description too: the names
+  only hint at the face. The pictures are the held pose; the recording may catch a motion half-way.
+- `talk_chara`: one entry per character, `1` for the one whose mouth moves, `0` for the others.
+- `bg_picture`: `R bgs <SEC>` lists the backgrounds (the letter after the number is the time of day: a day, b evening,
+  c/d night).
+
+Fixes build on each other: a fix after an accepted one keeps the accepted fields.
+
+## 4. Decide each fix
+
+Accept only if the "VIEWER with fix" column matches the recording in **every** field the fix sets:
+`R decide <SEC> <id> accept "<what now matches>"`. A face matches only if it is clearly the same expression, not merely
+closer. If one field matches and another does not, make a fix with only the matching field, accept it after its sheet,
+then try the other field again as a new fix. After 3 tries that do not match, or if unsure, escalate it with what is
+wrong and what you tried (for a face: describe the recording's face and name the expressions you tried). A fix you
+judge wrong: `R decide <SEC> <id> reject "<why>"`.
+
+## 5. Finish
+
+Every flagged line ends with a decision (`R status <SEC>` lists any left). Then `R export <SEC>`. Report: the counts
+(flags, ok, accepted, escalated), one line per accepted or escalated id with what was wrong, and anything the tools
+did not let you do or that was unclear.

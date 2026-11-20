@@ -91,6 +91,38 @@ adv_bg003a for one line inside a 022a scene; the recording shows 022a throughout
 for each: eyes closed and frowning, a worried frown, a hand to the mouth, wide eyes with furrowed brows); #67, where
 the recording shows a choice after the line that the data does not have.
 
+**Run 3** (2026-11-20, after the partial copies were removed; the brief now in `analysis/scripts/review_brief.md`
+covers every field the script carries, with the expression and outfit atlases and the detail sheets): 16 flags,
+4 ok, 6 accepted, 6 escalated, ~6.5 minutes and 170k tokens. The accepted fixes include the first **expression
+fixes**: #119 `bikkuri` (a clear match on the details) and #75 `oioi` (brows and eyes match; the open mouth is the
+viewer mouthing an unvoiced inner-thought line). The other accepted fixes are the text slips of run 2 and #75's
+background. New escalations: #53 (Emilia answers a Subaru line the data lacks: a missing line) and #63 (a face).
+Two were false (#15, #148: the script showed the gaps of removed lines as jumps; fixed). #154's face was left after
+three tries: the matching motion (`normal_hai`, checked by hand on the atlas) was labelled "?", so the reviewer
+skipped it; unknown variants are now glossed by their base ("neutral, a variant: look at it") and the brief says to
+look at every picture.
+
+### What the script shows (and the reviewer checks)
+
+Every published field a line carries, in words:
+
+| Field | In the script | Checked for |
+| --- | --- | --- |
+| `msg_text` | the text, ／ for line breaks | OCR slips, cut-off or repeated text, same text as the line before (!!) |
+| `msg_character` | the speaker | a name that does not fit, a garbled name, narration with a name |
+| `character`, `motion` | `[model act(expression gloss)]`, left to right; the header lists every model with its outfit (bunny, swimsuit, nightwear, ...) | someone absent drawn, the speaker missing, an outfit the story does not explain, a face that contradicts the line |
+| `talk_chara` | `*` on the card whose mouth moves (2+ cards) | the mouth on the wrong card |
+| `bg_picture` | `>BG name (place, time of day)` at each change (a/b/c/d = day/evening/night/dark) | place or time against the title card and dialogue, one-line flips |
+| `bg_music` | `>BGM name (mood)` | the mood against the scene; menu music (!!) |
+| `voice` | `voice=owner` | a clip owned by someone else than the speaker (!!), a voice on narration (!!) |
+| `se`, `command` | `>SE`, `{quake; playfx; wipein; stopbgm ...}` | an effect where nothing happens |
+| `branch_list` | `-> #n` for a real jump; choices with their labels | missing labels (!!), replies that do not fit, a missing line, a missing choice |
+| (derived) | `!! PARTIAL COPY` | a half-typed copy of the next line (now removable: `manual-overrides.md` `remove`) |
+
+Fixable by the reviewer: `msg_text`, `msg_character`, `character`, `motion`, `talk_chara`, `bg_picture` (each checked on
+a re-render). Music, voices, sound effects, commands and structure go to the escalation list: a screenshot cannot check
+them.
+
 ### Verdict
 
 Worth using as a first pass. The text read finds what the detectors leave: OCR slips the text verification left
