@@ -335,7 +335,8 @@ def validate(field, value, x):
         if value.count('\n') > 2:
             return 'at most 3 characters'
     if field == 'motion':
-        for m in [m.strip() for m in value.split('\n') if m.strip()]:
+        # per character (\n): an act and optionally a face_ motion for the face layer, comma-separated
+        for m in [m.strip() for e in value.split('\n') for m in e.split(',') if m.strip()]:
             mm = re.match(r'AC_(.+?)_((?:act|face)_.*)$', m)
             if not mm or not os.path.exists(os.path.join(PUB, 'live2d', mm.group(1), 'motions', m + '.motion3.json')):
                 return f'no motion {m!r} (list them with: motions <model>)'

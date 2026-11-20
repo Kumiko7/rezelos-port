@@ -564,8 +564,18 @@ export class Stage {
     return this.cast.find(c => low.startsWith(`ac_${c.id.toLowerCase()}_`)) || this.current;
   }
 
+  // one character's motion entry: names separated by commas, each to its layer (Motion.PlayMotion; the face layer is
+  // cleared first and set again only by a face_* name in the entry)
   playMotion(name) {
-    if (name) this.cardFor(name)?.model?.animator?.play(name.trim());
+    if (!name) return;
+    const names = name.split(',').map(s => s.trim()).filter(Boolean);
+    const anim = this.cardFor(names[0])?.model?.animator;
+    if (!anim) return;
+    anim.clearFace?.();
+    for (const n of names) {
+      if (/_face_/i.test(n)) anim.playFace(n);
+      else anim.play(n);
+    }
   }
 
   // unvoiced speech: LipMotion.PlayForText talks for CalcTalkTime = max(chars*0.1, 0.5) / ADVPlayer.GetTimeScale seconds

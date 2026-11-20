@@ -4,6 +4,10 @@
 //                 entered from Any State with a 0.25 s fixed crossfade; an act leaves at exit time 0.9 with a 0.1 s blend
 //                 for the state the controller names (usually act_<x>_w; act_unazuku -> act_normal_w: motion_graph.json).
 //                 A model shown again starts over in act_normal_w (Animator: keep state on disable is off).
+//   face layer  - a face_* motion the line names next to its act ("AC_<id>_act_x,AC_<id>_face_y"; Motion.PlayMotion
+//                 sends each comma-separated name to the layer its name contains, at weight 1, and first sets the face
+//                 layer's weight back to 0: docs/findings.md). An override of every parameter the clip animates, faded in
+//                 over 0.25 s, then on to its _w loop as an act is. An act alone leaves the face layer at weight 0.
 //   talk layer  - face_talk_* while the character speaks (LipMotion)
 //   lip sync    - voice RMS, multiplied onto ParamMouthOpenY (CubismMouthController, Multiply)
 //   eye blink   - CubismAutoEyeBlinkInput (mean 2.5s, deviation 2.0s, timescale 10), Multiply
@@ -176,6 +180,7 @@ export class Animator {
     this.act = null; this.actT = 0; this.fade = null; this.seq = 0;
     this.instant = false;            // detection renders: no transitions (the act, then its loop at the act's end)
     this.talk = null; this.talkT = 0; this.talkUntil = 0;
+    this.face = null; this.faceSeq = 0;
     this.lip = new LipSync();
     this.blink = new EyeBlink();
     this.voiceLevel = null;          // () => rms, while a voice plays
@@ -226,6 +231,18 @@ export class Animator {
     if (m && seq === this.seq) { this.act = m; this.actNext = null; this.actT = 0; this.fade = null; }
     return !!m;
   }
+
+  // the face layer (see the header): a face_* clip at weight 1 over the act, then its _w loop
+  async playFace(name, fade = ACT_FADE) {
+    if (this.ownPrefix && name.startsWith(this.ownPrefix)) name = `AC_${this.id}_` + name.slice(this.ownPrefix.length);
+    const seq = ++this.faceSeq;
+    const [m, w] = await Promise.all([this.motion(name), name.endsWith('_w') ? null : this.motion(`${name}_w`)]);
+    if (seq !== this.faceSeq || !m) return;
+    this.face = { m, next: w, t: 0, el: this.instant ? fade : 0, fade };
+  }
+
+  // Motion.PlayMotion's ClearLayerWeight: the face layer back to weight 0
+  clearFace() { this.faceSeq++; this.face = null; }
 
   motion(name) { return loadMotion(`/live2d/${this.id}/motions/${name}.motion3.json`); }
 
@@ -287,6 +304,21 @@ export class Animator {
         for (let i = 0; i < po.length; i++) this.parts.opacities[i] = po[i] + (this.parts.opacities[i] - po[i]) * w;
         if (w >= 1) this.fade = null;
       } else apply(this.act.sample(this.actT));
+    }
+    if (this.face) {
+      const f = this.face;
+      f.t += dt; f.el += dt;
+      if (f.next && f.t >= f.m.duration * ACT_EXIT) { f.t -= f.m.duration * ACT_EXIT; f.m = f.next; f.next = null; }
+      const w = Math.min(1, f.el / f.fade);
+      for (const c of f.m.sample(f.t)) {
+        if (c.target === 'Parameter') {
+          const i = this.pIndex.get(c.id);
+          if (i != null) this.P.values[i] += (c.value - this.P.values[i]) * w;
+        } else if (c.target === 'PartOpacity') {
+          const i = this.partIndex.get(c.id);
+          if (i != null) this.parts.opacities[i] += (c.value - this.parts.opacities[i]) * w;
+        }
+      }
     }
     if (this.talk) {
       this.talkT += dt;

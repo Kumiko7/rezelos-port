@@ -362,6 +362,13 @@ music and with every track at every position:
 - **Partly typed copies.** The build keeps some mid-typing readings as lines of their own: the same speaker, a text the next line starts with, less than 3 s before it (1019 #61 「いやぁ、心当た」 before 「いやぁ、心当たりはねぇな…」). About a dozen in chapters 0-1 (1001:47, 1002:287, 1010:78, 1014:15, 1019:16/61/149, 1025:123, 1028:24, ...). Their frames show typing in progress, so "match the recording" trims the text. They need a build-rule fix, not overrides; `review_lines.py` marks them and refuses text fixes on them.
 - Haiku can tell that a face differs from the recording and describe it, but does not find the matching motion. Expressions and structural problems go to the escalation list.
 
+### Missing expressions: are they in the game files? (2026-11-20, `docs/notes/override-review.md`)
+
+- **Nothing is missing from extraction.** subaru01's 155 animation clips in the asset bundle are all in `viewer/public/live2d`, and its controller (`AC_subaru01_ver2`, `motion_graph.json`) defines exactly the 29 acts the viewer lists.
+- **Story data names only acts.** Every motion value in every scenario file held (38,453, server data included) is an `act_` motion; none names a `face_`, `cheek` or comma list. The ~90 `face_*` motions per model are reached only through the face layer, which an act alone leaves at weight 0.
+- **The only wink in subaru01 is `face_doya`** (left eye closed; read from the motion curves: no act closes one eye while the other is open). The viewer now has the face layer (`live2d_motion.js` `playFace`, `stage.playMotion` comma lists, cleared on every motion call as `Motion.PlayMotion`'s `ClearLayerWeight`): with `face_doya` the eyes read L 1.1 / R 0, and the next line's act clears it. On the three wink lines (1005:4, 1005:99, 1012:114) `face_doya` and `face_doya02` score no better against the recordings than the data (face correlation 0.86 vs 0.82/0.81, 0.77 vs 0.76, 0.77 vs 0.75/0.77). No evidence the game uses the face layer there; the recordings' wink comes late in the line (calm at 1 s), so it may be a moment of an act the comparison's 0.5-2 s moments miss. Nothing applied.
+- The card detector read `subaru_petelgeuse01` (another Subaru model with its own faces) on 1005:56 and 1019:154, two of the lines whose face no subaru01 act matched: a lead, not checked.
+
 ## Video sources
 
 | Source | What it covers | Notes |

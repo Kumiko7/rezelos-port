@@ -105,7 +105,14 @@ async function main() {
       await page.addInitScript(CAPTURE);
       await page.route(`**/data/scenario/${job.file}`, r => r.fulfill({ contentType: 'application/json',
         body: JSON.stringify(patched(JSON.parse(original), pg.patch || {})) }));
-      await page.route('**/__save**', r => r.fulfill({ body: 'ok' }));
+      // the compare report: kept per line (its rows' correlations with the recording: scene, card, face, bubble)
+      await page.route('**/__save**', r => {
+        try {
+          const rep = JSON.parse(r.request().postData() || '{}');
+          for (const row of rep.rows || []) fs.writeFileSync(path.join(job.out, `${pg.name}_${row.id}_report.json`), JSON.stringify(row.checks));
+        } catch {}
+        return r.fulfill({ body: 'ok' });
+      });
       const items = pg.ids.map(id => `${job.sid}:${id}-${id}`).join(',');
       await page.goto(`http://localhost:${PORT}/?compare=${items}`);
       const t0 = Date.now();

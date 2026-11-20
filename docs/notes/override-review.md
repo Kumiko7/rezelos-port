@@ -181,6 +181,14 @@ asks for a 10-minute foreground call.
 Applied: 7 line fixes. Over the last two sections Haiku's accepted fixes were 10 of 10 right; faces it cannot match
 still need the stronger model, and the wink grin (1005:4, 1005:99, 1012:114) matches no subaru01 act.
 
+### Faces no act matches (2026-11-20)
+
+The models are complete (`findings.md`, "Missing expressions"). The viewer now plays the client's face layer, so a
+`motion` entry may be `AC_<id>_act_x,AC_<id>_face_y` (`review_lines.py fix` accepts it), but no story data names one,
+and `face_doya` did not improve the three wink lines on the compare scores. The reviewer's atlas therefore still offers
+acts only; `face_` motions are for the stronger model, with evidence. `review_shots.mjs` keeps each line's compare
+correlations (`<page>_<id>_report.json`: scene, card, face, bubble), so candidates can be ranked by numbers.
+
 ### What the script shows (and the reviewer checks)
 
 Every published field a line carries, in words:
