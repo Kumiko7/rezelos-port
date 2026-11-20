@@ -30,6 +30,10 @@ Read before working:
 
 Game files, recordings, caches and generated viewer data are git-ignored.
 
+Disk (2026-11-20, C: was full): `archive/recordings` and `archive/proxy` are junctions to `E:\Projects\rezelos\c_moved\` (NVMe);
+`tools`, `archive/recordings_sb` and `archive/client_caps` are junctions to `F:\Projects\rezelos\c_moved\` (HDD). Paths are
+unchanged. Later chapters' originals are on `E:\Projects\rezelos\recordings_sb`, `recordings_st`.
+
 ## Commands
 
 ```bash
