@@ -5232,13 +5232,37 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
+        "msg_quote": "人通りの多い道で\nなるべくたくさんの人に話を聞こう",
+        "msg_quote_subject": "路上へ",
         "transition_list": [
           {
             "uniq_id": 52,
             "transition_id": 1,
             "next_scenario_id": 53,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      },
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "酒場とかさ、\n情報が集まってるところにいこうぜ",
+        "msg_quote_subject": "酒場へ",
+        "transition_list": [
+          {
+            "uniq_id": 52,
+            "transition_id": 1,
+            "next_scenario_id": 68,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5336,7 +5360,59 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "choice": {
+        "labels": [
+          "路上へ",
+          "酒場へ"
+        ],
+        "taken": 0,
+        "replies": [
+          "人通りの多い道で\nなるべくたくさんの人に話を聞こう",
+          "酒場とかさ、\n情報が集まってるところにいこうぜ"
+        ],
+        "shown": null,
+        "route": true,
+        "next": [
+          53,
+          68
+        ],
+        "faces": [
+          "int_down",
+          "int_down"
+        ]
+      },
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 52,
+                  "transition_id": 1,
+                  "next_scenario_id": 53,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "a route choice (分岐発生) the build missed: 03_ec0zpaCmzBI 305-311 s shows the banner, the options 路上へ (left) and 酒場へ (right) and both replies; the recording takes 路上へ (#53 answers it, scene 7) and reloads the choice at 401 s for 酒場へ (#68, scene 8). The points bar does not move (archive/review/frames/strip_03_ec0zpaCmzBI_303.5-312.5.png)"
+      }
     }
   },
   {
@@ -6269,7 +6345,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru_petelgeuse01_act_kangaeru_sanity",
+    "motion": "AC_subaru01_act_kangaeru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -6355,7 +6431,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "motion": "AC_subaru_petelgeuse01_act_kangaeru_sanity"
+        },
+        "reason": "review (recording: eyes closed, frowning); checked on archive\\review\\1019\\shots\\line_63_fix1.png"
+      }
     }
   },
   {
@@ -6591,7 +6673,7 @@
           {
             "uniq_id": 66,
             "transition_id": 1,
-            "next_scenario_id": 67,
+            "next_scenario_id": 115,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -6652,124 +6734,38 @@
       },
       "data_bg_music": "",
       "music": "bgm_adv_comical01_cd2_06",
-      "data_se": ""
-    }
-  },
-  {
-    "uniq_id": 101900010067,
-    "scenario_id": 67,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg013a_street",
-    "bg_music": "",
-    "se": "",
-    "character": "emilia01",
-    "character_image": "",
-    "motion": "",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "もう……。\nじゃあ、まずはどうするつもりなの？",
-    "msg_character": "銀髪の少女",
-    "command": [
-      "",
-      "",
-      "setjunction"
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 67,
-            "transition_id": 1,
-            "next_scenario_id": 68,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ],
-    "_src": {
-      "video": "03_ec0zpaCmzBI",
-      "t": 401.167,
-      "ocr": "もう……。\nじゃあ、まずはどうするつもりなの？",
-      "scene": 7,
-      "server_match": null,
-      "server_text": null,
-      "choices": [
-        "酒場とかさ。",
-        "路上へ酒場へ"
-      ],
-      "points": [
-        10,
-        5,
-        25,
-        10
-      ],
-      "data_bg": "adv_bg003a_castletown",
-      "bg_score": 0.966,
-      "card": "emilia_pink01",
-      "card_score": 0.843,
-      "motion_d6": [
-        "none",
-        "confident",
-        1
-      ],
-      "shown": "card",
-      "data_character": "subaru01\nemilia01",
-      "outfit_vote": {
-        "emilia": {
-          "outfit": "emilia01"
-        }
-      },
-      "data_bg_music": "",
       "data_se": "",
-      "data_command": [
-        "",
-        "",
-        ""
-      ],
-      "commands": [
-        {
-          "slot": 2,
-          "command": "setjunction",
-          "class": "setjunction",
-          "confidence": "medium",
-          "evidence": {
-            "note": "1 of 1 sightings show the banner, 1 at x1",
-            "sightings": [
-              {
-                "video": "03_ec0zpaCmzBI",
-                "t": 401.167,
-                "frames": 114,
-                "run_start": 2.33,
-                "run_len": 4.57
-              }
-            ],
-            "has_choice_record": false,
-            "route": false,
-            "branches": 1,
-            "next_ids": 1,
-            "prefab": "adv_appearance_branch (BranchTelop)"
-          },
-          "source": "archive/detect/commands.json"
-        }
-      ]
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 66,
+                  "transition_id": 1,
+                  "next_scenario_id": 67,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "the 路上へ route (scene 7) rejoins the story at scene 9, whose opening narration (#115) fits either route; scenes 8 and 17 (the tavern, the canal, Ferris) belong to 酒場へ. Inferred, not seen: both recordings reload the choice after this line, and the server data has only the 酒場へ path (its FINISH on ええ、そうしましょう is #151)"
+      }
     }
   },
   {
@@ -6793,7 +6789,7 @@
     "command": [
       "",
       "",
-      ""
+      "setjunction"
     ],
     "branch_list": [
       {
@@ -6871,7 +6867,21 @@
         "agree": 1
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "removed": [
+          {
+            "scenario_id": 67,
+            "msg_text": "もう……。\nじゃあ、まずはどうするつもりなの？",
+            "video": "03_ec0zpaCmzBI",
+            "t": 401.167,
+            "moved": {
+              "command[2]": "setjunction"
+            },
+            "reason": "the replay of #52 (same text): the recording reloads the route choice to take 酒場へ (03_ec0zpaCmzBI 401 s); #52 now carries both options"
+          }
+        ]
+      }
     }
   },
   {
@@ -7018,7 +7028,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "一盗まれた徽章を探す手掛かりはスバルの\n記憶のみ。ふたりは探索を始めるが、スバル\nが言葉はわかるのに文字が読めないため……",
+    "msg_text": "――盗まれた徽章を探す手掛かりはスバルの\n記憶のみ。ふたりは探索を始めるが、スバル\nが言葉はわかるのに文字が読めないため……",
     "msg_character": "",
     "command": [
       "",
@@ -7083,7 +7093,13 @@
       "empty_settled": true,
       "data_bg_music": "",
       "music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_text": "一盗まれた徽章を探す手掛かりはスバルの\n記憶のみ。ふたりは探索を始めるが、スバル\nが言葉はわかるのに文字が読めないため……"
+        },
+        "reason": "review (Recording bubble starts with two dashes (――), the data has a single 一); checked on archive\\review\\1019\\shots\\line_70_fix1.png"
+      }
     }
   },
   {
@@ -7175,12 +7191,12 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg003a_castletown",
+    "bg_picture": "adv_bg022a_castletown",
     "bg_music": "",
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_kangaeru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -7244,7 +7260,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg003a_castletown",
+          "motion": ""
+        },
+        "reason": "review (recording: the castletown bridge (022a) as the lines around it; eyes closed, frowning); checked on archive\\review\\1019\\shots\\line_72_fix1.png"
+      }
     }
   },
   {
@@ -7451,12 +7474,12 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg003a_castletown",
+    "bg_picture": "adv_bg022a_castletown",
     "bg_music": "",
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru01_act_oioi",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -7519,7 +7542,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "motion": "AC_subaru01_act_hohoemu",
+          "bg_picture": "adv_bg003a_castletown"
+        },
+        "reason": "review (Recording face at 1 s: sloped brows, flat mouth, exasperated (not smiling); recording background is the castletown bridge (022a), the viewer shows 003a); checked on archive\\review\\1019\\shots\\line_75_fix1.png"
+      }
     }
   },
   {
@@ -8341,11 +8371,11 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_act_bikkuri02",
     "voice": "vo_adv_emilia,advg_emilia_odoroki",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "あっ、危ない！　そっちは水路一",
+    "msg_text": "あっ、危ない！　そっちは水路――",
     "msg_character": "銀髪の少女",
     "command": [
       "",
@@ -8428,7 +8458,14 @@
         "agree": 1
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_text": "あっ、危ない！　そっちは水路一",
+          "motion": ""
+        },
+        "reason": "review (recording: ―― at the end; hand to the mouth, wide eyes, mouth opening (bikkuri02 on the atlas)); checked on archive\\review\\1019\\shots\\line_83_fix1.png"
+      }
     }
   },
   {
@@ -9475,7 +9512,7 @@
     "voice": "advs_subaru_001wil_010103",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "おお！　そのふわっとした耳！\n程よい長さの尻尾」\n猫耳の獣っ子が現れた！",
+    "msg_text": "おお！　そのふわっとした耳！\n程よい長さの尻尾！\n猫耳の獣っ子が現れた！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -9555,7 +9592,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_text": "おお！　そのふわっとした耳！\n程よい長さの尻尾」\n猫耳の獣っ子が現れた！"
+        },
+        "reason": "review (Recording bubble ends 尻尾！ not 尻尾」); checked on archive\\review\\1019\\shots\\line_93_fix1.png"
+      }
     }
   },
   {
@@ -9764,7 +9807,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg003a_castletown",
+    "bg_picture": "adv_bg022a_castletown",
     "bg_music": "",
     "se": "",
     "character": "ferris_dress01",
@@ -9834,7 +9877,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg003a_castletown"
+        },
+        "reason": "review (the recording shows the castletown bridge (022a) as the lines around it); checked on archive\\review\\1019\\shots\\line_96_fix1.png"
+      }
     }
   },
   {
@@ -10281,7 +10330,7 @@
     "voice": "advs_subaru_001wil_010111",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "まあな。これは俺の地元から持ってきた\n……なんというか、特別なもんなんだ。\nここいらじゃ見かけないと思うせ",
+    "msg_text": "まぁな。これは俺の地元から持ってきた\n……なんというか、特別なもんなんだ。\nここいらじゃ見かけないと思うぜ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -10365,7 +10414,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_text": "まあな。これは俺の地元から持ってきた\n……なんというか、特別なもんなんだ。\nここいらじゃ見かけないと思うせ"
+        },
+        "reason": "review (Recording bubble ends 思うぜ (dakuten), data has せ); checked on archive\\review\\1019\\shots\\line_100_fix1.png"
+      }
     }
   },
   {
@@ -11401,7 +11456,7 @@
     "voice": "advs_ferris_001wil_010122",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ま、それなら別にいっか。\nあんまり怪しいことしちゃダメだよ。\nじゃてね~",
+    "msg_text": "ま、それなら別にいっか。\nあんまり怪しいことしちゃダメだよ。\nじゃね~",
     "msg_character": "フェリちゃん",
     "command": [
       "",
@@ -11481,7 +11536,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_text": "ま、それなら別にいっか。\nあんまり怪しいことしちゃダメだよ。\nじゃてね~"
+        },
+        "reason": "review (Recording bubble ends じゃね~, data has じゃてね~); checked on archive\\review\\1019\\shots\\line_110_fix1.png"
+      }
     }
   },
   {
@@ -12273,7 +12334,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "AC_emilia01_act_hohoemu04",
+    "motion": "AC_emilia01_act_bikkuri",
     "voice": "vo_adv_emilia,advg_emilia_kiduki",
     "video": "",
     "talk_chara": "0\n0",
@@ -12388,7 +12449,13 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "override": {
+        "was": {
+          "motion": "AC_emilia01_act_hohoemu04"
+        },
+        "reason": "review (Recording: eyes open wide, mouth open in surprise at 1 s and at the end); checked on archive\\review\\1019\\shots\\line_119_fix1.png"
+      }
     }
   },
   {
@@ -15742,7 +15809,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "嘘、マジで！？\nじゃあ、ここが東の果て！？　ジパング！？　ぐ",
+    "msg_text": "嘘、マジで！？\nじゃあ、ここが東の果て！？　ジパング！？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -15825,7 +15892,13 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "override": {
+        "was": {
+          "msg_text": "嘘、マジで！？\nじゃあ、ここが東の果て！？　ジパング！？　ぐ"
+        },
+        "reason": "review (Text only: recording bubble has no trailing ぐ (the face is not part of this fix)); checked on archive\\review\\1019\\shots\\line_154_fix3.png"
+      }
     }
   },
   {

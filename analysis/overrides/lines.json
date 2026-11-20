@@ -1,5 +1,5 @@
 {
-  "_doc": "Hand corrections to published chapter-1 data (2026-11-18, docs/notes/ch1-lock.md), applied by apply_detections.py after every detection overlay. 'scenes': a family's outfit for a whole scene (section, _src.scene). 'lines': published fields of one line, keyed by its first sighting (_src video, t) with scenario_id as a check; 'set' holds the fields, and a character set without a motion takes the line's motion over to the new model. Every entry says what the frames show. 'links': scene links, where a path ends in FINISH that the story carries on ('to': the line it continues with) or a false branch to remove ('drop': its target); lines are named as in 'lines'. Guide: docs/notes/manual-overrides.md. 'remove': lines to take out (a partly typed copy of the next line kept as a line by the build); transitions to it continue at its one successor, which takes its voice, music, sound effect and command slots where it has none.",
+  "_doc": "Hand corrections to published chapter-1 data (2026-11-18, docs/notes/ch1-lock.md), applied by apply_detections.py after every detection overlay. 'scenes': a family's outfit for a whole scene (section, _src.scene). 'lines': published fields of one line, keyed by its first sighting (_src video, t) with scenario_id as a check; 'set' holds the fields, and a character set without a motion takes the line's motion over to the new model. Every entry says what the frames show. 'links': scene links, where a path ends in FINISH that the story carries on ('to': the line it continues with) or a false branch to remove ('drop': its target); lines are named as in 'lines'. Guide: docs/notes/manual-overrides.md. 'remove': lines to take out (a partly typed copy of the next line kept as a line by the build); transitions to it continue at its one successor, which takes its voice, music, sound effect and command slots where it has none. 'choices': a line the build did not read as a choice gets the options the recording shows (label, reply, target; 'route' for a 分岐発生 choice). A 'links' entry with 'finish' ends a path (the section's end, or a route continued in another section).",
   "scenes": [
     {
       "section": "ch001_s1006.json",
@@ -393,6 +393,130 @@
         "msg_text": "――？\n手を触っただけで、変な子"
       },
       "reason": "The OCR read 「――」 as 「4」 (frame sb_W-_pxAGGUfw 838 s)."
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 63,
+      "video": "03_ec0zpaCmzBI",
+      "t": 379.83,
+      "set": {
+        "motion": "AC_subaru01_act_kangaeru"
+      },
+      "tag": "review",
+      "reason": "review (recording: eyes closed, frowning); checked on archive\\review\\1019\\shots\\line_63_fix1.png"
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 70,
+      "video": "03_ec0zpaCmzBI",
+      "t": 427.17,
+      "set": {
+        "msg_text": "――盗まれた徽章を探す手掛かりはスバルの\n記憶のみ。ふたりは探索を始めるが、スバル\nが言葉はわかるのに文字が読めないため……"
+      },
+      "tag": "review",
+      "reason": "review (Recording bubble starts with two dashes (――), the data has a single 一); checked on archive\\review\\1019\\shots\\line_70_fix1.png"
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 72,
+      "video": "03_ec0zpaCmzBI",
+      "t": 437.5,
+      "set": {
+        "bg_picture": "adv_bg022a_castletown",
+        "motion": "AC_subaru01_act_kangaeru"
+      },
+      "tag": "review",
+      "reason": "review (recording: the castletown bridge (022a) as the lines around it; eyes closed, frowning); checked on archive\\review\\1019\\shots\\line_72_fix1.png"
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 75,
+      "video": "03_ec0zpaCmzBI",
+      "t": 448.67,
+      "set": {
+        "motion": "AC_subaru01_act_oioi",
+        "bg_picture": "adv_bg022a_castletown"
+      },
+      "tag": "review",
+      "reason": "review (Recording face at 1 s: sloped brows, flat mouth, exasperated (not smiling); recording background is the castletown bridge (022a), the viewer shows 003a); checked on archive\\review\\1019\\shots\\line_75_fix1.png"
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 83,
+      "video": "03_ec0zpaCmzBI",
+      "t": 493.67,
+      "set": {
+        "msg_text": "あっ、危ない！　そっちは水路――",
+        "motion": "AC_emilia01_act_bikkuri02"
+      },
+      "tag": "review",
+      "reason": "review (recording: ―― at the end; hand to the mouth, wide eyes, mouth opening (bikkuri02 on the atlas)); checked on archive\\review\\1019\\shots\\line_83_fix1.png"
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 93,
+      "video": "03_ec0zpaCmzBI",
+      "t": 556.83,
+      "set": {
+        "msg_text": "おお！　そのふわっとした耳！\n程よい長さの尻尾！\n猫耳の獣っ子が現れた！"
+      },
+      "tag": "review",
+      "reason": "review (Recording bubble ends 尻尾！ not 尻尾」); checked on archive\\review\\1019\\shots\\line_93_fix1.png"
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 100,
+      "video": "03_ec0zpaCmzBI",
+      "t": 602.17,
+      "set": {
+        "msg_text": "まぁな。これは俺の地元から持ってきた\n……なんというか、特別なもんなんだ。\nここいらじゃ見かけないと思うぜ"
+      },
+      "tag": "review",
+      "reason": "review (Recording bubble ends 思うぜ (dakuten), data has せ); checked on archive\\review\\1019\\shots\\line_100_fix1.png"
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 110,
+      "video": "03_ec0zpaCmzBI",
+      "t": 665.67,
+      "set": {
+        "msg_text": "ま、それなら別にいっか。\nあんまり怪しいことしちゃダメだよ。\nじゃね~"
+      },
+      "tag": "review",
+      "reason": "review (Recording bubble ends じゃね~, data has じゃてね~); checked on archive\\review\\1019\\shots\\line_110_fix1.png"
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 119,
+      "video": "03_ec0zpaCmzBI",
+      "t": 716.0,
+      "set": {
+        "motion": "AC_emilia01_act_bikkuri"
+      },
+      "tag": "review",
+      "reason": "review (Recording: eyes open wide, mouth open in surprise at 1 s and at the end); checked on archive\\review\\1019\\shots\\line_119_fix1.png"
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 154,
+      "video": "sb_W-_pxAGGUfw",
+      "t": 798.17,
+      "set": {
+        "msg_text": "嘘、マジで！？\nじゃあ、ここが東の果て！？　ジパング！？"
+      },
+      "tag": "review",
+      "reason": "review (Text only: recording bubble has no trailing ぐ (the face is not part of this fix)); checked on archive\\review\\1019\\shots\\line_154_fix3.png"
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 96,
+      "video": "03_ec0zpaCmzBI",
+      "t": 575.17,
+      "set": {
+        "bg_picture": "adv_bg022a_castletown"
+      },
+      "tag": "review",
+      "reason": "review (the recording shows the castletown bridge (022a) as the lines around it); checked on archive\\review\\1019\\shots\\line_96_fix1.png"
     }
   ],
   "links": [
@@ -851,6 +975,19 @@
         "t": 2368.33
       },
       "reason": "The build hung this stretch off the first line (no line led to it); the replies it follows now link to it."
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 66,
+      "video": "03_ec0zpaCmzBI",
+      "t": 397.67,
+      "reason": "the 路上へ route (scene 7) rejoins the story at scene 9, whose opening narration (#115) fits either route; scenes 8 and 17 (the tavern, the canal, Ferris) belong to 酒場へ. Inferred, not seen: both recordings reload the choice after this line, and the server data has only the 酒場へ path (its FINISH on ええ、そうしましょう is #151)",
+      "branch": 0,
+      "to": {
+        "scenario_id": 115,
+        "video": "03_ec0zpaCmzBI",
+        "t": 694.17
+      }
     }
   ],
   "remove": [
@@ -958,6 +1095,44 @@
       "video": "07_E4zK5O4jaoc",
       "t": 1017.33,
       "reason": "a partly typed copy of #25: the recording (07_E4zK5O4jaoc 1017.333) shows 「――？　なんだよ。／ア」 still typing (no page arrow), and #25 completes it 1.17 s later (archive/review/partials, 2026-11-20)"
+    },
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 67,
+      "video": "03_ec0zpaCmzBI",
+      "t": 401.17,
+      "reason": "the replay of #52 (same text): the recording reloads the route choice to take 酒場へ (03_ec0zpaCmzBI 401 s); #52 now carries both options"
+    }
+  ],
+  "choices": [
+    {
+      "section": "ch001_s1019.json",
+      "scenario_id": 52,
+      "video": "03_ec0zpaCmzBI",
+      "t": 302.83,
+      "route": true,
+      "taken": 0,
+      "options": [
+        {
+          "label": "路上へ",
+          "reply": "人通りの多い道で\nなるべくたくさんの人に話を聞こう",
+          "to": {
+            "scenario_id": 53,
+            "video": "03_ec0zpaCmzBI",
+            "t": 312.33
+          }
+        },
+        {
+          "label": "酒場へ",
+          "reply": "酒場とかさ、\n情報が集まってるところにいこうぜ",
+          "to": {
+            "scenario_id": 68,
+            "video": "03_ec0zpaCmzBI",
+            "t": 410.17
+          }
+        }
+      ],
+      "reason": "a route choice (分岐発生) the build missed: 03_ec0zpaCmzBI 305-311 s shows the banner, the options 路上へ (left) and 酒場へ (right) and both replies; the recording takes 路上へ (#53 answers it, scene 7) and reloads the choice at 401 s for 酒場へ (#68, scene 8). The points bar does not move (archive/review/frames/strip_03_ec0zpaCmzBI_303.5-312.5.png)"
     }
   ]
 }

@@ -51,6 +51,10 @@ or brightness, where the text sits in the bubble, blinks, mouths and the moment 
 - Viewer matches the recording: `R decide <SEC> <id> ok "<what you compared>"`.
 - They differ in a field you can fix: propose a fix (below), then `R shots <SEC>` and read the new sheet and details.
 - They differ in something you cannot fix, or you flagged it as other: `R decide <SEC> <id> escalate "<what is wrong>"`.
+- Something happens between two lines that neither sheet shows (a choice, a missing line): `R frames <video> <t0> <t1>`
+  shows the recording between two times (the video and times are in the sheet's file names and in `R status`; use the
+  end of one line and the start of the next). Describe what you see in the escalation: the options and replies of a
+  choice, the text of a missing line, and the times.
 
 ## 3. Fixes
 

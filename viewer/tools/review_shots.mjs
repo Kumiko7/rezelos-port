@@ -134,8 +134,8 @@ async function main() {
 }
 
 // job.atlas: { line: <id to start the viewer on>, items: [{ name, model, motion? }] } -> <out>/<name>.png, the panel with
-// that model alone on a black background, 1.6 s after the motion starts (an act has crossfaded into its held loop by
-// then: exit at 0.9 of the act, AnimatorController); no motion: the model's idle pose
+// that model alone on a black background, 1 s after the motion starts, and <name>__held.png 4 s after (the act has
+// crossfaded into the pose it holds by then: exit at 0.9 of the act, AnimatorController); no motion: the idle pose
 async function atlas(browser, job) {
   const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
   page.on('pageerror', e => console.log(`[page error] ${e.message}`));
@@ -152,15 +152,22 @@ async function atlas(browser, job) {
         await st.swapCharacter([model]);
         await wait(600);
       }
+      const shot = () => {
+        const c = document.createElement('canvas');
+        c.width = 814; c.height = 1080;
+        c.getContext('2d').drawImage(window.viewer.app.view, 0, 0, 814, 1080);
+        return c.toDataURL('image/png');
+      };
       if (motion) st.playMotion(motion);
-      await wait(1600);
-      const c = document.createElement('canvas');
-      c.width = 814; c.height = 1080;
-      c.getContext('2d').drawImage(window.viewer.app.view, 0, 0, 814, 1080);
-      return c.toDataURL('image/png');
+      await wait(1000);
+      const early = shot();
+      await wait(3000);
+      return [early, shot()];
     }, it).catch(e => { console.log(`[atlas] ${it.name}: ${e.message}`); return null; });
     if (!url) { failed++; continue; }
-    fs.writeFileSync(path.join(job.out, `${it.name}.png`), Buffer.from(url.split(',')[1], 'base64'));
+    // the act 1 s in, and 4 s in: by then it has settled into the pose it holds (what a line's end shows)
+    fs.writeFileSync(path.join(job.out, `${it.name}.png`), Buffer.from(url[0].split(',')[1], 'base64'));
+    fs.writeFileSync(path.join(job.out, `${it.name}__held.png`), Buffer.from(url[1].split(',')[1], 'base64'));
   }
   await page.close();
   return failed;

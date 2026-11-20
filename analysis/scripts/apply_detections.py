@@ -1069,7 +1069,16 @@ def apply_links(lines, entries, stats):
         if not x:
             continue
         was = json.loads(json.dumps(x['branch_list']))
-        if e.get('drop'):
+        if e.get('finish'):
+            # the path ends here (the section's end, or a route that continues in another section): its one branch
+            if len(x['branch_list']) != 1:
+                stats['finish: not one branch'] += 1
+                print('override: finish needs one branch', e['section'], x['scenario_id'])
+                continue
+            t = x['branch_list'][0]['transition_list'][0]
+            t['next_scenario_id'], t['next_scenario_label'] = x['scenario_id'], 'FINISH'
+            stats['finished'] += 1
+        elif e.get('drop'):
             y = find_line(by_key, e['drop'], stats, 'dropped target')
             keep = [b for b in x['branch_list'] if (b.get('transition_list') or [{}])[0].get('next_scenario_id') != (y or {}).get('scenario_id')]
             if not y or len(keep) != len(x['branch_list']) - 1:
@@ -1096,6 +1105,41 @@ def apply_links(lines, entries, stats):
         src = x.setdefault('_src', {})
         src.setdefault('override', {}).setdefault('was', {})['branch_list'] = was
         src['override']['reason'] = '; '.join(r for r in (src['override'].get('reason'), e['reason']) if r)
+
+
+def apply_choices(lines, entries, stats):
+    """Choices the build missed (analysis/overrides/lines.json 'choices', 2026-11-20): the line becomes a choice with the
+    options the recording shows. Each option: 'label' (msg_quote_subject), 'reply' (Subaru's line, msg_quote), 'to'
+    (its first line, named like the line itself), 'gain' (gain_points, default none). 'route': a route choice (分岐発生:
+    setjunction in command slot 2). 'taken': the option the first recording took. The old branches go to
+    _src.override.was, and the line gets a choice record as minor_choices.py writes one."""
+    by_key = line_keys(lines)
+    for e in entries:
+        x = find_line(by_key, e, stats, 'choice line')
+        if not x:
+            continue
+        targets = [find_line(by_key, o['to'], stats, 'choice target') for o in e['options']]
+        if not all(targets):
+            continue
+        was = json.loads(json.dumps(x['branch_list']))
+        x['branch_list'] = [{'uniq_id': 0, 'branch_id': 0, 'gain_points': list(o.get('gain') or [0, 0, 0, 0]),
+                             'quote_voice': '', 'type': 0, 'msg_quote': o['reply'], 'msg_quote_subject': o['label'],
+                             'transition_list': [{'uniq_id': x['scenario_id'], 'transition_id': 1,
+                                                  'next_scenario_id': y['scenario_id'], 'next_section_id': 0,
+                                                  'next_scene_id': 0, 'next_scenario_label': ''}]}
+                            for o, y in zip(e['options'], targets)]
+        src = x.setdefault('_src', {})
+        old_cmd = list(x['command'])
+        if e.get('route') and not x['command'][2]:
+            x['command'][2] = 'setjunction'
+        src['choice'] = {'labels': [o['label'] for o in e['options']], 'taken': e.get('taken', 0),
+                         'replies': [o['reply'] for o in e['options']], 'shown': None, 'route': bool(e.get('route')),
+                         'next': [y['scenario_id'] for y in targets],
+                         'faces': [face_from_gain(b['gain_points']) for b in x['branch_list'][:2]]}
+        ov = src.setdefault('override', {})
+        ov.setdefault('was', {}).update({'branch_list': was, **({'command': old_cmd} if old_cmd != x['command'] else {})})
+        ov['reason'] = '; '.join(r for r in (ov.get('reason'), e['reason']) if r)
+        stats['choice made'] += 1
 
 
 CARRY = ('voice', 'bg_music', 'se')        # what a removed line hands on to its successor when that one has none
@@ -1233,6 +1277,9 @@ def main():
     remove_ovr = collections.defaultdict(list)
     for e in ovr.get('remove', []):
         remove_ovr[e['section']].append(e)
+    choice_ovr = collections.defaultdict(list)
+    for e in ovr.get('choices', []):
+        choice_ovr[e['section']].append(e)
     ovr_stats = collections.Counter()
     if load('placement.json') and not scratch:
         shutil.copy2(os.path.join(ARCHIVE, 'detect', 'placement.json'), os.path.join(LIVE2D, 'placement.json'))
@@ -1424,6 +1471,7 @@ def main():
         apply_slot2_waits(lines, waits_overlay, cmd_stats)
         apply_se_slot2(lines, cmd_stats)
         apply_line_overrides(lines, line_ovr.get(name, []), ovr_stats)
+        apply_choices(lines, choice_ovr.get(name, []), ovr_stats)
         apply_links(lines, link_ovr.get(name, []), ovr_stats)
         if remove_ovr.get(name):
             lines[:] = apply_removals(lines, remove_ovr[name], ovr_stats)

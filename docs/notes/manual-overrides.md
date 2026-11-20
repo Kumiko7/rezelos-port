@@ -18,7 +18,7 @@ overrides last, after every detection overlay, on every run, so a correction sur
 
 ## 2. The file
 
-`analysis/overrides/lines.json` has four lists.
+`analysis/overrides/lines.json` has five lists.
 
 **Naming a line.** Every entry names its line by a sighting, `video` and `t` (the first entry of the line's
 `_src.copies`, or `_src.video` / `_src.t`), with its `scenario_id` as a check. The apply looks the sighting up among
@@ -98,6 +98,27 @@ the next line starts with its text, a few seconds before it; its bubble has no p
 - The line goes from both the annotated and the published file; the successor's `_src.override.removed` keeps it.
 - `review_lines.py script` marks candidates (⚠PARTIAL COPY). Check the bubble before removing one: a finished line
   with the page arrow is a real line.
+
+### `choices`: a choice the build missed
+
+```json
+{"section": "ch001_s1019.json", "scenario_id": 52, "video": "03_ec0zpaCmzBI", "t": 302.83, "route": true, "taken": 0,
+ "options": [{"label": "路上へ", "reply": "人通りの多い道で\nなるべくたくさんの人に話を聞こう", "to": {"scenario_id": 53, ...}},
+             {"label": "酒場へ", "reply": "酒場とかさ、\n情報が集まってるところにいこうぜ", "to": {"scenario_id": 68, ...}}],
+ "reason": "..."}
+```
+
+- The line's branches are replaced by one per option: `label` (`msg_quote_subject`), `reply` (`msg_quote`), `to` (the
+  option's first line), `gain` (gain_points; none: zeros). Options left to right as the screen shows them.
+- `route`: a route choice (the 分岐発生 banner): `setjunction` goes into command slot 2. `taken`: the option the first
+  recording took. The line gets a choice record (`_src.choice`) as `minor_choices.py` writes one.
+- How to see one: a replay copy of the line further on (the same text twice, the second followed by the other
+  option's lines) is the sign; `review_lines.py frames <video> <t0> <t1>` shows the options and replies between the
+  line and the next. Remove the replay copy (`remove`) and link the end of the first option's path to where the
+  routes rejoin.
+
+A `links` entry with `"finish": true` ends a line's one branch (FINISH): the section's end, or a route that continues
+in another section.
 
 ## 3. Recipes
 
@@ -230,6 +251,8 @@ line holds), fix the rule that dropped it (`assemble.good_unit`, `build_sections
 | Background | 8 | the lines the 2026-11-19 rebuild restored (「NPCモブ」 ×2, 「聖金貨5000枚」, 「2対2」, 「4倍強かよ」 ×2, 「何言ってんだ？」, 「FOE」) |
 | Links | 31 | every mid-section dead end that was not a route jump, in 18 sections (2026-11-19, below) |
 | Removed lines | 15 | partly typed copies (2026-11-20, all checked on the bubble, no page arrow): 0:45, 0:78, 1001:9/47/88, 1002:287, 1009:76, 1010:78/89, 1014:15, 1019:16/61/149, 1025:123, 1028:24. Not removed: 1003:46, 1004:232, 1013:238 (finished lines that the next line repeats in part); 0:46/47 are the same finished line twice (a duplicate, left) |
+| Review fixes | 11 | 1019 (2026-11-20, `override-review.md`, tag `review`): text 70/83/93/100/110/154, faces 63/72/75/83/119, backgrounds 72/75/96 |
+| Choices | 1 | 1019:52, the 路上へ / 酒場へ route choice; its replay copy 1019:67 removed, and 1019:66 (end of 路上へ) linked to 1019:115, the start of scene 9 (inferred: no recording plays on after 66) |
 | Dropped branches | 7 | 1001:7 (a copy of 「止まれ」), 1001:20 (the newer client's tutorial screens), 1004:62 (a replay's copy), 1009:102 (an OCR copy), and the line-1 forks of 1002, 1010, 1045 once their stretch was linked |
 
 ### Scene links (2026-11-19)

@@ -13,10 +13,12 @@ usage (section: 1019 or ch001_s1019.json):
   review_lines.py motions <model>                       the expressions (motions) a character model has
   review_lines.py outfits <family>                      the models (outfits) of a character family, as pictures
   review_lines.py faces <model>                         a model's expressions (motions), as pictures
+  review_lines.py frames <video> <t0> <t1> [n]          n frames of a recording between two times (the sheets show a line's own)
   review_lines.py bgs <section>                         the backgrounds of the section and its chapter
   review_lines.py fix <section> <id> field=value ... --why "<why>"   propose a fix (fields below; \\n = new line)
   review_lines.py decide <section> <id> <ok|accept|reject|escalate> "<note>"
   review_lines.py status <section>                      what is flagged, shot, fixed and decided
+  review_lines.py reopen <section> <id>                 (stronger model) take an escalated line over: 3 more fixes
   review_lines.py export <section>                      accepted fixes as override entries (for the stronger model)
 
 fix fields: msg_text, msg_character, talk_chara, character (model ids, up to 3, left to right, \\n between), motion (one per
@@ -376,7 +378,7 @@ def cmd_fix(sec, i, args):
     # fixes build on the line's accepted one (a background fixed, then the face): the new fix carries its fields too
     base = next((f['set'] for f in reversed(e['fixes']) if f['status'] == 'accepted'), {})
     sets = {**base, **sets}
-    if sum(f['status'] != 'accepted' for f in e['fixes']) >= MAX_FIXES:
+    if sum(f['status'] not in ('accepted', 'superseded') for f in e['fixes']) >= MAX_FIXES:
         sys.exit(f'#{i} has had {MAX_FIXES} fixes: decide it (accept the best one or escalate)')
     if e['fixes'] and e['fixes'][-1].get('status') == 'proposed' and not e['fixes'][-1].get('shot'):
         e['fixes'].pop()           # an unrendered proposal is replaced
@@ -403,6 +405,22 @@ def cmd_decide(sec, i, what, note):
     e['decision'] = {'what': what, 'note': note}
     save_state(sid, st)
     print(f'#{i}: {what}')
+
+
+def cmd_reopen(sec, i):
+    """For the stronger model taking an escalated line over: clears the decision and lets 3 more fixes be tried (the
+    unaccepted ones so far are marked superseded; an accepted fix stays and later fixes build on it)."""
+    name, sid, lines = section(sec)
+    st = load_state(sid)
+    e = st['lines'].get(str(i))
+    if not e:
+        sys.exit(f'#{i} is not flagged')
+    for f in e['fixes']:
+        if f['status'] != 'accepted':
+            f['status'] = 'superseded'
+    e['decision'] = None
+    save_state(sid, st)
+    print(f'#{i} reopened')
 
 
 # ---- screenshots ----
@@ -539,11 +557,36 @@ def cmd_shots(sec):
     save_state(sid, st)
 
 
+def cmd_frames(video, t0, t1, n='12'):
+    """A strip of the recording between two times: n frames, evenly spaced, with their times (what happened between
+    two lines; a moment the line sheets did not catch)."""
+    from PIL import Image, ImageDraw, ImageFont
+    t0, t1, n = float(t0), float(t1), max(2, int(n))
+    d = os.path.join(REVIEW, 'frames')
+    os.makedirs(d, exist_ok=True)
+    W, H, HEAD, cols = 271, 360, 26, 6
+    font = ImageFont.truetype('meiryo.ttc', 16)
+    times = [t0 + (t1 - t0) * k / (n - 1) for k in range(n)]
+    rows = (n + cols - 1) // cols
+    img = Image.new('RGB', (cols * W, rows * (H + HEAD)), (30, 30, 30))
+    dr = ImageDraw.Draw(img)
+    for k, t in enumerate(times):
+        f = os.path.join(d, f'{video}_{t:.2f}.png')
+        x, y = (k % cols) * W, (k // cols) * (H + HEAD)
+        dr.text((x + 4, y + 3), f'{video} {t:.2f}s', fill=(255, 220, 120), font=font)
+        if grab(video, t, f):
+            img.paste(Image.open(f).convert('RGB').resize((W, H)), (x, y + HEAD))
+    out = os.path.join(d, f'strip_{video}_{t0:.1f}-{t1:.1f}.png')
+    img.save(out)
+    print(out)
+    print('one frame at full size: ' + ', '.join(os.path.join(d, f'{video}_{t:.2f}.png') for t in times[:2]) + ', ...')
+
+
 # ---- atlases: what a model's expressions and a family's outfits look like ----
 
 ATLAS = os.path.join(REVIEW, 'atlas')
 BOOT = (1019, 'ch001_s1019.json', 11)        # any line: the viewer needs one played before it renders a model alone
-FACE_CROP = (120, 170, 694, 750)             # head and shoulders of a centred card in the 814 x 1080 panel
+FACE_CROP = (200, 230, 614, 700)             # head and shoulders of a centred card in the 814 x 1080 panel
 BODY_CROP = (60, 120, 754, 1080)
 
 
@@ -597,10 +640,12 @@ def cmd_faces(model):
         sys.exit(f'no model {model!r}')
     names = acts(model)
     render_atlas([(f'{model}__idle', model, None)] + [(n, model, n) for n in names])
-    entries = [(os.path.join(ATLAS, f'{model}__idle.png'), "'' (idle)")] + \
-              [(os.path.join(ATLAS, n + '.png'), f'{act(n)} ({gloss(act(n)) or "?"})') for n in names]
-    for p in tiles(entries, FACE_CROP, (276, 313), 5, 4, os.path.join(ATLAS, f'faces_{model}'),
-                   f'{model}: expressions (motion AC_{model}_act_<name>), each held 1.6 s after it starts'):
+    # each expression twice: 1 s in (the act) and 4 s in (the pose it holds, what the end of a line shows)
+    entries = []
+    for n, name, g in [(f'{model}__idle', "''", 'idle')] + [(n, act(n), gloss(act(n)).split(',')[0] or '?') for n in names]:
+        entries += [(os.path.join(ATLAS, n + '.png'), f'{name} 1s'), (os.path.join(ATLAS, n + '__held.png'), f'({g}) held')]
+    for p in tiles(entries, FACE_CROP, (230, 260), 6, 4, os.path.join(ATLAS, f'faces_{model}'),
+                   f'{model}: expressions (motion AC_{model}_act_<name>): each 1 s in, then the pose it holds'):
         print(p)
 
 
@@ -689,11 +734,13 @@ def main():
     elif cmd == 'motions': cmd_motions(a[1])
     elif cmd == 'outfits': cmd_outfits(a[1])
     elif cmd == 'faces': cmd_faces(a[1])
+    elif cmd == 'frames' and len(a) >= 4: cmd_frames(*a[1:5])
     elif cmd == 'brief': print(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'review_brief.md'), encoding='utf-8').read().replace('<SEC>', a[1]))
     elif cmd == 'bgs': cmd_bgs(a[1])
     elif cmd == 'fix' and len(a) >= 4: cmd_fix(a[1], a[2], a[3:])
     elif cmd == 'decide' and len(a) == 5: cmd_decide(a[1], a[2], a[3], a[4])
     elif cmd == 'status': cmd_status(a[1])
+    elif cmd == 'reopen' and len(a) == 3: cmd_reopen(a[1], a[2])
     elif cmd == 'export': cmd_export(a[1])
     else:
         sys.exit(__doc__)

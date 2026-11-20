@@ -102,6 +102,28 @@ three tries: the matching motion (`normal_hai`, checked by hand on the atlas) wa
 skipped it; unknown variants are now glossed by their base ("neutral, a variant: look at it") and the brief says to
 look at every picture.
 
+### Escalations resolved, and 1019 applied (2026-11-20)
+
+The stronger model's part, on run 3's escalations (tools: `frames <video> <t0> <t1>` for any stretch of a recording,
+`reopen <sec> <id>` to take a line over):
+
+- **#53 "missing line" and #67 "missing choice" were one thing:** #52 is a route choice (分岐発生, 路上へ / 酒場へ) the
+  build read as a plain line. The frames between #52 and #53 show the banner, both options and both replies; #67 is
+  the replay copy where the recording reloads the choice for 酒場へ. Fixed with the new `choices` override, #67
+  removed, and #66 (the end of 路上へ) linked to #115 (scene 9's start, where the routes rejoin; inferred, since no
+  recording plays on after #66, and the server data holds only the 酒場へ path).
+- **Faces:** #63 and #72 `kangaeru`, #83 `bikkuri02`, checked on renders. #154's face matches none of the five tried
+  (wide eyes and knitted brows held to the line's end); left as it is, its text fix applied.
+- **The atlas showed each act 1.6 s in, but a line's end shows the pose the act settles into** (several game seconds
+  later): `normal_hai` looked right on the atlas and lost its brows on the line. The atlas now shows each act at 1 s
+  and its held pose at 4 s.
+- #15 and #148 were the gaps of removed lines (the script showed them as jumps; fixed).
+- Run 2's #96 background fix was re-checked on a render and added.
+
+Applied: 11 line fixes (tag `review`), 1 choice, 1 link, 1 removal. Chapters 0-1 diff: 6 texts, 5 motions, 3
+backgrounds, #52's branches and command, #66's link, #67 gone; hard errors still 2; `find_dead_ends.py` leaves only
+1019:151's real jump to 1010; relocked, the second apply passes the lock.
+
 ### What the script shows (and the reviewer checks)
 
 Every published field a line carries, in words:
