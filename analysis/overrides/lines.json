@@ -1,5 +1,5 @@
 {
-  "_doc": "Hand corrections to published chapter-1 data (2026-11-18, docs/notes/ch1-lock.md), applied by apply_detections.py after every detection overlay. 'scenes': a family's outfit for a whole scene (section, _src.scene). 'lines': published fields of one line, keyed by its first sighting (_src video, t) with scenario_id as a check; 'set' holds the fields, and a character set without a motion takes the line's motion over to the new model. Every entry says what the frames show. 'links': scene links, where a path ends in FINISH that the story carries on ('to': the line it continues with) or a false branch to remove ('drop': its target); lines are named as in 'lines'. Guide: docs/notes/manual-overrides.md. 'remove': lines to take out (a partly typed copy of the next line kept as a line by the build); transitions to it continue at its one successor, which takes its voice, music, sound effect and command slots where it has none. 'choices': a line the build did not read as a choice gets the options the recording shows (label, reply, target; 'route' for a 分岐発生 choice). A 'links' entry with 'finish' ends a path (the section's end, or a route continued in another section).",
+  "_doc": "Hand corrections to published chapter-1 data (2026-11-18, docs/notes/ch1-lock.md), applied by apply_detections.py after every detection overlay. 'scenes': a family's outfit for a whole scene (section, _src.scene). 'lines': published fields of one line, keyed by its first sighting (_src video, t) with scenario_id as a check; 'set' holds the fields, and a character set without a motion takes the line's motion over to the new model. Every entry says what the frames show. 'links': scene links, where a path ends in FINISH that the story carries on ('to': the line it continues with) or a false branch to remove ('drop': its target); lines are named as in 'lines'. Guide: docs/notes/manual-overrides.md. 'remove': lines to take out (a partly typed copy of the next line kept as a line by the build); transitions to it continue at its one successor, which takes its voice, music, sound effect and command slots where it has none. 'choices': a line the build did not read as a choice gets the options the recording shows (label, reply, target; 'route' for a 分岐発生 choice). A 'links' entry with 'finish' ends a path (the section's end, or a route continued in another section). 'scene_tags': lines the build put in the wrong scene (_src.scene): every line reachable from 'from' up to 'until' gets 'scene'. A 'choices' option may carry 'key' (an AdventureScenarioBranchCondition id) when the recording shows it locked.",
   "scenes": [
     {
       "section": "ch001_s1006.json",
@@ -1687,6 +1687,54 @@
       "t": 1221.5,
       "reason": "Reviewed 2026-11-20: the section's main route ends here (the scenes after it in this section are another route's), the story goes on in the next section.",
       "finish": true
+    },
+    {
+      "section": "ch002_s2012.json",
+      "scenario_id": 71,
+      "video": "sb_3qTrMqLyyAI",
+      "t": 336.0,
+      "finish": true,
+      "reason": "The 本編 route of 2012 ends after エミリアたん (71, 「ここで働かせてください！」); the recording goes on with 使用人の日々, which the build placed at the start of 2013 (2013:122-183, sb_3qTrMqLyyAI 343+), and 72 is IF：ロズワール after a reload."
+    },
+    {
+      "section": "ch002_s2041.json",
+      "scenario_id": 130,
+      "video": "sb_w7GPxyjLluo",
+      "t": 582.833,
+      "finish": true,
+      "reason": "The 本編 route of 2041 ends here (sb_w7GPxyjLluo 582.8); the recording then reloads the 失望の朝 choice (131, removed) to take かくまって."
+    },
+    {
+      "section": "ch002_s2031.json",
+      "scenario_id": 107,
+      "video": "sb_quN2wUaAwjE",
+      "t": 477.0,
+      "finish": true,
+      "reason": "食っちゃ寝放題 ends the 本編 route here: after Ram's yawn (sb_quN2wUaAwjE 477) the section ends (480-486) and the recording reloads choice 104."
+    },
+    {
+      "section": "ch001_s1002.json",
+      "scenario_id": 324,
+      "video": "05_XBX05ziMNiU",
+      "t": 1109.833,
+      "finish": true,
+      "reason": "The 本編 route of 1002 ends here (異世界の味, scene 4, END): after 「あー、クソ、半分以上……」 the section-end transition plays (sb_67a3cQQTxGQ 494.6-499, white flash, the door), then the recording reloads the opening choice (325, a copy of 12) and takes サテラを探す (banner 本編：ラムVer.へ移行). Without the finish the path ran on into the ラムVer. scenes, so 1002 never ended on 本編 and 1021 (「本編」でクリア) could never open."
+    },
+    {
+      "section": "ch001_s1002.json",
+      "scenario_id": 142,
+      "video": "07_E4zK5O4jaoc",
+      "t": 882.5,
+      "finish": true,
+      "reason": "The 本編：ラムVer. route of 1002 ends here (貴人と徽章, scene 13, END): after 「なんでだよ！？」 the section-end transition plays (sb_67a3cQQTxGQ 1041.7-1046), then the recording reloads the 258 choice (143-144, copies of 258-259) and takes 手助けが要る (banner 本編：ユリウスVer.へ移行). Without the finish the path ran into the ユリウスVer. scenes, so 1002 never ended on ラムVer. and 1028 could never open."
+    },
+    {
+      "section": "ch001_s1041.json",
+      "scenario_id": 54,
+      "video": "sb_IP058TxVCCQ",
+      "t": 261.167,
+      "finish": true,
+      "reason": "別れる ends the 本編 route of 1041 (遭遇, scene 7, END): after Elsa's 「ふふふ……」 the section-end transition plays (sb_IP058TxVCCQ 263.9-267), then the recording reloads choice 53 and takes 引き止める (banner IFルート：オットーへ移行, 足止め). Without the finish 別れる ran into the IF scene, so 1041 never ended on 本編 and 1042 could never open."
     }
   ],
   "remove": [
@@ -1801,6 +1849,13 @@
       "video": "03_ec0zpaCmzBI",
       "t": 401.17,
       "reason": "the replay of #52 (same text): the recording reloads the route choice to take 酒場へ (03_ec0zpaCmzBI 401 s); #52 now carries both options"
+    },
+    {
+      "section": "ch002_s2041.json",
+      "scenario_id": 131,
+      "video": "sb_w7GPxyjLluo",
+      "t": 590.667,
+      "reason": "A replay copy of the 失望の朝 choice (29, 「――頼みがあるんだ」, sb_w7GPxyjLluo 590.7): the recording reloads it to take かくまって; 29 now has both options."
     }
   ],
   "choices": [
@@ -1832,6 +1887,179 @@
         }
       ],
       "reason": "a route choice (分岐発生) the build missed: 03_ec0zpaCmzBI 305-311 s shows the banner, the options 路上へ (left) and 酒場へ (right) and both replies; the recording takes 路上へ (#53 answers it, scene 7) and reloads the choice at 401 s for 酒場へ (#68, scene 8). The points bar does not move (archive/review/frames/strip_03_ec0zpaCmzBI_303.5-312.5.png)"
+    },
+    {
+      "section": "ch002_s2012.json",
+      "scenario_id": 69,
+      "video": "sb_3qTrMqLyyAI",
+      "t": 326.667,
+      "route": true,
+      "taken": 0,
+      "options": [
+        {
+          "label": "エミリアたん",
+          "reply": "じゃあ……褒美はエミリアたんを\n……なんつって",
+          "to": {
+            "scenario_id": 70,
+            "video": "sb_3qTrMqLyyAI",
+            "t": 333.333
+          }
+        },
+        {
+          "label": "ラムとレム",
+          "reply": "たとえば、そこの双子って言ったら、\n可能なのかよ？",
+          "to": {
+            "scenario_id": 72,
+            "video": "sb_3qTrMqLyyAI",
+            "t": 583.667
+          }
+        }
+      ],
+      "reason": "The 捗る妄想 route choice (分岐発生), read as a plain line: sb_3qTrMqLyyAI 326.7-331.3 shows エミリアたん (left) and ラムとレム (right) with their replies; エミリアたん is taken and Puck answers (70, 333.3). 72 opens IF：ロズワール (scene 7010, ロズワールからの褒美, 583.7, after a reload), the scene key 101001 opens; the wiki (本編2 捗る妄想) has the same two routes."
+    },
+    {
+      "section": "ch002_s2041.json",
+      "scenario_id": 29,
+      "video": "sb_w7GPxyjLluo",
+      "t": 120.667,
+      "route": true,
+      "taken": 0,
+      "options": [
+        {
+          "label": "かまわないで",
+          "reply": "俺に、構わないでくれ",
+          "to": {
+            "scenario_id": 30,
+            "video": "sb_w7GPxyjLluo",
+            "t": 133.833
+          }
+        },
+        {
+          "label": "かくまって",
+          "reply": "俺を、かくまってくれ",
+          "to": {
+            "scenario_id": 132,
+            "video": "sb_w7GPxyjLluo",
+            "t": 599.0
+          }
+        }
+      ],
+      "reason": "The 失望の朝 route choice, read as a plain line: sb_w7GPxyjLluo 121-126 shows かまわないで (left, reply 俺に、構わないでくれ, taken, then 本編 ベアトリスとの契約); at 591-597 the choice is replayed (line 131), かくまって (right, reply 俺を、かくまってくれ) is taken, the banner reads 本編：エミリアVer.へ移行, and 132 「……うん、わかったわ」 leads to エミリアの庇護 (9020), the scene key 104101 opens. Wiki 本編10 失望の朝 agrees."
+    },
+    {
+      "section": "ch002_s2031.json",
+      "scenario_id": 104,
+      "video": "sb_quN2wUaAwjE",
+      "t": 462.167,
+      "route": true,
+      "taken": 1,
+      "options": [
+        {
+          "label": "三度目の正直",
+          "reply": "俺をこの屋敷で、雇ってくれ！",
+          "to": {
+            "scenario_id": 144,
+            "video": "sb_quN2wUaAwjE",
+            "t": 492.167
+          }
+        },
+        {
+          "label": "欲望に忠実に",
+          "reply": "俺も男だ。欲望をさらけ出すぜ……",
+          "to": {
+            "scenario_id": 105,
+            "video": "sb_quN2wUaAwjE",
+            "t": 467.833
+          }
+        }
+      ],
+      "reason": "Options in screen order: sb_quN2wUaAwjE 487-491 shows 三度目の正直 left and 欲望に忠実に right (the build had them the other way round), with their replies; after 三度目の正直 the banner reads IFルート：姉妹・ペトラ共通へ移行 (491.6) and Ram yawns (144), the IF route the scene key 108001 (三度、使用人に) opens. 欲望に忠実に was taken first (462-468)."
+    },
+    {
+      "section": "ch002_s2031.json",
+      "scenario_id": 106,
+      "video": "sb_quN2wUaAwjE",
+      "t": 469.333,
+      "route": true,
+      "taken": 0,
+      "options": [
+        {
+          "label": "食っちゃ寝放題",
+          "reply": "俺を食客として、この屋敷で\n食っちゃ寝放題させてくれ！",
+          "to": {
+            "scenario_id": 107,
+            "video": "sb_quN2wUaAwjE",
+            "t": 477.0
+          }
+        },
+        {
+          "label": "金！",
+          "reply": "金だ！　天下の回り物をくれ！",
+          "to": {
+            "scenario_id": 108,
+            "video": "sb_quN2wUaAwjE",
+            "t": 738.167
+          },
+          "key": 108601
+        }
+      ],
+      "reason": "The second route choice of ちょろいん？, read as a plain line: sb_quN2wUaAwjE 470-476 shows 食っちゃ寝放題 (left, taken; Ram yawns, 107, then the section ends: 480-486) and 金！ (right) locked: 開放条件が未達成です, ノリ 75以上で選択可能 (key 108601, the stat condition). At 724-730 the choice is replayed with enough ノリ, 金！ is taken, the banner reads IFルート：ラインハルトへ移行 and 貰うものは貰ったけど (6010, 108) follows. 金！ goes straight to 108: the yawn after it is the same line 107, which now ends the 本編 route."
+    },
+    {
+      "section": "ch002_s2511.json",
+      "scenario_id": 205,
+      "video": "sb_9Q6Wd_Gzd6I",
+      "t": 885.333,
+      "route": true,
+      "taken": 1,
+      "options": [
+        {
+          "label": "屋敷を出る",
+          "reply": "わ、わかった…….",
+          "to": {
+            "scenario_id": 261,
+            "video": "sb_9Q6Wd_Gzd6I",
+            "t": 1245.167
+          }
+        },
+        {
+          "label": "屋敷に残る",
+          "reply": "――できない。\nそれでも俺は、屋敷に残る",
+          "to": {
+            "scenario_id": 206,
+            "video": "sb_9Q6Wd_Gzd6I",
+            "t": 896.5
+          }
+        }
+      ],
+      "reason": "The build had the targets the wrong way round: the first recording takes 屋敷に残る (choice record taken 1) and goes on with 206 (sb_9Q6Wd_Gzd6I 896.5, Subaru: he cannot leave), into 鈍感さの利点 (5050, the scene key 105801 opens); the replay at 1234.8 takes 屋敷を出る and goes on with 261 (1245.2), then アーラム村 (8010, IFルート：ペトラ)."
+    }
+  ],
+  "scene_tags": [
+    {
+      "section": "ch002_s2031.json",
+      "scene": 5010,
+      "from": {
+        "scenario_id": 145,
+        "video": "sb_quN2wUaAwjE",
+        "t": 500.167
+      },
+      "until": {
+        "scenario_id": 202,
+        "video": "sb_quN2wUaAwjE",
+        "t": 715.333
+      },
+      "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+    },
+    {
+      "section": "ch002_s2511.json",
+      "scene": 5040,
+      "from": {
+        "scenario_id": 261,
+        "video": "sb_9Q6Wd_Gzd6I",
+        "t": 1245.167
+      },
+      "reason": "Subaru's line after 屋敷を出る (sb_9Q6Wd_Gzd6I 1245.2) is still 宣告 (5040): the next line opens アーラム村 (8010). Tagged 5050 (鈍感さの利点, the other option's scene), it made the scene key 105801 lock both options."
     }
   ]
 }

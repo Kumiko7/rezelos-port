@@ -126,6 +126,10 @@ def progression(base, rebuilt):
         keys[k['id']] = {'name': k.get('key_name', ''), 'how': k['unlock_condition'], 'type': k['unlock_type'],
                          'source': k['scene_id'], 'section': src_sec, 'target': target,
                          'challenge': {'id': ch['id'], 'section': ch['section_id'], 'text': ch['text']} if ch else None}
+        # a stat condition (「ノリ 75以上で選択可能」, unlock_type 2): [memory point index, value], met from the player's points
+        ms = re.match(r'\s*(知力|知識|勇気|ノリ|魅力)\s*(\d+)以上', k['unlock_condition'] or '')
+        if ms:
+            keys[k['id']]['stat'] = [{'知力': 0, '知識': 0, '勇気': 1, 'ノリ': 2, '魅力': 3}[ms[1]], int(ms[2])]
 
     # rebuilt sections: which choice options lead into a key's target scene, and which lines announce a key
     targets = defaultdict(dict)                       # section -> {target scene num: key id}
@@ -133,11 +137,34 @@ def progression(base, rebuilt):
         if k['target'] and k['type'] >= 7:
             targets[k['section']][k['target'] % 10000] = kid
     locks, key_lines = {}, {}
+    end_routes = {}                                   # rebuilt section -> routes of the scenes its reachable ENDs are in
     for fname in sorted(f for f in rebuilt if re.fullmatch(r'ch\d+_s\d+\.json', f)):
         sid = int(re.search(r'_s(\d+)', fname)[1])
         lines = json.load(open(os.path.join(A, 'rebuild', 'annotated', fname), encoding='utf-8'))
         by = {x['scenario_id']: x for x in lines}
+        num_route = {x['scene_num']: x.get('route_name', '') for sec, x in scene_of.values() if sec == sid}
+        todo, reached = [lines[0]['scenario_id']] if lines else [], set()
+        while todo:                                   # ENDs reachable from the first line: FINISH, or a line looping to itself
+            i = todo.pop()
+            if i in reached or i not in by:
+                continue
+            reached.add(i)
+            nx = [t for b in by[i]['branch_list'] for t in b.get('transition_list') or []]
+            if not nx or all(t.get('next_scenario_label') == 'FINISH' or t['next_scenario_id'] == i for t in nx):
+                end_routes.setdefault(sid, set()).add(num_route.get(by[i].get('_src', {}).get('scene')))
+            todo += [t['next_scenario_id'] for t in nx if t.get('next_scenario_label') != 'FINISH']
         for x in lines:
+            # an option the recording shows locked ('key' in a choices override; a stat condition names no scene)
+            ch = x.get('_src', {}).get('choice') or {}
+            for opt, kid in enumerate(ch.get('keys') or []):
+                if kid and kid in keys:
+                    locks.setdefault(sid, {}).setdefault(x['scenario_id'], {})[opt] = kid
+            # an option the build saw locked (minor_choices.py: the lock icon) in the scene a stat key names
+            here = x.get('_src', {}).get('scene')
+            for opt, lk in enumerate(ch.get('locked') or []):
+                stat = [kid for kid, k in keys.items() if k.get('stat') and k['section'] == sid and k['source'] % 10000 == here]
+                if lk and len(stat) == 1:
+                    locks.setdefault(sid, {}).setdefault(x['scenario_id'], {}).setdefault(opt, stat[0])
             mk = re.search(r'「(.+)」の鍵を入手', x.get('msg_text', ''))
             if mk:   # the key of this section's challenges whose name is closest (the rebuild's OCR may differ by a character)
                 cand = [kid for kid, k in keys.items() if k['challenge'] and k['challenge']['section'] == sid]
@@ -181,8 +208,22 @@ def progression(base, rebuilt):
         chapters[u['chapter_id']] = {'all': conds}
     for s in base.get('AdventureChapterShortcut', []):
         chapters.setdefault(s['chapter_id'], {'all': []})['shortcut'] = {'name': s['name'], 'msg': s['msg']}
+    # a condition asking for a rebuilt section cleared on a route none of its reachable ENDs is on can never be met in play
+    # mode (a route choice the build lost, a scene tag it got wrong: docs/notes/x4-chapter-pipeline.md, the locks step)
+    # (a condition is stuck when every reference it accepts is such a one; an unrebuilt section counts as met)
+    stuck = lambda ref, route: route and ref in end_routes and route not in end_routes[ref]
+    no_end = sorted({(sid, ref, route) for sid, s in sections.items() for c in s['all'] if c.get('any')
+                     and all(stuck(*r) for r in c['any']) for ref, route in c['any']})
+    # choice keys of a rebuilt section that lock no option there (the choice or the path into the key's scene is not rebuilt)
+    unplaced = sorted(kid for kid, k in keys.items() if k['type'] >= 7 and k['section'] in end_routes
+                      and not any(kid in o.values() for o in locks.get(k['section'], {}).values()))
     print(f"progression: {len(sections)} sections ({len(unresolved)} conditions unresolved), {len(keys)} keys, "
-          f"{sum(len(v) for v in locks.values())} locked choices, {sum(len(v) for v in key_lines.values())} key lines")
+          f"{sum(len(v) for v in locks.values())} locked choices, {sum(len(v) for v in key_lines.values())} key lines, "
+          f"{len(no_end)} route conditions no END reaches, {len(unplaced)} keys locking nothing")
+    for sid, ref, route in no_end:
+        print(f'   no END on the route: {sid} asks for {ref} cleared on {route}; its ENDs: {sorted(r or "?" for r in end_routes[ref])}')
+    for kid in unplaced:
+        print(f"   key locks nothing: {kid} {keys[kid]['name']} (scene {keys[kid]['source']} -> {keys[kid]['target']})")
     for sid, text in unresolved:
         print('   unresolved', sid, text.replace('\n', ' '))
     return {'sections': sections, 'keys': keys, 'locks': locks, 'keyLines': key_lines, 'chapters': chapters}

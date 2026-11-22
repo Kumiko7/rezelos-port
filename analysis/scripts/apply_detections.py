@@ -1156,10 +1156,51 @@ def apply_choices(lines, entries, stats):
                          'replies': [o['reply'] for o in e['options']], 'shown': None, 'route': bool(e.get('route')),
                          'next': [y['scenario_id'] for y in targets],
                          'faces': [face_from_gain(b['gain_points']) for b in x['branch_list'][:2]]}
+        if any('key' in o for o in e['options']):
+            # an option the recording shows locked (ic_lock, 開放条件が未達成です): its AdventureScenarioBranchCondition id,
+            # read by the viewer's progression (build_data.py progression: locks)
+            src['choice']['keys'] = [o.get('key') for o in e['options']]
         ov = src.setdefault('override', {})
         ov.setdefault('was', {}).update({'branch_list': was, **({'command': old_cmd} if old_cmd != x['command'] else {})})
         ov['reason'] = '; '.join(r for r in (ov.get('reason'), e['reason']) if r)
         stats['choice made'] += 1
+
+
+def apply_scene_tags(lines, entries, stats):
+    """Scene tags (analysis/overrides/lines.json 'scene_tags', 2026-11-22): lines the build put in the wrong scene (_src.scene),
+    where the recording's scene card was not read. 'from' names the first line, 'until' the last (both like the line
+    itself); every line reachable from 'from' up to 'until' gets 'scene'. The scene decides the route a section is cleared
+    on (the viewer's progression) and which options a choice key locks. The old tag goes to _src.override.was."""
+    by_key = line_keys(lines)
+    by_id = {x['scenario_id']: x for x in lines}
+    for e in entries:
+        a = find_line(by_key, e['from'], stats, 'scene tag start')
+        b = find_line(by_key, e.get('until') or e['from'], stats, 'scene tag end')
+        if not a or not b:
+            continue
+        todo, seen = [a['scenario_id']], set()
+        while todo:
+            i = todo.pop()
+            if i in seen or i not in by_id:
+                continue
+            seen.add(i)
+            if i == b['scenario_id']:
+                continue
+            todo += [t['next_scenario_id'] for br in by_id[i]['branch_list'] for t in br.get('transition_list') or []
+                     if t.get('next_scenario_label') != 'FINISH']
+        if b['scenario_id'] not in seen:
+            stats['scene tag: end not reached'] += 1
+            print('override: scene tag end not reached from start', e['section'], a['scenario_id'], b['scenario_id'])
+            continue
+        for i in sorted(seen):
+            src = by_id[i].setdefault('_src', {})
+            if src.get('scene') == e['scene']:
+                continue
+            ov = src.setdefault('override', {})
+            ov.setdefault('was', {})['scene'] = src.get('scene')
+            ov['reason'] = '; '.join(r for r in (ov.get('reason'), e['reason']) if r)
+            src['scene'] = e['scene']
+            stats['scene tagged'] += 1
 
 
 CARRY = ('voice', 'bg_music', 'se')        # what a removed line hands on to its successor when that one has none
@@ -1300,6 +1341,9 @@ def main():
     choice_ovr = collections.defaultdict(list)
     for e in ovr.get('choices', []):
         choice_ovr[e['section']].append(e)
+    scene_tag_ovr = collections.defaultdict(list)
+    for e in ovr.get('scene_tags', []):
+        scene_tag_ovr[e['section']].append(e)
     ovr_stats = collections.Counter()
     if load('placement.json') and not scratch:
         shutil.copy2(os.path.join(ARCHIVE, 'detect', 'placement.json'), os.path.join(LIVE2D, 'placement.json'))
@@ -1499,6 +1543,7 @@ def main():
         apply_line_overrides(lines, line_ovr.get(name, []), ovr_stats)
         apply_choices(lines, choice_ovr.get(name, []), ovr_stats)
         apply_links(lines, link_ovr.get(name, []), ovr_stats)
+        apply_scene_tags(lines, scene_tag_ovr.get(name, []), ovr_stats)
         if remove_ovr.get(name):
             lines[:] = apply_removals(lines, remove_ovr[name], ovr_stats)
         ann_text = json.dumps(lines, ensure_ascii=False, indent=2)

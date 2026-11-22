@@ -660,12 +660,18 @@ export class Player extends EventTarget {
       lp?.show(!!lk);
       if (lk && lp) {
         lp.find('txt_title')?.text?.set('開放条件が未達成です');            // adv_lock_condition_title_txt
+        // a key: its name and 入手方法 (root_exist_condition_one); a stat condition: its one line, with no way to obtain it
+        // (root_none_condition_one, mNOneCondTxt: 「ノリ 75以上で選択可能」, as the recording shows it, 2031:106 金！)
+        const which = lk.stat ? 'root_none_condition_one' : 'root_exist_condition_one';
         for (const n of ['root_exist_condition_one', 'root_none_condition_one', 'root_both_condition_two', 'root_fellow_condition_two',
-          'root_none_condition_two']) lp.find(n)?.show(n === 'root_exist_condition_one');
-        const one = lp.find('root_exist_condition_one');
-        one?.find('txt_ex_01')?.text?.set(`${lk.name}を入手する`);
-        one?.find('txt_obtain_title')?.text?.set('入手方法');                // adv_how_to_get_txt
-        one?.find('txt_obtain_ex')?.text?.set(lk.how.replace(/\s+/g, ' '));
+          'root_none_condition_two']) lp.find(n)?.show(n === which);
+        const one = lp.find(which);
+        if (lk.stat) one?.find('txt_ex_01')?.text?.set(lk.how.replace(/\s+/g, ' '));
+        else {
+          one?.find('txt_ex_01')?.text?.set(`${lk.name}を入手する`);
+          one?.find('txt_obtain_title')?.text?.set('入手方法');              // adv_how_to_get_txt
+          one?.find('txt_obtain_ex')?.text?.set(lk.how.replace(/\s+/g, ' '));
+        }
       }
       l?.show(false);
     });

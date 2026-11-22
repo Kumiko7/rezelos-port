@@ -425,6 +425,12 @@ async function main() {
       cands = cands.filter(open);
       follows = follows.filter(open);
       if (pick && !open(pick)) pick = null;
+      // the game offers no choice here: the chart's NEXT is the section the route just ended on leads to
+      // (shell/progress.js routeNext). The picker below is left for what that does not decide.
+      if (!pick && !follows.length) {
+        const next = shell.prog.routeNext(s, last, cands);
+        if (next && open(next)) pick = next;
+      }
       if (!pick) pick = follows.length === 1 ? follows[0] : cands.length === 1 ? cands[0] : null;
     }
     const kicker = label(s);
@@ -634,7 +640,7 @@ async function main() {
       shell.lineShown(current, e.detail.line);        // a line announcing a key earns it
     });
     // choice options that need a key (shell/progress.js): the player shows them locked and does not let them be picked
-    player.choiceLock = line => shell.prog.choiceLocks(current, line);
+    player.choiceLock = line => shell.prog.choiceLocks(current, line, player.points);
     await shell.show('home');
     shell.warm();
   }

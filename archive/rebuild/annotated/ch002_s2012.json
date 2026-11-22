@@ -5830,13 +5830,37 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
+        "msg_quote": "じゃあ……褒美はエミリアたんを\n……なんつって",
+        "msg_quote_subject": "エミリアたん",
         "transition_list": [
           {
             "uniq_id": 69,
             "transition_id": 1,
             "next_scenario_id": 70,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      },
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "たとえば、そこの双子って言ったら、\n可能なのかよ？",
+        "msg_quote_subject": "ラムとレム",
+        "transition_list": [
+          {
+            "uniq_id": 69,
+            "transition_id": 1,
+            "next_scenario_id": 72,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5911,7 +5935,59 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "choice": {
+        "labels": [
+          "エミリアたん",
+          "ラムとレム"
+        ],
+        "taken": 0,
+        "replies": [
+          "じゃあ……褒美はエミリアたんを\n……なんつって",
+          "たとえば、そこの双子って言ったら、\n可能なのかよ？"
+        ],
+        "shown": null,
+        "route": true,
+        "next": [
+          70,
+          72
+        ],
+        "faces": [
+          "int_down",
+          "int_down"
+        ]
+      },
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 69,
+                  "transition_id": 1,
+                  "next_scenario_id": 70,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "The 捗る妄想 route choice (分岐発生), read as a plain line: sb_3qTrMqLyyAI 326.7-331.3 shows エミリアたん (left) and ラムとレム (right) with their replies; エミリアたん is taken and Puck answers (70, 333.3). 72 opens IF：ロズワール (scene 7010, ロズワールからの褒美, 583.7, after a reload), the scene key 101001 opens; the wiki (本編2 捗る妄想) has the same two routes."
+      }
     }
   },
   {
@@ -6041,10 +6117,10 @@
           {
             "uniq_id": 71,
             "transition_id": 1,
-            "next_scenario_id": 72,
+            "next_scenario_id": 71,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": ""
+            "next_scenario_label": "FINISH"
           }
         ]
       }
@@ -6072,7 +6148,38 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 71,
+                  "transition_id": 1,
+                  "next_scenario_id": 72,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "The 本編 route of 2012 ends after エミリアたん (71, 「ここで働かせてください！」); the recording goes on with 使用人の日々, which the build placed at the start of 2013 (2013:122-183, sb_3qTrMqLyyAI 343+), and 72 is IF：ロズワール after a reload."
+      }
     }
   },
   {

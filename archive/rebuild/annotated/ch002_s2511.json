@@ -17615,7 +17615,7 @@
     "branch_list": [
       {
         "uniq_id": 0,
-        "branch_id": 251107,
+        "branch_id": 0,
         "gain_points": [
           0,
           0,
@@ -17630,7 +17630,7 @@
           {
             "uniq_id": 205,
             "transition_id": 1,
-            "next_scenario_id": 206,
+            "next_scenario_id": 261,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -17639,7 +17639,7 @@
       },
       {
         "uniq_id": 0,
-        "branch_id": 251108,
+        "branch_id": 0,
         "gain_points": [
           0,
           0,
@@ -17654,7 +17654,7 @@
           {
             "uniq_id": 205,
             "transition_id": 1,
-            "next_scenario_id": 261,
+            "next_scenario_id": 206,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -17695,8 +17695,12 @@
           "わ、わかった…….",
           "――できない。\nそれでも俺は、屋敷に残る"
         ],
-        "shown": 10.5,
+        "shown": null,
         "route": true,
+        "next": [
+          261,
+          206
+        ],
         "faces": [
           "int_down",
           "int_down"
@@ -17789,7 +17793,62 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 251107,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "わ、わかった…….",
+              "msg_quote_subject": "屋敷を出る",
+              "transition_list": [
+                {
+                  "uniq_id": 205,
+                  "transition_id": 1,
+                  "next_scenario_id": 206,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 251108,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "――できない。\nそれでも俺は、屋敷に残る",
+              "msg_quote_subject": "屋敷に残る",
+              "transition_list": [
+                {
+                  "uniq_id": 205,
+                  "transition_id": 1,
+                  "next_scenario_id": 261,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "The build had the targets the wrong way round: the first recording takes 屋敷に残る (choice record taken 1) and goes on with 206 (sb_9Q6Wd_Gzd6I 896.5, Subaru: he cannot leave), into 鈍感さの利点 (5050, the scene key 105801 opens); the replay at 1234.8 takes 屋敷を出る and goes on with 261 (1245.2), then アーラム村 (8010, IFルート：ペトラ)."
+      }
     }
   },
   {
@@ -22696,7 +22755,7 @@
       "video": "sb_9Q6Wd_Gzd6I",
       "t": 1245.167,
       "ocr": "あのレムの視線はそういうことだったのか。\nはは……とんだドジを踏んじまったな\n俺…..",
-      "scene": 5050,
+      "scene": 5040,
       "server_match": 87.3,
       "server_text": "あのレムの視線はそういうことだった0はは。とんだドジを銘んじまったな、",
       "voice_match": {
@@ -22722,7 +22781,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 5050
+        },
+        "reason": "Subaru's line after 屋敷を出る (sb_9Q6Wd_Gzd6I 1245.2) is still 宣告 (5040): the next line opens アーラム村 (8010). Tagged 5050 (鈍感さの利点, the other option's scene), it made the scene key 105801 lock both options."
+      }
     }
   },
   {

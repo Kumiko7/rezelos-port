@@ -9214,7 +9214,31 @@
     "branch_list": [
       {
         "uniq_id": 0,
-        "branch_id": 203105,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "俺をこの屋敷で、雇ってくれ！",
+        "msg_quote_subject": "三度目の正直",
+        "transition_list": [
+          {
+            "uniq_id": 104,
+            "transition_id": 1,
+            "next_scenario_id": 144,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      },
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
         "gain_points": [
           0,
           0,
@@ -9230,30 +9254,6 @@
             "uniq_id": 104,
             "transition_id": 1,
             "next_scenario_id": 105,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 203106,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "俺をこの屋敷で、雇ってくれ」",
-        "msg_quote_subject": "三度目の正直",
-        "transition_list": [
-          {
-            "uniq_id": 104,
-            "transition_id": 1,
-            "next_scenario_id": 144,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -9286,16 +9286,20 @@
       ],
       "choice": {
         "labels": [
-          "欲望に忠実に",
-          "三度目の正直"
+          "三度目の正直",
+          "欲望に忠実に"
         ],
-        "taken": 0,
+        "taken": 1,
         "replies": [
-          "俺も男だ。欲望をさらけ出すぜ……",
-          "俺をこの屋敷で、雇ってくれ」"
+          "俺をこの屋敷で、雇ってくれ！",
+          "俺も男だ。欲望をさらけ出すぜ……"
         ],
-        "shown": 5.0,
+        "shown": null,
         "route": true,
+        "next": [
+          144,
+          105
+        ],
         "faces": [
           "int_down",
           "int_down"
@@ -9385,7 +9389,62 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 203105,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "俺も男だ。欲望をさらけ出すぜ……",
+              "msg_quote_subject": "欲望に忠実に",
+              "transition_list": [
+                {
+                  "uniq_id": 104,
+                  "transition_id": 1,
+                  "next_scenario_id": 105,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 203106,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "俺をこの屋敷で、雇ってくれ」",
+              "msg_quote_subject": "三度目の正直",
+              "transition_list": [
+                {
+                  "uniq_id": 104,
+                  "transition_id": 1,
+                  "next_scenario_id": 144,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Options in screen order: sb_quN2wUaAwjE 487-491 shows 三度目の正直 left and 欲望に忠実に right (the build had them the other way round), with their replies; after 三度目の正直 the banner reads IFルート：姉妹・ペトラ共通へ移行 (491.6) and Ram yawns (144), the IF route the scene key 108001 (三度、使用人に) opens. 欲望に忠実に was taken first (462-468)."
+      }
     }
   },
   {
@@ -9500,13 +9559,37 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
+        "msg_quote": "俺を食客として、この屋敷で\n食っちゃ寝放題させてくれ！",
+        "msg_quote_subject": "食っちゃ寝放題",
         "transition_list": [
           {
             "uniq_id": 106,
             "transition_id": 1,
             "next_scenario_id": 107,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      },
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "金だ！　天下の回り物をくれ！",
+        "msg_quote_subject": "金！",
+        "transition_list": [
+          {
+            "uniq_id": 106,
+            "transition_id": 1,
+            "next_scenario_id": 108,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -9600,7 +9683,63 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "choice": {
+        "labels": [
+          "食っちゃ寝放題",
+          "金！"
+        ],
+        "taken": 0,
+        "replies": [
+          "俺を食客として、この屋敷で\n食っちゃ寝放題させてくれ！",
+          "金だ！　天下の回り物をくれ！"
+        ],
+        "shown": null,
+        "route": true,
+        "next": [
+          107,
+          108
+        ],
+        "faces": [
+          "int_down",
+          "int_down"
+        ],
+        "keys": [
+          null,
+          108601
+        ]
+      },
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 106,
+                  "transition_id": 1,
+                  "next_scenario_id": 107,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "The second route choice of ちょろいん？, read as a plain line: sb_quN2wUaAwjE 470-476 shows 食っちゃ寝放題 (left, taken; Ram yawns, 107, then the section ends: 480-486) and 金！ (right) locked: 開放条件が未達成です, ノリ 75以上で選択可能 (key 108601, the stat condition). At 724-730 the choice is replayed with enough ノリ, 金！ is taken, the banner reads IFルート：ラインハルトへ移行 and 貰うものは貰ったけど (6010, 108) follows. 金！ goes straight to 108: the yawn after it is the same line 107, which now ends the 本編 route."
+      }
     }
   },
   {
@@ -9644,10 +9783,10 @@
           {
             "uniq_id": 107,
             "transition_id": 1,
-            "next_scenario_id": 108,
+            "next_scenario_id": 107,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": ""
+            "next_scenario_label": "FINISH"
           }
         ]
       }
@@ -9739,7 +9878,38 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 107,
+                  "transition_id": 1,
+                  "next_scenario_id": 108,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "食っちゃ寝放題 ends the 本編 route here: after Ram's yawn (sb_quN2wUaAwjE 477) the section ends (480-486) and the recording reloads choice 104."
+      }
     }
   },
   {
@@ -12847,7 +13017,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 500.167,
       "ocr": "――二回目と一回目で異なる展開を経験した\nスバルは、その謎を探るため、もう一度屋敷\nの使用人になることを選ぶ。",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 100.0,
       "server_text": "――二回目と一回目で異なる展開を経験したスバルは、その謎を探るため、もう一度屋敷の使用人になることを選ぶ。",
       "data_bg": "adv_bg066a_roswaal",
@@ -12857,7 +13027,13 @@
       "empty_settled": true,
       "data_bg_music": "",
       "music": "bgm_adv_fuon02_cd2_14",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -12913,7 +13089,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 504.333,
       "ocr": "――ロズワール邸の衣装部屋・朝",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 100.0,
       "server_text": "――ロズワール邸の衣装部屋・朝",
       "data_bg": "adv_bg066a_roswaal",
@@ -12921,7 +13097,13 @@
       "card": null,
       "card_score": 0.967,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -12977,7 +13159,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 506.833,
       "ocr": "(襲撃者のことは気になる……けど\nやっぱり一回目と二回目で、なんで展開が\n違ったのかも無視はできない。",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 98.9,
       "server_text": "（襲撃者のことは気になる……けど、やっぱり一回目と二回目で、なんで展開が違ったのかも無視はできない）",
       "data_bg": "adv_bg066a_roswaal",
@@ -12998,7 +13180,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -13054,7 +13242,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 511.167,
       "ocr": "(同じ道を辿れば同じ結末になる。\nループ物のお約束が通じないのは、\nどうしてだ？)",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 97.3,
       "server_text": "（同じ道を迦れば同じ結末になる。ループ物のお約束が通じないのは、どうしてだ？）",
       "data_bg": "adv_bg066a_roswaal",
@@ -13083,7 +13271,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -13139,7 +13333,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 514.667,
       "ocr": "(食客になって情報収集に専念しようかとも\n考えたけど、これもかなり深刻な問題だ。",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 94.3,
       "server_text": "（食客になって情報収集に専念しよ考えたけど、これもかなり深刻な問題だ）",
       "data_bg": "adv_bg066a_roswaal",
@@ -13160,7 +13354,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -13216,7 +13416,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 518.333,
       "ocr": "(もう一度使用人として様子を見ながら、\n襲撃者の情報を探ってやる……！)",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 98.4,
       "server_text": "（もう一度使用人として様子を見ながら、襲撃者の情報を探ってやる）",
       "data_bg": "adv_bg066a_roswaal",
@@ -13237,7 +13437,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -13293,7 +13499,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 522.167,
       "ocr": "何事も形からっていうし、\nまずはここで服を着替えねぇとな」",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 92.9,
       "server_text": "何事も形からっていうし、まずはここで服を着替えねえとな！",
       "data_bg": "adv_bg066a_roswaal",
@@ -13322,7 +13528,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -13378,7 +13590,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 527.333,
       "ocr": "ああ、でも俺に合う執事服はなさそうだな。\nええと、こういう場合は――",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -13407,7 +13619,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -13463,7 +13681,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 530.333,
       "ocr": "仕立て直すしかなさそうね。\nレム、後でやっておいて",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -13493,7 +13711,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -13549,7 +13773,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 533.167,
       "ocr": "わかりました、姉様",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -13579,7 +13803,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -13635,7 +13865,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 535.5,
       "ocr": "ええっと、じゃあ俺は、どうすれば……",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -13656,7 +13886,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -13712,7 +13948,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 537.833,
       "ocr": "ラムの仕事を手伝ってもらうわ。\nついてきて",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 82.4,
       "server_text": "ラムの仕事を手伝ってもらうわ。",
       "data_bg": "adv_bg066a_roswaal",
@@ -13742,7 +13978,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -13798,7 +14040,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 541.0,
       "ocr": "イエス、マム！\n了解しましたぁっ！",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 93.8,
       "server_text": "イエス、マム！了解しましたあっ！",
       "data_bg": "adv_bg066a_roswaal",
@@ -13820,7 +14062,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -13876,7 +14124,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 545.5,
       "ocr": "ーロズワール邸の厨房・昼",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 95.7,
       "server_text": "――ロズワール邸の厨房・昼",
       "data_bg": "adv_bg066a_roswaal",
@@ -13886,7 +14134,13 @@
       "empty_settled": true,
       "data_bg_music": "",
       "music": "bgm_adv_comical02_cd2_09",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -13942,7 +14196,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 547.833,
       "ocr": "ナイフを固定して、芋を回す……\nナイフを固定して、芋を回す……\nナイフを固定して、芋を回す………",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 80.0,
       "server_text": "ナイフを固定して、芋を回す……ナイフを固定して、芋を回す……。",
       "data_bg": "adv_bg066a_roswaal",
@@ -13971,7 +14225,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -14027,7 +14287,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 550.667,
       "ocr": "よし、やれる気がしてきた――あだーーっ！",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 86.5,
       "server_text": "よし、やれる気がしてきたーあだーーつう",
       "data_bg": "adv_bg066a_roswaal",
@@ -14055,7 +14315,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -14111,7 +14377,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 553.0,
       "ocr": "要点はわかっているのに\n不器用極まりないわね",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 100.0,
       "server_text": "要点はわかっているのに不器用極まりないわね",
       "data_bg": "adv_bg066a_roswaal",
@@ -14141,7 +14407,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -14197,7 +14469,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 556.5,
       "ocr": "うう……また芋を無駄にしてしまった………",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -14219,7 +14491,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -14275,7 +14553,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 561.167,
       "ocr": "どうした、レムりん？\nあ、やっぱ、俺の頭ってそんなにボサボサ？。",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 89.3,
       "server_text": "どうした、レムりん？あ、やっぱ、俺の頭ってそんなにぶ",
       "data_bg": "adv_bg066a_roswaal",
@@ -14305,7 +14583,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -14361,7 +14645,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 565.0,
       "ocr": "―いえ。\nべつに、気にするほどでは",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -14391,7 +14675,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -14447,7 +14737,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 567.5,
       "ocr": "それよりも、レムりん、とは？",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -14469,7 +14759,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -14525,7 +14821,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 570.0,
       "ocr": "愛称だよ、愛称。\nこれから仲良く一緒に働く同僚な\nわけだから、和気あいあいと",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 98.6,
       "server_text": "愛称だよ、愛称。これから仲良く一緒に働く同僚な、わけだから、和気あいあいと……",
       "data_bg": "adv_bg066a_roswaal",
@@ -14555,7 +14851,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -14611,7 +14913,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 576.5,
       "ocr": "――だめ、だった？",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -14641,7 +14943,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -14697,7 +15005,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 578.833,
       "ocr": "―いえ。ロズワール様やエミリア様の\n前でなければスバルくんの呼びたいように\n呼べばいいと思います",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 97.7,
       "server_text": "――いえ。ロズワール様やエミリア様の前でなければスバルくんの呼びたいよう呼べばいいと思いま",
       "data_bg": "adv_bg066a_roswaal",
@@ -14719,7 +15027,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -14775,7 +15089,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 583.333,
       "ocr": "二人の前では、ダメですか？",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -14797,7 +15111,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -14853,7 +15173,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 585.667,
       "ocr": "使用人が不必要に親しげにしていたら\n什事に緊張感を持って臨んでいないと\n受け取られるかもしれません",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 97.9,
       "server_text": "使用人が不必要に親しげにしていたら仕事に緊張感を持って臨んでいないと受け取られるかもしれません",
       "data_bg": "adv_bg066a_roswaal",
@@ -14875,7 +15195,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -14931,7 +15257,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 591.333,
       "ocr": "じゃあ、俺と二人っきりのときだけ、\nレムりんと呼ぶことにしようか",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 100.0,
       "server_text": "じゃあ、俺と二人っきりのときだけ、レムりんと呼ぶことにしようか",
       "data_bg": "adv_bg066a_roswaal",
@@ -14953,7 +15279,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -15009,7 +15341,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 594.667,
       "ocr": "不愉快ですので、やはり愛称で呼ぶのは\nやめてください",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 95.8,
       "server_text": "不愉快ですので、やはり愛称で呼ぶやめてください",
       "data_bg": "adv_bg066a_roswaal",
@@ -15031,7 +15363,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -15087,7 +15425,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 598.5,
       "ocr": "じょ、冗談だよ、",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -15109,7 +15447,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -15165,7 +15509,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 600.5,
       "ocr": "バルス、塩を取ってちょうだい",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -15195,7 +15539,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -15251,7 +15601,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 602.833,
       "ocr": "ラムの指示に従うスバルは、\n棚に並んだ二つの瓶の前で\n手をさまよわせた。",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 93.9,
       "server_text": "フムの指示に従つスバルは、棚に並んだ二つの瓶の前で手をさまよわせた。",
       "data_bg": "adv_bg066a_roswaal",
@@ -15261,7 +15611,13 @@
       "empty_settled": true,
       "data_character": "rem01\nsubaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -15317,7 +15673,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 606.5,
       "ocr": "ああ、えっと――こっちの瓶で\nいいんだっけ？",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 97.4,
       "server_text": "ああ、えっと……こっちの瓶でいいんだっけ？休",
       "data_bg": "adv_bg066a_roswaal",
@@ -15339,7 +15695,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -15395,7 +15757,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 609.333,
       "ocr": "―そっちは砂糖よ。もしかして、\n瓶に書いてある文字が読めない？",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 98.3,
       "server_text": "――一そっちは砂糖よ。もしかして、瓶に書いてある文字が読めない？",
       "data_bg": "adv_bg066a_roswaal",
@@ -15417,7 +15779,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -15473,7 +15841,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 612.833,
       "ocr": "実はそうなんだよ。\n一応簡単なのは読めるんだけど",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 97.9,
       "server_text": "実はそうなんだよ。一応簡単なのは読めるんだけどー",
       "data_bg": "adv_bg066a_roswaal",
@@ -15495,7 +15863,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -15551,7 +15925,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 616.667,
       "ocr": "そう……だとするとこれから仕事をする上で\n不都合が生じるわね",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 92.0,
       "server_text": "そうだとするとこれから仕事を不都合が生じるわね",
       "data_bg": "adv_bg066a_roswaal",
@@ -15573,7 +15947,13 @@
         }
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -15629,7 +16009,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 620.0,
       "ocr": "見てあげるから、\n今晩、部屋で待っていなさい",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 76.5,
       "server_text": "見てあげるから、今晩、部屋",
       "data_bg": "adv_bg066a_roswaal",
@@ -15651,7 +16031,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -15707,7 +16093,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 623.5,
       "ocr": "姉様",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -15729,7 +16115,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -15785,7 +16177,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 625.5,
       "ocr": "ロズワール様の使用人ともあろうものが\n読み書きもできないというのは\n問題でしょう？",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 100.0,
       "server_text": "ロズワール様の使用人ともあろうものが読み書きもできないというのは問題でしょう？",
       "data_bg": "adv_bg066a_roswaal",
@@ -15815,7 +16207,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -15871,7 +16269,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 629.5,
       "ocr": "サンキュー姉様！\nよろしく頼むぜ！",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -15901,7 +16299,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -15957,7 +16361,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 634.167,
       "ocr": "スバルの部屋・夜",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 100.0,
       "server_text": "――スバルの部屋・夜",
       "data_bg": "adv_bg066a_roswaal",
@@ -15965,7 +16369,13 @@
       "card": null,
       "card_score": 0.969,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -16021,7 +16431,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 635.667,
       "ocr": "ここからここまでを\n文字ひとつにつき、書き取り千回",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 100.0,
       "server_text": "ここからここまでを文字ひとつにつき、書き取り千回",
       "data_bg": "adv_bg066a_roswaal",
@@ -16050,7 +16460,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -16106,7 +16522,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 640.167,
       "ocr": "ちょ、スパルタ過ぎねぇ！？",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -16137,7 +16553,13 @@
       },
       "data_bg_music": "",
       "music": "bgm_adv_every02_cd2_07",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -16193,7 +16615,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 642.5,
       "ocr": "終わったら言いなさい。\nそれまでラムは寝てるから",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 100.0,
       "server_text": "終わったら言いなさい。それまでラムは寝てるから",
       "data_bg": "adv_bg066a_roswaal",
@@ -16223,7 +16645,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -16279,7 +16707,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 645.5,
       "ocr": "わざわざ教えにきてる意味ねぇじゃん！？",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -16301,7 +16729,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -16357,7 +16791,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 649.0,
       "ocr": "ぐぅ……すやぁ",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -16368,7 +16802,13 @@
       "data_character": "ram01\nsubaru01",
       "data_motion": "AC_ram01_act_bikkuri\n",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -16424,7 +16864,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 651.0,
       "ocr": "そして寝付きのよさ！",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 100.0,
       "server_text": "そして寝付きのよさ！",
       "data_bg": "adv_bg066a_roswaal",
@@ -16486,7 +16926,13 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -16542,7 +16988,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 657.333,
       "ocr": "書き取り終了――！",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -16571,7 +17017,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -16627,7 +17079,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 659.333,
       "ocr": "おい見ろよラム！この俺の努力の成果、\nまぁ書き取り回数は自主的に、\n十分の一に減らさせてもらったが",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 81.1,
       "server_text": "おい見ろよラム！この俺の努力の成果まぁ書き取り回数は自主的に、と十分のーに減らさせてもらったがーシト方のてと持っとせさもらったが",
       "data_bg": "adv_bg066a_roswaal",
@@ -16656,7 +17108,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -16712,7 +17170,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 666.667,
       "ocr": "って、いねぇっ！？",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -16734,7 +17192,13 @@
       },
       "data_bg_music": "",
       "music": "bgm_adv_comical02_cd2_09",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -16790,7 +17254,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 669.0,
       "ocr": "ったく、終わりにするなら、\n一言ぐらい声をかけてけって―ん？",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 96.4,
       "server_text": "つたく、終わりにするなら、一言ぐらい声をかけてけってん？",
       "data_bg": "adv_bg066a_roswaal",
@@ -16812,7 +17276,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -16868,7 +17338,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 672.5,
       "ocr": "なんか書き置きがある……。\n読めるぞ……えっと、これは……",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 80.0,
       "server_text": "なんか書き置きがある。読めるぞ・えつ",
       "data_bg": "adv_bg066a_roswaal",
@@ -16897,7 +17367,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -16977,7 +17453,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 675.833,
       "ocr": "「あきた」",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 100.0,
       "server_text": "「あきた」",
       "copies": [
@@ -17055,7 +17531,13 @@
         "faces": []
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -17111,7 +17593,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 684.5,
       "ocr": "って、どこに向かって言ってんだ。",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 96.8,
       "server_text": "って、どこに向かって言ってんだ！",
       "data_bg": "adv_bg066a_roswaal",
@@ -17139,7 +17621,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -17195,7 +17683,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 687.333,
       "ocr": "ああ……どっと疲れが出てきた…….",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 100.0,
       "server_text": "ああどっと疲れが出てきた。",
       "copies": [
@@ -17236,7 +17724,13 @@
         "agree": 1
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -17292,7 +17786,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 703.833,
       "ocr": "結局、俺は何をやってるんだ？\nこれで、正解だったのか？",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 93.9,
       "server_text": "結局、俺は何をやってるんだ？これで、正解だった",
       "data_bg": "adv_bg066a_roswaal",
@@ -17313,7 +17807,13 @@
       },
       "data_bg_music": "",
       "music": "bgm_adv_every04",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -17369,7 +17869,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 707.833,
       "ocr": "厳密に言えば、一回目とも二回目とも、\n違う展開だった……どっちかつーと、\n二回目寄りだった気もするが",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 100.0,
       "server_text": "厳密に言えば、一回目とも二回目とも、違う展開だった……どっちかつーと、二回目寄りだった気もするが",
       "data_bg": "adv_bg066a_roswaal",
@@ -17390,7 +17890,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -17446,7 +17952,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 713.0,
       "ocr": "―くそっ、考えても埒があかねぇな",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 73.3,
       "server_text": "――一くそつ、考えても持があかねえ",
       "data_bg": "adv_bg066a_roswaal",
@@ -17475,7 +17981,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {
@@ -17531,7 +18043,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 715.333,
       "ocr": "明日も早いし、もう休むか……",
-      "scene": 20,
+      "scene": 5010,
       "server_match": null,
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
@@ -17579,9 +18091,10 @@
                 }
               ]
             }
-          ]
+          ],
+          "scene": 20
         },
-        "reason": "Reviewed 2026-11-20: the section's main route ends here (the scenes after it in this section are another route's), the story goes on in the next section."
+        "reason": "Reviewed 2026-11-20: the section's main route ends here (the scenes after it in this section are another route's), the story goes on in the next section.; 三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
       }
     }
   },
@@ -17638,7 +18151,7 @@
       "video": "sb_quN2wUaAwjE",
       "t": 698.0,
       "ocr": "って、こんな雑なテストで\n学習成果が測れるか」",
-      "scene": 20,
+      "scene": 5010,
       "server_match": 90.9,
       "server_text": "つて、こんな雑なテストで学習成果が測れるか！",
       "data_bg": "adv_bg066a_roswaal",
@@ -17667,7 +18180,13 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "scene": 20
+        },
+        "reason": "三度、使用人に (IFルート：姉妹・ペトラ共通, scene 5010): the lines after 三度目の正直 (sb_quN2wUaAwjE 500-715), tagged scene 20 because the scene card was not read; the banner at 491.6 reads IFルート：姉妹・ペトラ共通へ移行, and 145 opens a new scene (narration, then the place card)."
+      }
     }
   },
   {

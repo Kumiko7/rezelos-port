@@ -92,15 +92,18 @@ export class Progression {
   key(kid) { return this.data.keys[kid]; }
   hasKey(kid) { return !!this.p.keys[kid]; }
 
-  // per option of a choice line: null (open) or { key, name, how } (needs its key)
-  choiceLocks(section, line) {
+  // per option of a choice line: null (open) or { key, name, how, stat } (needs its key; or, for a stat condition such as
+  // 「ノリ 75以上で選択可能」, the player's memory points: points[stat[0]] >= stat[1])
+  choiceLocks(section, line, points) {
     if (!this.storyLocks || !section) return null;
     const at = this.data.locks[section.id]?.[line.scenario_id];
     if (!at) return null;
     const out = line.branch_list.map((_, i) => {
       const kid = at[i];
-      if (kid == null || this.hasKey(kid)) return null;
+      if (kid == null) return null;
       const k = this.key(kid);
+      if (k?.stat) return (points?.[k.stat[0]] ?? 0) >= k.stat[1] ? null : { key: kid, name: '', how: k.how || '', stat: k.stat };
+      if (this.hasKey(kid)) return null;
       return { key: kid, name: k?.name || '', how: k?.how || '' };
     });
     return out.some(Boolean) ? out : null;
@@ -123,12 +126,33 @@ export class Progression {
   // a section cleared on the route of the scene it ended in. Earns the keys of its challenges (AdventureChallenge prizes;
   // the conditions behind them were the server's, so clearing the section stands in), and the keys with no challenge (medal
   // exchange, a branch taken, ???) whose locked option is in this section. Returns the keys newly earned.
+  // the route a section ends on: the route_name of the scene the script ended in
+  endRoute(section, lastLine) {
+    const sec = this.all.get(section.id);
+    const num = lastLine?._src?.scene;
+    return (num != null && sec?.scenes.find(x => x.num === num)?.route) || sec?.route || '';
+  }
+
+  // the section the game goes on to (the chart's NEXT, AdventureSectionListView next_section_id, which the server set; the
+  // client offers no choice): of the candidates, the one whose condition names this section cleared on the route it just
+  // ended on; else the one naming this section with no route. Null when that does not single one out. Every playable section
+  // counts, not only the master data's next list: 1002's next_section_id leaves out 1021, which 1002 cleared on 本編 opens.
+  routeNext(section, lastLine, cands) {
+    const route = this.endRoute(section, lastLine);
+    const names = (x, r) => this.conditions(x).some(c => (c.any || []).some(([sid, rr]) => sid === section.id && rr === r));
+    const pool = [...new Set([...cands, ...this.story])];
+    for (const r of [route, null]) {
+      const hit = pool.filter(x => names(x, r));
+      if (hit.length === 1) return hit[0];
+      if (hit.length > 1) return null;
+    }
+    return null;
+  }
+
   onClear(section, lastLine) {
     const sid = section.id;
     this.p.cleared[sid] = true;
-    const sec = this.all.get(sid);
-    const num = lastLine?._src?.scene;
-    const route = (num != null && sec?.scenes.find(x => x.num === num)?.route) || sec?.route || '';
+    const route = this.endRoute(section, lastLine);
     const routes = this.p.routes[sid] ||= [];
     if (route && !routes.includes(route)) routes.push(route);
     const got = [];

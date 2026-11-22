@@ -84,7 +84,28 @@ In roughly this order, after the chapter's lane stage shows `finished`:
    (`music_stops.py`, `music_gaps.py`) read the くりあ recordings only, so they have nothing to do for a straightbet-only
    chapter.
 7. (Motion variant groups: now the `variants` stage.)
-8. **Check, lock and commit.**
+8. **Viewer locks (play mode).** `build_data.py` writes `data/progression.json` from the master data for every chapter
+   (`docs/notes/viewer-locks-chart.md`): section conditions, choice keys, chapter conditions. Whether they work depends
+   on the rebuild, so check the chapter after steps 2-4. Its `progression:` line must show nothing for the chapter:
+   - **`no END on the route: S asks for R cleared on X`.** No reachable END of section R is in a scene of route X, so S
+     stays locked for good. Usual causes:
+     - a route choice the build read as a plain line, its path running straight into the other route's scene (a
+       `setjunction` line with one branch; the frames show 分岐発生 and the banner 「…へ移行」 after the pick). Fix: a
+       `choices` override, a `finish` on the last line of the route that ends there, and `remove` for the choice's
+       replay copy;
+     - lines tagged with the wrong scene, because the scene card was not read: a `scene_tags` override.
+   - **`key locks nothing: K`.** The key's choice is missing or not a choice in the rebuild, or the option's path does not
+     enter the key's target scene within 8 lines. The key's `source` and `target` (scene ids) and the wiki's route notes
+     (「route: A / B」) say which option it is. The same fixes apply. A path the recordings never played cannot be
+     locked; list it.
+   - **Stat locks** (unlock_type 2, 「ノリ 75以上で選択可能」) name no scene. Where the recording shows an option locked
+     (lock icon, 開放条件が未達成です), give that option `"key": <id>` in its `choices` override.
+   - Then rebuild the viewer data. In play mode (`run.bat`, story locks on), check the chapter's chart:
+     - each locked option shows its lock and panel;
+     - clearing a section on each route opens the sections the chart says.
+
+   Chapter 2's pass is in `viewer-locks-chart.md` ("Chapter 2").
+9. **Check, lock and commit.**
    - `apply_detections.py` twice; the second run changes nothing.
    - `check_structure.py`.
    - `diff_fields.py` against the publish backup.

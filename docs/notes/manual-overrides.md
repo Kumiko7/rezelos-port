@@ -116,9 +116,26 @@ the next line starts with its text, a few seconds before it; its bubble has no p
   option's lines) is the sign; `review_lines.py frames <video> <t0> <t1>` shows the options and replies between the
   line and the next. Remove the replay copy (`remove`) and link the end of the first option's path to where the
   routes rejoin.
+- `key` on an option (optional): the `AdventureScenarioBranchCondition` id of a lock the recording shows on it (lock icon;
+  selected, 開放条件が未達成です). Use it for stat conditions (「ノリ 75以上で選択可能」), which name no scene. Scene keys are
+  found from their target scene (`build_data.py`). The id goes to `_src.choice.keys`, and the viewer locks the option.
+- A route choice whose options lead to different routes also fixes the route the section is cleared on. Put `finish` on
+  the last line of the route that ends there.
 
 A `links` entry with `"finish": true` ends a line's one branch (FINISH): the section's end, or a route that continues
 in another section.
+
+### `scene_tags`: lines in the wrong scene
+
+```json
+{"section": "ch002_s2031.json", "scene": 5010, "from": {"scenario_id": 145, "video": "sb_quN2wUaAwjE", "t": 500.167},
+ "until": {"scenario_id": 202, "video": "sb_quN2wUaAwjE", "t": 715.333}, "reason": "..."}
+```
+
+- Every line reachable from `from` up to `until` (default: `from` alone) gets `_src.scene` = `scene`. The old tag goes to
+  `_src.override.was.scene`.
+- Use it where the build missed a scene card. The scene decides the route a section is cleared on in play mode, and
+  which option a choice key locks (`viewer-locks-chart.md`). It changes nothing published, only `_src`.
 
 ## 3. Recipes
 
@@ -250,6 +267,7 @@ line holds), fix the rule that dropped it (`assemble.good_unit`, `build_sections
 | Text | 9 | OCR slips: 1021:33, 1027:49/50 (金背), 1009:122, 1014:59, 1025:43, 1010:173 (邂逅), 1019:152 and 1029:243 (「――？」 read as 「4？」) |
 | Background | 8 | the lines the 2026-11-19 rebuild restored (「NPCモブ」 ×2, 「聖金貨5000枚」, 「2対2」, 「4倍強かよ」 ×2, 「何言ってんだ？」, 「FOE」) |
 | Links | 31 | every mid-section dead end that was not a route jump, in 18 sections (2026-11-19, below) |
+| Route ends | 3 | `finish` on 1002:324 (本編), 1002:142 (ラムVer.), 1041:54 (本編): each route ran on into a replay copy of the opening choice, so 1021, 1028 and 1042 could never open in play mode (2026-11-22, `viewer-locks-chart.md`) |
 | Removed lines | 15 | partly typed copies (2026-11-20, all checked on the bubble, no page arrow): 0:45, 0:78, 1001:9/47/88, 1002:287, 1009:76, 1010:78/89, 1014:15, 1019:16/61/149, 1025:123, 1028:24. Not removed: 1003:46, 1004:232, 1013:238 (finished lines that the next line repeats in part); 0:46/47 are the same finished line twice (a duplicate, left) |
 | Review fixes | 47 | 1019 (11: text 70/83/93/100/110/154, faces 63/72/75/83/119, backgrounds 72/75/96), 1012 (22: 11 texts, 9 faces, 3 backgrounds), 1005 (7: 2 texts, 5 faces, 1 background) and 1020 (7: 3 texts, 2 casts, 2 faces); 2026-11-20, `override-review.md`, tag `review` |
 | Choices | 1 | 1019:52, the 路上へ / 酒場へ route choice; its replay copy 1019:67 removed, and 1019:66 (end of 路上へ) linked to 1019:115, the start of scene 9 (inferred: no recording plays on after 66) |

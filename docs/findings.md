@@ -889,6 +889,27 @@ offered as choices in play mode.
 - **The chart's grid.** `Stella.Scenes.ADVSectionChartMap.Settings`: sections sit at x = 290·sec_pos_x and
   y = −100 − 325·sec_pos_y (scenes: 320 / −240). The section map opens at scale 1.15. Route lines are `RouteChip`
   pieces (`chart_map_line_A/B/C`, 30-unit chips with an 8-unit bar): #dbe1ef, and #34ffdb for a route passed.
+- **Chapter 2's locks (2026-11-22, `viewer-locks-chart.md`, "Chapter 2").** The progression data is generic, but the
+  rebuild decides whether it works. Four of chapter 2's route choices were read as plain lines (2012:69, 2031:106,
+  2041:29), or had their targets swapped (2511:205). Each path ran straight into the IF scene its key locks, so 2012, 2031
+  and 2041 could never end on 本編, and 2013, 2042 and the whole 姉妹/ペトラ branch stayed locked for good. 2031's 三度、
+  使用人に (5010) was tagged scene 20 because its scene card was not read. The recording's own 分岐発生 banner
+  (「…へ移行」) names the route an option enters. It is the best evidence for these.
+- **Stat locks.** `AdventureScenarioBranchCondition` unlock_type 2 is a memory-point condition (「ノリ 75以上で選択可能」),
+  with no scene named. The recording shows it on the option (2031:106 金！, locked panel `root_none_condition_one`: the
+  condition line, no 入手方法). Its option comes from the frames (a `choices` override's `key`), and it opens on the
+  player's points.
+- **Chapter 1 had three conditions play mode could never meet** (`build_data.py` "no END on the route"): 1021 and 1028
+  ask for 1002 cleared on 本編 / 本編：ラムVer., and 1042 for 1041 on 本編. In each case the route's last line ran on into
+  a replay copy of the section's opening route choice. The recording reloads that choice to play the next route, after
+  the section-end transition (white flash, the door). A `finish` on 1002:324, 1002:142 and 1041:54 restores the endings
+  (relocked 2026-11-22). The same frames show 1041:53 引き止める locked by 魅力 40 (key 103101). The build had already
+  flagged it (`_src.choice.locked`, `minor_choices.py`), and `build_data.py` now pairs such a flag with the stat key of
+  that scene.
+- **The game picks the next section; the player does not.** After a clear the chart marks one section NEXT
+  (`AdventureSectionListViewResponse.next_section_id`, from the server) and offers only 次に進む. The route the section
+  ended on decides it: the section whose unlock condition names that route. `next_section_id` in the master data is
+  not enough: 1002's list leaves out 1021.
 
 ## Re-running the pipeline
 

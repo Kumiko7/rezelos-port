@@ -2478,13 +2478,37 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
+        "msg_quote": "俺に、構わないでくれ",
+        "msg_quote_subject": "かまわないで",
         "transition_list": [
           {
             "uniq_id": 29,
             "transition_id": 1,
             "next_scenario_id": 30,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      },
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "俺を、かくまってくれ",
+        "msg_quote_subject": "かくまって",
+        "transition_list": [
+          {
+            "uniq_id": 29,
+            "transition_id": 1,
+            "next_scenario_id": 132,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2593,7 +2617,59 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
-      "data_se_field": "scene_title"
+      "data_se_field": "scene_title",
+      "choice": {
+        "labels": [
+          "かまわないで",
+          "かくまって"
+        ],
+        "taken": 0,
+        "replies": [
+          "俺に、構わないでくれ",
+          "俺を、かくまってくれ"
+        ],
+        "shown": null,
+        "route": true,
+        "next": [
+          30,
+          132
+        ],
+        "faces": [
+          "int_down",
+          "int_down"
+        ]
+      },
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 29,
+                  "transition_id": 1,
+                  "next_scenario_id": 30,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "The 失望の朝 route choice, read as a plain line: sb_w7GPxyjLluo 121-126 shows かまわないで (left, reply 俺に、構わないでくれ, taken, then 本編 ベアトリスとの契約); at 591-597 the choice is replayed (line 131), かくまって (right, reply 俺を、かくまってくれ) is taken, the banner reads 本編：エミリアVer.へ移行, and 132 「……うん、わかったわ」 leads to エミリアの庇護 (9020), the scene key 104101 opens. Wiki 本編10 失望の朝 agrees."
+      }
     }
   },
   {
@@ -11600,10 +11676,10 @@
           {
             "uniq_id": 130,
             "transition_id": 1,
-            "next_scenario_id": 131,
+            "next_scenario_id": 130,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": ""
+            "next_scenario_label": "FINISH"
           }
         ]
       }
@@ -11634,126 +11710,38 @@
       },
       "data_bg_music": "",
       "music": "stop",
-      "data_se": ""
-    }
-  },
-  {
-    "uniq_id": 204100010131,
-    "scenario_id": 131,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg076a_roswaal",
-    "bg_music": "",
-    "se": "",
-    "character": "subaru_gown01",
-    "character_image": "",
-    "motion": "",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0",
-    "msg_text": "――頼みがあるんだ",
-    "msg_character": "スバル",
-    "command": [
-      "",
-      "",
-      "setjunction"
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 131,
-            "transition_id": 1,
-            "next_scenario_id": 132,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ],
-    "_src": {
-      "video": "sb_w7GPxyjLluo",
-      "t": 590.667,
-      "ocr": "――頼みがあるんだ",
-      "scene": 30,
-      "server_match": null,
-      "server_text": null,
-      "choices": [
-        "俺を、かくまってくれ",
-        "かまわないでかくまって"
-      ],
-      "points": [
-        70,
-        0,
-        140,
-        0
-      ],
-      "data_bg": "adv_bg066a_roswaal",
-      "bg_score": 0.83,
-      "card": "subaru_gown01",
-      "card_score": 0.816,
-      "data_character": "",
-      "data_motion": "",
-      "motion_d6": [
-        "none",
-        "low: below lead",
-        1
-      ],
-      "card_idle": true,
-      "shown": "card",
-      "outfit_vote": {
-        "subaru": {
-          "outfit": "subaru_gown01"
-        }
-      },
-      "data_bg_music": "",
       "data_se": "",
-      "data_command": [
-        "",
-        "",
-        ""
-      ],
-      "commands": [
-        {
-          "slot": 2,
-          "command": "setjunction",
-          "class": "setjunction",
-          "confidence": "medium",
-          "evidence": {
-            "note": "1 of 1 sightings show the banner",
-            "sightings": [
-              {
-                "video": "sb_w7GPxyjLluo",
-                "t": 590.667,
-                "frames": 111,
-                "run_start": 0.03,
-                "run_len": 4.4
-              }
-            ],
-            "has_choice_record": false,
-            "route": false,
-            "branches": 1,
-            "next_ids": 1,
-            "prefab": "adv_appearance_branch (BranchTelop)"
-          },
-          "source": "archive/detect/commands.json"
-        }
-      ]
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 130,
+                  "transition_id": 1,
+                  "next_scenario_id": 131,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "The 本編 route of 2041 ends here (sb_w7GPxyjLluo 582.8); the recording then reloads the 失望の朝 choice (131, removed) to take かくまって."
+      }
     }
   },
   {
@@ -11878,7 +11866,19 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "override": {
+        "removed": [
+          {
+            "scenario_id": 131,
+            "msg_text": "――頼みがあるんだ",
+            "video": "sb_w7GPxyjLluo",
+            "t": 590.667,
+            "moved": {},
+            "reason": "A replay copy of the 失望の朝 choice (29, 「――頼みがあるんだ」, sb_w7GPxyjLluo 590.7): the recording reloads it to take かくまって; 29 now has both options."
+          }
+        ]
+      }
     }
   },
   {
