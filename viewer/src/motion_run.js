@@ -298,6 +298,11 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
       const pm = perMoment(R);
       base[st] = Object.fromEntries(VARIANTS.map(v => [v, pm.map(m => m[v])]));
     }
+    // no motion evidence (2026-11-22): every act scores the same, because all the moments fall before the acts part (a
+    // line tapped through in 0.5 s at x1 has one moment, at game time 0, where every act's chain is on its first frame;
+    // 1006:58). Such a sighting is skipped, as one without frames: its line takes its other sightings' decision
+    const am = Object.keys(actR).map(st => base[st][VARIANTS[0]].reduce((x, y) => x + y, 0) / K);
+    if (am.length > 1 && Math.max(...am) - Math.min(...am) < 1e-6) return null;
     const idle = await grid('act_normal_w');
     if (idle) base.idle = loopPM(idle);
     // faces (see the header): on the act scoring best per variant, each extra face; the best one and its gain

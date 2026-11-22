@@ -92,3 +92,13 @@ The viewer's face layer does what the client does: a face named with an act (or 
 its `_w` loop, a line without a motion keeps it, the next motion call clears it. The scores sit at the renderer's
 measured fidelity on client captures (renderer-fidelity.md: face 0.93, card 0.97 held out). Blinks keep their random
 timer (one viewer blink on F07 at 0.8 s).
+
+## No motion evidence (2026-11-22)
+
+The first chapter 0-1 run failed its check on one sighting: 1006:58 in `sb_62yh94R-XpI` at 187.5 s scored every act
+0.3827. The line was up 0.5 s; at x1 only one moment fits (0.3 s), and straightbet's offset −0.3 puts it at game time
+0.0, where every act's chain is on its first frame, so every act renders the same pose (at x5 the same half second had 6
+moments). `motion_run.js` now skips a sighting whose acts all score the same (as one without frames); its line takes its
+other sightings' decision. Section 1006 was rerun and spliced into `motions_ch01.json` (lines 58 and 135 skipped, 136's
+previous-line context changed; nothing else), which then passed the check. Of 5,421 straightbet sightings in chapters
+0-1, 61 have one moment and 165 two; ties among acts are rare on them (2 of 45, 9 of 83 act decisions).

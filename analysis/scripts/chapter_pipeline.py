@@ -454,7 +454,8 @@ class Ctx01:
         self.tag = 'ch01'
         self.state = os.path.join(D, 'batch', 'ch01')
         os.makedirs(self.state, exist_ok=True)
-        self.files = sorted(os.path.basename(p) for p in glob.glob(os.path.join(A, 'scenario', 'ch00[01]_s*.json')))
+        self.files = sorted(os.path.basename(p) for p in glob.glob(os.path.join(A, 'scenario', 'ch00[01]_s*.json'))
+                            if not p.endswith('.videos.json'))      # (the sections' clip lists are not sections)
 
     def videos(self):
         v = set()
