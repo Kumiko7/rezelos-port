@@ -14,7 +14,8 @@
 # COOKIES_BROWSER=firefox (batch.sh, 2026-11-22): on a bot block the blocked video opens in that browser (to sign in to
 # YouTube or pass its check there) and yt-dlp goes on with that browser's YouTube session (--cookies-from-browser), from
 # 2 min later; blocked again with the session, the browser opens again (at most every 30 min) and the waits above apply.
-# Until the first block no cookies are used.
+# Until the first block no cookies are used. COOKIES_FLAG=<file> (batch.sh): written on that block, so later runs (one
+# per playlist) start with the session instead of meeting the block again; delete it to go back to no cookies.
 { # the whole script is one block, read before it runs: editing the file cannot break a running copy
 dir=$1; shift
 mkdir -p "$dir"
@@ -22,6 +23,7 @@ failed=()
 n=0
 blocks=0
 use_cookies=0
+[ -n "$COOKIES_BROWSER" ] && [ -n "$COOKIES_FLAG" ] && [ -f "$COOKIES_FLAG" ] && use_cookies=1
 opened=0          # when the browser was last opened (s since the epoch)
 i=0
 total=$(cat "$@" | cut -d'|' -f1 | grep -c .)
@@ -49,6 +51,7 @@ for pl in "$@"; do
         if [ -n "$COOKIES_BROWSER" ] && [ "$use_cookies" = 0 ]; then
           # first block: the browser's YouTube session from now on, after a look in the browser
           use_cookies=1
+          [ -z "$COOKIES_FLAG" ] || date > "$COOKIES_FLAG"
           open_browser "$id"
           say "$i/$total $id ($(basename "$pl")): YouTube's bot block; opened $COOKIES_BROWSER (sign in to YouTube / pass the check there), retrying with its session at $(date -d '+2 min' '+%H:%M')"
           sleep 120

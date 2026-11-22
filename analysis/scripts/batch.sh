@@ -65,13 +65,13 @@ wait_gpu() {
 # ---- download lane
 lane_download() {
   echo "== started $(date)"
-  COOKIES_BROWSER=firefox MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1440 analysis/scripts/download_playlists.sh "$SB_DIR" $(lists_of sb) || exit
+  COOKIES_BROWSER=firefox COOKIES_FLAG=$B/download.cookies MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1440 analysis/scripts/download_playlists.sh "$SB_DIR" $(lists_of sb) || exit
   local f
   for f in $(lists_of st); do
     # straightbet videos that failed (a clash, a network error) are retried before each story-channel playlist, so a
     # chapter being read does not wait for the whole story channel
-    COOKIES_BROWSER=firefox MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1440 analysis/scripts/download_playlists.sh "$SB_DIR" $(lists_of sb) || exit
-    COOKIES_BROWSER=firefox MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1920 analysis/scripts/download_playlists.sh "$ST_DIR" "$f" || exit
+    COOKIES_BROWSER=firefox COOKIES_FLAG=$B/download.cookies MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1440 analysis/scripts/download_playlists.sh "$SB_DIR" $(lists_of sb) || exit
+    COOKIES_BROWSER=firefox COOKIES_FLAG=$B/download.cookies MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1920 analysis/scripts/download_playlists.sh "$ST_DIR" "$f" || exit
   done
   now "finished $(date '+%m-%d %H:%M')"
   echo "== finished $(date)"
