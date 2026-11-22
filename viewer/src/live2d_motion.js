@@ -202,17 +202,22 @@ export class Animator {
   async play(name, fade = ACT_FADE) {
     if (this.ownPrefix && name.startsWith(this.ownPrefix)) name = `AC_${this.id}_` + name.slice(this.ownPrefix.length);
     const seq = ++this.seq;
+    // AC_<id>__default is detection's name for the idle state, not a clip to play. 18 models (emilia01 and Emilia's other
+    // looks, mimi01, rom01, lucas01, ...) ship a file under that name: a static rest pose with no _w loop after it. Played
+    // as an act, it held the character still on every later line until its next act (2026-11-22).
+    const isIdle = /__default$/i.test(name);
     this.busy = (this.busy || 0) + 1;
     let exit, m, w, idle;
     try {
       // the state the controller goes to after this one (tools/extract_motion_graph.py); without a graph entry, <name>_w
-      exit = await nextState(this.id, name);
-      [m, w, idle] = await Promise.all([this.motion(name), exit ? this.motion(`AC_${this.id}_${exit[0]}`) : null,
+      exit = isIdle ? null : await nextState(this.id, name);
+      [m, w, idle] = await Promise.all([isIdle ? null : this.motion(name),
+        exit ? this.motion(`AC_${this.id}_${exit[0]}`) : null,
         this.act ? null : this.motion(`AC_${this.id}_act_normal_w`)]);
     } finally { this.busy--; }
     if (seq !== this.seq) return;                      // a later play / idle (or a direct set: seq++) wins
     if (!this.act && idle) { this.act = idle; this.actT = 0; }     // a card that just came on: from its default state
-    // No such motion (AC_<id>__default, detection's name for the idle state, has no file): the state stays as it is. It
+    // No such motion, or AC_<id>__default (the idle state): the state stays as it is. It
     // used to return before the line above, so a card whose idle() this call superseded (its load still running: taps
     // fast-forwarding the swap) was left with no state at all and stood frozen in its default pose.
     if (!m) return;

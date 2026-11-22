@@ -858,6 +858,15 @@ offered as choices in play mode.
 - **No save slots.** The client has a single resume point (保存してホームへ, `adv_resume_*`). The shell's save slots are
   its own, drawn with the client's dialog parts.
 
+### Live2D freeze on `__default` (2026-11-22)
+
+- **`AC_<id>__default` is not always missing.** Detection names the idle state `ac_<id>__default`; the player plays it on
+  `card_idle` lines and card changes, and `Animator.play` was meant to leave the state as it is when no such file exists.
+  18 models ship one (emilia01 and Emilia's other looks, mimi01 and Mimi's, rom01, lucas01, mild01, greenmama01,
+  ram_childhood01): a 1 s static rest pose with nothing after it (`_default_w` does not exist). Played as an act, the
+  character held that pose on every line until its next act, which looked like a model frozen until reload. `play()` now
+  never loads `__default`; detection still renders the file as the rest pose.
+
 ### Progression locks and the chapter chart (2026-11-19, `docs/notes/viewer-locks-chart.md`)
 
 - **Lock rules live on the server.** `AdventureSectionUnlockCondition` sends only `{id, text, type}`. The client's one
