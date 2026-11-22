@@ -8,6 +8,12 @@ import { BackgroundFx } from './bgfx.js';
 import { FxEffect, loadFx } from './fx.js';
 
 Live2DModel.registerTicker(PIXI.Ticker);
+// The Cubism Core heap starts at 16 MB and moves to a bigger buffer when a model load needs more (Stage.rebindHeap); about
+// 1.7 MB a model. Reserved up front so a long session rarely moves it; the core rounds the request up to the next power of
+// two above it (128 MB asked gives 256 MB). ?cubismmb=16: the core's default, to test the move.
+Live2DCubismCore.Memory.initializeAmountOfMemory(
+  (+new URLSearchParams(globalThis.location?.search).get('cubismmb') || 128) * 1024 * 1024);
+const LIVE_MODELS = new Set();                        // loaded models, for Stage.rebindHeap
 
 // The canvas scaler matches width (1080); the recordings show a 3:4 screen, so
 // the panel is 1080x1440 (814x1080 in the recordings, scale 1080/814).
@@ -347,11 +353,25 @@ export class Stage {
           // clipping masks (eyes, irises, mouth are drawn through them): pixi-live2d-display renders them into a
           // 256 x 256 buffer, which blurs those edges (?masksize= overrides, for fitting)
           m.internalModel.renderer?.setClippingMaskBufferSize?.(MASK_SIZE);
+          this.rebindHeap(m);
           return m;
         })
         .catch(e => { console.warn('live2d', id, e); return null; }));
     }
     return this.models.get(id);
+  }
+
+  // A model load can move the Cubism Core heap (Animator.heap): every model still on an older heap is given views on the
+  // new one, or it stands still. The heap only grows, so the largest buffer is the current one.
+  rebindHeap(m) {
+    const live = LIVE_MODELS;                         // every Stage's (detection keeps one of its own)
+    live.add(m);
+    m.once('destroy', () => live.delete(m));
+    let heap = null;
+    for (const x of live) { const b = x.animator.heap(); if (!heap || b.byteLength > heap.byteLength) heap = b; }
+    let n = 0;
+    for (const x of live) if (x.animator.heap() !== heap) { x.animator.rebind(); n++; }
+    if (n) console.warn(`Cubism heap grew to ${heap.byteLength >> 20} MB: ${n} model(s) moved onto it`);
   }
 
   get animator() { return this.current?.model?.animator; }

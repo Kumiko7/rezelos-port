@@ -198,6 +198,27 @@ export class Animator {
     this.last = performance.now();
   }
 
+  // The Cubism Core heap the model's arrays are views of. When the core runs out of memory (loading a model) it moves to a
+  // larger buffer, and the views every earlier model holds (the core's parameters / parts / drawables, the framework's
+  // copies of four of them, this.P / this.parts) stay on the old copy: the pose written there never reaches the mesh, and
+  // every model loaded before the move stands still, for good (2026-11-22: 37 models in ch2, heap 16 -> 32 -> 64 MB).
+  heap() { return this.core._model.parameters.values.buffer; }
+
+  // views on the core's current heap, from the model's pointer (Live2DCubismCore.Model's own constructor does the same)
+  rebind() {
+    const raw = this.core._model, C = Live2DCubismCore;
+    raw.parameters = new C.Parameters(raw._ptr);
+    raw.parts = new C.Parts(raw._ptr);
+    raw.drawables = new C.Drawables(raw._ptr);
+    raw.canvasinfo = new C.CanvasInfo(raw._ptr);
+    Object.assign(this.core, {
+      _parameterValues: raw.parameters.values, _partOpacities: raw.parts.opacities,
+      _parameterMaximumValues: raw.parameters.maximumValues, _parameterMinimumValues: raw.parameters.minimumValues,
+    });
+    this.P = raw.parameters;
+    this.parts = raw.parts;
+  }
+
   // fade: seconds of crossfade from the current pose (the controller's Any State transitions: 0.25 s); 0 sets it at once
   async play(name, fade = ACT_FADE) {
     if (this.ownPrefix && name.startsWith(this.ownPrefix)) name = `AC_${this.id}_` + name.slice(this.ownPrefix.length);

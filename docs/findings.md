@@ -858,8 +858,18 @@ offered as choices in play mode.
 - **No save slots.** The client has a single resume point (保存してホームへ, `adv_resume_*`). The shell's save slots are
   its own, drawn with the client's dialog parts.
 
-### Live2D freeze on `__default` (2026-11-22)
+### Live2D freeze (2026-11-22)
 
+- **The Cubism Core heap moves, and the models loaded before stand still.** The core starts with a 16 MB heap and, when a
+  model load needs more, copies it into a bigger buffer. Every model holds typed-array views of its parameters, parts and
+  drawables (the core's, four cached by pixi-live2d-display's CubismModel, the Animator's), and those stay on the old
+  copy: the pose is still computed and written, but the mesh never sees it. Every model loaded before the move freezes at
+  once, until a reload. Fast skipping through chapter 2 loads models quickly (37 by 2711: heap 16 -> 32 -> 64 MB, 35 of
+  them on dead copies). Fix: `Stage.rebindHeap` gives every older model views on the current heap after each load
+  (`Animator.rebind`: new `Parameters` / `Parts` / `Drawables` / `CanvasInfo` from the model pointer), and the heap is
+  reserved at 256 MB up front (`initializeAmountOfMemory(128 MB)`, which the core rounds up to the next power of two above
+  the request). `?cubismmb=16` brings back the old size to test the move (45 models: 16 -> 32 MB, 17 models moved, all
+  moving).
 - **`AC_<id>__default` is not always missing.** Detection names the idle state `ac_<id>__default`; the player plays it on
   `card_idle` lines and card changes, and `Animator.play` was meant to leave the state as it is when no such file exists.
   18 models ship one (emilia01 and Emilia's other looks, mimi01 and Mimi's, rom01, lucas01, mild01, greenmama01,
