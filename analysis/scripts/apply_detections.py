@@ -46,7 +46,7 @@ With --ann and --scenario the annotated copies are read from and updated in <ann
 copies go to <output dir>; the viewer's placement.json is left alone (a scratch run). --detect reads the
 overlays (bg.json, cards.json, ...) from another directory than archive/detect.
 """
-import collections, glob, hashlib, json, os, re, shutil, sys
+import fnmatch, collections, glob, hashlib, json, os, re, shutil, sys
 
 ARCHIVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive')
 ANN = os.path.join(ARCHIVE, 'rebuild', 'annotated')
@@ -291,6 +291,36 @@ def apply_scene_outfits(lines, readings, groups, stats, forced=None, name=None):
             x['character'] = NL.join(cast)
             if any(m.strip() for m in motions):
                 x['motion'] = NL.join(motions)
+
+
+def apply_outfit_swaps(lines, entries, stats):
+    """'outfit_swaps' overrides (2026-11-22): {"sections": "<glob of section files>", "from": model, "to": model,
+    "reason"}. Every cast entry `from` becomes `to`, its act carried over (motion_for), after the scene outfit votes.
+    For a look-alike the cards confuse all through a part of the story, checked on a frame of every scene it is in
+    (chapter 3: subaru_gown01, a grey robe, on 1,261 lines that show the prison stripes). Single lines that really
+    wear `from` take a 'lines' override, which applies after this."""
+    for e in entries:
+        for x in lines:
+            cast = x['character'].split(NL) if x.get('character') else []
+            if e['from'] not in [c.strip() for c in cast]:
+                continue
+            motions = (x['motion'].split(NL) if x.get('motion') else []) + [''] * len(cast)
+            motions = motions[:len(cast)]
+            src = x.setdefault('_src', {})
+            src.setdefault('data_character', x['character'])
+            for i, c in enumerate(cast):
+                if c.strip() == e['from']:
+                    cast[i] = e['to']
+                    if motions[i].strip():
+                        src.setdefault('data_motion', x.get('motion', ''))
+                        # an "act,face" pair maps part by part (motion_for takes one name)
+                        parts = [motion_for(e['to'], m) for m in motions[i].split(',')]
+                        motions[i] = ','.join(m for m in parts if m)
+            x['character'] = NL.join(cast)
+            if any(m.strip() for m in motions):
+                x['motion'] = NL.join(motions)
+            src.setdefault('override', {}).setdefault('outfit_swap', e['reason'])
+            stats[f"outfit swap {e['from']} -> {e['to']}"] += 1
 
 
 def tagged_speakers():
@@ -1332,6 +1362,7 @@ def main():
     scene_forced = collections.defaultdict(dict)
     for e in ovr.get('scenes', []):
         scene_forced[e['section']][(e['scene'], e['family'])] = e['outfit']
+    swaps = ovr.get('outfit_swaps', [])     # a model the cards confuse with another across a run of sections
     line_ovr, link_ovr = collections.defaultdict(list), collections.defaultdict(list)
     for e in ovr.get('lines', []):
         line_ovr[e['section']].append(e)
@@ -1532,6 +1563,7 @@ def main():
                         d6_stats[f'confident, {len(e["sightings"])} sighting(s)'] += 1
         apply_shown_cards(lines, speaker_fam, tagged, shown_stats)
         apply_scene_outfits(lines, readings, groups, outfit_stats, scene_forced.get(name), name)
+        apply_outfit_swaps(lines, [e for e in swaps if fnmatch.fnmatch(name, e['sections'])], ovr_stats)
         strip_commands(lines)           # (before apply_bgm / apply_sfx, which rebuild stopbgm / stopse in the free slots)
         # a choice's reward: what the points bar gained across it, in each recording that took
         # an option (straightbet took both). The bar counts up during the following line, so

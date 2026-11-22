@@ -977,6 +977,12 @@ offered as choices in play mode.
     bias turned Otto and Ricardo out of their prison clothes; the moved lines likewise. Six `scenes` overrides force
     the prison outfits the frames show. `subaru_gown01` is a grey robe, not the prison stripes (`subaru_prison01`):
     chapter 3's wide use of it is for its manual pass, as are 3048:75 / 95 (a cat-eared child in stripes read as Ram).
+- **Chapter 3's robe was the prison stripes, everywhere.** subaru_gown01 (a grey robe) was on 1,261 lines, against 435
+  subaru_prison01; scenes mixed both. A contact sheet of two frames from each of the 57 scenes with the robe showed the
+  stripes in every one. The two share head and collar, so the card and outfit scores tie and the scene votes go either
+  way. Fixed by one `outfit_swaps` override (new: one model for another over a glob of sections, acts carried over,
+  "act,face" pairs part by part): 1,261 lines, nothing else moved. Rule for later chapters: a chapter-wide wrong value
+  is fixed once from a per-scene sample, not line by line (x4-chapter-pipeline.md, manual step 2).
 
 ## Re-running the pipeline
 

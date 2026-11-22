@@ -45,6 +45,20 @@ The family's outfit on every line of that scene (`_src.scene`), forced through t
 (`apply_scene_outfits`). Use it when the path flips between near-twin outfits (ears, a mantle, a marking), which the
 scores cannot separate (`ch1-lock.md`).
 
+### `outfit_swaps`: one model for another across sections
+
+```json
+{"sections": "ch003_s*.json", "from": "subaru_gown01", "to": "subaru_prison01", "reason": "..."}
+```
+
+- Every cast entry `from` in the matching section files (a glob) becomes `to`, after the scene outfit votes; its act
+  goes over to the new model (`motion_for`, an "act,face" pair part by part). The line keeps `_src.data_character`
+  and `_src.override.outfit_swap`.
+- For a look-alike the cards confuse all through a part of the story. Fix it once here, not line by line: check a frame
+  of every scene that has `from` (two per scene on one contact sheet), and swap only when none shows it. A line that
+  really wears `from` takes a `lines` override, which applies after the swap.
+- Chapter 3 (2026-11-22): subaru_gown01 (a grey robe) on 1,261 lines, every sampled frame the prison stripes.
+
 ### `lines`: published fields of one line
 
 ```json

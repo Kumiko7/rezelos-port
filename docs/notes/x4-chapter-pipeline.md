@@ -73,6 +73,12 @@ chapter's lane shows `finished`:
    build rule now (`build_sections.py`, 2026-11-22): the reloaded choice joins its first showing and the route's last
    line ends. Route choices read as plain lines are still found by hand: a `setjunction` line with one branch, option
    labels in `_src.choices`, a later copy of the line followed by another path; the fix is a `choices` override.
+   - **Chapter-wide problems are fixed once, here, not left to the per-line Haiku stage.** When the same wrong value
+     shows up across many scenes (an outfit look-alike, a background the detector keeps picking), count it by scene,
+     look at a contact sheet with a frame or two per scene, and fix it with one rule-like override: `outfit_swaps`
+     (a model for another over a glob of sections) or `scenes` (an outfit for a scene). Exceptions the sample missed
+     are rare and the Haiku stage still finds them line by line. Chapter 3: subaru_gown01 -> subaru_prison01 on
+     1,261 lines (57 scenes sampled, all stripes).
 3. **Choices (wiki).**
    - The wiki list: `archive/external/choices_chN.json` (the chapter's Gamerch episode pages; chapter 2's in
      `docs/notes/x5-ch2-choices-links.md`), and the episode-to-section map in `reconcile_choices.py`
