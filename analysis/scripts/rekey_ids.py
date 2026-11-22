@@ -37,8 +37,8 @@ def id_map(old_dir, new_dir):
 
 
 def section_name(v):
-    if isinstance(v, int):
-        return 'ch000_s1.json' if v == 1 else f'ch001_s{v}.json'
+    if isinstance(v, int):          # 1 -> the prologue; 1048 -> ch001_s1048.json, 2012 -> ch002_s2012.json (2026-11-22:
+        return 'ch000_s1.json' if v == 1 else f'ch{v // 1000:03d}_s{v}.json'   # it was ch001_ for every chapter)
     if isinstance(v, str) and re.fullmatch(r'ch\d+_s\d+\.json', v):
         return v
     if isinstance(v, str) and v.isdigit():

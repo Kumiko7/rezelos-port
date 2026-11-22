@@ -124,9 +124,19 @@ def replay_starts(items, bounds):
         if not lab:
             continue
         if reached.get(lab[0], -1) >= lab[1]:
-            back = [it['start'] for it in items if s - REPLAY_BACK <= it['start'] < s
+            back = [it for it in items if s - REPLAY_BACK <= it['start'] < s
                     and any('分岐発生' in e for e in it.get('extras', []))]
-            out[i] = max(back) if back else s
+            if back:
+                b = max(back, key=lambda it: it['start'])
+                # a reload shows a choice line the recording showed before; a choice shown for the first time is a
+                # branch going on into a lower-numbered scene of the section (2026-11-22: 2012's エミリアたん goes from
+                # scene 52 to 51; taken as a replay, the 64 lines after it became the section's backbone)
+                if not any(key(it['text']) == key(b['text']) for it in items if it['start'] < b['start'] - 1):
+                    reached[lab[0]] = lab[1]
+                    continue
+                out[i] = b['start']
+            else:
+                out[i] = s
         reached[lab[0]] = lab[1]
     return out
 

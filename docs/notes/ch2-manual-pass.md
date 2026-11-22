@@ -72,10 +72,41 @@ finished (motions redone at x1, e7623cb). Chapter 2 is locked: `LOCKED` in `appl
 - **2013:122-186 are 2012's 使用人の日々** (scene 51, after the エミリアたん option), all from 2012's recording
   sb_3qTrMqLyyAI 343-576 s. 2013's own recording never plays them. The build hung them off line 1 as a labelless
   fork, and they end in a replay of the 捗る妄想 choice.
-- The false fork is dropped and 183 finished. The stretch is now unreachable (65 lines; `c2_dropped` /
-  `find_dead_ends` "unreachable").
-- **Not done:** moving it into 2012, after 2012:71. That is a rebuild-level change: section assignment in
-  `build_sections.py`, then `--relock`. Until then 2012's 本編 route ends at 71 without 使用人の日々.
+- **Moved into 2012 by a rebuild (2026-11-22, the same day).** Two build rules were wrong:
+  - `scene_cards.py` gave the second 使用人の日々 card (341 s) to 2013's 使用人の日々2. After 2012's scene 52 (not an
+    END), 2012's scene 51 got no bonus (its number is lower), while 2013's got the next-section bonus.
+    - Now the next section starts only after an END scene, and another scene of the current section gets +20 (less
+      than a later scene's bonus; the current scene's own card counts too, for a reload).
+    - Run on every chapter's cards: chapter 1 unchanged; chapter 2 the one card; chapter 3 two cards of the 第12話
+      recordings, which move to the sections the recordings' titles name (3056 / 3058). Chapter 3 is not rebuilt yet.
+  - `build_sections.py` (`replay_starts`) took the first showing of the 捗る妄想 choice (326.7 s) as a reload, because
+    the card after it names a lower-numbered scene. The 64 lines after it became the backbone and the choice became
+    line 1. A reload shows a choice line the recording showed earlier; a first showing is not a reload any more.
+- Rebuilt staged (`archive/scenario_build_ch2_new`, the build, choice and voice steps). Only 2012 (128 -> 192 lines)
+  and 2013 (186 -> 121) differ; placed, then:
+  - `rekey_detections.py` (cards, faces, bg), `rekey_ids.py`, `rekey_line_overlays.py`;
+  - `move_section_lines.py` (new): the moved lines' records from 2013 to 2012 (cards, bg, points, motions, barks,
+    voices, commands, quakes, text fixes, wiki choices);
+  - the moved lines' card and bg records, which `rekey_detections.py` drops as "line removed", put back from the
+    backup through the same mover.
+- **`rekey_ids.py` named every numeric section `ch001_s…`.** Chapter 2's ids under `{"sec": 2012}` were never
+  translated (voices, barks, wiki choices). Fixed: `ch{N:03d}_s…`. Found when 7 voices of 2012 went missing after the
+  re-key.
+- Overrides for the rebuilt 2012:
+  - removed: the 2012:71 finish and 2013's fork drop and 183 finish;
+  - the ロズワール邸の面々 route choice (65): 職を優先 -> 使用人の日々 (67), 欲を優先 -> Roswaal's answer (66);
+  - links 66 -> 捗る妄想 (131), 132 -> the 捗る妄想 choice (129), エミリアたん's 134 -> 使用人の日々 (67);
+  - 128 finished (使用人の日々 ends 本編);
+  - scene tags 66 -> 40, 129 -> 52;
+  - 133 `talk_chara` 1 (Puck's own line; the rebuild donated no server metadata).
+- Result: 2012 ends on 本編 (128) and IF：ロズワール (188), every line reachable but 130 (a reload reading). 2013 is
+  2013's own recording only, all reachable.
+  - Field diff against the backup (`ch2_rebuild_before_20261122_1713`), lines matched by sighting: 65 lines moved
+    from 2013 to 2012. Fields changed: the choice fields of 65 and 129, the links, and one `bg_music` (the first line
+    of IF：ロズワール now names its track, its predecessor in the file being another line).
+  - The key lock 101001 stays on 129's ラムとレム.
+  - Compare 2012:63-69, 126-136: text and speaker 9/9; scene lower at zoom 1 (best fit 1.111, as for every straightbet
+    recording) and on long lines still typing.
 
 ## Checks
 

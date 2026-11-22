@@ -245,7 +245,10 @@ line holds), fix the rule that dropped it (`assemble.good_unit`, `build_sections
   python -I -X utf8 analysis/scripts/apply_voices.py archive/scenario_build archive/voice/asr_ch01.json archive/voice_report.json   # system Python (pykakasi)
   $P analysis/scripts/finalize_rebuild.py archive/scenario_build
   for f in cards faces bg; do $P analysis/scripts/rekey_detections.py $B/annotated archive/rebuild/annotated archive/detect/$f.json archive/detect/$f.json; done
-  $P analysis/scripts/rekey_ids.py $B/annotated archive/rebuild/annotated archive/detect/{voice_cues,voice_grunts,voice_gaps,choices_wiki,music_fixes,commands,slot2_waits,fog}.json analysis/overrides/lines.json
+  $P analysis/scripts/rekey_ids.py $B/annotated archive/rebuild/annotated archive/detect/{voice_cues,voice_grunts,voice_gaps,choices_wiki,music_fixes,commands,slot2_waits,fog,barks,quake_review,voice_gap_scores,commands_detect}.json analysis/overrides/lines.json
+  # lines the rebuild moved to another section (2026-11-22): their records follow them. Card and bg records of moved
+  # lines are dropped by rekey_detections.py: run the mover on the backup's copies and append what it moved
+  $P analysis/scripts/move_section_lines.py $B/annotated archive/rebuild/annotated <old sec> <new sec> archive/detect/<files>.json
   ls archive/detect/fx_*_review.json archive/detect/fx_rank_cutin.json archive/detect/fx_se_cutin.json | xargs $P analysis/scripts/rekey_line_overlays.py
   $P analysis/scripts/apply_detections.py --relock
   ```

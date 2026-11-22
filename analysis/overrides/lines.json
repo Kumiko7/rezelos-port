@@ -1095,6 +1095,16 @@
       },
       "reason": "the same monologue on the 姉妹 route: maid Rem (rem01) on black in sb_iMoatX3Lgys 363-392 s; the speaker fallback picked rem_childhood01",
       "tag": "ch2-fog-review"
+    },
+    {
+      "section": "ch002_s2012.json",
+      "scenario_id": 133,
+      "video": "sb_3qTrMqLyyAI",
+      "t": 333.333,
+      "set": {
+        "talk_chara": "1"
+      },
+      "reason": "Puck speaks (「ボク、そういう冗談は好かないなあ」) and his card is the one shown (pack01, card detection): the card talks. The 2026-11-22 rebuild donated no server metadata to this line (talk_chara 0); the old build had 1."
     }
   ],
   "links": [
@@ -1865,14 +1875,6 @@
       "finish": true
     },
     {
-      "section": "ch002_s2012.json",
-      "scenario_id": 71,
-      "video": "sb_3qTrMqLyyAI",
-      "t": 336.0,
-      "finish": true,
-      "reason": "The 本編 route of 2012 ends after エミリアたん (71, 「ここで働かせてください！」); the recording goes on with 使用人の日々, which the build placed at the start of 2013 (2013:122-183, sb_3qTrMqLyyAI 343+), and 72 is IF：ロズワール after a reload."
-    },
-    {
       "section": "ch002_s2041.json",
       "scenario_id": 130,
       "video": "sb_w7GPxyjLluo",
@@ -1913,24 +1915,51 @@
       "reason": "別れる ends the 本編 route of 1041 (遭遇, scene 7, END): after Elsa's 「ふふふ……」 the section-end transition plays (sb_IP058TxVCCQ 263.9-267), then the recording reloads choice 53 and takes 引き止める (banner IFルート：オットーへ移行, 足止め). Without the finish 別れる ran into the IF scene, so 1041 never ended on 本編 and 1042 could never open."
     },
     {
-      "section": "ch002_s2013.json",
-      "scenario_id": 1,
-      "video": "sb_JWERuOaFTS8",
-      "t": 5.333,
-      "drop": {
-        "scenario_id": 122,
+      "section": "ch002_s2012.json",
+      "scenario_id": 66,
+      "video": "sb_3qTrMqLyyAI",
+      "t": 311.333,
+      "branch": 0,
+      "to": {
+        "scenario_id": 131,
+        "video": "sb_3qTrMqLyyAI",
+        "t": 321.0
+      },
+      "reason": "欲を優先 goes on into 捗る妄想 (the card at 318.8 s, then 131 at 321.0 s); the rebuild ran Roswaal's answer on into 使用人の日々, which follows only after the next choice."
+    },
+    {
+      "section": "ch002_s2012.json",
+      "scenario_id": 132,
+      "video": "sb_3qTrMqLyyAI",
+      "t": 324.667,
+      "branch": 0,
+      "to": {
+        "scenario_id": 129,
+        "video": "sb_3qTrMqLyyAI",
+        "t": 569.667
+      },
+      "reason": "捗る妄想's place card (324.7 s) is followed by the choice 「さぁ、望みを言ってごらん」 (326.7 s); the rebuild ended the line on itself."
+    },
+    {
+      "section": "ch002_s2012.json",
+      "scenario_id": 134,
+      "video": "sb_3qTrMqLyyAI",
+      "t": 336.0,
+      "branch": 0,
+      "to": {
+        "scenario_id": 67,
         "video": "sb_3qTrMqLyyAI",
         "t": 343.333
       },
-      "reason": "A labelless fork the build hung off line 1: 122-186 are 2012's 使用人の日々 (scene 51, after エミリアたん), all from 2012's recording sb_3qTrMqLyyAI 343-576 s; 2013's own recording sb_JWERuOaFTS8 never plays them. The content belongs in 2012 (a rebuild-level move); until then it stays out of 2013's path."
+      "reason": "After エミリアたん (Puck 333.3 s, Subaru 336.0 s) the recording shows the 使用人の日々 card (341 s) and the scene from 343.3 s: the flow chart at 339.5 s marks 使用人の日々 NEXT. The rebuild ran 134 on into IF：ロズワール."
     },
     {
-      "section": "ch002_s2013.json",
-      "scenario_id": 183,
+      "section": "ch002_s2012.json",
+      "scenario_id": 128,
       "video": "sb_3qTrMqLyyAI",
       "t": 561.333,
       "finish": true,
-      "reason": "The end of 2012's 使用人の日々 stretch (sb_3qTrMqLyyAI 561.3 s): the recording then reloads the 捗る妄想 choice (184, a copy of 2012:69) and 185 copies 2012:74. Ends the stretch instead of a dead end."
+      "reason": "使用人の日々 (scene 51, 本編 END) ends here (561.3 s); the recording then reloads the 捗る妄想 choice (569.7 s, the same line as 129) to take ラムとレム."
     }
   ],
   "remove": [
@@ -2086,7 +2115,7 @@
     },
     {
       "section": "ch002_s2012.json",
-      "scenario_id": 69,
+      "scenario_id": 129,
       "video": "sb_3qTrMqLyyAI",
       "t": 326.667,
       "route": true,
@@ -2096,7 +2125,7 @@
           "label": "エミリアたん",
           "reply": "じゃあ……褒美はエミリアたんを\n……なんつって",
           "to": {
-            "scenario_id": 70,
+            "scenario_id": 133,
             "video": "sb_3qTrMqLyyAI",
             "t": 333.333
           }
@@ -2105,7 +2134,7 @@
           "label": "ラムとレム",
           "reply": "たとえば、そこの双子って言ったら、\n可能なのかよ？",
           "to": {
-            "scenario_id": 72,
+            "scenario_id": 135,
             "video": "sb_3qTrMqLyyAI",
             "t": 583.667
           }
@@ -2229,6 +2258,35 @@
         }
       ],
       "reason": "The build had the targets the wrong way round: the first recording takes 屋敷に残る (choice record taken 1) and goes on with 206 (sb_9Q6Wd_Gzd6I 896.5, Subaru: he cannot leave), into 鈍感さの利点 (5050, the scene key 105801 opens); the replay at 1234.8 takes 屋敷を出る and goes on with 261 (1245.2), then アーラム村 (8010, IFルート：ペトラ)."
+    },
+    {
+      "section": "ch002_s2012.json",
+      "scenario_id": 65,
+      "video": "sb_3qTrMqLyyAI",
+      "t": 289.5,
+      "route": true,
+      "taken": 0,
+      "options": [
+        {
+          "label": "職を優先",
+          "reply": "だったら、俺の願いはひとつだ！\n俺をこの屋敷で雇ってくれ！",
+          "to": {
+            "scenario_id": 67,
+            "video": "sb_3qTrMqLyyAI",
+            "t": 343.333
+          }
+        },
+        {
+          "label": "欲を優先",
+          "reply": "思いのまま、か……。\nそう言われちまうと、\nイケない妄想が捗っちまうような……",
+          "to": {
+            "scenario_id": 66,
+            "video": "sb_3qTrMqLyyAI",
+            "t": 311.333
+          }
+        }
+      ],
+      "reason": "The ロズワール邸の面々 route choice, read as a plain line: sb_3qTrMqLyyAI 290-295 shows 職を優先 (left, taken; Ram's 「……へくち」, which the OCR never read, then the 使用人の日々 card at 302.5) and 欲を優先 (right, taken on the replay at 304-310; Roswaal answers, 66). 職を優先 goes to 使用人の日々 (scene 51), whose lines the recording plays after the other route reaches it (343 s on). The wiki (本編2) has the same two options."
     }
   ],
   "scene_tags": [
@@ -2256,6 +2314,26 @@
         "t": 1245.167
       },
       "reason": "Subaru's line after 屋敷を出る (sb_9Q6Wd_Gzd6I 1245.2) is still 宣告 (5040): the next line opens アーラム村 (8010). Tagged 5050 (鈍感さの利点, the other option's scene), it made the scene key 105801 lock both options."
+    },
+    {
+      "section": "ch002_s2012.json",
+      "scene": 40,
+      "from": {
+        "scenario_id": 66,
+        "video": "sb_3qTrMqLyyAI",
+        "t": 311.333
+      },
+      "reason": "Roswaal's answer to 欲を優先 (311.3 s) is still ロズワール邸の面々 (scene 40): it comes before the 捗る妄想 card (318.8 s); the build tagged it 51 from the 使用人の日々 card the recording showed before the replay."
+    },
+    {
+      "section": "ch002_s2012.json",
+      "scene": 52,
+      "from": {
+        "scenario_id": 129,
+        "video": "sb_3qTrMqLyyAI",
+        "t": 569.667
+      },
+      "reason": "The 捗る妄想 choice is in 捗る妄想 (scene 52, after the card at 318.8 s); its replay sighting at 569.7 s made the build tag it 51. Scene key 101001 (source 捗る妄想) locks its ラムとレム option."
     }
   ]
 }

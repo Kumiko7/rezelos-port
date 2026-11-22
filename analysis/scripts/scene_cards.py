@@ -61,7 +61,7 @@ def main():
     for f in sys.argv[4:]:
         name = os.path.splitext(os.path.basename(f))[0]
         rows = [json.loads(l) for l in open(f, encoding='utf-8')]
-        cur_sec, cur_scene, out = None, 0, []
+        cur_sec, cur_scene, cur_end, out = None, 0, False, []
         for e in card_events(rows):
             if e['clear']:
                 out.append(dict(e, sec=cur_sec, scene=None))
@@ -72,14 +72,21 @@ def main():
                 if cur_sec is not None:
                     if s['sec'] == cur_sec and s['scene'] > cur_scene:
                         score += 40 - min(20, s['scene'] - cur_scene - 1)
-                    elif s['sec'] in sections[cur_sec]['next_section_id']:
-                        score += 30
+                    elif s['sec'] == cur_sec and (not cur_end or s['scene'] == cur_scene):
+                        # a section's scenes are not numbered in play order (2012: 40, then 51 or 52 by the choice; 52's
+                        # エミリアたん goes on to 51): until an END scene the next card stays in the section; less than a
+                        # later scene's bonus. The current scene's own card again (a reload) counts too: 1002 has
+                        # 異世界の味 as scene 4 and 37, and 37's card shown again, its route read as 本編, must stay 37
+                        score += 20
+                    elif s['sec'] in sections[cur_sec]['next_section_id'] and cur_end:
+                        score += 30         # the next section starts only after an END scene (2026-11-22: 2012:52 ->
+                                            # 2013:60 使用人の日々2 beat 2012:51 使用人の日々)
                 cands.append((score, s))
             score, best = max(cands, key=lambda c: c[0])
             if score < 90:
                 out.append(dict(e, sec=None, scene=None, note='unmatched title'))
                 continue
-            cur_sec, cur_scene = best['sec'], best['scene']
+            cur_sec, cur_scene, cur_end = best['sec'], best['scene'], best['end']
             out.append(dict(e, sec=best['sec'], scene=best['scene'], scene_name=best['name'], anime=best['anime'],
                             scene_end=best['end'], score=round(score, 1)))
         res[name] = out

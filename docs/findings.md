@@ -922,8 +922,11 @@ offered as choices in play mode.
 - **Quakes at chapter scale.** A band from chapter 1's straightbet verdicts (peak-to-peak <= 11, 6-11 frames) holds
   96% quakes there. On chapter 2 a sample read on the sheets gave 23 of 24, so the band took 474 of 674 events and the
   other 200 were read.
-- **2013 holds 2012's 使用人の日々** (65 lines from 2012's recording) on a false line-1 fork. Unreachable for now; moving
-  it into 2012 needs a rebuild.
+- **2013 held 2012's 使用人の日々** (65 lines from 2012's recording); moved back by a rebuild. A section's scene numbers
+  are not its play order: 2012 goes 40 -> 52 -> 51 on the エミリアたん path. `scene_cards.py` (next section only after an
+  END scene) and `build_sections.py` (a first showing of a choice is not a reload) assumed they were.
+- **`rekey_ids.py` treated every numeric section as chapter 1** (`ch001_s2012.json`): chapter 2+ ids stored as
+  `{"sec": N}` were never re-keyed after a rebuild. Fixed.
 
 ## Re-running the pipeline
 
