@@ -26,7 +26,19 @@ apply_detections.py applies it after the background step (fog: true -> the fog a
 fog);
 review_commands.py writes `playfx,adv_ef_black_fog` on each onset line (class playfx_fog).
 
-usage: fog_episodes.py
+usage: fog_episodes.py --chapter N [--chapter M ...]   only those chapters' entries are rebuilt; every other entry of
+                                                     fog.json stays as it was (2026-11-22: a full rebuild re-derived
+                                                     chapter 1's episodes against today's lines and moved 9 locked lines)
+       fog_episodes.py --all                         rebuild every chapter
+       fog_episodes.py --review <fog_verdicts.json>  (stronger model, after checking them) merge the Haiku stage's fog
+                                                     decisions (review_lines.py export) into archive/detect/fog_review.json;
+                                                     then run with --chapter N
+
+fog_review.json (2026-11-22): per-line fog decisions on labels no episode or NOT_FOG entry covers, {"lines": {line key:
+{section, scenario_id, fog, reason}}}. fog: false -> a black screen with a card (no fog, black background, as NOT_FOG);
+fog: true -> the label stays (the background step's fog). A rule "no level event on the label's first line or the one
+before -> black screen" was tried and dropped: chapter 1's 1025 and 1026 fogs come in from black with no level event,
+and chapter 2's recordings were never level-matched (docs/findings.md, 2026-11-22).
 """
 import collections, json, os, sys
 
@@ -34,6 +46,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fx_review  # noqa: E402
 
 OUT = os.path.join(fx_review.ROOT, 'archive', 'detect', 'fog.json')
+REVIEW = os.path.join(fx_review.ROOT, 'archive', 'detect', 'fog_review.json')
 BLACK = 'adv_bg001_black'
 EPISODES = [
     ('ch001_s1009.json', '05_XBX05ziMNiU|480.0', '05_XBX05ziMNiU|504.833', (), 'enters on 82 (level event sb_5fbYcBgnE9Q|512.1; 05_ shows it 3 s before 83); a clip follows 86'),
@@ -100,12 +113,43 @@ NOT_FOG = [('ch001_s1029.json', 'sb_dPJL3kF3aGI|1247.667', '210: no fog in eithe
 ]
 
 
+def chapters_arg(argv):
+    """--chapter N (repeatable) -> {N, ...}; --all -> None (every chapter). Neither: an error, so that no run rewrites
+    a locked chapter by accident."""
+    if '--all' in argv:
+        return None
+    ch = {int(argv[i + 1]) for i, a in enumerate(argv) if a == '--chapter'}
+    if not ch:
+        sys.exit('give --chapter N (or --all to rebuild every chapter)')
+    return ch
+
+
+def chapter_of(section):
+    return int(section[2:5])
+
+
+def merge_review(path):
+    new = json.load(open(path, encoding='utf-8'))['lines']
+    old = json.load(open(REVIEW, encoding='utf-8')) if os.path.exists(REVIEW) else {'meta': {
+        'note': "fog decisions on single labels (review_lines.py verdict ... fog|black, checked by a stronger model); "
+                "read by fog_episodes.py"}, 'lines': {}}
+    old['lines'].update(new)
+    json.dump(old, open(REVIEW, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('merged', len(new), 'decisions into', REVIEW, '(now', len(old['lines']), ')')
+
+
 def main():
+    if '--review' in sys.argv:
+        return merge_review(sys.argv[sys.argv.index('--review') + 1])
+    chapters = chapters_arg(sys.argv[1:])
+    mine = (lambda sec: True) if chapters is None else (lambda sec: chapter_of(sec) in chapters)
     lines = fx_review.line_index()
     pos = {(l['section'], l['scenario_id']): l for l in lines}
     by_key = {(l['section'], l['key']): l['scenario_id'] for l in lines}
     out = {}
     for n, (sec, ka, kb, extra, why) in enumerate(EPISODES):
+        if not mine(sec):
+            continue
         a, b = by_key[(sec, ka)], by_key[(sec, kb)]
         ids = [i for i in range(a, b + 1)] + [by_key[(sec, k)] for k in extra]
         eps = [pos[(sec, i)] for i in ids if (sec, i) in pos]   # a missing id: a route not recorded
@@ -117,10 +161,26 @@ def main():
                              'episode': n, 'had_label': 'fog' in l['effect'], 'reason': why,
                              **({'lead_in': 'black line before the picture: keeps its black background'} if i in lead else {})}
     for sec, k, why, *bg in NOT_FOG:
+        if not mine(sec):
+            continue
         i = by_key[(sec, k)]
         l = pos[(sec, i)]
         out[l['key']] = {'section': sec, 'scenario_id': i, 'fog': False, 'bg': bg[0] if bg else None, 'onset': False, 'episode': None,
                          'had_label': 'fog' in l['effect'], 'reason': why}
+    reviewed = json.load(open(REVIEW, encoding='utf-8'))['lines'] if os.path.exists(REVIEW) else {}
+    for k, v in reviewed.items():
+        if not mine(v['section']) or v['fog'] or k in out:
+            continue
+        i = by_key.get((v['section'], k))
+        if i is None:
+            print('fog_review: no line', v['section'], k, '(a rebuild moved it?)')
+            continue
+        out[k] = {'section': v['section'], 'scenario_id': i, 'fog': False, 'bg': BLACK, 'onset': False, 'episode': None,
+                  'had_label': 'fog' in pos[(v['section'], i)]['effect'], 'reason': v['reason'], 'by': 'fog_review.json'}
+    if chapters is not None and os.path.exists(OUT):          # the other chapters' entries, as they were
+        kept = {k: v for k, v in json.load(open(OUT, encoding='utf-8'))['lines'].items() if not mine(v['section'])}
+        print('kept', len(kept), 'entries of other chapters')
+        out = {**kept, **out}
     json.dump({'meta': {'script': 'analysis/scripts/fog_episodes.py', 'effect': 'adv_ef_black_fog:a',
                         'reviews': ['archive/detect/fx_level_review.json', 'archive/detect/fx_foglabel_review.json'],
                         'note': 'keyed by line key; reviewed by the model on contact sheets (candidates)'}, 'lines': out},

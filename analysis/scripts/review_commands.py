@@ -22,7 +22,12 @@ written, as for the cut-ins.
 Confidence: flash02 entries are 'medium' when the whole panel whitened (top bar and UI bar included: only flash02 does
 that in the client's library), else 'low'; other effects 'low' (a sheet verdict with no independent check).
 
-usage: review_commands.py
+usage: review_commands.py --chapter N [--chapter M ...]   only those chapters' lines: their entries of the classes this
+                                                       owns are rebuilt from the reviews, every other line of
+                                                       commands.json stays as it was (2026-11-22: a full run reads a
+                                                       locked chapter's reviews against today's lines and stops on, or
+                                                       moves, its stale ids)
+       review_commands.py --all                        every chapter
 """
 import collections, json, os, sys
 
@@ -40,14 +45,25 @@ def entry(cls, command, slot, conf, evidence):
 
 
 def main():
+    argv = sys.argv[1:]
+    if '--all' in argv:
+        chapters = None
+    else:
+        chapters = {int(argv[i + 1]) for i, x in enumerate(argv) if x == '--chapter'}
+        if not chapters:
+            sys.exit('give --chapter N (or --all to rebuild every chapter)')
+    mine = lambda sec: chapters is None or int(str(sec)[2:5]) in chapters
     path = os.path.join(D, 'commands.json')
     ov = json.load(open(path, encoding='utf-8'))
-    for l in list(ov['lines']):                            # a re-run replaces its own entries
+    for l in list(ov['lines']):                            # a re-run replaces its own entries (of its chapters)
+        if not mine(ov['lines'][l]['section']):
+            continue
         ov['lines'][l]['commands'] = [c for c in ov['lines'][l]['commands'] if c['class'] not in OWN]
         if not ov['lines'][l]['commands']:
             del ov['lines'][l]
     add = {}
-    fl = json.load(open(os.path.join(D, 'fx_flash_review.json'), encoding='utf-8'))['lines']
+    pick = lambda d: {k: v for k, v in d.items() if mine(v['section'])}
+    fl = pick(json.load(open(os.path.join(D, 'fx_flash_review.json'), encoding='utf-8'))['lines'])
     for lk, v in fl.items():
         acc = [o for o in v['evidence']['onsets'] if o['review'] and o['review']['verdict'] == 'flash02']
         if not acc:
@@ -62,7 +78,7 @@ def main():
                                  onsets=[dict(sighting=o['sighting'], start=o['start'], lead=o['lead'], levels=o['levels'],
                                               whole_panel=o['whole_panel']) for o in acc],
                                  timing='no wait written; the flash comes this long after the text in the recordings')))
-    so = json.load(open(os.path.join(D, 'fx_sound_review.json'), encoding='utf-8'))['lines']
+    so = pick(json.load(open(os.path.join(D, 'fx_sound_review.json'), encoding='utf-8'))['lines'])
     skipped = []
     for lk, v in so.items():
         if not v['command']:
@@ -77,7 +93,7 @@ def main():
                                               f"{e['start']:+.1f} s; se {v['se']}; reviewed: {v['review']['by']}",
                                          overlay='archive/detect/fx_sound_review.json', sighting=e['sighting'],
                                          start=e['start'])))
-    wh = json.load(open(os.path.join(D, 'fx_white_review.json'), encoding='utf-8'))['lines']
+    wh = pick(json.load(open(os.path.join(D, 'fx_white_review.json'), encoding='utf-8'))['lines'])
     dup = 0
     for lk, v in wh.items():
         verdict = (v['review'] or {}).get('verdict', '')
@@ -98,7 +114,7 @@ def main():
                 dict(note=f"{tok} on the sweep sheet ({v['review']['reason']}); white run {run['start']:+.1f} s from the "
                           f"line's text; reviewed: {v['review']['by']}", overlay='archive/detect/fx_white_review.json',
                      runs=v['evidence']['runs'])))
-    fog = json.load(open(os.path.join(D, 'fog.json'), encoding='utf-8'))['lines']
+    fog = pick(json.load(open(os.path.join(D, 'fog.json'), encoding='utf-8'))['lines'])
     states = json.load(open(os.path.join(D, 'fog_states.json'), encoding='utf-8'))['lines']    # fog_states.py (V4)
     for lk, v in fog.items():
         if v['fog']:
@@ -114,7 +130,7 @@ def main():
                 state_source='archive/detect/fog_states.json')))
     qk = json.load(open(os.path.join(D, 'quake_review.json'), encoding='utf-8'))
     cal = qk['meta']['calibration']
-    for lk, v in qk['lines'].items():
+    for lk, v in pick(qk['lines']).items():
         if not v['command']:
             continue
         acc = [e for e in v['events'] if (e['review'] or {}).get('verdict') == 'accept']

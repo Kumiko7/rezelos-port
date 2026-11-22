@@ -231,3 +231,9 @@ picks, so one pass does not catch everything.
    apply).
 3. Escalations: faces through `fix` + `shots` (a stronger model picks the motion), partial copies through the build
    rule, missing choices and links as in `manual-overrides.md` section 3.
+4. Effect items (2026-11-22, the pipeline's leftovers: `prefill`, `events`, `effects`, `verdict`): `export` also writes
+   `quake_verdicts.json`, `effect_verdicts.json` and `fog_verdicts.json` in the workspace. Check them on their sheets,
+   then: `detect_quake.py review --chapter N --verdicts <quake_verdicts.json> --reviewer "<who>"`, `fx_review.py
+   flash|whites|sounds --chapter N --verdicts <effect_verdicts.json>` (each takes the keys it has),
+   `fog_episodes.py --review <fog_verdicts.json>` then `fog_episodes.py --chapter N`, and `review_commands.py --chapter
+   N`, before the apply. A locked chapter needs `--relock` and the diff.

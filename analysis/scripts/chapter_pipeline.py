@@ -5,7 +5,7 @@ before the arrow; the three chains run in parallel, GPU stages one at a time):
 
   publish ─> backgrounds ─> frame_store ─> cards ─> variants ─> motions ─┐   GPU chain (frame store itself is CPU)
           ├> audio ─> voices ───────────────────────────────────────────────┤   CPU chain 1
-          └> effects ─> text, commands (also after cards) ──────────────────┴> final
+          └> effects ─> text, commands (also after cards) ─> reviews ──────┴> final
 
   publish      backup (archive/backup/ch<N>_publish_<stamp>/), the chapter's staged build (archive/scenario_build_chN)
                copied into archive/scenario_build, apply_detections.py (its lock stops on any chapter 0-1 change),
@@ -23,17 +23,23 @@ before the arrow; the three chains run in parallel, GPU stages one at a time):
                merged into motions_d6.json; apply
   audio        audio_cache.py rec, detect_bgm.py and detect_sfx.py on the chapter's recordings (applied files, merged
                per recording), detect_sfx_residual.py, score_voice_gaps.py cache (inputs of the manual D7 steps)
-  effects      survey_events.py tracks, fx_proxy.py build, detect_fx.py events, detect_quake.py scan on the chapter's
-               recordings (inputs of the manual D4 review steps)
+  effects      survey_events.py tracks, fx_proxy.py build, detect_fx.py events, detect_quake.py scan, fx_library.py scan
+               (fx_scan_ch<N>.json) on the chapter's recordings: the inputs of the reviews
   voices       D7, decided by their measured thresholds (no per-item review): detect_barks.py on the chapter's
                recordings and decide (voice_cues.json), locate_grunts.py (voice_grunts.json), score_voice_gaps.py score
                and decide (voice_gaps.json); all chapters' reports, earlier chapters' results come out the same
   commands     D4 detectors that decide by their own validated thresholds: detect_commands.py detect (setjunction,
                wipes), detect_cutin.py commands (item cut-ins); only the chapter's entries of commands.json are taken,
-               the others kept; check_detect.py. Quake verdicts, fog episodes and the flash / sound sweeps need a review: manual
+               the others kept; check_detect.py
+  reviews      the reviewed command classes, per chapter (every other chapter's entries kept), with their measured rules:
+               detect_quake.py review --band (quake band, clip lines rejected), fx_review.py flash --auto (whole-panel
+               flash02) for fx_flash02 and fx_flash01, whites --auto (title transitions), sounds --review (candidates),
+               fog_episodes.py, fog_states.py, review_commands.py --chapter N. What no rule decides waits for the
+               Haiku stage (review_lines.py) after the lock
   text         verify_text.py run --sections (text_verify_ch<N>.json), text_fix.py build with
                archive/detect/text_precision.json (chapter 1's measured table) into text_fix_ch<N>.json, review sheets
-               in archive/detect/text_review_ch<N>/. Not merged into text_fix.json: that is a manual step
+               in archive/detect/text_review_ch<N>/, then text_fix.py merge into text_fix.json (the lines held for
+               review stay unapplied until the Haiku stage decides them)
   final        apply, build_data.py, check_structure.py, diff_fields.py against the backup (summary in the log)
 
 What stays manual is in docs/notes/x4-chapter-pipeline.md. State: archive/detect/batch/ch<N>/<stage>.done and
@@ -62,8 +68,8 @@ STAGES = {        # stage: stages it needs
     'variants': ['cards'], 'motions': ['variants', 'frame_store'],   # (motions reads the frames: directly, so a
     # redone frame store runs first even when cards and variants stay done; 2026-11-22, ch2's rerun read packs mid-rewrite)
     'audio': ['publish'], 'voices': ['audio'],
-    'effects': ['publish'], 'text': ['effects'], 'commands': ['effects', 'cards'],
-    'final': ['motions', 'voices', 'text', 'commands'],
+    'effects': ['publish'], 'text': ['effects'], 'commands': ['effects', 'cards'], 'reviews': ['commands'],
+    'final': ['motions', 'voices', 'text', 'reviews'],
 }
 PUBLISH_LOCK = threading.Lock()     # apply_detections / build_data and the writers of applied files, one at a time
 GPU_LOCK = threading.Lock()
@@ -354,6 +360,8 @@ def st_effects(ctx):
     run(ctx, 'effects', py('fx_proxy.py', 'build', '--videos', *v, '--procs', '4'))
     run(ctx, 'effects', py('detect_fx.py', 'events', '--videos', ','.join(v), '--procs', '4'))
     run(ctx, 'effects', py('detect_quake.py', 'scan', '--videos', *v, '--workers', '4'))
+    # the effect library scan the flash and sound reviews read (2026-11-22: a few minutes from the proxies)
+    run(ctx, 'effects', py('fx_library.py', 'scan', '--videos', *v, '--out', f'archive/detect/fx_scan_{ctx.tag}.json'))
 
 
 def st_text(ctx):
@@ -363,6 +371,29 @@ def st_text(ctx):
                         '--workers', '8'))
     run(ctx, 'text', py('text_fix.py', 'build', res, 'archive/detect/text_precision.json', fix, '--workers', '8'))
     run(ctx, 'text', py('text_fix.py', 'sheets', fix, f'archive/detect/text_review_{ctx.tag}'))
+    if not ctx.test:           # the applied overlay: the chapter's sections replaced, the others and reviewed lines kept
+        with PUBLISH_LOCK:
+            run(ctx, 'text', py('text_fix.py', 'merge', fix, 'archive/detect/text_fix.json'))
+
+
+def st_reviews(ctx):
+    """The reviewed command classes for this chapter only, with the rules measured on chapters 1-2; every other
+    chapter's entries of the overlays stay as they were (the tools refuse to run without --chapter)."""
+    if ctx.test:
+        note(ctx, 'reviews: skipped in a test (the overlays are per chapter, not per section)')
+        return
+    n, scan = str(ctx.n), f'archive/detect/fx_scan_{ctx.tag}.json'
+    if not os.path.exists(os.path.join(ROOT, scan)):          # a chapter whose effects stage ran before the scan joined it
+        run(ctx, 'reviews', py('fx_library.py', 'scan', '--videos', *ctx.videos(), '--out', scan))
+    with PUBLISH_LOCK:
+        run(ctx, 'reviews', py('detect_quake.py', 'review', '--chapter', n, '--band', '--unreviewed'))
+        for cls in ('fx_flash02', 'fx_flash01'):
+            run(ctx, 'reviews', py('fx_review.py', 'flash', '--chapter', n, '--file', scan, '--cls', cls, '--auto'))
+        run(ctx, 'reviews', py('fx_review.py', 'whites', '--chapter', n, '--auto'))
+        run(ctx, 'reviews', py('fx_review.py', 'sounds', '--chapter', n, '--file', scan, '--review'))
+        run(ctx, 'reviews', py('fog_episodes.py', '--chapter', n))
+        run(ctx, 'reviews', py('fog_states.py'))
+        run(ctx, 'reviews', py('review_commands.py', '--chapter', n))
 
 
 def st_final(ctx):
@@ -371,6 +402,8 @@ def st_final(ctx):
                          '--json', f'archive/detect/structure_{ctx.tag}.json'), ok=(0, 1))
     bk = open(os.path.join(ctx.state, 'backup')).read().strip()
     run(ctx, 'final', py('diff_fields.py', os.path.join(bk, 'annotated'), 'archive/rebuild/annotated'), ok=(0, 1))
+    if not ctx.test:           # what the automatic stages leave: structure, dead ends, progression, wrong sections, reviews
+        run(ctx, 'final', py('chapter_report.py', str(ctx.n), '--out', os.path.join(ctx.state, 'report.txt')))
 
 
 def run_chapter(n, sections, only):

@@ -20,11 +20,12 @@ The **chapters** lane (`analysis/scripts/batch.sh`):
 | variants (GPU) | the act variant tables of the chapter's cards that no table has yet (`run.mjs detect motions=traj&variants=1&only=…`), then `motion_variants.py groups` | `motion_variants.shard_chN.json`, `motion_groups.json` | yes (through the motions' apply) |
 | motions (GPU) | `run.mjs detect motions=traj&placement=keep&sightings=all&ss=1&ssres=0.5&smooth=high` (`motion_traj.py check` inside); merged into `motions_d6.json` | `motions_chN.json`, `motions_d6.json` | yes |
 | audio | `audio_cache.py` every kind (recordings, and the voice and anime clips the residuals subtract); `detect_bgm.py` and `detect_sfx.py` on the chapter's recordings; `detect_sfx_residual.py`; `score_voice_gaps.py cache` | `bgm_music.json`, `sfx_hits.json` (merged per recording), `sfx_residual.json`, `archive/audio_cache/` | music and effects yes; the rest feeds the manual D7 steps |
-| effects | `survey_events.py tracks` and `features` (the per-line survey `detect_fx.py` reads its sightings from); `fx_proxy.py build`; `detect_fx.py events`; `detect_quake.py scan` on the chapter's recordings | `archive/detect/tracks` / survey files, `archive/proxy/`, `fx_events.json`, `quake_events.json` | no: inputs of the manual D4 reviews |
+| effects | `survey_events.py tracks` and `features` (the per-line survey `detect_fx.py` reads its sightings from); `fx_proxy.py build`; `detect_fx.py events`; `detect_quake.py scan`, `fx_library.py scan` on the chapter's recordings | `archive/detect/tracks` / survey files, `archive/proxy/`, `fx_events.json`, `quake_events.json`, `fx_scan_chN.json` | no: inputs of the reviews |
 | voices | D7, decided by measured thresholds: `detect_barks.py` on the chapter's recordings and `decide --chapter N`; `locate_grunts.py`, `score_voice_gaps.py score` and `decide` with `VOICE_CHAPTER=N` | `barks.json`, `voice_cues.json`, `voice_grunts.json`, `voice_gap_scores.json`, `voice_gaps.json` (other chapters' entries kept) | yes |
 | commands | D4 detectors that decide by their own validated thresholds: `detect_commands.py detect` (setjunction, wipes), `detect_cutin.py commands` (item cut-ins), `review_commands.py`, `check_detect.py`; missing survey tracks and the cut-in textures are made first | `commands_detect.json`, `commands.json`, `fx_cutin.json` | yes |
-| text | `verify_text.py run --sections … --native`; `text_fix.py build` with `archive/detect/text_precision.json` (chapter 1's measured table); `text_fix.py sheets` | `text_verify_chN.json`, `text_fix_chN.json`, `archive/detect/text_review_chN/` | no: merging into `text_fix.json` is manual |
-| final | `apply_detections.py`; `build_data.py`; `check_structure.py`; `diff_fields.py` against the backup | `structure_chN.json`; the summary in `final.log` | — |
+| text | `verify_text.py run --sections … --native`; `text_fix.py build` with `archive/detect/text_precision.json` (chapter 1's measured table); `text_fix.py sheets`; `text_fix.py merge` into `text_fix.json` (reviewed entries kept) | `text_verify_chN.json`, `text_fix_chN.json`, `archive/detect/text_review_chN/`, `text_fix.json` | yes; the held lines go to the Haiku stage |
+| reviews (2026-11-22) | per chapter, other chapters' entries kept: `detect_quake.py review --band`, `fx_review.py flash --auto` (fx_flash02, fx_flash01), `whites --auto`, `sounds --review`, `fog_episodes.py`, `fog_states.py`, `review_commands.py` | `quake_review.json`, `fx_flash_review.json`, `fx_white_review.json`, `fx_sound_review.json`, `fog.json`, `commands.json` | the measured rules yes; the rest goes to the Haiku stage |
+| final | `apply_detections.py`; `build_data.py`; `check_structure.py`; `diff_fields.py` against the backup; `chapter_report.py N` | `structure_chN.json`; the summary in `final.log`; `batch/chN/report.txt` | — |
 
 **Where to look.**
 - State and logs: `archive/detect/batch/chN/` (`<stage>.done`, `<stage>.log`, `now`, `backup` = the backup folder).
@@ -36,7 +37,7 @@ The **chapters** lane (`analysis/scripts/batch.sh`):
 **Order and parallel work.** Three chains run in parallel after publish:
 - GPU chain: backgrounds, frame store, cards, variants, motions;
 - CPU chain 1: audio, then voices;
-- CPU chain 2: effects, then text and commands (commands also waits for cards).
+- CPU chain 2: effects, then text and commands (commands also waits for cards), then reviews.
 
 `final` waits for all of them. Applies and the writers of applied files hold one lock, and GPU stages run one at a time.
 The reading lane's OCR waits while a chapter's Whisper or detection runs, so the chapter goes first.
@@ -54,23 +55,25 @@ apply, and a chapter with new models never needs its motions run again (the old 
 
 ## What stays manual, per chapter
 
-In roughly this order, after the chapter's lane stage shows `finished`:
+Rewritten 2026-11-22 after the triage (`x4-manual-triage-plan.md`): the merges, the measured review rules and the
+report are now pipeline stages, and the open review items go to the Haiku stage after the lock. In order, after the
+chapter's lane shows `finished`:
 
-1. **Look at the chapter.**
-   - `check_structure.py archive/scenario --chapter N` (or `structure_chN.json`);
-   - `find_dead_ends.py --sections …`;
-   - `run.mjs compare` on a few scenes per section (`--port` if 5182 is taken).
-   - Lines in the wrong section: a labelless line-1 fork whose branch comes from another section's recording
-     (2013 held 2012's 使用人の日々). No step moves them; it needs a rebuild.
+1. **Read the report.** The final stage writes `archive/detect/batch/chN/report.txt` (`chapter_report.py N`):
+   - `structure`: check_structure's hard errors;
+   - `dead ends`: gaps (a FINISH no recording carried on) and unreachable lines, from `find_dead_ends.py`;
+   - `progression`: route conditions no reachable END meets, choice keys that lock nothing (step 5);
+   - `wrong section`: lines whose every sighting comes from recordings titled as another section (playlist title →
+     section). The fix is a rebuild (`scene_cards.py`, the build rules), not an override. Chapter 3's first run lists
+     187 lines of 第12話 filed under 3046-3049;
+   - `left to review`: what the Haiku stage gets (step 6).
+   - Also `run.mjs compare` on a few scenes per section (`--port` if 5182 is taken).
 2. **Scene connections and wrong lines:** overrides in `analysis/overrides/lines.json`, as `docs/notes/manual-overrides.md`
-   describes (links for dead ends, `drop`, line text, cards).
-3. **Text fixes.**
-   1. Review the sheets in `archive/detect/text_review_chN/`.
-   2. Merge `text_fix_chN.json`'s `lines` into `text_fix.json`; `--hold` any that are wrong.
-      - `tail_del_other` lines read right on the sheets can be applied, with the sheet as the evidence.
-      - `dash` and `weak_evidence` stay unapplied, as in chapters 1-2.
-   3. `apply_detections.py`.
-4. **Choices.**
+   describes (links for gaps, twins and parallel replies, `drop`, line text, cards). Route ends before a reload are a
+   build rule now (`build_sections.py`, 2026-11-22): the reloaded choice joins its first showing and the route's last
+   line ends. Route choices read as plain lines are still found by hand: a `setjunction` line with one branch, option
+   labels in `_src.choices`, a later copy of the line followed by another path; the fix is a `choices` override.
+3. **Choices (wiki).**
    - The wiki list: `archive/external/choices_chN.json` (the chapter's Gamerch episode pages; chapter 2's in
      `docs/notes/x5-ch2-choices-links.md`), and the episode-to-section map in `reconcile_choices.py`
      (`EPISODE_SECTIONS_CHN`, from label votes).
@@ -78,61 +81,41 @@ In roughly this order, after the chapter's lane stage shows `finished`:
      `detect_arrows.py archive/detect/arrow_requests_chN.json archive/detect/arrows_chN.json`, then
      `reconcile_choices.py --chapter N --arrows archive/detect/arrows_chN.json` (replaces the chapter's entries in
      `choices_wiki.json`, keeps the others').
-5. **Commands (D4), the reviewed part.** The automatic detectors run in the `commands` stage. Left for review:
-   - **Quakes.** `detect_quake.py review --unreviewed`, then verdicts (`check_detect` wants a verdict on every event
-     in a line window).
-     - The sheets mix every chapter's unreviewed events. Draw the chapter's own with `detect_quake._sheet`.
-     - A chapter has hundreds of events. Chapter 2 accepted those in a band fitted on chapter 1's verdicts
-       (peak-to-peak <= 11, 6-11 frames, a sample read), and read the rest by eye.
-     - The review re-attaches every chapter's events to today's lines: keep the other chapters' entries.
-   - **Fog.** `fog_episodes.py` lists the episodes by hand.
-     - Read every fog-labelled run on the frames. The background step also labels black screens with a card as fog.
-     - A real fog is an `EPISODES` entry. A black screen is a `NOT_FOG` entry with `BLACK`, after which the lines'
-       shown cards need a look.
-     - Then `fog_states.py`. The script rebuilds every chapter's episodes: keep the other chapters' entries.
-   - **Flashes, white sweeps, sound effects.**
-     - First `fx_library.py scan --videos <the chapter's recordings> --out archive/detect/fx_scan_chN.json`.
-     - Then `fx_review.py flash` (fx_flash02 and fx_flash01), `whites` and `sounds --review`, each with
-       `--file` set to that scan. `whites` needs every recording's proxies: limit it to the chapter's.
-     - These rewrite their whole overlay. Run them redirected and merge the chapter's lines in
-       (`ch2-manual-pass.md`).
-     - Starbursts (flash01 or flash03) have no call.
-   - **Then** `review_commands.py`, keeping the other chapters' entries of `commands.json`, and `apply_detections.py`.
-6. **Audio (D7), the reviewed part.** Voice cues, grunts and gap clips run in the `voices` stage. Music stops and gaps
-   (`music_stops.py`, `music_gaps.py`) read the くりあ recordings only, so they have nothing to do for a straightbet-only
-   chapter.
-7. (Motion variant groups: now the `variants` stage.)
-8. **Viewer locks (play mode).** `build_data.py` writes `data/progression.json` from the master data for every chapter
-   (`docs/notes/viewer-locks-chart.md`): section conditions, choice keys, chapter conditions. Whether they work depends
-   on the rebuild, so check the chapter after steps 2-4. Its `progression:` line must show nothing for the chapter:
+4. **Fog episodes.** Real fog episodes (the fog darkening over a scene, lasting to its end) are `EPISODES` entries in
+   `fog_episodes.py`, read on the frames. Single labels that are black screens with a card are decided in the Haiku
+   stage (`fog_review.json`). A rule "no level event → black screen" was tried and dropped (1025 and 1026 fog in from
+   black with no level event).
+5. **Viewer locks (play mode).** `build_data.py` writes `data/progression.json` from the master data for every chapter
+   (`docs/notes/viewer-locks-chart.md`). The report's `progression` lines must be empty for the chapter:
    - **`no END on the route: S asks for R cleared on X`.** No reachable END of section R is in a scene of route X, so S
      stays locked for good. Usual causes:
-     - a route choice the build read as a plain line, its path running straight into the other route's scene (a
-       `setjunction` line with one branch; the frames show 分岐発生 and the banner 「…へ移行」 after the pick). Fix: a
-       `choices` override, a `finish` on the last line of the route that ends there, and `remove` for the choice's
-       replay copy;
+     - a route choice the build read as a plain line (step 2): a `choices` override, a `finish` on the last line of
+       the route that ends there, and `remove` for the choice's replay copy;
      - lines tagged with the wrong scene, because the scene card was not read: a `scene_tags` override.
    - **`key locks nothing: K`.** The key's choice is missing or not a choice in the rebuild, or the option's path does not
      enter the key's target scene within 8 lines. The key's `source` and `target` (scene ids) and the wiki's route notes
-     (「route: A / B」) say which option it is. The same fixes apply. A path the recordings never played cannot be
-     locked; list it.
+     (「route: A / B」) say which option it is. A path the recordings never played cannot be locked; list it.
    - **Stat locks** (unlock_type 2, 「ノリ 75以上で選択可能」) name no scene. Where the recording shows an option locked
      (lock icon, 開放条件が未達成です), give that option `"key": <id>` in its `choices` override.
-   - Then rebuild the viewer data. In play mode (`run.bat`, story locks on), check the chapter's chart:
-     - each locked option shows its lock and panel;
-     - clearing a section on each route opens the sections the chart says.
+   - Then rebuild the viewer data and, in play mode (`run.bat`), check that each locked option shows its lock and that
+     clearing a section on each route opens what the chart says.
+6. **Check, lock and commit.**
+   - The review tools now take `--chapter N` and keep every other chapter's entries; no merge by hand.
+   - `apply_detections.py` twice; the second run changes nothing. `check_structure.py`; `diff_fields.py` against the
+     publish backup.
+   - Extend the lock to the chapter: `LOCKED` in `apply_detections.py`, then `--relock`. Commit.
+7. **Haiku stage (after the lock), per section** (`docs/notes/override-review.md`, `review_brief.md`): `review_lines.py
+   prefill` flags the held text fixes (with the proposed text) and the undecided fog labels; `events` and `effects`
+   draw the open quake, flash, white-sweep, sound and fog items; `verdict` decides them. `export` writes the line
+   overrides and `quake_verdicts.json`, `effect_verdicts.json`, `fog_verdicts.json`, which a stronger model checks and
+   feeds to `detect_quake.py review --verdicts`, `fx_review.py ... --verdicts`, `fog_episodes.py --review`, then
+   `review_commands.py --chapter N`, the apply and `--relock`.
 
-   Chapter 2's pass is in `viewer-locks-chart.md` ("Chapter 2").
-9. **Check, lock and commit.**
-   - Before applying, make sure no review tool rewrote another chapter. `fog_episodes.py`, `detect_quake.py review`,
-     `fx_review.py flash / whites / sounds` and `review_commands.py` re-derive or drop every chapter's entries. Keep
-     the other chapters' entries from the backup and take the chapter's own: `ch2-manual-pass.md`, "Gaps". The lock
-     catches it, but only at the apply.
-   - `apply_detections.py` twice; the second run changes nothing.
-   - `check_structure.py`.
-   - `diff_fields.py` against the publish backup.
-   - Extend the lock to the chapter if wanted: `LOCKED` in `apply_detections.py`, then `--relock`.
-   - Commit.
+Now automatic (for reference): the text merge (`text` stage, `text_fix.py merge`; `dash` lines stay unapplied), the
+effect library scan (`effects` stage), and the `reviews` stage: quake band and clip-line rejects, whole-panel flash02,
+white runs before a scene card as title transitions, sound candidates, `fog_episodes.py` / `fog_states.py` /
+`review_commands.py` for the chapter. Music stops and gaps read the くりあ recordings only, so they have nothing to do
+for a straightbet-only chapter; motion variant groups are the `variants` stage.
 
 ## Chapter-1-only code found while setting this up
 
@@ -141,7 +124,7 @@ In roughly this order, after the chapter's lane stage shows `finished`:
 | `viewer/tools/build_data.py` | reference timelines from `playlist_sb.txt` and `scene_cards_sb.json` only: later chapters' recordings had no timeline, so no frame store, detection or comparison | yes: every `playlist_sb_ch*.txt`, `scene_cards_sb_ch*.json` |
 | `analysis/scripts/audio_cache.py` | recordings from `ch00*` sections only (events `ch910`+ missed) | yes: `ch*` |
 | `analysis/scripts/verify_text.py` | native originals only in `archive/recordings_sb` (chapter 1's 35) | yes: falls back to `E:/Projects/rezelos/recordings_sb` |
-| `reconcile_choices.py`, `fog_episodes.py`, `apply_detections.py` (wiki by section) | chapter 1's wiki list and hand-listed fog episodes | no: manual steps above |
+| `reconcile_choices.py`, `fog_episodes.py`, `apply_detections.py` (wiki by section) | chapter 1's wiki list and hand-listed fog episodes | partly: per chapter (`--chapter`); the wiki list and real fog episodes stay manual |
 | `motion_traj.py` `section_lines` | `ch001_*` | no: used by the evaluation sets only, not by `check` |
 | `detect_points.py` | re-read every rebuilt section: 8.7 min, and its chapter-1 readings drift a little, so the lock stopped the apply (sections 1002, 1003, 1045) | yes: given section files, it reads those only and merges |
 | `check_empty_settled.py` | re-checked every section; its OpenCV seeks vary slightly, so chapter 1 moved (1003, 1009) | yes: given section files, those only, merged |

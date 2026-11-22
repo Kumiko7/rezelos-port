@@ -173,3 +173,19 @@ they say so.
 4. **`review_lines.py`:** pre-filled flags, `events` and `effects` sheets with their decisions, the fog decision.
 5. **The fog rule**: fit on chapter 1, validate on chapter 2.
 6. **Rewrite the X4 checklist** to what is left manual.
+
+## Done (2026-11-22)
+
+All six steps are in. What came out differently from the plan:
+
+- **Battle white runs** got no rule: 3 cases in chapter 2 are too few to fit one. They go to the Haiku stage
+  (`effects`, verdict `battle`).
+- **Wrong-section detector** went into `chapter_report.py` (the final stage's report), not into `check_structure.py`:
+  it needs the playlist titles, which the structure check does not read.
+- **Build rule**: the reloaded choice joins its first showing, and the line before it ends. On chapters 0-2 it found
+  a seventh case, 1029 (本編 ran into IF：フェルト), fixed by overrides and relocked. Chapters 0-2 were not rebuilt:
+  their earlier cases already have overrides, and a rebuild would renumber locked lines.
+- **Fog rule**: dropped. It fails on chapter 1 (1025, 1026 have no level event) and cannot be validated on chapter 2.
+  Fog labels go to the Haiku stage as decisions (`fog_review.json`).
+- **Cast flags for lines a review turned black**: not pre-filled. No overlay records which lines' backgrounds a
+  review changed, so there is nothing to flag from; the Haiku stage's script read covers it (the `cast` kind).

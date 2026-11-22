@@ -4,6 +4,11 @@ usage (run with .venv/Scripts/python.exe -I -X utf8):
   text_fix.py classes <results.json>                       histogram of edit classes of the corrected lines
   text_fix.py build   <results.json> <precision.json> <out.json> [--workers N] [--hold 'video|t=reason' ...]
   text_fix.py sheets  <text_fix.json> <outdir> [--per N]     review sheets of the corrected lines that are not applied
+  text_fix.py merge   <chapter fix.json> <text_fix.json>      a chapter's lines into the applied overlay (the chapter
+                                                            pipeline's text stage): its sections' entries are replaced,
+                                                            every other section's stay; an entry already decided by a
+                                                            review (a review note "visual: ..." / "held: ..." /
+                                                            "review_lines: ...") is kept as it is
 
 Edit classes. Every corrected line is split into character edits (verify_text.char_ops) and each edit gets a class:
 the exact class for the ones that are frequent enough to have been measured on their own (CLASSES, e.g. 'ins:、',
@@ -263,8 +268,31 @@ def cmd_sheets(argv):
     print({c: v['n'] for c, v in index.items()})
 
 
+def decided(entry):
+    """A line a reviewer has settled (the sheet read by eye, or the Haiku stage): a re-merge must not undo it."""
+    return any(isinstance(r, str) and r.split(':', 1)[0] in ('visual', 'held', 'review_lines') for r in entry.get('review') or [])
+
+
+def cmd_merge(argv):
+    src, dst = argv[0], argv[1]
+    new = json.load(open(src, encoding='utf8'))['lines']
+    full = json.load(open(dst, encoding='utf8'))
+    secs = {v['section'] for v in new.values()}
+    old = full['lines']
+    kept = {k: v for k, v in old.items() if v.get('section') not in secs or (k in new and decided(v))}
+    out = {**{k: v for k, v in new.items()}, **kept}
+    n_dec = sum(1 for k, v in kept.items() if v.get('section') in secs)
+    full['lines'] = out
+    full.setdefault('meta', {}).setdefault('merged', []).append(
+        f"{os.path.basename(src)}: sections {min(secs)}-{max(secs)} ({len(new)} lines, {sum(v['apply'] for v in new.values())} "
+        f"applied by class precision; {n_dec} kept as decided by a review), text_fix.py merge")
+    json.dump(full, open(dst, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    print(f'merged {len(new)} lines of {len(secs)} sections; {n_dec} decided entries kept; '
+          f'{len(old) - len([k for k, v in old.items() if v.get("section") in secs])} entries of other sections kept')
+
+
 if __name__ == '__main__':
-    cmds = dict(classes=cmd_classes, build=cmd_build, sheets=cmd_sheets)
+    cmds = dict(classes=cmd_classes, build=cmd_build, sheets=cmd_sheets, merge=cmd_merge)
     if len(sys.argv) < 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     cmds[sys.argv[1]](sys.argv[2:])

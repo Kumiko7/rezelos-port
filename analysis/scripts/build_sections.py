@@ -131,7 +131,7 @@ def replay_starts(items, bounds):
                 # a reload shows a choice line the recording showed before; a choice shown for the first time is a
                 # branch going on into a lower-numbered scene of the section (2026-11-22: 2012's エミリアたん goes from
                 # scene 52 to 51; taken as a replay, the 64 lines after it became the section's backbone)
-                if not any(key(it['text']) == key(b['text']) for it in items if it['start'] < b['start'] - 1):
+                if not any('text' in it and key(it['text']) == key(b['text']) for it in items if it['start'] < b['start'] - 1):
                     reached[lab[0]] = lab[1]
                     continue
                 out[i] = b['start']
@@ -268,6 +268,11 @@ def merge(section_plays, log=None):
             if hit is None and it['video'] in SECOND:
                 # 全選択肢 recordings reload a choice to show its other options: back to a line this play passed
                 back = next((n for n in reversed(passed[-RELOAD_BACK:]) if ((same(g.nodes[n], it) and sure(n)) or (same(g.nodes[n], it, any_scene=True) and reload_of_choice(g.nodes[n], it)))), None)
+                if back is None and any('分岐発生' in e for e in it.get('extras', [])):
+                    # a route end, then a reload of a choice from further back (2026-11-22: 1002's opening choice after
+                    # 異世界の味, 300 lines on): the choice line this play passed, however long ago
+                    back = next((n for n in reversed(passed[:-RELOAD_BACK]) if same(g.nodes[n], it, any_scene=True)
+                                 and (sure(n) or reload_of_choice(g.nodes[n], it))), None)
                 if back is not None and log is not None:
                     log.append({'video': it['video'], 't': it['start'], 'text': it['text'][:40], 'scene': it.get('scene'),
                                 'node_scene': g.nodes[back].get('scene'), 'node_t': g.nodes[back].get('start'),
@@ -281,7 +286,11 @@ def merge(section_plays, log=None):
                                 and same(g.nodes[n], it) and (sure(n) or reload_of_choice(g.nodes[n], it)) and n not in pending
                                 and (src is None or not g.reaches(n, src))), None)
             if hit is not None or back is not None:
-                if hit is not None and pending and hit not in pending:
+                # a choice line this play showed before, shown again with its buttons, is a reload, not a rejoin: the
+                # route's last line ends there (FINISH). (2026-11-22: 2012's 使用人の日々 ran on into the reloaded 捗る妄想
+                # choice.) A reply that rejoins a line passed before (the other option of a reloaded minor choice) still links
+                reloaded = hit in passed and any('分岐発生' in e for e in it.get('extras', []))
+                if hit is not None and pending and hit not in pending and not reloaded:
                     g.link(pending[-1], hit)         # rejoin after a divergence (one of its own lines: a reload)
                 n = hit if hit is not None else back
                 g.nodes[n].setdefault('extras_copies', []).append(it.get('extras', []))   # buttons per recording

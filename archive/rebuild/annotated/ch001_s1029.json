@@ -3897,13 +3897,37 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
+        "msg_quote": "ああ、元の持ち主探して返すんだよ",
+        "msg_quote_subject": "理由を言う",
         "transition_list": [
           {
             "uniq_id": 35,
             "transition_id": 1,
             "next_scenario_id": 36,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      },
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "盗品を買い取るのに真っ当な理由が\n必要なのか？あんただって、依頼主に\nついて聞かれても、何も言えねぇだろ？",
+        "msg_quote_subject": "理由は言わない",
+        "transition_list": [
+          {
+            "uniq_id": 35,
+            "transition_id": 1,
+            "next_scenario_id": 110,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -3996,7 +4020,59 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "choice": {
+        "labels": [
+          "理由を言う",
+          "理由は言わない"
+        ],
+        "taken": 0,
+        "replies": [
+          "ああ、元の持ち主探して返すんだよ",
+          "盗品を買い取るのに真っ当な理由が\n必要なのか？あんただって、依頼主に\nついて聞かれても、何も言えねぇだろ？"
+        ],
+        "shown": null,
+        "route": true,
+        "next": [
+          36,
+          110
+        ],
+        "faces": [
+          "int_down",
+          "int_down"
+        ]
+      },
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 35,
+                  "transition_id": 1,
+                  "next_scenario_id": 36,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "The IFルート：フェルト route choice. sb_dPJL3kF3aGI 191.8 takes 理由を言う (reply bubble 「ああ、元の持ち主探して返すんだよ」, then 本編 to 「いったい、何が。」 at 786.3); at 800.2 it reloads the line (109, a copy) and takes 理由は言わない (the reply bubble as read there; banner IFルート:フェルトへ移行 at 806.5), then 110 and the IF scene 57. The build ran 本編's last line on into the copy, so IF：フェルト opened only after 本編. Found by build_sections.py's reload rule (2026-11-22)."
+      }
     }
   },
   {
@@ -11813,10 +11889,10 @@
           {
             "uniq_id": 108,
             "transition_id": 1,
-            "next_scenario_id": 109,
+            "next_scenario_id": 108,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": ""
+            "next_scenario_label": "FINISH"
           }
         ]
       }
@@ -11863,112 +11939,38 @@
       },
       "data_bg_music": "",
       "music": "bgm_adv_fuon03_cd2_20",
-      "data_se": ""
-    }
-  },
-  {
-    "uniq_id": 102900010109,
-    "scenario_id": 109,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg031b_stealshop",
-    "bg_music": "bgm_adv_comical02_cd2_09",
-    "se": "",
-    "character": "elsa01",
-    "character_image": "",
-    "motion": "",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "……そういえば、あなたはその徽章を\n手に入れて、どうするの？",
-    "msg_character": "エルザ",
-    "command": [
-      "",
-      "",
-      "setjunction"
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 109,
-            "transition_id": 1,
-            "next_scenario_id": 110,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ],
-    "_src": {
-      "video": "sb_dPJL3kF3aGI",
-      "t": 800.167,
-      "ocr": "……そういえば、あなたはその徽章を\n手に入れて、どうするの？",
-      "scene": 10,
-      "server_match": 87.5,
-      "server_text": "あなたはその徽章を手に入れて、どうするの？",
-      "choices": [
-        "理由を言う理由は言わない",
-        "SWIPE"
-      ],
-      "data_bg": "adv_bg027a_stealshop",
-      "bg_score": null,
-      "shown": "speaker",
-      "data_character": "felt01\nelsa01",
-      "outfit_vote": {
-        "elsa": {
-          "outfit": "elsa01"
-        }
-      },
-      "data_bg_music": "",
-      "music": "bgm_adv_comical02_cd2_09",
       "data_se": "",
-      "data_command": [
-        "",
-        "",
-        ""
-      ],
-      "commands": [
-        {
-          "slot": 2,
-          "command": "setjunction",
-          "class": "setjunction",
-          "confidence": "medium",
-          "evidence": {
-            "note": "1 of 1 sightings show the banner",
-            "sightings": [
-              {
-                "video": "sb_dPJL3kF3aGI",
-                "t": 800.167,
-                "frames": 158,
-                "run_start": -0.13,
-                "run_len": 6.03
-              }
-            ],
-            "has_choice_record": false,
-            "route": false,
-            "branches": 1,
-            "next_ids": 1,
-            "prefab": "adv_appearance_branch (BranchTelop)"
-          },
-          "source": "archive/detect/commands.json"
-        }
-      ]
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 108,
+                  "transition_id": 1,
+                  "next_scenario_id": 109,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "The 本編 route of 1029 ends here (「いったい、何が。」; sb_dPJL3kF3aGI 786.3, then the reload of choice 35 at 800.2). Without the finish 本編 ran on into IF：フェルト."
+      }
     }
   },
   {
@@ -11979,7 +11981,7 @@
     "is_root": 0,
     "position": "",
     "bg_picture": "adv_bg031b_stealshop",
-    "bg_music": "",
+    "bg_music": "bgm_adv_comical02_cd2_09",
     "se": "",
     "character": "elsa01",
     "character_image": "",
@@ -12045,7 +12047,21 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "removed": [
+          {
+            "scenario_id": 109,
+            "msg_text": "……そういえば、あなたはその徽章を\n手に入れて、どうするの？",
+            "video": "sb_dPJL3kF3aGI",
+            "t": 800.167,
+            "moved": {
+              "bg_music": "bgm_adv_comical02_cd2_09"
+            },
+            "reason": "The replay copy of choice 35 (sb_dPJL3kF3aGI 800.2, reloaded after 本編 ended); its option 理由は言わない is now 35's second branch."
+          }
+        ]
+      }
     }
   },
   {

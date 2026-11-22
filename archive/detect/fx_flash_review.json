@@ -1,22 +1,13 @@
 {
  "meta": {
   "script": "analysis/scripts/fx_review.py flash",
-  "file": "archive\\detect\\fx_residual_match.json",
+  "file": "archive\\detect\\fx_scan_ch2.json",
   "sheets": [
-   "archive/detect/fx_review_sheets/flash_fx_flash02_00.jpg",
-   "archive/detect/fx_review_sheets/flash_fx_flash02_01.jpg",
-   "archive/detect/fx_review_sheets/flash_fx_flash02_02.jpg"
+   "archive/detect/fx_review_sheets/flash_fx_flash01_00.jpg",
+   "archive/detect/fx_review_sheets/flash_fx_flash01_01.jpg",
+   "archive/detect/fx_review_sheets/flash_fx_flash01_02.jpg"
   ],
-  "note": "not applied; keyed by line key (video|t of _src). Slot 2: the flash comes with the text already on screen (1-8 s into the line), which is after command[1]; a wait before it is likely and not measured. The slot and the moment in the line (the flash comes at the line start in the client) are not checked against the recordings",
-  "rekeyed": {
-   "script": "analysis/scripts/rekey_line_overlays.py",
-   "counts": {
-    "same": 44
-   }
-  },
-  "merged": [
-   "chapter 2 (2026-11-22): reviewed from archive/detect/fx_scan_ch2.json, run with the overlay redirected and merged here (the commands rewrite the whole overlay)"
-  ]
+  "note": "not applied; keyed by line key (video|t of _src). Slot 2: the flash comes with the text already on screen (1-8 s into the line), which is after command[1]; a wait before it is likely and not measured. The slot and the moment in the line (the flash comes at the line start in the client) are not checked against the recordings"
  },
  "lines": {
   "08_WvmNEhkuZVs|1065.667": {
@@ -1918,7 +1909,7 @@
    "section": "ch002_s2055.json",
    "scenario_id": 128,
    "se": "",
-   "text": "噛んだな、この、うすら馬鹿があ――！",
+   "text": "噛んだな、この、うすら馬鹿がぁ――！",
    "class": "playfx_flash",
    "command": null,
    "slot": 2,
@@ -2032,7 +2023,7 @@
    "section": "ch002_s2912.json",
    "scenario_id": 152,
    "se": "",
-   "text": "はあああつ！",
+   "text": "はぁぁぁっ！",
    "class": "playfx_flash",
    "command": null,
    "slot": 2,
@@ -2374,7 +2365,7 @@
    "section": "ch002_s2025.json",
    "scenario_id": 180,
    "se": "",
-   "text": "うがあああっ！",
+   "text": "ぅがあぁぁっ！",
    "class": "playfx_flash",
    "command": null,
    "slot": 2,
@@ -2598,11 +2589,68 @@
    },
    "status": "other"
   },
+  "sb_iMoatX3Lgys|331.833": {
+   "section": "ch002_s2911.json",
+   "scenario_id": 92,
+   "se": "",
+   "text": "わたしのせいで……",
+   "class": "playfx_flash",
+   "command": null,
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash01 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "sb_iMoatX3Lgys|331.833@1.1",
+      "n": 18,
+      "sighting": "sb_iMoatX3Lgys|331.833",
+      "onset": 332.933,
+      "start": 1.1,
+      "score": 0.246,
+      "lead": 0.121,
+      "levels": {
+       "top": [
+        0,
+        0
+       ],
+       "bubble": [
+        172,
+        172
+       ],
+       "ui": [
+        45,
+        45
+       ],
+       "mid": [
+        0,
+        12
+       ],
+       "edge": [
+        1,
+        1
+       ]
+      },
+      "whole_panel": false,
+      "review": {
+       "verdict": "other",
+       "reason": "no flash: a plain black screen with narration (the same scene as 2063:92, read on sb_iMoatX3Lgys 200-240 and the 2063 strip, 2026-11-22); the candidate appeared once the line lost its fog label",
+       "by": "model review of the contact sheet (a candidate until a human confirms)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "other",
+    "by": "model review of the contact sheet (a candidate until a human confirms)",
+    "reason": "sb_iMoatX3Lgys|331.833@1.1: other: no flash: a plain black screen with narration (the same scene as 2063:92, read on sb_iMoatX3Lgys 200-240 and the 2063 strip, 2026-11-22); the candidate appeared once the line lost its fog label"
+   },
+   "status": "other"
+  },
   "sb_q6WLfBTvPbo|266.833": {
    "section": "ch002_s2042.json",
    "scenario_id": 46,
    "se": "",
-   "text": "はぁ、はぁ、はぁ、はぁっ……\nはぁ、はぁ、はっ、はっ……！",
+   "text": "はぁ、はぁ、はぁ、はぁっ……！\nはぁ、はぁ、はっ、はっ……！",
    "class": "playfx_flash",
    "command": null,
    "slot": 2,
@@ -2611,7 +2659,7 @@
     "onsets": [
      {
       "key": "sb_q6WLfBTvPbo|266.833@3.7",
-      "n": 18,
+      "n": 19,
       "sighting": "sb_q6WLfBTvPbo|266.833",
       "onset": 270.533,
       "start": 3.7,
@@ -2668,7 +2716,7 @@
     "onsets": [
      {
       "key": "sb_RG9qFZmP0LI|147.833@5.5",
-      "n": 19,
+      "n": 20,
       "sighting": "sb_RG9qFZmP0LI|147.833",
       "onset": 153.333,
       "start": 5.5,

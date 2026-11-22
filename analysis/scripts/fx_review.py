@@ -46,11 +46,44 @@ RANK = os.path.join(ROOT, 'archive', 'detect', 'fx_rank.json')
 TILE = (153, 203)                             # 3/4 of the 1/4-scale panel
 
 
+# the chapters a review works on (--chapter N, repeatable; --all: None). flash, whites and sounds rewrite their whole
+# overlay: with chapters set, they see only those chapters' lines and keep the other chapters' entries as they were
+# (2026-11-22: run for chapter 2 they dropped chapter 1's 22 reviewed flashes). Other importers (fog_episodes.py,
+# detect_quake.py) leave it at None: every line.
+CHAPTERS = None
+
+
+def given(a):
+    """--verdict key=verdict key#reason=text, and --verdicts file.json {key: [verdict, reason]} (review_lines.py export);
+    keys the subcommand does not have are ignored."""
+    out = dict(v.split('=', 1) for v in a.verdict)
+    if getattr(a, 'verdicts', None):
+        for k, (v, why) in json.load(open(a.verdicts, encoding='utf-8')).items():
+            out[k], out[k + '#reason'] = v, why
+    return out
+
+
+def in_chapters(section):
+    return CHAPTERS is None or int(section[2:5]) in CHAPTERS
+
+
+def merged(path, out, also=None):
+    """The overlay's entries of other chapters (as they were) and this run's (out). also(entry): keep this entry of the
+    run's chapters too (flash: another flash class's lines, which share the overlay)."""
+    if not os.path.exists(path) or (CHAPTERS is None and also is None):
+        return out
+    kept = {k: v for k, v in json.load(open(path, encoding='utf-8'))['lines'].items()
+            if k not in out and (not in_chapters(v['section']) or (also and also(v)))}
+    print('kept', len(kept), 'entries of other chapters')
+    return {**kept, **out}
+
+
 def line_index():
-    """[{section, scenario_id, key (line key video|t), se, command, sightings [sighting keys]}] of every rebuilt line."""
+    """[{section, scenario_id, key (line key video|t), se, command, sightings [sighting keys]}] of every rebuilt line
+    (of CHAPTERS when set)."""
     out = []
     for f in sorted(glob.glob(os.path.join(ANN, 'ch*_s*.json'))):
-        if f.endswith('.videos.json'):
+        if f.endswith('.videos.json') or not in_chapters(os.path.basename(f)):
             continue
         for x in json.load(open(f, encoding='utf-8')):
             s = x.get('_src') or {}
@@ -141,7 +174,7 @@ def cmd_se(a):
     bank = fx_library.Bank()
     rows, ov = [], {}
     prev = json.load(open(out_path, encoding='utf-8'))['lines'] if os.path.exists(out_path) else {}
-    verdicts = dict(v.split('=', 1) for v in a.verdict)
+    verdicts = given(a)
     for l in lines:
         sights = []
         if a.reuse and l['key'] in prev:             # verdicts again from the stored evidence, no decode
@@ -291,7 +324,7 @@ def sound_review(a, by):
     keyed by line key. The score and lead are the evidence; a sheet verdict on an effect other than a cut-in stays a
     candidate (no independent check like the item pictures)."""
     prev = json.load(open(OV_SOUND, encoding='utf-8'))['lines'] if os.path.exists(OV_SOUND) else {}
-    verdicts = dict(v.split('=', 1) for v in a.verdict)
+    verdicts = given(a)
     rows, out = [], {}
     cands = [(se, l, b) for se, xs in by.items() for l, b in xs
              if b and b[2] >= a.min_lead and not b[0].startswith(('st_', '('))]
@@ -323,7 +356,7 @@ def sound_review(a, by):
     sheets = _write_sheets(rows, 'sounds_review') if rows else []
     json.dump({'meta': {'script': 'analysis/scripts/fx_review.py sounds --review', 'sheets': sheets,
                         'note': 'not applied; keyed by line key. accepted = the sheet shows the effect the class names '
-                                '(a candidate: no independent check); slot not established'}, 'lines': out},
+                                '(a candidate: no independent check); slot not established'}, 'lines': merged(OV_SOUND, out)},
               open(OV_SOUND, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('wrote', OV_SOUND, len(out), 'lines', collections.Counter(v['status'] for v in out.values()), sheets)
 
@@ -413,7 +446,7 @@ def cmd_level(a):
           'to 0.1 s):', len({(c[0].rsplit('|', 1)[0], round(c[1]['split'], 1)) for c in calls}), ')')
     rows, out = [], {}
     prev = json.load(open(OV_LEVEL, encoding='utf-8'))['lines'] if os.path.exists(OV_LEVEL) else {}
-    verdicts = dict(v.split('=', 1) for v in a.verdict)
+    verdicts = given(a)
     for n, e in enumerate(events):
         hit = _line_at(by_video, e['video'], e['split'])
         if hit is None:                           # before the video's first line: the calling sighting's own line
@@ -509,7 +542,7 @@ def cmd_foglabels(a):
     sheets = _write_sheets(rows, 'foglabels')
     path = os.path.join(ROOT, 'archive', 'detect', 'fx_foglabel_review.json')
     prev = json.load(open(path, encoding='utf-8'))['lines'] if os.path.exists(path) else {}
-    verdicts = dict(v.split('=', 1) for v in a.verdict)
+    verdicts = given(a)
     ov = {}
     for l, n in runs:
         lk = l['key']
@@ -563,7 +596,7 @@ def cmd_flash(a):
     cands.sort(key=lambda x: (-x[0], -x[1]))
     print(len(cands), f'onsets of {a.cls} with lead >= {a.min_lead} on lines with no known effect')
     prev = json.load(open(OV_FLASH, encoding='utf-8'))['lines'] if os.path.exists(OV_FLASH) else {}
-    verdicts = dict(v.split('=', 1) for v in a.verdict)
+    verdicts = given(a)
     rows, out = [], {}
     for n, (ld, v, r) in enumerate(cands):
         video = r['key'].rsplit('|', 1)[0]
@@ -587,6 +620,11 @@ def cmd_flash(a):
         rv = old.get(ek)
         if ek in verdicts:
             rv = {'verdict': verdicts[ek], 'reason': verdicts.get(ek + '#reason', ''), 'by': a.reviewer}
+        elif rv is None and a.auto and a.cls == 'fx_flash02' and whole:
+            # every whole-panel fx_flash02 onset reviewed so far was the client's flash02 (chapter 1: 24 of 24; chapter 2:
+            # 2 of 2; the one not whole-panel was a lamp brightening). Only flash02 whitens the bars too (cl_lib_b01)
+            rv = {'verdict': 'flash02', 'reason': 'whole-panel white (top bar, bubble, UI bar and picture each brighten by '
+                                                  f'>= {a.rise} grey levels)', 'by': 'rule: whole-panel fx_flash02 (fx_review.py flash --auto)'}
         evd = {'key': ek, 'n': n, 'sighting': r['key'], 'onset': on, 'start': r['start'], 'score': v, 'lead': round(ld, 3),
                'levels': st, 'whole_panel': whole, 'review': rv}
         e = out.setdefault(lk, {'section': l['section'], 'scenario_id': l['scenario_id'], 'se': l['se'], 'text': l['text'],
@@ -611,7 +649,7 @@ def cmd_flash(a):
     json.dump({'meta': {'script': 'analysis/scripts/fx_review.py flash', 'file': os.path.relpath(a.file, ROOT),
                         'sheets': sheets, 'note': 'not applied; keyed by line key (video|t of _src). Slot 2: the flash comes with the text already on screen (1-8 s into the line), which is after command[1]; a wait before it is likely and not measured. The slot and the '
                                                   'moment in the line (the flash comes at the line start in the client) '
-                                                  'are not checked against the recordings'}, 'lines': out},
+                                                  'are not checked against the recordings'}, 'lines': merged(OV_FLASH, out, also=lambda v: not v['evidence']['rule'].startswith(a.cls + ' '))},
               open(OV_FLASH, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('wrote', OV_FLASH, len(out), 'lines', collections.Counter(v['status'] for v in out.values()), sheets)
 
@@ -651,6 +689,22 @@ def white_runs(video):
     return out
 
 
+# a white run whose scene card starts this soon after it is the wash into the scene title (chapters 1-2's reviewed
+# sweeps: 55 of 55 called so were title transitions, 2 titles fall outside; at 2 s one flash02 comes in)
+TITLE_AFTER = 1.5
+
+
+def scene_card_starts():
+    """{video: [start of each scene card or CLEAR card]} from every scene_cards file (scene_cards.py)."""
+    out = collections.defaultdict(list)
+    for p in [os.path.join(ROOT, 'archive', 'scene_cards.json'), os.path.join(ROOT, 'archive', 'scene_cards_sb.json')] + \
+            sorted(glob.glob(os.path.join(ROOT, 'archive', 'scene_cards_sb_ch*.json'))):
+        if os.path.exists(p):
+            for v, evs in json.load(open(p, encoding='utf-8')).items():
+                out[v] += [e['start'] for e in evs]
+    return out
+
+
 def cmd_whites(a):
     sm = json.load(open(detect_fx.OUT_EVENTS, encoding='utf-8'))['sight_meta']
     lines = line_index()
@@ -665,6 +719,9 @@ def cmd_whites(a):
         if os.path.exists(f):
             done |= {lk for lk, v in json.load(open(f, encoding='utf-8'))['lines'].items() if v.get('command')}
     vids = sorted(v for v in fx_proxy.videos_all() if not v.startswith('cl_'))
+    if CHAPTERS is not None:            # the chapter's recordings only (another chapter's may have no proxies yet)
+        seen = {k.rsplit('|', 1)[0] for k in own}
+        vids = [v for v in vids if v in seen]
     hist = collections.Counter()
     cand = collections.defaultdict(list)
     n_runs = 0
@@ -687,9 +744,10 @@ def cmd_whites(a):
     print(len(cand), 'lines with a short white run inside a line window;', len(set(cand) & done),
           'of them already have a reviewed effect command')
     prev = json.load(open(OV_WHITE, encoding='utf-8'))['lines'] if os.path.exists(OV_WHITE) else {}
-    verdicts = dict(v.split('=', 1) for v in a.verdict)
+    verdicts = given(a)
     lpos = {l['key']: l for l in lines}
     rows, out = [], {}
+    cards = scene_card_starts() if a.auto else {}
     order = sorted(cand, key=lambda lk: (lpos[lk]['section'], lpos[lk]['scenario_id']))
     for n, lk in enumerate(order):
         l, runs = lpos[lk], cand[lk]
@@ -708,6 +766,9 @@ def cmd_whites(a):
         review = (prev.get(lk) or {}).get('review')
         if lk in verdicts:
             review = {'verdict': verdicts[lk], 'reason': verdicts.get(lk + '#reason', ''), 'by': a.reviewer}
+        elif review is None and a.auto and any(0 <= c - r0['t'] <= TITLE_AFTER for c in cards.get(video, [])):
+            review = {'verdict': 'title transition', 'reason': f'a scene card starts within {TITLE_AFTER} s after the white run',
+                      'by': 'rule: white run before a scene card (fx_review.py whites --auto)'}
         out[lk] = {'section': l['section'], 'scenario_id': l['scenario_id'], 'se': l['se'], 'text': l['text'], 'n': n,
                    'class': 'playfx_flash', 'already_reviewed': lk in done,
                    'command': 'playfx,adv_ef_flash02' if review and review['verdict'].startswith('flash02') else None,
@@ -718,7 +779,7 @@ def cmd_whites(a):
     sheets = _write_sheets(rows, 'whites', per=12)
     json.dump({'meta': {'script': 'analysis/scripts/fx_review.py whites', 'sheets': sheets,
                         'note': 'not applied by itself; review_commands.py reads verdicts flash02*. Keyed by line key'},
-               'lines': out}, open(OV_WHITE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+               'lines': merged(OV_WHITE, out)}, open(OV_WHITE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('wrote', OV_WHITE, len(out), 'lines', collections.Counter(v['status'] for v in out.values()), sheets)
 
 
@@ -728,6 +789,7 @@ def main():
     s = sub.add_parser('se'); s.add_argument('--se', default='cutin_item01')
     s.add_argument('--with-command', action='store_true', help='also lines that have a cut-in command (a check)')
     s.add_argument('--verdict', nargs='*', default=[], help='line_key=verdict and line_key#reason=text, from the sheet')
+    s.add_argument('--verdicts', help='JSON file {key: [verdict, reason]} (review_lines.py export: effect_verdicts.json)')
     s.add_argument('--keys', nargs='*', help='sighting keys (video|t) instead of the se prior')
     s.add_argument('--out', help=f'overlay (default {os.path.relpath(OV_CUTIN, ROOT)})'); s.add_argument('--sheet')
     s.add_argument('--reviewer', default='model review of the contact sheet (a candidate until a human confirms)')
@@ -739,23 +801,39 @@ def main():
     so.add_argument('--min-lead', type=float, default=0.1)
     so.add_argument('--review', action='store_true', help='also a sheet and overlay of the lines with a short-effect lead')
     so.add_argument('--verdict', nargs='*', default=[], help='line_key=verdict and line_key#reason=text, from the sheet')
+    so.add_argument('--verdicts', help='JSON file {key: [verdict, reason]} (review_lines.py export: effect_verdicts.json)')
     so.add_argument('--reviewer', default='model review of the contact sheet (a candidate until a human confirms)')
     lv =sub.add_parser('level'); lv.add_argument('--thr', type=float, default=0.5)
     lv.add_argument('--margin', type=float, default=0.05); lv.add_argument('--dmin', type=float, default=0.5)
     lv.add_argument('--verdict', nargs='*', default=[], help='line_key=verdict and line_key#reason=text, from the sheet')
+    lv.add_argument('--verdicts', help='JSON file {key: [verdict, reason]} (review_lines.py export: effect_verdicts.json)')
     lv.add_argument('--reviewer', default='model review of the contact sheet (a candidate until a human confirms)')
     f2 = sub.add_parser('flash'); f2.add_argument('--file', default=fx_library.RMATCH)
     f2.add_argument('--cls', default='fx_flash02'); f2.add_argument('--min-lead', type=float, default=0.1)
     f2.add_argument('--rise', type=float, default=30, help='grey levels every region must brighten for a whole-panel flash')
     f2.add_argument('--verdict', nargs='*', default=[], help='onset_key=verdict and onset_key#reason=text (key video|t@start)')
+    f2.add_argument('--verdicts', help='JSON file {key: [verdict, reason]} (review_lines.py export: effect_verdicts.json)')
     f2.add_argument('--reviewer', default='model review of the contact sheet (a candidate until a human confirms)')
     wh = sub.add_parser('whites')
     wh.add_argument('--verdict', nargs='*', default=[], help='line_key=verdict and line_key#reason=text, from the sheet')
+    wh.add_argument('--verdicts', help='JSON file {key: [verdict, reason]} (review_lines.py export: effect_verdicts.json)')
     wh.add_argument('--reviewer', default='model review of the contact sheet (a candidate until a human confirms)')
     fl = sub.add_parser('foglabels')
     fl.add_argument('--verdict', nargs='*', default=[], help='line_key=verdict and line_key#reason=text, from the sheet')
+    fl.add_argument('--verdicts', help='JSON file {key: [verdict, reason]} (review_lines.py export: effect_verdicts.json)')
     fl.add_argument('--reviewer', default='model review of the contact sheet (a candidate until a human confirms)')
+    for q in (f2, wh):
+        q.add_argument('--auto', action='store_true', help='apply the measured rules to unreviewed entries (flash: whole-panel '
+                                                           'fx_flash02 -> flash02; whites: before a scene card -> title transition)')
+    for q in (so, f2, wh):
+        q.add_argument('--chapter', type=int, action='append', help="only this chapter's lines (repeatable); the others are kept")
+        q.add_argument('--all', action='store_true', help='every chapter (rewrites a locked chapter\'s entries too)')
     a = ap.parse_args()
+    global CHAPTERS
+    if a.cmd in ('sounds', 'flash', 'whites'):
+        if not a.all and not a.chapter:
+            sys.exit('give --chapter N (or --all): this review rewrites its whole overlay')
+        CHAPTERS = None if a.all else set(a.chapter)
     {'se': cmd_se, 'rank': cmd_rank, 'sounds': cmd_sounds, 'level': cmd_level, 'foglabels': cmd_foglabels,
      'flash': cmd_flash, 'whites': cmd_whites}[a.cmd](a)
 

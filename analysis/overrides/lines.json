@@ -1960,6 +1960,14 @@
       "t": 561.333,
       "finish": true,
       "reason": "使用人の日々 (scene 51, 本編 END) ends here (561.3 s); the recording then reloads the 捗る妄想 choice (569.7 s, the same line as 129) to take ラムとレム."
+    },
+    {
+      "section": "ch001_s1029.json",
+      "scenario_id": 108,
+      "video": "06_aoO02XVDRhw",
+      "t": 1122.5,
+      "finish": true,
+      "reason": "The 本編 route of 1029 ends here (「いったい、何が。」; sb_dPJL3kF3aGI 786.3, then the reload of choice 35 at 800.2). Without the finish 本編 ran on into IF：フェルト."
     }
   ],
   "remove": [
@@ -2081,6 +2089,13 @@
       "video": "sb_w7GPxyjLluo",
       "t": 590.667,
       "reason": "A replay copy of the 失望の朝 choice (29, 「――頼みがあるんだ」, sb_w7GPxyjLluo 590.7): the recording reloads it to take かくまって; 29 now has both options."
+    },
+    {
+      "section": "ch001_s1029.json",
+      "scenario_id": 109,
+      "video": "sb_dPJL3kF3aGI",
+      "t": 800.167,
+      "reason": "The replay copy of choice 35 (sb_dPJL3kF3aGI 800.2, reloaded after 本編 ended); its option 理由は言わない is now 35's second branch."
     }
   ],
   "choices": [
@@ -2287,6 +2302,35 @@
         }
       ],
       "reason": "The ロズワール邸の面々 route choice, read as a plain line: sb_3qTrMqLyyAI 290-295 shows 職を優先 (left, taken; Ram's 「……へくち」, which the OCR never read, then the 使用人の日々 card at 302.5) and 欲を優先 (right, taken on the replay at 304-310; Roswaal answers, 66). 職を優先 goes to 使用人の日々 (scene 51), whose lines the recording plays after the other route reaches it (343 s on). The wiki (本編2) has the same two options."
+    },
+    {
+      "section": "ch001_s1029.json",
+      "scenario_id": 35,
+      "video": "06_aoO02XVDRhw",
+      "t": 673.0,
+      "route": true,
+      "taken": 0,
+      "options": [
+        {
+          "label": "理由を言う",
+          "reply": "ああ、元の持ち主探して返すんだよ",
+          "to": {
+            "scenario_id": 36,
+            "video": "06_aoO02XVDRhw",
+            "t": 686.667
+          }
+        },
+        {
+          "label": "理由は言わない",
+          "reply": "盗品を買い取るのに真っ当な理由が\n必要なのか？あんただって、依頼主に\nついて聞かれても、何も言えねぇだろ？",
+          "to": {
+            "scenario_id": 110,
+            "video": "sb_dPJL3kF3aGI",
+            "t": 810.167
+          }
+        }
+      ],
+      "reason": "The IFルート：フェルト route choice. sb_dPJL3kF3aGI 191.8 takes 理由を言う (reply bubble 「ああ、元の持ち主探して返すんだよ」, then 本編 to 「いったい、何が。」 at 786.3); at 800.2 it reloads the line (109, a copy) and takes 理由は言わない (the reply bubble as read there; banner IFルート:フェルトへ移行 at 806.5), then 110 and the IF scene 57. The build ran 本編's last line on into the copy, so IF：フェルト opened only after 本編. Found by build_sections.py's reload rule (2026-11-22)."
     }
   ],
   "scene_tags": [

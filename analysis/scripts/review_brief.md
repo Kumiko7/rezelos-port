@@ -10,6 +10,12 @@ open, search or edit anything else, and do not write files. Below, `R` stands fo
 `R shots` can take several minutes (each line is rendered, each text fix checked): give its Bash call a timeout of
 600000 ms and wait for it in the foreground, never in the background.
 
+## 0. What the pipeline left for you
+
+`R prefill <SEC>` first. It flags the lines the pipeline could not decide: text fixes held for review (each comes with
+its proposed fix 1: render it with `R shots` and accept or reject it like your own) and fog labels (bg flags, decided
+in step 5). Then `R events <SEC>` and `R effects <SEC>` list the section's open effect items; you decide them in step 5.
+
 ## 1. Read the script and flag
 
 `R script <SEC>`, then read the whole script file it prints (its header explains the format). Flag every line where
@@ -91,8 +97,21 @@ then try the other field again as a new fix. After 3 tries that do not match, or
 wrong and what you tried (for a face: describe the recording's face and name the expressions you tried). A fix you
 judge wrong: `R decide <SEC> <id> reject "<why>"`.
 
-## 5. Finish
+## 5. Effect items
 
-Every flagged line ends with a decision (`R status <SEC>` lists any left). Then `R export <SEC>`. Report: the counts
+- **Quakes** (`R events <SEC>`): each tile is a band of the picture, one row per frame, time going down; the red tick is
+  the event. Compare with the reference sheet. A quake is the whole picture zigzagging sideways for a few frames:
+  `R verdict <SEC> #<n> accept "<what the tile shows>"`. A light, a card sliding in or a cut-in moving: `reject`.
+- **Fog** (`R effects <SEC>`, kind fog): the strip covers 3 s of the line. The black fog leaves the scene faintly
+  visible through the dark, darkest at the sides: `fog`. A plain black screen (a character card on black, or nothing):
+  `black`.
+- **Flash, white sweep, sound** (kind flash, white, sound): name what the strip shows: a library effect from the list
+  `R effects` prints (a light swelling over the card: fx_magic_light; slash streaks: fx_zangeki01 ...), `flash02` for
+  a white flash of the whole screen, `title transition` for a white wash into a scene title card, `battle` for a battle
+  screen, `none` when nothing happens, `unclear` when you cannot tell.
+
+## 6. Finish
+
+Every flagged line ends with a decision (`R status <SEC>` lists any left). Every item of `R events` and `R effects` has a verdict. Then `R export <SEC>`. Report: the counts
 (flags, ok, accepted, escalated), one line per accepted or escalated id with what was wrong, and anything the tools
 did not let you do or that was unclear.

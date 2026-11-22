@@ -33,8 +33,8 @@ measured peak-to-peak kept in the evidence.
 
 usage: detect_quake.py scan [--workers 4] [--calib]
        detect_quake.py calib
-       detect_quake.py review [--verdict event_key=accept|reject|hold event_key#reason=text ...] [--verdicts file.json]
-                              [--reviewer text] [--no-sheets]
+       detect_quake.py review --chapter N | --all [--band] [--unreviewed] [--verdict event_key=accept|reject|hold
+                              event_key#reason=text ...] [--verdicts file.json] [--reviewer text] [--no-sheets]
 """
 import argparse, glob, json, os, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -239,12 +239,36 @@ def _verdicts(items):
     return out
 
 
+# the band a quake event is accepted in without a sheet (--band): fitted on chapter 1's reviewed straightbet events
+# (96% accepted inside it: 327 of 339 with p2p <= 11 and 6-11 frames), checked on a random 24 of chapter 2's (23
+# quakes; the miss was a one-frame event, hence the 6-frame floor). Measured on straightbet (x1) recordings only.
+BAND = dict(p2p=11, nmin=6, nmax=11)
+
+
+def clip_lines(sections):
+    """Line keys of the sections' lines that play an anime clip (the `video` field): an event on them is the clip's own
+    footage jittering, not a card quake (chapter 2: 2033:43, 2042:126, 2055:167 and the frames after them)."""
+    out = set()
+    for sec in sections:
+        p = os.path.join(ROOT, 'archive', 'rebuild', 'annotated', sec)
+        for x in json.load(open(p, encoding='utf-8')) if os.path.exists(p) else []:
+            src = x.get('_src') or {}
+            if x.get('video') and src.get('video'):
+                out.add(f"{src['video']}|{src['t']}")
+    return out
+
+
 def cmd_review(a):
     import fx_review
+    if not a.all and not a.chapter:
+        sys.exit("give --chapter N (or --all to rebuild every chapter): a full run re-attaches every chapter's events to "
+                 "today's lines and moves a locked chapter (2026-11-22)")
+    mine = (lambda sec: True) if a.all else (lambda sec: int(sec[2:5]) in set(a.chapter))
     ev = json.load(open(EVENTS, encoding='utf-8'))['videos']
     sm = json.load(open(detect_fx.OUT_EVENTS, encoding='utf-8'))['sight_meta']
-    lines = fx_review.line_index()
+    lines = [l for l in fx_review.line_index() if mine(l['section'])]
     by_video = fx_review._sight_lines(lines, sm)
+    clips = clip_lines({l['section'] for l in lines})
     old = json.load(open(OV, encoding='utf-8'))['lines'] if os.path.exists(OV) else {}
     known = {e['event']: e for v in old.values() for e in v['events']}
     given = _verdicts(a.verdict)
@@ -266,6 +290,15 @@ def cmd_review(a):
             else:
                 p2p, nf = measure(video, t - 0.1, ax)
             rv = (prev or {}).get('review')
+            if not rv and a.band:
+                # on a clip line only a long event is the clip's footage (chapter 2's: 20-50 frames); a short one can be a
+                # real quake of the card shown after the clip, inside the clip line's window (2011:53 at 308.2 s)
+                if l['key'] in clips and nf is not None and nf > BAND['nmax']:
+                    rv = dict(verdict='reject', reason='the line plays an anime clip: its footage, not a card quake',
+                              by='rule: clip line (detect_quake.py review --band)')
+                elif p2p is not None and p2p <= BAND['p2p'] and BAND['nmin'] <= nf <= BAND['nmax']:
+                    rv = dict(verdict='accept', reason=f"inside the band p2p <= {BAND['p2p']}, {BAND['nmin']}-{BAND['nmax']} frames",
+                              by='rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)')
             if key in given:
                 g = given[key]
                 rv = dict(verdict=g.get('verdict', (rv or {}).get('verdict')), reason=g.get('reason', (rv or {}).get('reason', '')),
@@ -280,6 +313,10 @@ def cmd_review(a):
     for o in out.values():
         acc = [e for e in o['events'] if (e['review'] or {}).get('verdict') == 'accept']
         o['command'] = CMD if acc else None
+    if not a.all:                                  # the other chapters' entries, as they were
+        kept = {k: v for k, v in old.items() if not mine(v['section'])}
+        print('kept', len(kept), 'lines of other chapters')
+        out = {**kept, **out}
     if not a.no_sheets:
         os.makedirs(fx_review.SHEETS, exist_ok=True)
         name = 'quake_new' if a.unreviewed else 'quake'
@@ -310,6 +347,9 @@ def main():
     r.add_argument('--verdicts', help='JSON file {event_key: [verdict, reason]} (as --verdict, for long lists)')
     r.add_argument('--no-sheets', action='store_true')
     r.add_argument('--unreviewed', action='store_true', help='sheets of the events without a verdict only (quake_new_NN.jpg)')
+    r.add_argument('--chapter', type=int, action='append', help="only this chapter's lines (repeatable); the others are kept")
+    r.add_argument('--all', action='store_true', help="every chapter (re-attaches a locked chapter's events too)")
+    r.add_argument('--band', action='store_true', help='accept unreviewed events inside BAND, reject those on clip lines')
     a = ap.parse_args()
     {'scan': cmd_scan, 'calib': cmd_calib, 'review': cmd_review}[a.cmd](a)
 

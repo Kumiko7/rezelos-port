@@ -928,6 +928,34 @@ offered as choices in play mode.
 - **`rekey_ids.py` treated every numeric section as chapter 1** (`ch001_s2012.json`): chapter 2+ ids stored as
   `{"sec": N}` were never re-keyed after a rebuild. Fixed.
 
+### The manual checklist triaged into rules (2026-11-22, `docs/notes/x4-manual-triage-plan.md`)
+
+- **Per-chapter review tools.** `fog_episodes.py`, `detect_quake.py review`, `fx_review.py flash / whites / sounds`,
+  `review_commands.py` take `--chapter N` (or `--all`) and keep every other chapter's entries; `text_fix.py merge`
+  replaces a chapter's text fixes and keeps reviewed ones. Each reproduced chapter 2's overlays unchanged.
+- **Measured rules as a `reviews` stage.** Quake band (p2p <= 11, 6-11 frames: all 474 band accepts reproduced); events
+  longer than 11 frames on a line playing an anime clip are its footage (24 rejects, all agreeing with the eye; a
+  short event on such a line was a real quake after the clip). Whole-panel fx_flash02 onsets are flash02 (26 of 26). A
+  white run with a scene card starting within 1.5 s is the title transition (55 of 55, 2 titles missed).
+- **Wrong-section detector** (`chapter_report.py`): playlist titles name each straightbet recording's episode (route +
+  第N話); a line whose every sighting is in recordings titled as other sections is misfiled. Old 2013: its 65 lines
+  (122-186); chapters 1-2 now: none; chapter 3: 187 lines of 第12話 under 3046-3049.
+- **Route end before a reload, as a build rule.** In a 全選択肢 recording, after a route's END the player reloads a
+  choice from far back (1002's opening choice, 300 lines on, beyond `RELOAD_BACK`), so the build made a copy of the
+  choice and ran the route on into it. `build_sections.py` now searches the whole play for a reloaded choice line (it
+  shows 分岐発生) and never links a route's last line to a choice the play passed. On scratch builds of chapters 0-2
+  only these moved: 1002:324, 1002:142 and 2041:130 end; their choice copies join the first showing; and a case no one
+  had found: **1029's 本編 ran on into IF：フェルト** (「いったい、何が。」, then the reloaded 理由を言う / 理由は言わない
+  choice). Fixed in chapter 1 by overrides (choice, remove, finish) and relocked. 2012:128 and 2031:107 are other
+  shapes (the choice's first showing was not a node; a section-end narration) and keep their overrides.
+- **A removed choice copy handed its `setjunction` to the reply after it** (1019:68, 1029:110). `apply_removals` no
+  longer carries `setjunction`.
+- **Fog rule dropped.** "A fog label with no level event on its first line or the one before is a black screen" fails
+  on chapter 1: 1025 and 1026 fog in from black with no level event (2 of 6 episodes). Chapter 2's recordings were
+  never level-matched, so it could not be validated there either. Single fog labels go to the Haiku stage instead
+  (`review_lines.py verdict … fog|black` → `fog_review.json`, read by `fog_episodes.py`).
+- **`build_sections.py` crashed on chapters 0-1** since the first-showing check (clip items have no text). Fixed.
+
 ## Re-running the pipeline
 
 Run Python scripts with `python -I` (isolated: a script folder must never shadow a standard module).

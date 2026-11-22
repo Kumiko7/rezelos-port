@@ -21,6 +21,16 @@ usage (section: 1019 or ch001_s1019.json):
   review_lines.py reopen <section> <id>                 (stronger model) take an escalated line over: 3 more fixes
   review_lines.py export <section>                      accepted fixes as override entries (for the stronger model)
 
+the pipeline's leftovers (2026-11-22, docs/notes/x4-manual-triage-plan.md): what no measured rule decided
+  review_lines.py prefill <section>                     flag the lines the pipeline held: text fixes held for review (the
+                                                        corrected text proposed as fix 1), fog labels with no decision (bg)
+  review_lines.py events <section>                      quake events without a verdict: kymograph sheets, with references
+  review_lines.py effects <section>                     flash, white-sweep, sound-effect and fog items left open: frame strips
+  review_lines.py verdict <section> <item> <verdict> "<note>"   decide an item of events / effects (#number or key):
+                                                        quake: accept | reject; fog: fog | black; flash, white, sound: a
+                                                        library effect (fx_magic_light, ...), flash02, flash01, title
+                                                        transition, battle, none, unclear
+
 fix fields: msg_text, msg_character, talk_chara, character (model ids, up to 3, left to right, \\n between), motion (one per
 character entry, AC_<model>_act_<name>, '' for the idle pose), talk_chara, bg_picture
 """
@@ -635,6 +645,7 @@ def cmd_frames(video, t0, t1, n='12'):
     img.save(out)
     print(out)
     print('one frame at full size: ' + ', '.join(os.path.join(d, f'{video}_{t:.2f}.png') for t in times[:2]) + ', ...')
+    return out
 
 
 # ---- atlases: what a model's expressions and a family's outfits look like ----
@@ -776,6 +787,182 @@ def cmd_export(sec):
     p = os.path.join(workspace(sid), 'escalated.json')
     json.dump(esc, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'{len(esc)} escalated: {p}')
+    export_items(name, sid, st)
+    left = [it for it in open_items(name, lines) if it['key'] not in (st.get('items') or {})]
+    if left:
+        print(f'{len(left)} items without a verdict (events / effects list them)')
+
+
+# ---- the pipeline's leftovers: items no measured rule decided (2026-11-22) ----
+
+DETECT = os.path.join(ROOT, 'archive', 'detect')
+EFFECT_WORDS = ('title transition', 'battle', 'flash02', 'flash01', 'none', 'unclear')
+
+
+def overlay(name):
+    p = os.path.join(DETECT, name)
+    return json.load(open(p, encoding='utf-8'))['lines'] if os.path.exists(p) else {}
+
+
+def effect_names():
+    """The effect library's names (fx_templates.npz), the words a flash / white / sound verdict may use."""
+    import numpy as np
+    z = np.load(os.path.join(ROOT, 'archive', 'calibration', 'fx_templates.npz'), allow_pickle=True)
+    return sorted({str(n).split('|')[0] for n in z['names'] if str(n).startswith('fx_')})
+
+
+def line_of(lines, key):
+    """The line a line key (video|t) or sighting key names: its own key or one of its copies."""
+    v, t = key.rsplit('|', 1)
+    t = float(t.split('@')[0])
+    for x in lines:
+        s = x.get('_src') or {}
+        for c in [{'video': s.get('video'), 't': s.get('t')}] + (s.get('copies') or []):
+            if c.get('video') == v and c.get('t') is not None and abs(c['t'] - t) < 0.02:
+                return x
+    return None
+
+
+def open_items(name, lines):
+    """[{n, kind, key, id, video, t, what}] of the section's items the pipeline left: quake events without a verdict
+    (or held), flash onsets / white runs / sound lines unreviewed or unclear, fog labels with no fog decision."""
+    out = []
+    for v in overlay('quake_review.json').values():
+        if v['section'] == name:
+            for e in v['events']:
+                if (e.get('review') or {}).get('verdict') in (None, 'hold'):
+                    out.append({'kind': 'quake', 'key': e['event'], 'id': v['scenario_id'], 'ax': e['ax'], 't': e['t'],
+                                'video': e['event'].rsplit('|', 1)[0],
+                                'what': f"p2p {e.get('p2p')}, {e.get('nframes')} frames, axis {e['ax']}"})
+    for v in overlay('fx_flash_review.json').values():
+        if v['section'] == name:
+            for o in v['evidence'].get('onsets', []):
+                if not o.get('review'):
+                    out.append({'kind': 'flash', 'key': o['key'], 'id': v['scenario_id'], 't': o['onset'],
+                                'video': o['sighting'].rsplit('|', 1)[0],
+                                'what': f"{v['evidence']['rule'].split(' ')[0]} onset, whole panel {o.get('whole_panel')}"})
+    for k, v in overlay('fx_white_review.json').items():
+        if v['section'] == name and v.get('status') in ('unreviewed', 'unclear'):
+            r = v['evidence']['runs'][0]
+            out.append({'kind': 'white', 'key': k, 'id': v['scenario_id'], 'video': r['sighting'].rsplit('|', 1)[0],
+                        't': r['t'], 'what': f"white run of {r['run']} frames (peak {r['peak']})"})
+    for k, v in overlay('fx_sound_review.json').items():
+        if v['section'] == name and v.get('status') == 'unreviewed':
+            ev = v['evidence']
+            out.append({'kind': 'sound', 'key': k, 'id': v['scenario_id'], 'video': ev['sighting'].rsplit('|', 1)[0],
+                        't': ev['onset'], 'what': f"se {v['se']}; best library match {(ev.get('top') or [['?']])[0][0]}"})
+    fog = overlay('fog.json')
+    for x in lines:
+        s = x.get('_src') or {}
+        k = f"{s.get('video')}|{s.get('t')}"
+        if 'black_fog' in str(s.get('effect', '')) and k not in fog:
+            out.append({'kind': 'fog', 'key': k, 'id': x['scenario_id'], 'video': s['video'], 't': s['t'],
+                        'what': 'fog label: the black fog over the scene, or a black screen with a card?'})
+    out.sort(key=lambda it: (it['id'], it['kind'], it['t']))
+    for n, it in enumerate(out, 1):
+        it['n'] = n
+    return out
+
+
+def cmd_prefill(sec):
+    """Flags for what the pipeline held for this stage: text fixes held for review (fix 1 = the corrected text) and
+    fog labels with no decision (bg). A line flagged before keeps its flags."""
+    name, sid, lines = section(sec)
+    st = load_state(sid)
+    n_text = n_fog = 0
+    for k, v in overlay('text_fix.json').items():
+        rv = v.get('review') or []
+        if str(v.get('section')) != str(sid) or v['apply'] or 'dash' in rv or any(':' in str(r) for r in rv):
+            continue
+        x = line_of(lines, k)
+        if not x or str(x['scenario_id']) in st['lines']:
+            continue
+        st['lines'][str(x['scenario_id'])] = {
+            'flags': [{'kind': 'text', 'by': 'prefill', 'why': f"pipeline: text fix held for review ({'+'.join(map(str, rv))}): "
+                                                              f"{', '.join(v.get('edits') or [])}"}],
+            'fixes': [{'n': 1, 'set': {'msg_text': v['final']}, 'status': 'proposed', 'shot': None,
+                       'why': "the text stage's correction (text_fix.py), held for review: compare it with the bubble"}],
+            'decision': None}
+        n_text += 1
+    for it in open_items(name, lines):
+        if it['kind'] == 'fog' and str(it['id']) not in st['lines']:
+            st['lines'][str(it['id'])] = {'flags': [{'kind': 'bg', 'by': 'prefill', 'why': 'pipeline: fog label with no '
+                                                     f'decision. Decide it with: verdict {sid} #{it["n"]} fog|black (effects '
+                                                     'shows its frames)'}], 'fixes': [], 'decision': None}
+            n_fog += 1
+    save_state(sid, st)
+    print(f'prefilled {n_text} text flags (each with its proposed fix) and {n_fog} fog flags')
+
+
+def cmd_events(sec):
+    name, sid, lines = section(sec)
+    items = [it for it in open_items(name, lines) if it['kind'] == 'quake']
+    if not items:
+        print('no quake events left for review in', name)
+        return
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # python -I leaves the script's folder out
+    import detect_quake
+    d = os.path.join(workspace(sid), 'shots')
+    print('references (what a card quake looks like, and what is not one):',
+          os.path.join(ROOT, detect_quake._sheet(detect_quake.REFS, os.path.join(d, 'events_ref.jpg'))))
+    for i in range(0, len(items), 12):
+        rows = [(it['video'], it['t'], it['ax'], f"#{it['n']} line {it['id']} {it['t']:.2f}") for it in items[i:i + 12]]
+        print('sheet:', os.path.join(ROOT, detect_quake._sheet(rows, os.path.join(d, f'events_{i // 12:02d}.jpg'))))
+    print('Each tile is one band of the picture per frame, stacked down in time (the red tick: the event). A quake is a '
+          'zigzag of the whole picture across the band, as in the references. Decide each: '
+          f'verdict {sid} #<n> accept|reject "<what the tile shows>"')
+    for it in items:
+        print(f"  #{it['n']}  line {it['id']}  {it['key']}  {it['what']}")
+
+
+def cmd_effects(sec):
+    name, sid, lines = section(sec)
+    items = [it for it in open_items(name, lines) if it['kind'] != 'quake']
+    if not items:
+        print('no effect items left for review in', name)
+        return
+    for it in items:
+        t0, span = (it['t'], 3.0) if it['kind'] == 'fog' else (it['t'] - 0.4, 1.6)
+        print(f"#{it['n']}  {it['kind']}  line {it['id']}  {it['key']}  {it['what']}")
+        cmd_frames(it['video'], f'{t0:.2f}', f'{t0 + span:.2f}', '12')
+    print('verdicts: fog: fog | black; flash, white, sound: one of', ', '.join(EFFECT_WORDS), 'or a library effect:',
+          ', '.join(effect_names()))
+
+
+def cmd_verdict(sec, item, verdict, note):
+    name, sid, lines = section(sec)
+    it = next((x for x in open_items(name, lines) if item.lstrip('#') == str(x['n']) or item == x['key']), None)
+    if not it:
+        sys.exit(f'{item}: not an open item of {name} (events / effects list them)')
+    ok = {'quake': ('accept', 'reject'), 'fog': ('fog', 'black')}.get(it['kind'])
+    if ok and verdict not in ok:
+        sys.exit(f"a {it['kind']} verdict is one of {ok}")
+    if not ok and not all(v in EFFECT_WORDS or v in effect_names() for v in verdict.split('+')):
+        sys.exit(f'{verdict}: not a library effect nor one of {EFFECT_WORDS} (effects lists them)')
+    st = load_state(sid)
+    st.setdefault('items', {})[it['key']] = {'kind': it['kind'], 'id': it['id'], 'verdict': verdict, 'note': note}
+    if it['kind'] == 'fog' and str(it['id']) in st['lines']:
+        st['lines'][str(it['id'])]['decision'] = {'what': 'ok', 'note': f'fog verdict: {verdict} ({note})'}
+    save_state(sid, st)
+    print(f"#{it['n']} {it['kind']} {it['key']}: {verdict}")
+
+
+def export_items(name, sid, st):
+    """The item verdicts as the tools' inputs (candidates for the stronger model to check): quake_verdicts.json for
+    detect_quake.py review --verdicts, effect_verdicts.json for fx_review.py --verdicts, fog_verdicts.json for
+    fog_episodes.py --review."""
+    items = st.get('items') or {}
+    by = collections.defaultdict(dict)
+    for k, v in items.items():
+        by[v['kind']][k] = [v['verdict'], f"review_lines ({v['note']})"]
+    outs = {'quake_verdicts.json': by['quake'],
+            'effect_verdicts.json': {**by['flash'], **by['white'], **by['sound']},
+            'fog_verdicts.json': {'lines': {k: {'section': name, 'scenario_id': items[k]['id'], 'fog': v[0] == 'fog',
+                                                'reason': v[1]} for k, v in by['fog'].items()}}}
+    for f, o in outs.items():
+        p = os.path.join(workspace(sid), f)
+        json.dump(o, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print(f"{len(o.get('lines', o))} item verdicts: {p}")
 
 
 def main():
@@ -797,6 +984,10 @@ def main():
     elif cmd == 'status': cmd_status(a[1])
     elif cmd == 'reopen' and len(a) == 3: cmd_reopen(a[1], a[2])
     elif cmd == 'export': cmd_export(a[1])
+    elif cmd == 'prefill': cmd_prefill(a[1])
+    elif cmd == 'events': cmd_events(a[1])
+    elif cmd == 'effects': cmd_effects(a[1])
+    elif cmd == 'verdict' and len(a) == 5: cmd_verdict(a[1], a[2], a[3], a[4])
     else:
         sys.exit(__doc__)
 
