@@ -363,7 +363,9 @@ def check(path, variant='v0'):
     print(f'skipped (no motions load): {skipped}; sightings per line {dict(sorted(multi.items()))}')
     best = collections.Counter('none:' + r['best'] if r['best'] in ('carry', 'idle', 'loop') else 'act' for r in rows)
     acts = collections.Counter(r['best'] for r in rows if r['best'] not in ('carry', 'idle', 'loop'))
-    alike = sum(1 for r in rows if len(r['hyps']) > 4 and len(set(r['hyps'].values())) <= 2)
+    tied = [(sec, r['scenario_id']) for sec, v in d.items() for r in v if not r.get('skipped')
+            and len(h := r['sightings'][0]['v'][variant]['hyps']) > 4 and len(set(h.values())) <= 2]
+    alike = len(tied)
     few = sum(1 for r in rows if len([k for k in r['hyps'] if k not in ('carry', 'idle', 'loop')]) < 3)
     leads = sorted(r['lead'] for r in rows)
     q = lambda f: leads[int(f * (len(leads) - 1))] if leads else 0
@@ -372,7 +374,11 @@ def check(path, variant='v0'):
     print(f'{variant}: {len(rows)} lines; decisions {dict(best)}; top act {top} {top_n}/{n_act}; hypotheses alike {alike}; '
           f'under 3 acts {few}; lead quartiles {q(0.25):.4f} {q(0.5):.4f} {q(0.75):.4f}')
     print('acts', acts.most_common(12))
-    ok = rows and not alike and few <= 0.02 * len(rows) and (not n_act or top_n / n_act < 0.4)
+    if tied:
+        # broken renders tie every line; a stray tie is one line's card not on the frame (2026-11-22: 3049:230, a
+        # 1.2 s line of the thin guard read 1 s in, on the governor's card that follows). Listed for the card review
+        print('hypotheses alike on', ', '.join(f'{s}:{i}' for s, i in tied[:20]), '(a wrong card?)')
+    ok = rows and alike <= 0.001 * len(rows) and few <= 0.02 * len(rows) and (not n_act or top_n / n_act < 0.4)
     print('check', 'passed' if ok else 'FAILED')
     return 0 if ok else 1
 

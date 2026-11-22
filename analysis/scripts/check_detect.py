@@ -23,7 +23,9 @@ candidate the same score and the first one wins (2026-11: 'bikkuri' on 1,142 of
             patterns of the sightings; at least MIN_ARROW_SIGHTS of the sightings must show an arrow
 
 usage: check_detect.py [cards.json] [--bg bg.json] [--points points.json] [--arrows arrows.json] [--commands commands_detect.json]
-                       [--quake quake_review.json]
+                       [--quake quake_review.json] [--open N] [--unapplied N]
+       --open N: chapter N's quake events may lack a verdict (left for review); --unapplied N: chapter N's quake
+       verdicts are not applied yet (the commands stage, before the reviews stage's review_commands.py)
 exit status 1 when any check fails.
 """
 import collections, json, os, re, sys
@@ -178,16 +180,24 @@ MIN_QUAKE_ONESHOT = 12       # of the 14 one-shot quake lines (2026-11-16: 13, S
 MAX_QUAKE_LINE_SHARE = 0.08  # lines with an accepted quake among all rebuilt lines (2026-11-16: 262 of 6452)
 
 
-def check_quake(ov, commands):
+def check_quake(ov, commands, open_ch=(), unapplied=()):
+    """open_ch: chapters whose events may still lack a verdict (the chapter pipeline's reviews stage decides the band,
+    the Haiku stage the rest; 2026-11-22). unapplied: chapters left out of the review / commands.json comparison
+    (the commands stage runs before review_commands.py applies the chapter's verdicts)."""
+    chap = lambda sec: int(str(sec)[2:5]) if str(sec).startswith('ch') else int(str(sec)) // 1000
     cal = ov['meta']['calibration']
     lib = cal['on_quake_lines'] / max(cal['library_events'], 1)
     neg = sum(cal['client_without_quakes'].values())
     events = [e for v in ov['lines'].values() for e in v['events']]
-    none = sum(1 for e in events if not e['review'])
-    acc = {k for k, v in ov['lines'].items() if v['command']}
+    left = sum(1 for v in ov['lines'].values() if chap(v['section']) in open_ch for e in v['events'] if not e['review'])
+    none = sum(1 for v in ov['lines'].values() if chap(v['section']) not in open_ch for e in v['events'] if not e['review'])
+    if left:
+        print(f'note quake verdicts: {left} events of chapter(s) {sorted(open_ch)} left for review')
+    acc = {k for k, v in ov['lines'].items() if v['command'] and chap(v['section']) not in unapplied}
     n_lines = sum(1 for f in os.listdir(os.path.join(ARCHIVE, 'rebuild', 'annotated')) if f.endswith('.json') and 'videos' not in f
                   for x in json.load(open(os.path.join(ARCHIVE, 'rebuild', 'annotated', f), encoding='utf-8')))
-    have = {k for k, v in (commands or {}).get('lines', {}).items() if any(c['class'] == 'quake' for c in v['commands'])}
+    have = {k for k, v in (commands or {}).get('lines', {}).items() if any(c['class'] == 'quake' for c in v['commands'])
+            and chap(v['section']) not in unapplied}
     ok = True
     for name, bad, msg in (
             ('library', lib < MIN_QUAKE_LIB, f"{cal['on_quake_lines']}/{cal['library_events']} library events on quake lines (>= {MIN_QUAKE_LIB:.0%}); false: {cal['false']}"),
@@ -225,7 +235,9 @@ def main():
         print('== playfx'); ok &= check_playfx(cut, fxev)
     quake = load(opt('--quake', os.path.join(ARCHIVE, 'detect', 'quake_review.json')))
     if quake:
-        print('== quake'); ok &= check_quake(quake, load(os.path.join(ARCHIVE, 'detect', 'commands.json')))
+        chs = lambda k: {int(a) for i, a in enumerate(args) if i and args[i - 1] == k}
+        print('== quake'); ok &= check_quake(quake, load(os.path.join(ARCHIVE, 'detect', 'commands.json')),
+                                             chs('--open'), chs('--unapplied'))
     arrows = load(opt('--arrows', os.path.join(ARCHIVE, 'detect', 'arrows.json')))
     if arrows:
         print('== arrows'); ok &= check_arrows(arrows)

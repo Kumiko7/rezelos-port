@@ -955,6 +955,14 @@ offered as choices in play mode.
   never level-matched, so it could not be validated there either. Single fog labels go to the Haiku stage instead
   (`review_lines.py verdict … fog|black` → `fog_review.json`, read by `fog_episodes.py`).
 - **`build_sections.py` crashed on chapters 0-1** since the first-showing check (clip items have no text). Fixed.
+- **Chapter 3's motions stage stopped on one line.** `motion_traj.py check` failed on "hypotheses alike 1": 3049:230,
+  the thin guard's 1.2 s 「は、はぁ……」, carries `governor01`. The card is read 1 s into the line, which lands just after
+  the cut on Godorov's card (0.857); the frame shows `prisonguard02`. Every governor act then scores the same against
+  the guard. The check now allows ties on up to 0.1% of lines and lists them (a stray tie is a wrong card; broken
+  renders tie every line), and the motions stage keeps a `motions.detected` mark so a failed check reruns only the
+  check. The card fix belongs to chapter 3's manual pass, after the rebuild that moves 3049:176-245 (第12話) out.
+  Other short lines whose card is the next line's with another speaker are mostly right (Subaru speaking off-screen
+  while Otto's card stays); the guard lines 3059:180 and 3212:101 want a look.
 
 ## Re-running the pipeline
 

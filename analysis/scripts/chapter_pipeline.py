@@ -327,13 +327,19 @@ def st_commands(ctx):
             got = {k: e for k, e in after['lines'].items() if e.get('section') in mine}
             json.dump({**before, 'lines': {**keep, **got}}, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         note(ctx, f'commands: {len(got)} lines of the chapter, {len(keep)} others kept')
-    run(ctx, 'commands', py('check_detect.py'))
+    # the chapter's quake verdicts are decided and applied in the reviews stage, after this one
+    run(ctx, 'commands', py('check_detect.py', '--open', str(ctx.n), '--unapplied', str(ctx.n)))
 
 
 def st_motions(ctx):
     out = f'motions_{ctx.tag}.json'
     outputs(ctx, out)
-    detect_query(ctx, 'motions=traj&placement=keep&sightings=all&ss=1&ssres=0.5&smooth=high', out, 'motions')
+    mark = os.path.join(ctx.state, 'motions.detected')   # detection done: a failed check reruns only the check
+    if not os.path.exists(mark):
+        detect_query(ctx, 'motions=traj&placement=keep&sightings=all&ss=1&ssres=0.5&smooth=high', out, 'motions')
+        open(mark, 'w').write(datetime.datetime.now().isoformat())
+    else:
+        run(ctx, 'motions', py('motion_traj.py', 'check', f'archive/detect/{out}'))
     with PUBLISH_LOCK:
         merge('motions_d6.json', out)
     publish_step(ctx, 'motions')
@@ -394,6 +400,7 @@ def st_reviews(ctx):
         run(ctx, 'reviews', py('fog_episodes.py', '--chapter', n))
         run(ctx, 'reviews', py('fog_states.py'))
         run(ctx, 'reviews', py('review_commands.py', '--chapter', n))
+        run(ctx, 'reviews', py('check_detect.py', '--open', n))      # applied in full; what no rule decided is left open
 
 
 def st_final(ctx):

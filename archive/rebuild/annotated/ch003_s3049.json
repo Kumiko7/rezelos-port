@@ -266,7 +266,7 @@
     "voice": "vo_adv_otto,advg_otto_gimon",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "いち、に",
+    "msg_text": "いち、に――",
     "msg_character": "オットー",
     "command": [
       "",
@@ -321,7 +321,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "いち、に",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -340,7 +347,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "さん、し",
+    "msg_text": "さん、し――",
     "msg_character": "リカード",
     "command": [
       "",
@@ -387,7 +394,14 @@
       "empty_settled": true,
       "data_character": "otto01\nricardo01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "さん、し",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1107,7 +1121,7 @@
     "voice": "vo_adv_governor,advg_governor_kansin",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "何を考えているかは知らんが、\n下手に騒ぎ立てられるよりはマシが",
+    "msg_text": "何を考えているかは知らんが、\n下手に騒ぎ立てられるよりはマシか",
     "msg_character": "ゴドロフ",
     "command": [
       "",
@@ -1155,7 +1169,7 @@
       "card_idle": true,
       "motion_d6": [
         "none",
-        "low: below lead",
+        "confident",
         1
       ],
       "shown": "card",
@@ -1173,7 +1187,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "何を考えているかは知らんが、\n下手に騒ぎ立てられるよりはマシが",
+        "classes": [
+          "dakuten"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1347,7 +1368,7 @@
                 "bubble_held": 0.33,
                 "out_len": 0.5,
                 "in_len": 0.43,
-                "start_vs_wait": -2.72,
+                "start_vs_wait": null,
                 "type": "sweep"
               }
             ]
@@ -1380,7 +1401,7 @@
                 "bubble_held": 0.33,
                 "out_len": 0.5,
                 "in_len": 0.43,
-                "start_vs_wait": -2.72,
+                "start_vs_wait": null,
                 "type": "sweep"
               }
             ]
@@ -1552,7 +1573,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_uru",
+    "motion": "",
     "voice": "vo_adv_subaru,advk_subaru_kakugo",
     "video": "",
     "talk_chara": "1",
@@ -1600,13 +1621,13 @@
       "bg_score": 0.991,
       "card": "subaru_prison01",
       "card_score": 0.762,
-      "card_motion": "ac_subaru_prison01_act_uru",
       "data_motion": "",
       "motion_d6": [
-        "act_uru",
-        "low: below lead",
+        "none",
+        "confident",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "subaru": {
@@ -1638,7 +1659,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_uru",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -1686,13 +1707,12 @@
       "bg_score": 0.991,
       "card": "subaru_prison01",
       "card_score": 0.825,
+      "card_idle": true,
       "motion_d6": [
-        "act_uru",
+        "none",
         "low: below lead",
         1
       ],
-      "card_motion": "ac_subaru_prison01_act_uru",
-      "data_motion": "",
       "shown": "card",
       "outfit_vote": {
         "subaru": {
@@ -1785,11 +1805,11 @@
     "se": "",
     "character": "tibby01",
     "character_image": "",
-    "motion": "AC_tibby01_act_nayamu",
+    "motion": "AC_tibby01_act_tameiki",
     "voice": "vo_adv_tibby,advg_tibby_kansin",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "この監獄にいる囚人の人数は二百人以上に\n上りますから十分の一以下ですが\nそれでも脱獄したとなれば大騒ぎですです",
+    "msg_text": "この監獄にいる囚人の人数は二百人以上に\n上りますから十分の一以下ですが、\nそれでも脱獄したとなれば大騒ぎですです",
     "msg_character": "ティビー",
     "command": [
       "",
@@ -1834,10 +1854,10 @@
       "card": "tibby01",
       "card_score": 0.674,
       "data_character": "subaru01",
-      "card_motion": "ac_tibby01_act_nayamu",
+      "card_motion": "ac_tibby01_act_tameiki",
       "data_motion": "",
       "motion_d6": [
-        "act_nayamu",
+        "act_tameiki",
         "low: below lead",
         1
       ],
@@ -1856,7 +1876,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "この監獄にいる囚人の人数は二百人以上に\n上りますから十分の一以下ですが\nそれでも脱獄したとなれば大騒ぎですです",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1875,7 +1902,7 @@
     "voice": "vo_adv_otto,advk_otto_kakugo",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "脱獄したのを死んだと誤魔化すことは\nできないでしょうしね。イグレシア公なら\n確実に確認を求めるはずです",
+    "msg_text": "脱獄したのを死んだと誤魔化すことは、\nできないでしょうしね。イグレシア公なら\n確実に確認を求めるはずです",
     "msg_character": "オットー",
     "command": [
       "",
@@ -1922,7 +1949,7 @@
       "data_character": "subaru01",
       "motion_d6": [
         "act_ikaru",
-        "low: below lead",
+        "confident",
         1
       ],
       "card_motion": "ac_otto_prison01_act_ikaru",
@@ -1942,7 +1969,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "脱獄したのを死んだと誤魔化すことは\nできないでしょうしね。イグレシア公なら\n確実に確認を求めるはずです",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1957,7 +1991,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_zetsubou",
+    "motion": "",
     "voice": "vo_adv_subaru,advk_subaru_aiduchi03",
     "video": "",
     "talk_chara": "1",
@@ -2006,12 +2040,11 @@
       "card": "subaru_gown01",
       "card_score": 0.768,
       "motion_d6": [
-        "act_zetsubou",
-        "low: below lead",
+        "none",
+        "confident",
         1
       ],
-      "card_motion": "ac_subaru_gown01_act_zetsubou",
-      "data_motion": "",
+      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "subaru": {
@@ -2043,7 +2076,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_gown01_act_odoroku",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -2091,9 +2124,10 @@
       "bg_score": 0.835,
       "card": "subaru_gown01",
       "card_score": 0.658,
+      "card_motion": "ac_subaru_gown01_act_odoroku",
       "data_motion": "",
       "motion_d6": [
-        "none",
+        "act_odoroku",
         "low: below lead",
         1
       ],
@@ -2120,7 +2154,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_uru",
+    "motion": "",
     "voice": "vo_adv_subaru,advk_subaru_kakugo",
     "video": "",
     "talk_chara": "1",
@@ -2168,13 +2202,13 @@
       "bg_score": 0.99,
       "card": "subaru_gown01",
       "card_score": 0.733,
-      "card_motion": "ac_subaru_gown01_act_uru",
       "data_motion": "",
       "motion_d6": [
-        "act_uru",
-        "confident",
+        "none",
+        "low: below lead",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "subaru": {
@@ -2575,7 +2609,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_uru",
+    "motion": "AC_subaru_gown01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2629,11 +2663,11 @@
       "bg_score": 0.981,
       "card": "subaru_prison01",
       "card_score": 0.631,
-      "card_motion": "ac_subaru_prison01_act_uru",
+      "card_motion": "ac_subaru_prison01_act_nayamu",
       "data_motion": "AC_subaru01_act_unazuku",
       "motion_d6": [
-        "act_uru",
-        "low: below lead",
+        "act_nayamu",
+        "confident",
         1
       ],
       "shown": "card",
@@ -2659,7 +2693,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_uru",
+    "motion": "AC_subaru_gown01_act_nayamu",
     "voice": "vo_adv_subaru,advk_subaru_koekake",
     "video": "",
     "talk_chara": "0",
@@ -2714,11 +2748,11 @@
       "card": "subaru_prison01",
       "card_score": 0.632,
       "motion_d6": [
-        "act_uru",
-        "low: below lead",
+        "act_nayamu",
+        "confident",
         1
       ],
-      "card_motion": "ac_subaru_prison01_act_uru",
+      "card_motion": "ac_subaru_prison01_act_nayamu",
       "data_motion": "AC_subaru01_act_unazuku",
       "shown": "card",
       "outfit_vote": {
@@ -2830,11 +2864,11 @@
     "se": "",
     "character": "otto_prison01",
     "character_image": "",
-    "motion": "AC_otto_prison01_act_unazuku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "……わかんねえけど、わかったよ……。\n俺たちが無事に脱獄できれば、\n他の囚人たちも助かるんだ",
+    "msg_text": "……わかんねぇけど、わかったよ……。\n俺たちが無事に脱獄できれば、\n他の囚人たちも助かるんだ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -2885,21 +2919,28 @@
       "card": "otto_prison01",
       "card_score": 0.696,
       "data_character": "subaru01",
+      "card_idle": true,
       "motion_d6": [
-        "act_unazuku",
-        "low: below lead",
+        "none",
+        "confident",
         1
       ],
-      "card_motion": "ac_otto_prison01_act_unazuku",
-      "data_motion": "AC_subaru01_act_unazuku",
       "shown": "card",
+      "data_motion": "AC_subaru01_act_unazuku\n",
       "outfit_vote": {
         "otto": {
           "outfit": "otto_prison01"
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "……わかんねえけど、わかったよ……。\n俺たちが無事に脱獄できれば、\n他の囚人たちも助かるんだ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3128,7 +3169,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_egao",
+    "motion": "AC_subaru_gown01_act_kandou_kuzu",
     "voice": "vo_adv_subaru,advk_subaru_kakugo",
     "video": "",
     "talk_chara": "0",
@@ -3182,11 +3223,11 @@
       "bg_score": null,
       "card": "subaru_prison02",
       "card_score": 0.649,
-      "card_motion": "ac_subaru_prison02_act_egao",
+      "card_motion": "ac_subaru_prison02_act_kandou_kuzu",
       "data_motion": "AC_subaru01_act_unazuku",
       "motion_d6": [
-        "act_egao",
-        "low: below lead",
+        "act_kandou_kuzu",
+        "confident",
         1
       ],
       "shown": "card",
@@ -3292,7 +3333,7 @@
     "se": "",
     "character": "otto_prison01",
     "character_image": "",
-    "motion": "AC_otto_prison01_act_ikaru",
+    "motion": "",
     "voice": "vo_adv_otto,advg_otto_kantan",
     "video": "",
     "talk_chara": "0",
@@ -3348,13 +3389,12 @@
       "card": "otto_prison01",
       "card_score": 0.71,
       "data_character": "subaru01",
+      "card_idle": true,
       "motion_d6": [
-        "act_ikaru",
-        "low: below lead",
+        "none",
+        "confident",
         1
       ],
-      "card_motion": "ac_otto_prison01_act_ikaru",
-      "data_motion": "",
       "shown": "card",
       "outfit_vote": {
         "otto": {
@@ -3865,7 +3905,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ちょっと窮屈やけど\nなんとかいけそうや！",
+    "msg_text": "ちょっと窮屈やけど、\nなんとかいけそうや！",
     "msg_character": "リカード",
     "command": [
       "",
@@ -3923,7 +3963,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ちょっと窮屈やけど\nなんとかいけそうや！",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4100,7 +4147,7 @@
     "se": "",
     "character": "otto_prison01",
     "character_image": "",
-    "motion": "AC_otto_prison01_act_nayamu",
+    "motion": "AC_otto01_act_nayamu,AC_otto01_face_nayamu02",
     "voice": "vo_adv_otto,advg_otto_tamerai",
     "video": "",
     "talk_chara": "0\n0",
@@ -4162,6 +4209,7 @@
         "confident",
         1
       ],
+      "motion_face": "face_nayamu02",
       "shown": "card",
       "data_character": "subaru01\notto01",
       "outfit_vote": {
@@ -4193,7 +4241,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_zuboshi",
+    "motion": "AC_subaru_gown01_act_odoroku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4247,11 +4295,11 @@
       "bg_score": null,
       "card": "subaru_prison01",
       "card_score": 0.739,
-      "card_motion": "ac_subaru_prison01_act_zuboshi",
+      "card_motion": "ac_subaru_prison01_act_odoroku",
       "data_motion": "",
       "motion_d6": [
-        "act_zuboshi",
-        "low: below lead",
+        "act_odoroku",
+        "confident",
         1
       ],
       "shown": "card",
@@ -4499,7 +4547,7 @@
       "card_score": 0.723,
       "motion_d6": [
         "act_ikaru",
-        "low: below lead",
+        "confident",
         1
       ],
       "card_motion": "ac_otto_prison01_act_ikaru",
@@ -4792,7 +4840,7 @@
     "voice": "vo_adv_tibby,advg_tibby_kuyasii",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "これだけ匂いがきついと。\nここを出た後も当分匂いが残りそうです",
+    "msg_text": "これだけ匂いがきついと、\nここを出た後も当分匂いが残りそうです",
     "msg_character": "ティビー",
     "command": [
       "",
@@ -4854,7 +4902,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "これだけ匂いがきついと。\nここを出た後も当分匂いが残りそうです",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4869,7 +4924,7 @@
     "se": "",
     "character": "citizen_girl01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_citizen_girl01_act_tameiki",
     "voice": "vo_adv_hetaro,advg_hetaro_kuyasii",
     "video": "",
     "talk_chara": "0\n0",
@@ -4924,13 +4979,13 @@
       "card": "citizen_girl01",
       "card_score": 0.634,
       "data_character": "tibby01\nhetaro01",
+      "card_motion": "ac_citizen_girl01_act_tameiki",
       "data_motion": "",
       "motion_d6": [
-        "none",
+        "act_tameiki",
         "low: below lead",
         1
       ],
-      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "citizen_girl": {
@@ -5040,11 +5095,11 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_uru_kuzu",
+    "motion": "AC_subaru_gown01_act_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "このままじゃ。\nこの匂いだけで死んじまいそうだ",
+    "msg_text": "このままじゃ、\nこの匂いだけで死んじまいそうだ",
     "msg_character": "痩せた囚人",
     "command": [
       "",
@@ -5090,10 +5145,10 @@
       "card": "subaru_gown01",
       "card_score": 0.608,
       "data_character": "tibby01\nhetaro01",
-      "card_motion": "ac_subaru_gown01_act_uru_kuzu",
+      "card_motion": "ac_subaru_gown01_act_syosou",
       "data_motion": "",
       "motion_d6": [
-        "act_uru_kuzu",
+        "act_syosou",
         "low: below lead",
         1
       ],
@@ -5104,7 +5159,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "このままじゃ。\nこの匂いだけで死んじまいそうだ",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5119,7 +5181,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_unazuku",
+    "motion": "AC_subaru_gown01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -5174,14 +5236,14 @@
       "card": "subaru_gown01",
       "card_score": 0.809,
       "motion_d6": [
-        "act_unazuku",
-        "low: below lead",
+        "act_nayamu",
+        "confident",
         1
       ],
-      "card_motion": "ac_subaru_gown01_act_unazuku",
-      "data_motion": "\nAC_subaru01_act_nayamu",
+      "card_motion": "ac_subaru_gown01_act_nayamu",
       "shown": "card",
       "data_character": "hetaro01\nsubaru01",
+      "data_motion": "\nAC_subaru01_act_nayamu",
       "outfit_vote": {
         "subaru": {
           "outfit": "subaru_gown01"
@@ -5539,7 +5601,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_uru",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -5587,13 +5649,13 @@
       "bg_score": null,
       "card": "subaru_prison01",
       "card_score": 0.826,
-      "card_motion": "ac_subaru_prison01_act_uru",
       "data_motion": "",
       "motion_d6": [
-        "act_uru",
-        "low: below lead",
+        "none",
+        "confident",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "data_character": "subaru01\nricardo01",
       "outfit_vote": {
@@ -5905,7 +5967,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "思考は不服のオンハレードとなり\n全員が多かれ少なかれ、似通った絶望感と\n戦いながら、真つ直ぐに外を目指した。",
+    "msg_text": "思考は不服のオンパレードとなり、\n全員が多かれ少なかれ、似通った絶望感と\n戦いながら、真っ直ぐに外を目指した。",
     "msg_character": "",
     "command": [
       "",
@@ -5952,7 +6014,14 @@
       "shown": "narration",
       "data_character": "subaru01\nricardo01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "思考は不服のオンハレードとなり\n全員が多かれ少なかれ、似通った絶望感と\n戦いながら、真つ直ぐに外を目指した。",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6107,7 +6176,7 @@
     "voice": "vo_adv_subaru,advg_subaru_gimon",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "外は、降ってるのか？\nいや、それよりも――",
+    "msg_text": "外は、降ってるのか？\nいや、それよりも――、",
     "msg_character": "スバル",
     "command": [
       "",
@@ -6165,7 +6234,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "外は、降ってるのか？\nいや、それよりも――",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6527,7 +6603,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "抜けた……抜けたあっ！\n俺たちは自由だあっ！",
+    "msg_text": "抜けた……抜けたぁっ！\n俺たちは自由だぁっ！",
     "msg_character": "痩せた囚人",
     "command": [
       "",
@@ -6574,7 +6650,14 @@
       "empty_settled": true,
       "data_character": "subaru01\nricardo01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "抜けた……抜けたあっ！\n俺たちは自由だあっ！",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6593,7 +6676,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "お姉ちゃん、お姉ちゃん……」\nボク、やりました……！",
+    "msg_text": "お姉ちゃん、お姉ちゃん……！\nボク、やりました……！",
     "msg_character": "ヘータロー",
     "command": [
       "",
@@ -6640,7 +6723,14 @@
       "empty_settled": true,
       "data_character": "ricardo01\nhetaro01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "お姉ちゃん、お姉ちゃん……」\nボク、やりました……！",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6726,7 +6816,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "や、やった……やったぞ……\n俺たちは、勝ったんだ……！",
+    "msg_text": "や、やった……やったぞ……！\n俺たちは、勝ったんだ……！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -6774,7 +6864,14 @@
       "data_character": "hetaro01\ntibby01",
       "data_motion": "\nAC_tibby01_act_unazuku",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "や、やった……やったぞ……\n俺たちは、勝ったんだ……！",
+        "classes": [
+          "ins:！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6993,7 +7090,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "本当だ……雲が晴れて……見ろよ」\n青い空と、青い湖が\n俺たちを祝福して――え？",
+    "msg_text": "本当だ……雲が晴れて……見ろよ！\n青い空と、青い湖が\n俺たちを祝福して――え？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -7040,7 +7137,14 @@
       "empty_settled": true,
       "data_character": "ricardo01\notto01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "本当だ……雲が晴れて……見ろよ」\n青い空と、青い湖が\n俺たちを祝福して――え？",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -7472,7 +7576,7 @@
     "se": "",
     "character": "otto_prison01",
     "character_image": "",
-    "motion": "AC_otto_prison01_act_ikaru",
+    "motion": "AC_otto01_act_egao,AC_otto01_face_nayamu02",
     "voice": "vo_adv_otto,advk_otto_gimon02",
     "video": "",
     "talk_chara": "0\n0",
@@ -7520,13 +7624,14 @@
       "bg_score": 0.998,
       "card": "otto_prison01",
       "card_score": 0.825,
-      "card_motion": "ac_otto_prison01_act_ikaru",
+      "card_motion": "ac_otto_prison01_act_egao",
       "data_motion": "",
       "motion_d6": [
-        "act_ikaru",
-        "low: below lead",
+        "act_egao",
+        "confident",
         1
       ],
+      "motion_face": "face_nayamu02",
       "shown": "card",
       "data_character": "ricardo01\notto01",
       "outfit_vote": {
@@ -7562,7 +7667,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "――ツ」\nまさか、窓のない竜車で監獄に運ばれてきた\nんは、これを隠すためやったんか！",
+    "msg_text": "――ッ！\nまさか、窓のない竜車で監獄に運ばれてきた\nんは、これを隠すためやったんか！",
     "msg_character": "リカード",
     "command": [
       "",
@@ -7621,7 +7726,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "――ツ」\nまさか、窓のない竜車で監獄に運ばれてきた\nんは、これを隠すためやったんか！",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -7901,7 +8013,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_uru",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -7951,12 +8063,11 @@
       "card_score": 0.764,
       "data_character": "ricardo01\notto01",
       "motion_d6": [
-        "act_uru",
-        "confident",
+        "none",
+        "low: below lead",
         1
       ],
-      "card_motion": "ac_subaru_gown01_act_uru",
-      "data_motion": "",
+      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "subaru": {
@@ -7979,7 +8090,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_uru",
+    "motion": "AC_subaru_gown01_act_uru_kuzu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -8029,11 +8140,11 @@
       "card_score": 0.739,
       "data_character": "ricardo01\notto01",
       "motion_d6": [
-        "act_uru",
+        "act_uru_kuzu",
         "low: below lead",
         1
       ],
-      "card_motion": "ac_subaru_gown01_act_uru",
+      "card_motion": "ac_subaru_gown01_act_uru_kuzu",
       "data_motion": "",
       "shown": "card",
       "outfit_vote": {
@@ -8057,7 +8168,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_uru",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -8106,13 +8217,13 @@
       "card": "subaru_prison01",
       "card_score": 0.8,
       "data_character": "ricardo01\notto01",
-      "card_motion": "ac_subaru_prison01_act_uru",
       "data_motion": "",
       "motion_d6": [
-        "act_uru",
-        "low: below lead",
+        "none",
+        "confident",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "subaru": {
@@ -8139,7 +8250,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "うおお、一番乗りは俺だ。",
+    "msg_text": "うおお、一番乗りは俺だ！",
     "msg_character": "禿頭の囚人",
     "command": [
       "",
@@ -8186,7 +8297,14 @@
       "shown": "speaker",
       "data_character": "otto01\nsubaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "うおお、一番乗りは俺だ。",
+        "classes": [
+          "。>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8270,7 +8388,7 @@
     "se": "",
     "character": "otto_prison01",
     "character_image": "",
-    "motion": "AC_otto_prison01_act_egao",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -8318,13 +8436,13 @@
       "bg_score": 0.998,
       "card": "otto_prison01",
       "card_score": 0.803,
-      "card_motion": "ac_otto_prison01_act_egao",
       "data_motion": "",
       "motion_d6": [
-        "act_egao",
+        "none",
         "low: below lead",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "data_character": "otto01\nsubaru01",
       "outfit_vote": {
@@ -8412,7 +8530,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_kandou_kuzu",
+    "motion": "AC_subaru_gown01_act_uru_kuzu",
     "voice": "vo_adv_subaru,advk_subaru_kakugo",
     "video": "",
     "talk_chara": "0",
@@ -8462,11 +8580,11 @@
       "card_score": 0.681,
       "data_character": "",
       "motion_d6": [
-        "act_kandou_kuzu",
+        "act_uru_kuzu",
         "low: below lead",
         1
       ],
-      "card_motion": "ac_subaru_gown01_act_kandou_kuzu",
+      "card_motion": "ac_subaru_gown01_act_uru_kuzu",
       "data_motion": "",
       "shown": "card",
       "outfit_vote": {
@@ -8573,7 +8691,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "抜け駆けは許さねえぞ」",
+    "msg_text": "抜け駆けは許さねえぞ！",
     "msg_character": "禿頭の囚人",
     "command": [
       "",
@@ -8620,7 +8738,14 @@
       "shown": "speaker",
       "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "抜け駆けは許さねえぞ」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8635,7 +8760,7 @@
     "se": "",
     "character": "otto_prison01",
     "character_image": "",
-    "motion": "AC_otto_prison01_act_unazuku",
+    "motion": "",
     "voice": "vo_adv_subaru,advk_subaru_akireru",
     "video": "",
     "talk_chara": "0",
@@ -8684,13 +8809,13 @@
       "card": "otto_prison01",
       "card_score": 0.739,
       "data_character": "subaru01",
-      "card_motion": "ac_otto_prison01_act_unazuku",
       "data_motion": "",
       "motion_d6": [
-        "act_unazuku",
-        "low: below lead",
+        "none",
+        "confident",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "otto": {
@@ -8725,7 +8850,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "む？　、なんや、橋の様子が変やぞ？",
+    "msg_text": "む？　なんや、橋の様子が変やぞ？",
     "msg_character": "リカード",
     "command": [
       "",
@@ -8783,7 +8908,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "む？　、なんや、橋の様子が変やぞ？",
+        "classes": [
+          "del:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8802,7 +8934,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "うわああああ、",
+    "msg_text": "うわああああ！",
     "msg_character": "痩せた囚人",
     "command": [
       "",
@@ -8855,7 +8987,14 @@
       },
       "data_bg_music": "",
       "music": "bgm_adv_kinpaku05_cd1_19",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "うわああああ、",
+        "classes": [
+          "、>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -9010,7 +9149,7 @@
     "msg_character": "ティビー",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -9053,7 +9192,30 @@
       "shown": "speaker",
       "data_character": "subaru01\nricardo01",
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.8) -0.1 s from the line's text on sb_VMp5eEqWXHo|352.333; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VMp5eEqWXHo|352.27"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -9205,7 +9367,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "最高の演出だろう？\nあと少しで脱獄できるという興奮が\nこちらのたったの一手で絶望に変わる……",
+    "msg_text": "最高の演出だろう？\nあと少しで脱獄できるという興奮が、\nこちらのたったの一手で絶望に変わる……",
     "msg_character": "ゴドロフ",
     "command": [
       "",
@@ -9263,7 +9425,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "最高の演出だろう？\nあと少しで脱獄できるという興奮が\nこちらのたったの一手で絶望に変わる……",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -9286,7 +9455,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -9341,7 +9510,31 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.5) -0.1 s from the line's text on sb_VMp5eEqWXHo|363.833; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VMp5eEqWXHo|363.77",
+              "sb_VMp5eEqWXHo|363.97"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -9433,7 +9626,7 @@
     "se": "",
     "character": "ricardo_prison01",
     "character_image": "",
-    "motion": "AC_ricardo_prison01_act_unazuku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -9441,7 +9634,7 @@
     "msg_character": "リカード",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -9482,13 +9675,12 @@
       "card": "ricardo_prison01",
       "card_score": 0.666,
       "data_character": "tibby01\nhetaro01",
+      "card_idle": true,
       "motion_d6": [
-        "act_unazuku",
-        "low: below lead",
+        "none",
+        "confident",
         1
       ],
-      "card_motion": "ac_ricardo_prison01_act_unazuku",
-      "data_motion": "",
       "shown": "card",
       "outfit_vote": {
         "ricardo": {
@@ -9496,7 +9688,30 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 8.0) -0.1 s from the line's text on sb_VMp5eEqWXHo|369.500; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VMp5eEqWXHo|369.43"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -9727,8 +9942,8 @@
     "msg_character": "痩せた囚人",
     "command": [
       "",
-      "",
-      ""
+      "quake,cardquake",
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -9775,7 +9990,50 @@
       "se_onset": {
         "video": "sb_VMp5eEqWXHo",
         "offset": -0.31
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 6 frames, peak-to-peak 9.5) -0.1 s from the line's text on sb_VMp5eEqWXHo|376.167; 3 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VMp5eEqWXHo|376.10",
+              "sb_VMp5eEqWXHo|376.30",
+              "sb_VMp5eEqWXHo|377.67"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 8.1) +1.5 s from the line's text on sb_VMp5eEqWXHo|376.167; 3 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VMp5eEqWXHo|376.10",
+              "sb_VMp5eEqWXHo|376.30",
+              "sb_VMp5eEqWXHo|377.67"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -9798,8 +10056,8 @@
     "msg_character": "禿頭の囚人",
     "command": [
       "",
-      "",
-      ""
+      "quake,cardquake",
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -9841,7 +10099,50 @@
       "empty_settled": true,
       "data_character": "subaru01\nricardo01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.3) -0.1 s from the line's text on sb_VMp5eEqWXHo|379.500; 3 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VMp5eEqWXHo|379.40",
+              "sb_VMp5eEqWXHo|379.60",
+              "sb_VMp5eEqWXHo|380.80"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.3) +1.3 s from the line's text on sb_VMp5eEqWXHo|379.500; 3 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VMp5eEqWXHo|379.40",
+              "sb_VMp5eEqWXHo|379.60",
+              "sb_VMp5eEqWXHo|380.80"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -9864,7 +10165,7 @@
     "msg_character": "オットー",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -9919,7 +10220,30 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.5) -0.1 s from the line's text on sb_VMp5eEqWXHo|382.667; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VMp5eEqWXHo|382.53"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -10020,8 +10344,8 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
-      ""
+      "quake,cardquake",
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -10080,7 +10404,52 @@
       "se_onset": {
         "video": "sb_VMp5eEqWXHo",
         "offset": -0.39
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.5) -0.1 s from the line's text on sb_VMp5eEqWXHo|386.167; 4 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VMp5eEqWXHo|386.03",
+              "sb_VMp5eEqWXHo|386.23",
+              "sb_VMp5eEqWXHo|387.80",
+              "sb_VMp5eEqWXHo|388.00"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 9.5) +1.6 s from the line's text on sb_VMp5eEqWXHo|386.167; 4 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VMp5eEqWXHo|386.03",
+              "sb_VMp5eEqWXHo|386.23",
+              "sb_VMp5eEqWXHo|387.80",
+              "sb_VMp5eEqWXHo|388.00"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -10172,15 +10541,15 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_uru",
+    "motion": "AC_subaru_gown01_act_kyodatsu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "くそ……！　結局\nイグレシア公の思い通りってワケかよ",
+    "msg_text": "くそ……！　結局、\nイグレシア公の思い通りってワケかよ",
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -10220,10 +10589,10 @@
       "bg_score": 0.992,
       "card": "subaru_prison01",
       "card_score": 0.726,
-      "card_motion": "ac_subaru_prison01_act_uru",
+      "card_motion": "ac_subaru_prison01_act_kyodatsu",
       "data_motion": "",
       "motion_d6": [
-        "act_uru",
+        "act_kyodatsu",
         "low: below lead",
         1
       ],
@@ -10235,7 +10604,37 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "くそ……！　結局\nイグレシア公の思い通りってワケかよ",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.6) +0.0 s from the line's text on sb_VMp5eEqWXHo|391.500; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VMp5eEqWXHo|391.50"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -10381,7 +10780,7 @@
       "data_motion": "",
       "motion_d6": [
         "act_unazuku",
-        "low: below lead",
+        "confident",
         1
       ],
       "shown": "card",
@@ -10406,7 +10805,7 @@
     "se": "",
     "character": "ricardo_prison01",
     "character_image": "",
-    "motion": "AC_ricardo_prison01_act_unazuku",
+    "motion": "AC_ricardo_prison01_act_ikaru",
     "voice": "advs_ricardo_101ric_040701",
     "video": "",
     "talk_chara": "0\n0",
@@ -10458,11 +10857,11 @@
       "bg_score": null,
       "card": "ricardo_prison01",
       "card_score": 0.669,
-      "card_motion": "ac_ricardo_prison01_act_unazuku",
+      "card_motion": "ac_ricardo_prison01_act_ikaru",
       "data_motion": "",
       "motion_d6": [
-        "act_unazuku",
-        "low: below lead",
+        "act_ikaru",
+        "confident",
         1
       ],
       "shown": "card",
@@ -10569,12 +10968,12 @@
     "voice": "advs_governor_101ric_040703",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "しまった！　、首輪の制御装置が！",
+    "msg_text": "しまった！　首輪の制御装置が！",
     "msg_character": "ゴドロフ",
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_cutin_item023"
     ],
     "branch_list": [
       {
@@ -10632,7 +11031,43 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "しまった！　、首輪の制御装置が！",
+        "classes": [
+          "del:、"
+        ],
+        "evidence": "B"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_cutin_item023",
+          "class": "playfx_cutin",
+          "confidence": "medium",
+          "evidence": {
+            "note": "item picture adv_cutin_item023 matched in 1 of 1 measured sightings (best 0.99, runner-up 0.64)",
+            "sightings": [
+              {
+                "key": "sb_VMp5eEqWXHo|401.667",
+                "score": 0.99,
+                "second": 0.635,
+                "start": 4.633,
+                "dur": 1.833
+              }
+            ],
+            "measured": 1,
+            "prefab": "adv_cutin_item (item picture drawn on its Quad; ADV_cutin_in 0.5 s slide from x=-4)",
+            "slot_note": "starts about 1.1 s after the typing ends at x1 (a preceding wait would explain it; not written); the recordings cut the picture off at the window end, so its length is not measured"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -10732,7 +11167,7 @@
     "voice": "advs_mob_101ric_040705",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "こいつ！\n電流は流れているはずなのに、",
+    "msg_text": "こいつ！\n電流は流れているはずなのに！",
     "msg_character": "痩せた看守",
     "command": [
       "",
@@ -10786,7 +11221,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "こいつ！\n電流は流れているはずなのに、",
+        "classes": [
+          "、>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -10947,7 +11389,7 @@
     "se": "",
     "character": "ricardo_prison01",
     "character_image": "",
-    "motion": "AC_ricardo_prison01_act_unazuku",
+    "motion": "",
     "voice": "advs_ricardo_101ric_040708",
     "video": "",
     "talk_chara": "0\n0",
@@ -10955,7 +11397,7 @@
     "msg_character": "リカード",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -10999,13 +11441,13 @@
       "bg_score": null,
       "card": "ricardo_prison01",
       "card_score": 0.706,
-      "card_motion": "ac_ricardo_prison01_act_unazuku",
       "data_motion": "",
       "motion_d6": [
-        "act_unazuku",
-        "low: below lead",
+        "none",
+        "confident",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "data_character": "ricardo01\nsubaru01",
       "outfit_vote": {
@@ -11014,7 +11456,30 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.5) -0.1 s from the line's text on sb_VMp5eEqWXHo|426.333; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VMp5eEqWXHo|426.23"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -11119,7 +11584,7 @@
     "msg_character": "ゴドロフ",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -11166,7 +11631,30 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.3) -0.2 s from the line's text on sb_VMp5eEqWXHo|433.167; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VMp5eEqWXHo|432.97"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -11267,7 +11755,7 @@
     "voice": "advs_governor_101ric_040712",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "嫌いではないぞ？\nこんな状況でもなければ\n体一つでぶつかり合ってみたかったがな！",
+    "msg_text": "嫌いではないぞ？\nこんな状況でもなければ、\n体一つでぶつかり合ってみたかったがな！",
     "msg_character": "ゴドロフ",
     "command": [
       "",
@@ -11330,7 +11818,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "嫌いではないぞ？\nこんな状況でもなければ\n体一つでぶつかり合ってみたかったがな！",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -11345,7 +11840,7 @@
     "se": "",
     "character": "ricardo_prison01",
     "character_image": "",
-    "motion": "AC_ricardo_prison01_act_unazuku",
+    "motion": "",
     "voice": "advs_ricardo_101ric_040713",
     "video": "",
     "talk_chara": "0\n0",
@@ -11353,7 +11848,7 @@
     "msg_character": "リカード",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -11397,13 +11892,13 @@
       "bg_score": null,
       "card": "ricardo_prison01",
       "card_score": 0.706,
-      "card_motion": "ac_ricardo_prison01_act_unazuku",
       "data_motion": "AC_ricardo01_act_egao\n",
       "motion_d6": [
-        "act_unazuku",
-        "low: below lead",
+        "none",
+        "confident",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "data_character": "ricardo01\nsubaru01",
       "outfit_vote": {
@@ -11412,7 +11907,30 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.8) -0.1 s from the line's text on sb_VMp5eEqWXHo|455.667; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VMp5eEqWXHo|455.60"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -11509,7 +12027,7 @@
     "se": "",
     "character": "ricardo_prison01",
     "character_image": "",
-    "motion": "AC_ricardo_prison01_act_unazuku",
+    "motion": "",
     "voice": "advs_ricardo_101ric_040715",
     "video": "",
     "talk_chara": "0\n0",
@@ -11561,13 +12079,13 @@
       "bg_score": null,
       "card": "ricardo_prison01",
       "card_score": 0.659,
-      "card_motion": "ac_ricardo_prison01_act_unazuku",
       "data_motion": "AC_ricardo01_act_egao\n",
       "motion_d6": [
-        "act_unazuku",
-        "low: below lead",
+        "none",
+        "confident",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "data_character": "ricardo01\nsubaru01",
       "outfit_vote": {
@@ -11673,7 +12191,7 @@
     "se": "",
     "character": "ricardo_prison01",
     "character_image": "",
-    "motion": "AC_ricardo_prison01_act_unazuku",
+    "motion": "",
     "voice": "advs_ricardo_101ric_040717",
     "video": "",
     "talk_chara": "0\n1",
@@ -11725,13 +12243,13 @@
       "bg_score": null,
       "card": "ricardo_prison01",
       "card_score": 0.663,
-      "card_motion": "ac_ricardo_prison01_act_unazuku",
       "data_motion": "\nAC_subaru01_act_hohoemu",
       "motion_d6": [
-        "act_unazuku",
-        "low: below lead",
+        "none",
+        "confident",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "data_character": "ricardo01\nsubaru01",
       "outfit_vote": {
@@ -11755,7 +12273,7 @@
     "se": "",
     "character": "ricardo_prison01",
     "character_image": "",
-    "motion": "AC_ricardo_prison01_act_unazuku",
+    "motion": "",
     "voice": "advs_ricardo_101ric_040718",
     "video": "",
     "talk_chara": "0\n1",
@@ -11807,13 +12325,13 @@
       "bg_score": null,
       "card": "ricardo_prison01",
       "card_score": 0.669,
-      "card_motion": "ac_ricardo_prison01_act_unazuku",
       "data_motion": "\nAC_subaru01_act_hohoemu",
       "motion_d6": [
-        "act_unazuku",
-        "low: below lead",
+        "none",
+        "confident",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "data_character": "ricardo01\nsubaru01",
       "outfit_vote": {
@@ -11841,7 +12359,7 @@
     "voice": "advs_ricardo_101ric_040719",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "そして、こいつらの悪事を、\n洗いざらいぶちまけるんや、",
+    "msg_text": "そして、こいつらの悪事を、\n洗いざらいぶちまけるんや！",
     "msg_character": "リカード",
     "command": [
       "",
@@ -11892,7 +12410,7 @@
       "data_motion": "\nAC_subaru01_act_hohoemu",
       "motion_d6": [
         "none",
-        "low: below lead",
+        "confident",
         1
       ],
       "card_idle": true,
@@ -11904,7 +12422,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "そして、こいつらの悪事を、\n洗いざらいぶちまけるんや、",
+        "classes": [
+          "、>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -11919,7 +12444,7 @@
     "se": "",
     "character": "ricardo_prison01",
     "character_image": "",
-    "motion": "AC_ricardo_prison01_act_unazuku",
+    "motion": "",
     "voice": "advs_ricardo_101ric_040720",
     "video": "",
     "talk_chara": "0\n1",
@@ -11971,13 +12496,13 @@
       "bg_score": null,
       "card": "ricardo_prison01",
       "card_score": 0.667,
-      "card_motion": "ac_ricardo_prison01_act_unazuku",
       "data_motion": "\nAC_subaru01_act_hohoemu",
       "motion_d6": [
-        "act_unazuku",
-        "low: below lead",
+        "none",
+        "confident",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "data_character": "ricardo01\nsubaru01",
       "outfit_vote": {
@@ -12001,7 +12526,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_gown01_act_kanashimu",
     "voice": "advs_subaru_101ric_040722",
     "video": "",
     "talk_chara": "0\n1",
@@ -12054,11 +12579,11 @@
       "card": "subaru_gown01",
       "card_score": 0.684,
       "motion_d6": [
-        "none",
+        "act_kanashimu",
         "low: below lead",
         1
       ],
-      "card_idle": true,
+      "card_motion": "ac_subaru_gown01_act_kanashimu",
       "data_motion": "\nAC_subaru01_act_hohoemu",
       "shown": "card",
       "data_character": "ricardo01\nsubaru01",
@@ -12609,7 +13134,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       "wait,2000<br>se,water_dragon_vo_cry01"
     ],
     "branch_list": [
@@ -12674,8 +13199,24 @@
         "",
         ""
       ],
-      "data_se_field": "water_dragon_vo_cry01",
       "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 10.1) -0.1 s from the line's text on sb_VMp5eEqWXHo|554.833; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VMp5eEqWXHo|554.77",
+              "sb_VMp5eEqWXHo|554.97"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -12704,7 +13245,8 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "data_se_field": "water_dragon_vo_cry01"
     }
   },
   {
@@ -12727,7 +13269,7 @@
     "msg_character": "???",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -12834,7 +13376,31 @@
       "se_onset": {
         "video": "sb_VMp5eEqWXHo",
         "offset": 0.12
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.7) -0.1 s from the line's text on sb_VMp5eEqWXHo|564.500; 2 accepted event(s) on 2 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VMp5eEqWXHo|564.37",
+              "sb_VMp5eEqWXHo|570.63"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -13154,7 +13720,7 @@
       "card_score": 0.832,
       "motion_d6": [
         "none",
-        "low: below lead",
+        "confident",
         1
       ],
       "data_motion": "\nAC_subaru01_act_bikkuri",
@@ -13392,7 +13958,7 @@
     "se": "",
     "character": "ricardo_prison01",
     "character_image": "",
-    "motion": "AC_ricardo_prison01_act_unazuku",
+    "motion": "AC_ricardo_prison01_act_ikaru",
     "voice": "vo_adv_ricardo,advk_ricardo_akireru",
     "video": "",
     "talk_chara": "0\n0",
@@ -13440,11 +14006,11 @@
       "bg_score": null,
       "card": "ricardo_prison01",
       "card_score": 0.721,
-      "card_motion": "ac_ricardo_prison01_act_unazuku",
+      "card_motion": "ac_ricardo_prison01_act_ikaru",
       "data_motion": "\nAC_subaru01_act_egao",
       "motion_d6": [
-        "act_unazuku",
-        "low: below lead",
+        "act_ikaru",
+        "confident",
         1
       ],
       "shown": "card",
@@ -13528,11 +14094,11 @@
       "card": "subaru_gown01",
       "card_score": 0.73,
       "motion_d6": [
-        "act_zetsubou",
+        "none",
         "confident",
         1
       ],
-      "card_motion": "ac_subaru_gown01_act_zetsubou",
+      "card_idle": true,
       "data_motion": "\nAC_subaru01_act_egao",
       "shown": "still",
       "data_character": "ricardo01\nsubaru01",
@@ -13766,7 +14332,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_gown01_act_zuboshi",
     "voice": "vo_adv_subaru,advg_subaru_yorokobi",
     "video": "",
     "talk_chara": "0",
@@ -13821,13 +14387,13 @@
       "card": "subaru_prison02",
       "card_score": 0.702,
       "data_character": "",
+      "card_motion": "ac_subaru_prison02_act_zuboshi",
       "data_motion": "",
       "motion_d6": [
-        "none",
-        "low: below lead",
+        "act_zuboshi",
+        "confident",
         1
       ],
-      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "subaru": {
@@ -13858,7 +14424,7 @@
     "se": "",
     "character": "ricardo_prison01",
     "character_image": "",
-    "motion": "AC_ricardo_prison01_act_egao",
+    "motion": "AC_ricardo_prison01_act_sakebu",
     "voice": "vo_adv_ricardo,advg_ricardo_warai",
     "video": "",
     "talk_chara": "0",
@@ -13913,11 +14479,11 @@
       "card": "ricardo_prison01",
       "card_score": 0.638,
       "data_character": "",
-      "card_motion": "ac_ricardo_prison01_act_egao",
+      "card_motion": "ac_ricardo_prison01_act_sakebu",
       "data_motion": "",
       "motion_d6": [
-        "act_egao",
-        "confident",
+        "act_sakebu",
+        "low: below lead",
         1
       ],
       "shown": "card",
@@ -13950,7 +14516,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_uru_kuzu",
+    "motion": "AC_subaru_gown01_act_kessin",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -14005,10 +14571,10 @@
       "card": "subaru_gown01",
       "card_score": 0.648,
       "data_character": "",
-      "card_motion": "ac_subaru_gown01_act_uru_kuzu",
+      "card_motion": "ac_subaru_gown01_act_kessin",
       "data_motion": "",
       "motion_d6": [
-        "act_uru_kuzu",
+        "act_kessin",
         "low: below lead",
         1
       ],
@@ -14038,7 +14604,7 @@
     "voice": "vo_adv_governor,advg_governor_gimon",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "あの連中は、何をやっているんだ………",
+    "msg_text": "あの連中は、何をやっているんだ……",
     "msg_character": "ゴドロフ",
     "command": [
       "",
@@ -14096,7 +14662,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "あの連中は、何をやっているんだ………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -14237,7 +14810,7 @@
     "se": "",
     "character": "citizen_girl01",
     "character_image": "",
-    "motion": "AC_citizen_girl01_act_tameiki",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -14286,13 +14859,13 @@
       "card": "citizen_girl01",
       "card_score": 0.701,
       "data_character": "",
-      "card_motion": "ac_citizen_girl01_act_tameiki",
       "data_motion": "",
       "motion_d6": [
-        "act_tameiki",
+        "none",
         "low: below lead",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "citizen_girl": {
@@ -14315,7 +14888,7 @@
     "se": "",
     "character": "citizen_girl01",
     "character_image": "",
-    "motion": "AC_citizen_girl01_act_unazuku",
+    "motion": "",
     "voice": "vo_adv_tibby,advg_tibby_kiduki",
     "video": "",
     "talk_chara": "0",
@@ -14364,13 +14937,13 @@
       "card": "citizen_girl01",
       "card_score": 0.706,
       "data_character": "",
-      "card_motion": "ac_citizen_girl01_act_unazuku",
       "data_motion": "",
       "motion_d6": [
-        "act_unazuku",
+        "none",
         "low: below lead",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "citizen_girl": {
@@ -14479,7 +15052,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_kangaeru",
+    "motion": "AC_subaru_gown01_act_odoroku",
     "voice": "vo_adv_subaru,advg_subaru_ando",
     "video": "",
     "talk_chara": "0",
@@ -14528,11 +15101,11 @@
       "card": "subaru_prison01",
       "card_score": 0.685,
       "data_character": "",
-      "card_motion": "ac_subaru_prison01_act_kangaeru",
+      "card_motion": "ac_subaru_prison01_act_odoroku",
       "data_motion": "",
       "motion_d6": [
-        "act_kangaeru",
-        "confident",
+        "act_odoroku",
+        "low: below lead",
         1
       ],
       "shown": "card",
@@ -14566,7 +15139,7 @@
     "se": "",
     "character": "tibby01",
     "character_image": "",
-    "motion": "AC_tibby01_act_unazuku",
+    "motion": "",
     "voice": "vo_adv_hetaro,advg_hetaro_aiduchi",
     "video": "",
     "talk_chara": "0",
@@ -14616,12 +15189,11 @@
       "card_score": 0.664,
       "data_character": "",
       "motion_d6": [
-        "act_unazuku",
-        "low: below lead",
+        "none",
+        "confident",
         1
       ],
-      "card_motion": "ac_tibby01_act_unazuku",
-      "data_motion": "",
+      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "tibby": {
@@ -14652,7 +15224,7 @@
     "se": "",
     "character": "citizen_girl01",
     "character_image": "",
-    "motion": "AC_citizen_girl01_act_unazuku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -14701,13 +15273,13 @@
       "card": "citizen_girl01",
       "card_score": 0.706,
       "data_character": "",
-      "card_motion": "ac_citizen_girl01_act_unazuku",
       "data_motion": "",
       "motion_d6": [
-        "act_unazuku",
+        "none",
         "low: below lead",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "citizen_girl": {
@@ -14730,11 +15302,11 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_zityou",
+    "motion": "AC_subaru_gown01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "悪いな。穴掘りやら、鍵の複製やら、\n面倒なことばっか押し付けちまって",
+    "msg_text": "悪ぃな。穴掘りやら、鍵の複製やら、\n面倒なことばっか押し付けちまって",
     "msg_character": "スバル",
     "command": [
       "",
@@ -14779,10 +15351,10 @@
       "card": "subaru_gown01",
       "card_score": 0.718,
       "data_character": "",
-      "card_motion": "ac_subaru_gown01_act_zityou",
+      "card_motion": "ac_subaru_gown01_act_nayamu",
       "data_motion": "",
       "motion_d6": [
-        "act_zityou",
+        "act_nayamu",
         "low: below lead",
         1
       ],
@@ -14793,7 +15365,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "悪いな。穴掘りやら、鍵の複製やら、\n面倒なことばっか押し付けちまって",
+        "classes": [
+          "small_kana"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -14808,7 +15387,7 @@
     "se": "",
     "character": "citizen_girl01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_citizen_girl01_act_tameiki",
     "voice": "vo_adv_hetaro,advk_hetaro_aratamete",
     "video": "",
     "talk_chara": "0",
@@ -14857,13 +15436,13 @@
       "card": "citizen_girl01",
       "card_score": 0.629,
       "data_character": "",
+      "card_motion": "ac_citizen_girl01_act_tameiki",
       "data_motion": "",
       "motion_d6": [
-        "none",
-        "low: below lead",
+        "act_tameiki",
+        "confident",
         1
       ],
-      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "citizen_girl": {
@@ -14894,7 +15473,7 @@
     "se": "",
     "character": "citizen_girl01",
     "character_image": "",
-    "motion": "AC_citizen_girl01_act_unazuku",
+    "motion": "",
     "voice": "vo_adv_tibby,advg_tibby_aiduchi",
     "video": "",
     "talk_chara": "0",
@@ -14943,13 +15522,13 @@
       "card": "citizen_girl01",
       "card_score": 0.708,
       "data_character": "",
-      "card_motion": "ac_citizen_girl01_act_unazuku",
       "data_motion": "",
       "motion_d6": [
-        "act_unazuku",
+        "none",
         "low: below lead",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "citizen_girl": {
@@ -14980,11 +15559,11 @@
     "se": "",
     "character": "ricardo_prison01",
     "character_image": "",
-    "motion": "AC_ricardo_prison01_act_tameiki",
+    "motion": "AC_ricardo_prison01_act_unazuku",
     "voice": "vo_adv_ricardo,advg_ricardo_kantan",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "なんや、言うてくれれば\nワイも手伝ったるのに、",
+    "msg_text": "なんや、言うてくれれば\nワイも手伝ったるのに！",
     "msg_character": "リカード",
     "command": [
       "",
@@ -15030,11 +15609,11 @@
       "card_score": 0.735,
       "data_character": "",
       "motion_d6": [
-        "act_tameiki",
-        "low: below lead",
+        "act_unazuku",
+        "confident",
         1
       ],
-      "card_motion": "ac_ricardo_prison01_act_tameiki",
+      "card_motion": "ac_ricardo_prison01_act_unazuku",
       "data_motion": "",
       "shown": "card",
       "outfit_vote": {
@@ -15051,7 +15630,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "なんや、言うてくれれば\nワイも手伝ったるのに、",
+        "classes": [
+          "、>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -15066,7 +15652,7 @@
     "se": "",
     "character": "tibby01",
     "character_image": "",
-    "motion": "AC_tibby01_act_unazuku",
+    "motion": "AC_tibby01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -15116,11 +15702,11 @@
       "card_score": 0.669,
       "data_character": "",
       "motion_d6": [
-        "act_unazuku",
+        "act_tameiki",
         "confident",
         1
       ],
-      "card_motion": "ac_tibby_prison01_act_unazuku",
+      "card_motion": "ac_tibby_prison01_act_tameiki",
       "data_motion": "",
       "shown": "card",
       "outfit_vote": {
@@ -15144,7 +15730,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_zetsubou",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -15194,12 +15780,11 @@
       "card_score": 0.768,
       "data_character": "",
       "motion_d6": [
-        "act_zetsubou",
-        "low: below lead",
+        "none",
+        "confident",
         1
       ],
-      "card_motion": "ac_subaru_gown01_act_zetsubou",
-      "data_motion": "",
+      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "subaru": {
@@ -15226,7 +15811,7 @@
     "voice": "vo_adv_ricardo,advg_ricardo_tamerai",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "あれなぁ……体動かすのはええけど\nちぃと物足りんわなあ",
+    "msg_text": "あれなぁ……体動かすのはええけど、\nちぃと物足りんわなあ",
     "msg_character": "リカード",
     "command": [
       "",
@@ -15284,7 +15869,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "あれなぁ……体動かすのはええけど\nちぃと物足りんわなあ",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -15299,7 +15891,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_punpun",
+    "motion": "",
     "voice": "vo_adv_subaru,advk_subaru_aratamete",
     "video": "",
     "talk_chara": "0",
@@ -15348,13 +15940,12 @@
       "card": "subaru_gown01",
       "card_score": 0.732,
       "data_character": "",
+      "card_idle": true,
       "motion_d6": [
-        "act_punpun",
+        "none",
         "low: below lead",
         1
       ],
-      "card_motion": "ac_subaru_gown01_act_punpun",
-      "data_motion": "",
       "shown": "card",
       "outfit_vote": {
         "subaru": {
@@ -15385,7 +15976,7 @@
     "se": "",
     "character": "tibby01",
     "character_image": "",
-    "motion": "AC_tibby01_act_tameiki",
+    "motion": "AC_tibby01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -15434,10 +16025,10 @@
       "card": "tibby01",
       "card_score": 0.648,
       "data_character": "",
-      "card_motion": "ac_tibby01_act_tameiki",
+      "card_motion": "ac_tibby01_act_nayamu",
       "data_motion": "",
       "motion_d6": [
-        "act_tameiki",
+        "act_nayamu",
         "confident",
         1
       ],
@@ -15463,7 +16054,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_kyodatsu",
+    "motion": "AC_subaru_gown01_act_kandou_kuzu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -15513,11 +16104,11 @@
       "card_score": 0.751,
       "data_character": "",
       "motion_d6": [
-        "act_kyodatsu",
+        "act_kandou_kuzu",
         "low: below lead",
         1
       ],
-      "card_motion": "ac_subaru_gown01_act_kyodatsu",
+      "card_motion": "ac_subaru_gown01_act_kandou_kuzu",
       "data_motion": "",
       "shown": "card",
       "outfit_vote": {
@@ -15541,7 +16132,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_kyodatsu",
+    "motion": "AC_subaru_gown01_act_odoroku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -15590,11 +16181,11 @@
       "card": "subaru_gown01",
       "card_score": 0.652,
       "data_character": "",
-      "card_motion": "ac_subaru_gown01_act_kyodatsu",
+      "card_motion": "ac_subaru_gown01_act_odoroku",
       "data_motion": "",
       "motion_d6": [
-        "act_kyodatsu",
-        "low: below lead",
+        "act_odoroku",
+        "confident",
         1
       ],
       "shown": "card",
@@ -15623,7 +16214,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "そうだなぁ、あとは………",
+    "msg_text": "そうだなぁ、あとは……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -15679,7 +16270,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "そうだなぁ、あとは………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -15698,7 +16296,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "最高の演出だろう？\nあと少しで脱獄できるという興奮が\nこちらのたったの一手で絶望に変わる……",
+    "msg_text": "最高の演出だろう？\nあと少しで脱獄できるという興奮が、\nこちらのたったの一手で絶望に変わる……",
     "msg_character": "ゴドロフ",
     "command": [
       "",
@@ -15748,7 +16346,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "最高の演出だろう？\nあと少しで脱獄できるという興奮が\nこちらのたったの一手で絶望に変わる……",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -15912,7 +16517,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_kandou_kuzu",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -15961,13 +16566,13 @@
       "card": "subaru_gown01",
       "card_score": 0.751,
       "data_character": "",
-      "card_motion": "ac_subaru_gown01_act_kandou_kuzu",
       "data_motion": "",
       "motion_d6": [
-        "act_kandou_kuzu",
+        "none",
         "low: below lead",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "subaru": {
@@ -16455,11 +17060,11 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_kandou_kuzu",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ただ、さっき言ったろ？　跳ね橋らしいん\nだよ、これが。つまり、脱獄がバレたら\n跳ね板を上げられておしまいってわけた",
+    "msg_text": "ただ、さっき言ったろ？　跳ね橋らしいん\nだよ、これが。つまり、脱獄がバレたら\n跳ね板を上げられておしまいってわけだ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -16516,11 +17121,10 @@
       "card": "subaru_gown01",
       "card_score": 0.746,
       "data_character": "",
-      "card_motion": "ac_subaru_gown01_act_kandou_kuzu",
       "data_motion": "",
       "motion_d6": [
-        "act_kandou_kuzu",
-        "low: below lead",
+        "none",
+        "confident",
         2
       ],
       "shown": "card",
@@ -16530,7 +17134,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ただ、さっき言ったろ？　跳ね橋らしいん\nだよ、これが。つまり、脱獄がバレたら\n跳ね板を上げられておしまいってわけた",
+        "classes": [
+          "dakuten"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {
@@ -16545,7 +17156,7 @@
     "se": "",
     "character": "citizen_girl01",
     "character_image": "",
-    "motion": "AC_citizen_girl01_act_tameiki",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -16594,13 +17205,13 @@
       "card": "citizen_girl01",
       "card_score": 0.703,
       "data_character": "",
-      "card_motion": "ac_citizen_girl01_act_tameiki",
       "data_motion": "",
       "motion_d6": [
-        "act_tameiki",
+        "none",
         "low: below lead",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "citizen_girl": {
@@ -16706,7 +17317,7 @@
     "se": "",
     "character": "tibby01",
     "character_image": "",
-    "motion": "AC_tibby01_act_nayamu",
+    "motion": "AC_tibby01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -16761,10 +17372,10 @@
       "card": "tibby01",
       "card_score": 0.668,
       "data_character": "",
-      "card_motion": "ac_tibby01_act_nayamu",
+      "card_motion": "ac_tibby01_act_unazuku",
       "data_motion": "",
       "motion_d6": [
-        "act_nayamu",
+        "act_unazuku",
         "low: below lead",
         1
       ],
@@ -17047,7 +17658,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_ikaru_hai",
+    "motion": "AC_subaru_gown01_act_normal_hai",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -17102,10 +17713,10 @@
       "card": "subaru_nude01",
       "card_score": 0.824,
       "data_character": "",
-      "card_motion": "ac_subaru_nude01_act_ikaru_hai",
+      "card_motion": "ac_subaru_nude01_act_normal_hai",
       "data_motion": "",
       "motion_d6": [
-        "act_ikaru_hai",
+        "act_normal_hai",
         "confident",
         1
       ],
@@ -17132,7 +17743,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_suneru",
+    "motion": "AC_subaru_gown01_act_syosou",
     "voice": "vo_adv_subaru,advk_subaru_njya",
     "video": "",
     "talk_chara": "0",
@@ -17187,10 +17798,10 @@
       "card": "subaru_gown01",
       "card_score": 0.691,
       "data_character": "",
-      "card_motion": "ac_subaru_gown01_act_suneru",
+      "card_motion": "ac_subaru_gown01_act_syosou",
       "data_motion": "",
       "motion_d6": [
-        "act_suneru",
+        "act_syosou",
         "low: below lead",
         1
       ],
@@ -17224,7 +17835,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_gown01_act_nayamu",
     "voice": "vo_adv_otto,advg_otto_ando",
     "video": "",
     "talk_chara": "0",
@@ -17279,13 +17890,13 @@
       "card": "subaru_gown01",
       "card_score": 0.718,
       "data_character": "",
+      "card_motion": "ac_subaru_gown01_act_nayamu",
       "data_motion": "",
       "motion_d6": [
-        "none",
-        "low: below lead",
+        "act_nayamu",
+        "confident",
         1
       ],
-      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "subaru": {
@@ -17399,7 +18010,7 @@
     "se": "",
     "character": "governor01",
     "character_image": "",
-    "motion": "AC_governor01_act_tameiki",
+    "motion": "",
     "voice": "vo_adv_governor,advg_governor_kantan",
     "video": "",
     "talk_chara": "0",
@@ -17454,13 +18065,12 @@
       "card": "governor01",
       "card_score": 0.859,
       "data_character": "",
+      "card_idle": true,
       "motion_d6": [
-        "act_tameiki",
-        "confident",
+        "none",
+        "low: below lead",
         1
       ],
-      "card_motion": "ac_governor01_act_tameiki",
-      "data_motion": "",
       "shown": "card",
       "outfit_vote": {
         "governor": {
@@ -17874,7 +18484,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_zetsubou",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -17929,13 +18539,12 @@
       "card": "subaru_gown01",
       "card_score": 0.783,
       "data_character": "",
+      "card_idle": true,
       "motion_d6": [
-        "act_zetsubou",
+        "none",
         "low: below lead",
         1
       ],
-      "card_motion": "ac_subaru_gown01_act_zetsubou",
-      "data_motion": "",
       "shown": "card",
       "outfit_vote": {
         "subaru": {
@@ -17958,7 +18567,7 @@
     "se": "",
     "character": "governor01",
     "character_image": "",
-    "motion": "AC_governor01_act_tameiki",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -18013,13 +18622,12 @@
       "card": "governor01",
       "card_score": 0.913,
       "data_character": "",
+      "card_idle": true,
       "motion_d6": [
-        "act_tameiki",
+        "none",
         "confident",
         1
       ],
-      "card_motion": "ac_governor01_act_tameiki",
-      "data_motion": "",
       "shown": "card",
       "outfit_vote": {
         "governor": {
@@ -18042,7 +18650,7 @@
     "se": "",
     "character": "governor01",
     "character_image": "",
-    "motion": "AC_governor01_act_ikaru",
+    "motion": "AC_governor01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -18098,11 +18706,11 @@
       "card_score": 0.857,
       "data_character": "",
       "motion_d6": [
-        "act_ikaru",
-        "confident",
+        "act_tameiki",
+        "low: below lead",
         1
       ],
-      "card_motion": "ac_governor01_act_ikaru",
+      "card_motion": "ac_governor01_act_tameiki",
       "data_motion": "",
       "shown": "card",
       "outfit_vote": {
@@ -18126,7 +18734,7 @@
     "se": "",
     "character": "governor01",
     "character_image": "",
-    "motion": "AC_governor01_act_nayamu",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -18181,10 +18789,9 @@
       "card": "governor01",
       "card_score": 0.657,
       "data_character": "",
-      "card_motion": "ac_governor01_act_nayamu",
       "data_motion": "",
       "motion_d6": [
-        "act_nayamu",
+        "none",
         "confident",
         1
       ],
@@ -18517,11 +19124,11 @@
     "se": "",
     "character": "tibby01",
     "character_image": "",
-    "motion": "AC_tibby01_act_unazuku",
+    "motion": "AC_tibby01_act_nayamu",
     "voice": "vo_adv_tibby,advg_tibby_kuyasii",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ようやく辺り……ふぐっ！",
+    "msg_text": "ようやく辿り……ふぐっ！",
     "msg_character": "ティビー",
     "command": [
       "",
@@ -18572,10 +19179,10 @@
       "card": "tibby_prison01",
       "card_score": 0.648,
       "data_character": "",
-      "card_motion": "ac_tibby_prison01_act_unazuku",
+      "card_motion": "ac_tibby_prison01_act_nayamu",
       "data_motion": "",
       "motion_d6": [
-        "act_unazuku",
+        "act_nayamu",
         "confident",
         1
       ],
@@ -18595,7 +19202,14 @@
       },
       "data_bg_music": "",
       "music": "bgm_adv_comical02_cd2_09",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ようやく辺り……ふぐっ！",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -18683,7 +19297,7 @@
     "se": "",
     "character": "tibby01",
     "character_image": "",
-    "motion": "AC_tibby01_act_unazuku",
+    "motion": "AC_tibby01_act_tameiki",
     "voice": "vo_adv_hetaro,advg_hetaro_warai",
     "video": "",
     "talk_chara": "0",
@@ -18738,11 +19352,11 @@
       "card": "tibby_prison01",
       "card_score": 0.767,
       "data_character": "",
-      "card_motion": "ac_tibby_prison01_act_unazuku",
+      "card_motion": "ac_tibby_prison01_act_tameiki",
       "data_motion": "",
       "motion_d6": [
-        "act_unazuku",
-        "low: below lead",
+        "act_tameiki",
+        "confident",
         1
       ],
       "shown": "card",
@@ -18775,7 +19389,7 @@
     "se": "",
     "character": "citizen_girl01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_citizen_girl01_act_unazuku",
     "voice": "vo_adv_hetaro,advg_hetaro_tamerai",
     "video": "",
     "talk_chara": "0",
@@ -18830,13 +19444,13 @@
       "card": "citizen_girl01",
       "card_score": 0.634,
       "data_character": "",
+      "card_motion": "ac_citizen_girl01_act_unazuku",
       "data_motion": "",
       "motion_d6": [
-        "none",
+        "act_unazuku",
         "low: below lead",
         1
       ],
-      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "citizen_girl": {
@@ -18948,7 +19562,7 @@
     "se": "",
     "character": "tibby01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tibby01_act_unazuku",
     "voice": "vo_adv_hetaro,advg_hetaro_kangaeru",
     "video": "",
     "talk_chara": "0",
@@ -19004,11 +19618,12 @@
       "card_score": 0.691,
       "data_character": "",
       "motion_d6": [
-        "none",
-        "confident",
+        "act_unazuku",
+        "low: below lead",
         1
       ],
-      "card_idle": true,
+      "card_motion": "ac_tibby_prison01_act_unazuku",
+      "data_motion": "",
       "shown": "card",
       "outfit_vote": {
         "tibby": {
@@ -19120,7 +19735,7 @@
     "se": "",
     "character": "tibby01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tibby01_act_unazuku",
     "voice": "vo_adv_hetaro,advg_hetaro_ando",
     "video": "",
     "talk_chara": "0",
@@ -19175,13 +19790,13 @@
       "card": "tibby_prison01",
       "card_score": 0.743,
       "data_character": "",
+      "card_motion": "ac_tibby_prison01_act_unazuku",
       "data_motion": "",
       "motion_d6": [
-        "none",
+        "act_unazuku",
         "confident",
         1
       ],
-      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "tibby": {

@@ -154,7 +154,7 @@
     "se": "",
     "character": "ram01",
     "character_image": "",
-    "motion": "AC_ram01_act_odoroku",
+    "motion": "AC_ram01_act_hohoemu",
     "voice": "advs_ram_101hon_020501",
     "video": "",
     "talk_chara": "1",
@@ -213,11 +213,11 @@
       "card": "ram01",
       "card_score": 0.859,
       "motion_d6": [
-        "act_odoroku",
-        "confident",
+        "act_hohoemu",
+        "low: below lead",
         1
       ],
-      "card_motion": "ac_ram01_act_odoroku",
+      "card_motion": "ac_ram01_act_hohoemu",
       "data_motion": "AC_ram01_act_bikkuri",
       "shown": "card",
       "outfit_vote": {
@@ -241,7 +241,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_unazuku",
+    "motion": "AC_subaru_gown01_act_zuboshi",
     "voice": "advs_subaru_101hon_020502",
     "video": "",
     "talk_chara": "1",
@@ -300,11 +300,11 @@
       "card": "subaru_nude01",
       "card_score": 0.755,
       "data_character": "ram01",
-      "card_motion": "ac_subaru_nude01_act_unazuku",
+      "card_motion": "ac_subaru_nude01_act_zuboshi",
       "data_motion": "AC_ram01_act_bikkuri",
       "motion_d6": [
-        "act_unazuku",
-        "low: below lead",
+        "act_zuboshi",
+        "confident",
         1
       ],
       "shown": "card",
@@ -329,7 +329,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_kanashimu",
+    "motion": "AC_subaru01_act_hohoemu,AC_subaru01_face_kanrui_kuzu",
     "voice": "advs_subaru_101hon_020503",
     "video": "",
     "talk_chara": "0\n1",
@@ -387,13 +387,14 @@
       "bg_score": 0.871,
       "card": "subaru_prison01",
       "card_score": 0.634,
-      "card_motion": "ac_subaru_prison01_act_kanashimu",
+      "card_motion": "ac_subaru_prison01_act_hohoemu",
       "data_motion": "\nAC_subaru01_act_bikkuri",
       "motion_d6": [
-        "act_kanashimu",
-        "low: below lead",
+        "act_hohoemu",
+        "confident",
         1
       ],
+      "motion_face": "face_kanrui_kuzu",
       "shown": "card",
       "data_character": "ram01\nsubaru01",
       "outfit_vote": {
@@ -417,7 +418,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_hohoemu",
+    "motion": "AC_subaru_gown01_act_odoroku2",
     "voice": "advs_subaru_101hon_020504",
     "video": "",
     "talk_chara": "0\n1",
@@ -475,11 +476,11 @@
       "bg_score": 0.867,
       "card": "subaru_gown01",
       "card_score": 0.602,
-      "card_motion": "ac_subaru_gown01_act_hohoemu",
+      "card_motion": "ac_subaru_gown01_act_odoroku2",
       "data_motion": "\nAC_subaru01_act_bikkuri",
       "motion_d6": [
-        "act_hohoemu",
-        "confident",
+        "act_odoroku2",
+        "low: below lead",
         1
       ],
       "shown": "card",
@@ -505,7 +506,7 @@
     "se": "",
     "character": "ram01",
     "character_image": "",
-    "motion": "AC_ram01_act_bikkuri",
+    "motion": "",
     "voice": "advs_ram_101hon_020505",
     "video": "",
     "talk_chara": "1\n0",
@@ -563,13 +564,13 @@
       "bg_score": 0.997,
       "card": "ram_nemaki01",
       "card_score": 0.807,
-      "card_motion": "ac_ram_nemaki01_act_bikkuri",
       "data_motion": "AC_ram01_act_odoroku\n",
       "motion_d6": [
-        "act_bikkuri",
+        "none",
         "low: below lead",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "data_character": "ram01\nsubaru01",
       "outfit_vote": {
@@ -689,7 +690,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -754,7 +755,30 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 10.2) -0.2 s from the line's text on sb_L9NDcSTNFYU|52.500; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|52.30"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -773,7 +797,7 @@
     "voice": "advs_ram_101hon_020508",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "馬鹿ね。エミリア様に何かあったら。\nこんなところにいるわけないでしょう",
+    "msg_text": "馬鹿ね。エミリア様に何かあったら、\nこんなところにいるわけないでしょう",
     "msg_character": "ラム",
     "command": [
       "",
@@ -842,7 +866,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "馬鹿ね。エミリア様に何かあったら。\nこんなところにいるわけないでしょう",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -857,7 +888,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_zetsubou",
+    "motion": "",
     "voice": "advs_subaru_101hon_020509",
     "video": "",
     "talk_chara": "1\n0",
@@ -915,15 +946,15 @@
       "bg_score": 0.997,
       "card": "subaru_gown01",
       "card_score": 0.776,
+      "card_idle": true,
       "motion_d6": [
-        "act_zetsubou",
+        "none",
         "low: below lead",
         1
       ],
-      "card_motion": "ac_subaru_gown01_act_zetsubou",
-      "data_motion": "AC_ram01_act_egao\n",
       "shown": "card",
       "data_character": "ram01\nsubaru01",
+      "data_motion": "AC_ram01_act_egao\n",
       "outfit_vote": {
         "subaru": {
           "outfit": "subaru_gown01"
@@ -945,7 +976,7 @@
     "se": "",
     "character": "ram01",
     "character_image": "",
-    "motion": "AC_ram01_act_tameiki",
+    "motion": "AC_ram01_act_kangaeru",
     "voice": "advs_ram_101hon_020510",
     "video": "",
     "talk_chara": "0\n0",
@@ -1004,11 +1035,11 @@
       "card": "ram01",
       "card_score": 0.832,
       "motion_d6": [
-        "act_tameiki",
-        "low: below lead",
+        "act_kangaeru",
+        "confident",
         1
       ],
-      "card_motion": "ac_ram01_act_tameiki",
+      "card_motion": "ac_ram01_act_kangaeru",
       "data_motion": "AC_ram01_act_egao\n",
       "shown": "card",
       "data_character": "ram01\nsubaru01",
@@ -1121,7 +1152,7 @@
     "se": "",
     "character": "ram01",
     "character_image": "",
-    "motion": "AC_ram01_act_bikkuri",
+    "motion": "AC_ram01_act_unazuku",
     "voice": "advs_ram_101hon_020512",
     "video": "",
     "talk_chara": "1\n0",
@@ -1179,10 +1210,10 @@
       "bg_score": 0.997,
       "card": "ram_nemaki01",
       "card_score": 0.804,
-      "card_motion": "ac_ram_nemaki01_act_bikkuri",
+      "card_motion": "ac_ram_nemaki01_act_unazuku",
       "data_motion": "",
       "motion_d6": [
-        "act_bikkuri",
+        "act_unazuku",
         "low: below lead",
         1
       ],
@@ -1209,7 +1240,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_kyodatsu",
+    "motion": "AC_subaru_gown01_act_nayamu",
     "voice": "advs_subaru_101hon_020513",
     "video": "",
     "talk_chara": "0\n1",
@@ -1267,11 +1298,11 @@
       "bg_score": 0.928,
       "card": "subaru_prison02",
       "card_score": 0.728,
-      "card_motion": "ac_subaru_prison02_act_kyodatsu",
+      "card_motion": "ac_subaru_prison02_act_nayamu",
       "data_motion": "\nAC_subaru01_act_unazuku",
       "motion_d6": [
-        "act_kyodatsu",
-        "low: below lead",
+        "act_nayamu",
+        "confident",
         1
       ],
       "shown": "card",
@@ -1297,11 +1328,11 @@
     "se": "",
     "character": "ram01",
     "character_image": "",
-    "motion": "AC_ram01_act_tameiki",
+    "motion": "AC_ram01_act_kangaeru",
     "voice": "advs_ram_101hon_020514",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "どうにも後手に回っている気がするわね。\nバルス自身、何か感じてることが\nあるんじゃないの？",
+    "msg_text": "どうにも後手に回っている気がするわね。\nバルス自身、何か感じてることが、\nあるんじゃないの？",
     "msg_character": "ラム",
     "command": [
       "",
@@ -1355,11 +1386,11 @@
       "bg_score": 0.997,
       "card": "ram01",
       "card_score": 0.837,
-      "card_motion": "ac_ram01_act_tameiki",
+      "card_motion": "ac_ram01_act_kangaeru",
       "data_motion": "",
       "motion_d6": [
-        "act_tameiki",
-        "low: below lead",
+        "act_kangaeru",
+        "confident",
         1
       ],
       "shown": "card",
@@ -1370,7 +1401,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "どうにも後手に回っている気がするわね。\nバルス自身、何か感じてることが\nあるんじゃないの？",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1473,7 +1511,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_kyodatsu",
+    "motion": "AC_subaru_gown01_act_kanashimu",
     "voice": "advs_subaru_101hon_020517",
     "video": "",
     "talk_chara": "0\n1",
@@ -1531,11 +1569,11 @@
       "bg_score": 0.997,
       "card": "subaru_gown01",
       "card_score": 0.772,
-      "card_motion": "ac_subaru_gown01_act_kyodatsu",
+      "card_motion": "ac_subaru_gown01_act_kanashimu",
       "data_motion": "",
       "motion_d6": [
-        "act_kyodatsu",
-        "confident",
+        "act_kanashimu",
+        "low: below lead",
         1
       ],
       "shown": "card",
@@ -1561,11 +1599,11 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_gown01_act_kangaeru",
     "voice": "advs_subaru_101hon_020518",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "俺も変な状況だと思ってはいる。\nけど、それが何かはわからねえんだ",
+    "msg_text": "俺も変な状況だと思ってはいる。\nけど、それが何かはわからねぇんだ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -1619,10 +1657,11 @@
       "bg_score": 0.829,
       "card": "subaru_gown01",
       "card_score": 0.631,
+      "card_motion": "ac_subaru_gown01_act_kangaeru",
       "data_motion": "",
       "motion_d6": [
-        "none",
-        "low: below lead",
+        "act_kangaeru",
+        "confident",
         1
       ],
       "shown": "card",
@@ -1633,7 +1672,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "俺も変な状況だと思ってはいる。\nけど、それが何かはわからねえんだ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1769,7 +1815,7 @@
       "data_motion": "",
       "motion_d6": [
         "none",
-        "low: below lead",
+        "confident",
         2
       ],
       "shown": "card",
@@ -1877,7 +1923,7 @@
       "data_motion": "",
       "motion_d6": [
         "none",
-        "low: below lead",
+        "confident",
         1
       ],
       "shown": "card",
@@ -1911,7 +1957,7 @@
     "msg_character": "ラム",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -1972,7 +2018,7 @@
       "data_motion": "",
       "motion_d6": [
         "none",
-        "low: below lead",
+        "confident",
         2
       ],
       "shown": "card",
@@ -1983,7 +2029,33 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 10.0) -0.2 s from the line's text on sb_L9NDcSTNFYU|140.833; 4 accepted event(s) on 2 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|140.67",
+              "sb_L9NDcSTNFYU|140.87",
+              "sb_L9NDcSTNFYU|165.73",
+              "sb_L9NDcSTNFYU|165.93"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -2097,7 +2169,7 @@
     "se": "",
     "character": "ram01",
     "character_image": "",
-    "motion": "AC_ram01_act_odoroku",
+    "motion": "AC_ram01_act_unazuku",
     "voice": "advs_ram_101hon_020521",
     "video": "",
     "talk_chara": "1\n0",
@@ -2155,11 +2227,11 @@
       "bg_score": 0.997,
       "card": "ram01",
       "card_score": 0.81,
-      "card_motion": "ac_ram01_act_odoroku",
+      "card_motion": "ac_ram01_act_unazuku",
       "data_motion": "",
       "motion_d6": [
-        "act_odoroku",
-        "low: below lead",
+        "act_unazuku",
+        "confident",
         1
       ],
       "shown": "card",
@@ -2185,7 +2257,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_zetsubou",
+    "motion": "",
     "voice": "advs_subaru_101hon_020522",
     "video": "",
     "talk_chara": "0\n1",
@@ -2243,13 +2315,13 @@
       "bg_score": 0.995,
       "card": "subaru_gown01",
       "card_score": 0.754,
-      "card_motion": "ac_subaru_gown01_act_zetsubou",
       "data_motion": "\nAC_subaru01_act_hohoemu",
       "motion_d6": [
-        "act_zetsubou",
+        "none",
         "low: below lead",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "data_character": "ram01\nsubaru01",
       "outfit_vote": {
@@ -2273,7 +2345,7 @@
     "se": "",
     "character": "ram01",
     "character_image": "",
-    "motion": "AC_ram01_act_odoroku",
+    "motion": "AC_ram01_act_bikkuri",
     "voice": "advs_ram_101hon_020523",
     "video": "",
     "talk_chara": "1\n0",
@@ -2331,11 +2403,11 @@
       "bg_score": 0.997,
       "card": "ram01",
       "card_score": 0.855,
-      "card_motion": "ac_ram01_act_odoroku",
+      "card_motion": "ac_ram01_act_bikkuri",
       "data_motion": "",
       "motion_d6": [
-        "act_odoroku",
-        "confident",
+        "act_bikkuri",
+        "low: below lead",
         1
       ],
       "shown": "card",
@@ -2449,7 +2521,7 @@
     "se": "",
     "character": "ram01",
     "character_image": "",
-    "motion": "AC_ram01_act_bikkuri",
+    "motion": "",
     "voice": "advs_ram_101hon_020525",
     "video": "",
     "talk_chara": "0\n0",
@@ -2507,12 +2579,12 @@
       "bg_score": 0.997,
       "card": "ram01",
       "card_score": 0.901,
+      "card_idle": true,
       "motion_d6": [
-        "act_bikkuri",
+        "none",
         "low: below lead",
         1
       ],
-      "card_motion": "ac_ram01_act_bikkuri",
       "data_motion": "AC_ram01_act_egao\n",
       "shown": "card",
       "data_character": "ram01\nsubaru01",
@@ -2545,7 +2617,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -2610,7 +2682,30 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.4) +0.1 s from the line's text on sb_L9NDcSTNFYU|204.500; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|204.60"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -2918,7 +3013,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_kyodatsu",
+    "motion": "AC_subaru_gown01_act_normal_hai",
     "voice": "vo_adv_subaru,advg_subaru_ando",
     "video": "",
     "talk_chara": "1",
@@ -2972,10 +3067,10 @@
       "bg_score": 0.984,
       "card": "subaru_gown01",
       "card_score": 0.627,
-      "card_motion": "ac_subaru_gown01_act_kyodatsu",
+      "card_motion": "ac_subaru_gown01_act_normal_hai",
       "data_motion": "",
       "motion_d6": [
-        "act_kyodatsu",
+        "act_normal_hai",
         "low: below lead",
         1
       ],
@@ -3010,11 +3105,11 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_uru",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "犯人は大っぴらな行動には、\n出られねぇはずだ………",
+    "msg_text": "犯人は大っぴらな行動には、\n出られねぇはずだ……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -3064,11 +3159,10 @@
       "bg_score": 0.981,
       "card": "subaru_gown01",
       "card_score": 0.647,
-      "card_motion": "ac_subaru_gown01_act_uru",
       "data_motion": "",
       "motion_d6": [
-        "act_uru",
-        "confident",
+        "none",
+        "low: below lead",
         1
       ],
       "shown": "card",
@@ -3079,7 +3173,14 @@
       },
       "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "犯人は大っぴらな行動には、\n出られねぇはずだ………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3094,7 +3195,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_normal_hai",
+    "motion": "",
     "voice": "vo_adv_subaru,advk_subaru_kakugo",
     "video": "",
     "talk_chara": "1",
@@ -3148,10 +3249,9 @@
       "bg_score": 0.984,
       "card": "subaru_gown01",
       "card_score": 0.616,
-      "card_motion": "ac_subaru_gown01_act_normal_hai",
       "data_motion": "",
       "motion_d6": [
-        "act_normal_hai",
+        "none",
         "low: below lead",
         1
       ],
@@ -3190,7 +3290,7 @@
     "voice": "vo_adv_subaru,advg_subaru_gimon",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "見回りの、看守か？\nやべ、目が合っちまった………",
+    "msg_text": "見回りの、看守か？\nやべ、目が合っちまった……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -3263,7 +3363,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "見回りの、看守か？\nやべ、目が合っちまった………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3438,7 +3545,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "いかにも空元気って感じじゃねえか。\nちよっとこっちこい。俺が診察してやるよ",
+    "msg_text": "いかにも空元気って感じじゃねえか。\nちょっとこっちこい。俺が診察してやるよ",
     "msg_character": "太った看守",
     "command": [
       "",
@@ -3494,7 +3601,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "いかにも空元気って感じじゃねえか。\nちよっとこっちこい。俺が診察してやるよ",
+        "classes": [
+          "small_kana"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3509,7 +3623,7 @@
     "se": "",
     "character": "prisonguard01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_prisonguard01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3564,13 +3678,13 @@
       "card": "prisonguard01",
       "card_score": 0.709,
       "data_character": "subaru01",
+      "card_motion": "ac_prisonguard01_act_unazuku",
       "data_motion": "",
       "motion_d6": [
-        "none",
-        "low: below lead",
+        "act_unazuku",
+        "confident",
         1
       ],
-      "card_idle": true,
       "shown": "card",
       "outfit_vote": {
         "prisonguard": {
@@ -3684,7 +3798,7 @@
     "msg_character": "太った看守",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3737,7 +3851,30 @@
       },
       "data_bg_music": "",
       "music": "bgm_adv_battle02_cd2_17",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.5) +0.1 s from the line's text on sb_L9NDcSTNFYU|255.500; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|255.60"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -3844,7 +3981,7 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "AC_subaru_gown01_act_suneru",
+    "motion": "AC_subaru_gown01_act_kandou_kuzu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3898,10 +4035,10 @@
       "bg_score": 0.874,
       "card": "subaru_prison01",
       "card_score": 0.682,
-      "card_motion": "ac_subaru_prison01_act_suneru",
+      "card_motion": "ac_subaru_prison01_act_kandou_kuzu",
       "data_motion": "",
       "motion_d6": [
-        "act_suneru",
+        "act_kandou_kuzu",
         "low: below lead",
         1
       ],
@@ -4095,7 +4232,7 @@
     "se": "",
     "character": "prisonguard01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_prisonguard01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -4150,12 +4287,13 @@
       "card": "prisonguard01",
       "card_score": 0.865,
       "data_character": "subaru01",
-      "card_idle": true,
       "motion_d6": [
-        "none",
-        "confident",
+        "act_unazuku",
+        "low: below lead",
         1
       ],
+      "card_motion": "ac_prisonguard01_act_unazuku",
+      "data_motion": "",
       "shown": "card",
       "outfit_vote": {
         "prisonguard": {
@@ -4182,7 +4320,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "はあっ！？　ちょ、ちょっと待てよ！\nそ、それって……",
+    "msg_text": "はぁっ！？　ちょ、ちょっと待てよ！\nそ、それって……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -4247,7 +4385,14 @@
       "data_character": "subaru01",
       "data_motion": "AC_subaru01_act_bikkuri",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "はあっ！？　ちょ、ちょっと待てよ！\nそ、それって……",
+        "classes": [
+          "あ>ぁ"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4266,7 +4411,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "遠慮することはないぞ！\nさあ出ろ",
+    "msg_text": "遠慮することはないぞ！\nさぁ出ろ",
     "msg_character": "太った看守",
     "command": [
       "",
@@ -4329,6 +4474,13 @@
       "se_onset": {
         "video": "sb_L9NDcSTNFYU",
         "offset": -0.29
+      },
+      "text_fix": {
+        "old": "遠慮することはないぞ！\nさあ出ろ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
       }
     }
   },
@@ -4344,11 +4496,11 @@
     "se": "",
     "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_unazuku02",
+    "motion": "AC_subaru_prison01_act_ikaru_hai",
     "voice": "vo_adv_subaru,advg_subaru_douyou",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "い、いや、待てって！\nな、なあ、見逃してくれよ！",
+    "msg_text": "い、いや、待てって！\nな、なぁ、見逃してくれよ！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -4398,11 +4550,11 @@
       "bg_score": 0.702,
       "card": "subaru_prison02",
       "card_score": 0.639,
-      "card_motion": "ac_subaru_prison02_act_unazuku02",
+      "card_motion": "ac_subaru_prison02_act_ikaru_hai",
       "data_motion": "AC_subaru01_act_unazuku",
       "motion_d6": [
-        "act_unazuku02",
-        "confident",
+        "act_ikaru_hai",
+        "low: below lead",
         1
       ],
       "shown": "card",
@@ -4421,7 +4573,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "い、いや、待てって！\nな、なあ、見逃してくれよ！",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4761,7 +4920,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -4823,7 +4982,30 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 6 frames, peak-to-peak 8.5) -0.1 s from the line's text on sb_L9NDcSTNFYU|287.167; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|287.07"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -5010,7 +5192,7 @@
     "command": [
       "",
       "",
-      "wait,2000<br>se,cutin_item01"
+      "playfx,adv_cutin_item023<br>wait,2000<br>se,cutin_item01"
     ],
     "branch_list": [
       {
@@ -5074,8 +5256,29 @@
         "",
         ""
       ],
-      "data_se_field": "cutin_item01",
       "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_cutin_item023",
+          "class": "playfx_cutin",
+          "confidence": "medium",
+          "evidence": {
+            "note": "item picture adv_cutin_item023 matched in 1 of 1 measured sightings (best 0.99, runner-up 0.68)",
+            "sightings": [
+              {
+                "key": "sb_L9NDcSTNFYU|294.500",
+                "score": 0.99,
+                "second": 0.678,
+                "start": -0.2,
+                "dur": 5.0
+              }
+            ],
+            "measured": 1,
+            "prefab": "adv_cutin_item (item picture drawn on its Quad; ADV_cutin_in 0.5 s slide from x=-4)",
+            "slot_note": "starts about 1.1 s after the typing ends at x1 (a preceding wait would explain it; not written); the recordings cut the picture off at the window end, so its length is not measured"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -5104,7 +5307,8 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "data_se_field": "cutin_item01"
     }
   },
   {
@@ -5204,7 +5408,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -5266,7 +5470,30 @@
       },
       "data_bg_music": "",
       "music": "bgm_adv_kinpaku01_cd2_23",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.8) -0.1 s from the line's text on sb_L9NDcSTNFYU|303.167; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|303.10"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -5281,11 +5508,11 @@
     "se": "",
     "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_kyodatsu",
+    "motion": "AC_subaru_prison01_act_kangaeru",
     "voice": "vo_adv_subaru,advk_subaru_gimon02",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "俺が何かしたのか？　いや、違う……\n完全に難癖をつけて、\n俺を懲罰房に放り込みにきてた……」",
+    "msg_text": "俺が何かしたのか？　いや、違う……\n完全に難癖をつけて、\n俺を懲罰房に放り込みにきてた……！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -5335,10 +5562,10 @@
       "bg_score": 0.776,
       "card": "subaru_gown01",
       "card_score": 0.603,
-      "card_motion": "ac_subaru_gown01_act_kyodatsu",
+      "card_motion": "ac_subaru_gown01_act_kangaeru",
       "data_motion": "AC_subaru01_act_hohoemu\n",
       "motion_d6": [
-        "act_kyodatsu",
+        "act_kangaeru",
         "low: below lead",
         1
       ],
@@ -5358,7 +5585,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "俺が何かしたのか？　いや、違う……\n完全に難癖をつけて、\n俺を懲罰房に放り込みにきてた……」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5373,11 +5607,11 @@
     "se": "",
     "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_uru",
+    "motion": "AC_subaru_prison01_act_odoroku",
     "voice": "",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "見せしめとか言ってたけど、そうじゃない。\nこの流れは仕組まれてる………",
+    "msg_text": "見せしめとか言ってたけど、そうじゃない。\nこの流れは仕組まれてる……・",
     "msg_character": "スバル",
     "command": [
       "",
@@ -5427,11 +5661,11 @@
       "bg_score": 0.944,
       "card": "subaru_prison01",
       "card_score": 0.633,
-      "card_motion": "ac_subaru_prison01_act_uru",
+      "card_motion": "ac_subaru_prison01_act_odoroku",
       "data_motion": "AC_subaru01_act_odoroku\n",
       "motion_d6": [
-        "act_uru",
-        "confident",
+        "act_odoroku",
+        "low: below lead",
         1
       ],
       "shown": "card",
@@ -5442,7 +5676,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "見せしめとか言ってたけど、そうじゃない。\nこの流れは仕組まれてる………",
+        "classes": [
+          "mark_swap"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5457,11 +5698,11 @@
     "se": "",
     "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_kyodatsu",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "前回と同じ、懲罰房に入れられた。\nこのままじや、俺は……！",
+    "msg_text": "前回と同じ、懲罰房に入れられた。\nこのままじゃ、俺は……！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -5511,12 +5752,12 @@
       "bg_score": 0.95,
       "card": "subaru_prison01",
       "card_score": 0.694,
+      "card_idle": true,
       "motion_d6": [
-        "act_kyodatsu",
-        "low: below lead",
+        "none",
+        "confident",
         1
       ],
-      "card_motion": "ac_subaru_prison01_act_kyodatsu",
       "data_motion": "AC_subaru01_act_odoroku\n",
       "shown": "card",
       "data_character": "subaru01\nprisoner01",
@@ -5526,7 +5767,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "前回と同じ、懲罰房に入れられた。\nこのままじや、俺は……！",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5541,7 +5789,7 @@
     "se": "",
     "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_suneru",
+    "motion": "AC_subaru_prison01_act_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "1\n0",
@@ -5595,10 +5843,10 @@
       "bg_score": 0.943,
       "card": "subaru_prison01",
       "card_score": 0.643,
-      "card_motion": "ac_subaru_prison01_act_suneru",
+      "card_motion": "ac_subaru_prison01_act_syosou",
       "data_motion": "",
       "motion_d6": [
-        "act_suneru",
+        "act_syosou",
         "low: below lead",
         1
       ],
@@ -5625,16 +5873,16 @@
     "se": "",
     "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_kyodatsu",
+    "motion": "AC_subaru_prison01_act_shinken",
     "voice": "",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "何か、ないのか？\nここから逆転する手段は……",
+    "msg_text": "何か、ないのか？\nここから逆転する手段は……！",
     "msg_character": "スバル",
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_cutin_item022<br>quake,cardquake"
     ],
     "branch_list": [
       {
@@ -5679,10 +5927,10 @@
       "bg_score": 0.728,
       "card": "subaru_gown01",
       "card_score": 0.614,
-      "card_motion": "ac_subaru_gown01_act_kyodatsu",
+      "card_motion": "ac_subaru_gown01_act_shinken",
       "data_motion": "AC_subaru01_act_unazuku\n",
       "motion_d6": [
-        "act_kyodatsu",
+        "act_shinken",
         "low: below lead",
         1
       ],
@@ -5694,7 +5942,59 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "何か、ないのか？\nここから逆転する手段は……",
+        "classes": [
+          "ins:！"
+        ],
+        "evidence": "B"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_cutin_item022",
+          "class": "playfx_cutin",
+          "confidence": "medium",
+          "evidence": {
+            "note": "item picture adv_cutin_item022 matched in 1 of 1 measured sightings (best 0.99, runner-up 0.72)",
+            "sightings": [
+              {
+                "key": "sb_L9NDcSTNFYU|314.833",
+                "score": 0.995,
+                "second": 0.722,
+                "start": 3.833,
+                "dur": 2.133
+              }
+            ],
+            "measured": 1,
+            "prefab": "adv_cutin_item (item picture drawn on its Quad; ADV_cutin_in 0.5 s slide from x=-4)",
+            "slot_note": "starts about 1.1 s after the typing ends at x1 (a preceding wait would explain it; not written); the recordings cut the picture off at the window end, so its length is not measured"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.7) +2.8 s from the line's text on sb_L9NDcSTNFYU|314.833; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|317.63"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -5709,11 +6009,11 @@
     "se": "",
     "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_kanashimu",
+    "motion": "AC_subaru_prison01_act_odoroku",
     "voice": "advs_subaru_101hon_020601",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "お、お前は、あのときの………",
+    "msg_text": "お、お前は、あのときの……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -5767,11 +6067,11 @@
       "bg_score": 0.944,
       "card": "subaru_prison01",
       "card_score": 0.628,
-      "card_motion": "ac_subaru_prison01_act_kanashimu",
+      "card_motion": "ac_subaru_prison01_act_odoroku",
       "data_motion": "AC_subaru01_act_unazuku\n",
       "motion_d6": [
-        "act_kanashimu",
-        "low: below lead",
+        "act_odoroku",
+        "confident",
         1
       ],
       "shown": "card",
@@ -5782,7 +6082,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "お、お前は、あのときの………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5805,7 +6112,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -5862,7 +6169,30 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.9) +0.0 s from the line's text on sb_L9NDcSTNFYU|325.667; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|325.70"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -5877,16 +6207,16 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_uru_kuzu",
+    "motion": "",
     "voice": "advs_subaru_101hon_020603",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "ヤバい……！　このままじゃ、\nすぐに、動けなくなって、また……。",
+    "msg_text": "ヤバい……！　このままじゃ、\nすぐに、動けなくなって、また……！",
     "msg_character": "スバル",
     "command": [
       "",
-      "",
-      ""
+      "quake,cardquake",
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -5935,13 +6265,13 @@
       "bg_score": 0.982,
       "card": "subaru_gown01",
       "card_score": 0.662,
-      "card_motion": "ac_subaru_gown01_act_uru_kuzu",
       "data_motion": "AC_subaru01_act_odoroku\n",
       "motion_d6": [
-        "act_uru_kuzu",
+        "none",
         "low: below lead",
         1
       ],
+      "card_idle": true,
       "shown": "card",
       "data_character": "subaru01\nprisoner01",
       "outfit_vote": {
@@ -5950,7 +6280,59 @@
         }
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ヤバい……！　このままじゃ、\nすぐに、動けなくなって、また……。",
+        "classes": [
+          "。>！"
+        ],
+        "evidence": "B"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.1) -0.1 s from the line's text on sb_L9NDcSTNFYU|330.167; 4 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|330.07",
+              "sb_L9NDcSTNFYU|330.27",
+              "sb_L9NDcSTNFYU|336.93",
+              "sb_L9NDcSTNFYU|337.13"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.8) +6.8 s from the line's text on sb_L9NDcSTNFYU|330.167; 4 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|330.07",
+              "sb_L9NDcSTNFYU|330.27",
+              "sb_L9NDcSTNFYU|336.93",
+              "sb_L9NDcSTNFYU|337.13"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -6115,7 +6497,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "幼いころ、教育番組で聞きかじった。\n耳学問が役に立った。しかし、それを\n喜ぶ余裕は一瞬たりとて与えられない。",
+    "msg_text": "幼いころ、教育番組で聞きかじった、\n耳学問が役に立った。しかし、それを\n喜ぶ余裕は一瞬たりとて与えられない。",
     "msg_character": "",
     "command": [
       "",
@@ -6168,7 +6550,14 @@
       "empty_settled": true,
       "data_character": "subaru01\nprisoner01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "幼いころ、教育番組で聞きかじった。\n耳学問が役に立った。しかし、それを\n喜ぶ余裕は一瞬たりとて与えられない。",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6187,11 +6576,11 @@
     "voice": "advs_subaru_101hon_020605",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "あ、ああっあ、あがあっ！\nうあぁああっあ！",
+    "msg_text": "あ、ああっぁ、あがぁっ！\nうあぁぁあっあ！",
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -6248,7 +6637,37 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "あ、ああっあ、あがあっ！\nうあぁああっあ！",
+        "classes": [
+          "あ>ぁ"
+        ],
+        "evidence": "B"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 8.0) -0.0 s from the line's text on sb_L9NDcSTNFYU|350.000; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|349.97"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -6271,7 +6690,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -6333,7 +6752,30 @@
       "se_onset": {
         "video": "sb_L9NDcSTNFYU",
         "offset": -0.44
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 8.0) -0.2 s from the line's text on sb_L9NDcSTNFYU|356.333; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|356.13"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -6352,7 +6794,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "全身から立ち上る焦げ臭いにおいは。\n今自分がどんな姿になってしまっている\nことを意味しているのか？",
+    "msg_text": "全身から立ち上る焦げ臭いにおいは、\n今自分がどんな姿になってしまっている\nことを意味しているのか？",
     "msg_character": "",
     "command": [
       "",
@@ -6406,7 +6848,14 @@
       "data_character": "subaru01\nprisoner01",
       "data_motion": "AC_subaru01_act_odoroku\n",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "全身から立ち上る焦げ臭いにおいは。\n今自分がどんな姿になってしまっている\nことを意味しているのか？",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6502,7 +6951,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -6567,7 +7016,31 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.6) -0.2 s from the line's text on sb_L9NDcSTNFYU|370.167; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|369.97",
+              "sb_L9NDcSTNFYU|370.17"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -6586,11 +7059,11 @@
     "voice": "advs_subaru_101hon_020608",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "ああぁ、ああっっあっ！\nおおぇっ！　え、おえぇぇっ！",
+    "msg_text": "ああぁ、ああっっあっ！\nぉおぇっ！　え、おえぇぇっ！",
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -6647,7 +7120,37 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ああぁ、ああっっあっ！\nおおぇっ！　え、おえぇぇっ！",
+        "classes": [
+          "small_kana"
+        ],
+        "evidence": "B"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.8) +0.0 s from the line's text on sb_L9NDcSTNFYU|380.667; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|380.67"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -6666,7 +7169,7 @@
     "voice": "advs_fatguard_101hon_020609",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ちつ、汚すなよ！",
+    "msg_text": "ちっ、汚すなよ！",
     "msg_character": "???",
     "command": [
       "",
@@ -6728,7 +7231,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ちつ、汚すなよ！",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6830,7 +7340,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -6895,7 +7405,30 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.1) -0.1 s from the line's text on sb_L9NDcSTNFYU|404.167; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|404.07"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -6910,7 +7443,7 @@
     "se": "",
     "character": "prisonguard01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_prisonguard01_act_unazuku",
     "voice": "advs_fatguard_101hon_020613",
     "video": "",
     "talk_chara": "0\n0",
@@ -6969,12 +7502,13 @@
       "card": "prisonguard01",
       "card_score": 0.825,
       "data_character": "subaru01\nprisoner01",
-      "card_idle": true,
       "motion_d6": [
-        "none",
-        "confident",
+        "act_unazuku",
+        "low: below lead",
         1
       ],
+      "card_motion": "ac_prisonguard01_act_unazuku",
+      "data_motion": "",
       "shown": "card",
       "outfit_vote": {
         "prisonguard": {
@@ -6997,11 +7531,11 @@
     "se": "",
     "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_suneru",
+    "motion": "AC_subaru_prison01_act_kyodatsu",
     "voice": "advs_subaru_101hon_020614",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "は……そのナイフで\n俺を、殺すのか……？",
+    "msg_text": "は……そのナイフで、\n俺を、殺すのか……？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -7055,11 +7589,11 @@
       "bg_score": 0.917,
       "card": "subaru_prison01",
       "card_score": 0.703,
-      "card_motion": "ac_subaru_prison01_act_suneru",
+      "card_motion": "ac_subaru_prison01_act_kyodatsu",
       "data_motion": "AC_subaru01_act_nayamu\n",
       "motion_d6": [
-        "act_suneru",
-        "confident",
+        "act_kyodatsu",
+        "low: below lead",
         1
       ],
       "shown": "card",
@@ -7070,7 +7604,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "は……そのナイフで\n俺を、殺すのか……？",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -7089,7 +7630,7 @@
     "voice": "advs_fatguard_101hon_020615",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "そう、頑張って堪えたって。\n結末は変わらねえよ。骨折り損だったな",
+    "msg_text": "そう、頑張って堪えたって、\n結末は変わらねえよ。骨折り損だったな",
     "msg_character": "太った看守",
     "command": [
       "",
@@ -7149,7 +7690,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "そう、頑張って堪えたって。\n結末は変わらねえよ。骨折り損だったな",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -7172,7 +7720,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -7237,7 +7785,31 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.8) -0.1 s from the line's text on sb_L9NDcSTNFYU|434.333; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|434.27",
+              "sb_L9NDcSTNFYU|434.47"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -7562,7 +8134,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -7618,7 +8190,31 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.6) -0.2 s from the line's text on sb_L9NDcSTNFYU|459.333; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|459.17",
+              "sb_L9NDcSTNFYU|459.37"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -7720,7 +8316,7 @@
     "se": "",
     "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_suneru",
+    "motion": "AC_subaru_prison01_act_punpun",
     "voice": "advs_subaru_101hon_020621",
     "video": "",
     "talk_chara": "0\n0",
@@ -7778,10 +8374,10 @@
       "bg_score": 0.548,
       "card": "subaru_prison01",
       "card_score": 0.645,
-      "card_motion": "ac_subaru_prison01_act_suneru",
+      "card_motion": "ac_subaru_prison01_act_punpun",
       "data_motion": "",
       "motion_d6": [
-        "act_suneru",
+        "act_punpun",
         "confident",
         1
       ],
@@ -7898,7 +8494,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -7955,7 +8551,31 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.5) -0.1 s from the line's text on sb_L9NDcSTNFYU|500.833; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_L9NDcSTNFYU|500.73",
+              "sb_L9NDcSTNFYU|500.93"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -8383,7 +9003,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "全身善良の塊みたいな俺のどこに\nそんな要素が、",
+    "msg_text": "全身善良の塊みたいな俺のどこに\nそんな要素が！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -8448,7 +9068,14 @@
         }
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "全身善良の塊みたいな俺のどこに\nそんな要素が、",
+        "classes": [
+          "、>！"
+        ],
+        "evidence": "B"
+      }
     }
   }
 ]

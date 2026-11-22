@@ -114,6 +114,8 @@ def _tile(f, text=''):
 def _write_sheets(rows, name, per=10):
     os.makedirs(SHEETS, exist_ok=True)
     paths = []
+    if not rows:                # nothing to review (2026-11-22: chapter 3's first reviews stage)
+        return paths
     w = max(r.shape[1] for r in rows)
     rows = [np.hstack([r, np.zeros((r.shape[0], w - r.shape[1], 3), np.uint8)]) if r.shape[1] < w else r for r in rows]
     for k in range(0, len(rows), per):
