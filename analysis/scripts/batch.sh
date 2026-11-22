@@ -65,13 +65,13 @@ wait_gpu() {
 # ---- download lane
 lane_download() {
   echo "== started $(date)"
-  MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1440 analysis/scripts/download_playlists.sh "$SB_DIR" $(lists_of sb) || exit
+  COOKIES_BROWSER=firefox MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1440 analysis/scripts/download_playlists.sh "$SB_DIR" $(lists_of sb) || exit
   local f
   for f in $(lists_of st); do
     # straightbet videos that failed (a clash, a network error) are retried before each story-channel playlist, so a
     # chapter being read does not wait for the whole story channel
-    MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1440 analysis/scripts/download_playlists.sh "$SB_DIR" $(lists_of sb) || exit
-    MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1920 analysis/scripts/download_playlists.sh "$ST_DIR" "$f" || exit
+    COOKIES_BROWSER=firefox MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1440 analysis/scripts/download_playlists.sh "$SB_DIR" $(lists_of sb) || exit
+    COOKIES_BROWSER=firefox MAX_BLOCKS=0 STATUS=$B/download.now MAXH=1920 analysis/scripts/download_playlists.sh "$ST_DIR" "$f" || exit
   done
   now "finished $(date '+%m-%d %H:%M')"
   echo "== finished $(date)"
@@ -237,7 +237,8 @@ stop_lane() {    # stop_lane <lane>: that lane and what it started (2026-11-20)
     chapters) m="(\$_.Name -eq 'bash.exe' -and \$_.CommandLine -match 'batch\.sh lane chapters|build_chapter\.sh') -or (\$_.Name -eq 'python.exe' -and \$_.CommandLine -match 'chapter_pipeline') -or (\$_.Name -eq 'node.exe' -and \$_.CommandLine -match 'run\.mjs detect')" ;;
     *) echo "usage: batch.bat stop [download|process|chapters]"; exit 1 ;;
   esac
-  powershell -NoProfile -Command "Get-CimInstance Win32_Process | ? { $m } | % { taskkill /T /F /PID \$_.ProcessId 2>\$null | Out-Null; \$_.ProcessId }" | tr -d '' | sed 's/^/stopped pid /'
+  powershell -NoProfile -Command "Get-CimInstance Win32_Process | ? { $m } | % { taskkill /T /F /PID \$_.ProcessId 2>\$null | Out-Null; \$_.ProcessId }" | tr -d '
+' | sed 's/^/stopped pid /'
 }
 status() {
   local src lane total got read f n ids cnt r

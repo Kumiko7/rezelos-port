@@ -11,17 +11,29 @@
 # MAX_BLOCKS=0 never stops (batch.sh): the wait grows by 30 min a block, up to 2 h.
 # STATUS=<file>: the current video is written there ("i/total id playlist", or the block it is waiting out); batch.sh
 # shows it.
+# COOKIES_BROWSER=firefox (batch.sh, 2026-11-22): on a bot block the blocked video opens in that browser (to sign in to
+# YouTube or pass its check there) and yt-dlp goes on with that browser's YouTube session (--cookies-from-browser), from
+# 2 min later; blocked again with the session, the browser opens again (at most every 30 min) and the waits above apply.
+# Until the first block no cookies are used.
 { # the whole script is one block, read before it runs: editing the file cannot break a running copy
 dir=$1; shift
 mkdir -p "$dir"
 failed=()
 n=0
 blocks=0
+use_cookies=0
+opened=0          # when the browser was last opened (s since the epoch)
 i=0
 total=$(cat "$@" | cut -d'|' -f1 | grep -c .)
 say() { [ -z "$STATUS" ] || echo "$*" > "$STATUS"; }
+open_browser() {    # the blocked video in COOKIES_BROWSER (Windows resolves the name through App Paths)
+  powershell.exe -NoProfile -Command "Start-Process '$COOKIES_BROWSER' 'https://www.youtube.com/watch?v=$1'" >/dev/null 2>&1
+  opened=$(date +%s)
+}
 get() {
-  yt-dlp -q --no-progress --no-warnings --js-runtimes node --sleep-requests 1 --sleep-interval 5 --max-sleep-interval 20 \
+  local ck=()
+  [ "$use_cookies" = 1 ] && ck=(--cookies-from-browser "$COOKIES_BROWSER")
+  yt-dlp -q --no-progress --no-warnings --js-runtimes node --sleep-requests 1 --sleep-interval 5 --max-sleep-interval 20 "${ck[@]}" \
     -f "bv*[height<=${MAXH:-2400}]+ba/b" --merge-output-format mp4 -o "$dir/%(id)s.%(ext)s" -- "$1" </dev/null 2>&1 >/dev/null
 }
 for pl in "$@"; do
@@ -34,6 +46,15 @@ for pl in "$@"; do
       err=$(get "$id") && { n=$((n+1)); blocks=0; break; }
       rm -f "$dir/$id".*.part "$dir/$id".f*.*
       if echo "$err" | grep -q "not a bot"; then
+        if [ -n "$COOKIES_BROWSER" ] && [ "$use_cookies" = 0 ]; then
+          # first block: the browser's YouTube session from now on, after a look in the browser
+          use_cookies=1
+          open_browser "$id"
+          say "$i/$total $id ($(basename "$pl")): YouTube's bot block; opened $COOKIES_BROWSER (sign in to YouTube / pass the check there), retrying with its session at $(date -d '+2 min' '+%H:%M')"
+          sleep 120
+          continue
+        fi
+        [ -n "$COOKIES_BROWSER" ] && [ $(( $(date +%s) - opened )) -ge 1800 ] && open_browser "$id"
         blocks=$((blocks+1))
         if [ "${MAX_BLOCKS:-3}" -gt 0 ] && [ $blocks -ge "${MAX_BLOCKS:-3}" ]; then
           echo "blocked $blocks times in a row; stopping at $id ($(basename "$pl")). downloaded $n"
