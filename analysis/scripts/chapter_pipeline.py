@@ -59,7 +59,9 @@ S = os.path.join(ROOT, 'analysis', 'scripts')
 GPU_JOBS = r'asr_voices|extract_home_voices|ocr_video|run\.mjs'     # other GPU work to wait for (not --by batch OCR)
 STAGES = {        # stage: stages it needs
     'publish': [], 'backgrounds': ['publish'], 'frame_store': ['backgrounds'], 'cards': ['frame_store'],
-    'variants': ['cards'], 'motions': ['variants'], 'audio': ['publish'], 'voices': ['audio'],
+    'variants': ['cards'], 'motions': ['variants', 'frame_store'],   # (motions reads the frames: directly, so a
+    # redone frame store runs first even when cards and variants stay done; 2026-11-22, ch2's rerun read packs mid-rewrite)
+    'audio': ['publish'], 'voices': ['audio'],
     'effects': ['publish'], 'text': ['effects'], 'commands': ['effects', 'cards'],
     'final': ['motions', 'voices', 'text', 'commands'],
 }
