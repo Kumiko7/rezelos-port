@@ -4,12 +4,17 @@ them to (section_id, scene_num) using the Adv base data (AdventureScene).
 A scene starts with a card: route label (e.g. "本編", "本編：ラムVer.") at
 y≈470-500 and the scene title at y≈510-545, centred. A section ends with the
 route label plus "CLEAR". Titles repeat across sections, so candidates are
-chosen by following the section chain (AdventureSection.next_section_id).
+chosen by following the section chain (AdventureSection.next_section_id). A recording's first card, which has no
+chain to follow, prefers the sections its playlist title names (2026-11-22: 第12話's 「脱獄計画」 opens 3056 and 3058, and
+is also a scene name of 3046 / 3048, which won the tie).
 
 usage: scene_cards.py <adv_base.json> <chapters,comma> <out.json> <ocr.jsonl>...
 """
 import json, os, re, sys
 from rapidfuzz import fuzz
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # python -I leaves the script's folder out
+from chapter_report import playlist_sections  # noqa: E402
 
 ROUTE_Y, TITLE_Y = (455, 505), (505, 550)
 
@@ -57,6 +62,9 @@ def main():
                 scenes.append({'sec': s['section_id'], 'scene': x['scene_num'], 'name': clean(x['name']),
                                'route': x.get('route_name', ''), 'end': bool(x.get('is_end')),
                                'anime': bool(x.get('is_anime'))})
+    titled = {}
+    for c in chapters:
+        titled.update(playlist_sections(c))
     res = {}
     for f in sys.argv[4:]:
         name = os.path.splitext(os.path.basename(f))[0]
@@ -69,6 +77,8 @@ def main():
             cands = []
             for s in scenes:
                 score = fuzz.ratio(e['title'], s['name']) + 0.3 * fuzz.ratio(e['route'], s['route'])
+                if cur_sec is None and s['sec'] in titled.get(name, ()):
+                    score += 20             # the recording's first card: the episode its title names
                 if cur_sec is not None:
                     if s['sec'] == cur_sec and s['scene'] > cur_scene:
                         score += 40 - min(20, s['scene'] - cur_scene - 1)

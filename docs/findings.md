@@ -963,6 +963,20 @@ offered as choices in play mode.
   check. The card fix belongs to chapter 3's manual pass, after the rebuild that moves 3049:176-245 (第12話) out.
   Other short lines whose card is the next line's with another speaker are mostly right (Subaru speaking off-screen
   while Otto's card stays); the guard lines 3059:180 and 3212:101 want a look.
+- **Chapter 3's 第12話, a scoped rebuild instead of a chapter rebuild.** 3056 and 3058 had no file: their recordings'
+  first cards (「脱獄計画」) matched 3046 / 3048's scene of the same name, and the rest followed the section chain. A
+  recording's first card now prefers the sections its playlist title names (`scene_cards.py`; chapters 1-2 unchanged,
+  chapter 3: only these 4 cards). The chapter was built to staging; 17 sections came out byte-identical, so only seven
+  were placed: 3046-3049 (their 第12話 tails gone), 3056 and 3058 (91 and 97 lines, every one an existing line), and
+  3051, where the reload rule ended Otto's route at 164 and gave choice 54 its リカード branch in place of copy 165.
+  The detection records followed by sighting (`move_section_lines.py`, then `rekey_detections.py`, `rekey_ids.py`),
+  so no heavy stage ran. Report: wrong-section lines 187 -> 0, gaps 20 -> 17, progression issues 6 -> 4.
+  - Moved lines take 3056 / 3058's server metadata now (`talk_chara` on 151 lines, which the viewer does not read for
+    rebuilt sections).
+  - Outfit votes are per scene: 3047's scene 6070 kept 2 readings once the misfiled lines left, and the base-outfit
+    bias turned Otto and Ricardo out of their prison clothes; the moved lines likewise. Six `scenes` overrides force
+    the prison outfits the frames show. `subaru_gown01` is a grey robe, not the prison stripes (`subaru_prison01`):
+    chapter 3's wide use of it is for its manual pass, as are 3048:75 / 95 (a cat-eared child in stripes read as Ram).
 
 ## Re-running the pipeline
 
