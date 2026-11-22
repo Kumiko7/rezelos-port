@@ -404,7 +404,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "またいた――",
+    "msg_text": "またいたー",
     "msg_character": "ミルド",
     "command": [
       "",
@@ -462,7 +462,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "またいた――",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -878,7 +885,7 @@
     "voice": "vo_adv_subaru,advk_subaru_kougi03_serious",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "だーっ！　落ち着け、ガキども！\nさっき遊んでやったろ、",
+    "msg_text": "だーっ！　落ち着け、ガキども！\nさっき遊んでやったろ！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -952,7 +959,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "だーっ！　落ち着け、ガキども！\nさっき遊んでやったろ、",
+        "classes": [
+          "、>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1390,7 +1404,7 @@
     "msg_character": "子犬",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -1442,7 +1456,30 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 10.7) -0.2 s from the line's text on sb_WkwSa3YWUgY|49.000; 1 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_WkwSa3YWUgY|48.77"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -1465,7 +1502,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -1535,7 +1572,30 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.7) -0.2 s from the line's text on sb_WkwSa3YWUgY|51.000; 1 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_WkwSa3YWUgY|50.83"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -1813,7 +1873,7 @@
     "voice": "vo_adv_subaru,advg_subaru_yorokobi",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "んじゃな、おまえら。またな」",
+    "msg_text": "んじゃな、おまえら。またな！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -1886,7 +1946,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "んじゃな、おまえら。またな」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3926,7 +3993,7 @@
     "voice": "vo_adv_subaru,advg_subaru_kangaeru",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "神より好きかも。だって神様って基本的に\n何にもしてくれねえけど、",
+    "msg_text": "神より好きかも。だって神様って基本的に\n何にもしてくれねぇけど、",
     "msg_character": "スバル",
     "command": [
       "",
@@ -3999,7 +4066,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "神より好きかも。だって神様って基本的に\n何にもしてくれねえけど、",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4193,7 +4267,7 @@
     "voice": "vo_adv_rem,advg_rem_gimon",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ふふつ",
+    "msg_text": "ふふっ",
     "msg_character": "レム",
     "command": [
       "",
@@ -4377,7 +4451,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ふふつ",
+        "classes": [
+          "つ>っ"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {
@@ -5180,7 +5261,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "つか、運んだのほぼ俺だし………",
+    "msg_text": "つか、運んだのほぼ俺だし……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -5239,7 +5320,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "つか、運んだのほぼ俺だし………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5594,7 +5682,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "エミリア様、はい、ただいま戻りました",
+    "msg_text": "エミリア様。はい、ただいま戻りました",
     "msg_character": "レム",
     "command": [
       "",
@@ -5653,7 +5741,14 @@
         }
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "エミリア様、はい、ただいま戻りました",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6032,7 +6127,7 @@
     "voice": "vo_adv_subaru,advg_subaru_douyou",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "し、しーっ！\nそれ空耳！　幻聴の類に",
+    "msg_text": "し、しーっ！\nそれ空耳！　幻聴の類！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -6090,7 +6185,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "し、しーっ！\nそれ空耳！　幻聴の類に",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -7445,7 +7547,7 @@
     "voice": "vo_adv_subaru,advk_subaru_kirare",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "へ？　あ、ああ、これか。\nちょっと村で犬に噛まれただけだから、\nそんな心配いらねえよ",
+    "msg_text": "へ？　あ、ああ、これか。\nちょっと村で犬に噛まれただけだから、\nそんな心配いらねぇよ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -7512,7 +7614,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "へ？　あ、ああ、これか。\nちょっと村で犬に噛まれただけだから、\nそんな心配いらねえよ",
+        "classes": [
+          "え>ぇ"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -7703,7 +7812,7 @@
     "voice": "vo_adv_subaru,advk_subaru_emiliatan",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "そのエミリアたんの心配こそ。\nこの傷の一番の特効薬ってな、",
+    "msg_text": "そのエミリアたんの心配こそ、\nこの傷の一番の特効薬ってな！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -7771,7 +7880,15 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "そのエミリアたんの心配こそ。\nこの傷の一番の特効薬ってな、",
+        "classes": [
+          "、>！",
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -7876,7 +7993,7 @@
     "voice": "vo_adv_emilia,advk_emilia_kakugo",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "スバルって、目を離した際に、\nどこかで大ケガしてそうで、\nちょっと心配になるのよね",
+    "msg_text": "スバルって、目を離した隙に、\nどこかで大ケガしてそうで、\nちょっと心配になるのよね",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -7943,7 +8060,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "スバルって、目を離した際に、\nどこかで大ケガしてそうで、\nちょっと心配になるのよね",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8134,7 +8258,7 @@
     "voice": "vo_adv_emilia,advg_emilia_ando",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "はぁ………\nまたわけのわからないことを言ってる",
+    "msg_text": "はぁ……\nまたわけのわからないことを言ってる",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -8201,7 +8325,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "はぁ………\nまたわけのわからないことを言ってる",
+        "classes": [
+          "del:…"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8521,7 +8652,7 @@
     "voice": "vo_adv_emilia,advg_emilia_aiduchi02",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "私が代わりに勉強の監督を引き受けたの。\n大したことはできないけど\n『一緒に頑張る同盟』だからね",
+    "msg_text": "私が代わりに勉強の監督を引き受けたの。\n大したことはできないけど、\n『一緒に頑張る同盟』だからね",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -8593,7 +8724,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "私が代わりに勉強の監督を引き受けたの。\n大したことはできないけど\n『一緒に頑張る同盟』だからね",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -9006,7 +9144,7 @@
     "voice": "vo_adv_subaru,advg_subaru_kiduki",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "そ、それよりぃ、あのっ……",
+    "msg_text": "そ、それよりぃ、あのっ……！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -9065,7 +9203,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "そ、それよりぃ、あのっ……",
+        "classes": [
+          "ins:！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -9170,7 +9315,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "……つ、月が綺麗ですねつ",
+    "msg_text": "……つ、月が綺麗ですねっ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -9228,7 +9373,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "……つ、月が綺麗ですねつ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -9950,11 +10102,11 @@
     "voice": "vo_adv_subaru,advg_subaru_odoroki",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ぬおお、予想外の切り返し、\nノーカン！　ノーカンでお願いします！",
+    "msg_text": "ぬおお、予想外の切り返し！\nノーカン！　ノーカンでお願いします！",
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -10015,7 +10167,37 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ぬおお、予想外の切り返し、\nノーカン！　ノーカンでお願いします！",
+        "classes": [
+          "、>！"
+        ],
+        "evidence": "B"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 8.2) +0.1 s from the line's text on sb_WkwSa3YWUgY|392.167; 1 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_WkwSa3YWUgY|392.30"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -10302,7 +10484,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "お、俺にだけだから！\nエミリアたんには噛みつかないし\n噛みつかせねえから」",
+    "msg_text": "お、俺にだけだから！\nエミリアたんには噛みつかないし\n噛みつかせねぇから！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -10367,7 +10549,15 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "お、俺にだけだから！\nエミリアたんには噛みつかないし\n噛みつかせねえから」",
+        "classes": [
+          "」>！",
+          "え>ぇ"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -10470,7 +10660,7 @@
     "voice": "vo_adv_subaru,advg_subaru_yorokobi",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "エミリアたんと咲き乱れる花の共演。\nそれを俺の『ミーティア』で\nぜひ永遠に残したい」",
+    "msg_text": "エミリアたんと咲き乱れる花の共演、\nそれを俺の『ミーティア』で\nぜひ永遠に残したい！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -10548,6 +10738,14 @@
       "se_onset": {
         "video": "sb_WkwSa3YWUgY",
         "offset": 4.87
+      },
+      "text_fix": {
+        "old": "エミリアたんと咲き乱れる花の共演。\nそれを俺の『ミーティア』で\nぜひ永遠に残したい」",
+        "classes": [
+          "。>、",
+          "」>！"
+        ],
+        "evidence": "B"
       },
       "data_command": [
         "",
@@ -11522,7 +11720,7 @@
     "voice": "vo_adv_subaru,advk_subaru_yorokobi02",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "…いいよっしゃああっ！",
+    "msg_text": "…ぃいよっしゃあぁっ！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -11587,7 +11785,15 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "…いいよっしゃああっ！",
+        "classes": [
+          "small_kana",
+          "あ>ぁ"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -12494,7 +12700,7 @@
     "voice": "vo_adv_subaru,advg_subaru_yorokobi",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "さあ、勝負といこうぜ、運命様よ。\n今夜は絶対に眠らねえ",
+    "msg_text": "さあ、勝負といこうぜ、運命様よ。\n今夜は絶対に眠らねぇ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -12566,7 +12772,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "さあ、勝負といこうぜ、運命様よ。\n今夜は絶対に眠らねえ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -12843,7 +13056,7 @@
     "voice": "vo_adv_subaru,advg_subaru_kangaeru",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "結局、前回のループと\nだいぶ変わっちまったけど。",
+    "msg_text": "結局、前回のループと\nだいぶ変わっちまったけど、",
     "msg_character": "スバル",
     "command": [
       "",
@@ -12915,7 +13128,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "結局、前回のループと\nだいぶ変わっちまったけど。",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -13100,7 +13320,7 @@
     "voice": "vo_adv_subaru,advg_subaru_ando",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "……あと、心残りがあるとすれば\n今回はベアトリスにおやすみの挨拶\nしなかったことか",
+    "msg_text": "……あと、心残りがあるとすれば、\n今回はベアトリスにおやすみの挨拶\nしなかったことか",
     "msg_character": "スバル",
     "command": [
       "",
@@ -13172,7 +13392,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "……あと、心残りがあるとすれば\n今回はベアトリスにおやすみの挨拶\nしなかったことか",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -13502,7 +13729,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "一瞬、寝落ちしかけたことに気づくと。\n顔を大きく振って眠気を逃がそうと試みる。",
+    "msg_text": "一瞬、寝落ちしかけたことに気づくと、\n顔を大きく振って眠気を逃がそうと試みる。",
     "msg_character": "",
     "command": [
       "",
@@ -13556,7 +13783,14 @@
       "data_character": "subaru01",
       "data_motion": "AC_subaru01_act_bikkuri",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "一瞬、寝落ちしかけたことに気づくと。\n顔を大きく振って眠気を逃がそうと試みる。",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -13805,7 +14039,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "さ、寒みい……",
+    "msg_text": "さ、寒みぃ……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -13869,7 +14103,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "さ、寒みい……",
+        "classes": [
+          "small_kana"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -13975,7 +14216,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -14030,7 +14271,31 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 4 frames, peak-to-peak 6.7) -0.1 s from the line's text on sb_WkwSa3YWUgY|568.667; 2 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms), 2026-11-22",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_WkwSa3YWUgY|568.57",
+              "sb_WkwSa3YWUgY|568.77"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -14128,7 +14393,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -14183,7 +14448,30 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 14 frames, peak-to-peak 16.2) +0.1 s from the line's text on sb_WkwSa3YWUgY|577.667; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms), 2026-11-22",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_WkwSa3YWUgY|577.77"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -14367,7 +14655,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -14426,7 +14714,30 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 8.6) -0.0 s from the line's text on sb_WkwSa3YWUgY|590.833; 1 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_WkwSa3YWUgY|590.83"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -15056,7 +15367,7 @@
     "voice": "vo_adv_subaru,advk_subaru_damage06",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "おぐつ、ぐえ、がああああ！\nうおええええええええ！！",
+    "msg_text": "おぐっ、ぐえ、がああああ！\nうおぇえええええええ！！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -15119,7 +15430,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "おぐつ、ぐえ、がああああ！\nうおええええええええ！！",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -15295,11 +15613,11 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "うがあああっ！",
+    "msg_text": "ぅがあぁぁっ！",
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -15359,7 +15677,38 @@
         }
       },
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "うがあああっ！",
+        "classes": [
+          "small_kana"
+        ],
+        "evidence": "B"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.7) -0.2 s from the line's text on sb_WkwSa3YWUgY|632.167; 2 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_WkwSa3YWUgY|631.93",
+              "sb_WkwSa3YWUgY|632.13"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -15847,7 +16196,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -15898,7 +16247,30 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.6) -0.1 s from the line's text on sb_WkwSa3YWUgY|660.000; 1 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_WkwSa3YWUgY|659.93"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -15908,7 +16280,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg001_black",
+    "bg_picture": "adv_bg071c_roswaal",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -15921,7 +16293,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "playfxstate,adv_ef_black_fog,0",
       ""
     ],
     "branch_list": [
@@ -15965,10 +16337,34 @@
       ],
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": null,
+      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "shown": "narration",
       "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_black_fog,0",
+          "class": "playfx_fog",
+          "confidence": "medium",
+          "evidence": {
+            "note": "black fog enters on this line: chapter 2 review 2026-11-22: the corridor darkens from 188 (666.5 s, still faintly there, read as black) through 190; 191-192 are black narration, then the section ends",
+            "overlay": "archive/detect/fog.json",
+            "episode": 6,
+            "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+            "state": "0: first line of the episode: a fresh trigger 1 does not close the fog",
+            "state_source": "archive/detect/fog_states.json"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -15991,7 +16387,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "playfxstate,adv_ef_black_fog,1",
       ""
     ],
     "branch_list": [
@@ -16036,6 +16432,7 @@
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 1.0,
       "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.461,
       "shown": "speaker",
@@ -16045,7 +16442,29 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_black_fog,1",
+          "class": "playfx_fog",
+          "confidence": "medium",
+          "evidence": {
+            "note": "black fog continues on this line: chapter 2 review 2026-11-22: the corridor darkens from 188 (666.5 s, still faintly there, read as black) through 190; 191-192 are black narration, then the section ends",
+            "overlay": "archive/detect/fog.json",
+            "episode": 6,
+            "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+            "state": "1: centre at 0.14 of the base: closed over the centre (state 1)",
+            "state_source": "archive/detect/fog_states.json"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -16068,7 +16487,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "playfxstate,adv_ef_black_fog,1",
       "wait,2000<br>se,rem_arm_hit_ground01"
     ],
     "branch_list": [
@@ -16113,6 +16532,7 @@
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 1.0,
       "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.509,
       "shown": "narration",
@@ -16129,8 +16549,22 @@
         "",
         ""
       ],
-      "data_se_field": "rem_arm_hit_ground01",
       "commands": [
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_black_fog,1",
+          "class": "playfx_fog",
+          "confidence": "medium",
+          "evidence": {
+            "note": "black fog continues on this line: chapter 2 review 2026-11-22: the corridor darkens from 188 (666.5 s, still faintly there, read as black) through 190; 191-192 are black narration, then the section ends",
+            "overlay": "archive/detect/fog.json",
+            "episode": 6,
+            "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+            "state": "1: centre at 0.11: still closed (the client reopens slowly; open needs >= 0.8)",
+            "state_source": "archive/detect/fog_states.json"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -16159,7 +16593,8 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "data_se_field": "rem_arm_hit_ground01"
     }
   },
   {
@@ -16493,7 +16928,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "そこは任せてくれ」\nそもそも二人っきりのデートなんだから\n邪魔は入らせねぇ！",
+    "msg_text": "そこは任せてくれ！\nそもそも二人っきりのデートなんだから\n邪魔は入らせねぇ！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -16558,7 +16993,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "そこは任せてくれ」\nそもそも二人っきりのデートなんだから\n邪魔は入らせねぇ！",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {

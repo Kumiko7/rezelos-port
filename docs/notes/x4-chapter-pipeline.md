@@ -59,12 +59,16 @@ In roughly this order, after the chapter's lane stage shows `finished`:
 1. **Look at the chapter.**
    - `check_structure.py archive/scenario --chapter N` (or `structure_chN.json`);
    - `find_dead_ends.py --sections …`;
-   - `run.mjs compare` on a few scenes per section.
+   - `run.mjs compare` on a few scenes per section (`--port` if 5182 is taken).
+   - Lines in the wrong section: a labelless line-1 fork whose branch comes from another section's recording
+     (2013 held 2012's 使用人の日々). No step moves them; it needs a rebuild.
 2. **Scene connections and wrong lines:** overrides in `analysis/overrides/lines.json`, as `docs/notes/manual-overrides.md`
    describes (links for dead ends, `drop`, line text, cards).
 3. **Text fixes.**
    1. Review the sheets in `archive/detect/text_review_chN/`.
    2. Merge `text_fix_chN.json`'s `lines` into `text_fix.json`; `--hold` any that are wrong.
+      - `tail_del_other` lines read right on the sheets can be applied, with the sheet as the evidence.
+      - `dash` and `weak_evidence` stay unapplied, as in chapters 1-2.
    3. `apply_detections.py`.
 4. **Choices.**
    - The wiki list: `archive/external/choices_chN.json` (the chapter's Gamerch episode pages; chapter 2's in
@@ -75,11 +79,25 @@ In roughly this order, after the chapter's lane stage shows `finished`:
      `reconcile_choices.py --chapter N --arrows archive/detect/arrows_chN.json` (replaces the chapter's entries in
      `choices_wiki.json`, keeps the others').
 5. **Commands (D4), the reviewed part.** The automatic detectors run in the `commands` stage. Left for review:
-   - `detect_quake.py review --unreviewed`, then verdicts (`check_detect` wants a verdict on every event in a line window);
-   - `fog_episodes.py`: its episodes are chapter 1's, listed by hand; a new chapter's fog needs adding, then
-     `fog_states.py`;
-   - `fx_review.py` flash / sound / white sweeps and `fx_library.py scan` for cut-in ranks;
-   - then `review_commands.py` and `apply_detections.py`.
+   - **Quakes.** `detect_quake.py review --unreviewed`, then verdicts (`check_detect` wants a verdict on every event
+     in a line window).
+     - The sheets mix every chapter's unreviewed events. Draw the chapter's own with `detect_quake._sheet`.
+     - A chapter has hundreds of events. Chapter 2 accepted those in a band fitted on chapter 1's verdicts
+       (peak-to-peak <= 11, 6-11 frames, a sample read), and read the rest by eye.
+     - The review re-attaches every chapter's events to today's lines: keep the other chapters' entries.
+   - **Fog.** `fog_episodes.py` lists the episodes by hand.
+     - Read every fog-labelled run on the frames. The background step also labels black screens with a card as fog.
+     - A real fog is an `EPISODES` entry. A black screen is a `NOT_FOG` entry with `BLACK`, after which the lines'
+       shown cards need a look.
+     - Then `fog_states.py`. The script rebuilds every chapter's episodes: keep the other chapters' entries.
+   - **Flashes, white sweeps, sound effects.**
+     - First `fx_library.py scan --videos <the chapter's recordings> --out archive/detect/fx_scan_chN.json`.
+     - Then `fx_review.py flash` (fx_flash02 and fx_flash01), `whites` and `sounds --review`, each with
+       `--file` set to that scan. `whites` needs every recording's proxies: limit it to the chapter's.
+     - These rewrite their whole overlay. Run them redirected and merge the chapter's lines in
+       (`ch2-manual-pass.md`).
+     - Starbursts (flash01 or flash03) have no call.
+   - **Then** `review_commands.py`, keeping the other chapters' entries of `commands.json`, and `apply_detections.py`.
 6. **Audio (D7), the reviewed part.** Voice cues, grunts and gap clips run in the `voices` stage. Music stops and gaps
    (`music_stops.py`, `music_gaps.py`) read the くりあ recordings only, so they have nothing to do for a straightbet-only
    chapter.
@@ -106,6 +124,10 @@ In roughly this order, after the chapter's lane stage shows `finished`:
 
    Chapter 2's pass is in `viewer-locks-chart.md` ("Chapter 2").
 9. **Check, lock and commit.**
+   - Before applying, make sure no review tool rewrote another chapter. `fog_episodes.py`, `detect_quake.py review`,
+     `fx_review.py flash / whites / sounds` and `review_commands.py` re-derive or drop every chapter's entries. Keep
+     the other chapters' entries from the backup and take the chapter's own: `ch2-manual-pass.md`, "Gaps". The lock
+     catches it, but only at the apply.
    - `apply_detections.py` twice; the second run changes nothing.
    - `check_structure.py`.
    - `diff_fields.py` against the publish backup.

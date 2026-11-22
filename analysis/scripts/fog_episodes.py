@@ -48,11 +48,56 @@ EPISODES = [
     ('ch001_s1029.json', '06_aoO02XVDRhw|954.833', '06_aoO02XVDRhw|985.5', ('sb_dPJL3kF3aGI|610.667',), 'enters on 75 (level events 06_ 958.9, sb_dPJL3kF3aGI 593.9); 82 is a clip. 99 is '
                                         'played inside this episode in the recordings (its sighting 610.7 s lies between 76 '
                                         'at 595.7 s and the clip) and shows the fog'),
+    ('ch002_s2025.json', 'sb_WkwSa3YWUgY|665.667', 'sb_WkwSa3YWUgY|675.5', (), 'chapter 2 review 2026-11-22: the corridor '
+                                       'darkens from 188 (666.5 s, still faintly there, read as black) through 190; 191-192 are '
+                                       'black narration, then the section ends'),
 ]
 # black lines an episode starts on, before its first picture: the fog is triggered there unseen, and the line keeps its
 # black background (not the episode's scene background, which the black-read lines inside an episode get)
 LEAD_IN = {'08_WvmNEhkuZVs|1258.667': '1025:128, black throughout in 08_'}
-NOT_FOG = [('ch001_s1029.json', 'sb_dPJL3kF3aGI|1247.667', '210: no fog in either sighting: smoke bursts, Emilia, a blue light effect, a bright street')]
+# (section, line key, reason[, background]): no fog; a background given replaces the scene picture the fog label put on
+# the line (chapter 2: black screens with a card, which the background step read as fog over the previous picture)
+NOT_FOG = [('ch001_s1029.json', 'sb_dPJL3kF3aGI|1247.667', '210: no fog in either sighting: smoke bursts, Emilia, a blue light effect, a bright street'),
+    ('ch002_s2041.json', 'sb_w7GPxyjLluo|89.333', '20: Subaru on a plain black screen after the anime clip (89.4-92.8 s); no scene shows through', BLACK),
+    ('ch002_s2061.json', 'sb_QDam-VU6RaI|493.667', "101, 102, 106: Rem's remembered voice on a plain black screen between white flashes (495.3, 514.8-516.2 s)", BLACK),
+    ('ch002_s2061.json', 'sb_QDam-VU6RaI|495.5', "101, 102, 106: Rem's remembered voice on a plain black screen between white flashes (495.3, 514.8-516.2 s)", BLACK),
+    ('ch002_s2061.json', 'sb_QDam-VU6RaI|515.0', "101, 102, 106: Rem's remembered voice on a plain black screen between white flashes (495.3, 514.8-516.2 s)", BLACK),
+    ('ch002_s2063.json', 'sb_96qNzQMnb-M|216.833', "Rem's nightmare (59-71) and monologue (100-106, 110): the cards on a plain black screen (210-241 s, 371-391 s, 409-412 s), no scene showing through", BLACK),
+    ('ch002_s2063.json', 'sb_96qNzQMnb-M|223.167', "Rem's nightmare (59-71) and monologue (100-106, 110): the cards on a plain black screen (210-241 s, 371-391 s, 409-412 s), no scene showing through", BLACK),
+    ('ch002_s2063.json', 'sb_96qNzQMnb-M|229.167', "Rem's nightmare (59-71) and monologue (100-106, 110): the cards on a plain black screen (210-241 s, 371-391 s, 409-412 s), no scene showing through", BLACK),
+    ('ch002_s2063.json', 'sb_96qNzQMnb-M|231.667', "Rem's nightmare (59-71) and monologue (100-106, 110): the cards on a plain black screen (210-241 s, 371-391 s, 409-412 s), no scene showing through", BLACK),
+    ('ch002_s2063.json', 'sb_96qNzQMnb-M|233.667', "Rem's nightmare (59-71) and monologue (100-106, 110): the cards on a plain black screen (210-241 s, 371-391 s, 409-412 s), no scene showing through", BLACK),
+    ('ch002_s2063.json', 'sb_96qNzQMnb-M|236.0', "Rem's nightmare (59-71) and monologue (100-106, 110): the cards on a plain black screen (210-241 s, 371-391 s, 409-412 s), no scene showing through", BLACK),
+    ('ch002_s2063.json', 'sb_96qNzQMnb-M|239.0', "Rem's nightmare (59-71) and monologue (100-106, 110): the cards on a plain black screen (210-241 s, 371-391 s, 409-412 s), no scene showing through", BLACK),
+    ('ch002_s2063.json', 'sb_96qNzQMnb-M|372.667', "Rem's nightmare (59-71) and monologue (100-106, 110): the cards on a plain black screen (210-241 s, 371-391 s, 409-412 s), no scene showing through", BLACK),
+    ('ch002_s2063.json', 'sb_96qNzQMnb-M|375.0', "Rem's nightmare (59-71) and monologue (100-106, 110): the cards on a plain black screen (210-241 s, 371-391 s, 409-412 s), no scene showing through", BLACK),
+    ('ch002_s2063.json', 'sb_96qNzQMnb-M|377.333', "Rem's nightmare (59-71) and monologue (100-106, 110): the cards on a plain black screen (210-241 s, 371-391 s, 409-412 s), no scene showing through", BLACK),
+    ('ch002_s2063.json', 'sb_96qNzQMnb-M|379.833', "Rem's nightmare (59-71) and monologue (100-106, 110): the cards on a plain black screen (210-241 s, 371-391 s, 409-412 s), no scene showing through", BLACK),
+    ('ch002_s2063.json', 'sb_96qNzQMnb-M|383.0', "Rem's nightmare (59-71) and monologue (100-106, 110): the cards on a plain black screen (210-241 s, 371-391 s, 409-412 s), no scene showing through", BLACK),
+    ('ch002_s2063.json', 'sb_96qNzQMnb-M|386.333', "Rem's nightmare (59-71) and monologue (100-106, 110): the cards on a plain black screen (210-241 s, 371-391 s, 409-412 s), no scene showing through", BLACK),
+    ('ch002_s2063.json', 'sb_96qNzQMnb-M|390.0', "Rem's nightmare (59-71) and monologue (100-106, 110): the cards on a plain black screen (210-241 s, 371-391 s, 409-412 s), no scene showing through", BLACK),
+    ('ch002_s2063.json', 'sb_96qNzQMnb-M|408.5', "Rem's nightmare (59-71) and monologue (100-106, 110): the cards on a plain black screen (210-241 s, 371-391 s, 409-412 s), no scene showing through", BLACK),
+    ('ch002_s2064.json', 'sb_FAP9j-fK6mI|259.5', "71: Subaru in シャマク's darkness, plain black (257-264 s); 100: the scene's narration on black before the room fades in (434-440 s)", BLACK),
+    ('ch002_s2064.json', 'sb_FAP9j-fK6mI|433.833', "71: Subaru in シャマク's darkness, plain black (257-264 s); 100: the scene's narration on black before the room fades in (434-440 s)", BLACK),
+    ('ch002_s2514.json', 'sb_qmCiKlU5G-k|156.167', '34: Subaru on a plain black screen (154.8-159.6 s)', BLACK),
+    ('ch002_s2911.json', 'sb_iMoatX3Lgys|205.0', "2063's nightmare and monologue on the 姉妹 route: plain black (200-229 s), as in 2063", BLACK),
+    ('ch002_s2911.json', 'sb_iMoatX3Lgys|210.0', "2063's nightmare and monologue on the 姉妹 route: plain black (200-229 s), as in 2063", BLACK),
+    ('ch002_s2911.json', 'sb_iMoatX3Lgys|211.167', "2063's nightmare and monologue on the 姉妹 route: plain black (200-229 s), as in 2063", BLACK),
+    ('ch002_s2911.json', 'sb_iMoatX3Lgys|217.0', "2063's nightmare and monologue on the 姉妹 route: plain black (200-229 s), as in 2063", BLACK),
+    ('ch002_s2911.json', 'sb_iMoatX3Lgys|219.667', "2063's nightmare and monologue on the 姉妹 route: plain black (200-229 s), as in 2063", BLACK),
+    ('ch002_s2911.json', 'sb_iMoatX3Lgys|221.5', "2063's nightmare and monologue on the 姉妹 route: plain black (200-229 s), as in 2063", BLACK),
+    ('ch002_s2911.json', 'sb_iMoatX3Lgys|223.833', "2063's nightmare and monologue on the 姉妹 route: plain black (200-229 s), as in 2063", BLACK),
+    ('ch002_s2911.json', 'sb_iMoatX3Lgys|226.833', "2063's nightmare and monologue on the 姉妹 route: plain black (200-229 s), as in 2063", BLACK),
+    ('ch002_s2911.json', 'sb_iMoatX3Lgys|331.833', "2063's nightmare and monologue on the 姉妹 route: plain black (200-229 s), as in 2063", BLACK),
+    ('ch002_s2911.json', 'sb_iMoatX3Lgys|357.0', "2063's nightmare and monologue on the 姉妹 route: plain black (200-229 s), as in 2063", BLACK),
+    ('ch002_s2911.json', 'sb_iMoatX3Lgys|359.833', "2063's nightmare and monologue on the 姉妹 route: plain black (200-229 s), as in 2063", BLACK),
+    ('ch002_s2911.json', 'sb_iMoatX3Lgys|362.5', "2063's nightmare and monologue on the 姉妹 route: plain black (200-229 s), as in 2063", BLACK),
+    ('ch002_s2911.json', 'sb_iMoatX3Lgys|365.167', "2063's nightmare and monologue on the 姉妹 route: plain black (200-229 s), as in 2063", BLACK),
+    ('ch002_s2911.json', 'sb_iMoatX3Lgys|367.833', "2063's nightmare and monologue on the 姉妹 route: plain black (200-229 s), as in 2063", BLACK),
+    ('ch002_s2911.json', 'sb_iMoatX3Lgys|371.167', "2063's nightmare and monologue on the 姉妹 route: plain black (200-229 s), as in 2063", BLACK),
+    ('ch002_s2911.json', 'sb_iMoatX3Lgys|373.833', "2063's nightmare and monologue on the 姉妹 route: plain black (200-229 s), as in 2063", BLACK),
+    ('ch002_s2911.json', 'sb_iMoatX3Lgys|389.0', "2063's nightmare and monologue on the 姉妹 route: plain black (200-229 s), as in 2063", BLACK),
+]
 
 
 def main():
@@ -71,10 +116,10 @@ def main():
             out[l['key']] = {'section': sec, 'scenario_id': i, 'fog': True, 'bg': None if i in lead else bg, 'onset': i == a,
                              'episode': n, 'had_label': 'fog' in l['effect'], 'reason': why,
                              **({'lead_in': 'black line before the picture: keeps its black background'} if i in lead else {})}
-    for sec, k, why in NOT_FOG:
+    for sec, k, why, *bg in NOT_FOG:
         i = by_key[(sec, k)]
         l = pos[(sec, i)]
-        out[l['key']] = {'section': sec, 'scenario_id': i, 'fog': False, 'bg': None, 'onset': False, 'episode': None,
+        out[l['key']] = {'section': sec, 'scenario_id': i, 'fog': False, 'bg': bg[0] if bg else None, 'onset': False, 'episode': None,
                          'had_label': 'fog' in l['effect'], 'reason': why}
     json.dump({'meta': {'script': 'analysis/scripts/fog_episodes.py', 'effect': 'adv_ef_black_fog:a',
                         'reviews': ['archive/detect/fx_level_review.json', 'archive/detect/fx_foglabel_review.json'],

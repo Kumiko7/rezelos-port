@@ -210,7 +210,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "お待ち下さい、族長様――|",
+    "msg_text": "お待ち下さい、族長様――",
     "msg_character": "母親",
     "command": [
       "",
@@ -253,7 +253,14 @@
       "data_bg": "adv_bg172d_village",
       "bg_score": 0.979,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "お待ち下さい、族長様――|",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -272,7 +279,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ならん。\n鬼族の種としての誇りを守るためにも、\nた分せねばならん",
+    "msg_text": "ならん。\n鬼族の種としての誇りを守るためにも、\n処分せねばならん",
     "msg_character": "族長",
     "command": [
       "",
@@ -318,7 +325,14 @@
       "card_score": 0.865,
       "empty_settled": true,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ならん。\n鬼族の種としての誇りを守るためにも、\nた分せねばならん",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -406,7 +420,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -447,7 +461,31 @@
       "card_score": 0.682,
       "empty_settled": true,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 13.8) +4.9 s from the line's text on sb_iMoatX3Lgys|19.833; 2 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms), 2026-11-22",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_iMoatX3Lgys|24.70",
+              "sb_iMoatX3Lgys|24.90"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -470,7 +508,7 @@
     "msg_character": "族長",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -511,7 +549,31 @@
       "card": null,
       "card_score": 0.865,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 35.2) -0.1 s from the line's text on sb_iMoatX3Lgys|26.000; 2 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms), 2026-11-22",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_iMoatX3Lgys|25.87",
+              "sb_iMoatX3Lgys|26.07"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -530,7 +592,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "な……！！\nこの子は……",
+    "msg_text": "な……！！\nこの子は……！",
     "msg_character": "族長",
     "command": [
       "",
@@ -575,7 +637,14 @@
       "card": null,
       "card_score": 0.864,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "な……！！\nこの子は……",
+        "classes": [
+          "ins:！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -599,7 +668,7 @@
     "command": [
       "stopbgm<br>wipeout,wipe_side_l",
       "wipein,wipe_side_l",
-      "wait,2000<br>se,magic_wind01"
+      "quake,cardquake<br>wait,2000<br>se,magic_wind01"
     ],
     "branch_list": [
       {
@@ -720,6 +789,22 @@
         },
         {
           "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.6) +4.1 s from the line's text on sb_iMoatX3Lgys|32.833; 1 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_iMoatX3Lgys|36.93"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
           "command": "wait,2000",
           "class": "se_slot2",
           "confidence": "medium",
@@ -831,7 +916,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "まさに神童じゃ………",
+    "msg_text": "まさに神童じゃ……",
     "msg_character": "族長",
     "command": [
       "",
@@ -876,7 +961,14 @@
       "card": null,
       "card_score": 0.888,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "まさに神童じゃ………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1598,7 +1690,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "お姉ちゃんみたいに、ならない………",
+    "msg_text": "お姉ちゃんみたいに、ならない……",
     "msg_character": "レム",
     "command": [
       "",
@@ -1657,7 +1749,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "お姉ちゃんみたいに、ならない………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1759,7 +1858,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "お姉ちゃん………",
+    "msg_text": "お姉ちゃん……",
     "msg_character": "レム",
     "command": [
       "",
@@ -1817,7 +1916,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "お姉ちゃん………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -2518,7 +2624,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "うーん……バルバロウサギの肉と\n森の木の実の少め物。あと、ふかし芋！",
+    "msg_text": "うーん……バルバロウサギの肉と\n森の木の実の炒め物。あと、ふかし芋！",
     "msg_character": "レム",
     "command": [
       "",
@@ -2577,7 +2683,14 @@
       },
       "data_character": "rem01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "うーん……バルバロウサギの肉と\n森の木の実の少め物。あと、ふかし芋！",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3112,7 +3225,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_ef_flash02"
     ],
     "branch_list": [
       {
@@ -3171,7 +3284,56 @@
       "se_onset": {
         "video": "sb_iMoatX3Lgys",
         "offset": -0.26
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "whole-panel white flash on 1 sighting(s), +2.3 s from the line's text (earliest); reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_flash_review.json",
+            "onsets": [
+              {
+                "sighting": "sb_iMoatX3Lgys|131.500",
+                "start": 2.3,
+                "lead": 0.45,
+                "levels": {
+                  "top": [
+                    33,
+                    238
+                  ],
+                  "bubble": [
+                    177,
+                    238
+                  ],
+                  "ui": [
+                    76,
+                    212
+                  ],
+                  "mid": [
+                    64,
+                    238
+                  ],
+                  "edge": [
+                    26,
+                    237
+                  ]
+                },
+                "whole_panel": true
+              }
+            ],
+            "timing": "no wait written; the flash comes this long after the text in the recordings"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -3194,7 +3356,7 @@
     "msg_character": "レム",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3249,7 +3411,31 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.2) -0.1 s from the line's text on sb_iMoatX3Lgys|134.500; 2 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_iMoatX3Lgys|134.43",
+              "sb_iMoatX3Lgys|134.63"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -3402,7 +3588,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3444,7 +3630,30 @@
       "card_score": 0.955,
       "empty_settled": true,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 5 frames, peak-to-peak 7.8) -0.0 s from the line's text on sb_iMoatX3Lgys|142.833; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms), 2026-11-22",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_iMoatX3Lgys|142.83"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -4490,7 +4699,7 @@
     "voice": "vo_adv_ram,advg_ram_aiduchi",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ねえ、そんなことより、ほら\nレムの作ってくれたふかし芋。\nすごく美味しいわ。塩加減が絶妙なの",
+    "msg_text": "ねえ、そんなことより、ほら、\nレムの作ってくれたふかし芋、\nすごく美味しいわ。塩加減が絶妙なの",
     "msg_character": "ラム",
     "command": [
       "",
@@ -4557,7 +4766,15 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ねえ、そんなことより、ほら\nレムの作ってくれたふかし芋。\nすごく美味しいわ。塩加減が絶妙なの",
+        "classes": [
+          "ins:、",
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4851,7 +5068,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg172d_village",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "rem_childhood01",
@@ -4902,7 +5119,7 @@
       "server_text": "お母さん、お父さん……",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": "rem_childhood01",
       "card_score": 0.845,
       "card_idle": true,
@@ -4938,7 +5155,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "いや、無事だったのがラムだけなら。\nもっと良かった…",
+    "msg_text": "いや、無事だったのがラムだけなら、\nもっと良かった…",
     "msg_character": "族長",
     "command": [
       "",
@@ -4990,7 +5207,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "いや、無事だったのがラムだけなら。\nもっと良かった…",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5000,7 +5224,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg172d_village",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "rem_childhood01",
@@ -5051,7 +5275,7 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.346,
       "shown": "carry",
@@ -5072,7 +5296,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg172d_village",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "rem_childhood01",
@@ -5081,7 +5305,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "まったくだ。",
+    "msg_text": "まったくだ",
     "msg_character": "村人",
     "command": [
       "",
@@ -5123,7 +5347,7 @@
       "server_text": "まったく",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.238,
       "shown": "carry",
@@ -5134,7 +5358,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "まったくだ。",
+        "classes": [
+          "del:。@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5286,7 +5517,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg172d_village",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "rem_childhood01",
@@ -5337,7 +5568,7 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": "rem_childhood01",
       "card_score": 0.825,
       "motion_d6": [
@@ -5365,7 +5596,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg172d_village",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "ram_childhood01",
@@ -5416,7 +5647,7 @@
       "server_text": "レム",
       "data_bg": "adv_bg112a_arlamvillage",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": "ram_childhood01",
       "card_score": 0.817,
       "data_character": "subaru01\nrem01",
@@ -5452,7 +5683,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg172d_village",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "rem_childhood01",
@@ -5503,7 +5734,7 @@
       "server_text": "お、お姉ちゃん！？",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": "rem_childhood01",
       "card_score": 0.827,
       "data_character": "",
@@ -5530,7 +5761,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg172d_village",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "ram_childhood01",
@@ -5581,7 +5812,7 @@
       "server_text": "大丈夫よ。レムは大丈夫",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": "ram_childhood01",
       "card_score": 0.786,
       "card_motion": "ac_ram_childhood01_act_egao",
@@ -5609,7 +5840,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg172d_village",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "rem_childhood01",
@@ -5618,7 +5849,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "お姉ちゃん………",
+    "msg_text": "お姉ちゃん……",
     "msg_character": "レム",
     "command": [
       "",
@@ -5660,7 +5891,7 @@
       "server_text": "お、お姉ちゃん！？",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": "rem_childhood01",
       "card_score": 0.837,
       "data_character": "",
@@ -5678,7 +5909,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "お姉ちゃん………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5841,7 +6079,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "怖い夢を見ていたのね。うなされてたわ。",
+    "msg_text": "怖い夢を見ていたのね。うなされてたわ",
     "msg_character": "ラム",
     "command": [
       "",
@@ -5900,7 +6138,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "怖い夢を見ていたのね。うなされてたわ。",
+        "classes": [
+          "del:。@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5919,7 +6164,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "お姉ちゃん………",
+    "msg_text": "お姉ちゃん……",
     "msg_character": "レム",
     "command": [
       "",
@@ -5977,7 +6222,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "お姉ちゃん………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6720,7 +6972,7 @@
     "command": [
       "wipeout,wipe_side_l",
       "wipein,wipe_side_l",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -6832,6 +7084,23 @@
             ]
           },
           "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.6) +2.4 s from the line's text on sb_iMoatX3Lgys|278.667; 2 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_iMoatX3Lgys|281.10",
+              "sb_iMoatX3Lgys|281.30"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
         }
       ]
     }
@@ -6920,7 +7189,7 @@
     "msg_character": "レム",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -6975,7 +7244,31 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.4) -0.1 s from the line's text on sb_iMoatX3Lgys|289.833; 2 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_iMoatX3Lgys|289.73",
+              "sb_iMoatX3Lgys|289.93"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -6999,7 +7292,7 @@
     "command": [
       "",
       "",
-      "wait,2000<br>se,magic_wind01"
+      "quake,cardquake<br>wait,2000<br>se,magic_wind01"
     ],
     "branch_list": [
       {
@@ -7064,8 +7357,23 @@
         "",
         ""
       ],
-      "data_se_field": "magic_wind01",
       "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.4) +2.3 s from the line's text on sb_iMoatX3Lgys|292.167; 1 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_iMoatX3Lgys|294.50"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -7094,7 +7402,8 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "data_se_field": "magic_wind01"
     }
   },
   {
@@ -7281,7 +7590,7 @@
     "msg_character": "ラム",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -7336,7 +7645,30 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 8.0) -0.1 s from the line's text on sb_iMoatX3Lgys|303.167; 1 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_iMoatX3Lgys|303.03"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -7355,7 +7687,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ああ、やっと折れてくれた………",
+    "msg_text": "あぁ、やっと折れてくれた……",
     "msg_character": "レム",
     "command": [
       "",
@@ -7407,7 +7739,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ああ、やっと折れてくれた………",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -7417,7 +7756,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg103c_forest",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "bgm_adv_heartwarm01_cd1_12",
     "se": "",
     "character": "rem_childhood01",
@@ -7426,7 +7765,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "わたしのせいで……。",
+    "msg_text": "わたしのせいで……",
     "msg_character": "レム",
     "command": [
       "wipeout,wipe_side_l",
@@ -7468,7 +7807,7 @@
       "server_text": "わたしのせいで。",
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.022,
       "shown": "speaker",
@@ -7481,6 +7820,13 @@
       "data_bg_music": "",
       "music": "bgm_adv_heartwarm01_cd1_12",
       "data_se": "",
+      "text_fix": {
+        "old": "わたしのせいで……。",
+        "classes": [
+          "del:。@end"
+        ],
+        "evidence": "B"
+      },
       "data_command": [
         "",
         "",
@@ -8021,10 +8367,10 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_111019",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "rem01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -8072,11 +8418,24 @@
       "server_text": "よくやってくれる、と主は褒め",
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.474,
+      "shown": "override",
+      "data_character": "",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_childhood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "rem_childhood01"
+        },
+        "reason": "the same monologue on the 姉妹 route: maid Rem (rem01) on black in sb_iMoatX3Lgys 363-392 s; the speaker fallback picked rem_childhood01"
+      }
     }
   },
   {
@@ -8086,10 +8445,10 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_111019",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "rem01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -8137,11 +8496,24 @@
       "server_text": null,
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.473,
+      "shown": "override",
+      "data_character": "",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_childhood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "rem_childhood01"
+        },
+        "reason": "the same monologue on the 姉妹 route: maid Rem (rem01) on black in sb_iMoatX3Lgys 363-392 s; the speaker fallback picked rem_childhood01"
+      }
     }
   },
   {
@@ -8151,10 +8523,10 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_111019",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "rem01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -8202,11 +8574,24 @@
       "server_text": null,
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.475,
+      "shown": "override",
+      "data_character": "",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_childhood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "rem_childhood01"
+        },
+        "reason": "the same monologue on the 姉妹 route: maid Rem (rem01) on black in sb_iMoatX3Lgys 363-392 s; the speaker fallback picked rem_childhood01"
+      }
     }
   },
   {
@@ -8216,10 +8601,10 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_111019",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "rem01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -8267,11 +8652,24 @@
       "server_text": null,
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.473,
+      "shown": "override",
+      "data_character": "",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_childhood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "rem_childhood01"
+        },
+        "reason": "the same monologue on the 姉妹 route: maid Rem (rem01) on black in sb_iMoatX3Lgys 363-392 s; the speaker fallback picked rem_childhood01"
+      }
     }
   },
   {
@@ -8281,10 +8679,10 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_111019",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "rem01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -8332,11 +8730,24 @@
       "server_text": "どうしてそんなに頑張るのか、と誰無責任に問いかけてくる",
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.473,
+      "shown": "override",
+      "data_character": "",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_childhood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "rem_childhood01"
+        },
+        "reason": "the same monologue on the 姉妹 route: maid Rem (rem01) on black in sb_iMoatX3Lgys 363-392 s; the speaker fallback picked rem_childhood01"
+      }
     }
   },
   {
@@ -8346,10 +8757,10 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_111019",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "rem01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -8397,11 +8808,24 @@
       "server_text": "決まってる。何もかもが足りていないから",
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.475,
+      "shown": "override",
+      "data_character": "",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_childhood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "rem_childhood01"
+        },
+        "reason": "the same monologue on the 姉妹 route: maid Rem (rem01) on black in sb_iMoatX3Lgys 363-392 s; the speaker fallback picked rem_childhood01"
+      }
     }
   },
   {
@@ -8411,10 +8835,10 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_111019",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "rem01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -8462,11 +8886,24 @@
       "server_text": null,
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.472,
+      "shown": "override",
+      "data_character": "",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_childhood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "rem_childhood01"
+        },
+        "reason": "the same monologue on the 姉妹 route: maid Rem (rem01) on black in sb_iMoatX3Lgys 363-392 s; the speaker fallback picked rem_childhood01"
+      }
     }
   },
   {
@@ -8613,7 +9050,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "レムが奪ってしまった\n姉様が歩くはずだった道を\n身命を賭して切り開くことで",
+    "msg_text": "レムが奪ってしまった、\n姉様が歩くはずだった道を\n身命を賭して切り開くことで",
     "msg_character": "レム",
     "command": [
       "",
@@ -8658,7 +9095,14 @@
       "card": null,
       "card_score": 0.793,
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "レムが奪ってしまった\n姉様が歩くはずだった道を\n身命を賭して切り開くことで",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8668,10 +9112,10 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_111013",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "rem01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -8719,11 +9163,24 @@
       "server_text": "レムの全ては姉様の劣化品なのだか代音品に迅きないのだ",
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.58,
+      "shown": "override",
+      "data_character": "",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_childhood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "rem_childhood01"
+        },
+        "reason": "the same monologue on the 姉妹 route: maid Rem (rem01) on black in sb_iMoatX3Lgys 363-392 s; the speaker fallback picked rem_childhood01"
+      }
     }
   },
   {
@@ -8958,7 +9415,7 @@
     "voice": "vo_adv_subaru,advg_subaru_kangaeru",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "また、見知らぬ天井………",
+    "msg_text": "また、見知らぬ天井……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -9030,7 +9487,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "また、見知らぬ天井………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -9483,7 +9947,7 @@
     "voice": "vo_adv_subaru,advk_subaru_katasukasi",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "エミリアたん……なんでここに？\nいやそれよりもレムは！？\nつか、なんで俺はこんなとこで寝てんだ」",
+    "msg_text": "エミリアたん……なんでここに？\nいやそれよりもレムは！？\nつか、なんで俺はこんなとこで寝てんだ！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -9556,7 +10020,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "エミリアたん……なんでここに？\nいやそれよりもレムは！？\nつか、なんで俺はこんなとこで寝てんだ」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -9944,7 +10415,7 @@
     "voice": "vo_adv_subaru,advg_subaru_warai",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "はは、マジか……情けねえ。\nそこらへんの記憶、全く残ってねえし",
+    "msg_text": "はは、マジか……情けねぇ。\nそこらへんの記憶、全く残ってねぇし",
     "msg_character": "スバル",
     "command": [
       "",
@@ -10017,7 +10488,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "はは、マジか……情けねえ。\nそこらへんの記憶、全く残ってねえし",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -10304,7 +10782,7 @@
     "voice": "vo_adv_emilia,advg_emilia_kansya",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "胸を張って。みんなスバルに感謝してるし\n私だっておんなし気持ちよ。\n村の人たちのために、ありがとう",
+    "msg_text": "胸を張って。みんなスバルに感謝してるし\n私だっておんなじ気持ちよ。\n村の人たちのために、ありがとう",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -10462,7 +10940,14 @@
         "agree": 1
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "胸を張って。みんなスバルに感謝してるし\n私だっておんなし気持ちよ。\n村の人たちのために、ありがとう",
+        "classes": [
+          "dakuten"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {
@@ -10852,7 +11337,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "そっか……じゃあ、ちよいと\nガキ共の面を拝んでくるかな",
+    "msg_text": "そっか……じゃあ、ちょいと\nガキ共の面を拝んでくるかな",
     "msg_character": "スバル",
     "command": [
       "",
@@ -10922,6 +11407,13 @@
       "se_onset": {
         "video": "sb_iMoatX3Lgys",
         "offset": -0.26
+      },
+      "text_fix": {
+        "old": "そっか……じゃあ、ちよいと\nガキ共の面を拝んでくるかな",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
       }
     }
   },
@@ -11328,7 +11820,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "さてと、ますは誰のところから、\nいこうかな？",
+    "msg_text": "さてと、まずは誰のところから、\nいこうかな？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -11393,7 +11885,14 @@
       },
       "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "さてと、ますは誰のところから、\nいこうかな？",
+        "classes": [
+          "dakuten"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -12419,7 +12918,7 @@
     "voice": "advs_subaru_002ram_060210",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "そりゃよかった……って、\n素直に喜んでいいんだよな………",
+    "msg_text": "そりゃよかった……って、\n素直に喜んでいいんだよな……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -12488,7 +12987,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "そりゃよかった……って、\n素直に喜んでいいんだよな………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -13936,7 +14442,7 @@
     "voice": "vo_adv_subaru,advg_subaru_kanasii",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "わけわかんねえよ……\nどうして、そんな……",
+    "msg_text": "わけわかんねぇよ……\nどうして、そんな……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -14009,7 +14515,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "わけわかんねえよ……\nどうして、そんな……",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -14374,7 +14887,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "今は、ちよっとだけ自分を\n許せる気持ちなんです",
+    "msg_text": "今は、ちょっとだけ自分を\n許せる気持ちなんです",
     "msg_character": "レム",
     "command": [
       "",
@@ -14439,7 +14952,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "今は、ちよっとだけ自分を\n許せる気持ちなんです",
+        "classes": [
+          "small_kana"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -14795,7 +15315,7 @@
     "voice": "vo_adv_subaru,advg_subaru_douyou",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "まさか、置き手紙を残して、\nさよならしようとか\n思ってたんじゃねえだろうな？",
+    "msg_text": "まさか、置き手紙を残して、\nさよならしようとか\n思ってたんじゃねぇだろうな？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -14868,7 +15388,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "まさか、置き手紙を残して、\nさよならしようとか\n思ってたんじゃねえだろうな？",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -15036,7 +15563,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "――。何でもねえ、こっちの話だ。\nこんなことで、諦めてやるかよ……！",
+    "msg_text": "――。何でもねぇ、こっちの話だ。\nこんなことで、諦めてやるかよ……！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -15101,7 +15628,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "――。何でもねえ、こっちの話だ。\nこんなことで、諦めてやるかよ……！",
+        "classes": [
+          "え>ぇ"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -15646,7 +16180,7 @@
     "voice": "advs_rem_002ram_060305",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ベアトリス様\nまさか、姉様に呪いのことを――、",
+    "msg_text": "ベアトリス様！\nまさか、姉様に呪いのことを――、",
     "msg_character": "レム",
     "command": [
       "",
@@ -15715,7 +16249,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ベアトリス様\nまさか、姉様に呪いのことを――、",
+        "classes": [
+          "ins:！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -15910,7 +16451,7 @@
     "voice": "advs_rem_002ram_060308",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "――あ。",
+    "msg_text": "――ぁ。",
     "msg_character": "レム",
     "command": [
       "",
@@ -15979,7 +16520,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "――あ。",
+        "classes": [
+          "あ>ぁ"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -16691,7 +17239,7 @@
     "voice": "advs_subaru_002ram_060319",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "いいか？　俺はな、誰一人欠けることない\nハッピーエンドを目指して\nここまできたんだよ」",
+    "msg_text": "いいか？　俺はな、誰一人欠けることない\nハッピーエンドを目指して\nここまできたんだよ！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -16772,7 +17320,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "いいか？　俺はな、誰一人欠けることない\nハッピーエンドを目指して\nここまできたんだよ」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {

@@ -59,7 +59,7 @@ OVERRIDES = os.path.join(ARCHIVE, '..', 'analysis', 'overrides', 'lines.json')
 # line's motion blanked, and while open an apply may change motions there but stops on any other change. --relock
 # closes it (docs/notes/ch1-lock.md, "Motions only").
 LOCK = os.path.join(ARCHIVE, '..', 'analysis', 'overrides', 'ch1_lock.json')
-LOCKED = re.compile(r'ch00[01]_s\d+\.json$')
+LOCKED = re.compile(r'ch00[0-2]_s\d+\.json$')        # chapters 0-1 (2026-11-18), chapter 2 (2026-11-22)
 CARD_MIN, CARD_MARGIN = 0.6, 0.03
 OPEN_SET_MIN = 0.8                      # a pick from outside the line's cast families needs more. 0.65 when the open set
                                         # was tried only on weak lines (of 10 confident ones, the 2 wrong scored 0.61 and
@@ -1419,6 +1419,10 @@ def main():
                     n_bg += 1
             else:
                 src.pop('effect', None)
+                if e.get('bg') and x['bg_picture'] != e['bg']:      # a black screen the fog label had given a scene picture
+                    src.setdefault('data_bg', x['bg_picture'])
+                    x['bg_picture'] = e['bg']
+                    n_bg += 1
             src['fog_source'] = 'archive/detect/fog.json'
         readings = collections.defaultdict(list)    # (scene, family) -> [(line, outfit -> score)] of confident lines
         for r in cards.get(name, []):

@@ -409,7 +409,7 @@
     "command": [
       "",
       "",
-      "wait,2000<br>se,magic_wind02"
+      "quake,cardquake<br>wait,2000<br>se,magic_wind02"
     ],
     "branch_list": [
       {
@@ -461,8 +461,24 @@
         "",
         ""
       ],
-      "data_se_field": "magic_wind02",
       "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 10.8) +6.5 s from the line's text on sb_96qNzQMnb-M|21.667; 2 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_96qNzQMnb-M|28.20",
+              "sb_96qNzQMnb-M|28.47"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -491,7 +507,8 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "data_se_field": "magic_wind02"
     }
   },
   {
@@ -574,7 +591,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "な……！！\nこの子は……」",
+    "msg_text": "な……！！\nこの子は……！",
     "msg_character": "族長",
     "command": [
       "",
@@ -619,7 +636,14 @@
       "card": null,
       "card_score": 0.869,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "な……！！\nこの子は……」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -643,7 +667,7 @@
     "command": [
       "stopbgm<br>wipeout",
       "wipein",
-      "wait,2000<br>se,magic_wind01"
+      "quake,cardquake<br>wait,2000<br>se,magic_wind01"
     ],
     "branch_list": [
       {
@@ -765,6 +789,22 @@
         },
         {
           "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.6) +4.2 s from the line's text on sb_96qNzQMnb-M|37.167; 1 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_96qNzQMnb-M|41.40"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
           "command": "wait,2000",
           "class": "se_slot2",
           "confidence": "medium",
@@ -876,7 +916,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "まさに神童じゃ………",
+    "msg_text": "まさに神童じゃ……",
     "msg_character": "族長",
     "command": [
       "",
@@ -921,7 +961,14 @@
       "card": null,
       "card_score": 0.878,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "まさに神童じゃ………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -940,7 +987,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ツノー本でこの力\nこれがもし二本のツノを持って\n生まれていたら………",
+    "msg_text": "ツノー本でこの力。\nこれがもし二本のツノを持って\n生まれていたら……",
     "msg_character": "村人",
     "command": [
       "",
@@ -985,7 +1032,15 @@
       "card": null,
       "card_score": 0.94,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ツノー本でこの力\nこれがもし二本のツノを持って\n生まれていたら………",
+        "classes": [
+          "del:…@end",
+          "ins:。"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1771,7 +1826,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "お姉ちゃん………",
+    "msg_text": "お姉ちゃん……",
     "msg_character": "レム",
     "command": [
       "",
@@ -1830,7 +1885,14 @@
       },
       "data_character": "rem01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "お姉ちゃん………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3123,7 +3185,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_ef_flash02"
     ],
     "branch_list": [
       {
@@ -3182,7 +3244,27 @@
       "se_onset": {
         "video": "sb_96qNzQMnb-M",
         "offset": -0.16
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "adv_ef_flash02 seen on the sheet (whole-panel white flash, bars included: flash02 (the same scene as 2911:38)); matcher fx_electric_shock01_l 0.75 lead +0.31, onset +2.3 s; se run_forest01; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_sound_review.json",
+            "sighting": "sb_96qNzQMnb-M|140.500",
+            "start": 2.3
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -3205,7 +3287,7 @@
     "msg_character": "レム",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3260,7 +3342,30 @@
       },
       "data_character": "rem01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 6.5) -0.1 s from the line's text on sb_96qNzQMnb-M|143.667; 1 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_96qNzQMnb-M|143.53"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -3416,7 +3521,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3459,7 +3564,31 @@
       "empty_settled": true,
       "data_character": "rem01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 8.8) -0.1 s from the line's text on sb_96qNzQMnb-M|151.667; 2 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_96qNzQMnb-M|151.60",
+              "sb_96qNzQMnb-M|151.80"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -4520,7 +4649,7 @@
     "voice": "vo_adv_ram,advg_ram_aiduchi",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ねえ、そんなことより、ほら\nレムの作ってくれたふかし芋、\nすごく美味しいわ。塩加減が絶妙なの",
+    "msg_text": "ねえ、そんなことより、ほら、\nレムの作ってくれたふかし芋、\nすごく美味しいわ。塩加減が絶妙なの",
     "msg_character": "ラム",
     "command": [
       "",
@@ -4587,7 +4716,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ねえ、そんなことより、ほら\nレムの作ってくれたふかし芋、\nすごく美味しいわ。塩加減が絶妙なの",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4881,7 +5017,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg172d_village",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "rem_childhood01",
@@ -4932,7 +5068,7 @@
       "server_text": "お母さん、お父さん……",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": "rem_childhood01",
       "card_score": 0.847,
       "card_idle": true,
@@ -4969,7 +5105,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "いや、無事だったのがラムだけなら。\nもっと良かった…",
+    "msg_text": "いや、無事だったのがラムだけなら、\nもっと良かった…",
     "msg_character": "族長",
     "command": [
       "",
@@ -5021,7 +5157,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "いや、無事だったのがラムだけなら。\nもっと良かった…",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5102,7 +5245,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg172d_village",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "rem_childhood01",
@@ -5153,7 +5296,7 @@
       "server_text": "まったく",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.408,
       "shown": "carry",
@@ -5316,7 +5459,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg172d_village",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "rem_childhood01",
@@ -5367,7 +5510,7 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": "rem_childhood01",
       "card_score": 0.823,
       "motion_d6": [
@@ -5395,7 +5538,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg172d_village",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "ram_childhood01",
@@ -5446,7 +5589,7 @@
       "server_text": "レム……",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": "ram_childhood01",
       "card_score": 0.817,
       "card_motion": "ac_ram_childhood01_act_egao",
@@ -5482,7 +5625,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg172d_village",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "rem_childhood01",
@@ -5533,7 +5676,7 @@
       "server_text": "お姉ちゃん……",
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": "rem_childhood01",
       "card_score": 0.829,
       "card_idle": true,
@@ -5561,7 +5704,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg172d_village",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "ram_childhood01",
@@ -5612,7 +5755,7 @@
       "server_text": "大丈夫よ。レムは大丈夫……",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": "ram_childhood01",
       "card_score": 0.785,
       "card_motion": "ac_ram_childhood01_act_egao",
@@ -5640,7 +5783,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg172d_village",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "rem_childhood01",
@@ -5649,7 +5792,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "お姉ちゃん………",
+    "msg_text": "お姉ちゃん……",
     "msg_character": "レム",
     "command": [
       "",
@@ -5691,7 +5834,7 @@
       "server_text": "お姉ちゃん……",
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": "rem_childhood01",
       "card_score": 0.832,
       "motion_d6": [
@@ -5709,7 +5852,14 @@
       },
       "data_character": "rem01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "お姉ちゃん………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6758,7 +6908,7 @@
     "command": [
       "wipeout,wipe_side_l",
       "wipein,wipe_side_l",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -6870,6 +7020,23 @@
             ]
           },
           "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.7) +2.0 s from the line's text on sb_96qNzQMnb-M|292.000; 2 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_96qNzQMnb-M|294.00",
+              "sb_96qNzQMnb-M|294.20"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
         }
       ]
     }
@@ -6958,7 +7125,7 @@
     "msg_character": "レム",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -7021,7 +7188,31 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.4) -0.2 s from the line's text on sb_96qNzQMnb-M|302.833; 2 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_96qNzQMnb-M|302.67",
+              "sb_96qNzQMnb-M|302.87"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -7045,7 +7236,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -7104,7 +7295,31 @@
       "se_onset": {
         "video": "sb_96qNzQMnb-M",
         "offset": 0.19
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.5) +2.6 s from the line's text on sb_96qNzQMnb-M|305.500; 2 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_96qNzQMnb-M|308.13",
+              "sb_96qNzQMnb-M|309.70"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -7201,7 +7416,7 @@
     "voice": "vo_adv_ram,advk_ram_rem_normal",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "レム、無事でよかった………",
+    "msg_text": "レム、無事でよかった……",
     "msg_character": "ラム",
     "command": [
       "",
@@ -7268,7 +7483,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "レム、無事でよかった………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -7291,7 +7513,7 @@
     "msg_character": "ラム",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       "wait,2000<br>se,wilhelm_attack01"
     ],
     "branch_list": [
@@ -7357,8 +7579,23 @@
         "",
         ""
       ],
-      "data_se_field": "wilhelm_attack01",
       "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 8.0) -0.0 s from the line's text on sb_96qNzQMnb-M|317.833; 1 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_96qNzQMnb-M|317.80"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -7387,7 +7624,8 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "data_se_field": "wilhelm_attack01"
     }
   },
   {
@@ -7406,7 +7644,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "あぁ、やっと折れてくれた………",
+    "msg_text": "あぁ、やっと折れてくれた……",
     "msg_character": "レム",
     "command": [
       "",
@@ -7458,7 +7696,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "あぁ、やっと折れてくれた………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8082,10 +8327,10 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_111019",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "rem01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -8133,13 +8378,24 @@
       "server_text": "よくやってくれる、と主は褒め",
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.473,
-      "shown": "picture",
+      "shown": "override",
       "data_character": "rem01\nram01",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_childhood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "rem_childhood01"
+        },
+        "reason": "Rem's monologue on a plain black screen: the frames (sb_96qNzQMnb-M 371-391 s, 409-412 s) show her maid card (rem01), not the child; with the background back to black (fog review 2026-11-22) the speaker fallback picked rem_childhood01"
+      }
     }
   },
   {
@@ -8149,10 +8405,10 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_111019",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "rem01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -8200,13 +8456,24 @@
       "server_text": null,
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.472,
-      "shown": "picture",
+      "shown": "override",
       "data_character": "rem01\nram01",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_childhood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "rem_childhood01"
+        },
+        "reason": "Rem's monologue on a plain black screen: the frames (sb_96qNzQMnb-M 371-391 s, 409-412 s) show her maid card (rem01), not the child; with the background back to black (fog review 2026-11-22) the speaker fallback picked rem_childhood01"
+      }
     }
   },
   {
@@ -8216,10 +8483,10 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_111019",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "rem01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -8267,13 +8534,24 @@
       "server_text": null,
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.472,
-      "shown": "picture",
+      "shown": "override",
       "data_character": "rem01\nram01",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_childhood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "rem_childhood01"
+        },
+        "reason": "Rem's monologue on a plain black screen: the frames (sb_96qNzQMnb-M 371-391 s, 409-412 s) show her maid card (rem01), not the child; with the background back to black (fog review 2026-11-22) the speaker fallback picked rem_childhood01"
+      }
     }
   },
   {
@@ -8283,16 +8561,16 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_111019",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "rem01",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "無理を絞り出しても、まるで足りない――」",
+    "msg_text": "無理を絞り出しても、まるで足りない――",
     "msg_character": "レム",
     "command": [
       "",
@@ -8334,13 +8612,31 @@
       "server_text": null,
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.475,
-      "shown": "picture",
+      "shown": "override",
       "data_character": "rem01\nram01",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_childhood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "無理を絞り出しても、まるで足りない――」",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "character": "rem_childhood01"
+        },
+        "reason": "Rem's monologue on a plain black screen: the frames (sb_96qNzQMnb-M 371-391 s, 409-412 s) show her maid card (rem01), not the child; with the background back to black (fog review 2026-11-22) the speaker fallback picked rem_childhood01"
+      }
     }
   },
   {
@@ -8350,12 +8646,12 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_111019",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "rem01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_rem01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -8401,14 +8697,26 @@
       "server_text": "どうしてそんなに頑張るのか、と誰無責任に問いかけてくる",
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.472,
-      "shown": "picture",
+      "shown": "override",
       "data_character": "rem01\nram01",
       "data_motion": "AC_rem01_act_nayamu\n",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_childhood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "rem_childhood01",
+          "motion": "AC_rem_childhood01_act_nayamu"
+        },
+        "reason": "Rem's monologue on a plain black screen: the frames (sb_96qNzQMnb-M 371-391 s, 409-412 s) show her maid card (rem01), not the child; with the background back to black (fog review 2026-11-22) the speaker fallback picked rem_childhood01"
+      }
     }
   },
   {
@@ -8418,12 +8726,12 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_111019",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "rem01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_rem01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -8469,14 +8777,26 @@
       "server_text": "決まってる。何もかもが足りていないから",
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.474,
-      "shown": "picture",
+      "shown": "override",
       "data_character": "rem01\nram01",
       "data_motion": "AC_rem01_act_unazuku\n",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_childhood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "rem_childhood01",
+          "motion": "AC_rem_childhood01_act_unazuku"
+        },
+        "reason": "Rem's monologue on a plain black screen: the frames (sb_96qNzQMnb-M 371-391 s, 409-412 s) show her maid card (rem01), not the child; with the background back to black (fog review 2026-11-22) the speaker fallback picked rem_childhood01"
+      }
     }
   },
   {
@@ -8486,10 +8806,10 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_111019",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "rem01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -8537,13 +8857,24 @@
       "server_text": "何のために生きる",
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.474,
-      "shown": "picture",
+      "shown": "override",
       "data_character": "rem01\nram01",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_childhood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "rem_childhood01"
+        },
+        "reason": "Rem's monologue on a plain black screen: the frames (sb_96qNzQMnb-M 371-391 s, 409-412 s) show her maid card (rem01), not the child; with the background back to black (fog review 2026-11-22) the speaker fallback picked rem_childhood01"
+      }
     }
   },
   {
@@ -8696,7 +9027,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "レムが奪ってしまった\n姉様が歩くはずだった道を\n身命を賭して切り開くことで",
+    "msg_text": "レムが奪ってしまった、\n姉様が歩くはずだった道を\n身命を賭して切り開くことで",
     "msg_character": "レム",
     "command": [
       "",
@@ -8744,7 +9075,14 @@
       "data_character": "rem01\nram01",
       "data_motion": "AC_rem01_act_hohoemu\n",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "レムが奪ってしまった\n姉様が歩くはずだった道を\n身命を賭して切り開くことで",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8754,12 +9092,12 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_111013",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "rem01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_rem01_act_hohoemu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -8805,14 +9143,25 @@
       "server_text": null,
       "data_bg": "adv_bg172d_village",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.579,
-      "shown": "picture",
+      "shown": "override",
       "data_character": "rem01\nram01",
       "data_motion": "AC_rem01_act_hohoemu\n",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_childhood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "rem_childhood01"
+        },
+        "reason": "Rem's monologue on a plain black screen: the frames (sb_96qNzQMnb-M 371-391 s, 409-412 s) show her maid card (rem01), not the child; with the background back to black (fog review 2026-11-22) the speaker fallback picked rem_childhood01"
+      }
     }
   }
 ]

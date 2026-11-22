@@ -1628,7 +1628,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "俺には話しづらい？\nそれって……あ",
+    "msg_text": "俺には話しづらい？\nそれって……ぁ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -1687,7 +1687,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "俺には話しづらい？\nそれって……あ",
+        "classes": [
+          "あ>ぁ"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -2177,7 +2184,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ただ",
+    "msg_text": "ただ――",
     "msg_character": "",
     "command": [
       "stopbgm",
@@ -2231,7 +2238,14 @@
       "data_character": "subaru01\nemilia01",
       "data_bg_music": "",
       "music": "stop",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ただ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -2254,7 +2268,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -2323,7 +2337,30 @@
         "agree": 0
       },
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 11.1) -0.1 s from the line's text on sb_R8Mp5TkYpsc|126.333; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms), 2026-11-22",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_R8Mp5TkYpsc|126.20"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -3500,7 +3537,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "いや、スプーンが、上手く………",
+    "msg_text": "いや、スプーンが、上手く……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -3565,7 +3602,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "いや、スプーンが、上手く………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4316,7 +4360,7 @@
     "voice": "advs_subaru_002emi_040408",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "それは見ればわかる」",
+    "msg_text": "それは見ればわかる！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -4367,7 +4411,14 @@
       "empty_settled": true,
       "data_character": "emilia01\nsubaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "それは見ればわかる」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4608,7 +4659,7 @@
     "voice": "advs_emilia_002emi_040412",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "何を言いたいのかよくわからないけど。\n病人なんだから、余計なこと気にしないの",
+    "msg_text": "何を言いたいのかよくわからないけど、\n病人なんだから、余計なこと気にしないの",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -4659,7 +4710,14 @@
       "empty_settled": true,
       "data_character": "emilia01\nsubaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "何を言いたいのかよくわからないけど。\n病人なんだから、余計なこと気にしないの",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5952,7 +6010,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "だってさ、俺なんか。\nよく考えなくたって不審者だろ？",
+    "msg_text": "だってさ、俺なんか、\nよく考えなくたって不審者だろ？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -6010,7 +6068,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "だってさ、俺なんか。\nよく考えなくたって不審者だろ？",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6348,7 +6413,7 @@
     "voice": "vo_adv_emilia,advg_emilia_doui",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "スバルが苦しんでて。\n私に何かしてあげられることがあるなら\nそれをしてあげたいって思う",
+    "msg_text": "スバルが苦しんでて、\n私に何かしてあげられることがあるなら\nそれをしてあげたいって思う",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -6415,7 +6480,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "スバルが苦しんでて。\n私に何かしてあげられることがあるなら\nそれをしてあげたいって思う",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8376,7 +8448,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "平穏に、過ごさせてくれ………",
+    "msg_text": "平穏に、過ごさせてくれ……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -8434,7 +8506,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "平穏に、過ごさせてくれ………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8544,7 +8623,7 @@
     "voice": "vo_adv_subaru,advk_subaru_kougi02_normal",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "いやいやいや、\nそういうことじゃなくて！",
+    "msg_text": "いやいやいや！\nそういうことじゃなくて！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -8617,7 +8696,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "いやいやいや、\nそういうことじゃなくて！",
+        "classes": [
+          "、>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {

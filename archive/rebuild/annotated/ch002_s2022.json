@@ -627,7 +627,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -691,7 +691,31 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.0) -0.2 s from the line's text on sb_lIK07jaA2-g|42.667; 2 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms), 2026-11-22",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_lIK07jaA2-g|42.50",
+              "sb_lIK07jaA2-g|42.77"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -1044,7 +1068,7 @@
     "voice": "advs_ram_002hon_020407",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "バルスが読み書きできないのは\n今日の動きを見ていてわかったわ。\nだからそれを教える",
+    "msg_text": "バルスが読み書きできないのは、\n今日の動きを見ていてわかったわ。\nだからそれを教える",
     "msg_character": "ラム",
     "command": [
       "",
@@ -1113,7 +1137,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "バルスが読み書きできないのは\n今日の動きを見ていてわかったわ。\nだからそれを教える",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1569,7 +1600,7 @@
     "voice": "advs_subaru_002hon_020413",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "言い直せてねえよ。\nマジぶれねえな、お前",
+    "msg_text": "言い直せてねぇよ。\nマジぶれねぇな、お前",
     "msg_character": "スバル",
     "command": [
       "",
@@ -1638,7 +1669,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "言い直せてねえよ。\nマジぶれねえな、お前",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1736,7 +1774,7 @@
     "voice": "advs_ram_002hon_020415",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ラムの仕事が減れば\n必然的にレムの仕事も減る。\n良い事尽くめよ",
+    "msg_text": "ラムの仕事が減れば、\n必然的にレムの仕事も減る。\n良い事尽くめよ",
     "msg_character": "ラム",
     "command": [
       "",
@@ -1796,7 +1834,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ラムの仕事が減れば\n必然的にレムの仕事も減る。\n良い事尽くめよ",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3234,7 +3279,7 @@
     "voice": "vo_adv_subaru,advg_subaru_kansin",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "……悔しいけど、完璧だなあ。\n今回、俺の裁縫スキルの出番はなかったな",
+    "msg_text": "……悔しいけど、完璧だなぁ。\n今回、俺の裁縫スキルの出番はなかったな",
     "msg_character": "スバル",
     "command": [
       "",
@@ -3306,7 +3351,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "……悔しいけど、完璧だなあ。\n今回、俺の裁縫スキルの出番はなかったな",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3594,7 +3646,7 @@
     "voice": "vo_adv_subaru,advg_subaru_warai",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "俺が縫ってやろうか？\n採寸してやるぜえ？",
+    "msg_text": "俺が縫ってやろうか？\n採寸してやるぜぇ？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -3659,7 +3711,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "俺が縫ってやろうか？\n採寸してやるぜえ？",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5019,7 +5078,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "――トロスッール邸の厨房・昼",
+    "msg_text": "――ロズワール邸の厨房・昼",
     "msg_character": "",
     "command": [
       "",
@@ -5064,7 +5123,14 @@
       "card": null,
       "card_score": 0.986,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "――トロスッール邸の厨房・昼",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6421,7 +6487,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "……はい、そうです。ちょっと怖いて、\n毛先を整えるだけでも見栄えが変わるかと",
+    "msg_text": "……はい、そうです。ちょっと梳いて、\n毛先を整えるだけでも見栄えが変わるかと",
     "msg_character": "レム",
     "command": [
       "",
@@ -6485,7 +6551,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "……はい、そうです。ちょっと怖いて、\n毛先を整えるだけでも見栄えが変わるかと",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6688,7 +6761,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "レムも嫌なら嫌って\nそう言った方がいいと思うぜ。\n嫌がられたいわけじゃないけど",
+    "msg_text": "レムも嫌なら嫌って、\nそう言った方がいいと思うぜ。\n嫌がられたいわけじゃないけど",
     "msg_character": "スバル",
     "command": [
       "",
@@ -6753,7 +6826,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "レムも嫌なら嫌って\nそう言った方がいいと思うぜ。\n嫌がられたいわけじゃないけど",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6856,7 +6936,7 @@
     "voice": "vo_adv_subaru,advg_subaru_yorokobi",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "とりあえず。\nすごい気にされているのはわかった！",
+    "msg_text": "とりあえず、\nすごい気にされているのはわかった！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -6921,7 +7001,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "とりあえず。\nすごい気にされているのはわかった！",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -7825,7 +7912,7 @@
     "voice": "vo_adv_subaru,advg_subaru_gimon",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "昼……？　ああ、髪の毛の話か\nその場限りの冗談かと思ってたけど、\n本当にやってくれんの？",
+    "msg_text": "昼……？　あぁ、髪の毛の話か。\nその場限りの冗談かと思ってたけど、\n本当にやってくれんの？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -7898,7 +7985,15 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "昼……？　ああ、髪の毛の話か\nその場限りの冗談かと思ってたけど、\n本当にやってくれんの？",
+        "classes": [
+          "ins:。",
+          "あ>ぁ"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8277,7 +8372,7 @@
     "voice": "vo_adv_subaru,advg_subaru_ando",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ふうむ……そうも簡単にいかないのが\n人間の小難しいところだ…",
+    "msg_text": "ふぅむ……そうも簡単にいかないのが\n人間の小難しいところだ…",
     "msg_character": "スバル",
     "command": [
       "",
@@ -8350,7 +8445,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ふうむ……そうも簡単にいかないのが\n人間の小難しいところだ…",
+        "classes": [
+          "small_kana"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8369,7 +8471,7 @@
     "voice": "vo_adv_subaru,advk_subaru_njya",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "んじゃ、条件を出そう。\nそれを香んでくれるんなら、\n今の話は綺麗さつぱり忘れることにする",
+    "msg_text": "んじゃ、条件を出そう。\nそれを呑んでくれるんなら、\n今の話は綺麗さっぱり忘れることにする",
     "msg_character": "スバル",
     "command": [
       "",
@@ -8442,7 +8544,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "んじゃ、条件を出そう。\nそれを香んでくれるんなら、\n今の話は綺麗さつぱり忘れることにする",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8756,7 +8865,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "エミリア様もおっしゃっていましたけど。\nスバルくんは欲のない人なんですね",
+    "msg_text": "エミリア様もおっしゃっていましたけど、\nスバルくんは欲のない人なんですね",
     "msg_character": "レム",
     "command": [
       "",
@@ -8821,7 +8930,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "エミリア様もおっしゃっていましたけど。\nスバルくんは欲のない人なんですね",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -9109,7 +9225,7 @@
     "voice": "vo_adv_subaru,advg_subaru_odoroki",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "風評被害がひどいな」",
+    "msg_text": "風評被害がひどいな！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -9183,7 +9299,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "風評被害がひどいな」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -9644,7 +9767,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "うへへ……もふもふ~……",
+    "msg_text": "うへへ……もふもふ〜……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -9709,7 +9832,14 @@
       },
       "data_bg_music": "",
       "music": "bgm_adv_every02_cd2_07",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "うへへ……もふもふ~……",
+        "classes": [
+          "~>〜"
+        ],
+        "evidence": "B"
+      }
     }
   }
 ]

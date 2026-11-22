@@ -911,6 +911,20 @@ offered as choices in play mode.
   ended on decides it: the section whose unlock condition names that route. `next_section_id` in the master data is
   not enough: 1002's list leaves out 1021.
 
+### Chapter 2's manual pass and lock (2026-11-22, `docs/notes/ch2-manual-pass.md`)
+
+- **The review tools are chapter-unaware.** `fog_episodes.py`, `detect_quake.py review`, `fx_review.py flash /
+  whites / sounds` and `review_commands.py` rebuild or rewrite every chapter's entries. Run for chapter 2, they moved
+  chapter 1 (9 fog lines, 7 quakes) or dropped it (22 reviewed flashes) until the overlays were merged per chapter.
+  The lock caught it at the apply.
+- **The background step reads a black screen with a card as fog** over the previous picture. 39 of chapter 2's 41
+  fog labels were black screens (Rem's nightmare and monologue, flashback voices); 1 run was real fog (2025:188-190).
+- **Quakes at chapter scale.** A band from chapter 1's straightbet verdicts (peak-to-peak <= 11, 6-11 frames) holds
+  96% quakes there. On chapter 2 a sample read on the sheets gave 23 of 24, so the band took 474 of 674 events and the
+  other 200 were read.
+- **2013 holds 2012's 使用人の日々** (65 lines from 2012's recording) on a false line-1 fork. Unreachable for now; moving
+  it into 2012 needs a rebuild.
+
 ## Re-running the pipeline
 
 Run Python scripts with `python -I` (isolated: a script folder must never shadow a standard module).

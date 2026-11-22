@@ -400,7 +400,7 @@
     "voice": "vo_adv_subaru,advg_subaru_ando",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "とにかくなんにせよ、今回は\n死に戻り』は回避できたってことだな",
+    "msg_text": "とにかくなんにせよ、今回は\n「死に戻り』は回避できたってことだな",
     "msg_character": "スバル",
     "command": [
       "",
@@ -473,7 +473,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "とにかくなんにせよ、今回は\n死に戻り』は回避できたってことだな",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -584,7 +591,7 @@
     "voice": "vo_adv_subaru,advk_subaru_rakutan",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "召喚モノとしてちょっと不備が目立つぞ………",
+    "msg_text": "召喚モノとしてちょっと不備が目立つぞ……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -657,7 +664,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "召喚モノとしてちょっと不備が目立つぞ………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -676,7 +690,7 @@
     "voice": "vo_adv_subaru,advg_subaru_kangaeru",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "ここまで動きがないとなると……、",
+    "msg_text": "ここまで動きがないとなると……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -845,7 +859,14 @@
         "agree": 1
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ここまで動きがないとなると……、",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {
@@ -967,7 +988,7 @@
     "voice": "vo_adv_subaru,advg_subaru_gimon",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "あれ、この絵って………\n最初に出発した部屋の前にあったやつか？",
+    "msg_text": "あれ、この絵って……\n最初に出発した部屋の前にあったやつか？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -1051,7 +1072,14 @@
         "agree": 1
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "あれ、この絵って………\n最初に出発した部屋の前にあったやつか？",
+        "classes": [
+          "del:…"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {
@@ -3137,7 +3165,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3206,7 +3234,31 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 32.1) -0.1 s from the line's text on sb_AS9u2U5VF9o|196.833; 2 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms), 2026-11-22",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_AS9u2U5VF9o|196.77",
+              "sb_AS9u2U5VF9o|196.97"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -3400,7 +3452,7 @@
     "voice": "advs_beatrice_002hon_010123",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "まあ、敵意がないみたいなのは、\n確かめられたのよ",
+    "msg_text": "まぁ、敵意がないみたいなのは、\n確かめられたのよ",
     "msg_character": "幼い金髪の少女",
     "command": [
       "",
@@ -3469,7 +3521,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "まあ、敵意がないみたいなのは、\n確かめられたのよ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3488,7 +3547,7 @@
     "voice": "advs_subaru_002hon_010124",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "お、お前、人間じゃねえな。\nこの場合、性格的な意味じゃなく……",
+    "msg_text": "お、お前、人間じゃねぇな。\nこの場合、性格的な意味じゃなく……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -3557,7 +3616,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "お、お前、人間じゃねえな。\nこの場合、性格的な意味じゃなく……",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4673,7 +4739,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -4710,7 +4776,30 @@
       "data_bg": "adv_bg001_black",
       "bg_score": null,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 13.8) +4.7 s from the line's text on sb_AS9u2U5VF9o|303.830; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms), 2026-11-22",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_AS9u2U5VF9o|308.53"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -4733,7 +4822,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -4887,7 +4976,30 @@
         "faces": []
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 13.8) -0.2 s from the line's text on sb_AS9u2U5VF9o|309.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms), 2026-11-22",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_AS9u2U5VF9o|308.80"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -5107,7 +5219,7 @@
     "voice": "advs_subaru_002hon_010211",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "ここに来て怒涛のハーレム展開？\nしかし俺の心はもう……だが」",
+    "msg_text": "ここに来て怒涛のハーレム展開？\nしかし俺の心はもう……だが！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -5175,7 +5287,14 @@
       },
       "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ここに来て怒涛のハーレム展開？\nしかし俺の心はもう……だが」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5282,7 +5401,7 @@
     "voice": "advs_rem_002hon_010213",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "大変ですよ。今、お客様の頭の中で\n卑猥な辱めを受けています。姉様が",
+    "msg_text": "大変ですよ。今、お客様の頭の中で、\n卑猥な辱めを受けています。姉様が",
     "msg_character": "青い髪の少女",
     "command": [
       "",
@@ -5352,7 +5471,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "大変ですよ。今、お客様の頭の中で\n卑猥な辱めを受けています。姉様が",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6547,7 +6673,7 @@
     "voice": "advs_emilia_002hon_010229",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "ところで、、「たん」って、なに？",
+    "msg_text": "ところで、「たん」って、なに？",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -6628,7 +6754,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ところで、、「たん」って、なに？",
+        "classes": [
+          "del:、"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {
@@ -7179,7 +7312,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -7244,7 +7377,31 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 8.8) -0.1 s from the line's text on sb_AS9u2U5VF9o|511.833; 2 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_AS9u2U5VF9o|511.70",
+              "sb_AS9u2U5VF9o|511.90"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -7809,7 +7966,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ラジオ体操第二~！\n両足跳びで軽く全身をほぐす運動~！",
+    "msg_text": "ラジオ体操第二〜！\n両足跳びで軽く全身をほぐす運動〜！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -7873,7 +8030,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ラジオ体操第二~！\n両足跳びで軽く全身をほぐす運動~！",
+        "classes": [
+          "~>〜"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8171,7 +8335,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -8239,7 +8403,31 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 13.9) -0.2 s from the line's text on sb_AS9u2U5VF9o|563.167; 2 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms), 2026-11-22",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_AS9u2U5VF9o|563.00",
+              "sb_AS9u2U5VF9o|563.20"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -8334,7 +8522,7 @@
     "msg_character": "パック",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -8403,7 +8591,30 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 27.0) -0.1 s from the line's text on sb_AS9u2U5VF9o|567.500; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms), 2026-11-22",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_AS9u2U5VF9o|567.43"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -9303,7 +9514,7 @@
     "voice": "vo_adv_subaru,advk_subaru_akireru",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "俺みたいな一流の毛並み職人的には\n触りたい愛玩対象をいつでも\n愛でられるってのは、",
+    "msg_text": "俺みたいな一流の毛並み職人的には、\n触りたい愛玩対象をいつでも\n愛でられるってのは、",
     "msg_character": "スバル",
     "command": [
       "",
@@ -9388,7 +9599,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "俺みたいな一流の毛並み職人的には\n触りたい愛玩対象をいつでも\n愛でられるってのは、",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "A"
+      }
     }
   },
   {
@@ -9499,7 +9717,7 @@
     "voice": "vo_adv_pack,advg_pack_warai",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "んふふ~、くすぐったいよ~",
+    "msg_text": "んふふ〜、くすぐったいよ〜",
     "msg_character": "パック",
     "command": [
       "",
@@ -9572,7 +9790,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "んふふ~、くすぐったいよ~",
+        "classes": [
+          "~>〜"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -10227,7 +10452,7 @@
     "voice": "vo_adv_emilia,advg_emilia_warai",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ふふつ",
+    "msg_text": "ふふっ",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -10300,7 +10525,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ふふつ",
+        "classes": [
+          "つ>っ"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {

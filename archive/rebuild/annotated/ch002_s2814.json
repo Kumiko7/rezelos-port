@@ -549,7 +549,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ロベルトのくそ野郎め、\n俺たちのセラ姐さんをよくも！\n幸せにしなかったらただじゃおかねえぞ！",
+    "msg_text": "ロベルトのくそ野郎め！\n俺たちのセラ姐さんをよくも！\n幸せにしなかったらただじゃおかねえぞ！",
     "msg_character": "村の若い衆",
     "command": [
       "",
@@ -608,7 +608,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ロベルトのくそ野郎め、\n俺たちのセラ姐さんをよくも！\n幸せにしなかったらただじゃおかねえぞ！",
+        "classes": [
+          "、>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1376,7 +1383,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "あちらの木陰で、こっそり\n式を見守っていらっしやいます",
+    "msg_text": "あちらの木陰で、こっそり\n式を見守っていらっしゃいます",
     "msg_character": "レム",
     "command": [
       "",
@@ -1435,7 +1442,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "あちらの木陰で、こっそり\n式を見守っていらっしやいます",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -2470,7 +2484,7 @@
     "voice": "advs_sera_002pet_011113",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ペトラのおかげだよ\nこんなに素敵な衣装が着られるなんて\n思わなかった……本当にありがとう",
+    "msg_text": "ペトラのおかげだよ。\nこんなに素敵な衣装が着られるなんて\n思わなかった……本当にありがとう",
     "msg_character": "セラ",
     "command": [
       "",
@@ -2522,6 +2536,13 @@
       "data_character": "roswaal01\npetra01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ペトラのおかげだよ\nこんなに素敵な衣装が着られるなんて\n思わなかった……本当にありがとう",
+        "classes": [
+          "ins:。"
+        ],
+        "evidence": "B"
+      },
       "override": {
         "was": {
           "branch_list": [
@@ -2993,7 +3014,7 @@
     "voice": "vo_adv_emilia,advk_emilia_ozuozu",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "――ごめんなさい………",
+    "msg_text": "ごめんなさい……",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -3060,7 +3081,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "――ごめんなさい………",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3243,7 +3271,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "会いにこようって思ってたんだけど。\nいろいろあって……",
+    "msg_text": "会いにこようって思ってたんだけど、\nいろいろあって……",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -3302,7 +3330,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "会いにこようって思ってたんだけど。\nいろいろあって……",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3561,7 +3596,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3616,7 +3651,31 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.1) -0.1 s from the line's text on sb_MloMD-fmPxA|170.167; 2 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms), 2026-11-22",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_MloMD-fmPxA|170.10",
+              "sb_MloMD-fmPxA|170.30"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -3871,7 +3930,7 @@
     "voice": "vo_adv_subaru,advg_subaru_gimon",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "つて、あれ？　ロベルトさん、\nもう着替えちゃったんですか？",
+    "msg_text": "って、あれ？　ロベルトさん、\nもう着替えちゃったんですか？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -3938,7 +3997,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "つて、あれ？　ロベルトさん、\nもう着替えちゃったんですか？",
+        "classes": [
+          "つ>っ"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3957,7 +4023,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ああ、まあな。あの服はこれからも\n村の奴が着ていく服だから、\n汚しちゃまずいだろ",
+    "msg_text": "ああ、まぁな。あの服はこれからも\n村の奴が着ていく服だから、\n汚しちゃまずいだろ",
     "msg_character": "ロベルト",
     "command": [
       "",
@@ -4016,7 +4082,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ああ、まあな。あの服はこれからも\n村の奴が着ていく服だから、\n汚しちゃまずいだろ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4120,7 +4193,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "うるせ――って、こんなこと\n言いにきたんじゃねえんだよ」",
+    "msg_text": "うるせ――って、こんなこと\n言いにきたんじゃねえんだよ！",
     "msg_character": "ロベルト",
     "command": [
       "",
@@ -4179,7 +4252,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "うるせ――って、こんなこと\n言いにきたんじゃねえんだよ」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4707,7 +4787,7 @@
     "voice": "vo_adv_subaru,advg_subaru_yorokobi",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "――なら、良かった！\nロベルトさん、絶対……\n絶対に幸せになってくれよな」",
+    "msg_text": "――なら、良かった！\nロベルトさん、絶対……\n絶対に幸せになってくれよな！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -4774,7 +4854,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "――なら、良かった！\nロベルトさん、絶対……\n絶対に幸せになってくれよな」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5026,7 +5113,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "――……あの衣装、スバルが作ったの？",
+    "msg_text": "……あの衣装、スバルが作ったの？",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -5085,7 +5172,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "――……あの衣装、スバルが作ったの？",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5268,7 +5362,7 @@
     "voice": "vo_adv_subaru,advg_subaru_warai",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "あはは……エミリアたんに褒められると、\nちょっと照れるな………",
+    "msg_text": "あはは……エミリアたんに褒められると、\nちょっと照れるな……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -5335,7 +5429,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "あはは……エミリアたんに褒められると、\nちょっと照れるな………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5888,7 +5989,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "あ……い、いえ……一から作った\nワケじゃなくて、ちょっと仕立て直した。\nだけですし……",
+    "msg_text": "あ……い、いえ……一から作った\nワケじゃなくて、ちょっと仕立て直した、\nだけですし……",
     "msg_character": "ペトラ",
     "command": [
       "",
@@ -5947,7 +6048,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "あ……い、いえ……一から作った\nワケじゃなくて、ちょっと仕立て直した。\nだけですし……",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5966,7 +6074,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "そうであったとしても。\nその歳であそこまでできるなんて、\n見事としか言いようがありません！",
+    "msg_text": "そうであったとしても、\nその歳であそこまでできるなんて、\n見事としか言いようがありません！",
     "msg_character": "オットー",
     "command": [
       "",
@@ -6025,7 +6133,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "そうであったとしても。\nその歳であそこまでできるなんて、\n見事としか言いようがありません！",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6044,7 +6159,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "それで、一つご相談なのですが\nもしも他にお二人で作った服があったら、\n買い取らせていただけませんか",
+    "msg_text": "それで、一つご相談なのですが、\nもしも他にお二人で作った服があったら、\n買い取らせていただけませんか",
     "msg_character": "オットー",
     "command": [
       "",
@@ -6103,7 +6218,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "それで、一つご相談なのですが\nもしも他にお二人で作った服があったら、\n買い取らせていただけませんか",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6604,7 +6726,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "わたしとスバルで作った服が\n王都で……！？",
+    "msg_text": "わたしとスバルで作った服が、\n王都で……！？",
     "msg_character": "ペトラ",
     "command": [
       "",
@@ -6663,7 +6785,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "わたしとスバルで作った服が\n王都で……！？",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6682,7 +6811,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "今すぐ返事をするのが無理なら\n僕はまたこの村にきますので、\n考えておいていただけないでしょうか？",
+    "msg_text": "今すぐ返事をするのが無理なら、\n僕はまたこの村にきますので、\n考えておいていただけないでしょうか？",
     "msg_character": "オットー",
     "command": [
       "",
@@ -6746,6 +6875,13 @@
       "se_onset": {
         "video": "sb_MloMD-fmPxA",
         "offset": 0.0
+      },
+      "text_fix": {
+        "old": "今すぐ返事をするのが無理なら\n僕はまたこの村にきますので、\n考えておいていただけないでしょうか？",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
       }
     }
   },
@@ -6765,7 +6901,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "は……はい！　わかりました」\nありがとうございます！",
+    "msg_text": "は……はい！　わかりました！\nありがとうございます！",
     "msg_character": "ペトラ",
     "command": [
       "stopse",
@@ -6824,7 +6960,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "は……はい！　わかりました」\nありがとうございます！",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -7077,7 +7220,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "わたしとスバルが作った服が\n王都で売ってもらえるなんて……",
+    "msg_text": "わたしとスバルが作った服が、\n王都で売ってもらえるなんて……",
     "msg_character": "ペトラ",
     "command": [
       "",
@@ -7136,7 +7279,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "わたしとスバルが作った服が\n王都で売ってもらえるなんて……",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -7713,7 +7863,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "俺だって、使用人としての落ち度は\nたくさんあったわけだし、お互いに職務上の\nミステイクってことで手打ちにしようせ",
+    "msg_text": "俺だって、使用人としての落ち度は\nたくさんあったわけだし、お互いに職務上の\nミステイクってことで手打ちにしようぜ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -7771,7 +7921,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "俺だって、使用人としての落ち度は\nたくさんあったわけだし、お互いに職務上の\nミステイクってことで手打ちにしようせ",
+        "classes": [
+          "dakuten"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8196,7 +8353,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "だから、もう言いつこなし。\nめでたしめでたし、つてな！",
+    "msg_text": "だから、もう言いっこなし。\nめでたしめでたし、ってな！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -8255,7 +8412,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "だから、もう言いつこなし。\nめでたしめでたし、つてな！",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8446,7 +8610,7 @@
     "voice": "vo_adv_roswaal,advg_roswaal_kansin",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "と、なるとーお。\nスバルくん、また私の屋敷で\n働いてくれるつもりはあるかなーぁ？",
+    "msg_text": "と、なるとーぉ。\nスバルくん、また私の屋敷で\n働いてくれるつもりはあるかなーぁ？",
     "msg_character": "ロズワール",
     "command": [
       "",
@@ -8513,7 +8677,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "と、なるとーお。\nスバルくん、また私の屋敷で\n働いてくれるつもりはあるかなーぁ？",
+        "classes": [
+          "small_kana"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8618,7 +8789,7 @@
     "voice": "vo_adv_roswaal,advg_roswaal_doui",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "エミリア様たってのお願いだーあよ",
+    "msg_text": "エミリア様たってのお願いだーぁよ",
     "msg_character": "ロズワール",
     "command": [
       "",
@@ -8684,7 +8855,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "エミリア様たってのお願いだーあよ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8703,7 +8881,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "勝手な言いがかりで解雇した我々に、\n君が愛想を尽かしていなければの\n話だけれどねーえ",
+    "msg_text": "勝手な言いがかりで解雇した我々に、\n君が愛想を尽かしていなければの\n話だけれどねーぇ",
     "msg_character": "ロズワール",
     "command": [
       "",
@@ -8762,7 +8940,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "勝手な言いがかりで解雇した我々に、\n君が愛想を尽かしていなければの\n話だけれどねーえ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -8781,7 +8966,7 @@
     "voice": "vo_adv_subaru,advk_subaru_akireru",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "誤解が解けたなら、気にしねえよ！\n帰れるなら今すぐにだって――|",
+    "msg_text": "誤解が解けたなら、気にしねぇよ！\n帰れるなら今すぐにだって――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -8848,7 +9033,15 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "誤解が解けたなら、気にしねえよ！\n帰れるなら今すぐにだって――|",
+        "classes": [
+          "tail_del_other",
+          "え>ぇ"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -9265,7 +9458,7 @@
     "voice": "advs_petra_002pet_011205",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "ううん、スバルが認められたのは、\nスバルがいつぱい頑張ったからだよ",
+    "msg_text": "ううん、スバルが認められたのは、\nスバルがいっぱい頑張ったからだよ",
     "msg_character": "ペトラ",
     "command": [
       "",
@@ -9328,7 +9521,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ううん、スバルが認められたのは、\nスバルがいつぱい頑張ったからだよ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -9990,7 +10190,7 @@
     "voice": "advs_petra_002pet_011213",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "へ、変だな……涙が………",
+    "msg_text": "へ、変だな……涙が……",
     "msg_character": "ペトラ",
     "command": [
       "",
@@ -10052,7 +10252,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "へ、変だな……涙が………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -10368,7 +10575,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "それでは、不肖ナツキ・スバル\nメイザース辺境伯の屋敷に、復帰します！",
+    "msg_text": "それでは、不肖ナツキ・スバル、\nメイザース辺境伯の屋敷に、復帰します！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -10427,7 +10634,14 @@
       },
       "data_bg_music": "",
       "music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "それでは、不肖ナツキ・スバル\nメイザース辺境伯の屋敷に、復帰します！",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -10745,11 +10959,11 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "うぉつ……！",
+    "msg_text": "うぉっ……！",
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -10809,7 +11023,37 @@
       "se_onset": {
         "video": "sb_MloMD-fmPxA",
         "offset": -0.46
-      }
+      },
+      "text_fix": {
+        "old": "うぉつ……！",
+        "classes": [
+          "つ>っ"
+        ],
+        "evidence": "B"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.7) -0.1 s from the line's text on sb_MloMD-fmPxA|510.000; 1 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_MloMD-fmPxA|509.87"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -10906,7 +11150,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "最後までぶれねぇというか、\n懲りねぇ婆さんだな……」",
+    "msg_text": "最後までぶれねぇというか、\n懲りねぇ婆さんだな……！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -10964,7 +11208,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "最後までぶれねぇというか、\n懲りねぇ婆さんだな……」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -11294,7 +11545,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "へへへへへへ――ぐおっ！",
+    "msg_text": "へへへへへへ――ぐぉっ！",
     "msg_character": "スバル・ロベルト",
     "command": [
       "",
@@ -11342,7 +11593,14 @@
       "data_character": "subaru01",
       "data_motion": "AC_subaru01_act_unazuku",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "へへへへへへ――ぐおっ！",
+        "classes": [
+          "small_kana"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -11517,7 +11775,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "仮にこれからこいっと別れることになっても\n色褪せることはないよ",
+    "msg_text": "仮にこれからこいつと別れることになっても\n色褪せることはないよ",
     "msg_character": "セラ",
     "command": [
       "",
@@ -11576,7 +11834,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "仮にこれからこいっと別れることになっても\n色褪せることはないよ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -11673,7 +11938,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ロベルトさん。\n早速尻に敷かれてんな……",
+    "msg_text": "ロベルトさん、\n早速尻に敷かれてんな……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -11730,7 +11995,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ロベルトさん。\n早速尻に敷かれてんな……",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -11826,7 +12098,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "スバルでもっと遊びたーいも",
+    "msg_text": "スバルでもっと遊びたーい",
     "msg_character": "リュカ",
     "command": [
       "",
@@ -11871,7 +12143,14 @@
       "shown": "carry",
       "data_character": "subaru01\nmild01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "スバルでもっと遊びたーいも",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -12387,7 +12666,7 @@
     "voice": "advs_subaru_002pet_011221",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "あ……悪いな、すぐってわけには、\nいかねぇかも",
+    "msg_text": "あ……悪ぃな、すぐってわけには、\nいかねぇかも",
     "msg_character": "スバル",
     "command": [
       "",
@@ -12450,7 +12729,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "あ……悪いな、すぐってわけには、\nいかねぇかも",
+        "classes": [
+          "small_kana"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -13911,7 +14197,7 @@
     "voice": "advs_petra_002pet_011240",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "うん……だって……\nスバルには………",
+    "msg_text": "うん……だって……\nスバルには……",
     "msg_character": "ペトラ",
     "command": [
       "",
@@ -13974,7 +14260,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "うん……だって……\nスバルには………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -14320,7 +14613,7 @@
     "voice": "advs_sera_002pet_011245",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "いつぱい泣きな。泣いた分だけ、\n泣きやんだあとに、\n女はきれいになれるんだよ",
+    "msg_text": "いっぱい泣きな。泣いた分だけ、\n泣きやんだあとに、\n女はきれいになれるんだよ",
     "msg_character": "セラ",
     "command": [
       "",
@@ -14383,7 +14676,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "いつぱい泣きな。泣いた分だけ、\n泣きやんだあとに、\n女はきれいになれるんだよ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {

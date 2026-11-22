@@ -157,7 +157,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "屋敷の仕事に追われない食客の立場なら\n襲撃者の情報収集もできるかもって、\n思ったけど………",
+    "msg_text": "屋敷の仕事に追われない食客の立場なら\n襲撃者の情報収集もできるかもって、\n思ったけど……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -221,7 +221,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "屋敷の仕事に追われない食客の立場なら\n襲撃者の情報収集もできるかもって、\n思ったけど………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -801,7 +808,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "うーん……ひとまず。\n屋敷に変な場所がないか見回ってみるか",
+    "msg_text": "うーん……ひとまず、\n屋敷に変な場所がないか見回ってみるか",
     "msg_character": "スバル",
     "command": [
       "",
@@ -865,7 +872,14 @@
         }
       },
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "うーん……ひとまず。\n屋敷に変な場所がないか見回ってみるか",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -1030,7 +1044,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -1078,7 +1092,30 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 9.8) -0.2 s from the line's text on sb_P0rg_Az-HfA|49.333; 1 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_P0rg_Az-HfA|49.10"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -1405,7 +1442,7 @@
     "voice": "vo_adv_subaru,advg_subaru_kangaeru",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "要点を\n整理してみるか………",
+    "msg_text": "要点を\n整理してみるか……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -1477,7 +1514,14 @@
         "agree": 0
       },
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "要点を\n整理してみるか………",
+        "classes": [
+          "del:…@end"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -2375,7 +2419,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "よつ",
+    "msg_text": "よっ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -2433,7 +2477,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "よつ",
+        "classes": [
+          "つ>っ"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3949,7 +4000,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "まさか、俺を殺したの。\nお前じゃないだろうな……！？",
+    "msg_text": "まさか、俺を殺したの、\nお前じゃないだろうな……！？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -4014,7 +4065,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "まさか、俺を殺したの。\nお前じゃないだろうな……！？",
+        "classes": [
+          "。>、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -4568,7 +4626,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "特に俺とか、真面目に今は血が\n足りてねえから、あっさり衰弱死するぞ",
+    "msg_text": "特に俺とか、真面目に今は血が\n足りてねぇから、あっさり衰弱死するぞ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -4633,7 +4691,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "特に俺とか、真面目に今は血が\n足りてねえから、あっさり衰弱死するぞ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -5257,11 +5322,11 @@
     "voice": "vo_adv_subaru,advk_subaru_majika",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "はぁ~！？　マジで！？　嘘だろ？\n嘘か。嘘なのか。嘘はよくないよ。\n嘘、ダメ、絶対",
+    "msg_text": "はぁ〜！？　マジで！？　嘘だろ？\n嘘か。嘘なのか。嘘はよくないよ。\n嘘、ダメ、絶対",
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -5323,7 +5388,37 @@
       },
       "data_bg_music": "",
       "music": "bgm_adv_every02_cd2_07",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "はぁ~！？　マジで！？　嘘だろ？\n嘘か。嘘なのか。嘘はよくないよ。\n嘘、ダメ、絶対",
+        "classes": [
+          "~>〜"
+        ],
+        "evidence": "B"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.7) -0.2 s from the line's text on sb_P0rg_Az-HfA|221.500; 1 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_P0rg_Az-HfA|221.33"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -5430,7 +5525,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       "wait,2000<br>se,door_lib_close01"
     ],
     "branch_list": [
@@ -5502,8 +5597,23 @@
         "",
         ""
       ],
-      "data_se_field": "door_lib_close01",
       "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.8) -0.1 s from the line's text on sb_P0rg_Az-HfA|230.833; 1 accepted event(s) on 1 sighting(s); reviewed: rule fitted on chapter 1's reviewed straightbet events (2026-11-22)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_P0rg_Az-HfA|230.73"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -5532,7 +5642,8 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "data_se_field": "door_lib_close01"
     }
   },
   {
@@ -5908,7 +6019,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "――ロズワール邸の客室・夕刻、",
+    "msg_text": "――ロズワール邸の客室・夕刻",
     "msg_character": "",
     "command": [
       "",
@@ -5960,7 +6071,14 @@
       "card_score": 0.982,
       "empty_settled": true,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "――ロズワール邸の客室・夕刻、",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -6751,7 +6869,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "さあ、どうぞ。\nありがたく飲むといいわ",
+    "msg_text": "さぁ、どうぞ。\nありがたく飲むといいわ",
     "msg_character": "ラム",
     "command": [
       "",
@@ -6816,7 +6934,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "さあ、どうぞ。\nありがたく飲むといいわ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -7396,7 +7521,7 @@
     "voice": "vo_adv_subaru,advk_subaru_akireru",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "給仕さんが客人の前で、自分が運んできた\n茶を堂々と飲んでサボりとか、\nお前のくそ度胸には言葉もねえよ",
+    "msg_text": "給仕さんが客人の前で、自分が運んできた\n茶を堂々と飲んでサボりとか、\nお前のくそ度胸には言葉もねぇよ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -7469,7 +7594,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "給仕さんが客人の前で、自分が運んできた\n茶を堂々と飲んでサボりとか、\nお前のくそ度胸には言葉もねえよ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -9261,7 +9393,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "もし僕がこのまま君と付き合っていると\n君も悪い鬼だと思われてしまう\nかもしれません",
+    "msg_text": "もし僕がこのまま君と付き合っていると、\n君も悪い鬼だと思われてしまう\nかもしれません",
     "msg_character": "スバル",
     "command": [
       "",
@@ -9325,7 +9457,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "もし僕がこのまま君と付き合っていると\n君も悪い鬼だと思われてしまう\nかもしれません",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -9769,7 +9908,7 @@
     "voice": "vo_adv_subaru,advg_subaru_doui",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "そうだな。でも、俺は優しい話だと\nそうも思う",
+    "msg_text": "そうだな。でも、俺は優しい話だと、\nそうも思う",
     "msg_character": "スバル",
     "command": [
       "",
@@ -9842,7 +9981,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "そうだな。でも、俺は優しい話だと\nそうも思う",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -9945,7 +10091,7 @@
     "voice": "vo_adv_subaru,advg_subaru_warai",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "そいつはまあ、手厳しい感想だ。\nいや、俺も否定はできねえけどさ",
+    "msg_text": "そいつはまぁ、手厳しい感想だ。\nいや、俺も否定はできねぇけどさ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -10017,7 +10163,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "そいつはまあ、手厳しい感想だ。\nいや、俺も否定はできねえけどさ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -10120,7 +10273,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "青鬼の自己犠牲はすげぇ格好いいけど、\nすげえ報われなくて馬鹿だ",
+    "msg_text": "青鬼の自己犠牲はすげぇ格好いいけど、\nすげぇ報われなくて馬鹿だ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -10186,7 +10339,14 @@
       },
       "data_bg_music": "",
       "music": "bgm_adv_every03_cd2_11",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "青鬼の自己犠牲はすげぇ格好いいけど、\nすげえ報われなくて馬鹿だ",
+        "classes": [
+          "src"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -10381,7 +10541,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "自分の望みに青鬼を巻き込んで、結果\n自分は何も失わずに青鬼に失わせただけ",
+    "msg_text": "自分の望みに青鬼を巻き込んで、結果、\n自分は何も失わずに青鬼に失わせただけ",
     "msg_character": "ラム",
     "command": [
       "",
@@ -10446,7 +10606,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "自分の望みに青鬼を巻き込んで、結果\n自分は何も失わずに青鬼に失わせただけ",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -11054,7 +11221,7 @@
     "voice": "vo_adv_ram,advg_ram_kanasii",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "……つまらない答えた\nどっちとも仲良くしたいだなんて、\nお客様は浮気性で優柔不断ね",
+    "msg_text": "……つまらない答え。\nどっちとも仲良くしたいだなんて、\nお客様は浮気性で優柔不断ね",
     "msg_character": "ラム",
     "command": [
       "",
@@ -11127,7 +11294,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "……つまらない答えた\nどっちとも仲良くしたいだなんて、\nお客様は浮気性で優柔不断ね",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -11234,7 +11408,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -11295,7 +11469,31 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.0) -0.0 s from the line's text on sb_P0rg_Az-HfA|471.000; 2 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms), 2026-11-22",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_P0rg_Az-HfA|470.97",
+              "sb_P0rg_Az-HfA|471.17"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -11314,7 +11512,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "お客様の故郷のおとぎ話はともかく………\nこちらのお話で印象に残ったものは？",
+    "msg_text": "お客様の故郷のおとぎ話はともかく……\nこちらのお話で印象に残ったものは？",
     "msg_character": "ラム",
     "command": [
       "",
@@ -11379,7 +11577,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "お客様の故郷のおとぎ話はともかく………\nこちらのお話で印象に残ったものは？",
+        "classes": [
+          "del:…"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -11490,7 +11695,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "親竜王国ルグニカ』の名前の由来、\nやっとわかったよ",
+    "msg_text": "「親竜王国ルグニカ』の名前の由来、\nやっとわかったよ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -11555,7 +11760,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "親竜王国ルグニカ』の名前の由来、\nやっとわかったよ",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -11833,7 +12045,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "今も青きドラゴンは\nこの国の安寧をはるか遠方、\n大瀑布の彼方より見守っている",
+    "msg_text": "今も青きドラゴンは、\nこの国の安寧をはるか遠方、\n大瀑布の彼方より見守っている",
     "msg_character": "ラム",
     "command": [
       "",
@@ -11898,7 +12110,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "今も青きドラゴンは\nこの国の安寧をはるか遠方、\n大瀑布の彼方より見守っている",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -12269,7 +12488,7 @@
     "voice": "vo_adv_ram,advg_ram_aiduchi",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "今の状況で竜がどう動くかは\n神のみぞ……いえ、竜のみぞ知る、\nってところだわ、お客様",
+    "msg_text": "今の状況で竜がどう動くかは、\n神のみぞ……いえ、竜のみぞ知る、\nってところだわ、お客様",
     "msg_character": "ラム",
     "command": [
       "",
@@ -12342,7 +12561,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "今の状況で竜がどう動くかは\n神のみぞ……いえ、竜のみぞ知る、\nってところだわ、お客様",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -13247,7 +13473,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "だれもがかのじょをこうよんだ。\n『しつとのまじょ』と……",
+    "msg_text": "だれもがかのじょをこうよんだ。\n『しっとのまじょ』と……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -13300,7 +13526,14 @@
       "shown": "picture",
       "data_character": "subaru01\nram01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "だれもがかのじょをこうよんだ。\n『しつとのまじょ』と……",
+        "classes": [
+          "つ>っ"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
