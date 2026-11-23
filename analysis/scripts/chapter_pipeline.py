@@ -259,8 +259,11 @@ def detect_query(ctx, query, out, stage):
 
 def st_cards(ctx):
     out = f'cards_{ctx.tag}.json'
-    outputs(ctx, out)
-    detect_query(ctx, 'placement=keep', out, 'cards')
+    mark = os.path.join(ctx.state, 'cards.detected')     # detection and its check passed: a failed apply reruns only that
+    if not (os.path.exists(mark) and os.path.exists(os.path.join(D, out))):
+        outputs(ctx, out)
+        detect_query(ctx, 'placement=keep', out, 'cards')
+        open(mark, 'w').write(datetime.datetime.now().isoformat() + '\n')
     with PUBLISH_LOCK:
         merge('cards.json', out)
         run(ctx, 'cards', py('check_empty_settled.py', *ctx.files))     # the chapter's readings only, merged

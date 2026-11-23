@@ -60,6 +60,7 @@ OVERRIDES = os.path.join(ARCHIVE, '..', 'analysis', 'overrides', 'lines.json')
 # closes it (docs/notes/ch1-lock.md, "Motions only").
 LOCK = os.path.join(ARCHIVE, '..', 'analysis', 'overrides', 'ch1_lock.json')
 LOCKED = re.compile(r'ch00[0-3]_s\d+\.json$')        # chapters 0-1 (2026-11-18), chapter 2 (2026-11-22), chapter 3 (2026-11-23)
+GROUPS_LOCKED = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'overrides', 'outfit_groups_locked.json')
 CARD_MIN, CARD_MARGIN = 0.6, 0.03
 OPEN_SET_MIN = 0.8                      # a pick from outside the line's cast families needs more. 0.65 when the open set
                                         # was tried only on weak lines (of 10 confident ones, the 2 wrong scored 0.61 and
@@ -1433,6 +1434,14 @@ def main():
     speaker_fam = speaker_families(cards)
     tagged = tagged_speakers()
     groups = outfit_groups(cards)
+    # locked chapters vote with the groups frozen at their lock (2026-11-23): the groups are measured over every chapter's
+    # cards, so chapter 4's merge flipped Anastasia's outfit in 1013, 3048 and 3212. GROUPS_LOCKED holds them;
+    # --refreeze-groups rewrites it from today's cards (then --relock, after the diff)
+    if '--refreeze-groups' in args or not os.path.exists(GROUPS_LOCKED):
+        json.dump({'_doc': 'apply_detections.py: outfit groups the locked chapters vote with (frozen at the lock)',
+                   'groups': sorted(sorted(g) for g in set(groups.values()))},
+                  open(GROUPS_LOCKED, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    groups_locked = {o: frozenset(g) for g in json.load(open(GROUPS_LOCKED, encoding='utf-8'))['groups'] for o in g}
     settled = (load('empty_settled.json') or {}).get('lines', {})
     outfit_stats = collections.Counter()
     shown_stats = collections.Counter()
@@ -1644,7 +1653,8 @@ def main():
                     if how == 'confident':
                         d6_stats[f'confident, {len(e["sightings"])} sighting(s)'] += 1
         apply_shown_cards(lines, speaker_fam, tagged, shown_stats)
-        apply_scene_outfits(lines, readings, groups, outfit_stats, scene_forced.get(name), name)
+        apply_scene_outfits(lines, readings, groups_locked if LOCKED.search(name) else groups, outfit_stats,
+                            scene_forced.get(name), name)
         apply_outfit_swaps(lines, [e for e in swaps if fnmatch.fnmatch(name, e['sections'])], ovr_stats)
         strip_commands(lines)           # (before apply_bgm / apply_sfx, which rebuild stopbgm / stopse in the free slots)
         # a choice's reward: what the points bar gained across it, in each recording that took
