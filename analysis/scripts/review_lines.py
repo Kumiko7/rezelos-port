@@ -299,7 +299,10 @@ def cmd_script(sec):
         targets = [nxt(b) for b in br]
         if len(br) > 1:
             labels = [one_line(b.get('msg_quote_subject') or b.get('msg_quote')) for b in br]
-            s += '\n    choice: ' + ' | '.join(f'「{l}」-> #{t}' for l, t in zip(labels, targets))
+            # the reply is the option's own bubble (msg_quote, Subaru's words once it is picked): not a line of its own
+            s += '\n    choice: ' + ' | '.join(
+                f'「{l}」' + (f' reply 『{one_line(b["msg_quote"])}』' if b.get('msg_quote') and b.get('msg_quote_subject')
+                             else '') + f' -> #{t}' for l, b, t in zip(labels, br, targets))
             if not all(labels):
                 warn.append('a choice option without a label')
         elif targets and targets[0] != following.get(x['scenario_id']):
@@ -330,6 +333,8 @@ def cmd_flag(sec, i, kind, why):
     st = load_state(sid)
     e = st['lines'].setdefault(str(i), {'flags': [], 'fixes': [], 'decision': None})
     e['flags'].append({'kind': kind, 'why': why})
+    if e['decision'] and kind in FLAG_FIELDS and kind in uncovered(e):
+        e['decision'] = None        # a difference seen on a decided line's sheet (a face on an outfit flag): open again
     save_state(sid, st)
     note = '' if (x.get('_src') or {}).get('video') else ' (this line has no recording: no screenshots)'
     print(f'flagged #{i} ({kind}){note}')
@@ -376,7 +381,8 @@ def cmd_fix(sec, i, args):
         f, v = a.split('=', 1)
         if f not in FIELDS:
             sys.exit(f'field must be one of {FIELDS}')
-        v = v.replace('\\n', '\n')
+        # '' or "" (quotes a shell passed through) means empty; 　 typed as an escape is the full-width space
+        v = '' if v in ("''", '""') else v.replace('\\n', '\n').replace('\\u3000', '　')
         err = validate(f, v, x)
         if err:
             sys.exit(err)
@@ -414,11 +420,34 @@ def cmd_decide(sec, i, what, note):
             sys.exit(f'#{i}: the text check fails ({text_check_note(e["fixes"][-1].get("text_check"))}). Propose a corrected '
                      'fix, or escalate the line')
         e['fixes'][-1]['status'] = 'accepted'
+        left = uncovered(e)
+        if left:
+            # a partial fix (2026-11-23, 3022:32: the face accepted, the flagged text left wrong with an accept note
+            # saying it matched): the line stays open until each flagged field is fixed, judged ok or escalated
+            save_state(sid, st)
+            print(f'#{i}: fix {e["fixes"][-1]["n"]} accepted ({", ".join(e["fixes"][-1]["set"])}). Still open: the '
+                  f'{" and ".join(left)} you flagged, which no accepted fix sets. Propose a fix for it (it keeps the '
+                  f'accepted fields), or decide {sid} {i} ok "<it matches the recording after all>" or escalate')
+            return
     if what == 'reject' and e['fixes']:
         e['fixes'][-1]['status'] = 'rejected'
     e['decision'] = {'what': what, 'note': note}
     save_state(sid, st)
     print(f'#{i}: {what}')
+
+
+FLAG_FIELDS = {'text': ('msg_text',), 'speaker': ('msg_character',), 'cast': ('character', 'talk_chara'),
+               'outfit': ('character',), 'expression': ('motion',), 'bg': ('bg_picture',)}
+
+
+def uncovered(e):
+    """The flag kinds of a line that no accepted fix sets a field for (other: none, it is escalated by design)."""
+    acc = [f for f in e['fixes'] if f['status'] == 'accepted']
+    done = {k for f in acc for k in f['set']}
+    if acc and acc[-1]['set'].get('character') == '':
+        done |= {'motion', 'talk_chara'}        # nobody drawn: no face or mouth left to be wrong (2022:33)
+    kinds = dict.fromkeys(f['kind'] for f in e['flags'] if f['kind'] in FLAG_FIELDS)
+    return [k for k in kinds if not done & set(FLAG_FIELDS[k])]
 
 
 def cmd_reopen(sec, i):
@@ -456,6 +485,20 @@ def rec_times(x):
     speed = next((k for p, k in SPEED.items() if v.startswith(p)), 1)
     end = max(u['t'], u['end'] - 0.15)
     return v, min(u['t'] + 1 / speed, end), end
+
+
+def render(job):
+    """review_shots.mjs on a job. It serves the viewer on one port (5187), so a render still running (a shots or faces
+    call put in the background) blocks the next: 3022's reviewer got sheets with every fix column "missing" and asked
+    to kill the process, its own (2026-11-23). Refuse with the reason instead."""
+    import socket
+    with socket.socket() as so:
+        if so.connect_ex(('127.0.0.1', 5187)) == 0:
+            sys.exit('another render is still running (port 5187 is taken): most likely a shots or faces call of yours that '
+                     'went to the background. Do not stop it: wait until it has finished, then run this command again, in '
+                     'the foreground (Bash timeout 600000 ms)')
+    return subprocess.run(['node', os.path.join(ROOT, 'viewer', 'tools', 'review_shots.mjs'), job], cwd=ROOT,
+                          capture_output=True, text=True, encoding='utf-8', errors='replace')
 
 
 def grab(video, t, out):
@@ -587,8 +630,7 @@ def cmd_shots(sec):
     pages += [{'name': 'fixes', 'ids': [i], 'patch': {str(i): f['set']}} for i, f in fixes]
     job = os.path.join(d, 'job.json')
     json.dump({'sid': sid, 'file': name, 'out': sd, 'pages': pages}, open(job, 'w', encoding='utf-8'))
-    r = subprocess.run(['node', os.path.join(ROOT, 'viewer', 'tools', 'review_shots.mjs'), job], cwd=ROOT,
-                       capture_output=True, text=True, encoding='utf-8', errors='replace')
+    r = render(job)
     if r.returncode:
         print('render problems:', (r.stdout + r.stderr).strip()[-1500:])
     for i in orig:
@@ -670,8 +712,7 @@ def render_atlas(items):
         job = os.path.join(ATLAS, 'job.json')
         json.dump({'sid': BOOT[0], 'file': BOOT[1], 'out': ATLAS, 'pages': [], 'atlas': {'line': BOOT[2], 'items': todo}},
                   open(job, 'w', encoding='utf-8'))
-        r = subprocess.run(['node', os.path.join(ROOT, 'viewer', 'tools', 'review_shots.mjs'), job], cwd=ROOT,
-                           capture_output=True, text=True, encoding='utf-8', errors='replace')
+        r = render(job)
         if r.returncode:
             print('render problems:', (r.stdout + r.stderr).strip()[-800:])
 
@@ -761,7 +802,17 @@ def cmd_status(sec):
         fl = '; '.join(f'{f["kind"]}: {f["why"]}' for f in e['flags'])
         fx = ' | '.join(f'fix{f["n"]} {f["status"]}{" (shot)" if f.get("shot") else ""}' for f in e['fixes'])
         dec = e['decision'] and f'{e["decision"]["what"]}: {e["decision"]["note"]}'
+        if not dec and any(f['status'] == 'accepted' for f in e['fixes']):
+            dec = f'UNDECIDED (a fix accepted; still open: {", ".join(uncovered(e))})'
         print(f'#{k}: {fl}\n    shot: {"yes" if e.get("shot") else "no"}  {fx}  -> {dec or "UNDECIDED"}')
+    # the counts the report asks for, by line (a line with two accepted fixes is one accepted line)
+    c = collections.Counter((e['decision'] or {}).get('what', 'undecided') for e in st['lines'].values())
+    acc = sum(any(f['status'] == 'accepted' for f in e['fixes']) for e in st['lines'].values())
+    items = st.get('items') or {}
+    print(f'counts: {len(st["lines"])} lines flagged ({sum(len(e["flags"]) for e in st["lines"].values())} flags); '
+          f'decided ok {c["ok"]}, accept {c["accept"]}, escalate {c["escalate"]}, reject {c["reject"]}, undecided '
+          f'{c["undecided"]}; lines with an accepted fix {acc}; effect items with a verdict {len(items)}, left '
+          f'{len([it for it in open_items(name, lines) if it["key"] not in items])}')
 
 
 def cmd_export(sec):

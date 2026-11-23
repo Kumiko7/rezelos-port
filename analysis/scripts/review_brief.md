@@ -45,7 +45,10 @@ other. Flag what looks wrong, not what is merely unusual. Go through the whole l
   - a voice owned by someone other than the speaker;
   - a screen effect (quake, cut-in) or sound effect where nothing happens;
   - structure: the same line twice, a choice option without a label, a reply that does not fit its option, the
-    next line answering something never said (a missing line), a jump (`-> #n`) that skips part of the story;
+    next line answering something never said (a missing line), a jump (`-> #n`) that skips part of the story.
+    A choice prints each option as `「label」 reply 『...』 -> #n`: the reply is the bubble Subaru says once the option is
+    picked, part of the option, not a line of its own. A reply bubble in the recording is therefore never a missing
+    line; what can be missing is a line after it (someone answering the reply before `#n`);
   - lines marked `!! PARTIAL COPY` (a half-typed reading of the next line): flag and escalate without a fix. If its
     screenshot shows a finished bubble with the page arrow (◇ at the bubble's right), it is a real line: decide ok.
 - Every `!!` the script prints: check it and flag it if it is wrong.
@@ -56,6 +59,10 @@ other. Flag what looks wrong, not what is merely unusual. Go through the whole l
 **details** (full-size bubble and face). Read both. The RECORDING is the truth: the data is right when the viewer
 matches it, however odd the story. Ignore what is not data: the points bar, the AUTO/SPEED/SKIP buttons, slight zoom
 or brightness, where the text sits in the bubble, blinks, mouths and the moment of a motion.
+
+`R shots` renders the flagged lines only, not the whole section. On every sheet compare **every** field (text,
+speaker, who is drawn and their clothes, face, background), not only the one you flagged. A difference in another
+field is flagged too, on the same line (`R flag <SEC> <id> expression "..."`), and fixed or escalated like the first.
 
 - Viewer matches the recording: `R decide <SEC> <id> ok "<what you compared>"`.
 - They differ in a field you can fix: propose a fix (below), then `R shots <SEC>` and read the new sheet and details.
@@ -94,7 +101,9 @@ your text fits worse than the current one: read the bubble again, character by c
 Accept only if the "VIEWER with fix" column matches the recording in **every** field the fix sets:
 `R decide <SEC> <id> accept "<what now matches>"`. A face matches only if it is clearly the same expression, not merely
 closer. If one field matches and another does not, make a fix with only the matching field, accept it after its sheet,
-then try the other field again as a new fix. After 3 tries that do not match, or if unsure, escalate it with what is
+then try the other field again as a new fix. A line stays open while a field you flagged has no accepted fix (`accept`
+says which): fix it, or `ok` it if it matches after all, or escalate it. Your accept note describes only the fields
+that fix sets. After 3 tries that do not match, or if unsure, escalate it with what is
 wrong and what you tried (for a face: describe the recording's face and name the expressions you tried). A fix you
 judge wrong: `R decide <SEC> <id> reject "<why>"`.
 
@@ -103,6 +112,11 @@ judge wrong: `R decide <SEC> <id> reject "<why>"`.
 - **Quakes** (`R events <SEC>`): each tile is a band of the picture, one row per frame, time going down; the red tick is
   the event. Compare with the reference sheet. A quake is the whole picture zigzagging sideways for a few frames:
   `R verdict <SEC> #<n> accept "<what the tile shows>"`. A light, a card sliding in or a cut-in moving: `reject`.
+  Judge the rows at the red tick across the whole width, not the shapes: a light or a cut-in passing through the band
+  can sit on top of a real quake. When something else moves in the tile, look at the frames:
+  `R frames <video> <t - 0.07> <t + 0.13> 7` (the event's video and time are in its key). A quake moves the card (or
+  the whole picture) sideways from one frame to the next, then back; a card fading in, a light or a flash changes the
+  brightness without moving anything.
 - **Fog** (`R effects <SEC>`, kind fog): the strip covers 3 s of the line. The black fog leaves the scene faintly
   visible through the dark, darkest at the sides: `fog`. A plain black screen (a character card on black, or nothing):
   `black`.
@@ -113,6 +127,9 @@ judge wrong: `R decide <SEC> <id> reject "<why>"`.
 
 ## 6. Finish
 
-Every flagged line ends with a decision (`R status <SEC>` lists any left). Every item of `R events` and `R effects` has a verdict. Then `R export <SEC>`. Report: the counts
-(flags, ok, accepted, escalated), one line per accepted or escalated id with what was wrong, and anything the tools
-did not let you do or that was unclear.
+Every flagged line ends with a decision (`R status <SEC>` lists any left). Every item of `R events` and `R effects` has a verdict. Then `R export <SEC>`. Report: the `counts:` line
+`R status` prints last (copy it, do not count by hand), one line per accepted or escalated id with what was wrong,
+and anything the tools did not let you do or that was unclear.
+
+Run every command in the foreground, one at a time. If a command says another render is still running, wait for it
+and run the command again; never stop a process.

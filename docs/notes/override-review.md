@@ -204,6 +204,58 @@ Nothing applied (chapter 2 is locked; `archive/review/2022/overrides_proposed.js
 three sections Haiku's accepted fixes are 15 of 15 right; faces it cannot match and choice structure stay with the
 stronger model.
 
+Applied afterwards (2026-11-23): the 5 fixes, and #97 rebuilt from the recording (sb_lIK07jaA2-g 420-440 plays the
+choice twice: 真面目に at 424, the reload at 429, 軽めに at 433). The option replies were in the data all along (as
+`msg_quote`; Haiku took the reply bubble for a missing line), but 軽めに's ended in 」 for ！, and **Rem's silent
+「…………」 after each reply was lost**: #98 「……沈黙選ばれると」 answers it. A `choices` entry (the reply fixed, gains
+kept), an `insert` on branch 0 and a link from branch 1. `apply_choices` now keeps the build's `shown` time.
+
+### Effect items: 3022 (quakes, flash, sound) and 4311 (fog) (2026-11-23)
+
+No section had all three kinds open: fog items are left only in chapter 4. Haiku, current brief:
+
+- **3022** (99 lines; 6 quakes, 1 flash, 1 sound open): 19 flags, 7 accepted, 2 ok, 8 escalated; ~11.5 minutes, 245k
+  tokens. It put a `faces` render in the background against the brief, then found port 5187 held (by its own job) and
+  stopped half-way, asking to kill the process; told to wait and run in the foreground, it finished. The brief for
+  4311 repeated "foreground, one at a time" in the prompt, and that run had no trouble.
+  - Quakes: 4 of 6 agree with frame-stepping. #2-#4 accepted (zigzag at the tick, as in the references), #1 rejected
+    (the guard's card fades in; no shift frame to frame). **#8 rejected wrongly**: Subaru's card jumps sideways
+    449.43-449.57. Its tile has a blue shape over the zigzag, and Haiku read the shape, not the rows. #5 (an electric
+    shock with a yellow flash) not settled.
+  - Flash and sound (#6, #7, both at 356.33): `fx_electric_shock01_l`, right (sparks on the body).
+  - Accepted fixes, checked on 4 of 7 sheets: #27 (the pipeline's ぃ and `egao`), #59 (a title card: no name, nobody),
+    #68 (`subaru_prison01`), #32 `shinken` right. **But #32's accept note says the bracketed text matches while the
+    exported fix is the face only: the bubble's opening （ and 前回は、's 、 are still missing, and nothing escalates
+    them.** #68's face (a frown; the data smiles) was left, unflagged.
+  - It noticed the black fog over 91-99 that the viewer does not draw, with no fog item open (a fog the detector
+    missed; worth a look in the chapter's fog pass).
+- **4311** (99 lines; 1 fog item): 12 flags, 6 accepted, 1 ok, 4 escalated; ~7.5 minutes, 185k tokens. The fog item
+  (#85) decided `black`: right, Subaru's card on plain black, nothing of the scene through it; its background fix to
+  `adv_bg001_black` matches too. Accepted casts (Schiller `rowdy02` on 33/53, Bossh `rowdy01` on 46, nobody on 84) and
+  texts (22, 84's ボッシコ → ボッシュ) read right from the notes; not checked on the sheets yet. Escalated #97 (a choice
+  whose option reply it calls missing: as in 2022 it may be in `msg_quote`) and #99 (a wait-branch line jumping into
+  the 加勢 branch), both unchecked.
+- Tool gap, fixed: `character=''` was taken literally (Bash passes the quotes when they are inside a double-quoted argument); `fix` now reads `''` as empty and an escape typed for the full-width space (backslash, u3000) as the space itself.
+
+Verdict on the effect stage: fog and library effects are easy for Haiku; quake tiles are not when something else moves
+through the band. The quake verdicts need the stronger model's frame check, or the sheet should add a frame pair at the
+tick (card position before and after).
+
+**Changes after these three runs** (`review_lines.py`, `review_brief.md`):
+- `script` prints each option's reply (`「label」 reply 『...』 -> #n`), and the brief says the reply is part of the option.
+  Both 2022:97 and 4311:97 escalated a "missing reply" that the data held as `msg_quote`.
+- `accept` keeps a line open while a flagged kind has no accepted fix setting its field (text: msg_text, expression:
+  motion, ...; nobody drawn covers the face): fix it, `ok` it or escalate it. Run over the old workspaces it catches
+  3022:32 (the text left wrong under an accept note saying it matched). `flag` on a decided line reopens it for the
+  new kind, and the brief asks for every field to be compared on every sheet (3022:68's face).
+- `shots` / `faces` refuse to start while port 5187 is taken, with the reason (a render of yours still running: wait
+  for it, never stop it). The brief's finish says the same.
+- `status` ends in a `counts:` line, which the report copies (the 2022 report's counts did not add up).
+- The quake brief: judge the rows at the tick, not the shapes; when something else moves in the tile, check the card
+  on `frames` at t-0.07..t+0.13 (3022's #8).
+- Tried and not used: the compare report's face score as a hint for faces left unflagged. 3022:68's frown against a
+  smile scores `ok` (0.71).
+
 ### Faces no act matches (2026-11-20)
 
 The models are complete (`findings.md`, "Missing expressions"). The viewer now plays the client's face layer, so a
