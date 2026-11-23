@@ -344,8 +344,7 @@ def st_commands(ctx):
             got = {k: e for k, e in after['lines'].items() if e.get('section') in mine}
             json.dump({**before, 'lines': {**keep, **got}}, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         note(ctx, f'commands: {len(got)} lines of the chapter, {len(keep)} others kept')
-        open(mark, 'w').write(datetime.datetime.now().isoformat() + '
-')
+        open(mark, 'w').write(datetime.datetime.now().isoformat() + '\n')
     # the chapter's quake verdicts are decided and applied in the reviews stage, after this one
     run(ctx, 'commands', py('check_detect.py', *open_quakes(ctx), '--unapplied', str(ctx.n)))
 
