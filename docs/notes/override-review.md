@@ -181,6 +181,29 @@ asks for a 10-minute foreground call.
 Applied: 7 line fixes. Over the last two sections Haiku's accepted fixes were 10 of 10 right; faces it cannot match
 still need the stronger model, and the wink grin (1005:4, 1005:99, 1012:114) matches no subaru01 act.
 
+### Fifth test: 2022, the first chapter-2 section (2026-11-23)
+
+Haiku, current brief (from `review_lines.py brief`), on 2022 (109 lines, no overrides before; prefill, events and
+effects all empty): 8 flags, 5 accepted, 1 ok, 2 escalated; ~5.5 minutes, 152k tokens. Checked by hand on the sheets:
+
+- **All 5 accepted fixes right.** Two trailing ぐ (#13, #22; the text check passed), `一？` → `――？` with `shinken`
+  (#69, both fields match), #67 `hohoemu` for Ram's `ikaru` (close on both frames), and #33: flagged as an
+  expression (a big smile on Ram's 「ぐう……すやぁ」), the recording shows **no card at all** (she sleeps off-screen),
+  so Haiku set `character` to nobody, a fix of a different kind than its flag.
+- Escalated: #59's face (the recording: eyes shut, brows knit in pain; kessin, tameiki02, ikaru_hai tried) and #97,
+  the useful one: the choice 真面目に / 軽めに sends both options to #98 「……沈黙選ばれると」, which is the reply to
+  **no** pick (a timed choice). The end-of-line frame shows Subaru's reply bubble 「俺の髪の毛、毛先揃えて整えて、
+  軽く梳いてくれたら許す」 under a green timer bar: the option replies are missing from the data. Haiku described the
+  bubble but called it the timeout result; the stronger model has to read the frames after #97 to rebuild the branch.
+- Misses: three lines whose text differs from `_src.server_text` (#39 …？ vs ……？, #106 …？ vs ～？, #100 果れられる)
+  were checked on frames: the data matches the recording in each, so nothing was missed there.
+- Report quality: the counts did not add up (it listed #69's two accepted fixes as two lines), and it read "for each
+  line" in step 2 as every line of the section and noted that `shots` renders only the flagged ones (as designed).
+
+Nothing applied (chapter 2 is locked; `archive/review/2022/overrides_proposed.json` holds the 5 entries). Over the last
+three sections Haiku's accepted fixes are 15 of 15 right; faces it cannot match and choice structure stay with the
+stronger model.
+
 ### Faces no act matches (2026-11-20)
 
 The models are complete (`findings.md`, "Missing expressions"). The viewer now plays the client's face layer, so a
