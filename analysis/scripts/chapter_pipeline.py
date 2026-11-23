@@ -326,6 +326,10 @@ def st_commands(ctx):
     # reviewed classes come from review_commands.py, which only re-merges those reviews: 2026-11-20, a full rewrite left
     # 94 of chapter 1's 514 entries). review_commands.py is part of the manual review step.
     p = os.path.join(D, 'commands.json')
+    mark = os.path.join(ctx.state, 'commands.detected')   # detected and merged: a failed check reruns only the check
+    if os.path.exists(mark):                               # (2026-11-23: the cut-in scan alone takes 40 minutes)
+        run(ctx, 'commands', py('check_detect.py', *open_quakes(ctx), '--unapplied', str(ctx.n)))
+        return
     with PUBLISH_LOCK:
         before = json.load(open(p, encoding='utf-8'))
         try:
@@ -340,6 +344,8 @@ def st_commands(ctx):
             got = {k: e for k, e in after['lines'].items() if e.get('section') in mine}
             json.dump({**before, 'lines': {**keep, **got}}, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         note(ctx, f'commands: {len(got)} lines of the chapter, {len(keep)} others kept')
+        open(mark, 'w').write(datetime.datetime.now().isoformat() + '
+')
     # the chapter's quake verdicts are decided and applied in the reviews stage, after this one
     run(ctx, 'commands', py('check_detect.py', *open_quakes(ctx), '--unapplied', str(ctx.n)))
 

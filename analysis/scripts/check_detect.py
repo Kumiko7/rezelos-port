@@ -161,14 +161,33 @@ MAX_CUTIN_GAP = 0        # scores in [0.83, 0.88): the histogram has a clean gap
 MIN_CUTIN_ITEMS = 5      # distinct item pictures found: 7
 
 
+# cut-in events read on the frames (2026-11-23): left out of the gap and ambiguity counts, each with what the frames show
+CUTIN_READ = {
+    'sb_36LevUGpk94|538.667#0': 'no cut-in in 537.6-541.2 s: Mimi under the white dream vignette, whose dark oval of night '
+                                'scene matched the ghost ship (082) at 0.833, under MIN_CUTIN_SCORE (chapter 4, 第23話)',
+}
+
+
+def same_pictures():
+    """Pairs of item pictures the game ships twice with a border detail changed (010 / 042, the letter; 068 / 069): no
+    match can tell them apart, so a runner-up from the pair is not an ambiguity. Measured on 64 px thumbnails."""
+    import glob, itertools
+    import numpy as np
+    from PIL import Image
+    ims = {re.search(r'item(\d+)', p)[1]: np.asarray(Image.open(p).convert('RGB').resize((64, 64))).astype(int)
+           for p in sorted(glob.glob(os.path.join(ARCHIVE, '..', 'viewer', 'public', 'cutin', 'adv_cutin_item*.png')))}
+    return {frozenset((a, b)) for a, b in itertools.combinations(ims, 2) if np.abs(ims[a] - ims[b]).mean() < 3}
+
+
 def check_playfx(cut, events):
     """playfx cut-ins (detect_cutin.py): picture matches are a bimodal score, a small share of the sightings, several different
     items, never ambiguous (runner-up below the threshold) and never on the sightings of a black-fog line (a control)."""
     ok = True
-    vs = list(cut.values())
+    vs = [v for k, v in cut.items() if k not in CUTIN_READ]
     pos = [v for v in vs if v['score'] >= MIN_CUTIN_SCORE]
     gap = sum(1 for v in vs if 0.83 <= v['score'] < 0.88)
-    amb = sum(1 for v in pos if v['score2'] >= MIN_CUTIN_SCORE)
+    same = same_pictures()
+    amb = sum(1 for v in pos if v['score2'] >= MIN_CUTIN_SCORE and frozenset((v['best'], v['second'])) not in same)
     measured = sum(1 for r in events['sightings'].values() if 'events' in r)
     items = {v['best'] for v in pos}
     fog = {k for k, m in events['sight_meta'].items() if any(a.startswith('fx:adv_ef_black_fog') for a in (m.get('anchors') or []))}
