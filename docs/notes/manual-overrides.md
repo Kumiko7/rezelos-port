@@ -18,7 +18,7 @@ overrides last, after every detection overlay, on every run, so a correction sur
 
 ## 2. The file
 
-`analysis/overrides/lines.json` has five lists.
+`analysis/overrides/lines.json` has these lists: `scenes`, `outfit_swaps`, `lines`, `links`, `remove`, `insert`, `choices`, `scene_tags`.
 
 **Naming a line.** Every entry names its line by a sighting, `video` and `t` (the first entry of the line's
 `_src.copies`, or `_src.video` / `_src.t`), with its `scenario_id` as a check. The apply looks the sighting up among
@@ -116,6 +116,25 @@ the next line starts with its text, a few seconds before it; its bubble has no p
 - The line goes from both the annotated and the published file; the successor's `_src.override.removed` keeps it.
 - `review_lines.py script` marks candidates (⚠PARTIAL COPY). Check the bubble before removing one: a finished line
   with the page arrow is a real line.
+
+### `insert`: a line the build lost
+
+```json
+{"section": "ch003_s3033.json", "after": {"scenario_id": 53, "video": "sb_GG1vfxC0szc", "t": 166.833}, "branch": 0,
+ "line": {"video": "sb_GG1vfxC0szc", "t": 172.5, "msg_character": "リカード", "msg_text": "アレやと？　何のこっちゃ",
+          "character": "ricardo_prison01", "voice": "advs_ricardo_101hon_030513"}, "reason": "..."}
+```
+
+- The new line takes the next free scenario id and sits on the `after` line's branch `branch` (default 0): that branch
+  leads to it, and it leads where the branch led. Scene from the `after` line; background too unless `bg_picture` is
+  given; music, sound and commands empty; `talk_chara` 1 when it has a card and a speaker.
+- `line` holds the sighting (`video`, `t`: the OCR unit's start) and the published fields read on the frame: text,
+  speaker, card, background, and the story clip when one played nowhere.
+- Entries apply in order after `choices` and before `links`, so a second insert can name the first as its `after` (by
+  the first's sighting), and a choice's new option can take an inserted line (3011's 殴る).
+- For a handful of lines only. A unit the build drops in numbers means a build rule to fix (section 3). 2026-11-23:
+  `assemble.good_unit` drops a unit whose reading has a junk row (「ヘAりA..」, a name tab read as text) under its 0.9
+  Japanese share: 8 units in all the recordings, 6 of them real lost lines, so they are inserts.
 
 ### `choices`: a choice the build missed
 

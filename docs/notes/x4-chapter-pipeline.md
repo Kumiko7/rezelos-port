@@ -114,7 +114,9 @@ nothing here needs a detector rerun.
      flags them. A note alone does not reach it.
    - **Voices:** the report's `story voice clips played nowhere`. Run `voice_skeleton.py` (system Python), then
      `place_slot_clips.py --chapter N` (dry run), read what it places, then `--write`, the apply and a `voice`-only diff.
-     Look at what is left with a reading: a clip whose line is missing points at a line the build dropped.
+     Look at what is left with a reading: a clip whose line is missing points at a line the build dropped. Such a line
+     is usually still in the OCR units (`archive/ocr_units/<video>.json`); read it on the frame and put it back with an
+     `insert` override.
    - **Acts follow the cast by themselves:** the apply's last step (`match_motions`) maps every motion part to the
      shown model's act of the same name, or drops it.
 3. **Choices (wiki).**

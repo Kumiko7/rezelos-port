@@ -1016,6 +1016,11 @@ offered as choices in play mode.
   of chapter 3's leftovers led to lines the build dropped: an OCR junk row put the unit under `good_unit`'s 0.9
   Japanese share.
 
+- **Lost lines put back by hand (2026-11-23).** `assemble.good_unit` drops a reading with a junk row (a misread first
+  row, a name tab read as text) under its 0.9 Japanese share. Across every recording that is 8 units, 6 of them real
+  lines (4 in chapter 3, 1 in chapter 1, 1 in an event chapter not built yet), so they are `insert` overrides (new)
+  rather than a rule. The IF：監獄王 entry's two lines (before the recording's first scene card) went in the same way.
+
 ## Re-running the pipeline
 
 Run Python scripts with `python -I` (isolated: a script folder must never shadow a standard module).

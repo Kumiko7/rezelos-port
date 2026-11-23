@@ -119,12 +119,16 @@ another order than the rebuild (本編11 リカード/オットー, 監獄王2 �
 - **Lines the build lost**, found through their clips: the bald prisoner's 「へへへ……今度の新入りはなよっちぃのが二人か……」
   (3011, sb_Mn2kOAt8syE 488.5 s) and Ricardo's 「アレやと？、何のこっちゃ」 (3033, sb_GG1vfxC0szc 172.5 s) were read by
   the OCR but dropped by `assemble.good_unit`: a junk row in the reading (「ヘAりA..」, the name tab and 「at」) put the
-  Japanese share under 0.9. The IF entry's two replies (3011) come before the recording's first scene card. All need a
-  build fix and a scoped rebuild; `find_dropped_units.py` reads chapters 0-1 only.
+  Japanese share under 0.9. The IF entry's two replies (3011) come before the recording's first scene card.
+  Put back by `insert` overrides (new; tag `lost-lines`), not a rule and rebuild: across every recording only 8 units
+  fail that way, 6 of them real lost lines (the junk row is sometimes a misread first row of the text, which a strip
+  rule would lose). Inserted: the taunt (3011, with its clip), Ricardo's line (3033, with its clip), Subaru's
+  「へへ……。監房の合鍵のほうはどうだ？」 (3056) and 「へへ、どいつもこいつも浮かれちゃってまぁ」 (3054), the IF entry's two
+  lines on 152's 殴る option, and Krusch's 「では、励んでくれ、ナツキ・スバル」 (chapter 1, 1015). Relocked; the diff of
+  chapters 0-3: 7 lines added, 6 anchor transitions moved. `find_dropped_units.py` still reads chapters 0-1 only.
 
 ## Open
 
-- Missing lines: the taunt (3011) and Ricardo's line (3033), dropped by the unit filter; the IF entry's two replies
-  (3011); the dragon's second roar (3057).
+- Missing line: the dragon's second roar (3057; a roar read as a copy of 126, not a lost unit).
 - Tibby's tibby01 lines, 3057:229, and the lines whose frame showed no card: Haiku stage.
 - Play-mode check of the locks.

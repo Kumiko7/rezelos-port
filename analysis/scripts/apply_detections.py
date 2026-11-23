@@ -1270,6 +1270,50 @@ def apply_scene_tags(lines, entries, stats):
 CARRY = ('voice', 'bg_music', 'se')        # what a removed line hands on to its successor when that one has none
 
 
+def apply_inserts(lines, entries, sec_id, stats):
+    """Lines the build lost, put back by hand ('insert' overrides, 2026-11-23): a line the OCR read in a recording that
+    no published line holds (a junk row put the reading under assemble.good_unit's Japanese share; 8 units in all the
+    recordings, so a rule and a rebuild are not worth it). {"section", "after": {scenario_id, video, t}, "branch": i
+    (optional, default 0), "line": {"video", "t", "msg_character", "msg_text", "character", "bg_picture", "voice",
+    "motion", "talk_chara" (optional)}, "reason"}. The new line takes the next free scenario id and sits on the after
+    line's branch i: that branch now leads to it, and it leads where the branch led. Its scene is the after line's;
+    music, sound and commands are empty (the music plays on). Entries apply in order, so a second insert can name the
+    first as its after line (by the first's sighting). Applied after the choices, before the links."""
+    for e in entries:
+        x = find_line(line_keys(lines), e['after'], stats, 'insert anchor')
+        if not x:
+            continue
+        b = e.get('branch', 0)
+        if b >= len(x['branch_list']):
+            stats['insert: no such branch'] += 1
+            print('override: insert, no branch', b, 'on', e['section'], x['scenario_id'])
+            continue
+        new = json.loads(json.dumps({k: v for k, v in x.items() if k != '_src'}))
+        nid = max(y['scenario_id'] for y in lines) + 1
+        L = e['line']
+        new.update(scenario_id=nid, uniq_id=sec_id * 100000000 + 10000 + nid, msg_character=L.get('msg_character', ''),
+                   msg_text=L['msg_text'], character=L.get('character', ''), motion=L.get('motion', ''),
+                   voice=L.get('voice', ''), bg_music='', se='', command=['', '', ''],
+                   talk_chara=L.get('talk_chara', '1' if L.get('character') and L.get('msg_character') else '0'))
+        if 'bg_picture' in L:
+            new['bg_picture'] = L['bg_picture']
+        old = json.loads(json.dumps(x['branch_list'][b]))
+        br = json.loads(json.dumps(old))
+        br.update(branch_id=0, gain_points=[0, 0, 0, 0], quote_voice='', type=0, msg_quote='', msg_quote_subject='')
+        new['branch_list'] = [br]
+        for t in x['branch_list'][b].get('transition_list') or []:
+            t.update(next_scenario_id=nid, next_section_id=0, next_scene_id=0, next_scenario_label='')
+        ch = (x.get('_src') or {}).get('choice')
+        if ch and ch.get('next') and b < len(ch['next']):
+            ch['next'][b] = nid
+        new['_src'] = {'video': L['video'], 't': L['t'], 'scene': (x.get('_src') or {}).get('scene'),
+                       'override': {'inserted': e['reason'], 'after': x['scenario_id'], 'branch': b}}
+        if L.get('character'):
+            new['_src']['shown'] = 'override'
+        lines.append(new)
+        stats['line inserted'] += 1
+
+
 def apply_removals(lines, entries, stats):
     """Lines to take out (analysis/overrides/lines.json 'remove', 2026-11-20): a half-typed reading of the next line that
     the build kept as a line of its own (docs/notes/override-review.md). The line goes from the file; every transition to
@@ -1412,6 +1456,9 @@ def main():
     scene_tag_ovr = collections.defaultdict(list)
     for e in ovr.get('scene_tags', []):
         scene_tag_ovr[e['section']].append(e)
+    insert_ovr = collections.defaultdict(list)
+    for e in ovr.get('insert', []):
+        insert_ovr[e['section']].append(e)
     ovr_stats = collections.Counter()
     if load('placement.json') and not scratch:
         shutil.copy2(os.path.join(ARCHIVE, 'detect', 'placement.json'), os.path.join(LIVE2D, 'placement.json'))
@@ -1615,6 +1662,8 @@ def main():
         apply_se_slot2(lines, cmd_stats)
         apply_line_overrides(lines, line_ovr.get(name, []), ovr_stats)
         apply_choices(lines, choice_ovr.get(name, []), ovr_stats)
+        if insert_ovr.get(name):
+            apply_inserts(lines, insert_ovr[name], int(re.search(r'_s(\d+)\.json$', name)[1]), ovr_stats)
         apply_links(lines, link_ovr.get(name, []), ovr_stats)
         apply_scene_tags(lines, scene_tag_ovr.get(name, []), ovr_stats)
         if remove_ovr.get(name):
