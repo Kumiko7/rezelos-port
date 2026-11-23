@@ -47,7 +47,12 @@ def motion_name(r):
 
 
 def check_cards(cards):
+    """Per section: motion shares and suspects fail it. Confident cards (>= MIN_CARD) below MIN_CONFIDENT fail the run
+    only over all its sections together: broken renders hit every section, while one section under a full-screen effect
+    (4061: a white dream vignette, 91 of 94 weak) is real and harmless, since the apply ignores readings under
+    CARD_MIN. Such a section is printed as `low`, to look at (2026-11-23)."""
     ok = True
+    all_lines = all_weak = 0
     for f, rs in sorted(cards.items()):
         lines = [r for r in rs if not r.get('skipped')]
         moved = [r for r in lines if r.get('motion')]
@@ -56,10 +61,15 @@ def check_cards(cards):
         share = count / len(moved) if moved else 0
         suspect = sum(1 for r in moved if r.get('motion_suspect'))
         weak = sum(1 for r in lines if (r.get('card_score') or 0) < MIN_CARD)
-        bad = share > (MAX_IDLE if top == 'idle' else MAX_SHARE) or suspect > max(2, 0.01 * len(moved)) or (lines and 1 - weak / len(lines) < MIN_CONFIDENT)
+        all_lines, all_weak = all_lines + len(lines), all_weak + weak
+        bad = share > (MAX_IDLE if top == 'idle' else MAX_SHARE) or suspect > max(2, 0.01 * len(moved))
+        low = bool(lines) and 1 - weak / len(lines) < MIN_CONFIDENT
         ok &= not bad
-        print(f"{'FAIL' if bad else 'ok  '} {f:20s} {len(lines):4d} lines  top motion {top} {share:.0%}"
-              f"  suspect {suspect}  weak cards {weak}")
+        print(f"{'FAIL' if bad else 'low ' if low else 'ok  '} {f:20s} {len(lines):4d} lines  top motion {top} {share:.0%}"
+              f"  suspect {suspect}  weak cards {weak}" + ('  (few confident cards: a screen effect, or broken renders?)' if low else ''))
+    if all_lines and 1 - all_weak / all_lines < MIN_CONFIDENT:
+        print(f'FAIL cards overall: {all_lines - all_weak} of {all_lines} lines with a confident card (renders broken?)')
+        ok = False
     return ok
 
 

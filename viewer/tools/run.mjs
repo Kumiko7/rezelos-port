@@ -102,7 +102,10 @@ async function main() {
     } else {
       if (queries.length > 1) mergeShards(out, queries.length);
       console.log(`detected in ${minutes} min: archive/detect/${out}`);
-      status = python('check_detect.py')(path.join(ROOT, 'archive', 'detect', out));
+      // CHECK_DETECT_ARGS: more arguments for the check, from the chapter pipeline (--open N: chapters whose quake
+      // verdicts are left for review; 2026-11-23, chapter 4's cards failed on chapter 3's open quakes)
+      const extra = (process.env.CHECK_DETECT_ARGS || '').split(/\s+/).filter(Boolean);
+      status = python('check_detect.py')(path.join(ROOT, 'archive', 'detect', out), ...extra);
       if (status) console.log('sanity checks FAILED: do not apply these results');
     }
   } finally {

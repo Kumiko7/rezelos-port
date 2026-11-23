@@ -254,7 +254,7 @@ def detect_query(ctx, query, out, stage):
         wait_gpu(ctx, stage)
         note(ctx, f'{stage}: run.mjs detect')
         run(ctx, stage, ['node', 'viewer/tools/run.mjs', 'detect', f'{query}&files={",".join(ctx.files)}&out={out}',
-                         '--workers', workers])
+                         '--workers', workers], env={'CHECK_DETECT_ARGS': ' '.join(open_quakes(ctx))})
 
 
 def st_cards(ctx):
