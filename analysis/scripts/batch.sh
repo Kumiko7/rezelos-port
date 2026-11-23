@@ -36,7 +36,8 @@ ST_DIR=/e/Projects/rezelos/recordings_st
 SB_ORDER="2 3 4 910 912 915 916 917"                                # then any other playlist_sb_ch*.txt
 ST_ORDER="5 6 7 8 911 913 914 918 919 920 912 1 2 3 4 910 915 916 917"  # chapters with no straightbet video first
 GPU_JOBS='asr_voices|extract_home_voices|ocr_video|run\.mjs detect'
-CHAPTERS="2 3 4 5 6 7 8"     # chapters with a build (build_chapter.sh); 5-8 need the story channel read first
+CHAPTERS="2 3 4 910 912 915 916 917 5 6 7 8"   # chapters with a build (build_chapter.sh), in order: the event chapters
+                                               # with straightbet recordings, then 5-8 (they need the story channel read first)
 
 lists_of() {          # a source's playlists in download / reading order
   local order f n seen=" "
@@ -161,7 +162,8 @@ lane_chapters() {
     fi
   fi
   for n in $CHAPTERS; do
-    [ -f "archive/playlist_sb_ch$n.txt" ] || { echo "chapter $n: no straightbet playlist (story channel only; not readable yet), stopping here"; break; }
+    # a chapter with no straightbet playlist (story channel only, not readable yet) is skipped, not the end of the lane
+    [ -f "archive/playlist_sb_ch$n.txt" ] || { echo "chapter $n: no straightbet playlist (story channel only; not readable yet), skipped"; continue; }
     while read -r r t < <(chapter_read "$n") && [ "$r" != "$t" ]; do
       if lane_running process; then
         now "chapter $n: waiting for its reading ($r/$t read)"; sleep 300
