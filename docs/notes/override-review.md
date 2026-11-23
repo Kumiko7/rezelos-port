@@ -270,6 +270,22 @@ it was restored from the backup): 2022 (6 line fixes, the choice, Rem's 「…�
 overrides (`apply_choices` keeps it now) and 20 chapter-4 commands from the lane's own commands-stage overlays. Hard
 errors still 2; no dead ends in the three sections; the second apply passes the lock.
 
+**Loop-only expressions** (2026-11-23): the three faces left above were looked at again on eight moments of the line
+(`archive/review/facecheck/`). 3022:80's `syosou` is right. The other two were faces the review could not offer:
+`motions`, `faces` and the atlas left out every `_w` file, but 218 models have 472 expressions that exist only as a
+loop (`act_<x>_w` with no `act_<x>`: odoroku_w 145, hohoemu_w 90, egao_w 56, ...), and each model's controller
+(`ac_<id>.prefab`, layer 0) enters them from Any State like any act. 3022:97's smirk is `AC_prisonguard01_act_egao_w`,
+4311:93's small smile `AC_mimi01_act_hohoemu_w`; both match on the renders. No server line names a loop-only state
+(4,309 motions in chapters 5-19, every one an act with its own clip), so the name is inferred from the controller (I),
+and the viewer plays it as an act. `acts()` now lists them, marked "loop-only", in `motions` and the atlas. Worth a
+second look with them: the wink grin no subaru01 act matched (1005:4, 1005:99, 1012:114) and other faces left as
+"closest".
+
+The two entries are in `lines.json` but not yet applied: an apply at 16:00 also took in the bracket session's
+uncommitted `apply_thought_style` with a newer `thought_brackets.json` (105 texts in 44 locked sections), so the
+published files and the lock were restored from `archive/backup/review_loopfaces_20261123`, and the entries go in with
+that session's next relock.
+
 **Changes after these three runs** (`review_lines.py`, `review_brief.md`):
 - `script` prints each option's reply (`「label」 reply 『...』 -> #n`), and the brief says the reply is part of the option.
   Both 2022:97 and 4311:97 escalated a "missing reply" that the data held as `msg_quote`.

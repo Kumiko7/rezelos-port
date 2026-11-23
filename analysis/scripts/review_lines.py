@@ -699,8 +699,15 @@ BODY_CROP = (60, 120, 754, 1080)
 
 
 def acts(model):
+    """A model's act motions: every act, and the loop-only ones (act_<x>_w with no act_<x>, the idle loop act_normal_w
+    left out). The controller enters those from Any State like any act (ac_<id>.prefab, layer 0: prisonguard01's
+    act_egao_w, mimi01's act_hohoemu_w / act_banzai_w / act_odoroku_w), and some faces exist only that way: 3022:97's
+    smirk and 4311:93's small smile were matched by them (2026-11-23), after the list had left every _w file out."""
     p = os.path.join(PUB, 'live2d', model, 'motions')
-    return sorted(n[:-len('.motion3.json')] for n in os.listdir(p) if '_act_' in n and not n.endswith('_w.motion3.json'))
+    names = {n[:-len('.motion3.json')] for n in os.listdir(p) if '_act_' in n and n.endswith('.motion3.json')}
+    plain = {n for n in names if not n.endswith('_w')}
+    loop_only = {n for n in names if n.endswith('_w') and n[:-2] not in plain and not n.endswith('_act_normal_w')}
+    return sorted(plain | loop_only)
 
 
 def render_atlas(items):
@@ -774,9 +781,9 @@ def cmd_motions(model):
     p = os.path.join(PUB, 'live2d', model, 'motions')
     if not os.path.isdir(p):
         sys.exit(f'no model {model!r}')
-    names = sorted(n[:-len('.motion3.json')] for n in os.listdir(p) if '_act_' in n and not n.endswith('_w.motion3.json'))
-    for n in names:
-        print(f'{n}  ({gloss(act(n)) or "?"})')
+    for n in acts(model):
+        loop = ', a loop-only expression: use the name as it is' if n.endswith('_w') else ''
+        print(f'{n}  ({gloss(act(n)) or "?"}{loop})')
     print(f"(and '' for the idle pose)")
 
 

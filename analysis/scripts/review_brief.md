@@ -84,7 +84,9 @@ field is flagged too, on the same line (`R flag <SEC> <id> expression "..."`), a
 - `motion`: one per character entry, `AC_<model>_act_<name>`, `''` for the idle pose. `R faces <model>` shows every
   expression of that model as pictures with their names: compare the recording's face (eyes, brows, mouth, hands) with
   them and pick the closest. Look at every picture, the variants and the ones without a description too: the names
-  only hint at the face. The pictures are the held pose; the recording may catch a motion half-way.
+  only hint at the face. The pictures are the held pose; the recording may catch a motion half-way. Names ending in
+  `_w` are loop-only expressions (a smile or a startle the model has only as a loop): they are as valid as the others,
+  so write the name exactly as listed.
 - `talk_chara`: one entry per character, `1` for the one whose mouth moves, `0` for the others.
 - `bg_picture`: `R bgs <SEC>` lists the backgrounds (the letter after the number is the time of day: a day, b evening,
   c/d night).
