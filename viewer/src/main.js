@@ -402,7 +402,10 @@ async function main() {
     // A FINISH before the section's last scene that no section continues is a gap in the rebuild, not the story's end: no
     // recording carried this path on (27 such ends in chapters 0-1, mostly where a 全選択肢 replay reloaded a choice). The line
     // after it in the file belongs to another path, so there is nothing safe to resume from; offer the last choice again.
-    if (scene != null && scene < lastScene && !follows.length) {
+    // a FINISH in a scene the master data marks as an END (is_end) is a route's own ending, even when later-numbered
+    // scenes follow (3011's 本編 ends in scene 30, its IF：監獄王 is scene 2010; 2026-11-23, as find_dead_ends.py)
+    const endScene = s.scenes.find(c => c.num === scene)?.end;
+    if (scene != null && scene < lastScene && !endScene && !follows.length) {
       const back = lastChoice?.section?.id === section.id ? lastChoice : null;
       notice({ kicker: `${label(s)} · line ${last.scenario_id}`, title: 'The rebuilt script breaks off here',
                text: 'No recording carried this path any further.',
