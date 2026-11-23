@@ -20,6 +20,8 @@
                                      every edit class has a measured precision of 95% or more (apply: true); the old text,
                                      the edit classes and the evidence level go to _src.text_fix. Lines whose text is not the
                                      one the overlay was made against are left alone (stale)
+  archive/detect/thought_brackets.json (thought_brackets.py) -> msg_text of inner thoughts: full-width （）, a lost （
+                                     restored and the 　 that starts later rows, as the frame shows; written last
   archive/detect/slot2_waits.json (slot2_waits.py) -> wait,<before> / wait,<after> around command[2] (after commands.json)
   archive/detect/commands.json   (detect_commands.py) -> command[slot] of the line (setjunction, wipeout, wipein) where the
                                      overlay says apply: true. Joined with <br> after what the slot already holds (stopbgm,
@@ -47,6 +49,8 @@ copies go to <output dir>; the viewer's placement.json is left alone (a scratch 
 overlays (bg.json, cards.json, ...) from another directory than archive/detect.
 """
 import fnmatch, collections, glob, hashlib, json, os, re, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # python -I leaves the script's folder out
+from thought_text import is_thought, thought_style
 
 ARCHIVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive')
 ANN = os.path.join(ARCHIVE, 'rebuild', 'annotated')
@@ -843,6 +847,27 @@ def apply_text(lines, fixes, stats):
         src['text_fix'] = {'old': fx['text'], 'classes': fx['classes'], 'evidence': fx['evidence']}
 
 
+def apply_thought_style(lines, decisions, stats):
+    """archive/detect/thought_brackets.json (thought_brackets.py): an inner thought's bracket style as its frame shows
+    it, written last over whatever text the line has by then (text fixes and overrides included). A decided line gets
+    its （ and ） back where the OCR lost them and the 　 its later rows start with (row by row); any other thought only gets
+    full-width brackets (thought_text.py). The overlay holds decisions, not texts, so it does not go stale."""
+    for x in lines:
+        t = x.get('msg_text') or ''
+        if not is_thought(t):
+            continue
+        src = x.get('_src') or {}
+        d = decisions.get(f"{src.get('video')}|{src.get('t')}")
+        if d and d.get('decided'):
+            new = thought_style(t, d['indent'], d['opener'], d.get('closer', False))
+            stats['thought styled'] += 1
+        else:
+            new = thought_style(t)
+        if new != t:
+            x['msg_text'] = new
+            stats['thought text changed'] += 1
+
+
 bgm_stats = collections.Counter()
 
 
@@ -1429,6 +1454,7 @@ def main():
     voice_stats = collections.Counter()
     text_fix =(load('text_fix.json') or {}).get('lines', {})
     text_stats = collections.Counter()
+    thought = (load('thought_brackets.json') or {}).get('lines', {})
     cmd_overlay = (load('commands.json') or {}).get('lines', {})
     waits_overlay = (load('slot2_waits.json') or {}).get('lines', {})
     fog = (load('fog.json') or {}).get('lines', {})
@@ -1680,6 +1706,7 @@ def main():
         apply_scene_tags(lines, scene_tag_ovr.get(name, []), ovr_stats)
         if remove_ovr.get(name):
             lines[:] = apply_removals(lines, remove_ovr[name], ovr_stats)
+        apply_thought_style(lines, thought, text_stats)
         match_motions(lines, ovr_stats)
         ann_text = json.dumps(lines, ensure_ascii=False, indent=2)
         for x in lines:

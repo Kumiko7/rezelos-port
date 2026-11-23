@@ -534,6 +534,11 @@ def text_verdict(x, new_text):
     if bf is None:
         return None
     cur, _ = bf
+    # a thought is published in the bracket style its frame shows (thought_brackets.py, applied after the overrides),
+    # so a fix typed with ASCII brackets or without the rows' indent is judged in its best-fitting style
+    styles = [vt.plain(t) for t in vt.thought_variants(new_text).values()]
+    if styles:
+        new_text = min(styles + [vt.plain(new_text)], key=lambda t: vt.Fit(cur.fr, t).E)
     fit = vt.Fit(cur.fr, vt.plain(new_text))
     blob, left = fit.blob(), fit.leftover()
     m = vt.pair_margin(cur.fr, vt.plain(new_text), cur.text) if vt.plain(new_text) != cur.text else 0.0

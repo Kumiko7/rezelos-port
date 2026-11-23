@@ -1021,6 +1021,29 @@ offered as choices in play mode.
   lines (4 in chapter 3, 1 in chapter 1, 1 in an event chapter not built yet), so they are `insert` overrides (new)
   rather than a rule. The IF：監獄王 entry's two lines (before the recording's first scene card) went in the same way.
 
+### Thought brackets (2026-11-23, `analysis/scripts/thought_text.py`, `thought_brackets.py`)
+
+- The client does not lay out brackets. `TextPanel.SetText` trims line feeds and hands msg_text to TextMeshPro
+  as it is; `TextInterPolator` only pads line feeds up to the line count, and the scenario text has no tags.
+  (`SGNFW.uGUI.TextHyphenation` holds a `([（「【『“` line-break list, but it serves legacy uGUI Text, not the story
+  panel.) So the review note's "the client indents wrapped rows under the bracket" was wrong about the mechanism.
+- The frames show a thought opening with a full-width （ and closing with ） right after the last character.
+  The later rows of most thoughts start one full-width cell in, under the first character after the （: measured
+  in 3022:32/43/72, 1002:109/494 and 3031:17. Some rows start flush with the bracket instead: 2042:12, 2063:24, and
+  4312:159's third row, which opens with 『. So the indent is a 　 written into the text, row by row, and only the frame
+  says which rows have it. The font draws （ with its ink on the right half of a 37-unit cell, and 　 is 37 units wide.
+- The OCR reads the brackets as ASCII ( ), drops the row-starting 　, reads the blank half of ！/？ before ） as
+  `　)`, reads a final ） as 」, and loses the （ (30 lines) or the ） (75 lines), or reads the （ as 「.
+- `thought_brackets.py` renders each style a thought may have with verify_text's renderer on the line's best
+  frame. The styles are: indent per row, a restored （, a restored ）. Over chapters 1-4: 331 thoughts, 323 decided
+  (median margin 0.88), 8 undecided (those get full-width brackets only). The overlay stores what the line is
+  (opens, closes, indents per row), so the same decisions come out of the text before and after apply.
+  `apply_detections.py` writes the style last, over text fixes and overrides. verify_text tries the styles as
+  alternatives, and review_lines' text check judges a fix in its best-fitting style. The viewer and verify_text
+  needed no layout change: they already draw a row-starting 　.
+- Applied 2026-11-23 with --relock: msg_text on 415 + 76 lines in chapters 1-4, nothing else moved. Hard errors
+  unchanged. Mid-text ASCII brackets such as `(追憶郷)` are untouched (not checked against frames).
+
 ## Re-running the pipeline
 
 Run Python scripts with `python -I` (isolated: a script folder must never shadow a standard module).

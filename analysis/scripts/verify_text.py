@@ -20,6 +20,8 @@ Method, constants and results: docs/notes/d2-text-verify.md.
 import json, os, re, subprocess, sys, time
 import numpy as np, cv2
 from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # python -I leaves the script's folder out
+from thought_text import variants as thought_variants
 
 Image.MAX_IMAGE_PIXELS = None
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
@@ -384,6 +386,8 @@ def alternatives(text):
             if p and p[-1] != e:
                 out.append((pos + len(p), 'ins', text[:pos + len(p)] + e + text[pos + len(p):]))
         pos += len(p) + 1
+    # a thought's bracket style: full-width brackets, the 　 that starts its later rows, a lost （ (thought_text.py)
+    out += [(0, 'style', t) for t in thought_variants(text).values() if t != text]
     return out
 
 
