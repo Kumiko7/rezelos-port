@@ -60,6 +60,10 @@ other. Flag what looks wrong, not what is merely unusual. Go through the whole l
 matches it, however odd the story. Ignore what is not data: the points bar, the AUTO/SPEED/SKIP buttons, slight zoom
 or brightness, where the text sits in the bubble, blinks, mouths and the moment of a motion.
 
+Read the sheets one line at a time and decide (or fix) that line before reading the next: a long section's sheets
+do not all fit in your context at once (3051's reviewer lost the early ones and had to stop). `R status <SEC>` shows
+where you are; the sheets stay in `archive/review/<SEC>/shots/` and can be read again.
+
 `R shots` renders the flagged lines only, not the whole section. On every sheet compare **every** field (text,
 speaker, who is drawn and their clothes, face, background), not only the one you flagged. A difference in another
 field is flagged too, on the same line (`R flag <SEC> <id> expression "..."`), and fixed or escalated like the first.
@@ -80,13 +84,17 @@ field is flagged too, on the same line (`R flag <SEC> <id> expression "..."`), a
 - `msg_character`: the name as the recording's bubble shows it.
 - `character`: the model ids drawn, left to right, `\n` between (up to 3); `''` for nobody. `R outfits <family>`
   shows every outfit of a character (e.g. `R outfits emilia`) as pictures with their ids: pick the one the recording
-  shows.
+  shows. `R outfits list` prints every family (minor characters too: prisonguard, governor, prisoner, citizen ...);
+  a model the header does not list may still be the right one.
 - `motion`: one per character entry, `AC_<model>_act_<name>`, `''` for the idle pose. `R faces <model>` shows every
   expression of that model as pictures with their names: compare the recording's face (eyes, brows, mouth, hands) with
   them and pick the closest. Look at every picture, the variants and the ones without a description too: the names
   only hint at the face. The pictures are the held pose; the recording may catch a motion half-way. Names ending in
   `_w` are loop-only expressions (a smile or a startle the model has only as a loop): they are as valid as the others,
-  so write the name exactly as listed.
+  so write the name exactly as listed. When no act shows the face (the body or hands match but the eyes or mouth do
+  not), try a face layer: `R facelayers <model>` shows the model's face motions (eyes, brows, mouth) on the idle body,
+  and the motion is then the act and the face layer, comma-separated: `AC_rem01_act_nayamu,AC_rem01_face_egao` (the
+  data has a few hundred of these; `AC_<model>_face_<name>` alone keeps the idle body).
 - `talk_chara`: one entry per character, `1` for the one whose mouth moves, `0` for the others.
 - `bg_picture`: `R bgs <SEC>` lists the backgrounds (the letter after the number is the time of day: a day, b evening,
   c/d night).

@@ -372,3 +372,37 @@ picks, so one pass does not catch everything.
    flash|whites|sounds --chapter N --verdicts <effect_verdicts.json>` (each takes the keys it has),
    `fog_episodes.py --review <fog_verdicts.json>` then `fog_episodes.py --chapter N`, and `review_commands.py --chapter
    N`, before the apply. A locked chapter needs `--relock` and the diff.
+
+### Chapter 3 run (2026-11-23): tool changes along the way
+
+The whole chapter goes through Haiku, one main reviewer at a time, with a second Haiku agent re-reviewing lines that the
+first one left open (3021's guard lines) in parallel.
+
+- **Escalations kept what matched.** 3012:60/98/121: the card or text matched in a fix whose face did not, the line
+  was escalated with nothing accepted, and the data kept the wrong card. `decide escalate` now refuses while a rendered
+  fix exists and none is accepted, unless the note starts "none matched". A fix that only keeps fields an earlier fix
+  tried is allowed past the three-fix cap (3021:176 could not keep its card otherwise).
+- **Minor characters' families.** `R outfits guard` found nothing, so ten guard lines were escalated as "no model". The
+  family is `prisonguard`. `outfits` now names the families that contain the word, and `R outfits list` prints them all.
+- **Two reviewers render at once.** `render` takes the first free port of 5187-5194 (`REVIEW_PORT` to
+  `review_shots.mjs`, which steps to the next port if the one it was given is taken by the time it binds; 3031:82 got a
+  "missing" fix column from that race). A per-workspace `.render.lock` still refuses a second render of the same
+  section (the background-render case). The atlas job file is per process.
+- Misreadings that are not tool faults: `AC_rem01_act_nayamu,AC_rem01_face_ikaru03` (an act plus a face-layer motion)
+  read as "malformed"; face-sheet labels read as "cut off".
+- Out of Haiku's scope, taken over: a missed choice (3021:146, played twice in the recording, so both replies and the
+  points are read off it), a mid-scene sweep wipe read as fog (3011:310-311, `wipeout,wipe_side_l` /
+  `wipein,wipe_side_l` on the next line), voices on a title card and on an unvoiced prisoner (3011:90, 245).
+- ゴドロフ (governor01) was drawn as emilia01 on 22 lines of 3011 and 5 of 3212; the other sections have governor01.
+- **Face layers.** `R facelayers <model>` shows a model's `AC_<model>_face_<name>` motions on the idle body (367 of
+  8,215 motions in chapters 0-3 carry one). Face re-reviews with them matched about half of the faces the first pass
+  escalated (3049: 8 of 11; 3011: 6 of 7; 3031/3033: none).
+- **Motions belong to the card.** `fix` refuses a motion of another model (3011:274 had `AC_chin01_...` on
+  `chin_prison01`). A fix that changes the card without a motion sets the idle pose and says so (3043:164: Otto's act
+  would have stayed on Subaru's card).
+- `reopen <sec> <id> expression` flags the field again for a re-review; a reopened line renders once a fix is
+  proposed. Ids may be written `#12`. Renders wait for another reviewer's render of the same pictures instead of
+  failing.
+- Large sections: decide each line after reading its sheet (3051's reviewer lost its early sheets and stopped).
+- **Choice replies end in ！, not 」.** The reply reader turns the bubble's final ！ into 」. Every case checked on a
+  recording was ！ (2022, 3042, 3048, 3051, 3052, 3211). Chapter 1 has 31 such replies, chapter 2 nine, chapter 4 one.

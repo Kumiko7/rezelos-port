@@ -392,10 +392,33 @@ def cmd_fix(sec, i, args):
         sys.exit('give one motion per character entry (\\n between, \'\' for idle)')
     st = load_state(sid)
     e = st['lines'].setdefault(str(i), {'flags': [], 'fixes': [], 'decision': None})
+    # each motion belongs to the model drawn at its position (2026-11-23, 3011:274: AC_chin01_act_... on chin_prison01)
+    base0 = next((f['set'] for f in reversed(e['fixes']) if f['status'] == 'accepted'), {})
+    chars = [c.strip() for c in sets.get('character', base0.get('character', x['character'])).split('\n') if c.strip()]
+    def owner_ok(mot):
+        for k, entry in enumerate((mot or '').split('\n')):
+            for m in [m.strip() for m in entry.split(',') if m.strip()]:
+                mm = re.match(r'AC_(.+?)_(?:act|face)_', m)
+                if mm and k < len(chars) and mm.group(1) != chars[k]:
+                    return m, mm.group(1), chars[k]
+        return None
+    if 'motion' in sets:
+        bad = owner_ok(sets['motion'])
+        if bad:
+            sys.exit(f'{bad[0]} is a motion of {bad[1]}, but the card at that place is {bad[2]}: use '
+                     f'AC_{bad[2]}_act_<name> (R faces {bad[2]}, R facelayers {bad[2]})')
+    elif 'character' in sets and owner_ok(base0.get('motion', x.get('motion') or '')):
+        # a new card with the old card's motion (3043:164, Otto's act on Subaru's card): the idle pose, said aloud
+        sets['motion'] = ''
+        print('(the line\'s motion belonged to the old card: this fix sets the idle pose, motion=\'\')')
     # fixes build on the line's accepted one (a background fixed, then the face): the new fix carries its fields too
     base = next((f['set'] for f in reversed(e['fixes']) if f['status'] == 'accepted'), {})
     sets = {**base, **sets}
-    if sum(f['status'] not in ('accepted', 'superseded') for f in e['fixes']) >= MAX_FIXES:
+    # a fix that only keeps fields an earlier fix tried (the card that matched, without the face that did not) is
+    # always allowed: the escalation needs it (2026-11-23, 3021:176)
+    narrows = all(k == 'talk_chara' or (k == 'motion' and v == '') or any(f['set'].get(k) == v for f in e['fixes'])
+                  for k, v in sets.items() if base.get(k) != v)
+    if not narrows and sum(f['status'] not in ('accepted', 'superseded') for f in e['fixes']) >= MAX_FIXES:
         sys.exit(f'#{i} has had {MAX_FIXES} fixes: decide it (accept the best one or escalate)')
     if e['fixes'] and e['fixes'][-1].get('status') == 'proposed' and not e['fixes'][-1].get('shot'):
         e['fixes'].pop()           # an unrendered proposal is replaced
@@ -429,6 +452,14 @@ def cmd_decide(sec, i, what, note):
                   f'{" and ".join(left)} you flagged, which no accepted fix sets. Propose a fix for it (it keeps the '
                   f'accepted fields), or decide {sid} {i} ok "<it matches the recording after all>" or escalate')
             return
+    if (what == 'escalate' and any(f.get('shot') for f in e['fixes'])
+            and not any(f['status'] == 'accepted' for f in e['fixes']) and not note.lower().startswith('none matched')):
+        # 2026-11-23, 3012:60/98/121: the text, card or outfit matched in a fix whose face did not, and the escalation
+        # dropped them; the data kept the wrong card
+        sys.exit(f'#{i}: before escalating, keep what matched. If a field of one of your fixes matched the recording '
+                 f'(the text, the card, the outfit), fix the line again with only those fields (R fix {sid} {i} '
+                 f'field=value ...), run R shots, accept it, then escalate what is still wrong. If no field matched, '
+                 f'escalate again with a note starting "none matched: ..."')
     if what == 'reject' and e['fixes']:
         e['fixes'][-1]['status'] = 'rejected'
     e['decision'] = {'what': what, 'note': note}
@@ -450,7 +481,7 @@ def uncovered(e):
     return [k for k in kinds if not done & set(FLAG_FIELDS[k])]
 
 
-def cmd_reopen(sec, i):
+def cmd_reopen(sec, i, kind=None):
     """For the stronger model taking an escalated line over: clears the decision and lets 3 more fixes be tried (the
     unaccepted ones so far are marked superseded; an accepted fix stays and later fixes build on it)."""
     name, sid, lines = section(sec)
@@ -462,8 +493,12 @@ def cmd_reopen(sec, i):
         if f['status'] != 'accepted':
             f['status'] = 'superseded'
     e['decision'] = None
+    # reopen 3046 106 expression: a line whose card was accepted and whose face was escalated has no open flag left,
+    # so shots would render nothing; the kind flags it again (2026-11-23)
+    if kind and kind in FLAG_FIELDS and kind not in uncovered(e):
+        e['flags'].append({'kind': kind, 'why': 'reopened for a re-review of this field'})
     save_state(sid, st)
-    print(f'#{i} reopened')
+    print(f'#{i} reopened' + (f' for {kind}' if kind else ''))
 
 
 # ---- screenshots ----
@@ -488,17 +523,55 @@ def rec_times(x):
 
 
 def render(job):
-    """review_shots.mjs on a job. It serves the viewer on one port (5187), so a render still running (a shots or faces
-    call put in the background) blocks the next: 3022's reviewer got sheets with every fix column "missing" and asked
-    to kill the process, its own (2026-11-23). Refuse with the reason instead."""
+    """review_shots.mjs on a job, on the first free port of 5187-5194 (two reviewers can render at once, 2026-11-23).
+    A render of the same workspace still running (a shots or faces call put in the background: 3022's reviewer got
+    sheets with every fix column "missing" and asked to kill the process, its own) is refused with the reason."""
     import socket
-    with socket.socket() as so:
-        if so.connect_ex(('127.0.0.1', 5187)) == 0:
-            sys.exit('another render is still running (port 5187 is taken): most likely a shots or faces call of yours that '
-                     'went to the background. Do not stop it: wait until it has finished, then run this command again, in '
-                     'the foreground (Bash timeout 600000 ms)')
-    return subprocess.run(['node', os.path.join(ROOT, 'viewer', 'tools', 'review_shots.mjs'), job], cwd=ROOT,
-                          capture_output=True, text=True, encoding='utf-8', errors='replace')
+    lock = os.path.join(os.path.dirname(os.path.abspath(job)), '.render.lock')
+    # the atlas folder is shared by every reviewer (faces, facelayers, outfits): wait for the render holding it
+    # instead of refusing (2026-11-23: a face re-review gave up on another reviewer's atlas render)
+    import time
+    t_end = time.time() + 480
+    while os.path.exists(lock):
+        try:
+            pid = int(open(lock).read().strip() or 0)
+        except (ValueError, OSError):
+            pid = 0
+        if not pid or not pid_alive(pid):
+            break
+        if time.time() > t_end:
+            sys.exit('another render of the same pictures has been running for 8 minutes: wait, then run this command '
+                     'again in the foreground (Bash timeout 600000 ms). Do not stop any process')
+        time.sleep(3)
+    port = None
+    for p in range(5187, 5195):
+        with socket.socket() as so:
+            if so.connect_ex(('127.0.0.1', p)) != 0:
+                port = p
+                break
+    if port is None:
+        sys.exit('every render port (5187-5194) is taken: wait for a render to finish and run this command again')
+    open(lock, 'w').write(str(os.getpid()))
+    try:
+        return subprocess.run(['node', os.path.join(ROOT, 'viewer', 'tools', 'review_shots.mjs'), job], cwd=ROOT,
+                              capture_output=True, text=True, encoding='utf-8', errors='replace',
+                              env={**os.environ, 'REVIEW_PORT': str(port)})
+    finally:
+        try:
+            os.remove(lock)
+        except OSError:
+            pass
+
+
+def pid_alive(pid):
+    if os.name == 'nt':
+        r = subprocess.run(['tasklist', '/FI', f'PID eq {pid}', '/NH'], capture_output=True, text=True, errors='replace')
+        return str(pid) in r.stdout
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
 
 
 def grab(video, t, out):
@@ -627,7 +700,7 @@ def cmd_shots(sec):
                 orig.append(i)
     orig = sorted(set(orig))
     if not orig and not fixes:
-        print('nothing pending (flag a line or propose a fix first)')
+        print('nothing pending: flag a line or propose a fix first (a reopened line keeps its sheet; propose a fix to see it)')
         return
     # one page per line: a line played after another in the same page starts from that one's card and motion (a motion
     # carried over from the previous fix showed on 1012:115), which the real playback never does
@@ -721,7 +794,7 @@ def render_atlas(items):
     todo = [{'name': n, 'model': m, **({'motion': mo} if mo else {})} for n, m, mo in items
             if not os.path.exists(os.path.join(ATLAS, n + '.png'))]
     if todo:
-        job = os.path.join(ATLAS, 'job.json')
+        job = os.path.join(ATLAS, f'job_{os.getpid()}.json')     # two reviewers may render the atlas at once
         json.dump({'sid': BOOT[0], 'file': BOOT[1], 'out': ATLAS, 'pages': [], 'atlas': {'line': BOOT[2], 'items': todo}},
                   open(job, 'w', encoding='utf-8'))
         r = render(job)
@@ -768,10 +841,41 @@ def cmd_faces(model):
         print(p)
 
 
+def face_layers(model):
+    """A model's face-layer motions (AC_<model>_face_<x>: eyes, brows and mouth over the body's act), the loop-only
+    ones included as in acts(); cheek on/off toggles left out."""
+    p = os.path.join(PUB, 'live2d', model, 'motions')
+    names = {n[:-len('.motion3.json')] for n in os.listdir(p) if '_face_' in n and n.endswith('.motion3.json')}
+    names = {n for n in names if 'cheek' not in n and '_face_option' not in n}
+    plain = {n for n in names if not n.endswith('_w')}
+    return sorted(plain | {n for n in names if n.endswith('_w') and n[:-2] not in plain})
+
+
+def cmd_facelayers(model):
+    """367 of 8,215 motions in chapters 0-3 carry a face layer (2026-11-23): faces no act shows (3031:78)."""
+    if model not in models():
+        sys.exit(f'no model {model!r}')
+    names = face_layers(model)
+    if not names:
+        sys.exit(f'{model} has no face-layer motions')
+    render_atlas([(f'{model}__idle', model, None)] + [(n, model, n) for n in names])
+    entries = [(os.path.join(ATLAS, f'{model}__idle__held.png'), "'' (idle)")]
+    entries += [(os.path.join(ATLAS, n + '__held.png'), n.split('_face_', 1)[1]) for n in names]
+    for p in tiles(entries, FACE_CROP, (230, 260), 6, 4, os.path.join(ATLAS, f'facelayers_{model}'),
+                   f'{model}: face layers (motion AC_{model}_face_<name>), on the idle body'):
+        print(p)
+
+
 def cmd_outfits(fam):
+    if fam == 'list':
+        print(' '.join(sorted({family(m) for m in models()})))
+        return
     ms = [m for m in sorted(models()) if family(m) == fam]
     if not ms:
-        sys.exit(f'no family {fam!r}')
+        # 2026-11-23, 3021: the guard is family prisonguard, not guard
+        near = sorted({family(m) for m in models() if fam.lower() in family(m).lower()})
+        sys.exit(f'no family {fam!r}' + (f'; families containing it: {", ".join(near)}' if near else
+                                         '; R outfits list prints every family'))
     render_atlas([(f'{m}__idle', m, None) for m in ms])
     for m in ms:
         print(m)
@@ -1077,7 +1181,7 @@ def export_items(name, sid, st, lines=None):
 
 
 def main():
-    a = sys.argv[1:]
+    a = [x[1:] if x[:1] == '#' and x[1:].isdigit() else x for x in sys.argv[1:]]     # '#12' as 12 (3041's reviewer)
     if len(a) < 2:
         sys.exit(__doc__)
     cmd = a[0]
@@ -1087,13 +1191,14 @@ def main():
     elif cmd == 'motions': cmd_motions(a[1])
     elif cmd == 'outfits': cmd_outfits(a[1])
     elif cmd == 'faces': cmd_faces(a[1])
+    elif cmd == 'facelayers': cmd_facelayers(a[1])
     elif cmd == 'frames' and len(a) >= 4: cmd_frames(*a[1:5])
     elif cmd == 'brief': print(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'review_brief.md'), encoding='utf-8').read().replace('<SEC>', a[1]))
     elif cmd == 'bgs': cmd_bgs(a[1])
     elif cmd == 'fix' and len(a) >= 4: cmd_fix(a[1], a[2], a[3:])
     elif cmd == 'decide' and len(a) == 5: cmd_decide(a[1], a[2], a[3], a[4])
     elif cmd == 'status': cmd_status(a[1])
-    elif cmd == 'reopen' and len(a) == 3: cmd_reopen(a[1], a[2])
+    elif cmd == 'reopen' and len(a) in (3, 4): cmd_reopen(*a[1:4])
     elif cmd == 'export': cmd_export(a[1])
     elif cmd == 'prefill': cmd_prefill(a[1])
     elif cmd == 'events': cmd_events(a[1])

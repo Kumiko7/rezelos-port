@@ -19,7 +19,7 @@ import { chromium } from 'playwright-core';
 
 const VIEWER = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = 'dist-review';
-const PORT = 5187;
+let PORT = Number(process.env.REVIEW_PORT || 5187);   // review_lines.render picks a free one; taken in between: the next
 const config = { configFile: path.join(VIEWER, 'vite.config.js'), root: VIEWER, logLevel: 'error' };
 
 const job = JSON.parse(fs.readFileSync(process.argv[2], 'utf-8'));
@@ -92,7 +92,17 @@ async function main() {
     console.log('building the viewer (viewer/dist-review) ...');
     await build({ ...config, build: { outDir: OUT_DIR, emptyOutDir: true } });
   }
-  const server = await preview({ ...config, build: { outDir: OUT_DIR }, preview: { port: PORT, strictPort: true } });
+  // two reviewers starting at once can both find a port free (2026-11-23, 3031:82 got a "missing" fix column)
+  let server;
+  for (let k = 0; ; k++) {
+    try {
+      server = await preview({ ...config, build: { outDir: OUT_DIR }, preview: { port: PORT, strictPort: true } });
+      break;
+    } catch (e) {
+      if (k >= 12 || !/in use|EADDRINUSE/i.test(String(e && e.message))) throw e;
+      PORT += 1;
+    }
+  }
   const browser = await chromium.launch({
     channel: 'chrome', headless: true,
     args: ['--autoplay-policy=no-user-gesture-required', '--use-angle=d3d11', '--enable-gpu', '--mute-audio'],
