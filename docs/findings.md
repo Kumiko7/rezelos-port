@@ -1044,6 +1044,13 @@ offered as choices in play mode.
 - Applied 2026-11-23 with --relock: msg_text on 415 + 76 lines in chapters 1-4, nothing else moved. Hard errors
   unchanged. Mid-text ASCII brackets such as `(追憶郷)` are untouched (not checked against frames).
 
+- **Event chapters cannot use the scene-card build (2026-11-23).** 910, 912, 915, 916 and 917 are read (122 recordings)
+  but the master data has no `AdventureScene` entries for them: each event section is one scene (scene id = section id
+  + 0001), and the cached `AdventureSceneProgress` flowcharts are empty. The recordings' title cards are the episode's
+  own (「第12話A 大物よこい！」, then the subtitle), and one section's episode can come as A/B recordings. The build found
+  no sections; it needs an event mode (recording -> section from the playlist title, one scene each). The chapters lane
+  leaves them out; `build_chapter.sh` now fails when it builds nothing.
+
 ## Re-running the pipeline
 
 Run Python scripts with `python -I` (isolated: a script folder must never shadow a standard module).

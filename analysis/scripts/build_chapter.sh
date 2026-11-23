@@ -52,6 +52,9 @@ echo "== build"
 B=archive/scenario_build_ch$N
 rm -rf "$B"
 $P analysis/scripts/build_sections.py "$B" archive/build_report_ch$N.json --chapter "$N" > archive/detect/build_ch$N.log 2>&1
+# no section built (2026-11-23: the event chapter 910, whose master data has no scenes to match the cards against) is a
+# failure, not an empty chapter
+if [ -z "$(ls "$B"/*.json 2>/dev/null)" ]; then echo "build: no section built for chapter $N (scene cards: archive/detect/scene_cards_ch$N.log)"; exit 1; fi
 $P analysis/scripts/minor_choices.py "$B" >> archive/detect/build_ch$N.log 2>&1
 python -I -X utf8 analysis/scripts/apply_voices.py "$B" "$ASR" archive/voice_report_ch$N.json >> archive/detect/build_ch$N.log 2>&1
 grep "^heard" archive/detect/build_ch$N.log || true
