@@ -107,8 +107,24 @@ another order than the rebuild (本編11 リカード/オットー, 監獄王2 �
   those cards stood frozen. `match_motions` (the apply's last step) maps each to the shown model's act of the same
   name (265) or drops it (141). Relocked; the diff of chapters 0-3 moved `motion` only.
 
+- **Story clips played nowhere** (79 of 1,037). The build's voice step lists what it could not place
+  (`voice_report_ch3.json`), but nothing read that list. `place_slot_clips.py` (new) places by the clip numbering:
+  `voice_skeleton.py` bounds each clip by its placed neighbours; one free line of the clip's speaker in that slot
+  (a `mob` clip: an unnamed speaker) takes it when the line is a short exclamation or reads like the clip, several are
+  decided by text; a text pass over the whole section catches second takes (`…_01`) on the other option's path.
+  28 placed (grunts on 「がぁっ！」 / 「ぎゃーす！！」, the exercise count 「いち、に」..., 3022:99's 「全身善良の塊…」), as
+  `lines` overrides tagged `voice-slot-ch3`; the diff of chapters 0-3 moved `voice` on 28 lines only. 51 left: 38 have
+  no line of their speaker in their slot (breaths under another speaker's line, or a lost line), 14 are ambiguous, and
+  the rest have no reading. The chapter report now counts them.
+- **Lines the build lost**, found through their clips: the bald prisoner's 「へへへ……今度の新入りはなよっちぃのが二人か……」
+  (3011, sb_Mn2kOAt8syE 488.5 s) and Ricardo's 「アレやと？、何のこっちゃ」 (3033, sb_GG1vfxC0szc 172.5 s) were read by
+  the OCR but dropped by `assemble.good_unit`: a junk row in the reading (「ヘAりA..」, the name tab and 「at」) put the
+  Japanese share under 0.9. The IF entry's two replies (3011) come before the recording's first scene card. All need a
+  build fix and a scoped rebuild; `find_dropped_units.py` reads chapters 0-1 only.
+
 ## Open
 
-- Missing lines: the IF entry's two replies (3011), the dragon's second roar (3057).
+- Missing lines: the taunt (3011) and Ricardo's line (3033), dropped by the unit filter; the IF entry's two replies
+  (3011); the dragon's second roar (3057).
 - Tibby's tibby01 lines, 3057:229, and the lines whose frame showed no card: Haiku stage.
 - Play-mode check of the locks.

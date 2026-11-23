@@ -155,6 +155,17 @@ def report(n):
     ws = wrong_sections(os.path.join(A, 'rebuild', 'annotated'), n)
     rows.append(f'wrong section: {sum(len(b) for _, b, _ in ws)} line(s)')
     rows += [f'  {s}: lines {ranges(b)} only in recordings titled {w}' for s, b, w in ws]
+    # story clips no published line plays (2026-11-23): place_slot_clips.py places what the numbering and speech decide;
+    # the rest are mostly breaths and grunts, or belong to lines the build lost
+    asr_p = os.path.join(A, 'voice', f'asr_ch{n:02d}.json')
+    if os.path.exists(asr_p):
+        clips = set(json.load(open(asr_p, encoding='utf-8')))
+        used = set()
+        for p in glob.glob(os.path.join(A, 'scenario', f'ch{n:03d}_s*[0-9].json')):
+            for x in json.load(open(p, encoding='utf-8')):
+                for v in [x.get('voice') or ''] + [b.get('quote_voice') or '' for b in x.get('branch_list', [])]:
+                    used |= {c.strip() for c in v.replace('\n', ',').split(',') if c.strip()}
+        rows.append(f'story voice clips played nowhere: {len(clips - used)} of {len(clips)} (place_slot_clips.py --chapter {n})')
     lt = left_to_review(n)
     rows.append(f'left to review (Haiku stage): {sum(lt.values())}')
     rows += [f'  {k}: {v}' for k, v in sorted(lt.items())]

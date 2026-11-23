@@ -1010,6 +1010,12 @@ offered as choices in play mode.
   maps each part to the shown model's act of the same name, or drops it. Lines a manual pass leaves for the Haiku stage
   go in `archive/detect/review_hints.json`; `review_lines.py prefill` flags them.
 
+- **Unplaced story clips, by their numbering (2026-11-23).** A clip's place in its scene's voice sequence bounds the
+  lines it can belong to; with its speaker that pins down most grunts no text matches. `place_slot_clips.py --chapter N`
+  placed 28 of chapter 3's 79 (`voice` only). Chapter 2 has 340 of 1,388 clips playing nowhere, not looked at yet. Two
+  of chapter 3's leftovers led to lines the build dropped: an OCR junk row put the unit under `good_unit`'s 0.9
+  Japanese share.
+
 ## Re-running the pipeline
 
 Run Python scripts with `python -I` (isolated: a script folder must never shadow a standard module).

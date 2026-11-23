@@ -112,6 +112,9 @@ nothing here needs a detector rerun.
    - **Lines the sheet leaves undecided** (no card at 1 s, a fade, an outfit that may be right in places) go into
      `archive/detect/review_hints.json` ({line key: {section, scenario_id, kind, why}}). The Haiku stage's `prefill`
      flags them. A note alone does not reach it.
+   - **Voices:** the report's `story voice clips played nowhere`. Run `voice_skeleton.py` (system Python), then
+     `place_slot_clips.py --chapter N` (dry run), read what it places, then `--write`, the apply and a `voice`-only diff.
+     Look at what is left with a reading: a clip whose line is missing points at a line the build dropped.
    - **Acts follow the cast by themselves:** the apply's last step (`match_motions`) maps every motion part to the
      shown model's act of the same name, or drops it.
 3. **Choices (wiki).**
