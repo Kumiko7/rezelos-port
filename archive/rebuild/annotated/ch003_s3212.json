@@ -3784,7 +3784,7 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "ram01",
+    "character": "tibby_prison01",
     "character_image": "",
     "motion": "",
     "voice": "advs_tibby_101sub_010525",
@@ -3844,6 +3844,9 @@
       "bg_score": 0.987,
       "shown": "speaker",
       "data_character": "otto01\nricardo01",
+      "override": {
+        "outfit_swap": "Tibby (ティビー: orange cat ears and tail, prison stripes) read as ram01 on 26 of her lines. Of the 64 lines read as ram01, ram_childhood01 or citizen_girl01, a frame each (1 s in) shows Tibby in stripes on 53 and no card or a fade on the rest; none shows Ram or the citizen girl (2026-11-23). Her 23 tibby01 lines are left to the Haiku stage."
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -5280,7 +5283,7 @@
         "gain_points": [
           0,
           0,
-          0,
+          100,
           0
         ],
         "quote_voice": "",
@@ -5305,7 +5308,7 @@
           0,
           0,
           0,
-          0
+          100
         ],
         "quote_voice": "",
         "type": 0,
@@ -5362,8 +5365,8 @@
           187
         ],
         "faces": [
-          "int_down",
-          "int_down"
+          "nori_up",
+          "charm_up"
         ]
       },
       "points": [
@@ -5413,6 +5416,44 @@
           "否定する"
         ],
         "faces": []
+      },
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            0,
+            0,
+            100,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/190938",
+          "status": "confirmed_by_frame",
+          "evidence": "bar_change",
+          "magnitude_verified": true
+        },
+        "1": {
+          "gain_points": [
+            0,
+            0,
+            0,
+            100
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/190938",
+          "status": "confirmed_by_frame",
+          "evidence": "bar_change",
+          "magnitude_verified": true
+        }
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -5734,7 +5775,7 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "citizen_girl01",
+    "character": "tibby_prison01",
     "character_image": "",
     "motion": "",
     "voice": "vo_adv_tibby,advk_tibby_aratamete",
@@ -5803,6 +5844,9 @@
         "citizen_girl": {
           "outfit": "citizen_girl01"
         }
+      },
+      "override": {
+        "outfit_swap": "Tibby (ティビー: orange cat ears and tail, prison stripes) read as citizen_girl01 on 8 of her lines. Of the 64 lines read as ram01, ram_childhood01 or citizen_girl01, a frame each (1 s in) shows Tibby in stripes on 53 and no card or a fade on the rest; none shows Ram or the citizen girl (2026-11-23). Her 23 tibby01 lines are left to the Haiku stage."
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -6252,7 +6296,7 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "ram01",
+    "character": "tibby_prison01",
     "character_image": "",
     "motion": "",
     "voice": "vo_adv_tibby,advg_tibby_kuyasii",
@@ -6308,6 +6352,9 @@
       "bg_score": 0.987,
       "shown": "speaker",
       "data_character": "",
+      "override": {
+        "outfit_swap": "Tibby (ティビー: orange cat ears and tail, prison stripes) read as ram01 on 26 of her lines. Of the 64 lines read as ram01, ram_childhood01 or citizen_girl01, a frame each (1 s in) shows Tibby in stripes on 53 and no card or a fade on the rest; none shows Ram or the citizen girl (2026-11-23). Her 23 tibby01 lines are left to the Haiku stage."
+      },
       "voice_pre": "",
       "voice_overlay": {
         "how": "cue",
@@ -7197,7 +7244,7 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_uru_kuzu",
     "voice": "advs_mob_101sub_010536",
@@ -7753,30 +7800,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 321204,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 87,
-            "transition_id": 1,
-            "next_scenario_id": 89,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -7862,7 +7885,62 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 321203,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 87,
+                  "transition_id": 1,
+                  "next_scenario_id": 88,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 321204,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 87,
+                  "transition_id": 1,
+                  "next_scenario_id": 89,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "False fork: 89 follows 88 in the recording."
+      }
     }
   },
   {
@@ -7906,10 +7984,10 @@
           {
             "uniq_id": 88,
             "transition_id": 1,
-            "next_scenario_id": 88,
+            "next_scenario_id": 89,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -7948,7 +8026,36 @@
       },
       "data_character": "subaru01",
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 88,
+                  "transition_id": 1,
+                  "next_scenario_id": 88,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "The build lost the link: the recording plays 88 (385.3 s) then 89 「俺たちは、」 (396.2 s), 「自由だぁっ」 (399.8 s)."
       },
       "data_bg_music": "",
       "data_se": ""
@@ -8979,7 +9086,7 @@
     "bg_picture": "adv_bg156a_prison",
     "bg_music": "",
     "se": "",
-    "character": "ram01",
+    "character": "tibby_prison01",
     "character_image": "",
     "motion": "",
     "voice": "vo_adv_tibby,advg_tibby_kiduki",
@@ -9035,6 +9142,9 @@
       "bg_score": 0.943,
       "shown": "speaker",
       "data_character": "",
+      "override": {
+        "outfit_swap": "Tibby (ティビー: orange cat ears and tail, prison stripes) read as ram01 on 26 of her lines. Of the 64 lines read as ram01, ram_childhood01 or citizen_girl01, a frame each (1 s in) shows Tibby in stripes on 53 and no card or a fade on the rest; none shows Ram or the citizen girl (2026-11-23). Her 23 tibby01 lines are left to the Haiku stage."
+      },
       "voice_pre": "",
       "voice_overlay": {
         "how": "cue",
@@ -9308,7 +9418,7 @@
         "branch_id": 0,
         "gain_points": [
           0,
-          0,
+          300,
           0,
           0
         ],
@@ -9331,7 +9441,7 @@
         "uniq_id": 0,
         "branch_id": 0,
         "gain_points": [
-          0,
+          300,
           0,
           0,
           0
@@ -9339,7 +9449,7 @@
         "quote_voice": "",
         "type": 0,
         "msg_quote": "人数で押し切れえええええっ！",
-        "msg_quote_subject": "気合いだ！",
+        "msg_quote_subject": "物量だ！",
         "transition_list": [
           {
             "uniq_id": 103,
@@ -9378,7 +9488,7 @@
       "choice": {
         "labels": [
           "気合いだ」",
-          "気合いだ！"
+          "物量だ！"
         ],
         "taken": 1,
         "replies": [
@@ -9391,8 +9501,8 @@
           184
         ],
         "faces": [
-          "int_down",
-          "int_down"
+          "courage_up",
+          "int_up"
         ]
       },
       "points": [
@@ -9430,6 +9540,46 @@
           "気合いだ！"
         ],
         "faces": []
+      },
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            0,
+            300,
+            0,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/190938",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        },
+        "1": {
+          "gain_points": [
+            300,
+            0,
+            0,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "label": "物量だ！",
+          "ours_label": "気合いだ！",
+          "source": "https://gamerch.com/re-zero-rezelos/entry/190938",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        }
       },
       "data_bg_music": "",
       "data_se": ""
@@ -9544,9 +9694,9 @@
     "bg_picture": "adv_bg156a_prison",
     "bg_music": "",
     "se": "elec_hit02",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_nayamu",
+    "motion": "AC_prisoner02_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -13116,7 +13266,7 @@
     "bg_picture": "adv_bg156a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_uru_kuzu",
     "voice": "advs_mob_101sub_010616",
@@ -16188,7 +16338,7 @@
     "bg_picture": "adv_bg064a_merchantoffice",
     "bg_music": "",
     "se": "",
-    "character": "ram01",
+    "character": "tibby_prison01",
     "character_image": "",
     "motion": "",
     "voice": "advs_tibby_101sub_010649",
@@ -16248,6 +16398,9 @@
       "bg_score": 0.988,
       "shown": "speaker",
       "data_character": "otto01\nricardo01",
+      "override": {
+        "outfit_swap": "Tibby (ティビー: orange cat ears and tail, prison stripes) read as ram01 on 26 of her lines. Of the 64 lines read as ram01, ram_childhood01 or citizen_girl01, a frame each (1 s in) shows Tibby in stripes on 53 and no card or a fade on the rest; none shows Ram or the citizen girl (2026-11-23). Her 23 tibby01 lines are left to the Haiku stage."
+      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -16793,7 +16946,7 @@
     "bg_picture": "adv_bg156a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_egao",
     "voice": "",

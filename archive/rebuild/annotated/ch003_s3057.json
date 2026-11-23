@@ -3911,7 +3911,7 @@
     "bg_picture": "adv_bg185a_lake",
     "bg_music": "",
     "se": "walk_forest01",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_uru_kuzu",
     "voice": "",
@@ -4241,7 +4241,7 @@
     "bg_picture": "adv_bg185a_lake",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_odoroku2",
     "voice": "",
@@ -5013,7 +5013,7 @@
     "bg_picture": "adv_bg185a_lake",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -6692,7 +6692,7 @@
     "bg_picture": "adv_bg185a_lake",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_uru_kuzu",
     "voice": "",
@@ -8033,7 +8033,7 @@
     "bg_picture": "adv_bg185a_lake",
     "bg_music": "",
     "se": "",
-    "character": "citizen_girl01",
+    "character": "tibby_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -8096,6 +8096,9 @@
         "citizen_girl": {
           "outfit": "citizen_girl01"
         }
+      },
+      "override": {
+        "outfit_swap": "Tibby (ティビー: orange cat ears and tail, prison stripes) read as citizen_girl01 on 8 of her lines. Of the 64 lines read as ram01, ram_childhood01 or citizen_girl01, a frame each (1 s in) shows Tibby in stripes on 53 and no card or a fade on the rest; none shows Ram or the citizen girl (2026-11-23). Her 23 tibby01 lines are left to the Haiku stage."
       },
       "data_bg_music": "",
       "data_se": ""
@@ -8650,7 +8653,7 @@
     "bg_picture": "adv_bg185a_lake",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_uru_kuzu",
     "voice": "",
@@ -8882,7 +8885,7 @@
     "bg_picture": "adv_bg185a_lake",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_odoroku",
     "voice": "",
@@ -9136,7 +9139,7 @@
     "bg_picture": "adv_bg185a_lake",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_uru",
     "voice": "",
@@ -9905,30 +9908,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 305702,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 126,
-            "transition_id": 1,
-            "next_scenario_id": 141,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -10011,7 +9990,62 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 305701,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 126,
+                  "transition_id": 1,
+                  "next_scenario_id": 127,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 305702,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 126,
+                  "transition_id": 1,
+                  "next_scenario_id": 141,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "False fork: 141 follows 140 in the recording (see the 140 link)."
+      }
     }
   },
   {
@@ -10308,7 +10342,7 @@
     "bg_picture": "adv_bg185a_lake",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_unazuku02",
     "voice": "",
@@ -11105,10 +11139,10 @@
           {
             "uniq_id": 140,
             "transition_id": 1,
-            "next_scenario_id": 140,
+            "next_scenario_id": 141,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -11134,6 +11168,37 @@
           "ins_other"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 140,
+                  "transition_id": 1,
+                  "next_scenario_id": 140,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "The recording plays on from the narration (333.0 s) to a second roar of the water dragon (337.7 s, read as a copy of 126) and Ricardo at 340.0 s; the build made 126 a labelless fork. The second roar is not a line of its own in the build (open)."
       }
     }
   },
@@ -11295,7 +11360,7 @@
     "bg_picture": "adv_bg185a_lake",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -12654,7 +12719,7 @@
     "bg_picture": "adv_bg185a_lake",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -18225,7 +18290,7 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -20630,7 +20695,7 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_uru_kuzu",
     "voice": "",

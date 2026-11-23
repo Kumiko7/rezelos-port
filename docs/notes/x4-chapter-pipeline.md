@@ -61,7 +61,8 @@ chapter's lane shows `finished`:
 
 1. **Read the report.** The final stage writes `archive/detect/batch/chN/report.txt` (`chapter_report.py N`):
    - `structure`: check_structure's hard errors;
-   - `dead ends`: gaps (a FINISH no recording carried on) and unreachable lines, from `find_dead_ends.py`;
+   - `dead ends`: gaps (a FINISH no recording carried on) and unreachable lines, from `find_dead_ends.py`; a FINISH in an
+     END scene (`is_end`) counts as a route's ending unless a sibling branch has its twin;
    - `progression`: route conditions no reachable END meets, choice keys that lock nothing (step 5);
    - `wrong section`: lines whose every sighting comes from recordings titled as another section (playlist title →
      section). The fix is a rebuild (`scene_cards.py`, the build rules), not an override. Chapter 3's first run lists
@@ -78,7 +79,9 @@ chapter's lane shows `finished`:
      look at a contact sheet with a frame or two per scene, and fix it with one rule-like override: `outfit_swaps`
      (a model for another over a glob of sections) or `scenes` (an outfit for a scene). Exceptions the sample missed
      are rare and the Haiku stage still finds them line by line. Chapter 3: subaru_gown01 -> subaru_prison01 on
-     1,261 lines (57 scenes sampled, all stripes).
+     1,261 lines (57 scenes sampled, all stripes). Also count each speaker's cast across the chapter: a speaker shown as
+     several models is usually one look-alike (chapter 3: 痩せた囚人 as Subaru, Tibby as Ram; `outfit_swaps` with
+     `speaker`).
 3. **Choices (wiki).**
    - The wiki list: `archive/external/choices_chN.json` (the chapter's Gamerch episode pages; chapter 2's in
      `docs/notes/x5-ch2-choices-links.md`), and the episode-to-section map in `reconcile_choices.py`

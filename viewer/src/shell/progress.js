@@ -126,19 +126,27 @@ export class Progression {
   // a section cleared on the route of the scene it ended in. Earns the keys of its challenges (AdventureChallenge prizes;
   // the conditions behind them were the server's, so clearing the section stands in), and the keys with no challenge (medal
   // exchange, a branch taken, ???) whose locked option is in this section. Returns the keys newly earned.
-  // the route a section ends on: the route_name of the scene the script ended in
-  endRoute(section, lastLine) {
+  // the route a section ends on: the route_name of the scene the script ended in, or a more specific one of it the path
+  // passed (`played`: the scene numbers of this play, in order). 3021's 本編：True scene 31 runs into scene 40 (本編), its
+  // END, and 3042 asks for 3021 cleared on 本編：True. As viewer/tools/build_data.py refine_route
+  endRoute(section, lastLine, played = []) {
     const sec = this.all.get(section.id);
-    const num = lastLine?._src?.scene;
-    return (num != null && sec?.scenes.find(x => x.num === num)?.route) || sec?.route || '';
+    const routeOf = num => (num != null ? sec?.scenes.find(x => x.num === num)?.route : undefined);
+    let spec = '';
+    for (const num of [...played, lastLine?._src?.scene]) {
+      const r = routeOf(num);
+      if (r == null) continue;
+      if (!(spec && spec !== r && spec.startsWith(r + '：'))) spec = r;
+    }
+    return spec || sec?.route || '';
   }
 
   // the section the game goes on to (the chart's NEXT, AdventureSectionListView next_section_id, which the server set; the
   // client offers no choice): of the candidates, the one whose condition names this section cleared on the route it just
   // ended on; else the one naming this section with no route. Null when that does not single one out. Every playable section
   // counts, not only the master data's next list: 1002's next_section_id leaves out 1021, which 1002 cleared on 本編 opens.
-  routeNext(section, lastLine, cands) {
-    const route = this.endRoute(section, lastLine);
+  routeNext(section, lastLine, cands, played = []) {
+    const route = this.endRoute(section, lastLine, played);
     const names = (x, r) => this.conditions(x).some(c => (c.any || []).some(([sid, rr]) => sid === section.id && rr === r));
     const pool = [...new Set([...cands, ...this.story])];
     for (const r of [route, null]) {
@@ -149,10 +157,10 @@ export class Progression {
     return null;
   }
 
-  onClear(section, lastLine) {
+  onClear(section, lastLine, played = []) {
     const sid = section.id;
     this.p.cleared[sid] = true;
-    const route = this.endRoute(section, lastLine);
+    const route = this.endRoute(section, lastLine, played);
     const routes = this.p.routes[sid] ||= [];
     if (route && !routes.includes(route)) routes.push(route);
     const got = [];

@@ -3,6 +3,8 @@
 A FINISH before the section's last scene is either
   jump  the route continues in another section: a section in the master data's next list (viewer index.json `next`)
         starts at the following scene (1002 scene 23 -> 1026 ヴィルヘルムVer. at 24). The viewer follows these; leave them.
+  end   a FINISH in a scene the master data marks as an END (is_end): a route's own ending (3041's オットーver. scene
+        6030 ends that route while 8030 follows it in number) (2026-11-23)
   route end  a FINISH an override marks as reviewed ('links' entry with "finish": true): the route goes on in
         another section, while later scenes of this one belong to another route
   gap   no recording carried the path on: in a 全選択肢 replay the recorder plays reply A, reloads, plays reply B and
@@ -34,7 +36,7 @@ def main():
     only = set(args[args.index('--sections') + 1].split(',')) if '--sections' in args else None
     every = '--all' in args
     ann = args[args.index('--ann') + 1] if '--ann' in args else ANN
-    starts, nexts = {}, {}
+    starts, nexts, end_scenes = {}, {}, {}
     if os.path.exists(INDEX):
         ix = json.load(open(INDEX, encoding='utf-8'))
         for ch in (ix if isinstance(ix, list) else ix.get('story') or ix.get('chapters') or []):
@@ -42,6 +44,7 @@ def main():
                 nums = [c['num'] for c in s.get('scenes', [])]
                 starts[s['id']] = min(nums) if nums else None
                 nexts[s['id']] = s.get('next') or []
+                end_scenes[s['id']] = {c['num'] for c in s.get('scenes', []) if c.get('end')}
     else:
         print('(no viewer index: run viewer/tools/build_data.py; jumps cannot be told from gaps)')
     counts = collections.Counter()
@@ -88,6 +91,9 @@ def main():
             jump = [n for n in nexts.get(sec, []) if starts.get(n) == s + 1]
             kind = ('jump' if jump else 'end' if s >= last
                     else 'route end' if (os.path.basename(p), x['scenario_id']) in reviewed else 'gap')
+            # in an END scene a FINISH is the route's ending, unless a sibling branch has its twin (a reply the
+            # recorder reloaded after: 3041:69); decided below
+            in_end = kind == 'gap' and s in end_scenes.get(sec, ())
             counts[kind] += 1
             line = f"{sec}:{x['scenario_id']} scene {s}/{last} {kind}{' -> ' + str(jump) if jump else ''} {x['msg_text'][:24]!r}"
             if kind == 'gap':
@@ -111,6 +117,13 @@ def main():
                             j, k = (nb[0] if nb else None), k + 1
                         if twin:
                             break
+                if in_end and not twin:
+                    kind = 'end'
+                    counts['gap'] -= 1
+                    counts['end'] += 1
+                    line = line.replace(' gap ', ' end ', 1)
+                    print(line)
+                    continue
                 if twin:
                     line += f' | twin {twin[0]}: link to {twin[1]}'
                 me = [k for k, r in enumerate(sights) if r[2] == x['scenario_id']]

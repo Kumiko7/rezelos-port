@@ -2255,8 +2255,8 @@ export class Shell {
 
   // a section reached its END (main.js sectionEnd): cleared on the route of the scene it ended in; the keys it earns are
   // announced (prize_name_adv_branch_key)
-  markCleared(section, last = null) {
-    const got = this.prog.onClear(section, last);
+  markCleared(section, last = null, played = []) {
+    const got = this.prog.onClear(section, last, played);
     got.forEach((k, i) => setTimeout(() => this.toast(`${k.name}を入手しました`), 300 + i * 1900));
     return got;
   }

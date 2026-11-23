@@ -38,6 +38,14 @@ COND_RES = {
 }
 
 
+def refine_route(spec, route):
+    """The route a path so far is on after a scene of `route`: the scene's route, unless the path already passed a more
+    specific route of it (本編：True, then a 本編 scene: still 本編：True)."""
+    if spec and route is not None and spec != route and spec.startswith(route + '：'):
+        return spec
+    return route if route is not None else spec
+
+
 def progression(base, rebuilt):
     """The game's progression locks, from the master data (docs/notes/viewer-locks-chart.md):
 
@@ -121,7 +129,11 @@ def progression(base, rebuilt):
         mm = re.search(r'「(.+)」の鍵', k.get('key_name', ''))
         if mm:
             cands = [i for i, (sec, x) in scene_of.items() if sec == src_sec and norm(x['name']) == norm(mm[1])]
-            target = min(cands) if cands else None
+            # two scenes of that name (3041's 「脱獄の相談相手は……」: 31 on 本編, 32 on 本編：True): the one on a route other
+            # than the source scene's, as every other key opens one (2026-11-23); else the first
+            src_route = scene_of.get(k['scene_id'], (None, {}))[1].get('route_name')
+            cands.sort(key=lambda i: (scene_of[i][1].get('route_name') == src_route, i))
+            target = cands[0] if cands else None
         ch = challenge.get(k['id'])
         keys[k['id']] = {'name': k.get('key_name', ''), 'how': k['unlock_condition'], 'type': k['unlock_type'],
                          'source': k['scene_id'], 'section': src_sec, 'target': target,
@@ -143,16 +155,20 @@ def progression(base, rebuilt):
         lines = json.load(open(os.path.join(A, 'rebuild', 'annotated', fname), encoding='utf-8'))
         by = {x['scenario_id']: x for x in lines}
         num_route = {x['scene_num']: x.get('route_name', '') for sec, x in scene_of.values() if sec == sid}
-        todo, reached = [lines[0]['scenario_id']] if lines else [], set()
-        while todo:                                   # ENDs reachable from the first line: FINISH, or a line looping to itself
-            i = todo.pop()
-            if i in reached or i not in by:
+        # ENDs reachable from the first line: FINISH, or a line looping to itself. The route a path is cleared on is the
+        # route of the scene it ends in, or a more specific one it passed (3021's 本編：True scene 31 runs into scene 40,
+        # 本編, its END; 3042 asks for 3021 cleared on 本編：True): refine_route, as viewer/src/shell/progress.js endRoute
+        todo, reached = [(lines[0]['scenario_id'], '')] if lines else [], set()
+        while todo:
+            i, spec = todo.pop()
+            if (i, spec) in reached or i not in by:
                 continue
-            reached.add(i)
+            reached.add((i, spec))
+            spec = refine_route(spec, num_route.get(by[i].get('_src', {}).get('scene')))
             nx = [t for b in by[i]['branch_list'] for t in b.get('transition_list') or []]
             if not nx or all(t.get('next_scenario_label') == 'FINISH' or t['next_scenario_id'] == i for t in nx):
-                end_routes.setdefault(sid, set()).add(num_route.get(by[i].get('_src', {}).get('scene')))
-            todo += [t['next_scenario_id'] for t in nx if t.get('next_scenario_label') != 'FINISH']
+                end_routes.setdefault(sid, set()).add(spec)
+            todo += [(t['next_scenario_id'], spec) for t in nx if t.get('next_scenario_label') != 'FINISH']
         for x in lines:
             # an option the recording shows locked ('key' in a choices override; a stat condition names no scene)
             ch = x.get('_src', {}).get('choice') or {}

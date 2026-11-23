@@ -617,7 +617,7 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "ram01",
+    "character": "tibby_prison01",
     "character_image": "",
     "motion": "",
     "voice": "vo_adv_tibby,advg_tibby_doui",
@@ -676,6 +676,9 @@
       "shown": "speaker",
       "data_character": "subaru01",
       "data_motion": "AC_subaru01_act_unazuku",
+      "override": {
+        "outfit_swap": "Tibby (ティビー: orange cat ears and tail, prison stripes) read as ram01 on 26 of her lines. Of the 64 lines read as ram01, ram_childhood01 or citizen_girl01, a frame each (1 s in) shows Tibby in stripes on 53 and no card or a fade on the rest; none shows Ram or the citizen girl (2026-11-23). Her 23 tibby01 lines are left to the Haiku stage."
+      },
       "voice_pre": "",
       "voice_overlay": {
         "how": "cue",
@@ -2916,7 +2919,7 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -4879,9 +4882,9 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "bgm_adv_battle01_cd2_12",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_nayamu",
+    "motion": "AC_prisoner02_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -8164,7 +8167,7 @@
         "uniq_id": 0,
         "branch_id": 0,
         "gain_points": [
-          0,
+          250,
           0,
           0,
           0
@@ -8189,7 +8192,7 @@
         "branch_id": 0,
         "gain_points": [
           0,
-          0,
+          250,
           0,
           0
         ],
@@ -8248,8 +8251,8 @@
           94
         ],
         "faces": [
-          "int_down",
-          "int_down"
+          "int_up",
+          "courage_up"
         ]
       },
       "points": [
@@ -8298,6 +8301,44 @@
           "防御に専念"
         ],
         "faces": []
+      },
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            250,
+            0,
+            0,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/190705",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        },
+        "1": {
+          "gain_points": [
+            0,
+            250,
+            0,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/190705",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        }
       },
       "data_bg_music": "",
       "data_se": "",
@@ -8475,10 +8516,10 @@
           {
             "uniq_id": 93,
             "transition_id": 1,
-            "next_scenario_id": 93,
+            "next_scenario_id": 96,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -8503,7 +8544,38 @@
       "empty_settled": true,
       "data_character": "ricardo01\nsubaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 93,
+                  "transition_id": 1,
+                  "next_scenario_id": 93,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Gap: 「――そらぁ！」 ends one reply, the twin of 95 on the other path (find_dead_ends twin)."
+      }
     }
   },
   {
@@ -9573,13 +9645,11 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
-      },
       "voice_pre": "",
       "voice_overlay": {
         "how": "cue",
@@ -9669,13 +9739,11 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
-      },
       "voice_pre": "",
       "voice_overlay": {
         "how": "cue",
@@ -9874,13 +9942,11 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
-      },
       "voice_pre": "",
       "voice_overlay": {
         "how": "cue",
@@ -10066,11 +10132,9 @@
       "data_motion": "\nAC_subaru01_act_bikkuri",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
-      },
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -10197,7 +10261,7 @@
     "se": "",
     "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_odoroku",
+    "motion": "AC_subaru01_act_odoroku,AC_subaru01_face_kyodatsu02",
     "voice": "",
     "video": "",
     "talk_chara": "1\n0",
@@ -10257,11 +10321,9 @@
       "data_character": "subaru01\nricardo01",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
-      },
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "data_bg_music": "",
       "data_se": "",
@@ -10518,11 +10580,9 @@
       "data_character": "subaru01\nricardo01",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
-      },
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "data_bg_music": "",
       "data_se": ""
@@ -10777,11 +10837,9 @@
       "data_character": "subaru01\notto01",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
-      },
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "data_bg_music": "",
       "data_se": ""
@@ -11021,11 +11079,9 @@
       "data_character": "subaru01\nricardo01",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
-      },
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -11280,11 +11336,9 @@
       "data_character": "subaru01\notto01",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
-      },
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -11550,7 +11604,7 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "ram01",
+    "character": "tibby_prison01",
     "character_image": "",
     "motion": "",
     "voice": "vo_adv_tibby,advg_tibby_douyou",
@@ -11602,6 +11656,9 @@
       "card_score": 0.711,
       "shown": "speaker",
       "data_character": "subaru01\nricardo01",
+      "override": {
+        "outfit_swap": "Tibby (ティビー: orange cat ears and tail, prison stripes) read as ram01 on 26 of her lines. Of the 64 lines read as ram01, ram_childhood01 or citizen_girl01, a frame each (1 s in) shows Tibby in stripes on 53 and no card or a fade on the rest; none shows Ram or the citizen girl (2026-11-23). Her 23 tibby01 lines are left to the Haiku stage."
+      },
       "voice_pre": "",
       "voice_overlay": {
         "how": "cue",
@@ -11763,11 +11820,9 @@
       "data_character": "subaru01\notto01",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
-      },
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -12038,11 +12093,9 @@
       "data_character": "subaru01\nricardo01",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
-      },
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -12298,11 +12351,9 @@
       "data_character": "",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
-      },
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "data_bg_music": "",
       "data_se": ""
@@ -12450,11 +12501,9 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
-      },
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -12611,11 +12660,9 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
-      },
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -12915,11 +12962,9 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
-      },
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -13068,11 +13113,9 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
-      },
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -13235,11 +13278,9 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
-      },
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -13381,11 +13422,9 @@
       "data_character": "",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
-      },
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -13469,13 +13508,11 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
-      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -13620,11 +13657,9 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
-      },
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": ""
@@ -13854,13 +13889,11 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
-      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -14476,11 +14509,9 @@
       "data_character": "",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
-      },
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "data_bg_music": "",
       "data_se": ""
@@ -14784,14 +14815,12 @@
       "shown": "speaker",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
       "data_motion": "AC_subaru01_act_unazuku",
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
-      },
       "data_bg_music": "",
       "data_se": ""
     }
@@ -15315,13 +15344,11 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
-      },
       "voice_pre": "",
       "voice_overlay": {
         "how": "cue",
@@ -15404,13 +15431,11 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
-      },
       "voice_pre": "",
       "voice_overlay": {
         "how": "cue",
@@ -15484,13 +15509,11 @@
       "shown": "speaker",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
-      },
       "voice_pre": "",
       "voice_overlay": {
         "how": "cue",
@@ -15716,13 +15739,11 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
-      },
       "voice_pre": "",
       "voice_overlay": {
         "how": "cue",
@@ -15803,13 +15824,11 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
-      },
       "voice_pre": "",
       "voice_overlay": {
         "how": "cue",
@@ -15885,13 +15904,11 @@
       "shown": "speaker",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
-      },
       "data_bg_music": "",
       "music": "bgm_adv_kinpaku01_cd2_23",
       "data_se": "",
@@ -15998,13 +16015,11 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
-      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -16079,13 +16094,11 @@
       "shown": "speaker",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
-      },
       "data_bg_music": "",
       "data_se": "",
       "data_command": [
@@ -16467,13 +16480,11 @@
       "shown": "speaker",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_gown01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
-      },
       "voice_pre": "",
       "voice_overlay": {
         "how": "cue",
@@ -16592,9 +16603,9 @@
     "bg_picture": "adv_bg156a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_winter01_act_kessin",
+    "motion": "AC_subaru_prison01_act_kessin",
     "voice": "vo_adv_governor,advg_governor_gimon",
     "video": "",
     "talk_chara": "0",
@@ -16652,7 +16663,8 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
@@ -16685,7 +16697,7 @@
     "bg_picture": "adv_bg156a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -16738,7 +16750,8 @@
       "shown": "speaker",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
@@ -16916,7 +16929,7 @@
     "bg_picture": "adv_bg156a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -16975,7 +16988,8 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
@@ -17086,9 +17100,9 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_winter01_act_egao",
+    "motion": "AC_subaru_prison01_act_egao",
     "voice": "vo_adv_subaru,advk_subaru_kirare",
     "video": "",
     "talk_chara": "1",
@@ -17137,7 +17151,8 @@
       "shown": "speaker",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
@@ -17258,7 +17273,7 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -17311,7 +17326,8 @@
       "shown": "speaker",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
@@ -17359,7 +17375,7 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -17412,7 +17428,8 @@
       "shown": "speaker",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
@@ -17454,7 +17471,7 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -17507,7 +17524,8 @@
       "shown": "speaker",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
@@ -17754,7 +17772,7 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -17807,7 +17825,8 @@
       "shown": "speaker",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
@@ -17889,9 +17908,9 @@
     "bg_picture": "adv_bg156a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_winter01_act_zityou",
+    "motion": "AC_subaru_prison01_act_zityou",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -17949,7 +17968,8 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
@@ -18294,9 +18314,9 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_winter01_act_ikaru_hai",
+    "motion": "AC_subaru_prison01_act_ikaru_hai",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -18354,7 +18374,8 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
@@ -18372,9 +18393,9 @@
     "bg_picture": "adv_bg156a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_winter01_act_shinken",
+    "motion": "AC_subaru_prison01_act_shinken",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -18432,7 +18453,8 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
@@ -18450,7 +18472,7 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -18501,7 +18523,8 @@
       "shown": "speaker",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
@@ -18543,7 +18566,7 @@
     "bg_picture": "adv_bg156a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -18602,7 +18625,8 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
@@ -18805,7 +18829,7 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
     "motion": "",
     "voice": "advs_subaru_101hon_030602",
@@ -18860,7 +18884,8 @@
       "shown": "speaker",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
@@ -19034,9 +19059,9 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_winter01_act_bikkuri",
+    "motion": "AC_subaru_prison01_act_bikkuri",
     "voice": "advs_subaru_101hon_030604",
     "video": "",
     "talk_chara": "0",
@@ -19099,7 +19124,8 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
@@ -19140,9 +19166,9 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_winter01_act_ikaru_hai",
+    "motion": "AC_subaru_prison01_act_ikaru_hai",
     "voice": "advs_subaru_101hon_030605",
     "video": "",
     "talk_chara": "0",
@@ -19204,7 +19230,8 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
@@ -19386,7 +19413,7 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
     "motion": "",
     "voice": "advs_subaru_101hon_030608",
@@ -19441,7 +19468,8 @@
       "shown": "speaker",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
@@ -19489,9 +19517,9 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_winter01_act_ikaru",
+    "motion": "AC_subaru_prison01_act_ikaru",
     "voice": "advs_subaru_101hon_030609",
     "video": "",
     "talk_chara": "1",
@@ -19553,7 +19581,8 @@
       "shown": "card",
       "outfit_vote": {
         "subaru": {
-          "outfit": "subaru_winter01"
+          "outfit": "subaru_prison01",
+          "forced": true
         }
       },
       "data_character": "subaru01",
@@ -19831,7 +19860,7 @@
     "msg_character": "ゴドロフ",
     "command": [
       "",
-      "",
+      "playfxstate,adv_ef_black_fog,0",
       ""
     ],
     "branch_list": [
@@ -19874,12 +19903,35 @@
       "data_bg": "adv_bg154a_prison",
       "bg_score": 1.0,
       "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.22,
       "shown": "still",
       "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_black_fog,0",
+          "class": "playfx_fog",
+          "confidence": "medium",
+          "evidence": {
+            "note": "black fog enters on this line: chapter 3 review 2026-11-23: Godorof's cell darkens from 233 (934 s), the cell faint behind Subaru on 236, Godorof on black on 237, the scene's last line",
+            "overlay": "archive/detect/fog.json",
+            "episode": 9,
+            "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+            "state": "0: no measurement (fog_states.py): 0",
+            "state_source": "archive/detect/fog_states.json"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -19902,7 +19954,7 @@
     "msg_character": "ゴドロフ",
     "command": [
       "",
-      "",
+      "playfxstate,adv_ef_black_fog,0",
       ""
     ],
     "branch_list": [
@@ -19945,6 +19997,7 @@
       "data_bg": "adv_bg154a_prison",
       "bg_score": 1.0,
       "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.222,
       "shown": "still",
@@ -19957,7 +20010,29 @@
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_black_fog,0",
+          "class": "playfx_fog",
+          "confidence": "medium",
+          "evidence": {
+            "note": "black fog continues on this line: chapter 3 review 2026-11-23: Godorof's cell darkens from 233 (934 s), the cell faint behind Subaru on 236, Godorof on black on 237, the scene's last line",
+            "overlay": "archive/detect/fog.json",
+            "episode": 9,
+            "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+            "state": "0: no measurement (fog_states.py): 0",
+            "state_source": "archive/detect/fog_states.json"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -19980,7 +20055,7 @@
     "msg_character": "ゴドロフ",
     "command": [
       "",
-      "",
+      "playfxstate,adv_ef_black_fog,0",
       ""
     ],
     "branch_list": [
@@ -20023,12 +20098,35 @@
       "data_bg": "adv_bg154a_prison",
       "bg_score": 1.0,
       "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.207,
       "shown": "still",
       "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_black_fog,0",
+          "class": "playfx_fog",
+          "confidence": "medium",
+          "evidence": {
+            "note": "black fog continues on this line: chapter 3 review 2026-11-23: Godorof's cell darkens from 233 (934 s), the cell faint behind Subaru on 236, Godorof on black on 237, the scene's last line",
+            "overlay": "archive/detect/fog.json",
+            "episode": 9,
+            "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+            "state": "0: no measurement (fog_states.py): 0",
+            "state_source": "archive/detect/fog_states.json"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -20038,10 +20136,10 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg001_black",
+    "bg_picture": "adv_still_042",
     "bg_music": "",
     "se": "",
-    "character": "subaru_winter01",
+    "character": "subaru_prison01",
     "character_image": "",
     "motion": "",
     "voice": "advs_subaru_101hon_030617",
@@ -20051,7 +20149,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "playfxstate,adv_ef_black_fog,0",
       ""
     ],
     "branch_list": [
@@ -20093,15 +20191,40 @@
       },
       "data_bg": "adv_bg154a_prison",
       "bg_score": null,
-      "shown": "speaker",
-      "outfit_vote": {
-        "subaru": {
-          "outfit": "subaru_winter01"
-        }
-      },
+      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
+      "shown": "override",
       "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_black_fog,0",
+          "class": "playfx_fog",
+          "confidence": "medium",
+          "evidence": {
+            "note": "black fog continues on this line: chapter 3 review 2026-11-23: Godorof's cell darkens from 233 (934 s), the cell faint behind Subaru on 236, Godorof on black on 237, the scene's last line",
+            "overlay": "archive/detect/fog.json",
+            "episode": 9,
+            "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+            "state": "0: no measurement (fog_states.py): 0",
+            "state_source": "archive/detect/fog_states.json"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "override": {
+        "was": {
+          "character": ""
+        },
+        "reason": "Subaru in stripes, dimmed in the fog (957 s); the fog episode left the line with no card."
+      }
     }
   },
   {
@@ -20111,7 +20234,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg001_black",
+    "bg_picture": "adv_still_042",
     "bg_music": "",
     "se": "",
     "character": "governor01",
@@ -20124,7 +20247,7 @@
     "msg_character": "ゴドロフ",
     "command": [
       "",
-      "",
+      "playfxstate,adv_ef_black_fog,0",
       ""
     ],
     "branch_list": [
@@ -20166,10 +20289,40 @@
       },
       "data_bg": "adv_bg154a_prison",
       "bg_score": null,
-      "shown": "speaker",
+      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
+      "shown": "override",
       "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_black_fog,0",
+          "class": "playfx_fog",
+          "confidence": "medium",
+          "evidence": {
+            "note": "black fog continues on this line: chapter 3 review 2026-11-23: Godorof's cell darkens from 233 (934 s), the cell faint behind Subaru on 236, Godorof on black on 237, the scene's last line",
+            "overlay": "archive/detect/fog.json",
+            "episode": 9,
+            "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+            "state": "0: no measurement (fog_states.py): 0",
+            "state_source": "archive/detect/fog_states.json"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "override": {
+        "was": {
+          "character": ""
+        },
+        "reason": "Godorof on black (970 s), the scene's last line; the fog episode left the line with no card."
+      }
     }
   }
 ]

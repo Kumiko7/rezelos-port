@@ -46,30 +46,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 304102,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 1,
-            "transition_id": 1,
-            "next_scenario_id": 144,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -107,7 +83,62 @@
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "music": "bgm_adv_fuon02_cd2_14",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 304101,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 1,
+                  "transition_id": 1,
+                  "next_scenario_id": 2,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 304102,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 1,
+                  "transition_id": 1,
+                  "next_scenario_id": 144,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Scene 32 (本編：True) hung off line 1 as a labelless fork; now reached from 142."
+      }
     }
   },
   {
@@ -3851,7 +3882,7 @@
           {
             "uniq_id": 48,
             "transition_id": 1,
-            "next_scenario_id": 49,
+            "next_scenario_id": 142,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -3907,7 +3938,60 @@
       },
       "data_character": "subaru01",
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "やっぱ、オットーか、リカードたちだよな",
+              "msg_quote_subject": "友を頼る",
+              "transition_list": [
+                {
+                  "uniq_id": 48,
+                  "transition_id": 1,
+                  "next_scenario_id": 49,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "オッサンはどうだ?\n前回、最後に俺を庇ってくれたし………",
+              "msg_quote_subject": "牢名主を頼る",
+              "transition_list": [
+                {
+                  "uniq_id": 48,
+                  "transition_id": 1,
+                  "next_scenario_id": 49,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "The 牢名主を頼る option (branch 1) led to 49, the 友を頼る reply; the recording takes it at 472.8 s (the replay copy 141) and goes on with 142 「悪人じゃないのは間違いない……」."
       },
       "pre_wiki": {
         "gain_points": [
@@ -5684,7 +5768,7 @@
           0,
           0,
           0,
-          0
+          250
         ],
         "quote_voice": "",
         "type": 0,
@@ -5707,7 +5791,7 @@
         "gain_points": [
           0,
           0,
-          0,
+          250,
           0
         ],
         "quote_voice": "",
@@ -5765,8 +5849,8 @@
           70
         ],
         "faces": [
-          "int_down",
-          "int_down"
+          "charm_up",
+          "nori_up"
         ]
       },
       "points": [
@@ -5816,6 +5900,44 @@
           "称賛する"
         ],
         "faces": []
+      },
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            0,
+            0,
+            0,
+            250
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/190709",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        },
+        "1": {
+          "gain_points": [
+            0,
+            0,
+            250,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/190709",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        }
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -5948,10 +6070,10 @@
           {
             "uniq_id": 69,
             "transition_id": 1,
-            "next_scenario_id": 69,
+            "next_scenario_id": 72,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -5996,7 +6118,38 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 69,
+                  "transition_id": 1,
+                  "next_scenario_id": 69,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Gap: the 釈明する path ends on 「話を戻してもいいか？」, the twin of 71 on the 称賛する path (sb_..bFwNNI 209.2, reload of 67)."
+      }
     }
   },
   {
@@ -8591,7 +8744,7 @@
       "video": "sb_qNgOEbFwNNI",
       "t": 342.667,
       "ocr": "よし、まずはリカードたちのところに\nいってみよう",
-      "scene": 6030,
+      "scene": 31,
       "server_match": null,
       "server_text": null,
       "points": [
@@ -8619,7 +8772,11 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "scene": 6030
+        },
+        "reason": "The リカードたち reply of the choice at 52 (scene 31); tagged 6030, so both options seemed to enter オットーver. and key 101002 (target 8030) locked nothing."
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -10577,7 +10734,7 @@
         "uniq_id": 0,
         "branch_id": 0,
         "gain_points": [
-          0,
+          250,
           0,
           0,
           0
@@ -10602,7 +10759,7 @@
         "branch_id": 0,
         "gain_points": [
           0,
-          0,
+          250,
           0,
           0
         ],
@@ -10661,8 +10818,8 @@
           143
         ],
         "faces": [
-          "int_down",
-          "int_down"
+          "int_up",
+          "courage_up"
         ]
       },
       "points": [
@@ -10707,6 +10864,44 @@
           "確実なところを"
         ],
         "faces": []
+      },
+      "wiki_choice": {
+        "0": {
+          "gain_points": [
+            250,
+            0,
+            0,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/190709",
+          "status": "confirmed_by_frame",
+          "evidence": "bar_change",
+          "magnitude_verified": true
+        },
+        "1": {
+          "gain_points": [
+            0,
+            250,
+            0,
+            0
+          ],
+          "ours_gain_points": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "https://gamerch.com/re-zero-rezelos/entry/190709",
+          "status": "confirmed_by_frame",
+          "evidence": "arrows_sign_pattern",
+          "magnitude_verified": false
+        }
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -12228,10 +12423,10 @@
           {
             "uniq_id": 140,
             "transition_id": 1,
-            "next_scenario_id": 141,
+            "next_scenario_id": 140,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": ""
+            "next_scenario_label": "FINISH"
           }
         ]
       }
@@ -12262,155 +12457,36 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
-      },
-      "data_bg_music": "",
-      "data_se": ""
-    }
-  },
-  {
-    "uniq_id": 304100010141,
-    "scenario_id": 141,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg156a_prison",
-    "bg_music": "",
-    "se": "",
-    "character": "subaru_prison01",
-    "character_image": "",
-    "motion": "AC_subaru_prison01_act_suneru",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0",
-    "msg_text": "とにかく、誰かに相談してみるか",
-    "msg_character": "スバル",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "やっぱ、オットーか、リカードたちだよな",
-        "msg_quote_subject": "友を頼る",
-        "transition_list": [
-          {
-            "uniq_id": 141,
-            "transition_id": 1,
-            "next_scenario_id": 142,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "オッサンはどうだ?\n前回、最後に俺を庇ってくれたし……",
-        "msg_quote_subject": "牢名主を頼る",
-        "transition_list": [
-          {
-            "uniq_id": 141,
-            "transition_id": 1,
-            "next_scenario_id": 142,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ],
-    "_src": {
-      "video": "sb_qNgOEbFwNNI",
-      "t": 472.833,
-      "ocr": "とにかく、誰かに相談してみるか",
-      "scene": 8030,
-      "server_match": 100.0,
-      "server_text": "とにかく、誰かに相談してみるか",
-      "choice": {
-        "labels": [
-          "友を頼る",
-          "牢名主を頼る"
-        ],
-        "taken": 1,
-        "replies": [
-          "やっぱ、オットーか、リカードたちだよな",
-          "オッサンはどうだ?\n前回、最後に俺を庇ってくれたし……"
-        ],
-        "shown": 5.5,
-        "faces": [
-          "int_down",
-          "int_down"
-        ]
-      },
-      "points": [
-        250,
-        0,
-        0,
-        0
-      ],
-      "data_bg": "adv_bg154a_prison",
-      "bg_score": null,
-      "card": "subaru_shirt01",
-      "card_score": 0.603,
-      "card_motion": "ac_subaru_shirt01_act_suneru",
-      "data_motion": "AC_subaru01_act_unazuku",
-      "motion_d6": [
-        "act_suneru",
-        "low: below lead",
-        1
-      ],
-      "shown": "card",
-      "outfit_vote": {
-        "subaru": {
-          "outfit": "subaru_gown01"
-        }
-      },
-      "data_character": "subaru01",
-      "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
-      },
-      "pre_wiki": {
-        "gain_points": [
-          [
-            0,
-            0,
-            0,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            0
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 140,
+                  "transition_id": 1,
+                  "next_scenario_id": 141,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
           ]
-        ],
-        "labels": [
-          "友を頼る",
-          "牢名主を頼る"
-        ],
-        "faces": []
+        },
+        "reason": "The リカードver. route (8030, an END scene) ends here; the recorder then reloads the 友を頼る/牢名主を頼る choice (141, a replay copy, removed)."
       },
       "data_bg_music": "",
       "data_se": ""
@@ -12457,10 +12533,10 @@
           {
             "uniq_id": 142,
             "transition_id": 1,
-            "next_scenario_id": 142,
+            "next_scenario_id": 144,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -12469,7 +12545,7 @@
       "video": "sb_qNgOEbFwNNI",
       "t": 479.0,
       "ocr": "悪人じゃないのは間違いない。\n監獄暮らしも長いみたいだったから。\n何かヒントが聞けるかも、だ",
-      "scene": 8030,
+      "scene": 20,
       "server_match": null,
       "server_text": null,
       "points": [
@@ -12497,7 +12573,47 @@
       },
       "data_character": "subaru01",
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 142,
+                  "transition_id": 1,
+                  "next_scenario_id": 142,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ],
+          "scene": 8030
+        },
+        "reason": "After the 牢名主を頼る reply the recording goes straight on into scene 32 (本編：True) at 486.8 s; the build had finished 142 and hung 144 off line 1.; The 牢名主を頼る reply (after the choice at 48, scene 20, 479 s); tagged 8030 by the build. Key 102001 (target scene 32, 本編：True) locks that option.",
+        "removed": [
+          {
+            "scenario_id": 141,
+            "msg_text": "とにかく、誰かに相談してみるか",
+            "video": "sb_qNgOEbFwNNI",
+            "t": 472.833,
+            "moved": {},
+            "reason": "Replay copy of the 友を頼る/牢名主を頼る choice (48): sb_..bFwNNI 472.8 s, after the リカードver. route ended (140); the recording takes 牢名主を頼る here (48 branch 1 now leads to 142)."
+          }
+        ]
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -12817,7 +12933,7 @@
     "bg_picture": "adv_bg158a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_uru_kuzu",
     "voice": "",
@@ -12880,6 +12996,9 @@
         "subaru": {
           "outfit": "subaru_prison01"
         }
+      },
+      "override": {
+        "outfit_swap": "The skinny prisoner (痩せた囚人, prisoner02: messy brown hair, stripes) read as Subaru in stripes on 75 of his lines. A frame of each (1 s in) shows him on 54, nobody on 18 (no card yet, or a fade), and another card on 3, set by line (3048:189 zelga01, 3049:114 prisoner01, 3057:229 a crossfade, left to the Haiku stage); none shows Subaru (2026-11-23)."
       },
       "data_bg_music": "",
       "data_se": "",
@@ -12990,7 +13109,7 @@
     "bg_picture": "adv_bg158a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -13046,6 +13165,9 @@
         "subaru": {
           "outfit": "subaru_prison01"
         }
+      },
+      "override": {
+        "outfit_swap": "The skinny prisoner (痩せた囚人, prisoner02: messy brown hair, stripes) read as Subaru in stripes on 75 of his lines. A frame of each (1 s in) shows him on 54, nobody on 18 (no card yet, or a fade), and another card on 3, set by line (3048:189 zelga01, 3049:114 prisoner01, 3057:229 a crossfade, left to the Haiku stage); none shows Subaru (2026-11-23)."
       },
       "data_bg_music": "",
       "data_se": ""

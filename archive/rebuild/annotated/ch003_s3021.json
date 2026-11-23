@@ -46,30 +46,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 302102,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 1,
-            "transition_id": 1,
-            "next_scenario_id": 167,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -107,7 +83,62 @@
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "music": "bgm_adv_fuon01_cd2_03",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 302101,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 1,
+                  "transition_id": 1,
+                  "next_scenario_id": 2,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 302102,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 1,
+                  "transition_id": 1,
+                  "next_scenario_id": 167,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "The リカードたち reply (167) hung off line 1; it belongs to the オットー/リカードたち route choice at 63 (choices entry)."
+      }
     }
   },
   {
@@ -5665,13 +5696,37 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
+        "msg_quote": "オットーだな……一緒に巻き込まれて、\n何か気付いてるかもしれねぇし",
+        "msg_quote_subject": "オットー",
         "transition_list": [
           {
             "uniq_id": 63,
             "transition_id": 1,
             "next_scenario_id": 64,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      },
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "リカードたちだな……\nいざって時に頼れるのは腕っ節だ",
+        "msg_quote_subject": "リカードたち",
+        "transition_list": [
+          {
+            "uniq_id": 63,
+            "transition_id": 1,
+            "next_scenario_id": 167,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5715,7 +5770,36 @@
       },
       "data_character": "subaru01",
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 63,
+                  "transition_id": 1,
+                  "next_scenario_id": 64,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "The オットー/リカードたち route choice (分岐発生, sb_4M0_bUcwicY 207-212: takes オットー, 本編：オットーver.へ移行); at 373.0 s the recording plays the リカードたち side (167, then scene 8030). The build read it as a plain line and hung 167 off line 1."
       },
       "data_bg_music": "",
       "data_se": "",
@@ -5749,7 +5833,28 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "choice": {
+        "labels": [
+          "オットー",
+          "リカードたち"
+        ],
+        "taken": 0,
+        "replies": [
+          "オットーだな……一緒に巻き込まれて、\n何か気付いてるかもしれねぇし",
+          "リカードたちだな……\nいざって時に頼れるのは腕っ節だ"
+        ],
+        "shown": null,
+        "route": true,
+        "next": [
+          64,
+          167
+        ],
+        "faces": [
+          "int_down",
+          "int_down"
+        ]
+      }
     }
   },
   {
@@ -10713,10 +10818,10 @@
           {
             "uniq_id": 118,
             "transition_id": 1,
-            "next_scenario_id": 118,
+            "next_scenario_id": 138,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -10753,7 +10858,36 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 118,
+                  "transition_id": 1,
+                  "next_scenario_id": 118,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Gap: the オットーver. path (6030, not an END scene in 3021) ends on 「あのオッサンとはトラブルを起こさないに、越したことはねぇな……」, the twin of 137, the last line of scene 31 before scene 40 (囚人番号231番, the END). The recorder reloaded at 363 s."
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -11067,7 +11201,7 @@
     "bg_picture": "adv_bg158a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_uru",
     "voice": "",
@@ -15000,7 +15134,7 @@
       "video": "sb_4M0_bUcwicY",
       "t": 373.0,
       "ocr": "王選では敵陣営とはいえ、\n気のいい連中だからこういうときは\n協力してくれるはず……」",
-      "scene": 40,
+      "scene": 32,
       "server_match": null,
       "server_text": null,
       "points": [
@@ -15027,7 +15161,11 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "scene": 40
+        },
+        "reason": "The リカードたち reply of the choice at 63 (scene 32); tagged 40 by the build."
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -15500,9 +15638,9 @@
     "bg_picture": "adv_bg158a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_nayamu",
+    "motion": "AC_prisoner02_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -15855,7 +15993,7 @@
     "bg_picture": "adv_bg158a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_unazuku02",
     "voice": "",
@@ -16123,7 +16261,7 @@
     "bg_picture": "adv_bg158a_prison",
     "bg_music": "bgm_adv_battle01_cd2_12",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_uru",
     "voice": "",
@@ -16376,7 +16514,7 @@
     "bg_picture": "adv_bg158a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_uru_kuzu",
     "voice": "",
@@ -16723,7 +16861,7 @@
     "bg_picture": "adv_bg158a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_uru",
     "voice": "",
@@ -16992,7 +17130,7 @@
     "bg_picture": "adv_bg158a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_uru",
     "voice": "",
@@ -17233,7 +17371,7 @@
     "bg_picture": "adv_bg158a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "prisoner02",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -19725,10 +19863,10 @@
           {
             "uniq_id": 220,
             "transition_id": 1,
-            "next_scenario_id": 220,
+            "next_scenario_id": 138,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -19765,7 +19903,36 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 220,
+                  "transition_id": 1,
+                  "next_scenario_id": 220,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Gap: the リカードver. path (8030, not an END scene in 3021) ends on the same twin of 137 (sb_4M0_bUcwicY 503.8, then the reload of 58 at 514 s); it rejoins scene 40."
       },
       "data_bg_music": "",
       "data_se": "",

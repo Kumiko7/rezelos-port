@@ -59,7 +59,7 @@ OVERRIDES = os.path.join(ARCHIVE, '..', 'analysis', 'overrides', 'lines.json')
 # line's motion blanked, and while open an apply may change motions there but stops on any other change. --relock
 # closes it (docs/notes/ch1-lock.md, "Motions only").
 LOCK = os.path.join(ARCHIVE, '..', 'analysis', 'overrides', 'ch1_lock.json')
-LOCKED = re.compile(r'ch00[0-2]_s\d+\.json$')        # chapters 0-1 (2026-11-18), chapter 2 (2026-11-22)
+LOCKED = re.compile(r'ch00[0-3]_s\d+\.json$')        # chapters 0-1 (2026-11-18), chapter 2 (2026-11-22), chapter 3 (2026-11-23)
 CARD_MIN, CARD_MARGIN = 0.6, 0.03
 OPEN_SET_MIN = 0.8                      # a pick from outside the line's cast families needs more. 0.65 when the open set
                                         # was tried only on weak lines (of 10 confident ones, the 2 wrong scored 0.61 and
@@ -298,9 +298,13 @@ def apply_outfit_swaps(lines, entries, stats):
     "reason"}. Every cast entry `from` becomes `to`, its act carried over (motion_for), after the scene outfit votes.
     For a look-alike the cards confuse all through a part of the story, checked on a frame of every scene it is in
     (chapter 3: subaru_gown01, a grey robe, on 1,261 lines that show the prison stripes). Single lines that really
-    wear `from` take a 'lines' override, which applies after this."""
+    wear `from` take a 'lines' override, which applies after this. Optional "speaker" (2026-11-23): only the lines that
+    name speaker (msg_character), for a speaker whose card the detector reads as another (chapter 3: 痩せた囚人, prisoner02,
+    read as subaru_prison01). Entries apply in order."""
     for e in entries:
         for x in lines:
+            if e.get('speaker') and x.get('msg_character') != e['speaker']:
+                continue
             cast = x['character'].split(NL) if x.get('character') else []
             if e['from'] not in [c.strip() for c in cast]:
                 continue
@@ -1248,7 +1252,8 @@ def apply_removals(lines, entries, stats):
         if not x:
             continue
         nxt = [(b.get('transition_list') or [{}])[0].get('next_scenario_id') for b in x['branch_list']]
-        y = next((z for z in lines if z['scenario_id'] == nxt[0]), None) if len(nxt) == 1 else None
+        # one successor; a replay copy of a choice whose options both lead to one line counts (3041:141, 2026-11-23)
+        y = next((z for z in lines if z['scenario_id'] == nxt[0]), None) if len(set(nxt)) == 1 else None
         if not y or x.get('is_root'):
             stats['remove: not one successor'] += 1
             print('override: cannot remove', e['section'], x['scenario_id'], '(a root, or not exactly one successor)')

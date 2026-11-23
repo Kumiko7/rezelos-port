@@ -58,6 +58,9 @@ scores cannot separate (`ch1-lock.md`).
   of every scene that has `from` (two per scene on one contact sheet), and swap only when none shows it. A line that
   really wears `from` takes a `lines` override, which applies after the swap.
 - Chapter 3 (2026-11-22): subaru_gown01 (a grey robe) on 1,261 lines, every sampled frame the prison stripes.
+- `"speaker": "<msg_character>"` (optional, 2026-11-23): only that speaker's lines, for a speaker whose card the detector
+  reads as another. Check a frame of every such line first. Chapter 3: 痩せた囚人 subaru_prison01 -> prisoner02 (75),
+  ティビー ram01 / ram_childhood01 / citizen_girl01 -> tibby_prison01 (64). Entries apply in order (the gown swap first).
 
 ### `lines`: published fields of one line
 
@@ -107,7 +110,8 @@ For a **partly typed copy**: the build kept a mid-typing reading of the next lin
 the next line starts with its text, a few seconds before it; its bubble has no page arrow). `override_stub.py remove
 <section> <id>` prints the entry.
 
-- Every transition to the line continues at its one successor (a line with several branches, or a root, is refused).
+- Every transition to the line continues at its one successor (a root, or a line whose branches lead to different lines, is
+  refused; a choice copy whose options all lead to one line is accepted, 2026-11-23).
 - The successor takes the line's `voice`, `bg_music` and `se`, and its non-empty `command` slots, where it has none.
 - The line goes from both the annotated and the published file; the successor's `_src.override.removed` keeps it.
 - `review_lines.py script` marks candidates (⚠PARTIAL COPY). Check the bubble before removing one: a finished line

@@ -8390,7 +8390,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "playfxstate,adv_ef_black_fog,0",
       ""
     ],
     "branch_list": [
@@ -8438,6 +8438,8 @@
       ],
       "data_bg": "adv_bg154a_prison",
       "bg_score": 0.548,
+      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": "subaru_prison01",
       "card_score": 0.645,
       "card_motion": "ac_subaru_prison01_act_punpun",
@@ -8455,7 +8457,29 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_black_fog,0",
+          "class": "playfx_fog",
+          "confidence": "medium",
+          "evidence": {
+            "note": "black fog enters on this line: chapter 3 review 2026-11-23: the cell and both cards darken from 91 (474 s; 90 lit), black on 94-96, and 97 (the guard, the scene's last line) stands on black",
+            "overlay": "archive/detect/fog.json",
+            "episode": 8,
+            "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+            "state": "0: no measurement (fog_states.py): 0",
+            "state_source": "archive/detect/fog_states.json"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -8478,7 +8502,7 @@
     "msg_character": "太った看守",
     "command": [
       "",
-      "",
+      "playfxstate,adv_ef_black_fog,0",
       ""
     ],
     "branch_list": [
@@ -8527,6 +8551,7 @@
       "data_bg": "adv_bg154a_prison",
       "bg_score": 1.0,
       "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.57,
       "shown": "speaker",
@@ -8537,7 +8562,29 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_black_fog,0",
+          "class": "playfx_fog",
+          "confidence": "medium",
+          "evidence": {
+            "note": "black fog continues on this line: chapter 3 review 2026-11-23: the cell and both cards darken from 91 (474 s; 90 lit), black on 94-96, and 97 (the guard, the scene's last line) stands on black",
+            "overlay": "archive/detect/fog.json",
+            "episode": 8,
+            "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+            "state": "0: no measurement (fog_states.py): 0",
+            "state_source": "archive/detect/fog_states.json"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -8560,7 +8607,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "quake,cardquake",
+      "playfxstate,adv_ef_black_fog,0<br>quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -8609,6 +8656,7 @@
       "data_bg": "adv_bg154a_prison",
       "bg_score": 1.0,
       "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "shown": "speaker",
       "data_character": "subaru01\nprisoner01",
       "outfit_vote": {
@@ -8624,6 +8672,21 @@
         ""
       ],
       "commands": [
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_black_fog,0",
+          "class": "playfx_fog",
+          "confidence": "medium",
+          "evidence": {
+            "note": "black fog continues on this line: chapter 3 review 2026-11-23: the cell and both cards darken from 91 (474 s; 90 lit), black on 94-96, and 97 (the guard, the scene's last line) stands on black",
+            "overlay": "archive/detect/fog.json",
+            "episode": 8,
+            "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+            "state": "0: no measurement (fog_states.py): 0",
+            "state_source": "archive/detect/fog_states.json"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 1,
           "command": "quake,cardquake",
@@ -8651,7 +8714,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg001_black",
+    "bg_picture": "adv_bg157c_prison",
     "bg_music": "",
     "se": "",
     "character": "prisonguard01",
@@ -8664,7 +8727,7 @@
     "msg_character": "太った看守",
     "command": [
       "",
-      "",
+      "playfxstate,adv_ef_black_fog,0",
       ""
     ],
     "branch_list": [
@@ -8712,6 +8775,8 @@
       ],
       "data_bg": "adv_bg154a_prison",
       "bg_score": 1.0,
+      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.022,
       "shown": "speaker",
@@ -8722,7 +8787,29 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_black_fog,0",
+          "class": "playfx_fog",
+          "confidence": "medium",
+          "evidence": {
+            "note": "black fog continues on this line: chapter 3 review 2026-11-23: the cell and both cards darken from 91 (474 s; 90 lit), black on 94-96, and 97 (the guard, the scene's last line) stands on black",
+            "overlay": "archive/detect/fog.json",
+            "episode": 8,
+            "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+            "state": "0: no measurement (fog_states.py): 0",
+            "state_source": "archive/detect/fog_states.json"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -8732,7 +8819,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg001_black",
+    "bg_picture": "adv_bg157c_prison",
     "bg_music": "",
     "se": "",
     "character": "subaru_prison01",
@@ -8745,7 +8832,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "playfxstate,adv_ef_black_fog,0",
       ""
     ],
     "branch_list": [
@@ -8793,6 +8880,8 @@
       ],
       "data_bg": "adv_bg154a_prison",
       "bg_score": 1.0,
+      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.022,
       "shown": "speaker",
@@ -8803,7 +8892,29 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_black_fog,0",
+          "class": "playfx_fog",
+          "confidence": "medium",
+          "evidence": {
+            "note": "black fog continues on this line: chapter 3 review 2026-11-23: the cell and both cards darken from 91 (474 s; 90 lit), black on 94-96, and 97 (the guard, the scene's last line) stands on black",
+            "overlay": "archive/detect/fog.json",
+            "episode": 8,
+            "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+            "state": "0: no measurement (fog_states.py): 0",
+            "state_source": "archive/detect/fog_states.json"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -8813,7 +8924,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg001_black",
+    "bg_picture": "adv_bg157c_prison",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -8826,7 +8937,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "playfxstate,adv_ef_black_fog,0",
       ""
     ],
     "branch_list": [
@@ -8870,12 +8981,36 @@
       ],
       "data_bg": "adv_bg154a_prison",
       "bg_score": 1.0,
+      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.004,
       "shown": "narration",
       "data_character": "subaru01\nprisoner01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_black_fog,0",
+          "class": "playfx_fog",
+          "confidence": "medium",
+          "evidence": {
+            "note": "black fog continues on this line: chapter 3 review 2026-11-23: the cell and both cards darken from 91 (474 s; 90 lit), black on 94-96, and 97 (the guard, the scene's last line) stands on black",
+            "overlay": "archive/detect/fog.json",
+            "episode": 8,
+            "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+            "state": "0: no measurement (fog_states.py): 0",
+            "state_source": "archive/detect/fog_states.json"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -8885,7 +9020,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg141a_roswaal",
+    "bg_picture": "adv_bg157c_prison",
     "bg_music": "",
     "se": "",
     "character": "ram01",
@@ -8898,7 +9033,7 @@
     "msg_character": "太った看守",
     "command": [
       "",
-      "",
+      "playfxstate,adv_ef_black_fog,0",
       ""
     ],
     "branch_list": [
@@ -8946,6 +9081,8 @@
       ],
       "data_bg": "adv_bg154a_prison",
       "bg_score": 0.63,
+      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": "ram01",
       "card_score": 0.691,
       "data_character": "subaru01\nprisoner01",
@@ -8963,7 +9100,29 @@
         }
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_black_fog,0",
+          "class": "playfx_fog",
+          "confidence": "medium",
+          "evidence": {
+            "note": "black fog continues on this line: chapter 3 review 2026-11-23: the cell and both cards darken from 91 (474 s; 90 lit), black on 94-96, and 97 (the guard, the scene's last line) stands on black",
+            "overlay": "archive/detect/fog.json",
+            "episode": 8,
+            "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
+            "state": "0: no measurement (fog_states.py): 0",
+            "state_source": "archive/detect/fog_states.json"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {

@@ -46,6 +46,14 @@ EPISODE_SECTIONS_CH2 = {
     'エミリア5': [2024], 'エミリア6': [2025], 'エミリア11前編': [2043],
     'ロズワール3': [2711], 'ロズワール4': [2712], 'ロズワール5': [2713], 'ラインハルト8': [2611],
 }
+# chapter 3 (新章1, 2026-11-23), from the section names (route + 第N話) of the master data; 本編1 holds 監獄王 第1話 (3011's
+# scene 2010), and IFルート：ラインハルト is a branch inside 3211
+EPISODE_SECTIONS_CH3 = {
+    '本編1': [3011], '本編2': [3012], '本編3': [3021], '本編4': [3022], '本編5': [3031], '本編6': [3032], '本編7': [3033],
+    '本編8': [3041], '本編11': [3051], 'True9': [3042], 'True10': [3043], 'True12': [3052], 'True13': [3053],
+    'オットー9': [3046], 'オットー10': [3047], 'オットー12': [3056], 'リカード9': [3048], 'リカード10': [3049],
+    'リカード12': [3058], '監獄王2': [3211], '監獄王3': [3212],
+}
 EPISODE_SECTIONS = EPISODE_SECTIONS_CH1
 MATCH_MIN = 0.62
 # a detected face may confirm a wiki value only if, among the options whose gain the points bar confirmed, that face
@@ -330,7 +338,7 @@ def main():
     a = ap.parse_args()
     global CHAPTER, EPISODE_SECTIONS
     CHAPTER = a.chapter
-    EPISODE_SECTIONS = {1: EPISODE_SECTIONS_CH1, 2: EPISODE_SECTIONS_CH2}[CHAPTER]
+    EPISODE_SECTIONS = {1: EPISODE_SECTIONS_CH1, 2: EPISODE_SECTIONS_CH2, 3: EPISODE_SECTIONS_CH3}[CHAPTER]
     wiki = json.load(open(WIKI(), encoding='utf-8'))['choices']
     ours = load_ours()
     match, ambiguous = assign(wiki, ours)

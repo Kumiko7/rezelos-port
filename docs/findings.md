@@ -984,6 +984,27 @@ offered as choices in play mode.
   "act,face" pairs part by part): 1,261 lines, nothing else moved. Rule for later chapters: a chapter-wide wrong value
   is fixed once from a per-scene sample, not line by line (x4-chapter-pipeline.md, manual step 2).
 
+### Chapter 3's manual pass and lock (2026-11-23, `docs/notes/ch3-manual-pass.md`)
+
+- Chapter 3 is locked (`ch00[0-3]`, 105 sections). Report: gaps 17 -> 0, progression issues 4 -> 0, hard errors 1 -> 0,
+  Haiku items 225 -> 158.
+- **A FINISH in an END scene is a route's ending** (`find_dead_ends.py`), unless a sibling branch has its twin. Seven of
+  chapter 3's "gaps" were route ENDs in scenes numbered below the section's last.
+- **Three route choices read as plain lines**, found by the forks hung off line 1 (3011's IF：監獄王 at 152, 3021:63) and
+  a choice whose options both led to one line (3041:48). The IF's entry is on the frames of its own recording
+  (ルートが変化した 17 s in).
+- **A route is cleared on the most specific route its path passed** (inferred): 3021's True path runs from its
+  本編：True scene into the 本編 END, and 3042 asks for 3021 cleared on True. `build_data.py` `refine_route`,
+  `progress.js` `endRoute` with the play's scenes. No play change in chapters 0-2.
+- **A key naming two scenes** (3041's 「脱獄の相談相手は……」, scenes 31 and 32) targets the one on another route than its
+  source scene, as every other key does.
+- **Speaker look-alikes, chapter-wide.** The skinny prisoner (prisoner02) read as Subaru in stripes on 75 lines, Tibby
+  in stripes read as Ram, young Ram or the citizen girl on 64. Each checked on a frame of every line and fixed by an
+  `outfit_swaps` entry with a `speaker` (new). Counting a speaker's cast across the chapter finds these quickly.
+- **Fog in chapter 3**: three dark-cell death scenes are episodes; the sewer and the swim are black screens (61 labels).
+- **Wiki choices for 新章1** (`archive/external/choices_ch3.json`): 70 options checked against the gain arrows, all
+  agree.
+
 ## Re-running the pipeline
 
 Run Python scripts with `python -I` (isolated: a script folder must never shadow a standard module).

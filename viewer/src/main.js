@@ -420,7 +420,10 @@ async function main() {
     // cleared on the route of the scene it ended in (shell/progress.js: section locks, keys); with the story locks on, only
     // the sections that this opens (or that were open) are offered
     if (shell) {
-      shell.markCleared(s, last);
+      // the scenes of this play of the section (the history back to where it entered it): the route it is cleared on
+      const k = history.findLastIndex(h => h.section?.id !== section.id);
+      const played = history.slice(k + 1).map(h => h.line?._src?.scene);
+      shell.markCleared(s, last, played);
       const open = x => shell.prog.sectionOpen(x);
       cands = cands.filter(open);
       follows = follows.filter(open);
@@ -428,7 +431,7 @@ async function main() {
       // the game offers no choice here: the chart's NEXT is the section the route just ended on leads to
       // (shell/progress.js routeNext). The picker below is left for what that does not decide.
       if (!pick && !follows.length) {
-        const next = shell.prog.routeNext(s, last, cands);
+        const next = shell.prog.routeNext(s, last, cands, played);
         if (next && open(next)) pick = next;
       }
       if (!pick) pick = follows.length === 1 ? follows[0] : cands.length === 1 ? cands[0] : null;
