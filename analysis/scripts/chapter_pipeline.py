@@ -131,6 +131,15 @@ def py(script, *a):
                  else os.path.join(ROOT, script)] + list(a)
 
 
+def open_quakes(ctx):
+    """check_detect.py arguments for the chapters whose quake events may lack a verdict: this one, and every chapter
+    whose lane finished its reviews stage (what no rule decided waits for its Haiku stage; chapter_report.py counts it).
+    2026-11-23: chapter 4's backgrounds check failed on chapter 3's 105 events left for review."""
+    chs = {ctx.n} | {int(m) for m in (os.path.basename(os.path.dirname(f))[2:] for f in
+                                      glob.glob(os.path.join(D, 'batch', 'ch*', 'reviews.done'))) if m.isdigit()}
+    return [a for c in sorted(chs) for a in ('--open', str(c))]
+
+
 def publish_step(ctx, stage):
     """apply_detections.py from the build and the overlays, then the viewer's data."""
     with PUBLISH_LOCK:
@@ -230,7 +239,8 @@ def st_backgrounds(ctx):
             run(ctx, 'backgrounds', py('detect_bg.py', *ann))
             run(ctx, 'backgrounds', py('detect_points.py', *ann))   # the chapter's choice points, merged into points.json
         open(mark, 'w').write(time.strftime('%Y-%m-%d %H:%M'))
-    run(ctx, 'backgrounds', py('check_detect.py', '--bg', 'archive/detect/bg.json', '--points', 'archive/detect/points.json'))
+    run(ctx, 'backgrounds', py('check_detect.py', '--bg', 'archive/detect/bg.json', '--points', 'archive/detect/points.json',
+                               *open_quakes(ctx)))
     publish_step(ctx, 'backgrounds')
 
 
@@ -328,7 +338,7 @@ def st_commands(ctx):
             json.dump({**before, 'lines': {**keep, **got}}, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         note(ctx, f'commands: {len(got)} lines of the chapter, {len(keep)} others kept')
     # the chapter's quake verdicts are decided and applied in the reviews stage, after this one
-    run(ctx, 'commands', py('check_detect.py', '--open', str(ctx.n), '--unapplied', str(ctx.n)))
+    run(ctx, 'commands', py('check_detect.py', *open_quakes(ctx), '--unapplied', str(ctx.n)))
 
 
 def st_motions(ctx):
@@ -400,7 +410,7 @@ def st_reviews(ctx):
         run(ctx, 'reviews', py('fog_episodes.py', '--chapter', n))
         run(ctx, 'reviews', py('fog_states.py'))
         run(ctx, 'reviews', py('review_commands.py', '--chapter', n))
-        run(ctx, 'reviews', py('check_detect.py', '--open', n))      # applied in full; what no rule decided is left open
+        run(ctx, 'reviews', py('check_detect.py', *open_quakes(ctx)))   # applied in full; what no rule decided is left open
 
 
 def st_final(ctx):
