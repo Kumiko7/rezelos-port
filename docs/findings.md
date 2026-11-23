@@ -1005,6 +1005,11 @@ offered as choices in play mode.
 - **Wiki choices for 新章1** (`archive/external/choices_ch3.json`): 70 options checked against the gain arrows, all
   agree.
 
+- **Acts of the wrong model (2026-11-23).** 302 lines in chapters 1-3 played a motion named for another outfit (the
+  outfit decided after the motion stage), which the viewer cannot load: a frozen card. `match_motions` in the apply now
+  maps each part to the shown model's act of the same name, or drops it. Lines a manual pass leaves for the Haiku stage
+  go in `archive/detect/review_hints.json`; `review_lines.py prefill` flags them.
+
 ## Re-running the pipeline
 
 Run Python scripts with `python -I` (isolated: a script folder must never shadow a standard module).

@@ -96,9 +96,19 @@ another order than the rebuild (本編11 リカード/オットー, 監獄王2 �
 - Report: `archive/detect/batch/ch3/report.txt`. Left to the Haiku stage: 158 items (was 225; quakes 105, fog 0, text 38,
   flashes, sweeps, sounds).
 
+## Follow-up (same day)
+
+- **Hints for the Haiku stage.** `archive/detect/review_hints.json` lists 60 chapter 3 lines this pass left for a
+  per-line look (Tibby's 23 tibby01 lines, the lines whose sampled frame showed no card or a fade, 3057:229, the guard
+  cards 3058:79, 3059:180, 3212:101). `review_lines.py prefill` turns each into a flag ("manual pass: ...").
+- **Motions named for another model.** 406 motion parts in chapters 1-3 (302 lines) named a model other than the one
+  they play on: outfits chosen after the motion stage (scene votes, swaps, overrides) kept the old outfit's acts, and a
+  swap whose act the new model lacks left the old act in place. The viewer looks the name up on the shown model, so
+  those cards stood frozen. `match_motions` (the apply's last step) maps each to the shown model's act of the same
+  name (265) or drops it (141). Relocked; the diff of chapters 0-3 moved `motion` only.
+
 ## Open
 
 - Missing lines: the IF entry's two replies (3011), the dragon's second roar (3057).
 - Tibby's tibby01 lines, 3057:229, and the lines whose frame showed no card: Haiku stage.
 - Play-mode check of the locks.
-- The 4 motion parts on 3 lines from the gown swap; the guard cards 3049:230, 3059:180, 3212:101.

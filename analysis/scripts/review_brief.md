@@ -14,7 +14,8 @@ open, search or edit anything else, and do not write files. Below, `R` stands fo
 
 `R prefill <SEC>` first. It flags the lines the pipeline could not decide: text fixes held for review (each comes with
 its proposed fix 1: render it with `R shots` and accept or reject it like your own) and fog labels (bg flags, decided
-in step 5). Then `R events <SEC>` and `R effects <SEC>` list the section's open effect items; you decide them in step 5.
+in step 5), and the manual pass's hints (cast flags, "manual pass: ..."; check each on its frame like any flag of
+yours). Then `R events <SEC>` and `R effects <SEC>` list the section's open effect items; you decide them in step 5.
 
 ## 1. Read the script and flag
 

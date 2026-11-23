@@ -865,11 +865,13 @@ def open_items(name, lines):
 
 
 def cmd_prefill(sec):
-    """Flags for what the pipeline held for this stage: text fixes held for review (fix 1 = the corrected text) and
-    fog labels with no decision (bg). A line flagged before keeps its flags."""
+    """Flags for what the pipeline held for this stage: text fixes held for review (fix 1 = the corrected text), fog
+    labels with no decision (bg), and the manual pass's hints (archive/detect/review_hints.json, 2026-11-23: {"lines":
+    {line key: {section, kind, why}}}, lines a person left for a per-line look, e.g. a speaker's cast the chapter-wide
+    fix did not cover). A line flagged before keeps its flags; a hint adds its flag once."""
     name, sid, lines = section(sec)
     st = load_state(sid)
-    n_text = n_fog = 0
+    n_text = n_fog = n_hint = 0
     for k, v in overlay('text_fix.json').items():
         rv = v.get('review') or []
         if str(v.get('section')) != str(sid) or v['apply'] or 'dash' in rv or any(':' in str(r) for r in rv):
@@ -890,8 +892,19 @@ def cmd_prefill(sec):
                                                      f'decision. Decide it with: verdict {sid} #{it["n"]} fog|black (effects '
                                                      'shows its frames)'}], 'fixes': [], 'decision': None}
             n_fog += 1
+    for k, v in overlay('review_hints.json').items():
+        if str(v.get('section')) != str(sid):
+            continue
+        x = line_of(lines, k)
+        if not x:
+            continue
+        e = st['lines'].setdefault(str(x['scenario_id']), {'flags': [], 'fixes': [], 'decision': None})
+        why = 'manual pass: ' + v['why']
+        if not any(f.get('why') == why for f in e['flags']):
+            e['flags'].append({'kind': v.get('kind', 'cast'), 'by': 'prefill', 'why': why})
+            n_hint += 1
     save_state(sid, st)
-    print(f'prefilled {n_text} text flags (each with its proposed fix) and {n_fog} fog flags')
+    print(f'prefilled {n_text} text flags (each with its proposed fix), {n_fog} fog flags and {n_hint} manual-pass hints')
 
 
 def cmd_events(sec):

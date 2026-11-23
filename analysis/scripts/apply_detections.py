@@ -321,10 +321,40 @@ def apply_outfit_swaps(lines, entries, stats):
                         parts = [motion_for(e['to'], m) for m in motions[i].split(',')]
                         motions[i] = ','.join(m for m in parts if m)
             x['character'] = NL.join(cast)
-            if any(m.strip() for m in motions):
-                x['motion'] = NL.join(motions)
+            # (2026-11-23) also when no part survives: the old model's act would stay on the new model
+            x['motion'] = NL.join(motions) if any(m.strip() for m in motions) else ''
             src.setdefault('override', {}).setdefault('outfit_swap', e['reason'])
             stats[f"outfit swap {e['from']} -> {e['to']}"] += 1
+
+
+def match_motions(lines, stats):
+    """Last step (2026-11-23): every motion part names the model it plays on. An outfit chosen after the motion stage
+    (the scene votes, a swap, an override) left acts of the old outfit (AC_otto01_act_nayamu on otto_prison01); the viewer
+    and the client look the name up on the shown model, so it fails and the card stands frozen. Each such part becomes
+    the shown model's act of the same name (motion_for), or goes when it has none. _src.data_motion keeps the old value."""
+    for x in lines:
+        if not x.get('motion') or not x.get('character'):
+            continue
+        cast = [c.strip() for c in x['character'].split(NL)]
+        motions = x['motion'].split(NL)
+        changed = False
+        for i, m in enumerate(motions):
+            if i >= len(cast) or not cast[i] or not m.strip():
+                continue
+            parts = []
+            for part in m.split(','):
+                part = part.strip()
+                if part and re.match(r'(?i)AC_', part) and not part.lower().startswith(f'ac_{cast[i].lower()}_'):
+                    new = motion_for(cast[i], part)
+                    stats['motion part mapped' if new else 'motion part dropped'] += 1
+                    changed = True
+                    part = new
+                if part:
+                    parts.append(part)
+            motions[i] = ','.join(parts)
+        if changed:
+            x.setdefault('_src', {}).setdefault('data_motion', x['motion'])
+            x['motion'] = NL.join(motions) if any(m.strip() for m in motions) else ''
 
 
 def tagged_speakers():
@@ -1589,6 +1619,7 @@ def main():
         apply_scene_tags(lines, scene_tag_ovr.get(name, []), ovr_stats)
         if remove_ovr.get(name):
             lines[:] = apply_removals(lines, remove_ovr[name], ovr_stats)
+        match_motions(lines, ovr_stats)
         ann_text = json.dumps(lines, ensure_ascii=False, indent=2)
         for x in lines:
             x.pop('_src', None)
