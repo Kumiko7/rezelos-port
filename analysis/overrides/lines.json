@@ -1744,10 +1744,16 @@
       "t": 518.0,
       "set": {
         "character": "prisonguard01",
-        "motion": "AC_prisonguard01_act_egao_w"
+        "motion": "AC_prisonguard01_act_egao_w",
+        "command": [
+          "",
+          "",
+          ""
+        ],
+        "bg_picture": "adv_bg001_black"
       },
       "tag": "review",
-      "reason": "review (stronger model: the recording draws the fat guard (the speaker), not Ram); checked on archive\\review\\3022\\shots\\line_97_fix3.png; stronger model (2026-11-23): the face is a loop-only state of the model's controller (act_<x>_w with no act_<x>; AnimatorController layer 0 enters it from Any State like an act). No server line names one, so the name is inferred from the controller; it matches the recording on the render"
+      "reason": "review (stronger model: the recording draws the fat guard (the speaker), not Ram); checked on archive\\review\\3022\\shots\\line_97_fix3.png; stronger model (2026-11-23): the face is a loop-only state of the model's controller (act_<x>_w with no act_<x>; AnimatorController layer 0 enters it from Any State like an act). No server line names one, so the name is inferred from the controller; it matches the recording on the render; review of 3022, stronger model (2026-11-23): the scene's last line has the guard lit on plain black (sb_L9NDcSTNFYU 518-520: card 60.4, sides 4.6, no fog particles), so no fog command (the first line without one clears it) and adv_bg001_black"
     },
     {
       "section": "ch004_s4311.json",
@@ -1853,6 +1859,66 @@
       },
       "tag": "review",
       "reason": "review of 3022, stronger model (2026-11-23): the speaker name read into the text, 焦げ read as 無け, どのみち as とのみち; read on the sheet. Full-width brackets as the server text has them; the renderer check fails on the client indenting a bracketed line's later rows, not on the text"
+    },
+    {
+      "section": "ch003_s3022.json",
+      "scenario_id": 93,
+      "video": "sb_L9NDcSTNFYU",
+      "t": 500.833,
+      "set": {
+        "command": [
+          "",
+          "playfxstate,adv_ef_black_fog,1<br>quake,cardquake",
+          ""
+        ]
+      },
+      "tag": "review",
+      "reason": "review of 3022, stronger model (2026-11-23): the fog closes. Recording sb_L9NDcSTNFYU 486-520, line ends: the edges are black from #91 (0.1-1 of 255) and the cards go too, card area 15.5 on #92, 3.0 on #93, 0 on #94-96. That is the client's state _b: a fog started in _a and given trigger \"1\" closes to about 0.01 of the picture's brightness (docs/findings.md, black fog states). State 0 stays on #91-92, where the scene still shows through"
+    },
+    {
+      "section": "ch003_s3022.json",
+      "scenario_id": 94,
+      "video": "sb_L9NDcSTNFYU",
+      "t": 507.0,
+      "set": {
+        "command": [
+          "",
+          "playfxstate,adv_ef_black_fog,1",
+          ""
+        ]
+      },
+      "tag": "review",
+      "reason": "review of 3022, stronger model (2026-11-23): the fog closes. Recording sb_L9NDcSTNFYU 486-520, line ends: the edges are black from #91 (0.1-1 of 255) and the cards go too, card area 15.5 on #92, 3.0 on #93, 0 on #94-96. That is the client's state _b: a fog started in _a and given trigger \"1\" closes to about 0.01 of the picture's brightness (docs/findings.md, black fog states). State 0 stays on #91-92, where the scene still shows through"
+    },
+    {
+      "section": "ch003_s3022.json",
+      "scenario_id": 95,
+      "video": "sb_L9NDcSTNFYU",
+      "t": 511.167,
+      "set": {
+        "command": [
+          "",
+          "playfxstate,adv_ef_black_fog,1",
+          ""
+        ]
+      },
+      "tag": "review",
+      "reason": "review of 3022, stronger model (2026-11-23): the fog closes. Recording sb_L9NDcSTNFYU 486-520, line ends: the edges are black from #91 (0.1-1 of 255) and the cards go too, card area 15.5 on #92, 3.0 on #93, 0 on #94-96. That is the client's state _b: a fog started in _a and given trigger \"1\" closes to about 0.01 of the picture's brightness (docs/findings.md, black fog states). State 0 stays on #91-92, where the scene still shows through"
+    },
+    {
+      "section": "ch003_s3022.json",
+      "scenario_id": 96,
+      "video": "sb_L9NDcSTNFYU",
+      "t": 515.333,
+      "set": {
+        "command": [
+          "",
+          "playfxstate,adv_ef_black_fog,1",
+          ""
+        ]
+      },
+      "tag": "review",
+      "reason": "review of 3022, stronger model (2026-11-23): the fog closes. Recording sb_L9NDcSTNFYU 486-520, line ends: the edges are black from #91 (0.1-1 of 255) and the cards go too, card area 15.5 on #92, 3.0 on #93, 0 on #94-96. That is the client's state _b: a fog started in _a and given trigger \"1\" closes to about 0.01 of the picture's brightness (docs/findings.md, black fog states). State 0 stays on #91-92, where the scene still shows through"
     }
   ],
   "links": [

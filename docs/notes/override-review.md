@@ -286,6 +286,21 @@ uncommitted `apply_thought_style` with a newer `thought_brackets.json` (105 text
 published files and the lock were restored from `archive/backup/review_loopfaces_20261123`, and the entries go in with
 that session's next relock.
 
+**The fog's state** (2026-11-23): 3022:91-97 was labelled black fog and carried `playfxstate,adv_ef_black_fog,0` on
+every line, the light state `review_commands.py` writes chapter-wide. The recording closes it: line ends measured on
+the card area 27 (#91), 15.5, 3.0, then 0 on #94-96, with the characters gone; #97 is the guard lit (60) on plain black.
+That is the client's closing state (a fog already on, given trigger "1", goes to about 0.01; `findings.md`, black fog
+states). Applied as overrides: trigger 1 on #93-96, and on #97 no fog command with `adv_bg001_black`. Single-line
+review renders cannot show it (each line starts a new fog, which the client always starts in the light state), so it
+was checked on a continuous playback in the dev viewer: #93 darkens, #94-95 go mostly dark, #97 is the guard on black.
+The viewer's particle fog stays a little lighter than the recording's full black on #94-96 (a viewer gap, not data).
+Other episodes the chapter 3 review describes as going black (3012:125-127, 3033:237) may need the same.
+
+For later reviews: `effects` lists a `fogstate` item for every line carrying the fog, decided `light`, `dense` or
+`black`, and `export` writes `fog_state_overrides.json` (lines.json entries: trigger 1 for dense; no fog and
+`adv_bg001_black` for black; trigger 0 for light where the data has another). With 3022's verdicts on the data as it
+was, the export gives exactly the five entries applied here. Check them on a continuous playback before merging.
+
 **Changes after these three runs** (`review_lines.py`, `review_brief.md`):
 - `script` prints each option's reply (`「label」 reply 『...』 -> #n`), and the brief says the reply is part of the option.
   Both 2022:97 and 4311:97 escalated a "missing reply" that the data held as `msg_quote`.

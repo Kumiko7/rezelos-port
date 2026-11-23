@@ -122,6 +122,10 @@ judge wrong: `R decide <SEC> <id> reject "<why>"`.
 - **Fog** (`R effects <SEC>`, kind fog): the strip covers 3 s of the line. The black fog leaves the scene faintly
   visible through the dark, darkest at the sides: `fog`. A plain black screen (a character card on black, or nothing):
   `black`.
+- **Fog state** (`R effects <SEC>`, kind fogstate): every line that carries the fog, with 3 s of its frames. Judge how
+  dark the recording gets by the end of the strip: `light` when the scene and the characters still show through the
+  dark; `dense` when it closes to black and the characters are swallowed too; `black` when a character stands lit on
+  a plain black screen with no fog around it (often the last line of the stretch).
 - **Flash, white sweep, sound** (kind flash, white, sound): name what the strip shows: a library effect from the list
   `R effects` prints (a light swelling over the card: fx_magic_light; slash streaks: fx_zangeki01 ...), `flash02` for
   a white flash of the whole screen, `title transition` for a white wash into a scene title card, `battle` for a battle

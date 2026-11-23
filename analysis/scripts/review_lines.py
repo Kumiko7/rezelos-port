@@ -850,7 +850,7 @@ def cmd_export(sec):
     p = os.path.join(workspace(sid), 'escalated.json')
     json.dump(esc, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'{len(esc)} escalated: {p}')
-    export_items(name, sid, st)
+    export_items(name, sid, st, lines)
     left = [it for it in open_items(name, lines) if it['key'] not in (st.get('items') or {})]
     if left:
         print(f'{len(left)} items without a verdict (events / effects list them)')
@@ -921,6 +921,18 @@ def open_items(name, lines):
         if 'black_fog' in str(s.get('effect', '')) and k not in fog:
             out.append({'kind': 'fog', 'key': k, 'id': x['scenario_id'], 'video': s['video'], 't': s['t'],
                         'what': 'fog label: the black fog over the scene, or a black screen with a card?'})
+    # the fog's state on every line that carries it (2026-11-23): review_commands.py writes state 0 (light) on every episode
+    # line, but some episodes close to black (3022:93-96: the cards swallowed, the client's _b after trigger "1") or end
+    # with the card lit on plain black and no fog (3022:97); nothing asked how dark an episode gets
+    for x in lines:
+        s = x.get('_src') or {}
+        m = re.search(r'playfxstate,adv_ef_black_fog,(\d+)', ' '.join(x.get('command') or []))
+        if m and s.get('video'):
+            out.append({'kind': 'fogstate', 'key': f"{s['video']}|{s['t']}@fogstate", 'id': x['scenario_id'],
+                        'video': s['video'], 't': s['t'], 'state': int(m.group(1)),
+                        'what': f"the fog's state (data: {m.group(1)}): light = the scene shows through the dark; dense = "
+                                f"it closes to black and swallows the characters; black = a character lit on plain black, "
+                                f"no fog"})
     out.sort(key=lambda it: (it['id'], it['kind'], it['t']))
     for n, it in enumerate(out, 1):
         it['n'] = n
@@ -998,10 +1010,10 @@ def cmd_effects(sec):
         print('no effect items left for review in', name)
         return
     for it in items:
-        t0, span = (it['t'], 3.0) if it['kind'] == 'fog' else (it['t'] - 0.4, 1.6)
+        t0, span = (it['t'], 3.0) if it['kind'] in ('fog', 'fogstate') else (it['t'] - 0.4, 1.6)
         print(f"#{it['n']}  {it['kind']}  line {it['id']}  {it['key']}  {it['what']}")
         cmd_frames(it['video'], f'{t0:.2f}', f'{t0 + span:.2f}', '12')
-    print('verdicts: fog: fog | black; flash, white, sound: one of', ', '.join(EFFECT_WORDS), 'or a library effect:',
+    print('verdicts: fog: fog | black; fogstate: light | dense | black; flash, white, sound: one of', ', '.join(EFFECT_WORDS), 'or a library effect:',
           ', '.join(effect_names()))
 
 
@@ -1010,7 +1022,7 @@ def cmd_verdict(sec, item, verdict, note):
     it = next((x for x in open_items(name, lines) if item.lstrip('#') == str(x['n']) or item == x['key']), None)
     if not it:
         sys.exit(f'{item}: not an open item of {name} (events / effects list them)')
-    ok = {'quake': ('accept', 'reject'), 'fog': ('fog', 'black')}.get(it['kind'])
+    ok = {'quake': ('accept', 'reject'), 'fog': ('fog', 'black'), 'fogstate': ('light', 'dense', 'black')}.get(it['kind'])
     if ok and verdict not in ok:
         sys.exit(f"a {it['kind']} verdict is one of {ok}")
     if not ok and not all(v in EFFECT_WORDS or v in effect_names() for v in verdict.split('+')):
@@ -1023,7 +1035,7 @@ def cmd_verdict(sec, item, verdict, note):
     print(f"#{it['n']} {it['kind']} {it['key']}: {verdict}")
 
 
-def export_items(name, sid, st):
+def export_items(name, sid, st, lines=None):
     """The item verdicts as the tools' inputs (candidates for the stronger model to check): quake_verdicts.json for
     detect_quake.py review --verdicts, effect_verdicts.json for fx_review.py --verdicts, fog_verdicts.json for
     fog_episodes.py --review."""
@@ -1035,10 +1047,33 @@ def export_items(name, sid, st):
             'effect_verdicts.json': {**by['flash'], **by['white'], **by['sound']},
             'fog_verdicts.json': {'lines': {k: {'section': name, 'scenario_id': items[k]['id'], 'fog': v[0] == 'fog',
                                                 'reason': v[1]} for k, v in by['fog'].items()}}}
+    # fog states as lines.json entries (the stronger model checks them on a continuous playback, then merges them): dense
+    # sets trigger 1 (the client's _b: a fog already on closes to about 0.01), black drops the fog (the first line without
+    # it clears it) and sets the plain black background, light sets 0 where the data has another state
+    by_id = {x['scenario_id']: x for x in lines or []}
+    states = []
+    for k, v in items.items():
+        x = by_id.get(v['id'])
+        if v['kind'] != 'fogstate' or not x:
+            continue
+        cmd = list(x['command'])
+        want = {'light': '0', 'dense': '1'}.get(v['verdict'])
+        new = [re.sub(r'(<br>)?playfxstate,adv_ef_black_fog,\d+(<br>)?',
+                      lambda m: (f'{m.group(1) or ""}playfxstate,adv_ef_black_fog,{want}{m.group(2) or ""}' if want else
+                                 ('<br>' if m.group(1) and m.group(2) else '')), c) for c in cmd]
+        sets = {'command': new} if new != cmd else {}
+        if v['verdict'] == 'black' and x.get('bg_picture') != 'adv_bg001_black':
+            sets['bg_picture'] = 'adv_bg001_black'
+        if sets:
+            s = x['_src']
+            c = (s.get('copies') or [{'video': s.get('video'), 't': s.get('t')}])[0]
+            states.append({'section': name, 'scenario_id': x['scenario_id'], 'video': c['video'], 't': round(c['t'], 3),
+                           'set': sets, 'tag': 'review', 'reason': f"review (fog state {v['verdict']}: {v['note']})"})
+    outs['fog_state_overrides.json'] = states
     for f, o in outs.items():
         p = os.path.join(workspace(sid), f)
         json.dump(o, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        print(f"{len(o.get('lines', o))} item verdicts: {p}")
+        print(f"{len(o.get('lines', o) if isinstance(o, dict) else o)} item verdicts: {p}")
 
 
 def main():
