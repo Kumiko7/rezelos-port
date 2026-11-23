@@ -241,6 +241,35 @@ Verdict on the effect stage: fog and library effects are easy for Haiku; quake t
 through the band. The quake verdicts need the stronger model's frame check, or the sheet should add a frame pair at the
 tick (card position before and after).
 
+**The escalations, taken over by the stronger model** (2026-11-23; `reopen`, atlas, one batch of renders per
+section):
+- Faces: 7 of 10 matched on the first or second render. 3022:44 `shinken`, :72 `kandou_kuzu` (with the prison card),
+  :73 and :91 `kanashimu`, :76 `kandou_kuzu`; 2022:59 `kanashimu` (butler); 4311:85 `zuboshi`, which Haiku had found
+  and dropped, saying the viewer played it with eyes shut (it does not). Left: 3022:80 (the data's `syosou` is the
+  closest), 3022:97 (the guard's smirk: no prisonguard01 act; the cast fix applied) and 4311:93 (Mimi's small closed
+  smile).
+- **4311's two structural escalations are not errors**: #97-98 are Mimi's reaction to まだ様子を見る, and #99 rejoins
+  #78, which the recording plays again at 261.0. But the choice was wrong in what Haiku did not look at: **both
+  options' points were zeros** (加勢する +250 勇気; まだ様子を見る +250 知識 -50 勇気) and the replies lost a bracket and
+  had `?`. A `choices` entry.
+- **The 3022 text escalations are a bracket problem, not Haiku's misreading**: the server text (chapters 5-9, raw)
+  writes 98 of 98 inner-thought lines with full-width （…）, no line breaks; the client wraps them and indents the
+  later rows under the bracket. The rebuilt chapters have ~110 ASCII `(` from OCR, some brackets lost or read as 」,
+  and neither the viewer nor `verify_text` lays out the indent, so a right text fails the text check (133-161 px).
+  Six texts entered from the sheets (3022:32/44/73/76/91, and :92, whose 435 px is the speaker name read into the text
+  plus two kanji, under the dark fog). The bracket style wants a build rule (ASCII → full-width brackets) and the
+  indent in the viewer and the renderer; until then a bracketed text fix cannot pass the check.
+- 3022's quake #8 corrected to accept in `quake_verdicts.json`; #5 left open.
+
+Applied (2026-11-23, while the chapter 4 lane ran its motions detection; never during a stage that writes overlays,
+which is how a first attempt caught the commands stage half-way and dropped 1,219 commands from chapters 0-3 until
+it was restored from the backup): 2022 (6 line fixes, the choice, Rem's 「…………」 inserted as #110, the link), 3022
+(13 line fixes, 6 of them texts entered from the sheets; quakes on 43, 48, 50, 86 through `detect_quake.py review`),
+4311 (8 line fixes, the choice). Relocked twice; each time only the sections meant to change were reported (2022 and
+3022, then 3022). `diff_fields.py` shows only those fields, plus `_src.choice.shown` back on three older choice
+overrides (`apply_choices` keeps it now) and 20 chapter-4 commands from the lane's own commands-stage overlays. Hard
+errors still 2; no dead ends in the three sections; the second apply passes the lock.
+
 **Changes after these three runs** (`review_lines.py`, `review_brief.md`):
 - `script` prints each option's reply (`「label」 reply 『...』 -> #n`), and the brief says the reply is part of the option.
   Both 2022:97 and 4311:97 escalated a "missing reply" that the data held as `msg_quote`.

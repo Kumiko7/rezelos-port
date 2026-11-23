@@ -1217,8 +1217,10 @@ def apply_choices(lines, entries, stats):
         old_cmd = list(x['command'])
         if e.get('route') and not x['command'][2]:
             x['command'][2] = 'setjunction'
+        # 'shown' (when the options came up, read by minor_choices.py) stays when the build already made the line a choice
         src['choice'] = {'labels': [o['label'] for o in e['options']], 'taken': e.get('taken', 0),
-                         'replies': [o['reply'] for o in e['options']], 'shown': None, 'route': bool(e.get('route')),
+                         'replies': [o['reply'] for o in e['options']],
+                         'shown': (src.get('choice') or {}).get('shown'), 'route': bool(e.get('route')),
                          'next': [y['scenario_id'] for y in targets],
                          'faces': [face_from_gain(b['gain_points']) for b in x['branch_list'][:2]]}
         if any('key' in o for o in e['options']):
