@@ -77,3 +77,15 @@ recording catches speech. A mouth that is open in the recording while the charac
 - For kind 1 and 3: a short list of lines whose current face should stay as it is, and the ones a re-review with
   frames would fix.
 - The collar: which option, its persistence, and the override for 3053.
+
+## After the escape: nobody wears the collar (added 2026-11-24)
+
+- From 3053 on (the forest and the lake after the escape), the recording shows the prisoners in the striped clothes
+  without the leather collar: Subaru (3053:211), Hetaro (3057:102, `archive/review/3057/shots/line_102_fix1_face.png`),
+  and by the 3057/2 reviewer's account the others too (prisoner01/02, Tibby, Ricardo).
+- Only `subaru_prison01` has option layers: `AC_subaru_prison01_face_option05_off` removes his collar (checked on
+  3053:211). `prisoner01`, `prisoner02`, `tibby_prison01`, `hetaro_prison01`, `ricardo_prison01`, `otto_prison01` and
+  the others have no option motions.
+- Open: how the client takes the collar off those models. Look for a part or parameter in their `.moc3` (a collar part
+  whose opacity a motion or an expression `.exp3` could zero), another model version in the bundles that the viewer
+  extraction skipped, or a different mechanism. Until then the prison cards stay (closest), with the collar drawn.
