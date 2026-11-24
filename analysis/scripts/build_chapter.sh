@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Build a later chapter's skeleton from its straightbet8095 recordings, staged apart from the published data
+# Build a later chapter's skeleton from its recordings (straightbet's, or the story channel's where there are none:
+# rec_source.py; below sb stands for either), staged apart from the published data
 # (2026-11-19, chapter 2 first). Run after fetch_sb.sh has read every recording of the chapter's playlist.
 #
 #   1. scene cards   -> archive/scene_cards_sb_chN.json   (sections and scenes per recording, from the master data)
@@ -18,17 +19,18 @@ set -e
 N=$1
 P=".venv/Scripts/python.exe -I -X utf8"
 BASE="archive/server/common_GetBaseData/type=Adv,key=0.decoded.json"
-PL=archive/playlist_sb_ch$N.txt
+SRC=${SRC:-$($P analysis/scripts/rec_source.py "$N" | tr -d '\r')}
+PL=archive/playlist_${SRC}_ch$N.txt
 ids=$(cut -d'|' -f1 "$PL")
-missing=$(for id in $ids; do [ -f "archive/ocr_units/sb_$id.json" ] || echo "$id"; done)
+missing=$(for id in $ids; do [ -f "archive/ocr_units/${SRC}_$id.json" ] || echo "$id"; done)
 if [ -n "$missing" ]; then echo "not read yet: $missing"; exit 1; fi
 
 echo "== scene cards"
-$P analysis/scripts/scene_cards.py "$BASE" "$N" archive/scene_cards_sb_ch$N.json $(for id in $ids; do echo archive/ocr_raw/sb_$id.jsonl; done) | tail -n +1 > archive/detect/scene_cards_ch$N.log
+$P analysis/scripts/scene_cards.py "$BASE" "$N" archive/scene_cards_${SRC}_ch$N.json $(for id in $ids; do echo archive/ocr_raw/${SRC}_$id.jsonl; done) | tail -n +1 > archive/detect/scene_cards_ch$N.log
 echo "== anime clips"
-$P analysis/scripts/match_movies.py archive/movies/thumbs_6fps_48.npz archive/movie_matches_sb_ch$N.json \
-  $(for id in $ids; do echo archive/ocr_raw/sb_$id.thumbs.npy; done) > archive/detect/movies_ch$N.log
-$P analysis/scripts/clip_subs.py archive/movie_matches_sb_ch$N.json archive/ocr_raw archive/movie_subs_sb_ch$N.json >> archive/detect/movies_ch$N.log
+$P analysis/scripts/match_movies.py archive/movies/thumbs_6fps_48.npz archive/movie_matches_${SRC}_ch$N.json \
+  $(for id in $ids; do echo archive/ocr_raw/${SRC}_$id.thumbs.npy; done) > archive/detect/movies_ch$N.log
+$P analysis/scripts/clip_subs.py archive/movie_matches_${SRC}_ch$N.json archive/ocr_raw archive/movie_subs_${SRC}_ch$N.json >> archive/detect/movies_ch$N.log
 # two digits as the other scripts name it (asr_ch02 for 2, asr_ch910 for an event chapter)
 NN=$(printf %02d "$N")
 ASR=archive/voice/asr_ch$NN.json
@@ -51,7 +53,7 @@ fi
 echo "== build"
 B=archive/scenario_build_ch$N
 rm -rf "$B"
-$P analysis/scripts/build_sections.py "$B" archive/build_report_ch$N.json --chapter "$N" > archive/detect/build_ch$N.log 2>&1
+$P analysis/scripts/build_sections.py "$B" archive/build_report_ch$N.json --chapter "$N" --source "$SRC" > archive/detect/build_ch$N.log 2>&1
 # no section built (2026-11-23: the event chapter 910, whose master data has no scenes to match the cards against) is a
 # failure, not an empty chapter
 if [ -z "$(ls "$B"/*.json 2>/dev/null)" ]; then echo "build: no section built for chapter $N (scene cards: archive/detect/scene_cards_ch$N.log)"; exit 1; fi

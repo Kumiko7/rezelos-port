@@ -109,7 +109,7 @@ def timeline(video):
     """
     D = load_data()
     sl = D['seen'].get(video, [])
-    voiced = video.startswith('sb_')
+    voiced = video.startswith(('sb_', 'st_'))
     spans, events = [], []
     cur = None                  # (track, event index)
     loops = []                  # running *_loop effects (event indices)
@@ -516,7 +516,7 @@ class Mix:
             if c == 'se':
                 dom &= good[rows]
                 if dom.sum() < 20:                        # too few well-aligned effects in this recording
-                    self.gain[c] = SE_GAIN['sb' if self.video.startswith('sb_') else 'kuria']
+                    self.gain[c] = SE_GAIN['sb' if self.video.startswith(('sb_', 'st_')) else 'kuria']
                     continue
             if dom.sum() < 20:
                 dom = L.sum(1) > 0
@@ -524,7 +524,7 @@ class Mix:
             v = Ld > Ld.max(1, keepdims=True) * 1e-3
             self.gain[c] = float(np.exp(np.median(np.log(Xd[v] + 1e-12) - np.log(Ld[v] + 1e-12)))) if v.any() else 0.0
             if c == 'se':
-                ref = SE_GAIN['sb' if self.video.startswith('sb_') else 'kuria']
+                ref = SE_GAIN['sb' if self.video.startswith(('sb_', 'st_')) else 'kuria']
                 self.gain[c] = min(max(self.gain[c], ref * SE_RANGE[0]), ref * SE_RANGE[1])
         # one music gain per recording: every correctly placed track gets the same gain (one BGM volume;
         # 02: 0.075-0.089 over six tracks), so a per-track gain would only absorb a wrong or silent track.

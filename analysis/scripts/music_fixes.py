@@ -76,7 +76,7 @@ def main():
             contra = []
             for c in sightings(x):
                 v = c['video']
-                if v.startswith('sb_') or v not in music or (v, c['t']) not in prev_of:
+                if v.startswith(('sb_', 'st_')) or v not in music or (v, c['t']) not in prev_of:
                     continue
                 st, sp = state(v, c['t'] + 1.0), state(v, prev_of[(v, c['t'])] + 1.0)
                 if st is not UNKNOWN and st == sp and st != new:
@@ -87,7 +87,7 @@ def main():
             moved = None
             for c in sightings(x):
                 v = c['video']
-                if not v.startswith('sb_') or v not in music:
+                if not v.startswith(('sb_', 'st_')) or v not in music:
                     continue
                 later = [s for s in seen[v] if s[0] > c['t'] and s[1] == sec]
                 for t, s_, sid in later:
@@ -96,7 +96,7 @@ def main():
                         break
                     if state(v, t + 1.0) != new:
                         break
-                    other = [d for d in sightings(y) if not d['video'].startswith('sb_') and d['video'] in music
+                    other = [d for d in sightings(y) if not d['video'].startswith(('sb_', 'st_')) and d['video'] in music
                              and state(d['video'], d['t'] + 1.0) not in (UNKNOWN, new)]
                     if not other:
                         moved = y

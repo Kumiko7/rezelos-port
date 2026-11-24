@@ -144,7 +144,8 @@ def recordings():
     """The story recordings: くりあ x1 (01_..08_) and straightbet x5 (sb_*; at x5 a quake still lasts 4-5 frames at 30 fps,
     e.g. sb_dPJL3kF3aGI 103.0, sb_a6Bpg-wIB5k 430.2, sb_2t1DbGJ84E4 418.3)."""
     rec = os.path.join(ROOT, 'archive', 'recordings')
-    return sorted(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(rec, '0[1-8]_*.mp4')) + glob.glob(os.path.join(rec, 'sb_*.mp4')))
+    return sorted(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(rec, '0[1-8]_*.mp4')) + glob.glob(os.path.join(rec, 'sb_*.mp4'))
+                  + glob.glob(os.path.join(rec, 'st_*.mp4')))
 
 
 def cmd_scan(a):

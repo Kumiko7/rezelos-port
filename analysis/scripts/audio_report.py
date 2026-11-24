@@ -51,7 +51,7 @@ def summary(path):
     out = {'per_recording': {}, 'clusters': collections.defaultdict(list)}
     tot = collections.Counter()
     for v, r in sorted(res.items()):
-        kind = 'sb' if v.startswith('sb_') else ('kuria' if v[:2].isdigit() else 'other')
+        kind = 'sb' if v.startswith(('sb_', 'st_')) else ('kuria' if v[:2].isdigit() else 'other')
         n = ok = 0
         for s in r['spans']:
             j = judge(s)

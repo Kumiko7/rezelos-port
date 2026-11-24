@@ -22,6 +22,9 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 A = os.path.join(ROOT, 'archive')
 D = os.path.join(A, 'detect')
 BASE = os.path.join(A, 'server', 'common_GetBaseData', 'type=Adv,key=0.decoded.json')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # python -I leaves the script's folder out
+import rec_source  # noqa: E402
+
 PY = [os.path.join(ROOT, '.venv', 'Scripts', 'python.exe'), '-I', '-X', 'utf8']
 
 
@@ -29,7 +32,7 @@ def clean(s):
     return re.sub(r'\[♪\]|[♪\s]', '', s or '')
 
 
-def playlist_sections(n):
+def playlist_sections(n, src=None):
     """{video: {section ids}} from the chapter's playlist titles: 「【…】<route> 第N話[-前編] <title>【…】」 matched to the master
     data's (route_name, name). A title naming two routes (「本編（IFルート：監獄王）」) maps to both; an unmatched title
     to nothing (its lines are not judged)."""
@@ -38,7 +41,17 @@ def playlist_sections(n):
     by = collections.defaultdict(set)
     for s in secs:
         by[(clean(s['route_name']), clean(s['name']))].add(s['id'])
-    pl = os.path.join(A, 'playlist_sb.txt' if n <= 1 else f'playlist_sb_ch{n}.txt')
+    src = src or rec_source.chapter_source(n)
+    if src == 'st':          # its titles word routes their own way: the X1 map (map_sources.py) has them matched
+        out = collections.defaultdict(set)
+        mine = {s['id'] for s in secs}
+        for sid, e in json.load(open(os.path.join(A, 'sources.json'), encoding='utf-8'))['sections'].items():
+            if int(sid) in mine:
+                for x in e['sources']:
+                    if x['channel'] == 'rezeros_story':
+                        out['st_' + x['id']].add(int(sid))
+        return dict(out)
+    pl = rec_source.playlist(n, src)
     out = {}
     for row in open(pl, encoding='utf-8') if os.path.exists(pl) else []:
         parts = row.rstrip('\n').split('|')

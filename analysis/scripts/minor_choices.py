@@ -105,7 +105,7 @@ def read_choice(unit, video, labels, exact=False):
     seen, readings, last_visible = [], [[], []], None
     for r in rows:
         vis = [i for i, lab in enumerate(labels)
-               if any(LABEL_Y[0] <= l['box'][1] <= LABEL_Y[1] and (l['text'] == lab if exact else same_label(l['text'], lab)
+               if any(LABEL_Y[0] <= l['box'][1] <= LABEL_Y[1] and (l['text'].replace('!', '！').replace('?', '？') == lab if exact else same_label(l['text'], lab)
                       and fuzz.ratio(l['text'], lab) >= max(fuzz.ratio(l['text'], o) for o in labels)) for l in r['lines'])]
         reply = '\n'.join(l['text'] for l in sorted(r['lines'], key=lambda l: l['box'][1])
                         if REPLY_Y[0] <= l['box'][1] <= REPLY_Y[1] and l['box'][0] < 300

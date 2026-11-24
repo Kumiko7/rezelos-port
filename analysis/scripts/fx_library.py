@@ -561,7 +561,7 @@ def _truths(res):
 def source_of(key):
     """kuria (01_-08_: auto mode x1) or sb (straightbet, sb_: tapped, x5)."""
     v = key.rsplit('|', 1)[0]
-    return 'kuria' if v[:2].isdigit() else 'sb' if v.startswith('sb_') else 'other'
+    return 'kuria' if v[:2].isdigit() else 'sb' if v.startswith(('sb_', 'st_')) else 'other'
 
 
 def report(by, truth, thrs=(0.5, 0.6, 0.7), margins=(0.0, 0.05, 0.1, 0.15, 0.2), point=(THR, MARGIN)):

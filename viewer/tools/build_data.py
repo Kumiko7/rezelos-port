@@ -340,13 +340,15 @@ def main():
     # straightbet8095 recordings (sb_<id>, analysis/scripts/normalize_recording.py): chapter 1's playlist_sb.txt and
     # every later chapter's playlist_sb_ch<N>.txt (2026-11-19: chapter 2 on), those read so far; recordings of
     # chapters not yet published only add timelines, which nothing reads until their sections are rebuilt
-    for pl in [os.path.join(A, 'playlist_sb.txt')] + sorted(glob.glob(os.path.join(A, 'playlist_sb_ch*.txt'))):
+    # the story channel's (st_<id>, playlist_st_ch<N>.txt) are those of the chapters straightbet has no video of (2026-11-24)
+    for pl in [os.path.join(A, 'playlist_sb.txt')] + sorted(glob.glob(os.path.join(A, 'playlist_s[bt]_ch*.txt'))):
+        pre = 'st' if os.path.basename(pl).startswith('playlist_st_') else 'sb'
         for line in open(pl, encoding='utf-8'):
             parts = line.strip().split('|')
-            if len(parts) == 3 and os.path.exists(os.path.join(A, 'ocr_units', f'sb_{parts[0]}.json')):
-                titles.setdefault(f'sb_{parts[0]}', {'youtube': parts[0], 'title': parts[2], 'duration': parts[1]})
+            if len(parts) == 3 and os.path.exists(os.path.join(A, 'ocr_units', f'{pre}_{parts[0]}.json')):
+                titles.setdefault(f'{pre}_{parts[0]}', {'youtube': parts[0], 'title': parts[2], 'duration': parts[1]})
     cards = {}
-    for f in ['scene_cards.json', 'scene_cards_sb.json'] + sorted(os.path.basename(p) for p in glob.glob(os.path.join(A, 'scene_cards_sb_ch*.json'))):
+    for f in ['scene_cards.json', 'scene_cards_sb.json'] + sorted(os.path.basename(p) for p in glob.glob(os.path.join(A, 'scene_cards_s[bt]_ch*.json'))):
         if os.path.exists(os.path.join(A, f)):
             cards.update(json.load(open(os.path.join(A, f), encoding='utf-8')))
     for v in titles:

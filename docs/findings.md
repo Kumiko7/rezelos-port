@@ -1057,6 +1057,10 @@ offered as choices in play mode.
 - Applied 2026-11-23 with --relock: msg_text on 415 + 76 lines in chapters 1-4, nothing else moved. Hard errors
   unchanged. Mid-text ASCII brackets such as `(追憶郷)` are untouched (not checked against frames).
 
+- **Chapters 5-8 from the story channel (2026-11-24, `docs/notes/x5-story-channel.md`).** The phone captures (9:20, AUTO x1) are
+  composed into straightbet's layout (`normalize_recording.py`, prefix `st_`): text and cards at 0.7067, backgrounds 0.664,
+  pictures 0.941 of the 864-px phone, about the same middle. On 4011 built from them alone every stage scores as on
+  straightbet's (OCR 0.928 / 0.926, cards 0.810 / 0.816, backgrounds 183/183, confident motions 36/40).
 - **Event chapters cannot use the scene-card build (2026-11-23).** 910, 912, 915, 916 and 917 are read (122 recordings)
   but the master data has no `AdventureScene` entries for them: each event section is one scene (scene id = section id
   + 0001), and the cached `AdventureSceneProgress` flowcharts are empty. The recordings' title cards are the episode's

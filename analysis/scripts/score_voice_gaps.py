@@ -48,7 +48,7 @@ def cache(workers=4):
     import audio_mix as am
     from concurrent.futures import ProcessPoolExecutor
     os.makedirs(RES, exist_ok=True)
-    vids = [v for v in sorted(am.load_data()['seen']) if v.startswith('sb_')]
+    vids = [v for v in sorted(am.load_data()['seen']) if v.startswith(('sb_', 'st_'))]
     with ProcessPoolExecutor(workers) as ex:
         done = list(ex.map(build_one, vids))
     print('residual cache:', len(done), 'recordings ->', RES, flush=True)
@@ -128,7 +128,7 @@ def score_line(clip, cand, rng, bank_cues, add_back=False):
     best = None
     for s in cand['sightings']:
         v, t = s
-        if not v.startswith('sb_') or not os.path.exists(os.path.join(RES, v + '.npz')):
+        if not v.startswith(('sb_', 'st_')) or not os.path.exists(os.path.join(RES, v + '.npz')):
             continue
         w = window(v, t, C, add_back)
         if w is None:
@@ -197,7 +197,7 @@ def items(validation=False):
             elif vs.story_clips(x):
                 continue
             ss = sightings(x)
-            if not any(v.startswith('sb_') for v, _ in ss):
+            if not any(v.startswith(('sb_', 'st_')) for v, _ in ss):
                 continue
             cands.append({'sid': x['scenario_id'], 'i': i, 'key': vs.line_key(x), 'speaker': x['msg_character'],
                           'same_speaker': x['msg_character'] in nm, 'nobody': x['msg_character'] in ('', '???'),
@@ -214,7 +214,7 @@ def decoys(it, secs, k, rng):
     import voice_skeleton as vs
     lines = secs[it['sec']]
     pool = [x for x in lines if not vs.story_clips(x) and x['scenario_id'] != it['truth'] and x['msg_character']
-            and any(v.startswith('sb_') for v, _ in sightings(x))]
+            and any(v.startswith(('sb_', 'st_')) for v, _ in sightings(x))]
     rng.shuffle(pool)
     return [{'sid': x['scenario_id'], 'key': vs.line_key(x), 'speaker': x['msg_character'], 'same_speaker': None,
              'nobody': False, 'text': x['msg_text'][:40], 'voice': x['voice'].strip(), 'sightings': sightings(x),

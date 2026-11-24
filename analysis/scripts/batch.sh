@@ -24,19 +24,20 @@
 #             automated heavy stages; docs/notes/x4-chapter-pipeline.md lists what stays manual). A failed stage stops
 #             the lane at that chapter: fix it, then start again (done stages are skipped).
 #
-# The story channel (st) is downloaded but not read yet: its phone captures need their own geometry
-# (docs/notes/x1-coverage.md). When normalise/OCR support it, add st to READABLE; read_one already takes the source.
+# The story channel (st) is read for the chapters straightbet has no video of (READ_ST); its phone captures have their own
+# geometry (normalize_recording.py, docs/notes/x5-story-channel.md). The rest of it is downloaded and left.
 { # the whole script is one block, read before it runs: editing the file cannot break a running copy
 cd "$(dirname "$0")/../.." || exit 1
 B=archive/detect/batch
 mkdir -p "$B"
-READABLE="sb"
+READABLE="sb st"
+READ_ST="5 6 7 8"          # the story-channel chapters that are read
 SB_DIR=/e/Projects/rezelos/recordings_sb
 ST_DIR=/e/Projects/rezelos/recordings_st
 SB_ORDER="2 3 4 910 912 915 916 917"                                # then any other playlist_sb_ch*.txt
 ST_ORDER="5 6 7 8 911 913 914 918 919 920 912 1 2 3 4 910 915 916 917"  # chapters with no straightbet video first
 GPU_JOBS='asr_voices|extract_home_voices|ocr_video|run\.mjs detect'
-CHAPTERS="2 3 4 5 6 7 8"     # chapters with a build (build_chapter.sh); 5-8 need the story channel read first. The event
+CHAPTERS="2 3 4 5 6 7 8"     # chapters with a build (build_chapter.sh); 5-8 from the story channel (rec_source.py). The event
                              # chapters (910, 912, 915-917) are read but cannot be built yet: the master data has no scenes
                              # for them (one scene per section, no scene names), so the scene-card build finds no sections
                              # (2026-11-23); they need a build mode of their own (recording -> section from the playlist title)
@@ -50,6 +51,11 @@ lists_of() {          # a source's playlists in download / reading order
   for f in archive/playlist_$1_ch*.txt; do case "$seen" in *" $f "*) ;; *) echo "$f" ;; esac; done
 }
 ids_of() { cat $(lists_of "$1") | cut -d'|' -f1 | tr -d '\r' | awk 'NF && !seen[$0]++'; }
+read_ids() {          # the videos of a source that are read
+  local n
+  if [ "$1" = sb ]; then ids_of sb; else for n in $READ_ST; do cut -d'|' -f1 "archive/playlist_st_ch$n.txt"; done | tr -d '' | awk 'NF && !seen[$0]++'; fi
+}
+src_of_chapter() { [ -f "archive/playlist_sb_ch$1.txt" ] && echo sb || echo st; }   # as rec_source.py
 dir_of() { [ "$1" = sb ] && echo "$SB_DIR" || echo "$ST_DIR"; }
 is_read() { [ -f "archive/ocr_units/$1_$2.json" ]; }
 now() { echo "$*" > "$B/$LANE${W:+.w$W}.now"; }   # a worker (W set) has its own line
@@ -124,8 +130,8 @@ read_one() {              # read_one <src> <id>: normalise, OCR, segment (the so
 }
 todo_ids() {              # todo_ids <src>: "i total id" of downloaded, unread, not failed videos
   local total i=0 id
-  total=$(ids_of "$1" | wc -l)
-  for id in $(ids_of "$1"); do
+  total=$(read_ids "$1" | wc -l)
+  for id in $(read_ids "$1"); do
     i=$((i+1))
     is_read "$1" "$id" && continue
     grep -q "^$1_$id " "$B/process.failed" && continue
@@ -145,9 +151,10 @@ worker() {                # in a subshell with W set: claims videos (a directory
   done
   rm -f "$B/process.w$W.now"
 }
-chapter_read() {        # chapter_read <N>: "read total" of the chapter's straightbet recordings
-  local f=archive/playlist_sb_ch$1.txt id r=0 t=0
-  for id in $(cut -d'|' -f1 "$f" | tr -d '\r' | awk NF); do t=$((t+1)); is_read sb "$id" && r=$((r+1)); done
+chapter_read() {        # chapter_read <N>: "read total" of the chapter's recordings (its source's)
+  local src; src=$(src_of_chapter "$1")
+  local f=archive/playlist_${src}_ch$1.txt id r=0 t=0
+  for id in $(cut -d'|' -f1 "$f" | tr -d '\r' | awk NF); do t=$((t+1)); is_read "$src" "$id" && r=$((r+1)); done
   echo "$r $t"
 }
 lane_chapters() {
@@ -164,8 +171,6 @@ lane_chapters() {
     fi
   fi
   for n in $CHAPTERS; do
-    # a chapter with no straightbet playlist (story channel only, not readable yet) is skipped, not the end of the lane
-    [ -f "archive/playlist_sb_ch$n.txt" ] || { echo "chapter $n: no straightbet playlist (story channel only; not readable yet), skipped"; continue; }
     while read -r r t < <(chapter_read "$n") && [ "$r" != "$t" ]; do
       if lane_running process; then
         now "chapter $n: waiting for its reading ($r/$t read)"; sleep 300
@@ -208,7 +213,7 @@ lane_process() {
     for w in $(seq 1 $WORKERS); do ( W=$w; worker ) & done
     wait
     for src in $READABLE; do
-      for id in $(ids_of "$src"); do
+      for id in $(read_ids "$src"); do
         is_read "$src" "$id" || grep -q "^${src}_$id " "$B/process.failed" || left=$((left+1))
       done
     done
@@ -266,14 +271,15 @@ status() {
       total=$((total+1)); [ -f "$(dir_of "$src")/$id.mp4" ] && got=$((got+1)); is_read "$src" "$id" && read=$((read+1))
     done
     [ "$src" = sb ] && name="straightbet8095" || name="story channel  "
-    case " $READABLE " in *" $src "*) r="read $read/$total" ;; *) r="not read (no setup for this source yet)" ;; esac
+    [ "$src" = st ] && total=$(read_ids st | wc -l) && r="read $read (chapters $READ_ST: $total to read)" || r="read $read/$total"
+    [ "$src" = st ] && total=$(ids_of st | wc -l)
     echo "$name  downloaded $got/$total, $r"
   done
   line="chapters "
-  for f in $(lists_of sb); do
-    n=${f##*_ch}; n=${n%.txt}
+  for f in $(lists_of sb) $(for n in $READ_ST; do echo archive/playlist_st_ch$n.txt; done); do
+    n=${f##*_ch}; n=${n%.txt}; src=$(src_of_chapter "$n")
     ids=$(cut -d'|' -f1 "$f" | tr -d '\r' | awk NF); cnt=$(echo "$ids" | wc -l); read=0
-    for id in $ids; do is_read sb "$id" && read=$((read+1)); done
+    for id in $ids; do is_read "$src" "$id" && read=$((read+1)); done
     case $n in
       [2-8]) if [ "$(cat "$B/built_ch$n" 2>/dev/null)" = "$cnt" ]; then b=", built"; elif grep -qx "build ch$n" "$B/process.failed" 2>/dev/null; then b=", BUILD FAILED"; else b=""; fi ;;
       *) b="" ;;

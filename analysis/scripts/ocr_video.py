@@ -55,6 +55,28 @@ UI_BAR = 985                         # button labels below this anywhere (later 
                                      # SPEED right; MENU sits bottom right); clip subtitles end above ~975
 
 
+# the story channel's normalised frames (st_, normalize_recording.py) carry the rows of a choice's reply bubble in the left
+# margin: read for REPLY_AFTER s after text was in the option buttons' zone, and put where the 3:4 screen shows them
+REPLY = (0, 0, 550, 188)             # margin crop x0, y0, x1, y1
+REPLY_AT = (132, 232)                # its place in the panel
+OPTION_ZONE = (560, 880)
+REPLY_AFTER = 4.0
+# the phone draws the option buttons 113 px lower than the 3:4 screen (the rest of the middle where it has it): their rows
+# are moved up by 108, which keeps them off a 40 px bin edge segment_ocr.py orders the buttons by (793/686 -> 681/573 on one choice)
+OPTION_ROWS, OPTION_LIFT = (650, 850), 108
+
+
+def as_panel(lines):
+    """A story-channel sample's lines where the 3:4 screen has them; the small 既読 tags, read as 既島 and the like, whole."""
+    for l in lines:
+        if OPTION_ROWS[0] <= l['box'][1] <= OPTION_ROWS[1]:
+            l['box'][1] -= OPTION_LIFT
+            l['box'][3] -= OPTION_LIFT
+            if len(l['text']) <= 3 and l['text'].startswith('既') and l['box'][3] - l['box'][1] <= 18:
+                l['text'] = '既読'
+    return lines
+
+
 def in_ui(box):
     cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
     return (UI[0] <= cx <= UI[2] and UI[1] <= cy <= UI[3]) or cy >= UI_BAR
@@ -103,25 +125,46 @@ def main():
     name = os.path.splitext(os.path.basename(video))[0]
     ocr = MeikiOCR()
     cached = LineCache(ocr, a.cache)
-    p = subprocess.Popen([FFMPEG, '-v', 'error', '-i', video, '-vf', f'fps={fps},crop={W}:{H}:{X0}:0',
+    st = name.startswith('st_')
+    cached2, last_option = LineCache(ocr, a.cache), -99.0
+    grab, gx = (f'crop={X1}:{H}:0:0', X0) if st else (f'crop={W}:{H}:{X0}:0', 0)
+    fw = W + gx
+    p = subprocess.Popen([FFMPEG, '-v', 'error', '-i', video, '-vf', f'fps={fps},{grab}',
                           '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
     thumbs, n, t0 = [], 0, time.time()
     with open(os.path.join(out_dir, name + '.jsonl'), 'w', encoding='utf-8') as out:
         while True:
-            buf = p.stdout.read(W * H * 3)
-            if len(buf) < W * H * 3:
+            buf = p.stdout.read(fw * H * 3)
+            if len(buf) < fw * H * 3:
                 break
-            img = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
-            lines = []
-            for l in cached.run(img):
-                if not l['text'] or not l['chars']:
-                    continue
-                bx = [c['bbox'] for c in l['chars']]
-                box = [min(b[0] for b in bx), min(b[1] for b in bx), max(b[2] for b in bx), max(b[3] for b in bx)]
-                if in_ui(box):
-                    continue
-                conf = float(np.mean([c['conf'] for c in l['chars']]))
-                lines.append({'text': l['text'], 'box': box, 'conf': round(conf, 3)})
+            whole = np.frombuffer(buf, np.uint8).reshape(H, fw, 3)
+            img = whole[:, gx:]
+
+            def read(cache, im, dx=0, dy=0):
+                out_ = []
+                for l in cache.run(im):
+                    if not l['text'] or not l['chars']:
+                        continue
+                    bx = [c['bbox'] for c in l['chars']]
+                    box = [min(b[0] for b in bx) + dx, min(b[1] for b in bx) + dy, max(b[2] for b in bx) + dx, max(b[3] for b in bx) + dy]
+                    if in_ui(box):
+                        continue
+                    conf = float(np.mean([c['conf'] for c in l['chars']]))
+                    out_.append({'text': l['text'], 'box': box, 'conf': round(conf, 3)})
+                return out_
+            lines = read(cached, img)
+            if st:
+                t = n / fps
+                # option buttons: text left and right of the middle at once, or one button while the handle moves
+                if any(OPTION_ZONE[0] <= l['box'][1] <= OPTION_ZONE[1] and len(l['text']) >= 2 for l in lines):
+                    last_option = t
+                if t - last_option <= REPLY_AFTER:
+                    x0, y0, x1, y1 = REPLY
+                    rep = read(cached2, whole[y0:y1, x0:x1].copy(), *REPLY_AT)
+                    if rep:
+                        lines = [l for l in lines if not REPLY_AT[1] - 8 <= l['box'][1] <= REPLY_AT[1] + (y1 - y0)] + rep
+            if st:
+                lines = as_panel(lines)
             out.write(json.dumps({'t': round(n / fps, 3), 'lines': lines}, ensure_ascii=False) + '\n')
             thumbs.append(cv2.resize(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), (48, 48), interpolation=cv2.INTER_AREA))
             n += 1

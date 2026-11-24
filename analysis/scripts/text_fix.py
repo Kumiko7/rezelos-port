@@ -120,7 +120,7 @@ def _evidence_work(a):
         u = V.unit_at(c['video'], c['t'])
         if not u:
             continue
-        nat = c['video'].startswith('sb_')
+        nat = c['video'].startswith(('sb_', 'st_'))
         ts = V.late_times(u)
         g = V.geometry(c['video'], nat)
         ms = []
@@ -204,7 +204,7 @@ def _tile(fx, nframes=2, half=7):
     A, B = fx['final'], V.plain(fx['text'])
     ops = V.char_ops(B, A)
     o = ops[0]
-    nat = fx['native'] and video.startswith('sb_')
+    nat = fx['native'] and video.startswith(('sb_', 'st_'))
     g = V.geometry(video, nat)
     line = [l for l in V.load_lines({fx['section']}) if l['video'] == video and l['t'] == t][0]
     kind = 'chara' if line['speaker'] else 'system'

@@ -64,7 +64,7 @@ def main():
                                'anime': bool(x.get('is_anime'))})
     titled = {}
     for c in chapters:
-        titled.update(playlist_sections(c))
+        titled.update(playlist_sections(c, 'st' if os.path.basename(sys.argv[4]).startswith('st_') else 'sb'))
     res = {}
     for f in sys.argv[4:]:
         name = os.path.splitext(os.path.basename(f))[0]

@@ -11,7 +11,7 @@
 // fitted on lines it speaks: the game places characters individually.
 // Results go to archive/detect/{placement,cards}.json (POST /__save, vite dev server).
 import * as PIXI from 'pixi.js';
-import { Stage, W, H, family, KR_FRAME, CLIENT_FRAME } from './stage.js';
+import { Stage, W, H, family, KR_FRAME, newerFrame } from './stage.js';
 import { loadMotion, nextState } from './live2d_motion.js';
 import { storedFrame, frameStats } from './frames.js';
 import { speedOf, clientFramed, STEP, ACT_SPAN, chain, poseAt, moments } from './motion_traj.js';
@@ -214,7 +214,8 @@ export async function run(app, status) {
   // (CLIENT_FRAME, refitted on the real client); the くりあ recordings' older client does not (KR_FRAME). Card detection
   // used KR_FRAME for every line until 2026-11-18 (bg_check: straightbet's empty screens 0.61 there, 0.92 in its own).
   // &framing=kr keeps the old behaviour.
-  const frameOf = video => (params.get('framing') !== 'kr' && clientFramed(video) ? CLIENT_FRAME : KR_FRAME);
+  const frameOf = video => (params.get('framing') !== 'kr' && clientFramed(video) ? newerFrame(video) : KR_FRAME);
+  const frameTag = video => { const f = frameOf(video); return f === KR_FRAME ? 'kr' : /^st_/.test(video) ? 'st' : 'client'; };
   const setFrame = video => { const f = frameOf(video); if (stage.frame !== f) stage.setFraming(f); };
 
   // Shortlist (2026-11-18). The candidates used to be the section's, the line's cast and the speaker's families, plus
@@ -275,7 +276,7 @@ export async function run(app, status) {
   };
   const vecsFor = (bg, video) => {
     if (params.get('vcache') === '0' || !bg) return null;
-    const key = `${bg}|${frameOf(video) === CLIENT_FRAME ? 'client' : 'kr'}`;
+    const key = `${bg}|${frameTag(video)}`;
     let m = vecCache.get(key);
     if (m) vecCache.delete(key);
     else m = new Map();
@@ -286,7 +287,7 @@ export async function run(app, status) {
   const sigCache = new Map();                       // `${bg}|${framing}` -> { bgpx, sigs: [[id, sig]] }
   let sigRenders = 0;
   const modelSigs = async (bg, video) => {
-    const key = `${bg}|${frameOf(video) === CLIENT_FRAME ? 'client' : 'kr'}`;
+    const key = `${bg}|${frameTag(video)}`;
     if (sigCache.has(key)) return sigCache.get(key);
     const bgpx = new Uint8ClampedArray(await render(null, null, 0));
     const sigs = [];

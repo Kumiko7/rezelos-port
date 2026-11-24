@@ -67,8 +67,28 @@ G_SB = Geom(814 / 1080, 0.75, 0.0, 0.0, 'crop=814:1080:552:0')  # sb_* normalise
 G_KURIA = Geom(0.75, 0.75, 3.0, 0.0, 'crop=814:1080:552:0')
 
 
+REC_ST = 'E:/Projects/rezelos/recordings_st'
+_ST = {}
+
+
+def st_geometry(video):
+    """The story channel's phone captures (864x1920 or 1080x2400): the text box is anchored to the top of the game area,
+    78/2400 of the screen below its top, and drawn at straightbet's size on a screen 810 of its pixels wide
+    (normalize_recording.py ST_W, ST_BAR)."""
+    if video not in _ST:
+        cap = cv2.VideoCapture(os.path.join(REC_ST, video[3:] + '.mp4'))
+        w, h = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+        cap.release()
+        k = w / 810
+        g = _ST[video] = Geom(k, k, -135 * k, 58.5 * k, None)
+        g.size = (w, h)
+    return _ST[video]
+
+
 def geometry(video, native):
-    if video.startswith('sb_'):
+    if video.startswith('st_') and native:
+        return st_geometry(video)
+    if video.startswith(('sb_', 'st_')):
         return G_NATIVE if native else G_SB
     return G_KURIA
 
@@ -77,6 +97,8 @@ REC_SB_LATER = 'E:/Projects/rezelos/recordings_sb'     # chapters 2 on: the orig
 
 
 def video_path(video, native):
+    if video.startswith('st_') and native:
+        return os.path.join(REC_ST, video[3:] + '.mp4')
     if video.startswith('sb_') and native:
         p = os.path.join(REC_SB, video[3:] + '.mp4')
         return p if os.path.exists(p) else os.path.join(REC_SB_LATER, video[3:] + '.mp4')
@@ -87,7 +109,7 @@ def grab(video, times, native=False):
     """Frames (BGR) at the given times: native sb 1080x1440, or the 814x1080 panel crop."""
     g = geometry(video, native)
     path = video_path(video, native)
-    w, h = (PANEL_W, PANEL_H) if g is G_NATIVE else (814, 1080)
+    w, h = getattr(g, 'size', None) or ((PANEL_W, PANEL_H) if g is G_NATIVE else (814, 1080))
     out = []
     for t in times:
         cmd = [FFMPEG, '-v', 'error', '-ss', f'{max(t, 0):.3f}', '-i', path, '-frames:v', '1']
@@ -189,10 +211,10 @@ INK_FLOOR = 0.12    # ink below this is background texture
 _PATCH = {}
 
 
-def ink_map(img, dark):
+def ink_map(img, dark, scale=None):
     """Text ink in [0,1]: how much darker (dark text) or lighter (white text) than the local background."""
     g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32)
-    k = max(9, int(round(img.shape[1] / PANEL_W * 40)) | 1)
+    k = max(9, int(round((img.shape[1] / PANEL_W if scale is None else scale) * 40)) | 1)
     se = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
     if dark:
         bg = cv2.GaussianBlur(cv2.dilate(g, se), (0, 0), k / 4)
@@ -212,7 +234,7 @@ class Frame:
         y0 = int(geom.oy + (GUI_Y + GUI_K * p['y'] - 14) * geom.fy)
         y1 = int(geom.oy + (GUI_Y + GUI_K * (p['y'] + p['h']) + 14) * geom.fy)
         self.roi = (max(x0, 0), max(y0, 0), min(x1, img.shape[1]), min(y1, img.shape[0]))
-        ink = ink_map(img, p['dark'])[self.roi[1]:self.roi[3], self.roi[0]:self.roi[2]]
+        ink = ink_map(img, p['dark'], geom.f if hasattr(geom, 'size') else None)[self.roi[1]:self.roi[3], self.roi[0]:self.roi[2]]
         self.ink = np.where(ink < INK_FLOOR, 0, ink).astype(np.float32)
         self.crop = img[self.roi[1]:self.roi[3], self.roi[0]:self.roi[2]]
         # the text box itself (the page arrow / voice icon sit just outside it)
@@ -757,7 +779,7 @@ def key(r):
 def _work(args):
     line, native = args
     try:
-        return verify_line(line, native and line['video'].startswith('sb_'))
+        return verify_line(line, native and line['video'].startswith(('sb_', 'st_')))
     except Exception as e:                                   # one bad line must not stop a run
         return dict(video=line['video'], t=line['t'], section=line['section'], index=line['index'], text=line['text'],
                     verdict='error', why=repr(e)[:200])
@@ -798,7 +820,7 @@ def cmd_lines(argv):
         else:
             sel = [l for l in lines if a in l['text']]
         for l in sel:
-            r = verify_line(l, native and l['video'].startswith('sb_'), detail=True)
+            r = verify_line(l, native and l['video'].startswith(('sb_', 'st_')), detail=True)
             print(r['verdict'], f"{r.get('sec')}s", l['video'], l['t'], repr(l['text']))
             if r.get('final') is not None and r['final'] != l['text']:
                 print('   ->', repr(r['final']), r['edits'])
@@ -885,7 +907,7 @@ def cmd_calib(argv):
     H = dict(right_dice=[], wrong_dice=[], right_sub=[], right_look=[], right_del=[], wrong_fix=[], per_line=[])
     for k, T in truth.items():
         l = lines[k]
-        nat = native and l['video'].startswith('sb_')
+        nat = native and l['video'].startswith(('sb_', 'st_'))
         u = unit_at(l['video'], l['t'])
         kind = 'chara' if l['speaker'] else 'system'
         g = geometry(l['video'], nat)

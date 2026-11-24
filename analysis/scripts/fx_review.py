@@ -704,7 +704,7 @@ def scene_card_starts():
     """{video: [start of each scene card or CLEAR card]} from every scene_cards file (scene_cards.py)."""
     out = collections.defaultdict(list)
     for p in [os.path.join(ROOT, 'archive', 'scene_cards.json'), os.path.join(ROOT, 'archive', 'scene_cards_sb.json')] + \
-            sorted(glob.glob(os.path.join(ROOT, 'archive', 'scene_cards_sb_ch*.json'))):
+            sorted(glob.glob(os.path.join(ROOT, 'archive', 'scene_cards_s[bt]_ch*.json'))):
         if os.path.exists(p):
             for v, evs in json.load(open(p, encoding='utf-8')).items():
                 out[v] += [e['start'] for e in evs]

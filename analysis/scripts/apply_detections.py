@@ -532,10 +532,10 @@ def apply_sfx(lines, sfx):
     by_id = {x['scenario_id']: x for x in lines}
     decided = set()                                   # lines an original recording shows
     for v in sights:
-        if not v.startswith('sb_'):
+        if not v.startswith(('sb_', 'st_')):
             decided.update(sid for _, sid in sights[v])
     starts, stops, onset = {}, {}, {}
-    for v in sorted(sights, key=lambda v: (v.startswith('sb_'), v)):
+    for v in sorted(sights, key=lambda v: (v.startswith(('sb_', 'st_')), v)):
         tl = sorted(sights[v])
 
         def line_at(t):
@@ -547,7 +547,7 @@ def apply_sfx(lines, sfx):
             if not h.get('ok') or h['effect'] in SYSTEM_SE or ';' in h['effect']:
                 continue
             lt, sid = line_at(h['t'])
-            if sid is None or (v.startswith('sb_') and sid in decided):
+            if sid is None or (v.startswith(('sb_', 'st_')) and sid in decided):
                 continue
             if h['effect'].endswith('_loop'):
                 r = runs.get(h['effect'])
@@ -903,7 +903,7 @@ def apply_bgm(lines, music):
             return max(on, key=lambda g: g['start'])['track']
         q = next((q for q in quiet if q['start'] <= t < q['end']), None)
         return STOP if q and (q['silent'] or (v, q['start']) in stopped) else UNKNOWN
-    for v in sorted(sights, key=lambda v: (v.startswith('sb_'), v)):
+    for v in sorted(sights, key=lambda v: (v.startswith(('sb_', 'st_')), v)):
         cur = UNKNOWN
         for t, sid in sorted(sights[v]):
             st = state(v, t)
@@ -923,7 +923,7 @@ def apply_bgm(lines, music):
     prev_of = {(v, b[0]): a[0] for v, sl in sights.items() for a, b in zip(sl, sl[1:])}
     by_id = {x['scenario_id']: x for x in lines}
     sight_of = lambda x: (x.get('_src') or {}).get('copies') or ([{'video': x['_src']['video'], 't': x['_src']['t']}] if (x.get('_src') or {}).get('t') is not None else [])
-    orig = lambda c: not c['video'].startswith('sb_') and c['video'] in music
+    orig = lambda c: not c['video'].startswith(('sb_', 'st_')) and c['video'] in music
     for sid, new in [(x['scenario_id'], changes[x['scenario_id']]) for x in lines if x['scenario_id'] in changes]:
         x = by_id[sid]
         contra = [c for c in sight_of(x) if orig(c) and (c['video'], c['t']) in prev_of
@@ -936,7 +936,7 @@ def apply_bgm(lines, music):
         moved = None
         for c in sight_of(x):
             v = c['video']
-            if not v.startswith('sb_') or v not in music:
+            if not v.startswith(('sb_', 'st_')) or v not in music:
                 continue
             for t, sid2 in [q for q in sights[v] if q[0] > c['t']]:
                 if sid2 in changes or state(v, t + 1.0) != new:

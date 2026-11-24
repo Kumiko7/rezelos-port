@@ -20,6 +20,10 @@ BAND = slice(14, 34)          # panel thumb rows compared (≈ y 315-765 px)
 WIN = 12                      # frames per comparison window (2 s)
 
 
+# the story channel's phone captures show a clip 611 px wide, the panel's sides beyond it filled (normalize_recording.py)
+ST_GEOMETRY, ST_COLS = [(611, 235), (722, 0), (662, 209)], slice(7, 41)
+
+
 def feat(frames):
     """(n,h,w) -> (n,d) zero-mean, unit-norm vectors, plus per-frame contrast."""
     f = frames.reshape(len(frames), -1).astype(np.float32)
@@ -67,11 +71,13 @@ def main():
     out = []
     for rec in sys.argv[3:]:
         name = os.path.basename(rec).replace('.thumbs.npy', '')
-        R, _ = feat(np.load(rec)[:, BAND, :])
+        st = name.startswith('st_')
+        cols = ST_COLS if st else slice(None)
+        R, _ = feat(np.load(rec)[:, BAND, cols])
         for cname, frames in clips.items():
             found = None
-            for size, top in GEOMETRY:
-                r = render(frames, size, top)
+            for size, top in ST_GEOMETRY if st else GEOMETRY:
+                r = render(frames, size, top)[:, :, cols]
                 if (r < 0).mean() > 0.3:               # band mostly outside the clip
                     continue
                 C, cn = feat(np.where(r < 0, r[r >= 0].mean() if (r >= 0).any() else 0, r))

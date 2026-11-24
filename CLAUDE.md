@@ -30,7 +30,7 @@ Read before working:
 
 Game files, recordings, caches and generated viewer data are git-ignored.
 
-Disk (2026-11-20, C: was full): `archive/recordings` and `archive/proxy` are junctions to `E:\Projects\rezelos\c_moved\` (NVMe);
+Disk (2026-11-20, C: was full): `archive/recordings`, `archive/proxy` and (2026-11-24) `archive/frames` are junctions to `E:\Projects\rezelos\c_moved\` (NVMe);
 `tools`, `archive/recordings_sb` and `archive/client_caps` are junctions to `F:\Projects\rezelos\c_moved\` (HDD). Paths are
 unchanged. Later chapters' originals are on `E:\Projects\rezelos\recordings_sb`, `recordings_st`.
 
@@ -59,6 +59,8 @@ batch.bat
 # a later chapter: fetch + OCR its recordings, then build it staged (docs/notes/x2-chapter2-build.md)
 analysis/scripts/fetch_sb.sh archive/playlist_sb_ch2.txt /e/Projects/rezelos/recordings_sb
 analysis/scripts/build_chapter.sh 2
+
+# chapters 5-8 come from the story channel's phone captures (st_*; docs/notes/x5-story-channel.md); rec_source.py says which
 
 # play: double-click run.bat (starts or reuses the viewer on 5180, opens the game's home screen); ?dev = developer view
 # the shell's menu assets (prefabs, sprites, clips, text table): after a fresh extraction

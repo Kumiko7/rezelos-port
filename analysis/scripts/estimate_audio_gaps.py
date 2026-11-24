@@ -135,7 +135,7 @@ def main():
     for v in vids:
         b = {tuple(s['key']): s for s in res['before'][v]['spans']}
         af = {tuple(s['key']): s for s in res['after'][v]['spans']}
-        kind = 'sb' if v.startswith('sb_') else 'kuria'
+        kind = 'sb' if v.startswith(('sb_', 'st_')) else 'kuria'
         for k, s in b.items():
             if k not in af:
                 continue

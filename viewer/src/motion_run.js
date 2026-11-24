@@ -33,7 +33,7 @@ import { vec, dot, CARD_REGION, FACE_REGION, SW, SH } from './detect.js';
 import { speedOf, offsetOf, clientFramed, CARD_ON, LOOP_STEP, chain, poseAt, moments, MOTION_G, LATE_G } from './motion_traj.js';
 import { frameStats } from './frames.js';
 import * as PIXI from 'pixi.js';
-import { W, H, CLIENT_FRAME, KR_FRAME, family, talkTime } from './stage.js';
+import { W, H, CLIENT_FRAME, KR_FRAME, newerFrame, family, talkTime } from './stage.js';
 
 const NONE = ['carry', 'idle', 'loop'];
 const FACE_EXIT = 0.9, FACE_FADE = 0.25;     // a face clip leaves for its _w loop at 0.9 (as the acts); weight ramps 0.25 s
@@ -212,7 +212,7 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
     // the scene's framing: straightbet's client and the real client zoom the background 1/0.9 (CLIENT_FRAME), the
     // くりあ recordings' older client does not (KR_FRAME); cards keep their size in both (stage.js, S4 9901 fit).
     // &framing=kr renders every sighting in KR_FRAME, as detection did before.
-    const frame = params.get('framing') !== 'kr' && clientFramed(s.video) ? CLIENT_FRAME : KR_FRAME;
+    const frame = params.get('framing') !== 'kr' && clientFramed(s.video) ? newerFrame(s.video) : KR_FRAME;
     if (stage.frame !== frame) stage.setFraming(frame);
     // the recording: stored frames are kept to crop again for the alignment
     const shots = [];
@@ -401,7 +401,7 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
       const tl = (await timeline(e.video)).get(e.t.toFixed(2));
       const ms = moments(e.t, tl?.end, speed).filter((_, k) => k === 2 || k === 5);
       if (!ms.length) continue;
-      const frame = params.get('framing') !== 'kr' && clientFramed(e.video) ? CLIENT_FRAME : KR_FRAME;
+      const frame = params.get('framing') !== 'kr' && clientFramed(e.video) ? newerFrame(e.video) : KR_FRAME;
       if (stage.frame !== frame) stage.setFraming(frame);
       if (e.bg) await stage.setBackground(e.bg);
       await stage.reloadCharacter(e.card);
@@ -526,7 +526,7 @@ export async function motionTraj({ app, stage, rt, rec, models, status, runT0 })
         const shots = [];
         for (const m of ms) shots.push(await rec.stored(video, m.r));
         if (!shots.every(Boolean)) { shots.forEach(x => x?.img.close()); continue; }
-        const frame = params.get('framing') !== 'kr' && clientFramed(video) ? CLIENT_FRAME : KR_FRAME;
+        const frame = params.get('framing') !== 'kr' && clientFramed(video) ? newerFrame(video) : KR_FRAME;
         if (stage.frame !== frame) stage.setFraming(frame);
         if (s0.bg) await stage.setBackground(s0.bg);
         await stage.reloadCharacter(s0.card);

@@ -15,10 +15,10 @@ just skipped, and a play that departs from the backbone at a choice becomes a
 branch (rejoining if it comes back). The resulting graph is written as a
 server-style scenario_list (single scene, sequential ids, transitions).
 
-usage: build_sections.py <out_dir> <report.json> [--chapter N]
+usage: build_sections.py <out_dir> <report.json> [--chapter N [--source sb|st]]
 
---chapter N (2026-11-19, N >= 2): build chapter N's sections from the straightbet8095 recordings of
-archive/playlist_sb_chN.txt, with their scene cards (scene_cards_sb_chN.json) and clip subtitles
+--chapter N (2026-11-19, N >= 2): build chapter N's sections from its source's recordings
+(rec_source.py: archive/playlist_sb_chN.txt, or playlist_st_chN.txt where straightbet has none), with their scene cards (scene_cards_sb_chN.json) and clip subtitles
 (movie_subs_sb_chN.json), and chapter N's server files as the metadata donor. Without it: chapters 0-1 (the original
 くりあ recordings chained, plus playlist_sb.txt). Only the chapter's own sections are written.
 """
@@ -26,6 +26,7 @@ import copy, glob, itertools, json, os, re, sys
 from rapidfuzz import fuzz, process
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rec_source  # noqa: E402
 from assemble import fix_text, good_unit, flat   # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive')
@@ -44,15 +45,16 @@ MOVIE_SUBS = ('movie_subs.json', 'movie_subs_sb.json')       # clip matches with
 SERVER_GLOB = 'ch00[01]_s*.json'                             # the chapter's server files (metadata donor)
 
 
-def set_chapter(n):
-    """Point the build at chapter n >= 2: its straightbet recordings only (no chained originals, no prologue)."""
+def set_chapter(n, src=None):
+    """Point the build at chapter n >= 2: its source's recordings only (rec_source.py; no chained originals, no prologue)."""
     global CHAIN, ORIGINAL, SECOND, VIDEOS, CARDS, MOVIE_SUBS, SERVER_GLOB
     CHAIN, ORIGINAL = [], []
-    SECOND = sorted('sb_' + l.split('|')[0] for l in open(os.path.join(ROOT, f'playlist_sb_ch{n}.txt'), encoding='utf-8')
-                    if l.strip() and os.path.exists(os.path.join(ROOT, 'ocr_units', 'sb_' + l.split('|')[0] + '.json')))
+    src = src or rec_source.chapter_source(n)
+    SECOND = sorted(f'{src}_' + l.split('|')[0] for l in open(rec_source.playlist(n, src), encoding='utf-8')
+                    if l.strip() and os.path.exists(os.path.join(ROOT, 'ocr_units', f'{src}_' + l.split('|')[0] + '.json')))
     VIDEOS = SECOND
-    CARDS = (f'scene_cards_sb_ch{n}.json',)
-    MOVIE_SUBS = (f'movie_subs_sb_ch{n}.json',)
+    CARDS = (f'scene_cards_{src}_ch{n}.json',)
+    MOVIE_SUBS = (f'movie_subs_{src}_ch{n}.json',)
     SERVER_GLOB = f'ch{n:03d}_s*.json'
 PROLOGUE = (1, 1)                     # ch0 section 1: everything in video 01 before its first card
 SAME = 85                             # two OCR'd lines are "the same line" at this fuzz ratio
@@ -573,7 +575,7 @@ def main():
     args = sys.argv[1:]
     if '--chapter' in args:
         i = args.index('--chapter')
-        set_chapter(int(args[i + 1]))
+        set_chapter(int(args[i + 1]), args[args.index('--source') + 1] if '--source' in args else None)
         del args[i:i + 2]
     out_dir, rep_path = args[0], args[1]
     os.makedirs(out_dir, exist_ok=True)

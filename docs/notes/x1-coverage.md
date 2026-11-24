@@ -104,7 +104,7 @@ second: fewer lost units on auto-speed recordings.
 
 ## Still to do per chapter (when it is processed)
 
-- **Story-channel recordings need their own geometry.** `normalize_recording.py` and the OCR box filters assume
+- **Story-channel recordings need their own geometry** (done 2026-11-24: x5-story-channel.md). `normalize_recording.py` and the OCR box filters assume
   the 3:4 game panel; the phone capture shows the tall layout. Find the client's SafeFrame layout for 9:20 and crop
   or map accordingly (X2).
 - **Choice paths are separate videos.** The story channel splits a section into several videos, one per choice path

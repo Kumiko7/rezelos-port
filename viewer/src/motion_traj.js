@@ -13,7 +13,7 @@ import { loadMotion, nextState } from './live2d_motion.js';
 const SBSPEED = +(new URLSearchParams(typeof location === 'undefined' ? '' : location.search).get('sbspeed') || 1);
 export const speedOf = video => (/_x5$/.test(video || '') ? 5 : /^sb_/.test(video || '') ? SBSPEED : 1);
 // the client's framing (background zoomed 1/0.9): straightbet's client and the real client; くりあ's older client is KR
-export const clientFramed = video => /^sb_|^cl_/.test(video || '');
+export const clientFramed = video => /^s[bt]_|^cl_/.test(video || '');
 export const FPS = 30;                                      // the normalised recordings and the client captures
 export const STEP = 0.1;                                    // cache grid, game seconds
 export const ACT_SPAN = 3.6;                                // act rows cover 0..ACT_SPAN s of game time; beyond, the loop
@@ -35,7 +35,7 @@ const OQ = new URLSearchParams(typeof location === 'undefined' ? '' : location.s
 const ofs = (k, d) => (OQ.has(k) ? +OQ.get(k) : d);
 const OFFSB = -0.3;
 export const offsetOf = video => (speedOf(video) === 5 ? ofs('off5', 0.8) : /^cl_/.test(video || '') ? ofs('off1', 0.4)
-  : /^sb_/.test(video || '') ? ofs('offsb', OFFSB) : ofs('offkr', -0.3));
+  : /^s[bt]_/.test(video || '') ? ofs('offsb', OFFSB) : ofs('offkr', -0.3));
 // a card that has just come on: its motion started as the card was set, before the dissolve's fade-in and the wait to
 // the text (motion-start.md), so it has run CARD_ON more game seconds at the line's reference time. Fitted 2026-11-20 on
 // the cross-source tuning half (+0.2..+0.4: 178-181/212 against 175 without), held-out half 169 -> 178/212

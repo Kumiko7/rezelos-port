@@ -43,7 +43,7 @@ def speed_of(video):
 
 def source_of(video):
     """'x5' (real-client captures in the speed mode), 'cl' (real-client captures at x1), 'sb' (straightbet), 'kr' (くりあ)."""
-    return 'x5' if video.endswith('_x5') else 'cl' if video.startswith('cl_') else 'sb' if video.startswith('sb_') else 'kr'
+    return 'x5' if video.endswith('_x5') else 'cl' if video.startswith('cl_') else 'sb' if video.startswith(('sb_', 'st_')) else 'kr'
 
 
 def reference(video):
@@ -111,8 +111,8 @@ def set_cross(n_runs, seed, run_len=4):
         for x in lines:
             s = x.get('_src') or {}
             cp = s.get('copies') or []
-            krs = [c for c in cp if not c['video'].startswith('sb_')]
-            sbs = [c for c in cp if c['video'].startswith('sb_')]
+            krs = [c for c in cp if not c['video'].startswith(('sb_', 'st_'))]
+            sbs = [c for c in cp if c['video'].startswith(('sb_', 'st_'))]
             # follow the recordings the run is in (a line has up to 4 sightings)
             kr = next((c for c in krs if cur and c['video'] == cur[-1]['kr']['video']), krs[0] if krs else None)
             sb = next((c for c in sbs if cur and c['video'] == cur[-1]['sb']['video']), sbs[0] if sbs else None)

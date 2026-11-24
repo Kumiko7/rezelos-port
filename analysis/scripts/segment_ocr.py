@@ -89,6 +89,25 @@ def same_unit(cur, new):
     return SequenceMatcher(None, cur, new).ratio() >= 0.75
 
 
+# auto play at x1 (the story channel) shows each line while it types: what the samples catch of that is not a line
+def drop_typing(units):
+    lead = lambda x: re.sub(r'[―ー一\-、.…\s]', '', x)
+    out = []
+    for u in units:
+        while out and u['start'] - out[-1]['end'] <= 0.6:
+            p = out[-1]
+            b = lead(u['text'])
+            # (the same speaker, or the first reading's speaker was the line's own first letters)
+            mine = p['name'] in ('', u['name']) or b.startswith(lead(p['name']))
+            if not (mine and any(a and len(a) < len(b) and SequenceMatcher(None, a, b[:len(a)]).ratio() >= 0.85
+                                 and p['end'] - p['start'] <= 0.25 * len(a) + 1 for a in (lead(p['name'] + p['text']), lead(p['text'])))):
+                break
+            u = dict(u, start=p['start'], samples=u['samples'] + p['samples'], extras=u['extras'] or p['extras'])
+            out.pop()
+        out.append(u)
+    return out
+
+
 def finalize(u):
     texts = u.pop('texts')
     m = max(len(t.replace('\n', '')) for t in texts)
@@ -97,6 +116,10 @@ def finalize(u):
     names = [n for n in u.pop('names') if n]
     u['name'] = max(dict.fromkeys(names), key=names.count) if names else ''
     u['samples'] = len(texts)
+    # a narration line whose first letters were taken for a tab (auto play): most of its samples have no tab of their own
+    own, auto = u.pop('own'), u.pop('auto')
+    if auto and u['name'] and own < 0.3 * len(texts) and u['text'].replace('\n', '').startswith(u['name'][:1]):
+        u['name'] = ''
     ex = u.pop('extras')
     # keep extras that were on screen for a good part of the unit (choice
     # buttons), ordered top-to-bottom then left-to-right like the buttons
@@ -110,7 +133,7 @@ def finalize(u):
     return u
 
 
-def segment(rows, reads=()):
+def segment(rows, reads=(), auto=False):
     """reads: (start, end, text, key, name) of name-only runs read by read_unread_lines.py: their samples get the reading as
     their body (a line of dashes and dots the OCR returns empty), so the run becomes a unit."""
     units, cur, pending_name = [], None, ''
@@ -126,11 +149,13 @@ def segment(rows, reads=()):
         elif not text and name:
             pending_name = name          # bubble tab visible, body not typed yet
             continue
+        own = bool(name)
         name = name or pending_name
         ex = [(norm(l['text']), l['box'][0], l['box'][1]) for l in extras]
         shown = '\n'.join(norm(l['text']) for l in body) if not read else norm(read[2])   # bubble line breaks kept
         if cur and same_unit(cur['texts'][-1].replace('\n', ''), text) and r['t'] - cur['end'] <= 0.5:
             cur['texts'].append(shown); cur['names'].append(name); cur['end'] = r['t']; cur['extras'] += ex
+            cur['own'] += own
             if read:
                 cur.setdefault('unread', read[3])     # the body was caught typing, then read no more
             continue
@@ -139,7 +164,7 @@ def segment(rows, reads=()):
             cur = None
         if text:
             pending_name = ''
-            cur = {'start': r['t'], 'end': r['t'], 'texts': [shown], 'names': [name], 'extras': ex,
+            cur = {'start': r['t'], 'end': r['t'], 'texts': [shown], 'names': [name], 'extras': ex, 'own': own, 'auto': auto,
                    'box': [min(l['box'][0] for l in body), min(l['box'][1] for l in body)] if body else [183, 150]}
             if read:
                 cur['unread'] = read[3]
@@ -170,7 +195,10 @@ def main():
     reads = []
     if '--unread' in sys.argv:
         reads = load_reads(sys.argv[sys.argv.index('--unread') + 1], os.path.basename(sys.argv[1])[:-len('.jsonl')])
-    units = segment(rows, reads)
+    auto = os.path.basename(sys.argv[1]).startswith('st_')
+    units = segment(rows, reads, auto)
+    if auto:
+        units = drop_typing(units)
     json.dump(units, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(len(units), 'units')
 

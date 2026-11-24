@@ -70,6 +70,11 @@ const num = (k, d) => (Q.has(k) ? +Q.get(k) : d);
 // higher, 1 px right; scene correlation 0.963 -> 0.973, and on the held-out cl_mlong_x1 0.976
 export const CLIENT_FRAME = { bg: num('bgzoom', 1.10961), card: num('cardzoom', 1.002), ppu: num('ppu', 270), pivotY: num('pivot', H / 2),
   bgx: num('bgx', 0), bgy: num('bgy', 0), cardx: num('cardx', 1), cardy: num('cardy', -5) };
+// the story channel's phone captures (st_, normalize_recording.py): the tall screen draws the background 1.0645 times
+// larger against the characters than the 3:4 one
+export const ST_FRAME = { ...CLIENT_FRAME, bg: CLIENT_FRAME.bg * 1.0645 };
+// the framing of a recording of the newer client
+export const newerFrame = video => (/^st_/.test(video || '') ? ST_FRAME : CLIENT_FRAME);
 export const KR_FRAME = { ...CLIENT_FRAME, bg: 1, card: 1, bgx: 0, bgy: 0, cardx: 0, cardy: 0 };
 const MASK_SIZE = num('masksize', 256);
 

@@ -27,9 +27,14 @@ BG_W, BG_H = 920, 1220
 # the straightbet recordings' newer game version shows backgrounds larger: 1020 wide
 # (sb_vg9Hak9cjxA 0:28.5 matches adv_bg024b_slum at 0.994 against 0.52 at 920)
 SB_BG_W = 1020
+# the story channel's phone screen shows them 1.0645 larger again against the characters, pictures 0.75 of the size, and
+# only x 102-712 of the panel (normalize_recording.py): the strips beside the card are narrower
+ST_BG_W, ST_PIC = 1086, 611
 D = 4                                   # compare at 1/4 scale
 ROWS = (250, 950)
 STRIPS = ((0, 190), (624, 814))
+ST_STRIPS = ((104, 190), (624, 710))
+PIC_SURE = 0.93
 SWITCH = 0.2                           # Viterbi cost of changing background between lines
 MIN_EVIDENCE = 0.6                      # below this the frame shows something else (anime clip, fade)
 EARLY = 0.4                 # s into the line: a second look when the frame at 1 s is plain
@@ -41,10 +46,10 @@ FOG_REGION = (slice(300, 950), slice(100, 714))
 FOG_LIT = 4
 
 
-def mask_vec(panel):
+def mask_vec(panel, strips=STRIPS):
     """Side strips of a 814x1080 BGR panel, downscaled, as a mean-free unit vector."""
     small = cv2.resize(panel, (PW // D, PH // D), interpolation=cv2.INTER_AREA).astype(np.float32)
-    parts = [small[ROWS[0] // D:ROWS[1] // D, a // D:b // D] for a, b in STRIPS]
+    parts = [small[ROWS[0] // D:ROWS[1] // D, a // D:b // D] for a, b in strips]
     v = np.concatenate([p.reshape(-1, 3) for p in parts])
     mean, std = float(v.mean()), float(v.std())
     v = v - v.mean(0)                   # per channel: robust to the game's colour grading / fades
@@ -52,7 +57,7 @@ def mask_vec(panel):
     return (v / n).ravel() if std > 6 else None, mean
 
 
-def render_bgs(bg_w=BG_W):
+def render_bgs(bg_w=BG_W, pic=PIC_SIZE, strips=STRIPS):
     names, vecs = [], []
     bg_h = int(round(bg_w * BG_H / BG_W))
     x0, y0 = (PW - bg_w) // 2, (PH - bg_h) // 2
@@ -68,14 +73,15 @@ def render_bgs(bg_w=BG_W):
         for crop in crops:
             big = cv2.resize(crop, (bg_w, bg_h), interpolation=cv2.INTER_AREA)
             panel = big[-y0:-y0 + PH, -x0:-x0 + PW]
-            v, _ = mask_vec(panel)
+            v, _ = mask_vec(panel, strips)
             if v is not None:
                 names.append(os.path.basename(p)[:-4])
                 vecs.append(v)
     for p in sorted(glob.glob(os.path.join(PIC_DIR, 'adv_pic_*.png'))):
         panel = np.zeros((PH, PW, 3), np.uint8)
-        panel[PIC_TOP:PIC_TOP + PIC_SIZE] = cv2.resize(cv2.imread(p), (PIC_SIZE, PIC_SIZE), interpolation=cv2.INTER_AREA)
-        v, _ = mask_vec(panel)
+        y, x = PIC_TOP + (PIC_SIZE - pic) // 2, (PW - pic) // 2
+        panel[y:y + pic, x:x + pic] = cv2.resize(cv2.imread(p), (pic, pic), interpolation=cv2.INTER_AREA)
+        v, _ = mask_vec(panel, strips)
         if v is not None:
             names.append(os.path.basename(p)[:-4])
             vecs.append(v)
@@ -121,6 +127,17 @@ def main():
                                    if not f.endswith('.videos.json'))
     names, M = render_bgs()
     _, M_sb = render_bgs(SB_BG_W)
+    st_names, st_vecs = render_bgs(ST_BG_W, ST_PIC, ST_STRIPS)      # its own list: a texture plain in one framing's strips
+                                                                    # and not the other's is left out
+    M_st = np.zeros((len(names), st_vecs.shape[1]), st_vecs.dtype)
+    best = {}
+    for n, v in zip(st_names, st_vecs):
+        best.setdefault(n, []).append(v)
+    used = collections.Counter()
+    for i, n in enumerate(names):
+        if used[n] < len(best.get(n, ())):
+            M_st[i] = best[n][used[n]]
+            used[n] += 1
     print(len(names), 'backgrounds')
     frames = Frames()
     chapter_of = lambda f: re.search(r'ch(\d+)_', os.path.basename(f)).group(1)
@@ -140,21 +157,25 @@ def main():
             rec = {'scenario_id': x['scenario_id'], 't': src.get('t'), 'data': x['bg_picture']}
             s = None
             if src.get('video') and src.get('t') is not None and not x['video'] and x['scenario_type'] != 4:
-                M_v = M_sb if src['video'].startswith('sb_') else M
+                st = src['video'].startswith('st_')
+                M_v = M_st if st else M_sb if src['video'].startswith('sb_') else M
 
                 def look(at):
                     """(scores or None, record fields, textured match?) for the frame at t + at"""
                     fr = frames.get(src['video'], src['t'] + at)
                     if fr is None:
                         return None, {}, False
-                    v, mean = mask_vec(fr)
+                    v, mean = mask_vec(fr, ST_STRIPS if st else STRIPS)
                     if v is None:
                         got = {'flat': round(mean, 1), 'fog': round(float((fr[FOG_REGION].max(2) > FOG_LIT).mean()), 3)}
                         hit = [n for n, test in FLAT.items() if test(mean)]
                         if not hit:
                             return None, got, False
                         return np.array([1.0 if n == hit[0] else 0.0 for n in names]), {**got, 'top': [(hit[0], 1.0)]}, False
-                    sc = np.where(allowed, M_v @ v, -1.0)
+                    raw = M_v @ v
+                    # a chapter whose clips the recordings leave out (the story channel, アニメシーンなし) names no parts: a
+                    # picture that fills the strips is its own evidence
+                    sc = np.where(allowed | (st & (raw >= PIC_SURE)), raw, -1.0)
                     top = np.argsort(-sc)[:3]
                     ok = sc[top[0]] >= MIN_EVIDENCE
                     return (sc if ok else None), {'top': [(names[i], round(float(sc[i]), 3)) for i in top]}, ok

@@ -181,7 +181,7 @@ class Locator:
         stretch = set(range(lo, hi + 1))
         best = None
         for v, sl in self.D['seen'].items():
-            if not v.startswith('sb_'):
+            if not v.startswith(('sb_', 'st_')):
                 continue
             mine = [s for s in sl if s['sec'] == sec and s['i'] in stretch]
             if not mine:

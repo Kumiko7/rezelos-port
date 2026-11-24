@@ -144,7 +144,7 @@ def detect(video, bmap=None, mx=None):
         sp = x['msg_character']
         if not sp or sp not in bmap:
             continue
-        if video.startswith('sb_') and 'advs_' in x['voice']:
+        if video.startswith(('sb_', 'st_')) and 'advs_' in x['voice']:
             continue                                  # a story voice plays instead (IsFullVoice)
         f0 = int(round(s['t0'] * FPS))
         r = search(Rdb, f0, bmap[sp])
