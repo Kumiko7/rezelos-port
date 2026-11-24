@@ -267,8 +267,21 @@ export class Animator {
     this.face = { m, next: w, t: 0, el: this.instant ? fade : 0, fade };
   }
 
-  // Motion.PlayMotion's ClearLayerWeight: the face layer back to weight 0
+  // Motion.PlayMotion's ClearLayerWeight: the face layer back to weight 0 (the option layer is not cleared)
   clearFace() { this.faceSeq++; this.face = null; }
+
+  // the option layer (2026-11-24): a name containing "option" (AC_<id>_option01_off, AC_subaru_prison01_face_option05_off)
+  // goes to the controller's 'option' layer, which ClearLayerWeight never resets, so it holds across lines until the
+  // same option is switched again (docs/notes/face-gaps-investigation.md: each clip is one PartOpacity curve, e.g. the
+  // prisoners' collar). Faded in over 0.25 s like the other Any State transitions; held at the clip's last frame.
+  async playOption(name, fade = ACT_FADE) {
+    if (this.ownPrefix && name.startsWith(this.ownPrefix)) name = `AC_${this.id}_` + name.slice(this.ownPrefix.length);
+    const key = name.replace(/_(on|off)$/i, '');
+    if (this.options?.get(key)?.name === name) return;     // already in that state: no new fade
+    const m = await this.motion(name);
+    if (!m) return;
+    (this.options ??= new Map()).set(key, { name, m, el: this.instant ? fade : 0, fade });
+  }
 
   motion(name) { return loadMotion(`/live2d/${this.id}/motions/${name}.motion3.json`); }
 
@@ -337,6 +350,19 @@ export class Animator {
       if (f.next && f.t >= f.m.duration * ACT_EXIT) { f.t -= f.m.duration * ACT_EXIT; f.m = f.next; f.next = null; }
       const w = Math.min(1, f.el / f.fade);
       for (const c of f.m.sample(f.t)) {
+        if (c.target === 'Parameter') {
+          const i = this.pIndex.get(c.id);
+          if (i != null) this.P.values[i] += (c.value - this.P.values[i]) * w;
+        } else if (c.target === 'PartOpacity') {
+          const i = this.partIndex.get(c.id);
+          if (i != null) this.parts.opacities[i] += (c.value - this.parts.opacities[i]) * w;
+        }
+      }
+    }
+    for (const o of this.options?.values() ?? []) {
+      o.el += dt;
+      const w = Math.min(1, o.el / o.fade);
+      for (const c of o.m.sample(o.m.duration)) {
         if (c.target === 'Parameter') {
           const i = this.pIndex.get(c.id);
           if (i != null) this.P.values[i] += (c.value - this.P.values[i]) * w;

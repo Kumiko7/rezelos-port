@@ -387,6 +387,9 @@ export class Player extends EventTarget {
         if (motion) st.playMotion(motion);
       });
     }
+    // the option layer (a collar off, 2026-11-24): every option name in the line's motion entries, whatever the branch
+    // above played of the act (a rebuilt line with no detected act plays the idle pose and would drop it)
+    motions.forEach(m => st.playOptions(m));
 
     if (st.pendingBg) await st.swapCharacter(st.cast.map(c => c.id));     // no branch above swapped: the dissolve for the background
     await sleep(CARD_IN * 1000 / this.timeScale);

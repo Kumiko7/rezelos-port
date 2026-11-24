@@ -467,7 +467,8 @@ Also in `fx_review.py flash`: a sighting no line holds any more (a line removed 
 instead of raising a KeyError. Chapter 3's four onset verdicts were then set by hand in `fx_flash_review.json`.
 
 Left for later:
-- the collar after the escape (only `subaru_prison01` can hide it, `docs/notes/face-gaps-handover.md`);
-- the face gaps (same note);
-- the ！-read-as-」 slip on 41 replies in chapters 1, 2 and 4;
-- mid-section self-links not paired with a blank branch (3022:39, 3041:97/140/170, 3051:164/262, 3211:141).
+- the face gaps (`docs/notes/face-gaps-handover.md`, `face-gaps-investigation.md`);
+- the ！-read-as-」 slip on 41 replies in chapters 1, 2 and 4.
+
+Done afterwards (2026-11-24): the collar (option layer, `ch3-collar`, findings "The option layer in the story") and the
+mid-section self-links (3022:39 linked to #41; the six others are route ends in END scenes).

@@ -592,6 +592,12 @@ export class Stage {
 
   // one character's motion entry: names separated by commas, each to its layer (Motion.PlayMotion; the face layer is
   // cleared first and set again only by a face_* name in the entry)
+  // the option names of a motion entry alone (player.js plays them on every line, beside whatever act it chose)
+  playOptions(entry) {
+    for (const n of (entry || '').split(',').map(s => s.trim()).filter(s => /option/i.test(s)))
+      this.cardFor(n)?.model?.animator?.playOption(n);
+  }
+
   playMotion(name) {
     if (!name) return;
     const names = name.split(',').map(s => s.trim()).filter(Boolean);
@@ -599,7 +605,8 @@ export class Stage {
     if (!anim) return;
     anim.clearFace?.();
     for (const n of names) {
-      if (/_face_/i.test(n)) anim.playFace(n);
+      if (/option/i.test(n)) anim.playOption(n);          // the option layer (live2d_motion.js), never cleared
+      else if (/_face_/i.test(n)) anim.playFace(n);
       else anim.play(n);
     }
   }

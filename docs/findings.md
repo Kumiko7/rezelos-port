@@ -594,6 +594,19 @@ Route choices store their labels in `msg_quote_subject` and Subaru's line in `ms
   - The talk runs for `CalcTalkTime` = max(0.1 × characters, 0.5) / `ADVPlayer.GetTimeScale()` seconds of game time (`WaitForSeconds`; constant 0.1 read at RVA 0x2142f64). `GetTimeScale` is the speed mode's scale (5), or 1 when the speed mode is off or a card is being chosen. So at x5 the mouth moves for a fifth of the game time it moves at x1.
   - At the end, `StopAnim` triggers `talk_off` and sets the weight to 0 at once: the act's own mouth is back.
   - The `option` layers fade their weights with a sine ease (`MotionBehavior.ChangeLayerWeight`, 0.25 s); the story never uses them.
+- **The option layer in the story: the prisoners' collar (2026-11-24, `docs/notes/face-gaps-investigation.md`,
+  `collar-map-3056-3059.md`):** every prison model has `AC_<model>_option01_on/_off` (one PartOpacity curve hiding the
+  leather collar; Subaru: `AC_subaru_prison01_face_option05_off`). The recordings take the collar off at 3053:131
+  (Zelga), 3057:92 (Otto) and 3059 from #87; 3054 is collarless, 3056 and 3058 keep it. The data had no option
+  names; the chapter 3 merge appends the option to each prison card's motion on those lines (`ch3-collar`, 288 lines,
+  only models with "prison" in the id: `zelga01` and `rem_pokerface01` have an `option01` that is something else). The
+  viewer now has the option layer: a name containing `option` goes to it (`Animator.playOption`), `clearFace` leaves
+  it, it holds across lines, and the player plays a line's option names whatever it chose for the act (a rebuilt line
+  with no detected act would otherwise drop them). Checked on 3053:132/133 renders: the collar is gone as in the
+  recording.
+- **Mid-section FINISH in chapter 3 (2026-11-24):** of the self-links noted after the review, six are route ends in
+  END scenes (3041:97/140/170, 3051:164/262, 3211:141: a hub talk's last line); 3022:39 was a gap (reply A parallel
+  to B's #40) and links to #41.
 - **Choice face icon:** the stat with the largest absolute `gain_points` value decides it (ties go to the lowest index, order 知力, 勇気, ノリ, 魅力); positive is `up`, zero or negative `down`. Suffix `_01` while the option is being selected, `_02` at rest, `_03` on an IF route.
 - **Voice:** starts when the text panel is set, between `command[1]` and `command[2]`. `stopbgm` fades over 1.0 s. `wait` is in milliseconds and is skipped in speed mode.
 - **Viewport:** `ColorShiftSetter.Repaint` writes `_ViewportScale/ScaleY = 1` and `_ViewportOffset/OffsetY = 0` (checked in `Stella.Graph.ColorShiftSetter.c`). The fitted (0.7, 0) above therefore stands in for something else. `DearFadeInOut` holds the same four property IDs and has not been read; it may be the other writer.

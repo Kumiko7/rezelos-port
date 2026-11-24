@@ -24,7 +24,7 @@ import review_lines as R
 
 OV = os.path.join(ROOT, 'analysis', 'overrides', 'lines.json')
 LIVE2D = os.path.join(ROOT, 'viewer', 'public', 'live2d')
-MINE = ('ch3-review', 'ch3-review-approx', 'ch3-rule-hetaro', 'ch3-rule-name', 'ch3-followup')
+MINE = ('ch3-review', 'ch3-review-approx', 'ch3-rule-hetaro', 'ch3-rule-name', 'ch3-followup', 'ch3-collar')
 SKIP_SECTIONS = {'3022'}
 DATE = '2026-11-24'
 PRE_MERGE = os.path.join(ROOT, 'archive', 'backup', 'ch3_review_merge_20261124', 'annotated')
@@ -87,6 +87,57 @@ def hetaro_cards(sid, x, chars):
     if HETARO_FROM.match(chars[0]) and not NO_CARD_BG.match(x.get('bg_picture') or ''):
         return ['hetaro_prison01']
     return None
+
+
+# The collar (2026-11-24, docs/notes/face-gaps-investigation.md, collar-map-3056-3059.md): the prisoners' leather collar
+# comes off in the story (Zelga unlocks it at 3053:131, Otto at 3057:92) and every prison model has an option layer that
+# hides it. Per section: the line ids from which (and up to which) the recordings show it off; None = open end.
+COLLAR_OFF = {'3053': [(132, None)], '3054': [(None, None)], '3057': [(94, None)], '3059': [(87, None)]}  # 3056, 3058: on throughout
+
+
+def collar_option(model):
+    if model == 'subaru_prison01':
+        return 'AC_subaru_prison01_face_option05_off'
+    # only the prison models: option01 is the collar there (collar_options.png); other models' option01 is something else
+    # (zelga01, rem_pokerface01 have one too)
+    if not re.search(r'prison', model):
+        return None
+    return f'AC_{model}_option01_off' if has_motion(model, f'AC_{model}_option01_off') else None
+
+
+def collar_pass(ov, stats):
+    """Each line in a collar-off range: every card with a collar option gets it appended to its motion entry (on every
+    line: a card shown again is a new model, so the option is not assumed to carry over). The line's cards and motions
+    are the pre-merge snapshot's with this merge's entries replayed in order, never the published ones."""
+    mine = [e for e in ov['lines'] if e.get('tag') in MINE]
+    n = 0
+    for sid, ranges in COLLAR_OFF.items():
+        name, lines, by = sec(sid)
+        for x in lines:
+            i = x['scenario_id']
+            if not any((a is None or i >= a) and (b is None or i <= b) for a, b in ranges):
+                continue
+            cur = {'character': x['character'], 'motion': x.get('motion') or ''}
+            for e in mine:
+                if e['section'] == name and e['scenario_id'] == i:
+                    cur.update({k: v for k, v in e['set'].items() if k in cur})
+            chars = [c.strip() for c in cur['character'].split('\n') if c.strip()]
+            opts = [collar_option(c) for c in chars]
+            if not any(opts):
+                continue
+            mots = cur['motion'].split('\n') if cur['motion'] else []
+            mots += [''] * (len(chars) - len(mots))
+            out = []
+            for k, c in enumerate(chars):
+                parts = [p.strip() for p in mots[k].split(',') if p.strip() and 'option' not in p]
+                if opts[k]:
+                    parts.append(opts[k])
+                out.append(','.join(parts))
+            ov['lines'].append({'section': name, **key(x), 'set': {'motion': '\n'.join(out)}, 'tag': 'ch3-collar',
+                                'reason': f'{DATE} the collar is off here (the recordings; Zelga unlocks it at 3053:131, '
+                                          'Otto at 3057:92): the option layer that hides it, on each prison card'})
+            n += 1
+    stats['collar'] = n
 
 
 def main():
@@ -292,6 +343,13 @@ def main():
     ov['links'].append({'section': name, **ins, 'to': key(by[189]), 'branch': 0, 'tag': 'ch3-followup',
                         'reason': f'{DATE} chapter 3 review, lead: option 2\'s Otto line continues with Subaru\'s #189'})
     link('3043', 101, "#189 follows option 2's own Otto line, not #101", drop=189)
+
+    # 2026-11-24, the mid-section self-links: six are route ends in END scenes (3041:97/140/170, 3051:164/262,
+    # 3211:141: a hub talk's last line); 3022:39 is a gap: reply A of #38's choice, parallel to B's #40, which goes on
+    link('3022', 39, "reply A (#39) is parallel to reply B (#40 本当か？ ちょっとこっちにこい), which continues at #41 "
+         "へ……？; the recorder played A, reloaded and played B, so A's path stopped in FINISH", to=41)
+
+    collar_pass(ov, stats)
 
     json.dump(ov, open(OV, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(stats, {k: len(ov[k]) for k in ('lines', 'links', 'insert', 'choices')})
