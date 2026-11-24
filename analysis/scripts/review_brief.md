@@ -67,8 +67,8 @@ other. Flag what looks wrong, not what is merely unusual. Go through the whole l
     card did not (3211:65: the guard speaks and Chin's card stays). The game usually draws the speaker. Check the
     frame: if it shows the new speaker, fix `character` to their model; if it really keeps the previous card (an
     off-screen voice), decide ok and say so.
-  - **Choices** (flag other): `!! latin letters`, `!! the label ... reads like a reply`, `!! some options have a
-    reply, others none`, or a label or reply that does not fit the line before it (3011:278 had 「お前らは、SWIPE」 and a
+  - **Choices** (flag other): `!! latin letters`, `!! option ... has no reply` (nearly every option has its reply
+    bubble), or a label or reply that does not fit the line before it (3011:278 had 「お前らは、SWIPE」 and a
     label that was the reply's second half). Read the choice on the recording: `R choice <SEC> <id>` prints, per
     option, a strip from the end of the line to the line the option leads to: the two labels over the slider, then
     the reply bubble once one is picked (a replay of every option shows each reply in turn; read all of them).

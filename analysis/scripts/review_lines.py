@@ -413,10 +413,11 @@ def cmd_script(sec):
                 if re.search(r'[A-Za-z0-9]', lab + rep_):
                     warn.append(f'latin letters or digits in an option ({one_line(lab or rep_)}): an OCR slip (SWIPE is the '
                                 f'slider\'s hint, not a label)')
-                if lab and not rep_ and len(lab) > 10:
-                    warn.append(f'the label 「{one_line(lab)}」 reads like a reply (long, and the option has no reply)')
-            if any(b.get('msg_quote') for b in br) and not all(b.get('msg_quote') for b in br):
-                warn.append('some options have a reply, others none')
+            # nearly every option has its reply bubble (ch1 246 of 263 choices, ch2 99 of 112); the few without one were
+            # misreadings (3011:278: the reply's second half read as the label; 1007:79 「コノコノT」)
+            missing = [k + 1 for k, b in enumerate(br) if not b.get('msg_quote')]
+            if missing:
+                warn.append(f'option {", ".join(map(str, missing))} has no reply: read the choice on the recording (R choice)')
         elif targets and targets[0] != following.get(x['scenario_id']):
             s += f'   -> #{targets[0] or "END"}'
         if warn:

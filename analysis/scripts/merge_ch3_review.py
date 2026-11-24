@@ -148,7 +148,10 @@ def main():
     covered = set()          # (sid, id, field) a proposal sets
 
     # ---- 1. the reviewers' fixes ----
-    for p in sorted(glob.glob(os.path.join(ROOT, 'archive', 'review', '3*', 'overrides_proposed.json'))):
+    # the first review, then the second pass with the script's !! marks (2026-11-24, archive/review_test: 3011/3), whose
+    # entries come later and so win on the lines both touched
+    for p in (sorted(glob.glob(os.path.join(ROOT, 'archive', 'review', '3*', 'overrides_proposed.json'))) +
+              sorted(glob.glob(os.path.join(ROOT, 'archive', 'review_test', '3*', 'overrides_proposed.json')))):
         sid = os.path.basename(os.path.dirname(p))
         if sid in SKIP_SECTIONS or not sid.isdigit():
             continue
@@ -286,6 +289,15 @@ def main():
         ov['choices'].append({'section': name, **key(x), 'route': route, 'taken': taken, 'options': opts,
                               'tag': 'ch3-followup', 'reason': f'{DATE} chapter 3 review, lead: {why}'})
 
+    by11 = sec('3011')[2]
+    old = by11[278]['branch_list']
+    choice('3011', 278, "the recording's choice screen and reply bubbles (sb_EcQVxTX1ato 230.85 and 247.6-249.7, the "
+           "second-pass review with R choice): the data had 「お前らは、SWIPE」 (the slider's hint read into the label) and "
+           "option 1's reply read as option 2's label", route=False,
+           new=[{'label': 'お前らは！', 'reply': 'おおー。いつも一緒の団体行動、\n仲良しトンチンカンじゃねぇか',
+                 'gain': old[0].get('gain_points'), 'to': key(by11[279])},
+                {'label': '誰だっけ？', 'reply': 'えーっと、どちら様でしたっけ？',
+                 'gain': old[1].get('gain_points'), 'to': key(by11[385])}])
     choice('3042', 110, 'option 2 reply ends in ！ (sb_ale16Bq97FE 338-339.5; read as 」)', reply_fix=(1,))
     choice('3048', 193, 'option 2 reply ends in ！ (sb_cO2YHSH6Sss 654-655; read as 」)', reply_fix=(1,))
     choice('3051', 89, 'option 1 reply ends in ！ (sb_m8Z4GhWTXSI 339.4-340.6; read as 」)', reply_fix=(0,))

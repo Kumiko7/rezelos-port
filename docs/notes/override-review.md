@@ -506,3 +506,15 @@ Two things the test exposed:
 - The prisoner01/prisoner02 swaps marked only as `>OUTFIT` were not checked.
 
 The test's results are in `archive/review_test/3011/` and are not applied.
+
+Applied (2026-11-24):
+- The test's 3011/3 results: `archive/review_test/*/overrides_proposed.json`, merged after the first review so they
+  win where both touched a line. Six cards and seven motions changed.
+- 3011:278's choice, read on full-size frames:
+  - option 1 「お前らは！」, reply 『おおー。いつも一緒の団体行動、／仲良しトンチンカンじゃねぇか』;
+  - option 2 「誰だっけ？」, reply 『えーっと、どちら様でしたっけ？』.
+- The choice mark now fires on any option without a reply. Nearly every option has one: chapter 1, 246 of 263
+  choices; chapter 2, 99 of 112. The few without a reply include misreadings in the locked chapters too: 1004:502
+  「A」, 1007:79 「コノコノT」 and 2611:37 「…SWIPE」.
+
+Still open in 3011/3: #272 (the dash run fails the text check in every variant tried) and #310 (a fogged card).
