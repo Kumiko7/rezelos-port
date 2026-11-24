@@ -19,30 +19,23 @@ note). They are not all the same problem. Sort them before fixing anything.
 
 ## Detailed examples
 
-### 3031:78: act plus face layer drops the act's arm (viewer gap, the clearest one)
+### 3031:78: not a gap (corrected 2026-11-24)
 
-- Sheet: `archive/review/3031/shots/line_78_fix4.png` (`sb_` recording on the left).
-- Recording: Rem, a gentle closed-mouth smile, eyes open, right hand raised to her chest, at 1 s and at the end.
-- `AC_rem01_act_kangaeru` alone gives the hand (fix 2). `AC_rem01_act_kangaeru,AC_rem01_face_egao03_w` (fix 4)
-  gives the smile, but the hand drops to the idle arm. The current data
-  (`AC_rem01_act_nayamu,AC_rem01_face_ikaru03`) keeps a hand at the chin in the viewer, so the result depends on
-  which layer motion it is.
-- Hypothesis: the viewer plays the face motion over the act on the same parameters (the face clip's curves include
-  arm or body parameters, or the viewer resets what the face clip does not animate). In the client, the face layer
-  is its own AnimatorController layer (`face_*` states; `viewer/tools/extract_motion_graph.py`,
-  docs/notes/v3-motion-continuity.md). Its weight and blending mode decide what survives, and maybe only face
-  parameters are animated there.
-- To check: the face clips' curve ids (`viewer/public/live2d/rem01/motions/AC_rem01_face_egao03_w.motion3.json`)
-  against the act's. The controller's layer settings (weight, blending, avatar mask) in `ac_rem01.prefab`. How
-  `viewer/src` applies a second motion.
+- Sheet: `archive/review/3031/shots/line_78_fix4.png`. I first read this as the face layer dropping the act's arm. At
+  full size, `AC_rem01_act_kangaeru` alone has no raised hand at the end of the line either: kangaeru's held pose
+  simply is not the recording's. The act with the hand is the data's own `nayamu`, and
+  `AC_rem01_act_nayamu,AC_rem01_face_egao03_w` gives the hand and the gentle smile (rendered:
+  `archive/review/atlas/t78_nayamu_egao03w__held.png`). That makes it kind 3 (a combination nobody tried), not a
+  viewer gap. Judging a face from the full three-column sheet is unreliable, for the reviewer and for me: compare
+  crops at full size.
 
-### Acts that move the body when the recording's body stays still (likely the same family)
+### Acts that move the body when the recording's body stays still (open: gap or timing)
 
 - 3041:77/85/170 and 3048:143/178 (subaru_prison01): `ikaru`, `syosou`, `unazuku02` and `shinken` put the hands on
   the hips or lean the body. The recording has the face of the act with the arms down.
   3041:77 and 3048:143 were matched with `AC_subaru_prison01_face_shinken_w` alone (the face layer on the idle body).
-- 3048:178 is the reverse: the recording has the hands on the hips (shinken's body) with a calm smile. That is
-  shinken's body plus a smiling face layer, which the viewer cannot show if the layer drops the arms (as on 3031:78).
+- 3048:178 is the reverse: the recording has the hands on the hips (shinken's body) with a calm smile. That may be
+  shinken's body plus a smiling face layer (untried).
 - Sheets: `archive/review/3041/shots/line_170_fix*.png`, `archive/review/3048/shots/line_178_fix*.png`.
 - Question for the client: does the data hold act plus face for these (the server's own lines would show it; chapter
   1's rebuilt data has 367 motions with a face layer), or does the client blend the act's body out? A real-client

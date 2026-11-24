@@ -77,8 +77,38 @@ def py(*a):
 
 # ---- data ----
 
+PART = None          # the scenario ids of the part being reviewed (<sid>/<n>), None for the whole section
+PART_MAX, PART_TARGET = 200, 140     # lines: a section longer than PART_MAX is reviewed in parts of about PART_TARGET
+
+
+def parts_of(lines):
+    """A long section in parts, cut at scene boundaries near every PART_TARGET lines (2026-11-24: 3051's 360 lines and
+    39 flags outran its reviewer's context; 3011's 370 lines only just fit)."""
+    n = len(lines)
+    if n <= PART_MAX:
+        return [lines]
+    k = -(-n // PART_TARGET)
+    scene = lambda c: (lines[c].get('_src') or {}).get('scene')
+    cuts = []
+    for j in range(1, k):
+        want = round(j * n / k)
+        cut = next((c for d in range(41) for c in (want - d, want + d) if 0 < c < n and scene(c - 1) != scene(c)), want)
+        cuts.append(cut)
+    b = [0] + sorted(set(cuts)) + [n]
+    return [lines[a:z] for a, z in zip(b, b[1:]) if z > a]
+
+
+def in_part(i):
+    return PART is None or int(i) in PART
+
+
 def section(sec):
+    global PART
     sec = str(sec)
+    part = None
+    m = re.fullmatch(r'(\d+)/(\d+)', sec)
+    if m:
+        sec, part = m.group(1), int(m.group(2))
     pat = sec if sec.endswith('.json') else f'ch*_s{sec}.json'
     p = glob.glob(os.path.join(ANN, pat))
     if not p:
@@ -86,7 +116,23 @@ def section(sec):
     name = os.path.basename(p[0])
     sid = int(re.search(r'_s(\d+)', name).group(1))
     lines = [x for x in json.load(open(p[0], encoding='utf-8')) if 'scenario_id' in x]
+    if part:
+        ps = parts_of(lines)
+        if part > len(ps):
+            sys.exit(f'section {sid} has {len(ps)} part(s)')
+        PART = {x['scenario_id'] for x in ps[part - 1]}
     return name, sid, lines
+
+
+def cmd_parts(sec):
+    name, sid, lines = section(sec)
+    ps = parts_of(lines)
+    if len(ps) == 1:
+        print(f'{sid}: {len(lines)} lines, one part (review it whole)')
+        return
+    print(f'{sid}: {len(lines)} lines, review it in {len(ps)} parts (one reviewer each, one after another):')
+    for k, q in enumerate(ps, 1):
+        print(f'  {sid}/{k}: #{q[0]["scenario_id"]}-#{q[-1]["scenario_id"]} ({len(q)} lines)')
 
 
 def workspace(sid):
@@ -230,7 +276,9 @@ def cmd_script(sec):
     for x in lines:
         for c in [c.strip() for c in x['character'].split('\n') if c.strip()]:
             used.setdefault(c, outfit_words(c))
-    out.append(f'# section {sid} ({name}): {len(lines)} lines')
+    out.append(f'# section {sid} ({name}): {len(lines)} lines' + (
+        f'; YOUR PART: {len(PART)} of them (flag only the lines printed here; the other parts have their own '
+        f'reviewer)' if PART else ''))
     out.append('# speakers (name -> usual model): ' + ', '.join(f'{k}={v or "?"}' for k, v in names.items()))
     out.append('# models drawn (outfit): ' + ', '.join(f'{k} ({v})' for k, v in used.items()))
     out.append('# format: #id speaker: text   [cast drawn, left to right: model act(expression); * = the one whose mouth')
@@ -247,9 +295,11 @@ def cmd_script(sec):
     for x in lines:
         src = x.get('_src') or {}
         marks, warn = [], []
+        show = in_part(x['scenario_id'])
         if src.get('scene') != scene:
             scene = src.get('scene')
-            out.append(f'== scene {scene} ==')
+            if show:
+                out.append(f'== scene {scene} ==')
         if x.get('bg_picture') and x['bg_picture'] != bg:
             marks.append(f'>BG {x["bg_picture"]} ({bg_words(x["bg_picture"])})' + ('' if bg is None else f' was {bg}'))
             bg = x['bg_picture']
@@ -267,7 +317,8 @@ def cmd_script(sec):
                 marks.append(f'>OUTFIT {f}: {outfit[f]} -> {c} ({outfit_words(c)})')
             outfit[f] = c
         if x.get('video'):
-            out.append(f'#{x["scenario_id"]} [anime clip {x["video"]}]' + (' ' + ' '.join(marks) if marks else ''))
+            if show:
+                out.append(f'#{x["scenario_id"]} [anime clip {x["video"]}]' + (' ' + ' '.join(marks) if marks else ''))
             continue
         cmds = [part for c in x.get('command') or [] for part in c.split('<br>')
                 if part and part.split(',')[0] not in ('setjunction', 'wait', 'se', 'stopse')]
@@ -309,11 +360,14 @@ def cmd_script(sec):
             s += f'   -> #{targets[0] or "END"}'
         if warn:
             s += '\n    !! ' + '; '.join(warn)
-        out.append(s)
-    p = os.path.join(workspace(sid), 'script.txt')
+        if show:
+            out.append(s)
+    p = os.path.join(workspace(sid), 'script.txt' if not PART else f'script_part{min(PART)}.txt')
     open(p, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
     print(p)
-    print(f'{len(lines)} lines')
+    print(f'{len(PART) if PART else len(lines)} lines')
+    if not PART and len(parts_of(lines)) > 1:
+        print(f'!! this section is long: it is meant to be reviewed in parts ({len(parts_of(lines))}; R parts {sid})')
 
 
 # ---- flags, fixes, decisions ----
@@ -428,14 +482,32 @@ def cmd_fix(sec, i, args):
     print(f'fix {len(e["fixes"])} for #{i} recorded: {json.dumps(sets, ensure_ascii=False)}; run shots to see it')
 
 
-def cmd_decide(sec, i, what, note):
+def cmd_decide(sec, i, what, note, fix_n=None):
     name, sid, lines = section(sec)
     st = load_state(sid)
     e = st['lines'].get(str(i))
     if not e:
         sys.exit(f'#{i} is not flagged')
-    if what not in ('ok', 'accept', 'reject', 'escalate'):
-        sys.exit('decide: ok | accept | reject | escalate')
+    if what not in ('ok', 'accept', 'reject', 'escalate', 'approx'):
+        sys.exit('decide: ok | accept | approx | reject | escalate')
+    if what == 'approx':
+        # the closest face when none matches (2026-11-24): kept and tagged instead of escalated, so the data is nearer
+        # than the idle pose and the line can be looked at again once the viewer's gaps are fixed
+        tried = [f for f in e['fixes'] if f.get('shot') and 'motion' in f['set']]
+        f = next((f for f in tried if f['n'] == int(fix_n)), None) if fix_n else (tried[-1] if tried else None)
+        if not f:
+            sys.exit('approx keeps the closest face you tried: decide <sec> <id> approx "<what still differs>" '
+                     '--fix <n>, with n a fix whose sheet was rendered and that sets motion')
+        if 'msg_text' in f['set'] and not text_check_ok(f.get('text_check')):
+            sys.exit(f'#{i}: fix {f["n"]} carries a text whose check fails: fix the text first')
+        for g in e['fixes']:
+            if g['status'] == 'accepted' and g is not f:
+                g['status'] = 'superseded'
+        f['status'] = 'accepted'
+        e['decision'] = {'what': 'approx', 'note': f'fix {f["n"]}: {note}'}
+        save_state(sid, st)
+        print(f'#{i}: approx (fix {f["n"]} kept as the closest face)')
+        return
     if what == 'accept':
         if not e['fixes'] or not e['fixes'][-1].get('shot'):
             sys.exit('accept takes the latest fix after its screenshots were rendered (run shots)')
@@ -663,6 +735,42 @@ def sheet(cols, out, title):
     det.save(out.replace('.png', '_detail.png'))
 
 
+def face_sheet(i, x, rec_frames, cols, out, title):
+    """Faces only, small: the recording at four moments of the line (a blink is one closed-eye frame among open
+    ones), then each viewer column at 1 s and at the end. About a third of a full sheet's pixels (2026-11-24)."""
+    from PIL import Image, ImageDraw, ImageFont
+    font = ImageFont.truetype('meiryo.ttc', 16)
+    n_cards = len([c for c in (x.get('character') or '').split('\n') if c.strip()])
+    box = (187, 330, 627, 860) if n_cards <= 1 else (0, 300, 814, 800)     # face, mouth and hands
+    sc = 0.5 if n_cards <= 1 else 0.3
+    tw, th = int((box[2] - box[0]) * sc), int((box[3] - box[1]) * sc)
+    rows = [('RECORDING', rec_frames)] + cols
+    img = Image.new('RGB', (130 + 4 * tw, 28 + len(rows) * (th + 22)), (30, 30, 30))
+    d = ImageDraw.Draw(img)
+    d.text((6, 4), title, fill=(255, 255, 255), font=font)
+    for r, (label, frames) in enumerate(rows):
+        y = 28 + r * (th + 22)
+        d.text((6, y + th // 2), label, fill=(255, 220, 120), font=font)
+        for k, (cap, q) in enumerate(frames):
+            if q and os.path.exists(q):
+                im = Image.open(q).convert('RGB')
+                if im.width != 814:
+                    im = im.resize((814, 1080))
+                img.paste(im.crop(box).resize((tw, th)), (130 + k * tw, y + 20))
+            d.text((130 + k * tw + 4, y + 2), cap, fill=(200, 200, 200), font=font)
+    img.save(out)
+
+
+def rec_moments(i, x, sd):
+    v, te, tf = rec_times(x)
+    out = []
+    for cap, t in (('0.5 s', te - 0.5), ('1 s', te), ('middle', (te + tf) / 2), ('end', tf)):
+        q = os.path.join(sd, f'rec_{i}_{t:.2f}.png')
+        grab(v, max(t, 0), q)
+        out.append((cap, q))
+    return out
+
+
 def text_check_ok(v):
     return v is None or 'error' in v or (v['unexplained'] <= REVIEW_BLOB and v['better'] >= 0)
 
@@ -687,7 +795,7 @@ def cmd_shots(sec):
     orig, fixes = [], []
     for k, e in st['lines'].items():
         i = int(k)
-        if e.get('decision'):
+        if e.get('decision') or not in_part(i):
             continue
         if not rec_times(by[i]) or by[i].get('video'):
             continue
@@ -719,7 +827,11 @@ def cmd_shots(sec):
         sheet([('RECORDING (truth)', rec), ('VIEWER (current data)', [os.path.join(sd, f'orig_{i}_{k}.png') for k in ('early', 'full')])],
               out, f'#{i}  top: 1 s into the line   bottom: end of the line')
         st['lines'][str(i)]['shot'] = out
-        print(f'#{i}: {out}  details: {out[:-4]}_detail.png')
+        face_sheet(i, by[i], rec_moments(i, by[i], sd),
+                   [('VIEWER now', [('1 s', os.path.join(sd, f'orig_{i}_early.png')),
+                                    ('end', os.path.join(sd, f'orig_{i}_full.png'))])],
+                   out[:-4] + '_face.png', f'#{i} faces')
+        print(f'#{i}: {out}  details: {out[:-4]}_detail.png  faces: {out[:-4]}_face.png')
     for i, f in fixes:
         n = f['n']
         for k in ('early', 'full'):
@@ -733,12 +845,18 @@ def cmd_shots(sec):
                (f'VIEWER with fix {n}', [os.path.join(sd, f'fix{n}_{i}_{k}.png') for k in ('early', 'full')])],
               out, f'#{i} fix {n}: ' + ', '.join(f'{k}={v!r}'[:60] for k, v in f['set'].items()))
         st['lines'][str(i)]['fixes'][n - 1]['shot'] = out
+        face_sheet(i, by[i], rec_moments(i, by[i], sd),
+                   [('VIEWER now', [('1 s', os.path.join(sd, f'orig_{i}_early.png')),
+                                    ('end', os.path.join(sd, f'orig_{i}_full.png'))]),
+                    (f'fix {n}', [('1 s', os.path.join(sd, f'fix{n}_{i}_early.png')),
+                                  ('end', os.path.join(sd, f'fix{n}_{i}_full.png'))])],
+                   out[:-4] + '_face.png', f'#{i} fix {n} faces: {f["set"].get("motion", "(motion unchanged)")}')
         note = ''
         if 'msg_text' in f['set']:
             v = text_verdict(by[i], f['set']['msg_text'])
             st['lines'][str(i)]['fixes'][n - 1]['text_check'] = v
             note = '  ' + text_check_note(v)
-        print(f'#{i} fix {n}: {out}  details: {out[:-4]}_detail.png{note}')
+        print(f'#{i} fix {n}: {out}  details: {out[:-4]}_detail.png  faces: {out[:-4]}_face.png{note}')
     save_state(sid, st)
 
 
@@ -866,6 +984,23 @@ def cmd_facelayers(model):
         print(p)
 
 
+def cmd_options(model):
+    """A model's option layers (AC_<model>_face_option<NN>_on / _off: parts switched on or off, rem01's horn), each on
+    the idle body, to find a part the recording lacks or adds (a collar, 3053; a choker, 3054)."""
+    if model not in models():
+        sys.exit(f'no model {model!r}')
+    q = os.path.join(PUB, 'live2d', model, 'motions')
+    names = sorted(n[:-len('.motion3.json')] for n in os.listdir(q) if '_face_option' in n and n.endswith('.motion3.json'))
+    if not names:
+        sys.exit(f'{model} has no option layers')
+    render_atlas([(f'{model}__idle', model, None)] + [(n, model, n) for n in names])
+    entries = [(os.path.join(ATLAS, f'{model}__idle__held.png'), "'' (idle)")]
+    entries += [(os.path.join(ATLAS, n + '__held.png'), n.split('_face_', 1)[1]) for n in names]
+    for t in tiles(entries, BODY_CROP, (260, 360), 6, 3, os.path.join(ATLAS, f'options_{model}'),
+                   f'{model}: option layers (motion AC_{model}_face_<name>), on the idle body'):
+        print(t)
+
+
 def cmd_outfits(fam):
     if fam == 'list':
         print(' '.join(sorted({family(m) for m in models()})))
@@ -914,7 +1049,8 @@ def cmd_bgs(sec):
 def cmd_status(sec):
     name, sid, lines = section(sec)
     st = load_state(sid)
-    for k, e in sorted(st['lines'].items(), key=lambda kv: int(kv[0])):
+    mine = {k: e for k, e in st['lines'].items() if in_part(k)}
+    for k, e in sorted(mine.items(), key=lambda kv: int(kv[0])):
         fl = '; '.join(f'{f["kind"]}: {f["why"]}' for f in e['flags'])
         fx = ' | '.join(f'fix{f["n"]} {f["status"]}{" (shot)" if f.get("shot") else ""}' for f in e['fixes'])
         dec = e['decision'] and f'{e["decision"]["what"]}: {e["decision"]["note"]}'
@@ -922,13 +1058,15 @@ def cmd_status(sec):
             dec = f'UNDECIDED (a fix accepted; still open: {", ".join(uncovered(e))})'
         print(f'#{k}: {fl}\n    shot: {"yes" if e.get("shot") else "no"}  {fx}  -> {dec or "UNDECIDED"}')
     # the counts the report asks for, by line (a line with two accepted fixes is one accepted line)
-    c = collections.Counter((e['decision'] or {}).get('what', 'undecided') for e in st['lines'].values())
-    acc = sum(any(f['status'] == 'accepted' for f in e['fixes']) for e in st['lines'].values())
+    c = collections.Counter((e['decision'] or {}).get('what', 'undecided') for e in mine.values())
+    acc = sum(any(f['status'] == 'accepted' for f in e['fixes']) for e in mine.values())
     items = st.get('items') or {}
-    print(f'counts: {len(st["lines"])} lines flagged ({sum(len(e["flags"]) for e in st["lines"].values())} flags); '
-          f'decided ok {c["ok"]}, accept {c["accept"]}, escalate {c["escalate"]}, reject {c["reject"]}, undecided '
-          f'{c["undecided"]}; lines with an accepted fix {acc}; effect items with a verdict {len(items)}, left '
-          f'{len([it for it in open_items(name, lines) if it["key"] not in items])}')
+    its = [it for it in open_items(name, lines) if in_part(it['id'])]
+    print(f'counts{" (your part)" if PART else ""}: {len(mine)} lines flagged '
+          f'({sum(len(e["flags"]) for e in mine.values())} flags); decided ok {c["ok"]}, accept {c["accept"]}, approx '
+          f'{c["approx"]}, escalate {c["escalate"]}, reject {c["reject"]}, undecided {c["undecided"]}; lines with an '
+          f'accepted fix {acc}; effect items with a verdict {sum(it["key"] in items for it in its)}, left '
+          f'{sum(it["key"] not in items for it in its)}')
 
 
 def cmd_export(sec):
@@ -943,9 +1081,11 @@ def cmd_export(sec):
         x = by[int(k)]
         s = x['_src']
         c = (s.get('copies') or [{'video': s.get('video'), 't': s.get('t')}])[0]
+        approx = (e.get('decision') or {}).get('what') == 'approx'
         out.append({'section': name, 'scenario_id': x['scenario_id'], 'video': c['video'], 't': round(c['t'], 2),
-                    'set': acc[-1]['set'], 'tag': 'review',
-                    'reason': f'review ({acc[-1]["why"]}); checked on {os.path.relpath(acc[-1]["shot"], ROOT)}'})
+                    'set': acc[-1]['set'], 'tag': 'review-approx' if approx else 'review',
+                    'reason': (f'review, closest face, not exact ({e["decision"]["note"]})' if approx else
+                               f'review ({acc[-1]["why"]})') + f'; checked on {os.path.relpath(acc[-1]["shot"], ROOT)}'})
     p = os.path.join(workspace(sid), 'overrides_proposed.json')
     json.dump(out, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'{len(out)} entries: {p}')
@@ -1088,7 +1228,7 @@ def cmd_prefill(sec):
 
 def cmd_events(sec):
     name, sid, lines = section(sec)
-    items = [it for it in open_items(name, lines) if it['kind'] == 'quake']
+    items = [it for it in open_items(name, lines) if it['kind'] == 'quake' and in_part(it['id'])]
     if not items:
         print('no quake events left for review in', name)
         return
@@ -1109,7 +1249,7 @@ def cmd_events(sec):
 
 def cmd_effects(sec):
     name, sid, lines = section(sec)
-    items = [it for it in open_items(name, lines) if it['kind'] != 'quake']
+    items = [it for it in open_items(name, lines) if it['kind'] != 'quake' and in_part(it['id'])]
     if not items:
         print('no effect items left for review in', name)
         return
@@ -1197,6 +1337,9 @@ def main():
     elif cmd == 'bgs': cmd_bgs(a[1])
     elif cmd == 'fix' and len(a) >= 4: cmd_fix(a[1], a[2], a[3:])
     elif cmd == 'decide' and len(a) == 5: cmd_decide(a[1], a[2], a[3], a[4])
+    elif cmd == 'decide' and len(a) == 7 and a[5] == '--fix': cmd_decide(a[1], a[2], a[3], a[4], a[6])
+    elif cmd == 'parts': cmd_parts(a[1])
+    elif cmd == 'options': cmd_options(a[1])
     elif cmd == 'status': cmd_status(a[1])
     elif cmd == 'reopen' and len(a) in (3, 4): cmd_reopen(*a[1:4])
     elif cmd == 'export': cmd_export(a[1])

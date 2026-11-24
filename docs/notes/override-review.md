@@ -406,3 +406,19 @@ first one left open (3021's guard lines) in parallel.
 - Large sections: decide each line after reading its sheet (3051's reviewer lost its early sheets and stopped).
 - **Choice replies end in ！, not 」.** The reply reader turns the bubble's final ！ into 」. Every case checked on a
   recording was ！ (2022, 3042, 3048, 3051, 3052, 3211). Chapter 1 has 31 such replies, chapter 2 nine, chapter 4 one.
+
+### After the chapter 3 pause (2026-11-24)
+
+- **Faces: the closest one, flagged.** A face reviewer tries at most two faces, then keeps the closest with
+  `decide <sec> <id> approx "<what differs>" --fix <n>`. It is exported with tag `review-approx` and the note in its
+  reason, so it can be picked out when the viewer's gaps are fixed. Faces are no longer escalated and get no
+  re-review. The re-reviews had cost about a third of the run's Haiku tokens (about 2.1M of 6.1M) for about 29 faces.
+- **Faces sheet** (`line_<id>[_fix<n>]_face.png`): the recording's face and hands at 0.5 s, 1 s, the middle and the
+  end of the line, then each viewer column at 1 s and at the end, at half size. A blink is one closed-eye frame among
+  open ones. 3031:78 had been misread from the full sheet: `docs/notes/face-gaps-handover.md`.
+- **Parts.** A section over 200 lines is reviewed in parts of about 140, cut at scene boundaries (`R parts <sid>`;
+  `<sid>/<n>` in every command scopes script, shots, status and effect items to the part). 3057 and 3059 are the
+  remaining long ones.
+- `R options <model>`: the option layers (`face_option<NN>_on/_off`) on the idle body, for parts such as a collar.
+- Systematic slips (an outfit across a scene, a name OCR slip) are fixed chapter-wide by me as soon as one review
+  finds them, before the next section starts.

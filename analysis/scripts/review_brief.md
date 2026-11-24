@@ -1,5 +1,8 @@
 # Reviewing section <SEC>: the brief
 
+If <SEC> is written `<sid>/<n>`, you review part n of a long section: `R script` prints only your part's lines, and
+`shots`, `status`, `events` and `effects` show only your part. Flag and decide only those lines.
+
 You are checking one section of a rebuilt visual-novel script (Re:Zero, Japanese) for data errors. The data was read
 from gameplay recordings by detectors, so it has slips; the recordings are the truth.
 
@@ -55,10 +58,14 @@ other. Flag what looks wrong, not what is merely unusual. Go through the whole l
 
 ## 2. Check each flag on screenshots
 
-`R shots <SEC>`. For each line it prints a **sheet** (recording | viewer, 1 s into the line and at its end) and
-**details** (full-size bubble and face). Read both. The RECORDING is the truth: the data is right when the viewer
+`R shots <SEC>`. For each line it prints a **sheet** (recording | viewer, 1 s into the line and at its end),
+**details** (full-size bubble and face) and **faces** (`_face.png`: the recording's face and hands at four moments,
+each viewer column at 1 s and at the end). Read the sheet first. For a face (an expression flag, or a fix that only
+sets `motion`), read the faces sheet instead of the full one: it is smaller and shows more moments. The RECORDING is the truth: the data is right when the viewer
 matches it, however odd the story. Ignore what is not data: the points bar, the AUTO/SPEED/SKIP buttons, slight zoom
-or brightness, where the text sits in the bubble, blinks, mouths and the moment of a motion.
+or brightness, where the text sits in the bubble, blinks, mouths and the moment of a motion. A blink is one frame
+with the eyes closed among frames with them open (the faces sheet's four moments show it): judge the face on the
+open-eyed frames. An open mouth while the character speaks is lip sync, not the expression.
 
 Read the sheets one line at a time and decide (or fix) that line before reading the next: a long section's sheets
 do not all fit in your context at once (3051's reviewer lost the early ones and had to stop). `R status <SEC>` shows
@@ -95,6 +102,8 @@ field is flagged too, on the same line (`R flag <SEC> <id> expression "..."`), a
   not), try a face layer: `R facelayers <model>` shows the model's face motions (eyes, brows, mouth) on the idle body,
   and the motion is then the act and the face layer, comma-separated: `AC_rem01_act_nayamu,AC_rem01_face_egao` (the
   data has a few hundred of these; `AC_<model>_face_<name>` alone keeps the idle body).
+- A part the recording lacks or adds (a collar, a choker, a horn): `R options <model>` shows the model's option
+  layers (`AC_<model>_face_option<NN>_on/_off`) on the idle body.
 - `talk_chara`: one entry per character, `1` for the one whose mouth moves, `0` for the others.
 - `bg_picture`: `R bgs <SEC>` lists the backgrounds (the letter after the number is the time of day: a day, b evening,
   c/d night).
@@ -113,9 +122,15 @@ Accept only if the "VIEWER with fix" column matches the recording in **every** f
 closer. If one field matches and another does not, make a fix with only the matching field, accept it after its sheet,
 then try the other field again as a new fix. A line stays open while a field you flagged has no accepted fix (`accept`
 says which): fix it, or `ok` it if it matches after all, or escalate it. Your accept note describes only the fields
-that fix sets. After 3 tries that do not match, or if unsure, escalate it with what is
-wrong and what you tried (for a face: describe the recording's face and name the expressions you tried). A fix you
-judge wrong: `R decide <SEC> <id> reject "<why>"`.
+that fix sets. A fix you judge wrong: `R decide <SEC> <id> reject "<why>"`.
+
+**Faces: the closest one, not nothing.** Try at most two faces (acts or face layers). If neither is clearly the
+recording's, keep the closest one you tried: `R decide <SEC> <id> approx "<what still differs>" --fix <n>` (n: that
+fix's number; without --fix the latest face fix). It goes into the data tagged as approximate, so it can be looked at
+again later. Do not escalate a face. If the line also had a field that did match (a card, a text), accept that first as
+its own fix, then try the face.
+
+Other fields: after 3 tries that do not match, or if unsure, escalate with what is wrong and what you tried.
 
 ## 5. Effect items
 
