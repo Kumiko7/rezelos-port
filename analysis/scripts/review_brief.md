@@ -92,7 +92,10 @@ field is flagged too, on the same line (`R flag <SEC> <id> expression "..."`), a
 - `character`: the model ids drawn, left to right, `\n` between (up to 3); `''` for nobody. `R outfits <family>`
   shows every outfit of a character (e.g. `R outfits emilia`) as pictures with their ids: pick the one the recording
   shows. `R outfits list` prints every family (minor characters too: prisonguard, governor, prisoner, citizen ...);
-  a model the header does not list may still be the right one.
+  a model the header does not list may still be the right one. Look-alikes: check the face details, not only the
+  clothes. Tibby (ティビー, `tibby_*`) wears a monocle over one eye; her brother Hetaro (ヘータロー, `hetaro_*`) has
+  none. A Hetaro line takes a `hetaro_*` card (`R outfits hetaro`), never Tibby's (3056:82; earlier reviews put
+  `tibby_prison01` on about 40 Hetaro lines).
 - `motion`: one per character entry, `AC_<model>_act_<name>`, `''` for the idle pose. `R faces <model>` shows every
   expression of that model as pictures with their names: compare the recording's face (eyes, brows, mouth, hands) with
   them and pick the closest. Look at every picture, the variants and the ones without a description too: the names
