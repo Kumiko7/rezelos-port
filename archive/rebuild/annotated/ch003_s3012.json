@@ -695,7 +695,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -762,7 +762,30 @@
           "dakuten"
         ],
         "evidence": "B"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 17.0) +0.2 s from the line's text on sb_kfYW5yl4rZA|46.333; 1 accepted event(s) on 1 sighting(s); reviewed: haiku review ch3 (2026-11-24)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_kfYW5yl4rZA|46.50"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -1358,7 +1381,7 @@
     "se": "",
     "character": "rem01",
     "character_image": "",
-    "motion": "AC_rem01_act_nayamu,AC_rem01_face_ikaru03",
+    "motion": "AC_rem01_act_nayamu",
     "voice": "advs_rem_101hon_010414",
     "video": "",
     "talk_chara": "0\n1",
@@ -1444,7 +1467,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "motion": "AC_rem01_act_nayamu,AC_rem01_face_ikaru03"
+        },
+        "reason": "review (recording: Rem's calm face with the hand at her chin; the angry brows of the data are not in the recording); checked on archive\\review\\3012\\shots\\line_15_fix1.png"
+      }
     }
   },
   {
@@ -2841,7 +2870,7 @@
     "se": "",
     "character": "rem01",
     "character_image": "",
-    "motion": "AC_rem01_act_nayamu,AC_rem01_face_ikaru03",
+    "motion": "AC_rem01_act_nayamu",
     "voice": "advs_rem_101hon_010431",
     "video": "",
     "talk_chara": "0\n1",
@@ -2909,7 +2938,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "motion": "AC_rem01_act_nayamu,AC_rem01_face_ikaru03"
+        },
+        "reason": "review (recording: Rem's calm face with the hand at her chin; the angry brows of the data are not in the recording); checked on archive\\review\\3012\\shots\\line_32_fix1.png"
+      }
     }
   },
   {
@@ -4960,7 +4995,7 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "ricardo_prison01",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -5017,7 +5052,7 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "data_motion": "\nAC_otto01_act_unazuku\n",
       "outfit_vote": {
         "ricardo": {
@@ -5025,7 +5060,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "ricardo_prison01"
+        },
+        "reason": "review (recording: nobody drawn for ネズミ (the squeak; no card on screen)); checked on archive\\review\\3012\\shots\\line_58_fix1.png"
+      }
     }
   },
   {
@@ -5124,13 +5165,13 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "可京そう……",
+    "talk_chara": "1",
+    "msg_text": "可哀そう……",
     "msg_character": "ヘータロー",
     "command": [
       "",
@@ -5174,7 +5215,7 @@
       "bg_score": 0.966,
       "card": null,
       "card_score": 0.956,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "otto01\nricardo01",
       "data_motion": "\nAC_ricardo01_act_egao",
       "outfit_vote": {
@@ -5183,7 +5224,15 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_text": "可京そう……",
+          "character": "tibby01",
+          "talk_chara": "0\n0"
+        },
+        "reason": "review (Recording bubble reads 可哀そう…… and Tibby is drawn in the prison stripes (tibby_prison01); text and card only, face left for a later fix); checked on archive\\review\\3012\\shots\\line_60_fix4.png; Hetaro rule: hetaro_prison01 (Tibby wears the monocle, 3056:82)"
+      }
     }
   },
   {
@@ -5281,7 +5330,7 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "tibby_prison01",
     "character_image": "",
     "motion": "",
     "voice": "vo_adv_tibby,advk_tibby_aratamete",
@@ -5329,7 +5378,7 @@
       "server_text": "面会にきてくれたお嬢の話だと、なんだかキナ臭い動きがあるってことだったですです",
       "data_bg": "adv_bg154a_prison",
       "bg_score": 0.99,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "ricardo01\ntibby01",
       "outfit_vote": {
         "tibby": {
@@ -5352,6 +5401,12 @@
           "ins:、"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "character": "tibby01"
+        },
+        "reason": "review (the cat girl in the recording wears the prison outfit); checked on archive\\review\\3012\\shots\\line_62_fix1.png"
       }
     }
   },
@@ -5698,12 +5753,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro_prison01",
     "character_image": "",
     "motion": "",
     "voice": "vo_adv_hetaro,advg_hetaro_aiduchi",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "逆らったらここからビリビリが出て、\n動けなくさせられちゃうんです",
     "msg_character": "ヘータロー",
     "command": [
@@ -5754,7 +5809,7 @@
         1
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "data_character": "tibby01\nhetaro01",
       "data_motion": "\nAC_hetaro01_act_unazuku",
       "outfit_vote": {
@@ -5771,7 +5826,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "tibby01",
+          "talk_chara": "0\n0"
+        },
+        "reason": "review (the cat girl in the recording wears the prison outfit); checked on archive\\review\\3012\\shots\\line_67_fix1.png; Hetaro rule: hetaro_prison01 (Tibby wears the monocle, 3056:82)"
+      }
     }
   },
   {
@@ -5870,7 +5932,7 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "tibby_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -5918,7 +5980,7 @@
       "server_text": "動けなくさせるどころか、相手によっては衝撃を強めて感電死もさせられますです",
       "data_bg": "adv_bg154a_prison",
       "bg_score": 0.992,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "subaru01\ntibby01",
       "outfit_vote": {
         "tibby": {
@@ -5926,7 +5988,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "tibby01"
+        },
+        "reason": "review (the cat girl in the recording wears the prison outfit); checked on archive\\review\\3012\\shots\\line_69_fix1.png"
+      }
     }
   },
   {
@@ -6236,7 +6304,7 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "",
     "character_image": "",
     "motion": "AC_tibby01_act_ikaru",
     "voice": "",
@@ -6293,7 +6361,7 @@
       ],
       "card_motion": "ac_tibby_prison01_act_ikaru",
       "data_motion": "\nAC_otto01_act_egao",
-      "shown": "card",
+      "shown": "override",
       "data_character": "tibby01\notto01",
       "outfit_vote": {
         "tibby": {
@@ -6301,7 +6369,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "tibby01"
+        },
+        "reason": "review (recording: nobody drawn for ネズミ (the squeak; no card on screen)); checked on archive\\review\\3012\\shots\\line_73_fix1.png"
+      }
     }
   },
   {
@@ -6314,12 +6388,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "citizen_girl01",
+    "character": "hetaro_prison01",
     "character_image": "",
     "motion": "",
     "voice": "vo_adv_hetaro,advg_hetaro_kuyasii",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "……やっぱり可哀そう",
     "msg_character": "ヘータロー",
     "command": [
@@ -6372,7 +6446,7 @@
         1
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "citizen_girl": {
           "outfit": "citizen_girl01"
@@ -6387,7 +6461,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "citizen_girl01",
+          "talk_chara": "0\n0"
+        },
+        "reason": "review (the cat girl in stripes in the recording is Tibby in the prison outfit); checked on archive\\review\\3012\\shots\\line_74_fix1.png; Hetaro rule: hetaro_prison01 (Tibby wears the monocle, 3056:82)"
+      }
     }
   },
   {
@@ -6997,11 +7078,11 @@
     "se": "",
     "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_ikaru_hai",
+    "motion": "AC_subaru_prison01_act_shinken",
     "voice": "vo_adv_subaru,advg_subaru_gekkou",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "その信う罪に\n身に覚えがないって言ってんだ！",
+    "msg_text": "その償う罪に\n身に覚えがないって言ってんだ！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -7068,7 +7149,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_text": "その信う罪に\n身に覚えがないって言ってんだ！",
+          "motion": "AC_subaru_prison01_act_ikaru_hai"
+        },
+        "reason": "review (bubble: その償う罪に／身に覚えがないって言ってんだ！ (OCR had 信う); the face in the recording is stern, no tears); checked on archive\\review\\3012\\shots\\line_83_fix1.png"
+      }
     }
   },
   {
@@ -7713,9 +7801,9 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "elec_hit02",
-    "character": "",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_prison01_act_odoroku2",
     "voice": "",
     "video": "",
     "talk_chara": "1\n0",
@@ -7795,7 +7883,15 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "shown": "override",
+      "override": {
+        "was": {
+          "character": "",
+          "motion": ""
+        },
+        "reason": "review (recording: Subaru drawn, wide eyes, small open mouth (shocked)); checked on archive\\review\\3012\\shots\\line_92_fix1.png"
+      }
     }
   },
   {
@@ -8202,12 +8298,12 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "otto_prison01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_prison01_face_punpun",
     "voice": "vo_adv_subaru,advk_subaru_death",
     "video": "",
-    "talk_chara": "1\n0",
+    "talk_chara": "1",
     "msg_text": "あ、ああ……？",
     "msg_character": "スバル",
     "command": [
@@ -8259,7 +8355,7 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "otto": {
           "outfit": "otto_prison01"
@@ -8274,7 +8370,15 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "otto_prison01",
+          "talk_chara": "1\n0",
+          "motion": ""
+        },
+        "reason": "review (Recording face: half-lidded eyes, one brow raised, mouth open; ikaru_hai layer gave a crying face. Trying the punpun face layer (half-lidded, mouth open) on the idle body); checked on archive\\review\\3012\\shots\\line_98_fix6.png"
+      }
     }
   },
   {
@@ -8506,9 +8610,9 @@
     "bg_picture": "adv_bg157c_prison",
     "bg_music": "",
     "se": "",
-    "character": "otto_prison01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_otto_prison01_act_egao",
+    "motion": "AC_subaru_prison01_act_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -8564,7 +8668,7 @@
         "low: below lead",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "otto": {
           "outfit": "otto_prison01"
@@ -8578,6 +8682,13 @@
           "src"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "character": "otto_prison01",
+          "motion": "AC_otto_prison01_act_egao"
+        },
+        "reason": "review (recording: Subaru drawn, half-lidded annoyed eyes, talking); checked on archive\\review\\3012\\shots\\line_102_fix1.png"
       }
     }
   },
@@ -9189,7 +9300,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "無理やり眠ろうとして数時間、\nふと、遠くから聞こえる物音に気付いて、\nスバルは目を開けた。",
-    "msg_character": "???",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -9236,7 +9347,13 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "music": "bgm_adv_kinpaku05_cd1_19",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "???"
+        },
+        "reason": "review (recording: a narration box (no name plate); the data gives ??? as speaker); checked on archive\\review\\3012\\shots\\line_110_fix1.png"
+      }
     }
   },
   {
@@ -9984,7 +10101,7 @@
     "se": "",
     "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_egao",
+    "motion": "AC_subaru_prison01_act_shinken",
     "voice": "advs_subaru_101hon_010610",
     "video": "",
     "talk_chara": "0",
@@ -10043,7 +10160,13 @@
       "data_character": "subaru01",
       "data_motion": "AC_subaru01_act_egao",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "motion": "AC_subaru_prison01_act_egao"
+        },
+        "reason": "review (recording: stern, brows down, mouth closed (not a smile)); checked on archive\\review\\3012\\shots\\line_119_fix1.png"
+      }
     }
   },
   {
@@ -10138,9 +10261,10 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.6) +0.0 s from the line's text on sb_kfYW5yl4rZA|534.667; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "note": "card quake (horizontal, 2 frames, peak-to-peak 3.1) -0.2 s from the line's text on sb_kfYW5yl4rZA|534.667; 2 accepted event(s) on 1 sighting(s); reviewed: haiku review ch3 (2026-11-24)",
             "overlay": "archive/detect/quake_review.json",
             "events": [
+              "sb_kfYW5yl4rZA|534.47",
               "sb_kfYW5yl4rZA|534.67"
             ],
             "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
@@ -10161,12 +10285,12 @@
     "bg_picture": "adv_bg157c_prison",
     "bg_music": "",
     "se": "",
-    "character": "otto_prison01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_otto_prison01_act_bikkuri",
+    "motion": "AC_subaru_prison01_face_syosou",
     "voice": "advs_subaru_101hon_010612",
     "video": "",
-    "talk_chara": "0",
+    "talk_chara": "1",
     "msg_text": "くびわ……ごさ、ど……して……",
     "msg_character": "スバル",
     "command": [
@@ -10223,14 +10347,22 @@
         "low: below lead",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "otto": {
           "outfit": "otto_prison01"
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "otto_prison01",
+          "talk_chara": "0",
+          "motion": "AC_otto_prison01_act_bikkuri"
+        },
+        "reason": "review (Recording face: wide round eyes under angled-down brows, flat mouth; odoroku layer had soft brows, normal_hai layer blank eyes. Trying the syosou face layer (wide eyes, brows angled in)); checked on archive\\review\\3012\\shots\\line_121_fix7.png"
+      }
     }
   },
   {
@@ -10478,7 +10610,7 @@
             "overlay": "archive/detect/fog.json",
             "episode": 7,
             "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
-            "state": "0: no measurement (fog_states.py): 0",
+            "state": "0: first line of the episode: a fresh trigger 1 does not close the fog",
             "state_source": "archive/detect/fog_states.json"
           },
           "source": "archive/detect/commands.json"
@@ -10506,7 +10638,7 @@
     "msg_character": "",
     "command": [
       "",
-      "playfxstate,adv_ef_black_fog,0",
+      "playfxstate,adv_ef_black_fog,1",
       ""
     ],
     "branch_list": [
@@ -10560,7 +10692,7 @@
       "commands": [
         {
           "slot": 1,
-          "command": "playfxstate,adv_ef_black_fog,0",
+          "command": "playfxstate,adv_ef_black_fog,1",
           "class": "playfx_fog",
           "confidence": "medium",
           "evidence": {
@@ -10568,7 +10700,7 @@
             "overlay": "archive/detect/fog.json",
             "episode": 7,
             "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
-            "state": "0: no measurement (fog_states.py): 0",
+            "state": "1: centre at 0.00 of the base: closed over the centre (state 1)",
             "state_source": "archive/detect/fog_states.json"
           },
           "source": "archive/detect/commands.json"
@@ -10596,7 +10728,7 @@
     "msg_character": "",
     "command": [
       "",
-      "playfxstate,adv_ef_black_fog,0",
+      "playfxstate,adv_ef_black_fog,1",
       ""
     ],
     "branch_list": [
@@ -10650,7 +10782,7 @@
       "commands": [
         {
           "slot": 1,
-          "command": "playfxstate,adv_ef_black_fog,0",
+          "command": "playfxstate,adv_ef_black_fog,1",
           "class": "playfx_fog",
           "confidence": "medium",
           "evidence": {
@@ -10658,7 +10790,7 @@
             "overlay": "archive/detect/fog.json",
             "episode": 7,
             "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
-            "state": "0: no measurement (fog_states.py): 0",
+            "state": "1: centre at 0.00: still closed (the client reopens slowly; open needs >= 0.8)",
             "state_source": "archive/detect/fog_states.json"
           },
           "source": "archive/detect/commands.json"
@@ -10686,7 +10818,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "playfxstate,adv_ef_black_fog,0",
+      "playfxstate,adv_ef_black_fog,1",
       ""
     ],
     "branch_list": [
@@ -10745,7 +10877,7 @@
       "commands": [
         {
           "slot": 1,
-          "command": "playfxstate,adv_ef_black_fog,0",
+          "command": "playfxstate,adv_ef_black_fog,1",
           "class": "playfx_fog",
           "confidence": "medium",
           "evidence": {
@@ -10753,7 +10885,7 @@
             "overlay": "archive/detect/fog.json",
             "episode": 7,
             "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
-            "state": "0: no measurement (fog_states.py): 0",
+            "state": "1: centre at 0.00: still closed (the client reopens slowly; open needs >= 0.8)",
             "state_source": "archive/detect/fog_states.json"
           },
           "source": "archive/detect/commands.json"

@@ -261,7 +261,9 @@ def cmd_rank(a):
     known = fx_library._known()
     by = collections.defaultdict(list)
     for r in res:
-        m = sm[r['key']]
+        m = sm.get(r['key'])
+        if m is None or r['key'] not in by_sight:   # a sighting no line holds now (01_72eR71cgL-o|413.500,
+            continue                                  # 08_WvmNEhkuZVs|1065.667: 2026-11-24, after rebuilds)
         if (m['section'], m['scenario_id']) in known:
             continue
         k, v, ld = fx_library.lead(r)
@@ -589,7 +591,9 @@ def cmd_flash(a):
     by_sight = {k: l for l in lines for k in l['sightings']}
     cands = []
     for r in res:
-        m = sm[r['key']]
+        m = sm.get(r['key'])
+        if m is None or r['key'] not in by_sight:   # a sighting no line holds now (01_72eR71cgL-o|413.500,
+            continue                                  # 08_WvmNEhkuZVs|1065.667: 2026-11-24, after rebuilds)
         if (m['section'], m['scenario_id']) in known:
             continue
         k, v, ld = fx_library.lead(r)

@@ -8635,7 +8635,7 @@
             "overlay": "archive/detect/fog.json",
             "episode": 8,
             "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
-            "state": "0: no measurement (fog_states.py): 0",
+            "state": "0: first line of the episode: a fresh trigger 1 does not close the fog",
             "state_source": "archive/detect/fog_states.json"
           },
           "source": "archive/detect/commands.json"
@@ -8670,7 +8670,7 @@
     "msg_character": "太った看守",
     "command": [
       "",
-      "playfxstate,adv_ef_black_fog,0",
+      "playfxstate,adv_ef_black_fog,1",
       ""
     ],
     "branch_list": [
@@ -8739,7 +8739,7 @@
       "commands": [
         {
           "slot": 1,
-          "command": "playfxstate,adv_ef_black_fog,0",
+          "command": "playfxstate,adv_ef_black_fog,1",
           "class": "playfx_fog",
           "confidence": "medium",
           "evidence": {
@@ -8747,7 +8747,7 @@
             "overlay": "archive/detect/fog.json",
             "episode": 8,
             "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
-            "state": "0: no measurement (fog_states.py): 0",
+            "state": "1: centre at 0.34 of the base: closed over the centre (state 1)",
             "state_source": "archive/detect/fog_states.json"
           },
           "source": "archive/detect/commands.json"
@@ -8848,7 +8848,7 @@
       "commands": [
         {
           "slot": 1,
-          "command": "playfxstate,adv_ef_black_fog,0",
+          "command": "playfxstate,adv_ef_black_fog,1",
           "class": "playfx_fog",
           "confidence": "medium",
           "evidence": {
@@ -8856,7 +8856,7 @@
             "overlay": "archive/detect/fog.json",
             "episode": 8,
             "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
-            "state": "0: no measurement (fog_states.py): 0",
+            "state": "1: centre at 0.40: still closed (the client reopens slowly; open needs >= 0.8)",
             "state_source": "archive/detect/fog_states.json"
           },
           "source": "archive/detect/commands.json"
@@ -8878,17 +8878,7 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ],
-      "override": {
-        "was": {
-          "command": [
-            "",
-            "playfxstate,adv_ef_black_fog,0<br>quake,cardquake",
-            ""
-          ]
-        },
-        "reason": "review of 3022, stronger model (2026-11-23): the fog closes. Recording sb_L9NDcSTNFYU 486-520, line ends: the edges are black from #91 (0.1-1 of 255) and the cards go too, card area 15.5 on #92, 3.0 on #93, 0 on #94-96. That is the client's state _b: a fog started in _a and given trigger \"1\" closes to about 0.01 of the picture's brightness (docs/findings.md, black fog states). State 0 stays on #91-92, where the scene still shows through"
-      }
+      ]
     }
   },
   {
@@ -8980,7 +8970,7 @@
       "commands": [
         {
           "slot": 1,
-          "command": "playfxstate,adv_ef_black_fog,0",
+          "command": "playfxstate,adv_ef_black_fog,1",
           "class": "playfx_fog",
           "confidence": "medium",
           "evidence": {
@@ -8988,22 +8978,12 @@
             "overlay": "archive/detect/fog.json",
             "episode": 8,
             "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
-            "state": "0: no measurement (fog_states.py): 0",
+            "state": "1: centre at 0.00: still closed (the client reopens slowly; open needs >= 0.8)",
             "state_source": "archive/detect/fog_states.json"
           },
           "source": "archive/detect/commands.json"
         }
-      ],
-      "override": {
-        "was": {
-          "command": [
-            "",
-            "playfxstate,adv_ef_black_fog,0",
-            ""
-          ]
-        },
-        "reason": "review of 3022, stronger model (2026-11-23): the fog closes. Recording sb_L9NDcSTNFYU 486-520, line ends: the edges are black from #91 (0.1-1 of 255) and the cards go too, card area 15.5 on #92, 3.0 on #93, 0 on #94-96. That is the client's state _b: a fog started in _a and given trigger \"1\" closes to about 0.01 of the picture's brightness (docs/findings.md, black fog states). State 0 stays on #91-92, where the scene still shows through"
-      }
+      ]
     }
   },
   {
@@ -9095,7 +9075,7 @@
       "commands": [
         {
           "slot": 1,
-          "command": "playfxstate,adv_ef_black_fog,0",
+          "command": "playfxstate,adv_ef_black_fog,1",
           "class": "playfx_fog",
           "confidence": "medium",
           "evidence": {
@@ -9103,22 +9083,12 @@
             "overlay": "archive/detect/fog.json",
             "episode": 8,
             "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
-            "state": "0: no measurement (fog_states.py): 0",
+            "state": "1: centre at 0.00: still closed (the client reopens slowly; open needs >= 0.8)",
             "state_source": "archive/detect/fog_states.json"
           },
           "source": "archive/detect/commands.json"
         }
-      ],
-      "override": {
-        "was": {
-          "command": [
-            "",
-            "playfxstate,adv_ef_black_fog,0",
-            ""
-          ]
-        },
-        "reason": "review of 3022, stronger model (2026-11-23): the fog closes. Recording sb_L9NDcSTNFYU 486-520, line ends: the edges are black from #91 (0.1-1 of 255) and the cards go too, card area 15.5 on #92, 3.0 on #93, 0 on #94-96. That is the client's state _b: a fog started in _a and given trigger \"1\" closes to about 0.01 of the picture's brightness (docs/findings.md, black fog states). State 0 stays on #91-92, where the scene still shows through"
-      }
+      ]
     }
   },
   {
@@ -9201,7 +9171,7 @@
       "commands": [
         {
           "slot": 1,
-          "command": "playfxstate,adv_ef_black_fog,0",
+          "command": "playfxstate,adv_ef_black_fog,1",
           "class": "playfx_fog",
           "confidence": "medium",
           "evidence": {
@@ -9209,22 +9179,12 @@
             "overlay": "archive/detect/fog.json",
             "episode": 8,
             "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
-            "state": "0: no measurement (fog_states.py): 0",
+            "state": "1: centre at 0.00: still closed (the client reopens slowly; open needs >= 0.8)",
             "state_source": "archive/detect/fog_states.json"
           },
           "source": "archive/detect/commands.json"
         }
-      ],
-      "override": {
-        "was": {
-          "command": [
-            "",
-            "playfxstate,adv_ef_black_fog,0",
-            ""
-          ]
-        },
-        "reason": "review of 3022, stronger model (2026-11-23): the fog closes. Recording sb_L9NDcSTNFYU 486-520, line ends: the edges are black from #91 (0.1-1 of 255) and the cards go too, card area 15.5 on #92, 3.0 on #93, 0 on #94-96. That is the client's state _b: a fog started in _a and given trigger \"1\" closes to about 0.01 of the picture's brightness (docs/findings.md, black fog states). State 0 stays on #91-92, where the scene still shows through"
-      }
+      ]
     }
   },
   {
@@ -9331,7 +9291,7 @@
             "overlay": "archive/detect/fog.json",
             "episode": 8,
             "client": "probe_keep / probe_start (2026-11-16): playfxstate alone starts the fog on a fresh line (it builds over about 4 s); repeated on the next lines it keeps the fog through card changes and narration; the first line without it clears the fog at once",
-            "state": "0: no measurement (fog_states.py): 0",
+            "state": "0: centre at 1.51: open again",
             "state_source": "archive/detect/fog_states.json"
           },
           "source": "archive/detect/commands.json"

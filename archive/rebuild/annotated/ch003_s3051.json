@@ -161,7 +161,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -229,7 +229,31 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 13.9) +2.8 s from the line's text on sb_m8Z4GhWTXSI|12.833; 2 accepted event(s) on 1 sighting(s); reviewed: haiku review ch3 (2026-11-24)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_m8Z4GhWTXSI|15.60",
+              "sb_m8Z4GhWTXSI|15.80"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -1938,12 +1962,12 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
-    "talk_chara": "0",
+    "talk_chara": "",
     "msg_text": "――目が覚めたか",
     "msg_character": "???",
     "command": [
@@ -1994,7 +2018,7 @@
       "bg_score": 0.935,
       "card": null,
       "card_score": 0.852,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "",
       "outfit_vote": {
         "subaru": {
@@ -2002,7 +2026,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "subaru_prison01",
+          "talk_chara": "0"
+        },
+        "reason": "review (recording: no one drawn, the speaker ??? is off screen); checked on archive\\review\\3051\\shots\\line_25_fix1.png"
+      }
     }
   },
   {
@@ -3195,12 +3226,12 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "otto01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_otto01_act_egao",
+    "motion": "AC_subaru_prison01_act_tameiki02",
     "voice": "advs_subaru_101hon_050111",
     "video": "",
-    "talk_chara": "0",
+    "talk_chara": "1",
     "msg_text": "頭？　頭を打つより、よっぽどだよ。\nあんな、あんなひでぇ目に遭ったのは、\nたぶん生まれて初めてだった……",
     "msg_character": "スバル",
     "command": [
@@ -3263,7 +3294,7 @@
         "low: below lead",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "otto": {
           "outfit": "otto01"
@@ -3277,6 +3308,14 @@
           "え>ぇ"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "character": "otto01",
+          "motion": "AC_otto01_act_egao",
+          "talk_chara": "0"
+        },
+        "reason": "review (recording: Subaru in prison stripes, eyes closed, mouth shut (sigh)); checked on archive\\review\\3051\\shots\\line_40_fix1.png"
       }
     }
   },
@@ -4256,12 +4295,12 @@
     "bg_picture": "adv_bg156a_prison",
     "bg_music": "",
     "se": "",
-    "character": "otto01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_prison01_act_nayamu",
     "voice": "",
     "video": "",
-    "talk_chara": "0",
+    "talk_chara": "1",
     "msg_text": "諦めるのをやめたはいいが、どうする？\n前回はいい線いってたが、\n最後の詰めを誤ったのが失敗の要因だ",
     "msg_character": "スバル",
     "command": [
@@ -4320,14 +4359,22 @@
         1
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "otto": {
           "outfit": "otto01"
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "otto01",
+          "motion": "",
+          "talk_chara": "0"
+        },
+        "reason": "review (recording: Subaru in prison stripes, troubled brows); checked on archive\\review\\3051\\shots\\line_52_fix1.png"
+      }
     }
   },
   {
@@ -4340,12 +4387,12 @@
     "bg_picture": "adv_bg156a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru01_act_odoroku",
+    "motion": "",
     "voice": "",
     "video": "",
-    "talk_chara": "0",
+    "talk_chara": "1",
     "msg_text": "待ってても虐殺計画は動く……。\nなら、やるべきことは変わらない",
     "msg_character": "スバル",
     "command": [
@@ -4404,14 +4451,22 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "subaru": {
           "outfit": "subaru01"
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "subaru01",
+          "talk_chara": "0",
+          "motion": "AC_subaru01_act_odoroku"
+        },
+        "reason": "review (Recording: Subaru in prison stripes, the outfit and the card match; the face (eyes shut, mouth open) matches no act tried (tameiki02 and unazuku02 open the eyes). Fix sets only the card and the speaking mouth, with the idle pose; the face is left for a separate try.); checked on archive\\review\\3051\\shots\\line_53_fix3.png"
+      }
     }
   },
   {
@@ -4962,7 +5017,7 @@
     "motion": "AC_subaru_prison01_act_odoroku",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n1",
+    "talk_chara": "1",
     "msg_text": "そういうことになる。\nまあ、すぐには信じられねぇとは思うが",
     "msg_character": "スバル",
     "command": [
@@ -5019,7 +5074,7 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "data_character": "otto01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_odoroku",
       "outfit_vote": {
@@ -5028,7 +5083,11 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "talk_chara": "0\n1"
+        },
+        "reason": "review (Outfit check on re-verification: the recording shows Subaru in the prison stripes (the line 53-55 base-outfit run ends here). Card only, to see whether the outfit matches.); checked on archive\\review\\3051\\shots\\line_59_fix1.png"
       },
       "data_bg_music": "",
       "data_se": "",
@@ -5143,12 +5202,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "otto_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "何より、ナツキさんはこういうときに\n冗談を言う人ではないと思いますから",
     "msg_character": "オットー",
     "command": [
@@ -5206,7 +5265,7 @@
         1
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "data_character": "otto01\nsubaru01",
       "outfit_vote": {
         "subaru": {
@@ -5214,7 +5273,12 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "character": "subaru_prison01",
+          "talk_chara": "0\n0"
+        },
+        "reason": "review (recording: Otto in prison stripes, idle with a worried brow); checked on archive\\review\\3051\\shots\\line_61_fix1.png"
       },
       "data_bg_music": "",
       "data_se": ""
@@ -5928,12 +5992,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "otto_prison01",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_nayamu,AC_subaru_prison01_face_ikaru03",
+    "motion": "",
     "voice": "",
     "video": "",
-    "talk_chara": "1\n0",
+    "talk_chara": "1",
     "msg_text": "どういうことですか？",
     "msg_character": "オットー",
     "command": [
@@ -5992,7 +6056,7 @@
       "card_motion": "ac_subaru_prison01_act_nayamu",
       "motion_face": "face_ikaru03",
       "data_motion": "AC_otto01_act_egao\n",
-      "shown": "card",
+      "shown": "override",
       "data_character": "otto01\nsubaru01",
       "outfit_vote": {
         "subaru": {
@@ -6000,7 +6064,13 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "character": "subaru_prison01",
+          "motion": "AC_subaru_prison01_act_nayamu,AC_subaru_prison01_face_ikaru03",
+          "talk_chara": "1\n0"
+        },
+        "reason": "review (recording: Otto drawn, idle face); checked on archive\\review\\3051\\shots\\line_70_fix1.png"
       },
       "data_bg_music": "",
       "data_se": ""
@@ -7250,12 +7320,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "otto_prison01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_otto_prison01_act_hohoemu_w",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "……舟でも用意するとか？",
     "msg_character": "オットー",
     "command": [
@@ -7313,7 +7383,7 @@
         1
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "data_character": "subaru01\nricardo01",
       "outfit_vote": {
         "subaru": {
@@ -7321,7 +7391,13 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "character": "subaru_prison01",
+          "talk_chara": "0\n0",
+          "motion": ""
+        },
+        "reason": "review (Recording: Otto in prison stripes, closed mouth with a faint smile, brows worried. nayamu (fix2) opens the mouth; this tries the gentle smile of hohoemu_w, closed mouth.); checked on archive\\review\\3051\\shots\\line_85_fix3.png"
       },
       "data_bg_music": "",
       "data_se": ""
@@ -7624,7 +7700,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "囮になんかしねぇよ」",
+        "msg_quote": "囮になんかしねぇよ！",
         "msg_quote_subject": "否定する",
         "transition_list": [
           {
@@ -7692,10 +7768,11 @@
         ],
         "taken": 0,
         "replies": [
-          "囮になんかしねぇよ」",
+          "囮になんかしねぇよ！",
           "そうそう、オットーが水竜から\n逃げ回っている隙に……じゃねぇ!"
         ],
         "shown": 8.5,
+        "route": false,
         "next": [
           90,
           167
@@ -7793,7 +7870,62 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                150
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "囮になんかしねぇよ」",
+              "msg_quote_subject": "否定する",
+              "transition_list": [
+                {
+                  "uniq_id": 89,
+                  "transition_id": 1,
+                  "next_scenario_id": 90,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                100,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "そうそう、オットーが水竜から\n逃げ回っている隙に……じゃねぇ!",
+              "msg_quote_subject": "肯定する",
+              "transition_list": [
+                {
+                  "uniq_id": 89,
+                  "transition_id": 1,
+                  "next_scenario_id": 167,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "2026-11-24 chapter 3 review, lead: option 1 reply ends in ！ (sb_m8Z4GhWTXSI 339.4-340.6; read as 」)"
+      }
     }
   },
   {
@@ -7886,12 +8018,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "otto_prison01",
     "character_image": "",
     "motion": "",
     "voice": "advs_otto_101ott_050305",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "なーんだ、そういうことですか。\nあはは……",
     "msg_character": "オットー",
     "command": [
@@ -7958,7 +8090,7 @@
         "low: below lead",
         2
       ],
-      "shown": "card",
+      "shown": "override",
       "data_character": "otto01\nsubaru01",
       "outfit_vote": {
         "subaru": {
@@ -7966,7 +8098,12 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "character": "subaru_prison01",
+          "talk_chara": "0\n0"
+        },
+        "reason": "review (recording: Otto drawn, small smile); checked on archive\\review\\3051\\shots\\line_91_fix1.png"
       },
       "data_bg_music": "",
       "data_se": ""
@@ -8167,12 +8304,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "otto_prison01",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_uru",
+    "motion": "AC_otto_prison01_act_nayamu",
     "voice": "advs_otto_101ott_050308",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "ナツキさんは誤解してますよ。\n僕の『言霊の加護』は\nそこまで万能じゃないんです",
     "msg_character": "オットー",
     "command": [
@@ -8234,7 +8371,7 @@
         "low: below lead",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "data_character": "otto01\nsubaru01",
       "outfit_vote": {
         "subaru": {
@@ -8242,7 +8379,13 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "character": "subaru_prison01",
+          "motion": "AC_subaru_prison01_act_uru",
+          "talk_chara": "0\n0"
+        },
+        "reason": "review (recording: Otto drawn, worried and teary, mouth open); checked on archive\\review\\3051\\shots\\line_94_fix2.png"
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": ""
@@ -8905,12 +9048,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "bgm_adv_comical03_cd2_08",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "otto_prison01",
     "character_image": "",
     "motion": "",
     "voice": "advs_otto_101ott_050316",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "……や、やらせていただきます……！",
     "msg_character": "オットー",
     "command": [
@@ -8978,7 +9121,7 @@
         2
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "data_character": "otto01\nsubaru01",
       "outfit_vote": {
         "subaru": {
@@ -8986,7 +9129,12 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "character": "subaru_prison01",
+          "talk_chara": "0\n0"
+        },
+        "reason": "review (recording: Otto drawn, stern face, no tears); checked on archive\\review\\3051\\shots\\line_101_fix2.png"
       },
       "data_bg_music": "",
       "music": "bgm_adv_comical03_cd2_08",
@@ -10255,12 +10403,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "citizen_girl01",
+    "character": "hetaro_prison01",
     "character_image": "",
     "motion": "",
     "voice": "vo_adv_hetaro,advg_hetaro_aiduchi",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "お、お嬢を守るのは、\nボクたちの役目です……！\nナツキさん、協力させてください",
     "msg_character": "ヘータロー",
     "command": [
@@ -10319,7 +10467,7 @@
         1
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "citizen_girl": {
           "outfit": "citizen_girl01"
@@ -10341,6 +10489,13 @@
           "」>！"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "character": "citizen_girl01",
+          "talk_chara": "0\n0"
+        },
+        "reason": "2026-11-24 chapter 3 review: a ヘータロー line takes hetaro_prison01 (the data drew citizen_girl01; Tibby wears the monocle, Hetaro does not: 3056:82, 3057:102, the reviews of 3047/3053/3058/3059)"
       }
     }
   },
@@ -10449,12 +10604,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "穴掘りですか？",
     "msg_character": "ヘータロー",
     "command": [
@@ -10505,10 +10660,17 @@
       "bg_score": 0.967,
       "card": null,
       "card_score": 0.956,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "subaru01\ntibby01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "tibby01",
+          "talk_chara": "0\n0"
+        },
+        "reason": "2026-11-24 chapter 3 review: a ヘータロー line takes hetaro_prison01 (the data drew tibby01; Tibby wears the monocle, Hetaro does not: 3056:82, 3057:102, the reviews of 3047/3053/3058/3059)"
+      }
     }
   },
   {
@@ -10786,11 +10948,11 @@
     "se": "",
     "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_zuboshi",
+    "motion": "AC_subaru_prison01_face_punpun",
     "voice": "vo_adv_subaru,advk_subaru_aratamete",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "あとは……そうだ。\n下水管の匂い対策もしねえとな",
+    "msg_text": "あとは……そうだ。\n下水管の匂い対策もしねぇとな",
     "msg_character": "スバル",
     "command": [
       "",
@@ -10855,7 +11017,12 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "msg_text": "あとは……そうだ。\n下水管の匂い対策もしねえとな",
+          "motion": "AC_subaru_prison01_act_zuboshi"
+        },
+        "reason": "review (recording: half-lidded eyes looking aside, brows flat, small open mouth (annoyed, not furious). The layer ikaru frowned too hard with wide mouth; trying the face layer punpun on the idle body); checked on archive\\review\\3051\\shots\\line_122_fix7.png"
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -10971,12 +11138,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "tibby_prison01",
+    "character": "hetaro_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "お気遣いありがとうございます……",
     "msg_character": "ヘータロー",
     "command": [
@@ -11027,10 +11194,17 @@
       "bg_score": 0.966,
       "card": null,
       "card_score": 0.954,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "subaru01\nricardo01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "tibby_prison01",
+          "talk_chara": "0\n0"
+        },
+        "reason": "2026-11-24 chapter 3 review: a ヘータロー line takes hetaro_prison01 (the data drew tibby_prison01; Tibby wears the monocle, Hetaro does not: 3056:82, 3057:102, the reviews of 3047/3053/3058/3059)"
+      }
     }
   },
   {
@@ -11550,12 +11724,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "otto_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "ね、想像するとすごい絵面ですよね。\n完全に泥棒か何かですよ？",
     "msg_character": "オットー",
     "command": [
@@ -11613,7 +11787,7 @@
         1
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "data_character": "otto01\nsubaru01",
       "outfit_vote": {
         "subaru": {
@@ -11621,7 +11795,12 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "character": "subaru_prison01",
+          "talk_chara": "0\n0"
+        },
+        "reason": "review (recording: Otto drawn, idle, faint worry); checked on archive\\review\\3051\\shots\\line_131_fix1.png"
       },
       "data_bg_music": "",
       "data_se": ""
@@ -11725,12 +11904,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "tibby_prison01",
+    "character": "hetaro_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "お姉ちゃんが見たら喜びそう……",
     "msg_character": "ヘータロー",
     "command": [
@@ -11781,7 +11960,7 @@
       "bg_score": 0.905,
       "card": null,
       "card_score": 0.936,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "otto01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
@@ -11791,6 +11970,13 @@
           "del:…@end"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "character": "tibby_prison01",
+          "talk_chara": "0\n0"
+        },
+        "reason": "2026-11-24 chapter 3 review: a ヘータロー line takes hetaro_prison01 (the data drew tibby_prison01; Tibby wears the monocle, Hetaro does not: 3056:82, 3057:102, the reviews of 3047/3053/3058/3059)"
       }
     }
   },
@@ -11901,8 +12087,8 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "――スバルの監房・夜――",
-    "msg_character": "牢名キ",
+    "msg_text": "――スバルの監房・夜",
+    "msg_character": "",
     "command": [
       "stopbgm",
       "",
@@ -11953,7 +12139,14 @@
       "card_score": 0.962,
       "data_bg_music": "",
       "music": "stop",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "牢名キ",
+          "msg_text": "――スバルの監房・夜――"
+        },
+        "reason": "review (The title box has no speaker: the recording shows no name over the box. Only the speaker field, which matched.); checked on archive\\review\\3051\\shots\\line_135_fix3.png; 2026-11-24 chapter 3 review, lead: a title box: no trailing ――"
+      }
     }
   },
   {
@@ -12550,12 +12743,12 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "otto_prison01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_prison01_act_shinken",
     "voice": "",
     "video": "",
-    "talk_chara": "0",
+    "talk_chara": "1",
     "msg_text": "ああ。殺されねぇようにするには、\n五日後の夜までに脱獄するしかねぇ",
     "msg_character": "スバル",
     "command": [
@@ -12614,7 +12807,7 @@
         1
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "otto": {
           "outfit": "otto_prison01"
@@ -12628,6 +12821,14 @@
           "src"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "character": "otto_prison01",
+          "talk_chara": "0",
+          "motion": ""
+        },
+        "reason": "review (recording: a stern, serious face with angled brows and a closed mouth at 1 s, slightly open at the end (speaking); the idle viewer face is too calm. Trying the serious face (shinken), which matched the same stern look on #59); checked on archive\\review\\3051\\shots\\line_143_fix6.png"
       }
     }
   },
@@ -13400,11 +13601,11 @@
     "se": "",
     "character": "subaru_prison01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_prison01_act_bikkuri",
     "voice": "vo_adv_subaru,advg_subaru_douyou",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "な――何か知ってるのか、あんたは？\nいや、知ってるんだよな！　だから――|",
+    "msg_text": "な――何か知ってるのか、あんたは？\nいや、知ってるんだよな！　だから――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -13468,7 +13669,12 @@
       },
       "data_character": "subaru01",
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "msg_text": "な――何か知ってるのか、あんたは？\nいや、知ってるんだよな！　だから――|",
+          "motion": ""
+        },
+        "reason": "review (Recording: wide eyes, angled brows, mouth slightly open: bikkuri (wide-eyed, brows angled, mouth open) is the closest picture.); checked on archive\\review\\3051\\shots\\line_153_fix4.png"
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -13576,12 +13782,12 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "otto_prison01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_prison01_act_shinken",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "なんであんたが謝るんだよ！\n俺は、そのわけを聞いているんだって！",
     "msg_character": "スバル",
     "command": [
@@ -13639,7 +13845,7 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "data_motion": "\nAC_subaru01_act_egao\n",
       "outfit_vote": {
         "otto": {
@@ -13655,6 +13861,14 @@
           "」>！"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "character": "otto_prison01",
+          "talk_chara": "0\n0",
+          "motion": ""
+        },
+        "reason": "review (recording: stern eyes with angled brows and the mouth open while speaking at 1 s; the ikaru layer was a wide-mouthed rage, too strong. Trying the serious face (shinken), which matched the same stern look on #143); checked on archive\\review\\3051\\shots\\line_155_fix5.png"
       }
     }
   },
@@ -15957,12 +16171,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "ricardo_prison01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_ricardo_prison01_act_nayamu",
+    "motion": "",
     "voice": "vo_adv_subaru,advk_subaru_kirare02",
     "video": "",
-    "talk_chara": "0",
+    "talk_chara": "1",
     "msg_text": "は？",
     "msg_character": "スバル",
     "command": [
@@ -16016,7 +16230,7 @@
       "data_character": "",
       "card_motion": "ac_ricardo_prison01_act_nayamu",
       "data_motion": "",
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "ricardo": {
           "outfit": "ricardo_prison01"
@@ -16031,7 +16245,15 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "ricardo_prison01",
+          "motion": "AC_ricardo_prison01_act_nayamu",
+          "talk_chara": "0"
+        },
+        "reason": "review (recording: Subaru in prison stripes, neutral); checked on archive\\review\\3051\\shots\\line_180_fix1.png"
+      }
     }
   },
   {
@@ -17630,10 +17852,10 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg159a_prison",
+    "bg_picture": "adv_bg174c_sky",
     "bg_music": "",
     "se": "",
-    "character": "otto_prison01",
+    "character": "",
     "character_image": "",
     "motion": "AC_otto_prison01_act_nayamu",
     "voice": "",
@@ -17697,14 +17919,21 @@
       ],
       "card_motion": "ac_otto_prison01_act_nayamu",
       "data_motion": "",
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "otto": {
           "outfit": "otto_prison01"
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "otto_prison01",
+          "bg_picture": "adv_bg159a_prison"
+        },
+        "reason": "review (recording: title on the night sky background, nobody drawn); checked on archive\\review\\3051\\shots\\line_199_fix1.png"
+      }
     }
   },
   {
@@ -17979,12 +18208,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "tibby_prison01",
     "character_image": "",
-    "motion": "AC_tibby01_act_unazuku",
+    "motion": "",
     "voice": "vo_adv_tibby,advg_tibby_kangaeru",
     "video": "",
-    "talk_chara": "0",
+    "talk_chara": "1",
     "msg_text": "保守強硬派のイグレシア公の\n思惑どおりになったら、\nお嬢にも害が及ぶかもしれないですです",
     "msg_character": "ティビー",
     "command": [
@@ -18043,7 +18272,7 @@
         "low: below lead",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "tibby": {
           "outfit": "tibby01"
@@ -18065,6 +18294,14 @@
           "ins:、"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "character": "tibby01",
+          "motion": "AC_tibby01_act_unazuku",
+          "talk_chara": "0"
+        },
+        "reason": "review (recording: Tibby in prison stripes, neutral); checked on archive\\review\\3051\\shots\\line_203_fix1.png"
       }
     }
   },
@@ -18078,12 +18315,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "citizen_girl01",
+    "character": "hetaro_prison01",
     "character_image": "",
     "motion": "",
     "voice": "vo_adv_hetaro,advg_hetaro_subaru",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "お、お嬢を守るのは、\nボクたちの役目です……！\nナツキさん、協力させてください",
     "msg_character": "ヘータロー",
     "command": [
@@ -18142,7 +18379,7 @@
         1
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "citizen_girl": {
           "outfit": "citizen_girl01"
@@ -18157,7 +18394,14 @@
         "agree": 0
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "citizen_girl01",
+          "talk_chara": "0\n0"
+        },
+        "reason": "2026-11-24 chapter 3 review: a ヘータロー line takes hetaro_prison01 (the data drew citizen_girl01; Tibby wears the monocle, Hetaro does not: 3056:82, 3057:102, the reviews of 3047/3053/3058/3059)"
+      }
     }
   },
   {
@@ -18265,12 +18509,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "bgm_adv_every07_cd2_13",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "hetaro_prison01",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_punpun,AC_subaru_prison01_face_doya02",
+    "motion": "",
     "voice": "vo_adv_hetaro,advg_hetaro_gimon",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "穴掘り、ですか？",
     "msg_character": "ヘータロー",
     "command": [
@@ -18329,7 +18573,7 @@
         1
       ],
       "motion_face": "face_doya02",
-      "shown": "card",
+      "shown": "override",
       "data_character": "subaru01\ntibby01",
       "outfit_vote": {
         "subaru": {
@@ -18337,7 +18581,13 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "character": "subaru_prison01",
+          "motion": "AC_subaru_prison01_act_punpun,AC_subaru_prison01_face_doya02",
+          "talk_chara": "0\n0"
+        },
+        "reason": "review (recording: cat-eared girl in prison stripes (Hetaro's line), mouth open); checked on archive\\review\\3051\\shots\\line_206_fix1.png; Hetaro rule: hetaro_prison01 (Tibby wears the monocle, 3056:82)"
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -19245,11 +19495,11 @@
     "se": "",
     "character": "subaru_prison01",
     "character_image": "",
-    "motion": "AC_subaru_prison01_act_zetsubou",
+    "motion": "AC_subaru_prison01_face_punpun",
     "voice": "vo_adv_subaru,advk_subaru_aratamete",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "あとは……そうだ。\n下水管の匂い対策もしねえとな",
+    "msg_text": "あとは……そうだ。\n下水管の匂い対策もしねぇとな",
     "msg_character": "スバル",
     "command": [
       "",
@@ -19314,7 +19564,12 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "msg_text": "あとは……そうだ。\n下水管の匂い対策もしねえとな",
+          "motion": "AC_subaru_prison01_act_zetsubou"
+        },
+        "reason": "review (recording: calm and annoyed, half-lidded eyes and brows, mouth closed; the viewer's wide eyes and open mouth are the shocked face. Trying the face layer punpun (half-lidded, annoyed) on the idle body, as it matched #122); checked on archive\\review\\3051\\shots\\line_217_fix5.png"
       },
       "voice_pre": "",
       "voice_overlay": {
@@ -19430,12 +19685,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "otto_prison01",
+    "character": "hetaro_prison01",
     "character_image": "",
-    "motion": "AC_otto_prison01_act_ikaru",
+    "motion": "",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "お気遣いありがとうございます……",
     "msg_character": "ヘータロー",
     "command": [
@@ -19494,14 +19749,22 @@
       ],
       "card_motion": "ac_otto_prison01_act_ikaru",
       "data_motion": "",
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "otto": {
           "outfit": "otto_prison01"
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "otto_prison01",
+          "motion": "AC_otto_prison01_act_ikaru",
+          "talk_chara": "0\n0"
+        },
+        "reason": "review (recording: cat-eared girl in prison stripes, mouth open); checked on archive\\review\\3051\\shots\\line_219_fix1.png; Hetaro rule: hetaro_prison01 (Tibby wears the monocle, 3056:82)"
+      }
     }
   },
   {
@@ -19846,13 +20109,13 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "otto_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "いえ、そんなことは……」",
+    "talk_chara": "1",
+    "msg_text": "いえ、そんなことは……",
     "msg_character": "オットー",
     "command": [
       "",
@@ -19908,7 +20171,7 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "data_character": "ricardo01\nsubaru01",
       "outfit_vote": {
         "subaru": {
@@ -19916,7 +20179,13 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "msg_text": "いえ、そんなことは……」",
+          "character": "subaru_prison01",
+          "talk_chara": "0\n0"
+        },
+        "reason": "review (recording: Otto drawn, worried face; the line ends without the stray 」); checked on archive\\review\\3051\\shots\\line_224_fix2.png"
       },
       "data_bg_music": "",
       "data_se": ""
@@ -20018,12 +20287,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "otto_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "ね、想像するとすごい絵面ですよね。\n完全に泥棒か何かですよ？",
     "msg_character": "オットー",
     "command": [
@@ -20081,7 +20350,7 @@
         1
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "data_character": "otto01\nsubaru01",
       "outfit_vote": {
         "subaru": {
@@ -20089,7 +20358,12 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "character": "subaru_prison01",
+          "talk_chara": "0\n0"
+        },
+        "reason": "review (recording: Otto drawn, faint smile); checked on archive\\review\\3051\\shots\\line_226_fix1.png"
       },
       "data_bg_music": "",
       "data_se": ""
@@ -20193,12 +20467,12 @@
     "bg_picture": "adv_bg159a_prison",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro_prison01",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "お姉ちゃんが見たら喜びそう……",
     "msg_character": "ヘータロー",
     "command": [
@@ -20249,7 +20523,7 @@
       "bg_score": 0.966,
       "card": null,
       "card_score": 0.956,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "otto01\nsubaru01",
       "outfit_vote": {
         "tibby": {
@@ -20264,6 +20538,13 @@
           "del:…@end"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "character": "tibby01",
+          "talk_chara": "0\n0"
+        },
+        "reason": "2026-11-24 chapter 3 review: a ヘータロー line takes hetaro_prison01 (the data drew tibby01; Tibby wears the monocle, Hetaro does not: 3056:82, 3057:102, the reviews of 3047/3053/3058/3059)"
       }
     }
   },
@@ -20368,14 +20649,14 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison01",
+    "character": "",
     "character_image": "",
     "motion": "AC_subaru_prison01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――スバルの監房・夜",
-    "msg_character": "牢名羊",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -20432,14 +20713,21 @@
         "low: below lead",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "subaru": {
           "outfit": "subaru_prison01"
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "牢名羊",
+          "character": "subaru_prison01"
+        },
+        "reason": "review (Title card over an empty stage: the recording shows no speaker and nobody drawn. Speaker and cast only (both matched in fix1); the text is left out.); checked on archive\\review\\3051\\shots\\line_230_fix2.png"
+      }
     }
   },
   {
@@ -21016,12 +21304,12 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "otto_prison01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_prison01_act_shinken",
     "voice": "",
     "video": "",
-    "talk_chara": "0",
+    "talk_chara": "1",
     "msg_text": "ああ。殺されねぇようにするには、\n五日後の夜までに脱獄するしかねぇ",
     "msg_character": "スバル",
     "command": [
@@ -21079,7 +21367,7 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "otto": {
           "outfit": "otto_prison01"
@@ -21093,6 +21381,14 @@
           "src"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "character": "otto_prison01",
+          "talk_chara": "0",
+          "motion": ""
+        },
+        "reason": "review (trying the serious face (shinken): the stern look the prison scenes of this section show; the sheet shows the recording's face to check); checked on archive\\review\\3051\\shots\\line_238_fix5.png"
       }
     }
   },
@@ -21865,11 +22161,11 @@
     "se": "",
     "character": "subaru_prison01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_prison01_act_bikkuri",
     "voice": "vo_adv_subaru,advg_subaru_douyou",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "な――何か知ってるのか、あんたは？\nいや、知ってるんだよな！　だから――|",
+    "msg_text": "な――何か知ってるのか、あんたは？\nいや、知ってるんだよな！　だから――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -21941,7 +22237,14 @@
         "agree": 0
       },
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_text": "な――何か知ってるのか、あんたは？\nいや、知ってるんだよな！　だから――|",
+          "motion": ""
+        },
+        "reason": "review (Recording: wide eyes, angled brows, mouth slightly open: the same face as line 153, where bikkuri matched.); checked on archive\\review\\3051\\shots\\line_248_fix4.png"
+      }
     }
   },
   {
@@ -22884,12 +23187,12 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "otto_prison01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_prison01_act_nayamu",
     "voice": "vo_adv_subaru,advg_subaru_ando",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1",
     "msg_text": "はぁ……。\nまったく頭の固いオッサンだぜ",
     "msg_character": "スバル",
     "command": [
@@ -22954,7 +23257,7 @@
         2
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "otto": {
           "outfit": "otto_prison01"
@@ -22969,7 +23272,15 @@
         "agree": 1
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "otto_prison01",
+          "motion": "",
+          "talk_chara": "0\n0"
+        },
+        "reason": "review (recording: Subaru in prison stripes, troubled); checked on archive\\review\\3051\\shots\\line_259_fix1.png"
+      }
     }
   },
   {
@@ -26190,7 +26501,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "その後、あんたは監獄にぶち込まれ\nその後、あんたは監獄にぶち込まれ\nルダールは無事に家督を継いだ……どうだ？　ぐ",
+    "msg_text": "その後、あんたは監獄にぶち込まれ、\nルダールは無事に家督を継いだ……どうだ？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -26248,7 +26559,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_text": "その後、あんたは監獄にぶち込まれ\nその後、あんたは監獄にぶち込まれ\nルダールは無事に家督を継いだ……どうだ？　ぐ"
+        },
+        "reason": "review (recording: sentence once; no stray ぐ); checked on archive\\review\\3051\\shots\\line_301_fix1.png"
+      }
     }
   },
   {
@@ -26424,7 +26741,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "今、こうして生き恥を晒しているのは、\nルダールに飼い殺しにされているのと、\n俺を支持した家臣の願いに報いるためだ",
-    "msg_character": "ゼルカ",
+    "msg_character": "ゼルガ",
     "command": [
       "",
       "",
@@ -26482,7 +26799,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "ゼルカ"
+        },
+        "reason": "review (recording: the speaker's name bubble reads ゼルガ); checked on archive\\review\\3051\\shots\\line_304_fix1.png"
+      }
     }
   },
   {
@@ -26928,7 +27251,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "それが道理だ。\n血を分けた弟とはいえ、俺は敗北した。\n負けた者が、どうして勝者に逆らえる",
-    "msg_character": "ゼルカ",
+    "msg_character": "ゼルガ",
     "command": [
       "",
       "",
@@ -26986,7 +27309,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "ゼルカ"
+        },
+        "reason": "review (recording: the speaker's name bubble reads ゼルガ); checked on archive\\review\\3051\\shots\\line_311_fix1.png"
+      }
     }
   },
   {
@@ -27316,7 +27645,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "兄と俺、そして弟の三人で行われたものだ。\n厳密には、家督を継いだ兄が死に、\nその後、俺と弟の家督争いがあった形だが",
-    "msg_character": "ゼルカ",
+    "msg_character": "ゼルガ",
     "command": [
       "",
       "",
@@ -27365,7 +27694,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "ゼルカ"
+        },
+        "reason": "review (recording: the speaker's name bubble reads ゼルガ); checked on archive\\review\\3051\\shots\\line_316_fix1.png"
+      }
     }
   },
   {
@@ -27378,14 +27713,14 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "zelga01",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
-    "talk_chara": "0",
+    "talk_chara": "1",
     "msg_text": "兄は高潔だが、優しすぎる男だった",
-    "msg_character": "ゼルナ",
+    "msg_character": "ゼルガ",
     "command": [
       "",
       "",
@@ -27427,7 +27762,16 @@
       "data_bg": "adv_bg154a_prison",
       "bg_score": null,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "shown": "override",
+      "override": {
+        "was": {
+          "character": "",
+          "talk_chara": "0",
+          "msg_character": "ゼルナ"
+        },
+        "reason": "review (recording: Zelga drawn, frowning; the speaker's name bubble reads ゼルガ); checked on archive\\review\\3051\\shots\\line_317_fix1.png"
+      }
     }
   },
   {
@@ -28471,14 +28815,14 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "zelga01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_zelga01_act_ikaru",
     "voice": "",
     "video": "",
-    "talk_chara": "0",
+    "talk_chara": "1",
     "msg_text": "黙れぇっ！！",
-    "msg_character": "ゼルナ",
+    "msg_character": "ゼルガ",
     "command": [
       "",
       "quake,cardquake",
@@ -28545,7 +28889,17 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "shown": "override",
+      "override": {
+        "was": {
+          "character": "",
+          "motion": "",
+          "talk_chara": "0",
+          "msg_character": "ゼルナ"
+        },
+        "reason": "review (recording: Zelga drawn, angry shout; the name bubble reads ゼルガ); checked on archive\\review\\3051\\shots\\line_332_fix1.png"
+      }
     }
   },
   {
@@ -29759,13 +30113,13 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_prison01_act_ikaru",
     "voice": "",
     "video": "",
-    "talk_chara": "0",
-    "msg_text": "でも、だったら兄貴の責任はどうなる。\n家族の責任は果たさなくてもよくなるのか？　ぐ",
+    "talk_chara": "1",
+    "msg_text": "でも、だったら兄貴の責任はどうなる。\n家族の責任は果たさなくてもよくなるのか？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -29811,7 +30165,17 @@
       "card_score": 0.612,
       "empty_settled": true,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "shown": "override",
+      "override": {
+        "was": {
+          "character": "",
+          "motion": "",
+          "talk_chara": "0",
+          "msg_text": "でも、だったら兄貴の責任はどうなる。\n家族の責任は果たさなくてもよくなるのか？　ぐ"
+        },
+        "reason": "review (recording: Subaru drawn, angry; the text has no stray ぐ); checked on archive\\review\\3051\\shots\\line_348_fix1.png"
+      }
     }
   },
   {
@@ -30055,12 +30419,12 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "otto_prison01",
+    "character": "subaru_prison01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_prison01_face_nayamu",
     "voice": "advs_subaru_101hon_050203",
     "video": "",
-    "talk_chara": "0",
+    "talk_chara": "1",
     "msg_text": "……強くなんかねぇよ。\nただ、諦めが悪いだけだ",
     "msg_character": "スバル",
     "command": [
@@ -30117,14 +30481,22 @@
         1
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "otto": {
           "outfit": "otto_prison01"
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "otto_prison01",
+          "talk_chara": "0",
+          "motion": ""
+        },
+        "reason": "review (recording: the face matches nayamu, but the act's body has a hand on the hip, and the recording's body is the idle pose. Trying the idle body with the face layer nayamu); checked on archive\\review\\3051\\shots\\line_352_fix6.png"
+      }
     }
   },
   {
@@ -30525,7 +30897,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "兄を殺し、弟に殺されかけ、\nまだ諦めるなと俺に言うのか？\nそこまでして、苦しめというのか！？",
-    "msg_character": "ゼルカ",
+    "msg_character": "ゼルガ",
     "command": [
       "",
       "quake,cardquake",
@@ -30602,7 +30974,13 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "override": {
+        "was": {
+          "msg_character": "ゼルカ"
+        },
+        "reason": "review (recording: the speaker's name bubble reads ゼルガ); checked on archive\\review\\3051\\shots\\line_358_fix1.png"
+      }
     }
   },
   {

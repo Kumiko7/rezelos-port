@@ -426,3 +426,48 @@ first one left open (3021's guard lines) in parallel.
   recording of it, with votes and votes per second (solid: 30 votes and 0.8/s; the 1,173 segments run 15-786 votes,
   median about 130). A music flag the recording agrees with is decided ok; a difference is escalated with the numbers.
   3057:189's "comical music in a serious scene" agrees (71 votes, 3.0/s).
+
+### Chapter 3 applied (2026-11-24)
+
+`analysis/scripts/merge_ch3_review.py` takes chapter 3's results into `analysis/overrides/lines.json`, tagged
+`ch3-review`, `ch3-review-approx` (closest faces), `ch3-rule-hetaro`, `ch3-rule-name` and `ch3-followup`, then
+`apply_detections.py --relock`. 3022 is skipped (applied earlier). It holds:
+- every section's `overrides_proposed.json` and fog-state entries. A fixed motion is moved to the card it plays on
+  (the same act on that model, else dropped to idle);
+- chapter-wide rules found by the reviews:
+  - a ヘータロー line drawn with Tibby's or a stand-in's card takes `hetaro_prison01`. Tibby wears a monocle and Hetaro
+    does not. 3054:138 is the exception: the recording draws Subaru there;
+  - the speaker OCR slips 牢名羊, ゼルカ, ゼルナ and ゴドロブ;
+- the lead's follow-ups from `archive/review/ch3_followups.md`:
+  - voices, wipes, item023 cut-ins, backgrounds and texts;
+  - choice replies read with 」 for ！;
+  - six merged roars split back out as inserts;
+  - 3043's option-2 Otto line;
+  - two library effects the flash review named (3033:228 `adv_ef_electric_shock01_l`, 3059:150 `adv_ef_flash01`).
+    `review_commands.py` only turns that review's flash02 verdicts into commands.
+
+The result:
+- 875 line entries, 109 links, 15 inserts and 19 choices;
+- the relock changed chapter 3 only;
+- diff_fields shows only the intended fields moved;
+- check_structure still reports its 2 known hard errors;
+- a second apply without relock passes.
+
+Two reproducibility traps hit on the way:
+- **The merge read the published files.** A rule computed from them finds nothing once the first apply has published
+  its fixes, so a re-merge reverted 25 lines. An appended command also stacked once per re-merge. The merge now reads
+  its base values from the pre-merge snapshot (`archive/backup/ch3_review_merge_20261124/annotated`, git-ignored;
+  the entries it wrote are in `lines.json`). Two merges in a row give identical files.
+- **`apply_detections.speaker_families` read the last run's annotated files.** It took the speaker names from the
+  previous output, so an override that changed a name changed the next run's speaker readings. 8 Zelga lines in
+  3051-3054 lost their cards on the second apply. It now reads the build (`archive/scenario_build`), falling back to
+  the annotated files only for a section the build lacks.
+
+Also in `fx_review.py flash`: a sighting no line holds any more (a line removed or merged since the scan) is skipped
+instead of raising a KeyError. Chapter 3's four onset verdicts were then set by hand in `fx_flash_review.json`.
+
+Left for later:
+- the collar after the escape (only `subaru_prison01` can hide it, `docs/notes/face-gaps-handover.md`);
+- the face gaps (same note);
+- the ！-read-as-」 slip on 41 replies in chapters 1, 2 and 4;
+- mid-section self-links not paired with a blank branch (3022:39, 3041:97/140/170, 3051:164/262, 3211:141).

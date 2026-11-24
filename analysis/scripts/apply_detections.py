@@ -478,13 +478,17 @@ def apply_shown_cards(lines, speaker_fam, tagged, stats):
             stats[f'{by} changed'] += 1
 
 
-def speaker_families(cards):
+def speaker_families(cards, source=None):
     """Who each speaker label usually is on screen, from the clear-cut detections
     (ユリウス -> julius): breaks near-ties between look-alikes (Julius without his
     mantle wears a jacket much like Subaru's tracksuit)."""
     seen = {}
     for name, recs in cards.items():
-        p = os.path.join(ANN, name)
+        # the speaker names of the build, not of the last run's annotated output: an override's corrected name fed back
+        # into the next run (2026-11-24: ゼルカ fixed to ゼルガ on 8 lines; the second apply then dropped their cards)
+        p = os.path.join(source or BUILD, name)
+        if not os.path.exists(p):
+            p = os.path.join(ANN, name)
         if not os.path.exists(p):
             continue
         by_id = {x['scenario_id']: x['msg_character'] for x in json.load(open(p, encoding='utf-8'))}
@@ -1459,7 +1463,7 @@ def main():
     waits_overlay = (load('slot2_waits.json') or {}).get('lines', {})
     fog = (load('fog.json') or {}).get('lines', {})
     cmd_stats = collections.Counter()
-    speaker_fam = speaker_families(cards)
+    speaker_fam = speaker_families(cards, source)
     tagged = tagged_speakers()
     groups = outfit_groups(cards)
     # locked chapters vote with the groups frozen at their lock (2026-11-23): the groups are measured over every chapter's
