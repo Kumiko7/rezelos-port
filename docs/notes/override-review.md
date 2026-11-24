@@ -472,3 +472,37 @@ Left for later:
 
 Done afterwards (2026-11-24): the collar (option layer, `ch3-collar`, findings "The option layer in the story") and the
 mid-section self-links (3022:39 linked to #41; the six others are route ends in END scenes).
+
+### Script marks from a play-through of chapter 3 (2026-11-24)
+
+Your play-through found three kinds of slip that the reviews had passed. All three were plainly in the script the
+reviewer read, so the script now marks them with `!!`, and the brief says what to do with each mark (`review_brief.md`,
+step 1). The marks are counted on chapters 1-3: about 1 line in 80 (chapter 3, 4,844 lines: 8 choice, 19 outfit and
+34 card marks).
+
+- **Choices:**
+  - an option with Latin letters or digits (3011:278 「お前らは、SWIPE」: SWIPE is the slider's hint);
+  - a long label with no reply (the reply's second half read as a label);
+  - options where some have a reply and others none.
+
+  `R choice <sec> <id>` (new) shows the choice screen per option, from the end of the line to the line the option
+  leads to. The reviewer escalates with the labels and replies it reads, and the lead turns them into a choices
+  override.
+- **Outfit outliers:** an outfit on at most a fifth of that character's lines in the scene, while another outfit is on
+  3+ (3212:32, Subaru's robe in the prison canteen).
+- **Cards:** a single card that is another speaker's usual card, flagged as "left over" when it is the previous line's
+  card (3211:65, the guard speaking over Chin's card).
+
+**Test: a fresh Haiku review of 3011/3** (#260-#388, in a test workspace, on the data that already carries the first
+review's fixes). It found what the first review had missed:
+- 3011:278's real labels (「お前らは！」 and 「誰だっけ？」);
+- the fat guard's card on 270, 288, 289 and 308 (the data drew Subaru);
+- Chin's and Kan's prison outfits on 323 and 324.
+
+It used about 160k Haiku tokens and took 7 minutes.
+
+Two things the test exposed:
+- `R frames` needs the video and times, which `R status` does not print. That gap is why `R choice` was added.
+- The prisoner01/prisoner02 swaps marked only as `>OUTFIT` were not checked.
+
+The test's results are in `archive/review_test/3011/` and are not applied.

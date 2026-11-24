@@ -13,6 +13,7 @@ usage (section: 1019 or ch001_s1019.json):
   review_lines.py motions <model>                       the expressions (motions) a character model has
   review_lines.py outfits <family>                      the models (outfits) of a character family, as pictures
   review_lines.py faces <model>                         a model's expressions (motions), as pictures
+  review_lines.py choice <section> <id>                 the choice screen of a choice line on the recording, per option
   review_lines.py frames <video> <t0> <t1> [n]          n frames of a recording between two times (the sheets show a line's own)
   review_lines.py bgs <section>                         the backgrounds of the section and its chapter
   review_lines.py fix <section> <id> field=value ... --why "<why>"   propose a fix (fields below; \\n = new line)
@@ -265,6 +266,53 @@ def voice_owner(v):
     return (m.group(1) or m.group(2)) if m else ''
 
 
+def cast_checks(lines):
+    """!! marks on the cast (2026-11-24, from a play-through of chapter 3: 3212:32 Subaru in his robe in the prison,
+    3211:65 the guard speaking with Chin's card left from the line before, which the reviews had passed):
+    - an outfit that a character wears on at most a fifth of their lines in the scene, while another one is worn on 3+;
+    - a single card that is another speaker's usual one (the family drawn most on that speaker's lines in the
+      section), on a speaker usually drawn otherwise; "left over" when it is the previous line's card.
+    Counted on chapters 1-3: about 1 line in 80 is marked (ch3 4,844 lines: 19 outfit, 34 card)."""
+    cards = lambda x: [c.strip() for c in x['character'].split('\n') if c.strip()]
+    sf = collections.defaultdict(collections.Counter)
+    for x in lines:
+        c = cards(x)
+        if len(c) == 1 and x['msg_character'] and not x.get('video'):
+            sf[x['msg_character']][family(c[0])] += 1
+    usual = {k: v.most_common(1)[0] for k, v in sf.items()}
+    owner = collections.defaultdict(set)
+    for k, (f, n) in usual.items():
+        owner[f].add(k)
+    so = collections.defaultdict(collections.Counter)
+    for x in lines:
+        for c in cards(x):
+            so[((x.get('_src') or {}).get('scene'), family(c))][c] += 1
+    out = collections.defaultdict(list)
+    prev = None
+    for x in lines:
+        if x.get('video'):
+            continue
+        c = cards(x)
+        for m in c:
+            cnt = so[((x.get('_src') or {}).get('scene'), family(m))]
+            top, n = cnt.most_common(1)[0]
+            if top != m and cnt[m] <= 0.2 * sum(cnt.values()) and n >= 3:
+                out[x['scenario_id']].append(f'OUTFIT {m} ({outfit_words(m)}) here, {top} ({outfit_words(top)}) on {n} '
+                                             f'other lines of this scene: check the clothes on the frame')
+        sp = x['msg_character']
+        if len(c) == 1 and sp and sp in usual and usual[sp][1] >= 2:
+            f = family(c[0])
+            if f != usual[sp][0] and owner.get(f) and sp not in owner[f]:
+                left = prev is not None and cards(prev) == c and prev['msg_character'] != sp
+                out[x['scenario_id']].append(
+                    f'CARD {c[0]} is usually {"/".join(sorted(owner[f]))}\'s card, while {sp} is usually drawn as '
+                    f'{usual[sp][0]}' + (f'; it is the card of #{prev["scenario_id"]} ({prev["msg_character"]}): '
+                                         f'left over from the line before?' if left else '') +
+                    ': check who the frame shows')
+        prev = x
+    return out
+
+
 def cmd_script(sec):
     name, sid, lines = section(sec)
     by = {x['scenario_id']: x for x in lines}
@@ -293,6 +341,7 @@ def cmd_script(sec):
     out.append('')
     # the next line in the file (ids have gaps where a line was removed): a jump is shown only when the story goes elsewhere
     following = {a['scenario_id']: b['scenario_id'] for a, b in zip(lines, lines[1:])}
+    odd_cast = cast_checks(lines)
     bg, scene, outfit, bgm = None, None, {}, None
     for x in lines:
         src = x.get('_src') or {}
@@ -342,6 +391,7 @@ def cmd_script(sec):
             s += '  ' + ' '.join(marks)
         if cmds:
             s += '  {' + '; '.join(cmds) + '}'
+        warn += odd_cast.get(x['scenario_id'], [])
         p = partial_copy(x, by)
         if p:
             warn.append(f'PARTIAL COPY of #{p}? (a half-typed reading of the next line: escalate, do not fix the text)')
@@ -358,6 +408,15 @@ def cmd_script(sec):
                              else '') + f' -> #{t}' for l, b, t in zip(labels, br, targets))
             if not all(labels):
                 warn.append('a choice option without a label')
+            for b in br:
+                lab, rep_ = b.get('msg_quote_subject') or '', b.get('msg_quote') or ''
+                if re.search(r'[A-Za-z0-9]', lab + rep_):
+                    warn.append(f'latin letters or digits in an option ({one_line(lab or rep_)}): an OCR slip (SWIPE is the '
+                                f'slider\'s hint, not a label)')
+                if lab and not rep_ and len(lab) > 10:
+                    warn.append(f'the label 「{one_line(lab)}」 reads like a reply (long, and the option has no reply)')
+            if any(b.get('msg_quote') for b in br) and not all(b.get('msg_quote') for b in br):
+                warn.append('some options have a reply, others none')
         elif targets and targets[0] != following.get(x['scenario_id']):
             s += f'   -> #{targets[0] or "END"}'
         if warn:
@@ -860,6 +919,48 @@ def cmd_shots(sec):
             note = '  ' + text_check_note(v)
         print(f'#{i} fix {n}: {out}  details: {out[:-4]}_detail.png  faces: {out[:-4]}_face.png{note}')
     save_state(sid, st)
+
+
+def cmd_choice(sec, i):
+    """The choice screen of a choice line on the recording (2026-11-24, 3011:278's test reviewer could not find the
+    times for frames): for each option, a strip from the end of the line to the start of the line it leads to, when
+    that line was recorded after it in the same video (a replay of every option plays one, reloads, plays the next).
+    The labels sit over the slider; the reply bubble opens once an option is picked."""
+    name, sid, lines = section(sec)
+    by = {x['scenario_id']: x for x in lines}
+    x = line_by_id(lines, int(i))
+    br = x['branch_list']
+    if len(br) < 2:
+        sys.exit(f'#{i} is not a choice')
+    seen = []
+    for c in ((x.get('_src') or {}).get('copies') or [{'video': (x.get('_src') or {}).get('video'), 't': (x.get('_src') or {}).get('t')}]):
+        y = dict(x, _src={**(x.get('_src') or {}), 'video': c.get('video'), 't': c.get('t')})
+        rt = rec_times(y)
+        if rt:
+            seen.append(rt)
+    if not seen:
+        sys.exit(f'#{i} has no recording time')
+    for k, b in enumerate(br, 1):
+        lab, rep = one_line(b.get('msg_quote_subject')), one_line(b.get('msg_quote'))
+        to = nxt(b)
+        tgt = by.get(to) if isinstance(to, int) else None
+        print(f'option {k}: data label 「{lab}」 reply 『{rep}』 -> #{to}')
+        done = False
+        for v, te, tf in seen:
+            ts = [cc.get('t') for cc in (((tgt or {}).get('_src') or {}).get('copies') or [(tgt or {}).get('_src') or {}])
+                  if cc.get('video') == v and cc.get('t') is not None and cc['t'] > tf]
+            if ts:
+                t1 = min(ts)
+                if t1 - tf > 40:
+                    continue
+                print(f'  {v} {tf:.2f}-{t1:.2f} s (the end of #{i} to the start of #{to}):')
+                cmd_frames(v, f'{tf:.2f}', f'{t1:.2f}', '12')
+                done = True
+                break
+        if not done:
+            v, te, tf = seen[0]
+            print(f'  #{to} was not recorded right after #{i}: the 12 s after the line instead ({v} {tf:.2f}-{tf + 12:.2f} s):')
+            cmd_frames(v, f'{tf:.2f}', f'{tf + 12:.2f}', '12')
 
 
 def cmd_frames(video, t0, t1, n='12'):
@@ -1400,6 +1501,7 @@ def main():
     elif cmd == 'decide' and len(a) == 5: cmd_decide(a[1], a[2], a[3], a[4])
     elif cmd == 'decide' and len(a) == 7 and a[5] == '--fix': cmd_decide(a[1], a[2], a[3], a[4], a[6])
     elif cmd == 'parts': cmd_parts(a[1])
+    elif cmd == 'choice' and len(a) == 3: cmd_choice(a[1], a[2])
     elif cmd == 'music' and len(a) == 3: cmd_music(a[1], a[2])
     elif cmd == 'options': cmd_options(a[1])
     elif cmd == 'status': cmd_status(a[1])

@@ -57,7 +57,24 @@ other. Flag what looks wrong, not what is merely unusual. Go through the whole l
     line; what can be missing is a line after it (someone answering the reply before `#n`);
   - lines marked `!! PARTIAL COPY` (a half-typed reading of the next line): flag and escalate without a fix. If its
     screenshot shows a finished bubble with the page arrow (◇ at the bubble's right), it is a real line: decide ok.
-- Every `!!` the script prints: check it and flag it if it is wrong.
+- Every `!!` the script prints: flag the line (the kind named below) and check it on the recording; most are real.
+  Earlier reviews passed lines the script had printed plainly and a play-through found them wrong (2026-11-24):
+  - **`!! OUTFIT ... here, ... on N other lines of this scene`** (flag outfit): clothes follow the place and the
+    story. In the prison everyone wears the striped prison clothes; a robe, a cape or the everyday outfit for a few
+    lines of a prison scene (3212:32, Subaru in his white robe in the canteen) is a misread card, not a costume change.
+    Fix `character` to the outfit the frame shows (`R outfits <family>`).
+  - **`!! CARD ... is usually X's card ... left over from the line before?`** (flag cast): the speaker changed but the
+    card did not (3211:65: the guard speaks and Chin's card stays). The game usually draws the speaker. Check the
+    frame: if it shows the new speaker, fix `character` to their model; if it really keeps the previous card (an
+    off-screen voice), decide ok and say so.
+  - **Choices** (flag other): `!! latin letters`, `!! the label ... reads like a reply`, `!! some options have a
+    reply, others none`, or a label or reply that does not fit the line before it (3011:278 had 「お前らは、SWIPE」 and a
+    label that was the reply's second half). Read the choice on the recording: `R choice <SEC> <id>` prints, per
+    option, a strip from the end of the line to the line the option leads to: the two labels over the slider, then
+    the reply bubble once one is picked (a replay of every option shows each reply in turn; read all of them).
+    Escalate with exactly what it shows:
+    `option 1 「<label>」 reply 『<reply>』 -> #n; option 2 ...` (the lead turns it into a choices override).
+  Also flag a choice whose labels or replies do not fit the conversation even without a mark: read every choice.
 
 ## 2. Check each flag on screenshots
 
