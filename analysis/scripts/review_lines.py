@@ -136,7 +136,9 @@ def cmd_parts(sec):
 
 
 def workspace(sid):
-    d = os.path.join(REVIEW, str(sid))
+    # REVIEW_WS moves the per-section workspaces (state, flags, fixes, sheets, export) elsewhere, e.g. a local model's
+    # run (local_review.py), so it never touches the Claude reviews in archive/review; atlas and frames stay shared
+    d = os.path.join(os.environ.get('REVIEW_WS') or REVIEW, str(sid))
     os.makedirs(os.path.join(d, 'shots'), exist_ok=True)
     return d
 
