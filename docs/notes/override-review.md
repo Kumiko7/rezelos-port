@@ -422,3 +422,7 @@ first one left open (3021's guard lines) in parallel.
 - `R options <model>`: the option layers (`face_option<NN>_on/_off`) on the idle body, for parts such as a collar.
 - Systematic slips (an outfit across a scene, a name OCR slip) are fixed chapter-wide by me as soon as one review
   finds them, before the next section starts.
+- `R music <sec> <id>` (2026-11-24): the data's track for a line against `bgm_music.json`'s detected track in each
+  recording of it, with votes and votes per second (solid: 30 votes and 0.8/s; the 1,173 segments run 15-786 votes,
+  median about 130). A music flag the recording agrees with is decided ok; a difference is escalated with the numbers.
+  3057:189's "comical music in a serious scene" agrees (71 votes, 3.0/s).

@@ -1001,6 +1001,65 @@ def cmd_options(model):
         print(t)
 
 
+MUSIC_VOTES, MUSIC_RATE = 30, 0.8    # a solid detection: votes over the segment, and votes per second (2026-11-24:
+                                     # 1,173 segments; votes 15-786, median ~130; rate 0.2-23, median ~2.7)
+
+
+def data_track(lines, x):
+    """The music playing on line x by the data: the last bg_music set at or before it in file order (None after a
+    stopbgm)."""
+    cur = None
+    for y in lines:
+        m = y.get('bg_music') or ''
+        if m:
+            cur = None if 'stopbgm' in m else m
+        if y is x:
+            return cur
+    return cur
+
+
+def cmd_music(sec, i):
+    """The music check for one line (2026-11-24, 3057:189's "comical music in a serious scene" flag, which screenshots
+    cannot judge): the track the data plays, against the track bgm_music.json detected in each recording of the line,
+    with its votes. AGREES: every sighting found the same track with solid votes. DIFFERS or NO DETECTION: escalate,
+    with the numbers."""
+    name, sid, lines = section(sec)
+    x = line_by_id(lines, int(i))
+    want = data_track(lines, x)
+    det = json.load(open(os.path.join(DETECT, 'bgm_music.json'), encoding='utf-8'))
+    s = x.get('_src') or {}
+    sights = s.get('copies') or ([{'video': s.get('video'), 't': s.get('t')}] if s.get('video') else [])
+    print(f'#{i}: the data plays {want or "no music"}')
+    verdicts = []
+    for c in sights:
+        v, t = c.get('video'), c.get('t')
+        d = det.get(v)
+        if not d or t is None:
+            print(f'  {v} {t}: this recording was not scanned for music')
+            verdicts.append('none')
+            continue
+        segs = [g for g in d['segments'] if g['start'] - 0.5 <= t <= g['end'] + 0.5]
+        quiet = [q for q in d.get('quiet', []) if q['start'] <= t <= q['end']]
+        if not segs:
+            what = ('silence' if any(q['silent'] for q in quiet) else 'unrecognised sound') if quiet else 'nothing detected'
+            print(f'  {v} {t:.1f}: {what}')
+            verdicts.append('quiet' if quiet and any(q['silent'] for q in quiet) and not want else 'none')
+            continue
+        for g in segs:
+            rate = g['votes'] / max(g['end'] - g['start'], 1)
+            solid = g['votes'] >= MUSIC_VOTES and rate >= MUSIC_RATE
+            same = g['track'] == want
+            print(f"  {v} {t:.1f}: {g['track']} ({g['start']:.0f}-{g['end']:.0f} s, {g['votes']} votes, {rate:.1f}/s"
+                  f"{', solid' if solid else ', weak'}){'  = the data' if same else '  != the data'}")
+            verdicts.append('agree' if same and solid else 'weak' if same else 'differ')
+    if verdicts and all(v in ('agree', 'quiet') for v in verdicts):
+        print('AGREES: the recording plays what the data plays: decide the music flag ok, quoting this line')
+    elif any(v == 'differ' for v in verdicts):
+        print('DIFFERS: the recording plays another track: escalate with these numbers')
+    else:
+        print('NO DETECTION (or a weak one): escalate with these numbers')
+
+
 def cmd_outfits(fam):
     if fam == 'list':
         print(' '.join(sorted({family(m) for m in models()})))
@@ -1339,6 +1398,7 @@ def main():
     elif cmd == 'decide' and len(a) == 5: cmd_decide(a[1], a[2], a[3], a[4])
     elif cmd == 'decide' and len(a) == 7 and a[5] == '--fix': cmd_decide(a[1], a[2], a[3], a[4], a[6])
     elif cmd == 'parts': cmd_parts(a[1])
+    elif cmd == 'music' and len(a) == 3: cmd_music(a[1], a[2])
     elif cmd == 'options': cmd_options(a[1])
     elif cmd == 'status': cmd_status(a[1])
     elif cmd == 'reopen' and len(a) in (3, 4): cmd_reopen(*a[1:4])

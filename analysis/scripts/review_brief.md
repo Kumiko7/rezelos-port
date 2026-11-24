@@ -44,7 +44,10 @@ other. Flag what looks wrong, not what is merely unusual. Go through the whole l
   the dialogue says one thing and the background another (night scene, day background); a background that flips for
   one line and back. Event pictures, stills and black/white fades are normal.
 - **other**, for what screenshots cannot fix (escalate these with a description, no fix):
-  - music whose mood clearly contradicts the scene (comical music at a death), menu music in the story;
+  - music whose mood clearly contradicts the scene (comical music at a death), menu music in the story. Check it with
+    `R music <SEC> <id>`: it compares the data's track with the track detected in the recording (with its votes).
+    AGREES: the game plays it there, so `decide ... ok` quoting the line it prints. DIFFERS or NO DETECTION: escalate
+    with its numbers;
   - a voice owned by someone other than the speaker;
   - a screen effect (quake, cut-in) or sound effect where nothing happens;
   - structure: the same line twice, a choice option without a label, a reply that does not fit its option, the
