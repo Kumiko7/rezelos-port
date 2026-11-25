@@ -317,12 +317,23 @@ def decide(files):
                     c, how = outfit(l, tied), 'scene'
                 elif fam(c) == spk or fam(c) in {fam(x) for x in sure[l['scene']]} or (s >= .7 and s - other >= .05) or (s >= .9 and c):
                     c, how = outfit(l, tied), 'best'
-            if how == 'open' and top[0][0] != '':               # few frames, effects, darkness: the scene's own cards first
-                near = [(v, x) for x, v in top if x and v >= s - .06 and (x in sure[l['scene']] or fam(x) == spk and any(x in q for q in sure.values()))]
-                if near and s >= .25:
-                    c, how = max(near)[1], 'best'
-            hist[how + (' nobody' if c == '' else '')] += 1
             out[l['key']] = dict(section=f, sid=l['sid'], card=c, lead=round(lead, 4), score=s, how=how, top=top[:5])
+        # what is left (choice frames, effects, darkness): the cards decided in this scene first, outfits that tie included; then the
+        # speaker's in this section
+        used = collections.defaultdict(collections.Counter)
+        for l in L:
+            e = out[l['key']]
+            if e['how'] in ('clear', 'scene') and e['card'] and e['score'] >= .6:
+                used[l['scene']][e['card']] += 1
+        every = sum(used.values(), collections.Counter())
+        for l in L:
+            e, top, spk = out[l['key']], S[l['key']], spoken.get(l['speaker'])
+            if e['how'] == 'open' and top[0][0] != '' and top[0][1] >= .2:
+                s = top[0][1]
+                near = [(v, x) for x, v in top if x in used[l['scene']] and (fam(x) == spk if spk else s >= .5) and v >= s - .12] or                        [(v, x) for x, v in top if spk and fam(x) == spk and x in every and v >= s - .06]
+                if near:
+                    e.update(card=max(near)[1], how='best')
+            hist[e['how'] + (' nobody' if e['card'] == '' else '')] += 1
         # an option that changes the face (the beaten Subaru): on for a scene's lines of the card where most read it
         p = os.path.join(OUT, 'scores', f + '.options')
         V, votes = ml.jload(p) if os.path.exists(p) else {}, collections.defaultdict(list)

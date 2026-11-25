@@ -225,6 +225,9 @@ Changed cards by eye: outfits 40 / 40, emptied 40 / 40, another character 39 / 4
   named cards were wrong where the matcher was right (3048:189, 3049:114). Kept: the three thugs together (1001), three empty or
   fogged lines, every other field. New entries work as before and win over the matchers.
 
+- **Undecided cards, the scene's own (third pass)**: a choice's overlay pulls the score to about 0.3. Such a line takes the speaker's card among those
+  decided in its scene (outfit ties included; within 0.12 of the top), then in its section (0.06). Before, 2025:68 kept the old emilia01.
+
 ## Proposed design (built: see above)
 
 1. Cards: the tagger on three in-line frames (about 80 s of renders per background and framing, then 0.17 s a line); lead
