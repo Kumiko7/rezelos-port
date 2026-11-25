@@ -854,6 +854,30 @@ def apply_text(lines, fixes, stats):
         src['text_fix'] = {'old': fx['text'], 'classes': fx['classes'], 'evidence': fx['evidence']}
 
 
+def apply_choice_text(lines, entries, stats):
+    """archive/detect/choice_text.json (verify_choices.py + text_qwen.py choices): an option's label and reply as the
+    recording shows them, keyed "video|t|option|label or reply". As apply_text: only while the text is the one it was made
+    against; a choice override (apply_choices) comes later and wins."""
+    for x in lines:
+        src = x.get('_src') or {}
+        if len(x.get('branch_list') or []) < 2 or not src.get('video'):
+            continue
+        for i, b in enumerate(x['branch_list'][:2]):
+            for what, field, lst in (('label', 'msg_quote_subject', 'labels'), ('reply', 'msg_quote', 'replies')):
+                e = entries.get(f"{src['video']}|{src['t']}|{i}|{what}")
+                if not e or not e.get('apply'):
+                    continue
+                if b[field] != e['text']:
+                    stats['choice_stale'] += b[field] != e['final']
+                    continue
+                b[field] = e['final']
+                stats['choice_fixed'] += 1
+                c = (src.get('choice') or {}).get(lst)
+                if c and len(c) > i and c[i] == e['text']:
+                    c[i] = e['final']
+                src.setdefault('choice_text', {})[f'{i} {what}'] = e['text']
+
+
 def apply_thought_style(lines, decisions, stats):
     """archive/detect/thought_brackets.json (thought_brackets.py): an inner thought's bracket style as its frame shows
     it, written last over whatever text the line has by then (text fixes and overrides included). A decided line gets
@@ -1460,6 +1484,8 @@ def main():
     voice_gaps = (load('voice_gaps.json') or {}).get('placed', [])
     voice_stats = collections.Counter()
     text_fix =(load('text_fix.json') or {}).get('lines', {})
+    text_qwen = (load('text_qwen.json') or {}).get('lines', {})          # the flagged lines a model read and the comparator passed
+    choice_text = (load('choice_text.json') or {}).get('lines', {})
     text_stats = collections.Counter()
     thought = (load('thought_brackets.json') or {}).get('lines', {})
     cmd_overlay = (load('commands.json') or {}).get('lines', {})
@@ -1706,6 +1732,8 @@ def main():
         n_bgm = apply_bgm(lines, music)
         n_se = apply_sfx(lines, sfx)
         apply_text(lines, text_fix, text_stats)
+        apply_text(lines, text_qwen, text_stats)
+        apply_choice_text(lines, choice_text, text_stats)
         apply_commands(lines, cmd_overlay, cmd_stats)
         apply_slot2_waits(lines, waits_overlay, cmd_stats)
         apply_se_slot2(lines, cmd_stats)
@@ -1745,10 +1773,21 @@ def main():
                                   sorted((k, e['card'], e['how'], e.get('body'), e['state'], e['options']) for k, e in states_by.get(n, {}).items())],
                                  ensure_ascii=False, default=str))
 
-    def no_cards(text):
+    # the same for the text overlays (text_qwen.json, choice_text.json; 2026-11-25): a new one may change texts, nothing else
+    def texts_of(n):
+        sec = int(re.search(r'_s(\d+)', n)[1]) if n else -1
+        return digest(json.dumps(sorted((k, e['final']) for o in (text_qwen, choice_text) for k, e in o.items()
+                                        if e.get('apply') and e['section'] == sec), ensure_ascii=False))
+
+    def without(text, cards, texts):
         ls = json.loads(text)
         for x in ls:
-            x['motion'] = x['character'] = ''
+            if cards:
+                x['motion'] = x['character'] = ''
+            if texts:
+                x['msg_text'] = ''
+                for b in x.get('branch_list') or []:
+                    b['msg_quote'] = b['msg_quote_subject'] = ''
         return ls
     rematched = []
     if not scratch and '--relock' not in args:
@@ -1756,10 +1795,12 @@ def main():
             n = os.path.basename(q)
             if not LOCKED.search(q) or n not in lock['sections'] or lock['sections'][n] == digest(t):
                 continue
-            if lock.get('matchers', {}).get(n, matchers_of('')) == matchers_of(n) or not os.path.exists(q):
+            cards = lock.get('matchers', {}).get(n, matchers_of('')) != matchers_of(n)
+            texts = lock.get('texts', {}).get(n, texts_of('')) != texts_of(n)
+            if not (cards or texts) or not os.path.exists(q):
                 continue
             before = open(q, encoding='utf-8').read()
-            if digest(before) == lock['sections'][n] and no_cards(before) == no_cards(t):
+            if digest(before) == lock['sections'][n] and without(before, cards, texts) == without(t, cards, texts):
                 rematched.append(n)
                 lock['sections'][n] = digest(t)
     if '--open-motions' in args and not scratch and lock.get('open') != 'motions':
@@ -1788,9 +1829,10 @@ def main():
                 open(path, 'w', encoding='utf-8').write(text)
     if not scratch and (rematched or '--relock' in args):
         lock['matchers'] = {os.path.basename(q): matchers_of(os.path.basename(q)) for _, _, q, _ in pending if LOCKED.search(q)}
+        lock['texts'] = {os.path.basename(q): texts_of(os.path.basename(q)) for _, _, q, _ in pending if LOCKED.search(q)}
         if rematched:
             write_json(LOCK, dict(sorted(lock.items())))
-            print(f'lock: {len(rematched)} sections re-matched (characters and motions only)')
+            print(f'lock: {len(rematched)} sections re-matched (characters, motions) or re-read (texts) only')
     if '--relock' in args and not scratch:
         lock['sections'] = {os.path.basename(q): digest(t) for _, _, q, t in pending if LOCKED.search(q)}
         lock.pop('open', None)

@@ -42,6 +42,10 @@ before the arrow; the three chains run in parallel, GPU stages one at a time):
                archive/detect/text_precision.json (chapter 1's measured table) into text_fix_ch<N>.json, review sheets
                in archive/detect/text_review_ch<N>/, then text_fix.py merge into text_fix.json (the lines held for
                review stay unapplied until the Haiku stage decides them)
+  textq        the flagged text read by a local model (docs/notes/text-qwen.md): verify_choices.py (choice labels and
+               replies against the recordings), then text_qwen.py on the lines the comparator flagged
+               (text_verify_ch<N>.json) and on the choices it did not pass; what passes is applied (text_qwen.json,
+               choice_text.json), the rest stays flagged. Runs last: the model wants the GPU to itself
   final        apply, build_data.py, check_structure.py, diff_fields.py against the backup (summary in the log)
 
 What stays manual is in docs/notes/x4-chapter-pipeline.md. State: archive/detect/batch/ch<N>/<stage>.done and
@@ -49,6 +53,7 @@ What stays manual is in docs/notes/x4-chapter-pipeline.md. State: archive/detect
 
 usage: chapter_pipeline.py run <N> [--sections 2011,2711] [--only stage,stage] [--verbose]
        chapter_pipeline.py rematch <01|N>  a finished chapter (01: chapters 0-1): tags and states only, published (see rematch)
+       chapter_pipeline.py retext <01|N>   a finished chapter: the textq stage only, published
        chapter_pipeline.py motions01      chapters 0-1: their motions only (lock open for motions; see motions01)
          --sections: a test on some sections; state in ch<N>_test/, outputs named *_ch<N>_test*, backup kept for
                      restore
@@ -65,7 +70,7 @@ PY = [os.path.join(ROOT, '.venv', 'Scripts', 'python.exe'), '-I', '-X', 'utf8']
 SYS_PY = ['python', '-I', '-X', 'utf8']            # audio_fp.py needs scipy, which the venv does not have
 VERBOSE = False                                     # --verbose: each command and its result's last lines on stdout
 S = os.path.join(ROOT, 'analysis', 'scripts')
-GPU_JOBS = r'asr_voices|extract_home_voices|ocr_video|detect_tags|detect_states|run\.mjs'     # other GPU work to wait for (not --by batch OCR)
+GPU_JOBS = r'text_qwen|asr_voices|extract_home_voices|ocr_video|detect_tags|detect_states|run\.mjs'     # other GPU work to wait for (not --by batch OCR)
 STAGES = {        # stage: stages it needs
     'publish': [], 'backgrounds': ['publish'], 'frame_store': ['backgrounds'], 'cards': ['frame_store'],
     'variants': ['cards'], 'motions': ['variants', 'frame_store'],   # (motions reads the frames: directly, so a
@@ -73,7 +78,8 @@ STAGES = {        # stage: stages it needs
     'tags': ['cards'], 'states': ['tags', 'motions'],
     'audio': ['publish'], 'voices': ['audio'],
     'effects': ['publish'], 'text': ['effects'], 'commands': ['effects', 'cards'], 'reviews': ['commands'],
-    'final': ['states', 'voices', 'text', 'reviews'],
+    'textq': ['text', 'states', 'voices', 'reviews'],
+    'final': ['textq'],
 }
 PUBLISH_LOCK = threading.Lock()     # apply_detections / build_data and the writers of applied files, one at a time
 GPU_LOCK = threading.Lock()
@@ -511,6 +517,68 @@ def st_reviews(ctx):
         run(ctx, 'reviews', py('check_detect.py', *open_quakes(ctx)))   # applied in full; what no rule decided is left open
 
 
+def st_textq(ctx):
+    if ctx.test:
+        note(ctx, 'textq: skipped in a test (its overlays hold whole chapters)')
+        return
+    verify = 'archive/detect/text_verify.json' if ctx.n == 1 else f'archive/detect/text_verify_ch{ctx.n}.json'
+    choices = [(n, f'archive/detect/choice_verify_ch{n}.json') for n in ([0, 1] if ctx.n == 1 else [ctx.n])]
+    for n, out in choices:
+        run(ctx, 'textq', py('verify_choices.py', 'run', out, '--chapter', str(n), '--workers', '8'))
+    with GPU_LOCK:
+        wait_gpu(ctx, 'textq')
+        note(ctx, 'textq running')
+        run(ctx, 'textq', py('text_qwen.py', 'run', verify))
+        for _, out in choices:
+            run(ctx, 'textq', py('text_qwen.py', 'choices', out))
+
+
+def retext(tag):
+    """A finished chapter's textq stage, once (2026-11-25; a chapter built since runs it inside the pipeline). Locked
+    chapters: the apply takes the lock again by itself when only texts changed. Backup archive/backup/ch<tag>_retext_<stamp>/
+    (its place in retext_backup), then check_structure.py and diff_fields.py; textq.done at the end."""
+    if tag == '01':
+        ctx = Ctx01()
+        ctx.n, ctx.test = 1, False
+    else:
+        ctx = Ctx(int(tag), set())
+    ctx.files = [f for f in sorted(os.path.basename(p) for p in glob.glob(os.path.join(A, 'scenario', 'ch*_s*.json')))
+                 if re.fullmatch(r'ch00[01]_s\d+\.json' if tag == '01' else r'ch%03d_s\d+\.json' % ctx.n, f)
+                 and os.path.exists(os.path.join(A, 'rebuild', 'annotated', f))]
+    mark = os.path.join(ctx.state, 'textq.done')
+    if os.path.exists(mark):
+        return 0
+    rec, t = os.path.join(ctx.state, 'retext_backup'), time.time()
+    print(f'retext {ctx.tag}: {len(ctx.files)} sections; state {os.path.relpath(ctx.state, ROOT)}', flush=True)
+    try:
+        st_textq(ctx)
+        bk = open(rec).read().strip() if os.path.exists(rec) else ''
+        if not bk:
+            bk = os.path.join(A, 'backup', f'{ctx.tag}_retext_{datetime.datetime.now():%Y%m%d_%H%M}')
+            for sub, src in (('scenario', 'scenario'), ('annotated', os.path.join('rebuild', 'annotated'))):
+                os.makedirs(os.path.join(bk, sub), exist_ok=True)
+                for f in ctx.files:
+                    shutil.copy2(os.path.join(A, src, f), os.path.join(bk, sub, f))
+            shutil.copy2(os.path.join(ROOT, 'analysis', 'overrides', 'ch1_lock.json'), bk)
+            open(rec, 'w').write(bk)
+        publish_step(ctx, 'textq')
+        run(ctx, 'textq', py('check_structure.py', 'archive/scenario', '--json', f'archive/detect/structure_{ctx.tag}.json'), ok=(0, 1))
+        now_dir = os.path.join(ctx.state, 'annotated_now')
+        shutil.rmtree(now_dir, ignore_errors=True)
+        os.makedirs(now_dir)
+        for f in ctx.files:
+            shutil.copy2(os.path.join(A, 'rebuild', 'annotated', f), now_dir)
+        run(ctx, 'textq', py('diff_fields.py', os.path.join(bk, 'annotated'), now_dir), ok=(0, 1))
+    except Exception as e:
+        note(ctx, f'stopped: textq: {e}')
+        print(f'  textq FAILED: {e}', flush=True)
+        return 1
+    open(mark, 'w').write(datetime.datetime.now().isoformat())
+    note(ctx, 'finished (flagged texts re-read)')
+    print(f'  textq done in {(time.time() - t) / 60:.1f} min', flush=True)
+    return 0
+
+
 def st_final(ctx):
     publish_step(ctx, 'final')
     run(ctx, 'final', py('check_structure.py', 'archive/scenario', '--sections', ','.join(map(str, ctx.sections)),
@@ -700,6 +768,8 @@ def main():
         sys.exit(run_chapter(int(a[1]), secs, only))
     if a[0] == 'rematch':
         sys.exit(rematch(a[1]))
+    if a[0] == 'retext':
+        sys.exit(retext(a[1]))
     if a[0] == 'motions01':
         sys.exit(motions01())
     if a[0] == 'restore':

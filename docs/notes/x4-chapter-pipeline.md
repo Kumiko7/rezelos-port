@@ -13,6 +13,8 @@ finished chapter's turn comes: backup (`archive/backup/chN_rematch_<stamp>/`), f
 character and motion moved, it takes the lock again. Any other change still stops the apply. To redo a chapter: delete its `tags.*`,
 `states.*` and `rematch*` marks in `archive/detect/batch/chN/`.
 
+Then `chapter_pipeline.py retext 01` / `retext N`, once each (`textq.done`): the `textq` stage of a chapter finished before it existed.
+
 The **chapters** lane (`analysis/scripts/batch.sh`):
 1. Waits until all of the chapter's straightbet recordings are read. The reading lane reads them in parallel.
 2. Builds the chapter, staged: `build_chapter.sh N`, into `archive/scenario_build_chN`.
@@ -34,6 +36,7 @@ The **chapters** lane (`analysis/scripts/batch.sh`):
 | commands | D4 detectors that decide by their own validated thresholds: `detect_commands.py detect` (setjunction, wipes), `detect_cutin.py commands` (item cut-ins), `review_commands.py`, `check_detect.py`; missing survey tracks and the cut-in textures are made first | `commands_detect.json`, `commands.json`, `fx_cutin.json` | yes |
 | text | `verify_text.py run --sections … --native`; `text_fix.py build` with `archive/detect/text_precision.json` (chapter 1's measured table); `text_fix.py sheets`; `text_fix.py merge` into `text_fix.json` (reviewed entries kept) | `text_verify_chN.json`, `text_fix_chN.json`, `archive/detect/text_review_chN/`, `text_fix.json` | yes; the held lines go to the Haiku stage |
 | reviews (2026-11-22) | per chapter, other chapters' entries kept: `detect_quake.py review --band`, `fx_review.py flash --auto` (fx_flash02, fx_flash01), `whites --auto`, `sounds --review`, `fog_episodes.py`, `fog_states.py`, `review_commands.py` | `quake_review.json`, `fx_flash_review.json`, `fx_white_review.json`, `fx_sound_review.json`, `fog.json`, `commands.json` | the measured rules yes; the rest goes to the Haiku stage |
+| textq (GPU, 2026-11-25) | `verify_choices.py` (choice labels and replies), then `text_qwen.py run` on the flagged lines and `choices` on the choices (docs/notes/text-qwen.md) | `choice_verify_chN.json`, `text_qwen.json`, `choice_text.json` | what passes the comparator, yes; the rest stays flagged |
 | final | `apply_detections.py`; `build_data.py`; `check_structure.py`; `diff_fields.py` against the backup; `chapter_report.py N` | `structure_chN.json`; the summary in `final.log`; `batch/chN/report.txt` | — |
 
 **Where to look.**

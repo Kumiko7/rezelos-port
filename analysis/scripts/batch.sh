@@ -37,7 +37,7 @@ SB_DIR=/e/Projects/rezelos/recordings_sb
 ST_DIR=/e/Projects/rezelos/recordings_st
 SB_ORDER="2 3 4 910 912 915 916 917"                                # then any other playlist_sb_ch*.txt
 ST_ORDER="5 6 7 8 911 913 914 918 919 920 912 1 2 3 4 910 915 916 917"  # chapters with no straightbet video first
-GPU_JOBS='asr_voices|extract_home_voices|ocr_video|detect_tags|detect_states|run\.mjs detect'
+GPU_JOBS='text_qwen|asr_voices|extract_home_voices|ocr_video|detect_tags|detect_states|run\.mjs detect'
 CHAPTERS="2 3 4 5 6 7 8"     # chapters with a build (build_chapter.sh); 5-8 from the story channel (rec_source.py). The event
                              # chapters (910, 912, 915-917) are read but cannot be built yet: the master data has no scenes
                              # for them (one scene per section, no scene names), so the scene-card build finds no sections
@@ -167,6 +167,15 @@ rematch() {               # rematch <01|N>: a finished chapter's cards, outfits,
   echo "== chapter $1 rematch stopped $(date)"
   return 1
 }
+retext() {                # retext <01|N>: a finished chapter's flagged texts and choices read by the local model, once
+  [ -f "$B/ch$1/textq.done" ] && return 0
+  now "chapter $1: flagged texts and choices read again (chapter_pipeline.py retext; archive/detect/batch/ch$1/)"
+  echo "retext chapter $1 $(date)"
+  .venv/Scripts/python.exe -I -X utf8 analysis/scripts/chapter_pipeline.py retext "$1" && return 0
+  now "stopped $(date '+%m-%d %H:%M'): chapter $1 retext: $(cat "$B/ch$1/now" 2>/dev/null)"
+  echo "== chapter $1 retext stopped $(date)"
+  return 1
+}
 lane_chapters() {
   echo "== started $(date)"
   local n r t cnt
@@ -182,6 +191,7 @@ lane_chapters() {
   fi
   # chapters 0-1 and then every finished chapter: characters and motions by the matchers, once (chapter_pipeline.py rematch)
   rematch 01 || return
+  retext 01 || return
   for n in $CHAPTERS; do
     while read -r r t < <(chapter_read "$n") && [ "$r" != "$t" ]; do
       if lane_running process; then
@@ -204,6 +214,8 @@ lane_chapters() {
       fi
     fi
     if [ -f "$B/ch$n/final.done" ] && { [ -f "$B/ch$n/rematch_backup" ] || [ ! -f "$B/ch$n/states.done" ]; }; then rematch "$n" || return; fi
+    # finished before the text stage existed (2026-11-25): that stage alone; a new chapter runs it inside the pipeline
+    if [ -f "$B/ch$n/final.done" ]; then retext "$n" || return; fi
     now "chapter $n: heavy stages (chapter_pipeline.py; archive/detect/batch/ch$n/)"
     echo "pipeline chapter $n $(date)"
     if ! .venv/Scripts/python.exe -I -X utf8 analysis/scripts/chapter_pipeline.py run "$n"; then
@@ -249,14 +261,14 @@ start_lane() {
   powershell -NoProfile -Command "Start-Process -WindowStyle Hidden -FilePath '$bash_exe' -WorkingDirectory '$(cygpath -w "$PWD")' -ArgumentList 'analysis/scripts/batch.sh lane $1'"
 }
 stop_lanes() {   # the lanes and what they started: Git Bash does not keep every child in the lane's process tree
-  powershell -NoProfile -Command "Get-CimInstance Win32_Process | ? { (\$_.Name -eq 'bash.exe' -and \$_.CommandLine -match 'batch\.sh lane|download_playlists\.sh|build_chapter\.sh') -or \$_.Name -eq 'yt-dlp.exe' -or (\$_.Name -eq 'python.exe' -and \$_.CommandLine -match 'normalize_recording|ocr_video|segment_ocr|chapter_pipeline|detect_tags|detect_states') -or (\$_.Name -eq 'node.exe' -and \$_.CommandLine -match 'run\.mjs detect') } | % { taskkill /T /F /PID \$_.ProcessId 2>\$null | Out-Null; \$_.ProcessId }" | tr -d '\r' | sed 's/^/stopped pid /'
+  powershell -NoProfile -Command "Get-CimInstance Win32_Process | ? { (\$_.Name -eq 'bash.exe' -and \$_.CommandLine -match 'batch\.sh lane|download_playlists\.sh|build_chapter\.sh') -or \$_.Name -eq 'yt-dlp.exe' -or (\$_.Name -eq 'python.exe' -and \$_.CommandLine -match 'normalize_recording|ocr_video|segment_ocr|chapter_pipeline|detect_tags|detect_states|text_qwen|verify_choices') -or (\$_.Name -eq 'node.exe' -and \$_.CommandLine -match 'run\.mjs detect') } | % { taskkill /T /F /PID \$_.ProcessId 2>\$null | Out-Null; \$_.ProcessId }" | tr -d '\r' | sed 's/^/stopped pid /'
 }
 stop_lane() {    # stop_lane <lane>: that lane and what it started (2026-11-20)
   local m
   case "$1" in
     download) m="(\$_.Name -eq 'bash.exe' -and \$_.CommandLine -match 'batch\.sh lane download|download_playlists\.sh') -or \$_.Name -eq 'yt-dlp.exe'" ;;
     process) m="(\$_.Name -eq 'bash.exe' -and \$_.CommandLine -match 'batch\.sh lane process') -or (\$_.Name -eq 'python.exe' -and \$_.CommandLine -match 'normalize_recording|ocr_video|segment_ocr')" ;;
-    chapters) m="(\$_.Name -eq 'bash.exe' -and \$_.CommandLine -match 'batch\.sh lane chapters|build_chapter\.sh') -or (\$_.Name -eq 'python.exe' -and \$_.CommandLine -match 'chapter_pipeline|detect_tags|detect_states') -or (\$_.Name -eq 'node.exe' -and \$_.CommandLine -match 'run\.mjs detect')" ;;
+    chapters) m="(\$_.Name -eq 'bash.exe' -and \$_.CommandLine -match 'batch\.sh lane chapters|build_chapter\.sh') -or (\$_.Name -eq 'python.exe' -and \$_.CommandLine -match 'chapter_pipeline|detect_tags|detect_states|text_qwen|verify_choices') -or (\$_.Name -eq 'node.exe' -and \$_.CommandLine -match 'run\.mjs detect')" ;;
     *) echo "usage: batch.bat stop [download|process|chapters]"; exit 1 ;;
   esac
   powershell -NoProfile -Command "Get-CimInstance Win32_Process | ? { $m } | % { taskkill /T /F /PID \$_.ProcessId 2>\$null | Out-Null; \$_.ProcessId }" | tr -d '

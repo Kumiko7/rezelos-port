@@ -1008,6 +1008,12 @@ published by `matcher_rules.py`; the older card and D6 results stay as the fallb
 `states` of `chapter_pipeline.py`; chapters 0-4 are redone once by `rematch`. Accepted states: 76% of 3046 + 3054, 90% of 1010 + 1028 + 4011;
 the story channel's captures match as well. Zelga's collar is off on 25 lines of 3054. A PartOpacity option with a fade of 0 was NaN in the viewer.
 
+### Flagged text read by a local model (2026-11-25, `docs/notes/text-qwen.md`)
+
+The comparator also checks choice labels and replies (`verify_choices.py`); what it flags is read by a local vision model
+(`text_qwen.py`) and published only if the comparator passes the reading. Chapter 1: 203 of 934 flagged dialogue lines
+fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had half-width ! and ? from the OCR.
+
 ### Chapter 3's manual pass and lock (2026-11-23, `docs/notes/ch3-manual-pass.md`)
 
 - Chapter 3 is locked (`ch00[0-3]`, 105 sections). Report: gaps 17 -> 0, progression issues 4 -> 0, hard errors 1 -> 0,

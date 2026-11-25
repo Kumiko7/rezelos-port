@@ -63,6 +63,9 @@ analysis/scripts/build_chapter.sh 2
 # cards / outfits (tagger) and faces / motions / options (state matcher): stages tags, states; a finished chapter again: rematch
 .venv/Scripts/python.exe -I -X utf8 analysis/scripts/chapter_pipeline.py rematch 3      # docs/notes/match-algorithms.md
 
+# flagged text and choice texts (local Qwen, only what the comparator passes); a finished chapter: retext
+.venv/Scripts/python.exe -I -X utf8 analysis/scripts/chapter_pipeline.py retext 3       # docs/notes/text-qwen.md
+
 # chapters 5-8 come from the story channel's phone captures (st_*; docs/notes/x5-story-channel.md); rec_source.py says which
 
 # play: double-click run.bat (starts or reuses the viewer on 5180, opens the game's home screen); ?dev = developer view

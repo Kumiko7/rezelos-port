@@ -45,7 +45,25 @@ PANELS = {
     'chara': dict(x=140.0, y=249.0, w=800.0, h=136.0, size=40.0, auto=True, min=24.0, spacing=-24.0, dark=True),
     # adv_tell_system/txt_tell: same font, fixed 40, middle-left, white text
     'system': dict(x=140.0, y=215.0, w=800.0, h=150.0, size=40.0, auto=False, min=40.0, spacing=-24.0, dark=False),
+    # a choice (2026-11-25, verify_choices.py): the reply bubble (adv_tell_large_*/txt_tell: fixed 40, 810 wide, middle-left,
+    # centred in root_position) and the option labels (root_subaru_*/txt_tell: 40, centred in a 350 x 50 row, no wrap).
+    # A label already read is grey (norm: its ink scaled up), and its panel's lower left corner holds the 既読 badge or
+    # the pink corner (mask: native px, x0, y0, x1, y1, left out of both the ink and the render)
+    # (h: 176 of the area's 207, about the same middle: the bubble's edges are in the rest; floor: the scene's card shows
+    # faintly through the bubble)
+    'reply': dict(x=135.0, y=529.0, w=810.0, h=176.0, size=40.0, auto=False, min=40.0, spacing=-30.0, dark=True,
+                  pad=(12, 14, 4, 4), floor=0.3),
+    'label_l': dict(x=112.0, y=1204.0, w=350.0, h=50.0, size=40.0, auto=False, min=40.0, spacing=0.0, dark=True, center=True,
+                    nowrap=True, pad=(4, 4, 4, 4), norm=True, floor=0.2, mask=(195, 924, 246, 960)),
+    'label_r': dict(x=618.0, y=1204.0, w=350.0, h=50.0, size=40.0, auto=False, min=40.0, spacing=0.0, dark=True, center=True,
+                    nowrap=True, pad=(4, 4, 4, 4), norm=True, floor=0.2, mask=(585, 924, 630, 960)),
 }
+
+
+def kind_of(line):
+    return line.get('kind') or ('chara' if line['speaker'] else 'system')
+
+
 KINSOKU = '、。」』）！？…ー'
 
 
@@ -163,7 +181,7 @@ def wrap(text, size, p, f):
         line, w = '', 0.0
         for ch in para:
             adv = f.adv(ch) * scale
-            if w + adv > p['w'] and line:
+            if w + adv > p['w'] and line and not p.get('nowrap'):
                 if ch in KINSOKU:
                     line += ch; w += adv; continue
                 lines.append(line); line, w = '', 0.0
@@ -193,7 +211,7 @@ def layout(text, kind):
     top = (p['h'] - ((len(lines) - 1) * lh + size)) / 2
     out = []
     for i, l in enumerate(lines):
-        x = 0.0
+        x = (p['w'] - sum(f.adv(ch) for ch in l) * scale) / 2 if p.get('center') else 0.0
         for ch in l:
             c = f.chars.get(ord(ch))
             gx = GUI_X + GUI_K * (p['x'] + x + (c[4] * scale if c else 0))
@@ -229,13 +247,24 @@ class Frame:
     def __init__(self, img, kind, geom):
         self.kind, self.g = kind, geom
         p = PANELS[kind]
-        x0 = int(geom.ox + (GUI_X + GUI_K * p['x'] - 12) * geom.fx)
-        x1 = int(geom.ox + (GUI_X + GUI_K * (p['x'] + p['w']) + 14) * geom.fx)
-        y0 = int(geom.oy + (GUI_Y + GUI_K * p['y'] - 14) * geom.fy)
-        y1 = int(geom.oy + (GUI_Y + GUI_K * (p['y'] + p['h']) + 14) * geom.fy)
+        pl, pr, pt, pb = p.get('pad', (12, 14, 14, 14))
+        x0 = int(geom.ox + (GUI_X + GUI_K * p['x'] - pl) * geom.fx)
+        x1 = int(geom.ox + (GUI_X + GUI_K * (p['x'] + p['w']) + pr) * geom.fx)
+        y0 = int(geom.oy + (GUI_Y + GUI_K * p['y'] - pt) * geom.fy)
+        y1 = int(geom.oy + (GUI_Y + GUI_K * (p['y'] + p['h']) + pb) * geom.fy)
         self.roi = (max(x0, 0), max(y0, 0), min(x1, img.shape[1]), min(y1, img.shape[0]))
         ink = ink_map(img, p['dark'], geom.f if hasattr(geom, 'size') else None)[self.roi[1]:self.roi[3], self.roi[0]:self.roi[2]]
-        self.ink = np.where(ink < INK_FLOOR, 0, ink).astype(np.float32)
+        if p.get('norm'):
+            strong = ink[ink > 0.2]
+            ink = np.clip(ink / max(np.percentile(strong, 95), 0.3), 0, 1) if strong.size else ink
+        self.ink = np.where(ink < p.get('floor', INK_FLOOR), 0, ink).astype(np.float32)
+        self.mask = None
+        if p.get('mask'):
+            mx0, my0, mx1, my1 = p['mask']
+            self.mask = np.ones(self.ink.shape, np.float32)
+            self.mask[max(int(geom.oy + my0 * geom.fy) - self.roi[1], 0):max(int(geom.oy + my1 * geom.fy) - self.roi[1], 0),
+                      max(int(geom.ox + mx0 * geom.fx) - self.roi[0], 0):max(int(geom.ox + mx1 * geom.fx) - self.roi[0], 0)] = 0
+            self.ink *= self.mask
         self.crop = img[self.roi[1]:self.roi[3], self.roi[0]:self.roi[2]]
         # the text box itself (the page arrow / voice icon sit just outside it)
         self.box = np.zeros(self.ink.shape, bool)
@@ -270,6 +299,8 @@ class Frame:
             ys, xs, ye, xe = max(iy, 0), max(ix, 0), min(iy + oh, H), min(ix + ow, W)
             if ye > ys and xe > xs:
                 np.maximum(R[ys:ye, xs:xe], patch[ys - iy:ye - iy, xs - ix:xe - ix], out=R[ys:ye, xs:xe])
+        if self.mask is not None:
+            R *= self.mask
         sg = BLUR * g.f
         return cv2.GaussianBlur(R, (0, 0), sg) if sg > 0.1 else R
 
@@ -579,10 +610,9 @@ def best_frame(line, native, nframes=4):
     samples and inner points of the unit (frame_times); the best correlation wins. Whether the line was
     really typed in that frame is checked afterwards (tail_seen, confirm)."""
     text = plain(line['text'])
-    u = unit_at(line['video'], line['t'])
-    kind = 'chara' if line['speaker'] else 'system'
+    kind = kind_of(line)
     geom = geometry(line['video'], native)
-    ts = frame_times(u, nframes)
+    ts = line.get('times') or frame_times(unit_at(line['video'], line['t']), nframes)
     fits = []
     for t, im in zip(ts, grab(line['video'], ts, native)):
         if im is not None:
@@ -632,10 +662,9 @@ def presence(fit, gi):
 def tail_seen(line, text, n_del, native):
     """Largest presence, over frames spread across the whole unit, of the last n_del glyphs of `text`: a tail
     that is typed in any frame of the unit exists (a frame taken earlier just did not have it yet)."""
-    u = unit_at(line['video'], line['t'])
-    kind = 'chara' if line['speaker'] else 'system'
+    kind = kind_of(line)
     geom = geometry(line['video'], native)
-    ts = unit_times(u)
+    ts = line.get('times') or unit_times(unit_at(line['video'], line['t']))
     best = 0.0
     for t, im in zip(ts, grab(line['video'], ts, native)):
         if im is None:
@@ -653,10 +682,9 @@ def tail_seen(line, text, n_del, native):
 def confirm(line, text, final, native):
     """Margin of the corrected string over the one it replaces on the last three samples of the unit
     (frames where the line is typed): [] when none is usable."""
-    u = unit_at(line['video'], line['t'])
-    kind = 'chara' if line['speaker'] else 'system'
+    kind = kind_of(line)
     geom = geometry(line['video'], native)
-    ts = late_times(u)
+    ts = (line.get('times') or late_times(unit_at(line['video'], line['t'])))[:4 if line.get('times') else 3]
     out = []
     for t, im in zip(ts, grab(line['video'], ts, native)):
         if im is None:
@@ -684,7 +712,7 @@ def verify_line(line, native=False, nframes=4, detail=False):
     if line.get('clip'):
         return dict(out, verdict='skipped', why='clip subtitle')
     text = plain(line['text'])
-    if not unit_at(line['video'], line['t']) or not text.strip():
+    if not (line.get('times') or unit_at(line['video'], line['t'])) or not text.strip():
         return dict(out, verdict='skipped', why='no ocr unit')
     bf = best_frame(line, native, nframes)
     if bf is None:
