@@ -83,6 +83,57 @@ Backgrounds match the recordings (0.98-1.02), the cards do not, per background: 
 159a 1.10x (more at the bottom), 011c 1.2x; 153a, 155a about 1.0. The same for every model there. 154a, 156a and 011c use
 `clut_evening02`. The matchers were calibrated for it; the viewer was not changed.
 
+## Second test: a face / motion matcher that is fast and knows when it is wrong (2026-11-25)
+
+**Design** (`state_prep.py`, `state_match.py`, `state_widen.py`, `state_eval.py`):
+
+1. **One atlas per model, no background.** Gradients of the log luminance, inside the card's own eroded mask. Slow light gains
+   drop out, so one render per model serves every background. All acts on a 0.1 s grid, every loop (`_w`) and the face layers on
+   the idle body: 20k poses for 43 models in 4.4 min.
+2. **First pass.** Up to 10 frames of the line; one shift for the line; GMSD on the card + GMSD on the face. Hypotheses are
+   trajectories: an act from its start (+-0.8 s), a loop at any phase and its own length, a face layer. States whose settled
+   pictures coincide (atlas correlation > 0.9) count as one. Accepted: lead >= 0.015 over the next different-looking state and fit > -0.45.
+3. **Widening, rejected lines only.** Each pose's face at its own best position (FFT, +-12 px at half scale), up to 4 settled
+   frames, masked gradient correlation. Accepted: >= 0.93 with a lead >= 0.01.
+4. What is left: a good fit with a tie (look-alikes), nobody on screen (score < 0.35), or no render fits: review.
+
+**Objective checks**
+
+- Client captures: the state on screen is right on 82/82 lines with an act (first pass), 81/82 (widening alone). The act's
+  name or "none": 90/99; every one of the 72 with a label lead > 0.01 right.
+- The same chapter 1 line in both recordings (くりあ, straightbet), both accepted, look-alikes merged:
+
+| | pairs accepted of 212 | agree |
+| --- | --- | --- |
+| tuning half, first pass | 101 | 90 |
+| tuning half, with widening | 136 | 120 |
+| held-out half, first pass | 116 | 109 (94%) |
+| held-out half, with widening | 153 | 143 (93%) |
+| D6 today (motions_ch01, lead >= 0.015), held-out, of 203 | 68 | 58 (85%) |
+
+  D6's number is for its act-or-none label, look-alikes not merged, so it is not the same measure. Agreement cannot reach 100%:
+  on several disagreements the two recordings really show different faces (Subaru punpun / odoroku, Felt with eyes closed /
+  open, Emilia smiling / calm), judged on `adj_cross*.png`. The plain cuts (0.015, -0.45) were read on both halves' tables, the
+  widening's on the tuning half and the sheet below.
+- Fresh chapter 3 sections (3033, 3054), judged by eye, absolute (does the render show the recording's face?): first-pass accepted 45 right,
+  1 wrong (3033:77, fit -0.44), 2 unsure of 48. Widened picks at >= 0.93 with a lead >= 0.01 on the 36-tile sheet: no
+  clearly wrong one seen. The rejected tiles hold most of the wrong picks.
+
+**Fresh lines (356), where they end up:** accepted in the first pass 207 (58%), by widening 39 (11%), a good fit but a look-alike tie 20 (6%), nobody on
+screen 12 (3%: 3033:10, 15, 19, 88, 184, 186, 194, 201-203, 3054:187, 193, the published card is not shown), review 78 (22%;
+42 of them subaru_prison01, 12 zelga01). On the 246 accepted, the published data names the same or a look-alike state on 70,
+another on 44, and no motion on 132 (part of these are a carried pose, not errors).
+
+**What was tried and did not help:** an atlas with the mouth open (lip-sync): 160 -> 160 of 212 (in the widening alone it rescues 4 more fresh lines, 138 pairs / 122 agree, 156 / 144); free time per frame
+(no trajectory): 146 against 160; dropping early frames: the act name fails (label 90 -> 30-60 of 99); other loop penalties.
+
+**Cost:** 0.27 s a line for the first pass (0.39 with the unused mouth atlas), 0.04 s for a widened line; most of the first pass is a
+shift search that the FFT could replace. A chapter of 4,600 lines: about 22 min of GPU; the full game's atlas, about 30 min once.
+
+**Open:** faces built from an act and another act's face layer on a moving body (Subaru's stern smile, 3054:70, 3054:198:
+no render fits); choice screens and item cut-ins inside the line (frames to drop); the act's name from the early frames where the
+lead is small, then D6's rule. Nothing was applied.
+
 ## Proposed design (not built)
 
 1. Cards: the tagger on three in-line frames (about 80 s of renders per background and framing, then 0.17 s a line); lead
