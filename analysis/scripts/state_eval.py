@@ -1,9 +1,9 @@
 """Decisions from state_match.py's scores: trajectories (act from its start, held loop, face on the idle body), state and act labels,
 real-client truth, cross-recording agreement (くりあ / straightbet) against D6's own sightings."""
 import json, os, pickle, re, sys, collections, numpy as np
-OUT = 'E:/Projects/rezelos/match_test/'
-J = lambda p: json.load(open(p, encoding='utf8')); E = J(OUT + 'st_entries.json'); R = pickle.load(open(OUT + os.environ.get('ST', 'st_scores.pkl'), 'rb'))
-PO = {j['id']: j['poses'] for j in J('viewer/public/data/md_S.json')}; IX = {}
+OUT = 'E:/Projects/rezelos/match_test/'; SUF = os.environ.get('SUF', '')
+J = lambda p: json.load(open(p, encoding='utf8')); E = J(OUT + f'st_entries{SUF}.json'); R = pickle.load(open(OUT + os.environ.get('ST', f'st_scores{SUF}.pkl'), 'rb'))
+PO = {j['id']: j['poses'] for j in J(OUT + f'md_S{SUF}.json')}; IX = {}
 for c, P in PO.items():
     d = collections.defaultdict(dict)
     for k, p in enumerate(P): d[('F' if len(p) > 3 else 'L' if p[0].endswith('_w') else 'A', p[3] if len(p) > 3 else p[0])][p[1]] = k
@@ -60,7 +60,7 @@ def decide(i, **kw):
 AB = 0.0
 COH = os.environ.get('COH', '1') == '1'; _D = {}
 def dur(c, n):
-    if (c, n) not in _D: _D[c, n] = max(.5, J(f'viewer/public/live2d/{c}/motions/AC_{c}_{n}.motion3.json')['Meta']['Duration'])
+    if (c, n) not in _D: _D[c, n] = max(.5, J(f'viewer/public/live2d/{c.split(chr(126))[0]}/motions/AC_{c.split(chr(126))[0]}_{n}.motion3.json')['Meta']['Duration'])
     return _D[c, n]
 def pairs(g):
     d = collections.defaultdict(dict)

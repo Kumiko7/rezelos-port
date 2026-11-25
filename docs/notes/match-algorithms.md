@@ -134,6 +134,40 @@ shift search that the FFT could replace. A chapter of 4,600 lines: about 22 min 
 no render fits); choice screens and item cut-ins inside the line (frames to drop); the act's name from the early frames where the
 lead is small, then D6's rule. Nothing was applied.
 
+## Third test: act + face combinations and the collar (2026-11-25)
+
+The second test's review pile (78 of 356 fresh lines, 42 of them subaru_prison01). Two things were missing from the renders:
+
+1. **An act's body under another face layer.** The raw server data elsewhere (chapters other than 0-3) has 145 such motions, 83 different, the
+   face almost never the act's own (act == face 1%). Every act x face layer at its settled pose (21k renders for the 43 models, 2.9 min,
+   `md_X`, `state_combo.py`): face at its own position, the body's act by the whole card at the line's shift. Accepted where it beats every
+   single motion by > 0.015, fit > 0.93, lead > 0.01. 0.18 s a line, only needed on the lines the first two passes reject.
+2. **The collar.** In 3054 the prisoners wear none (option05_off / option01_off), and the collar lies in the compared face box. Both
+   states are rendered and the better one kept (`SUF=_off`, `md_O`): 3033 keeps the collar on 141 of 147 lines (5 of the other 6 show
+   nobody); 3054 drops it on 49 of 50 (the other is 3054:138, which shows hetaro).
+
+| 356 fresh lines | second test | + combinations | + collar |
+| --- | --- | --- | --- |
+| accepted, first pass | 207 | 207 | 213 |
+| accepted, widened | 39 | 33 | 37 |
+| accepted, act + face | - | 29 | 30 |
+| look-alike tie, good fit | 20 | 19 | 24 |
+| nobody on screen | 12 | 12 | 12 |
+| review | 78 | 56 | **40 (11%)** |
+
+(The second test's widened 39 / 20 / 78 and this one's 33 / 19 differ because a better-fitting combination takes the line over.)
+
+**Is it selective?** Combinations beat every single motion by > 0.02 on 38 of the 87 lines a stricter cut left unresolved, on 3 of 207
+accepted lines and on 0 of 99 client lines (none of which has a face layer). The two recordings: 13 of the 15 pairs it adds agree
+(tuning half 134/118 -> 143/125, held-out 152/142 -> 158/148, pairs / agree). By eye, accepted combinations: 22 right, 1 wrong
+(3033:227), 3 unsure of 26; accepted collar-off lines: 25 right, 1 wrong (3054:70), 1 unsure of 27.
+
+**What the remaining 40 are:** subaru_prison01 22 (moving heads, a fit just under the cut such as 3033:111 punpun 0.93, choice screens), zelga01 6,
+ricardo_prison01 4, and eight others. Not tried: combinations in motion, dropping choice and cut-in frames, the cut at 0.93.
+
+**A published gap seen:** no line of chapter 3's data takes zelga01's collar off, and 3054 shows him without it on 25 lines
+(`AC_zelga01_option01_off` exists; the collar pass covered the prison cards only).
+
 ## Proposed design (not built)
 
 1. Cards: the tagger on three in-line frames (about 80 s of renders per background and framing, then 0.17 s a line); lead

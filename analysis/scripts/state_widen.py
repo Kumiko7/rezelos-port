@@ -20,7 +20,7 @@ def face_search(G, M, t, RY=12, RX=14, box=(30, 128, 31, 133)):
         out.append(torch.stack(r, 1))
     return torch.cat(out)
 if __name__ == '__main__':
-    dec = pickle.load(open(OUT + 'todo_widen.pkl', 'rb')); by = {}; res = {}
+    dec = list(pickle.load(open(OUT + f'st_scores{SUF}.pkl', 'rb'))) if 'all' in sys.argv else pickle.load(open(OUT + f'todo_widen{SUF}.pkl', 'rb')); by = {}; res = {}
     for i in dec: by.setdefault(E[i]['card'], []).append(i)
     t0 = time.time()
     for id_, I in by.items():
@@ -29,4 +29,4 @@ if __name__ == '__main__':
             f = E[i]['fr']; s = [x for x in f if x[0] >= .8] or f[-1:]; s = [s[k] for k in sorted({int(round(q * (len(s) - 1))) for q in (.1, .35, .65, .9)})]
             fr = torch.from_numpy(np.stack([frames[k] for _, k in s])).to(D).permute(0, 3, 1, 2).float(); res[i] = face_search(G, M, target(fr)[0]).half().cpu().numpy()
         print(id_, len(I), round(time.time() - t0, 1), flush=True)
-    print(round((time.time() - t0) / len(dec), 3), 's/line'); pickle.dump(res, open(OUT + 'st_widen.pkl', 'wb'))
+    print(round((time.time() - t0) / len(dec), 3), 's/line'); pickle.dump(res, open(OUT + f'st_widen_all{SUF}.pkl' if 'all' in sys.argv else OUT + f'st_widen{SUF}.pkl', 'wb'))

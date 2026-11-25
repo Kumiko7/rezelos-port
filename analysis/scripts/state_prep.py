@@ -25,7 +25,7 @@ for i in sorted({e['card'] for e in E}):
     P = [[a, g, {}] for a in base for g in G] + [[a, round(.5 * k, 1) if a != 'act_normal_w' else round(.25 * k, 2), {}] for a in loops for k in range(16 if a == 'act_normal_w' else 8)]
     if 'act_normal_w' in loops: P += [['act_normal_w', g, {}, f] for f in fb + fw for g in (1.0, 2.5, 4.0)]
     jobs.append({'name': 'S_' + i, 'id': i, 'bgs': ['nop'], 'poses': P}); tot += len(P)
-json.dump(jobs, open('viewer/public/data/md_S.json', 'w')); print(len(jobs), 'models', tot, 'poses')
+json.dump(jobs, open('viewer/public/data/md_S.json', 'w')); json.dump(jobs, open(OUT + 'md_S.json', 'w')); print(len(jobs), 'models', tot, 'poses')
 want = collections.defaultdict(lambda: collections.defaultdict(list)); n = 0
 for e in E:
     e['fr'] = []

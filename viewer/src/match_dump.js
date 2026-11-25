@@ -1,5 +1,5 @@
 // Render dump for matcher experiments (run.mjs detect "matchdump=<job>.json"; docs/notes/match-algorithms.md).
-// /data/<job>.json: [{name, id, bgs: [bg, ...], poses: [[state | null, g, {eye, mouth}?, face?], ...]}] (state null: the default
+// /data/<job>.json: [{name, id, bgs: [bg, ...], poses: [[state | null, g, {eye, mouth}?, face?], ...], option?: motion}] (state null: the default
 // pose; id null: the background alone). Each item is rendered as the detectors do at full size (1080 x 1440, client
 // framing), scaled down smoothly to half the panel and cropped; cards alone on transparent, lit for the background, so
 // a matcher has the character's own mask. Output archive/detect/md_<name>_<bg>_<part>.bin: uint8 RGBA [pose][CH][CW] (@ is saved as _).
@@ -35,7 +35,7 @@ export async function matchDump({ app, stage, models, status }) {
     if (job.id && !models[job.id]) { console.warn('no model', job.id); continue; }
     if (job.id) { await stage.reloadCharacter(job.id); stage.place(); } else await stage.setCharacter(null);
     const a = stage.animator;
-    if (job.id && a) { a.timeScale = 0; a.instant = true; a.fade = null; a.seq++; a.talk = null; a.blink.phase = -1; a.blink.wait = 1e9; }
+    if (job.id && a) { a.timeScale = 0; a.instant = true; a.fade = null; a.seq++; a.talk = null; a.blink.phase = -1; a.blink.wait = 1e9; if (job.option) await a.playOption(job.option, 0); }
     for (const bg of job.bgs) {
       await stage.setBackground(bg);
       stage.bgLayer.visible = !job.id; stage.effectLayer.visible = false;

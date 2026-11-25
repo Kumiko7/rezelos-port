@@ -2,9 +2,9 @@
 (a background's light is a slow gain, which a log gradient does not see), so one render per model serves every background.
 Writes E:/.../match_test/st_scores.pkl: entry -> {'S': [metric][pose][frame], 'shift'}."""
 import json, os, pickle, sys, time, numpy as np, torch, torch.nn.functional as F
-OUT = 'E:/Projects/rezelos/match_test/'; D = 'cuda'; H, W = 208, 164; Y0, Y1 = 30, 192
-J = lambda p: json.load(open(p, encoding='utf8')); E = J(OUT + 'st_entries.json'); frames = np.load(OUT + 'st_frames.npy', mmap_mode='r')
-jobs = {j['id']: j for j in J('viewer/public/data/md_S.json')}
+OUT = 'E:/Projects/rezelos/match_test/'; SUF = os.environ.get('SUF', ''); D = 'cuda'; H, W = 208, 164; Y0, Y1 = 30, 192
+J = lambda p: json.load(open(p, encoding='utf8')); E = J(OUT + f'st_entries{SUF}.json'); frames = np.load(OUT + 'st_frames.npy', mmap_mode='r')
+jobs = {j['id']: j for j in J(OUT + f'md_S{SUF}.json')}
 OFF = float(os.environ.get('LOGOFF', 20))
 gk = torch.tensor([1., 2., 1.], device=D) / 4
 def sm(x): c = x.shape[1]; return F.conv2d(F.conv2d(x, gk.view(1, 1, 1, 3).expand(c, 1, 1, 3), padding=(0, 1), groups=c), gk.view(1, 1, 3, 1).expand(c, 1, 3, 1), padding=(1, 0), groups=c)
@@ -16,10 +16,10 @@ def target(rgb): g = sm(torch.log(lum(rgb) + OFF)); return torch.cat(grad(g), 1)
 face = torch.zeros(1, 1, H, W, device=D); face[:, :, 30:128, 31:133] = 1
 def atlas(id_, var='S'):
     """half-scale gradients of every pose, zero outside the eroded card mask"""
-    p = OUT + f'atlas_{id_}{"" if var == "S" else "_m"}.npy'
+    p = OUT + f'atlas_{id_}{dict(S="", T="_m", X="_x")[var]}.npy'
     n = len(jobs[id_]['poses'])
     if not os.path.exists(p):
-        fs = [f'archive/detect/md_{var}_{id_}_nop_{k}.bin' for k in range((n + 59) // 60)]
+        fs = [f'archive/detect/md_{var}_{id_.replace(chr(126), chr(95))}_nop_{k}.bin' for k in range((n + 59) // 60)]
         x = np.concatenate([np.fromfile(f, np.uint8) for f in fs]).reshape(n, 416, 328, 4); o = []
         for c in range(0, n, 64):
             t = torch.from_numpy(x[c:c + 64]).to(D).permute(0, 3, 1, 2).float(); a = t[:, 3:] / 255; pr = F.avg_pool2d(t[:, :3] * a, 2); al = F.avg_pool2d(a, 2)
@@ -44,13 +44,13 @@ def score(G, M, t, C=0.0004):
     gm, gf = sd(M), sd(M * f)
     return torch.stack([gc, gcf, gm, gf, gc + gcf + 2 * gm + 2 * gf])
 @torch.no_grad()
-def main(sel=None, out='st_scores.pkl'):
+def main(sel=None, out=f'st_scores{SUF}.pkl'):
     by = {}
     for i, e in enumerate(E):
         if sel is None or sel(e): by.setdefault(e['card'], []).append(i)
     res = {}; t0 = time.time(); nl = 0; load = 0
     for id_, I in by.items():
-        t1 = time.time(); G, M = atlas(id_); Gm, Mm = atlas(id_, 'T'); torch.cuda.synchronize(); load += time.time() - t1
+        t1 = time.time(); G, M = atlas(id_); torch.cuda.synchronize(); load += time.time() - t1
         for i in I:
             e = E[i]; fr = torch.from_numpy(np.stack([frames[k] for _, k in e['fr']])).to(D).permute(0, 3, 1, 2).float(); t, _ = target(fr)
             # the card's shift: best few poses at no shift on the middle frame, searched over +-4 px (half scale), by correlation
@@ -61,7 +61,7 @@ def main(sel=None, out='st_scores.pkl'):
                     v = float(score(G[top], M[top], torch.roll(t[k], (-dy, -dx), (1, 2))[:, Y0:Y1])[0].max())
                     if v > best[0]: best = (v, dy, dx)
             t = torch.roll(t, (-best[1], -best[2]), (2, 3))[:, :, Y0:Y1]
-            res[i] = dict(shift=best[1:], S=torch.stack([score(G, M, t[q]) for q in range(len(fr))], 2).half().cpu().numpy(), Sm=torch.stack([score(Gm, Mm, t[q]) for q in range(len(fr))], 2).half().cpu().numpy()); nl += 1
+            res[i] = dict(shift=best[1:], S=torch.stack([score(G, M, t[q]) for q in range(len(fr))], 2).half().cpu().numpy()); nl += 1
         print(id_, len(I), len(G), f'{(time.time() - t0) / nl:.3f} s/line', flush=True)
     print('atlas load', round(load, 1), 's; total', round(time.time() - t0, 1)); pickle.dump(res, open(OUT + out, 'wb'))
 if __name__ == '__main__': main()
