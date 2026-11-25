@@ -75,3 +75,16 @@ Published: 147 dialogue lines, 210 replies, 3 labels changed; only those fields 
 a second apply gives the same files. Three passing readings lost to an older hand
 override (1009 `sb_5fbYcBgnE9Q|134.167` ……？, 1012 `sb_ZLg3RiCXxwo|101.167` 、, 1025 `sb_voYBV1xjYEM|214.667` ふ。): the
 frames show the readings, the overrides are removed, relocked.
+
+## What the flagged rest is, and two rules from it (2026-11-25)
+
+52 flagged chapter 0-1 texts looked at on frames: agree 16 of 16 right as published; held 11 of 14 published wrong, the
+reading right in all 11; failed dialogue 6 of 12 wrong (a missing first row, small slips), failed choices 8 of 10 wrong.
+
+- `spaced`: the model never writes the full-width space after ！ or ？ inside a row; that reading is tried too.
+- `junk_tail`: a deleted final mark of the kind the OCR makes of the page arrow (ぐ 、 」 | $ ~ . 。), or a last row written
+  twice, is not held for its class; `tail_seen` decides. Controls: 30 verified lines truly ending in 、 」 。 have 0.64 or more
+  of its ink (29 of 30 at least 0.81), the junk 0.63 or less. Cut words (これで, んじゃ) and ―― stay held.
+
+Chapters 0-1 again, affected records only, without the model: 63 more fixed (30 by the space, 33 by the tail), all 63 looked
+at on frames: right (one keeps the data's 一 for ー: near-identical glyphs stay the data's).

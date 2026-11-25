@@ -997,7 +997,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "俺もその一人だ。まったくとんでもねえ\nブツが出回ったもんだぜ、",
+    "msg_text": "俺もその一人だ。まったくとんでもねえ\nブツが出回ったもんだぜ",
     "msg_character": "怪しげな男",
     "command": [
       "",
@@ -1047,6 +1047,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "俺もその一人だ。まったくとんでもねえ\nブツが出回ったもんだぜ、",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "citizen_hood01",
         "best",
@@ -4744,11 +4751,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
-      "override": {
-        "was": {
-          "msg_text": "仕方ありませんよ\n人気に火が付きすぎて、\n需要に供給が追いつかないんですから……」"
-        },
-        "reason": "review (Recording bubble: the line ends with …… and has no 」; the stray 」 came from OCR.); checked on archive\\review\\1012\\shots\\line_49_fix1.png"
+      "text_fix": {
+        "old": "仕方ありませんよ\n人気に火が付きすぎて、\n需要に供給が追いつかないんですから……」",
+        "classes": [
+          "ins:。",
+          "tail_del_other"
+        ],
+        "evidence": "Q"
       },
       "tags": [
         "otto01",

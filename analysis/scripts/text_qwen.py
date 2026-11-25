@@ -177,6 +177,32 @@ def settle(line, text, current, native):
     return two if two != text and judge(line, two, current, native)[:2] == (True, two) else text
 
 
+SPACE = re.compile('([！？]+)(?=[^！？\n　」』）、。…―〜ー])')
+
+
+def spaced(text):
+    """The script writes a full-width space after ！ or ？ inside a row; the model never does (2026-11-25)."""
+    return SPACE.sub(lambda m: m.group(1) + '　', text)
+
+
+JUNK_TAIL = set('ぐ、」|$~.。')      # what the OCR makes of the page arrow and the bubble's edge after a line's end
+
+
+def junk_tail(current, ops):
+    """Every deletion at the end is one such mark, or the last row written twice (the OCR's overlap): tail_seen then
+    decides alone. Chapter 1: real final 、 」 。 have 0.64-0.98 of their ink, these 0-0.63; cut words (これで) stay held."""
+    for o in ops:
+        if not (o['end'] and o['x'].strip()):
+            continue
+        x, rest = o['x'].strip('\n 　'), current[:o['i1']].rstrip('\n 　')
+        if len(x) == 1 and x in JUNK_TAIL and not (x == '」' and current.count('「') >= current.count('」')):
+            continue
+        if len(x) >= 4 and rest.endswith('\n' + x):
+            continue
+        return False
+    return True
+
+
 def lone_dash(text, current):
     return len(re.findall('(?<!―)―(?!―)', text)) > len(re.findall('(?<!―)―(?!―)', current))
 
@@ -250,7 +276,7 @@ def guards(line, text, current, native):
         bad.append('lookalike')
     if lone_dash(text, current):
         bad.append('lone_dash')
-    bad += [c for c in classes if c in HOLD_CLASSES]
+    bad += [c for c in classes if c in HOLD_CLASSES and not (c == 'tail_del_other' and junk_tail(current, ops))]
     return sorted(set(bad)), classes, conf
 
 
@@ -340,7 +366,7 @@ def read_line(job):
                 continue
             if raw == current:                   # it reads what the data has: another try never found anything else
                 agreed = True                    # (2026-11-25: none of the 7 fixes a retry made began like this)
-            cands = [c for c in dict.fromkeys([raw, with_breaks(raw, current) if current else raw]) if c not in seen]
+            cands = [c for c in dict.fromkeys([raw, with_breaks(raw, current) if current else raw, spaced(raw), spaced(with_breaks(raw, current) if current else raw)]) if c not in seen]
             if not cands:
                 rec['why'] = 'same as an earlier try'
                 if sum(t.get('why') == 'same as an earlier try' for t in out['tries']) > 1:
