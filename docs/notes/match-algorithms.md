@@ -209,6 +209,22 @@ roswaal_yukata01). Motions by eye, new against published where they differ: 30 o
 
 **Speed.** Cards 0.6 s a line on new backgrounds (less once they are cached), states 0.35 s a line, atlas 80 poses a second.
 
+### After the first run over chapters 0-4 (2026-11-25, second pass)
+
+Changed cards by eye: outfits 40 / 40, emptied 40 / 40, another character 39 / 40 (a Ram / Rem as children mix-up). Changes made after it:
+
+- **Unsure cards take the likeliest** (`best`): the speaker's own card within 0.15 of another character's, the scene's sure cards when the frames
+  are poor, else the top by score. Open: 1,864 -> 250 of 25,044. Nothing reads the published card any more.
+- **Unsure faces take the likeliest** (`tie`, and `review` at fit >= 0.7, or >= 0.5 with lead >= 0.03), unless the state already shown is as likely.
+  Of 60 such lines by eye the old answer was rarely better. Of 24 taken after the change about 18 are right.
+- **Frames no pose fits** (a reply bubble, a wipe, a flash) are left out, for cards and for faces: they caused most low fits (choice lines).
+- **Option variants in the tagger**: the beaten Subaru (`face_option01_on` / `03_on`) was read as subaru_petelgeuse01, collarless
+  subaru_prison01 as subaru_tshirt01. `card_tags.json` `opt` passes the bruises to detect_states.py.
+- `detect_states.py --redo` (only lines not accepted), `--redo --changed` (only lines whose card or options changed: 2 minutes for chapters 0-4).
+- **Overrides**: the character and motion of 954 entries went (`analysis/overrides/retired_lines.json` has them; not read by anything). Of the hand ones, two
+  named cards were wrong where the matcher was right (3048:189, 3049:114). Kept: the three thugs together (1001), three empty or
+  fogged lines, every other field. New entries work as before and win over the matchers.
+
 ## Proposed design (built: see above)
 
 1. Cards: the tagger on three in-line frames (about 80 s of renders per background and framing, then 0.17 s a line); lead

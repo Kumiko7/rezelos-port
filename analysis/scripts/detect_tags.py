@@ -12,6 +12,7 @@ published card is only added to the candidates).
 Output archive/detect/card_tags.json {lines: {key: {section, sid, card, lead, score, how, top: [[card, score], ...]}}}; how:
   clear   leads every other card by LEAD
   scene   a tie between outfits of one family (or close look-alikes), decided over the scene
+  best    less sure, the likeliest by score, scene and speaker
   open    not decided: apply_detections.py keeps what it had
 
 usage (venv python): detect_tags.py <N | section file ...> [--fresh]    decide: detect_tags.py decide <N | files>
@@ -22,7 +23,9 @@ import numpy as np, cv2
 import matcher_lib as ml
 
 NEUTRAL = 'adv_bg155a_prison'
-NEAR, LEAD, TIE, EMPTY_LEAD, SCORE_MIN, EMPTY_MIN, SAME = 8, 0.10, 0.06, 0.15, 0.5, 0.85, 0.03      # (right picks score 0.6-0.98; a wrong one at 0.36)
+NEAR, LEAD, TIE, EMPTY_LEAD, SCORE_MIN, EMPTY_MIN, SAME = 8, 0.10, 0.06, 0.15, 0.5, 0.85, 0.012      # (right picks score 0.6-0.98; a wrong one at 0.36)
+OPT_LEAD = 0.06
+SPEAKER_NEAR = 0.15                             # the speaker's card this close behind another character's takes the line
 OUT = os.path.join(ml.CACHE, 'tags')
 CHUNK = 6000                                    # renders per dump run (disk: 0.5 MB each, deleted once tagged)
 
@@ -56,6 +59,14 @@ def poses(cid):
     return [[None, 0]] + [[a, 2.5] for a in pick]
 
 
+def variants(cid):
+    """Options that change the picture so much that the model is not found without them: the beaten Subaru, a collar off."""
+    want = ('face_option01_on', 'face_option03_on') if cid.startswith('subaru') else ()
+    if '_prison' in cid or cid in ('zelga01', 'prisoner01', 'prisoner02'):
+        want += ('face_option05_off', 'option01_off')
+    return [f'{cid}@{o}' for o in want if f'ac_{cid}_{o}' in ml.models()[cid]]
+
+
 def bg_path(bg):
     return os.path.join(OUT, 'bg', bg + '.npz')
 
@@ -78,6 +89,7 @@ def save_bg(bg, d):
 def tag_renders(tagger, want):
     """want: {bg: set of model ids}; renders and tags what the cache lacks. '' = the background alone."""
     need = {}
+    want = {bg: set(ids) | {v for i in ids if i for v in variants(i)} for bg, ids in want.items()}
     for bg, ids in want.items():
         have = set(load_bg(bg))
         miss = {i for i in ids if (i or 'EMPTY') not in have}
@@ -99,11 +111,13 @@ def tag_renders(tagger, want):
         by_model[i].append(bg)
     jobs, size, batches = [], 0, []
     for i, bgs in sorted(by_model.items()):
-        n = len(poses(i)) * len(bgs)
+        cid, _, opt = i.partition('@')
+        P = poses(cid) if not opt else [['act_normal_w', 1], ['act_normal_w', 2.5]]
+        n = len(P) * len(bgs)
         if size and size + n > CHUNK:
             batches.append(jobs)
             jobs, size = [], 0
-        jobs.append({'name': 'C_' + i, 'id': i, 'bgs': bgs, 'poses': poses(i)})
+        jobs.append({'name': 'C_' + i, 'id': cid, 'key': i, 'bgs': bgs, 'poses': P, **({'option': f'AC_{cid}_{opt}'} if opt else {})})
         size += n
     if jobs:
         batches.append(jobs)
@@ -119,8 +133,14 @@ def tag_renders(tagger, want):
             for bg in j['bgs']:
                 x = ml.parts(j, bg).reshape(-1, ml.CH, ml.CW, 4).astype(np.float32)
                 a = x[..., 3:] / 255
+                shown = a.mean((1, 2, 3)) > .01          # a blank render would match every empty screen
+                if not shown.all():
+                    print(f"  blank renders of {j['key']} on {bg}: {int((~shown).sum())}", flush=True)
+                    if not shown.any():
+                        continue
+                    x, a = x[shown], a[shown]
                 base = np.load(os.path.join(img_dir, bg + '.npy')).astype(np.float32)
-                got[bg][j['id']] = tagger(list((x[..., :3] * a + base * (1 - a) + .5).astype(np.uint8)))
+                got[bg][j['key']] = tagger(list((x[..., :3] * a + base * (1 - a) + .5).astype(np.uint8)))
                 n += len(x)
         print(f'  renders {k + 1}/{len(batches)}: {n} tagged in {time.time() - t:.0f} s', flush=True)
         for bg in list(got):
@@ -165,17 +185,30 @@ class Scorer:
         self.mu, self.sd = z[:, self.keep].mean(0), z[:, self.keep].std(0) + .3
         q = (z[:, self.keep] - self.mu) / self.sd
         self.q = q / np.linalg.norm(q, axis=1, keepdims=True)
-        self.ids = sorted(set(own))
-        self.own = np.array([self.ids.index(o) for o in own])
+        self.ids = sorted({o.split('@')[0] for o in own})
+        self.keys = sorted(set(own))                 # a model and its option variants apart
+        self.own = np.array([self.keys.index(o) for o in own])
+        self.of = np.array([self.ids.index(k.split('@')[0]) for k in self.keys])
 
     def __call__(self, f, sub=0):
         f = (f.astype(np.float32) - sub)[:, self.keep]
         f = (f - self.mu) / self.sd
         f /= np.linalg.norm(f, axis=1, keepdims=True)
         c = self.q @ f.T
+        r = np.full((len(self.keys), c.shape[1]), -9., np.float32)
+        np.maximum.at(r, self.own, c)
         m = np.full((len(self.ids), c.shape[1]), -9., np.float32)
-        np.maximum.at(m, self.own, c)
-        return m.mean(1)
+        np.maximum.at(m, self.of, r)
+        best = m.max(0)                          # a frame no card fits (the reply bubble, a wipe) against ones that do
+        k = best >= best.max() - .2
+        self.raw = r[:, k].mean(1)
+        return m[:, k].mean(1)
+
+    def option(self, cid):
+        """(option, its lead over the plain model) of the last call's best variant of a model"""
+        v = {k.partition('@')[2]: float(x) for k, x in zip(self.keys, self.raw) if k.split('@')[0] == cid}
+        o = max((x for x in v if x), key=v.get, default='')
+        return (o, round(v[o] - v[''], 4)) if o else None
 
 
 def stack(d, skip=()):
@@ -191,7 +224,7 @@ def detect(files):
     print(f'{len(files)} sections, {len(L)} lines, {len(bgs)} backgrounds', flush=True)
     tag_renders(tagger, {NEUTRAL: set(ml.models()) | {''}, **{b: {''} for b in bgs if b != NEUTRAL}})
     N = load_bg(NEUTRAL)
-    z, own = stack({k: v for k, v in N.items() if k == 'EMPTY' or k in ml.models()}, skip=('EMPTY',))
+    z, own = stack({k: v for k, v in N.items() if k == 'EMPTY' or k.split('@')[0] in ml.models()}, skip=('EMPTY',))
     first = Scorer(z, own, sub=N['EMPTY'][0].astype(np.float32))
     by_file = collections.defaultdict(list)
     for l in L:
@@ -214,57 +247,94 @@ def detect(files):
     if missing:
         print(f'  {missing} lines have no stored frame', flush=True)
     os.makedirs(os.path.join(OUT, 'scores'), exist_ok=True)
-    per = collections.defaultdict(dict)
+    per, opts = collections.defaultdict(dict), collections.defaultdict(dict)
     for bg in near:
         d = load_bg(bg)
-        z, own = stack({k: v for k, v in d.items() if k == 'EMPTY' or k in ml.models()})
+        z, own = stack({k: v for k, v in d.items() if k == 'EMPTY' or k.split('@')[0] in ml.models()})
         sc = Scorer(z, own)
         for l in L:
             if l['bg'] == bg and l['key'] in tags:
                 s = sc(tags[l['key']])
                 o = np.argsort(-s)[:12]
                 per[l['file']][l['key']] = [[sc.ids[i], round(float(s[i]), 4)] for i in o]
+                v = sc.option(sc.ids[o[0]])
+                if v:
+                    opts[l['file']][l['key']] = v
     for f in files:
         ml.write_json(os.path.join(OUT, 'scores', f), per.get(f, {}))
+        ml.write_json(os.path.join(OUT, 'scores', f + '.options'), opts.get(f, {}))
     print(f'scored {sum(map(len, per.values()))} lines in {(time.time() - t0) / 60:.1f} min', flush=True)
 
 
 def decide(files):
-    """The overlay from the saved scores (seconds)."""
+    """The overlay from the saved scores (seconds). Nothing here reads the published card: a decision is the scores', the scene's and
+    the speaker's."""
     out, hist = {}, collections.Counter()
+    SC = {f: ml.jload(os.path.join(OUT, 'scores', f)) if os.path.exists(os.path.join(OUT, 'scores', f)) else {} for f in files}
+    LN = {f: [l for l in ml.lines([f]) if l['key'] in SC[f]] for f in files}
+    fam = lambda c: ml.family(c) if c else ''
+    # whom a speaker label shows, by the clear lines of these sections
+    seen = collections.defaultdict(collections.Counter)
     for f in files:
-        p = os.path.join(OUT, 'scores', f)
-        S = ml.jload(p) if os.path.exists(p) else {}
-        L = [l for l in ml.lines([f]) if l['key'] in S]
+        for l in LN[f]:
+            top = SC[f][l['key']]
+            if top[0][0] and top[0][1] >= .7 and top[0][1] - top[1][1] >= LEAD:
+                seen[l['speaker']][fam(top[0][0])] += 1
+    spoken = {s: c.most_common(1)[0][0] for s, c in seen.items() if s and c.most_common(1)[0][1] >= max(5, .6 * sum(c.values()))}
+    for f in files:
+        S, L = SC[f], LN[f]
         # a scene's evidence for each outfit of a family: mean score over the lines where it is among the first
-        ev = collections.defaultdict(list)
+        ev, sure = collections.defaultdict(list), collections.defaultdict(set)
         for l in L:
             top = S[l['key']]
             for c, s in top:
-                if c and top[0][0] and ml.family(c) == ml.family(top[0][0]) and s >= top[0][1] - .25:
+                if c and top[0][0] and fam(c) == fam(top[0][0]) and s >= top[0][1] - .25:
                     ev[l['scene'], c].append(s - top[0][1])
+            if top[0][0] and top[0][1] >= .6 and top[0][1] - top[1][1] >= LEAD:
+                sure[l['scene']].add(top[0][0])
+        def outfit(l, tied):                    # outfits of one character that tie: the scene's evidence, then the base model
+            m = {x: float(np.mean(ev[l['scene'], x])) for x in tied if ev[l['scene'], x]}
+            if not m:
+                return tied[0]
+            near = [x for x in m if m[x] >= max(m.values()) - SAME]
+            return max(near, key=lambda x: (x == ml.family(x) + '01', m[x]))
         for l in L:
             top = S[l['key']]
             c, s = top[0]
             lead = s - top[1][1] if len(top) > 1 else 1.
-            how = 'open'
+            spk, how = spoken.get(l['speaker']), 'open'
+            mine = next(((x, v) for x, v in top if spk and fam(x) == spk and v >= s - SPEAKER_NEAR), None)
             if c == '':
-                how = 'clear' if lead >= EMPTY_LEAD and s >= EMPTY_MIN else 'open'
+                how = 'clear' if lead >= EMPTY_LEAD and s >= EMPTY_MIN else 'best' if s >= EMPTY_MIN and lead >= .05 else 'open'
+            elif mine and fam(c) != spk and s >= SCORE_MIN:     # a look-alike of the speaker (Ram / Rem as children, the triplets)
+                c, how = outfit(l, [x for x, v in top if fam(x) == spk and v >= mine[1] - TIE]), 'best'
             elif lead >= LEAD and s >= SCORE_MIN:
                 how = 'clear'
             elif s >= SCORE_MIN:
-                tied = [x for x, v in top if v >= s - TIE]
-                other = next((v for x, v in top if x == '' or ml.family(x) != ml.family(c)), -9)
-                if all(x and ml.family(x) == ml.family(c) for x in tied) and s - other >= LEAD:
-                    # outfits of one character: the scene's evidence; a tie there too keeps the published outfit, else the base
-                    m = {x: float(np.mean(ev[l['scene'], x])) for x in tied if ev[l['scene'], x]}
-                    best = max(m.values())
-                    near = [x for x in m if m[x] >= best - SAME]
-                    pub = [x.strip() for x in l['character'].split('\n')]
-                    c = next((x for x in near if x in pub), None) or (max(near, key=lambda x: (x == ml.family(x) + '01', m[x])))
-                    how = 'scene'
+                tied = [x for x, v in top if x and fam(x) == fam(c) and v >= s - TIE]
+                other = next((v for x, v in top if fam(x) != fam(c)), -9)
+                if s - other >= LEAD:
+                    c, how = outfit(l, tied), 'scene'
+                elif fam(c) == spk or fam(c) in {fam(x) for x in sure[l['scene']]} or (s >= .7 and s - other >= .05) or (s >= .9 and c):
+                    c, how = outfit(l, tied), 'best'
+            if how == 'open' and top[0][0] != '':               # few frames, effects, darkness: the scene's own cards first
+                near = [(v, x) for x, v in top if x and v >= s - .06 and (x in sure[l['scene']] or fam(x) == spk and any(x in q for q in sure.values()))]
+                if near and s >= .25:
+                    c, how = max(near)[1], 'best'
             hist[how + (' nobody' if c == '' else '')] += 1
             out[l['key']] = dict(section=f, sid=l['sid'], card=c, lead=round(lead, 4), score=s, how=how, top=top[:5])
+        # an option that changes the face (the beaten Subaru): on for a scene's lines of the card where most read it
+        p = os.path.join(OUT, 'scores', f + '.options')
+        V, votes = ml.jload(p) if os.path.exists(p) else {}, collections.defaultdict(list)
+        for l in L:
+            e = out[l['key']]
+            if l['key'] in V and e['how'] != 'open' and V[l['key']][0] in ('face_option01_on', 'face_option03_on'):
+                votes[l['scene'], e['card']].append((l['key'], *V[l['key']]))
+        for (sc, card), R in votes.items():
+            on = collections.Counter(o for k, o, v in R if v >= OPT_LEAD)
+            for i, (k, o, v) in enumerate(R):
+                if sum(on.values()) >= 2 and np.median([x[2] for x in R[max(0, i - 2):i + 3]]) >= OPT_LEAD / 2:
+                    out[k]['opt'] = on.most_common(1)[0][0]
     ml.merge_overlay('card_tags.json', files, out, 'Which card is on screen, by the wd-eva02 tagger (detect_tags.py; docs/notes/match-algorithms.md)')
     n = max(1, len(out))
     cards = collections.Counter(e['card'] for e in out.values() if e['how'] != 'open')

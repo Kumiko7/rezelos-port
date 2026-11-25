@@ -57,6 +57,9 @@ def apply_matchers(lines, tags, states, strong, motion_for, family, stats):
             stats['card refused: no face there'] += 1
         cast = [c.strip() for c in x['character'].split('\n') if c.strip()]
         free = key not in strong and len(cast) < 2
+        if g and g['how'] == 'open' and g['top'][0][0] == '' and g['top'][0][1] >= .5 and e and e['how'] == 'empty' and [e['card']] == cast:
+            g = {**g, 'card': '', 'how': 'best'}        # likeliest nobody, and the kept card's face is not there either
+            stats['card emptied by both matchers'] += 1
         was = [x['character'], x.get('motion') or '']
         if g:
             s['tags'] = [g['card'], g['how'], g['lead']]
@@ -82,14 +85,15 @@ def apply_matchers(lines, tags, states, strong, motion_for, family, stats):
             alike = set(e['alike']) | {e['state']}
             how, n = e['how'], e['state']
             act = without_options(x.get('motion'))
-            if how == 'tie':
+            if how in ('tie', 'review') and e['fit'] >= .5 and (how == 'tie' or e['fit'] >= .7 or e['lead'] >= .03):
+                # the likeliest state, unless the one already shown is as likely
                 near = alike | {a for a, v in e.get('alts', []) if v >= e['alts'][0][1] - TIE_NEAR}
                 old = shown_state(act, now)[0]
                 if (old or (None if new else state)) in near:
-                    stats['tie: kept'] += 1
+                    stats[e['how'] + ': shown one as likely'] += 1
                     how = None
                 else:
-                    stats['tie: first taken'] += 1
+                    stats[e['how'] + ': likeliest taken'] += 1
             elif how not in ACCEPT:
                 stats[f'{how}: kept'] += 1
                 how = None

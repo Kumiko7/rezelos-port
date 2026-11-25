@@ -13,7 +13,7 @@ The card is card_tags.json's where it decided, else the published one. Needs the
 Output archive/detect/states.json {lines: {key: {section, sid, card, how, state, kind, motion, body, fit, lead, label, llead,
 alike, alts, options}}}; apply_detections.apply_states turns them into motions.
 
-usage (global python, torch): detect_states.py <N | section file ...>"""
+usage (global python, torch): detect_states.py <N | section file ...> [--redo [--changed]]"""
 import collections, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, torch, torch.nn.functional as F
@@ -24,7 +24,8 @@ H, W, Y0, Y1 = 208, 164, 30, 192
 OUT = os.path.join(ml.CACHE, 'states')
 LEAD1, FIT1, FIT2, LEAD2, COMBO_GAIN, EMPTY_FIT, ALIKE = .015, -.45, .93, .01, .015, .35, .90
 TAU = np.round(np.arange(-.5, .81, .1), 1)
-OPT_PX, OPT_GAIN, OPT_SWITCH = 60, .02, .25      # an option's smallest visible area (half px); Viterbi evidence offset, switch cost
+ACCEPT = ('first', 'wide', 'combo')
+OPT_PX, OPT_GAIN, OPT_SWITCH = 60, .05, .25      # an option's smallest visible area (half px); Viterbi evidence offset, switch cost
 
 gk = torch.tensor([1., 2., 1.], device=D) / 4
 
@@ -274,6 +275,18 @@ class Model:
         return out
 
     def decide(self, t0, shift, r, off):
+        """All frames; when that is not accepted, without the frames no pose fits (a reply bubble, a wipe, a flash)."""
+        e = self.decide_on(t0, shift, r, off)
+        if e['how'] not in ACCEPT and len(r) > 2:
+            q = frame_fit(self, torch.roll(t0, (-shift[0], -shift[1]), (2, 3)))
+            k = np.where(q >= q.max() - .15)[0]
+            if len(k) < len(r):
+                f = self.decide_on(t0[torch.from_numpy(k).to(D)], shift, r[k], off)
+                if f['how'] in ACCEPT or f['fit'] > e['fit']:
+                    return {**f, 'frames': [int(len(k)), len(r)]}
+        return e
+
+    def decide_on(self, t0, shift, r, off):
         t = torch.roll(t0, (-shift[0], -shift[1]), (2, 3))
         d = self.first(t, r, off)
         h = d.pop('h')
@@ -311,6 +324,10 @@ class Model:
         return {**e, 'how': ('wide' if lead > LEAD2 else 'tie') if fit > FIT2 else 'review'}
 
 
+def frame_fit(m, t):
+    return np.array([float(corr(m.G[::4], m.M[::4], x[:, Y0:Y1]).max()) for x in t])
+
+
 def read(sight):
     video, t = sight
     ms = [g for g in ml.moments(t, ml.line_end(video, t)) if g <= 5] or [.3]
@@ -334,7 +351,7 @@ def offset(video):                # the stamped start of a line against its moti
 class Options:
     """Evidence of each visible option clip: gradient correlation where the option changes the picture."""
     def __init__(self, cid):
-        opts = names(cid, 'option')
+        opts = [o for o in names(cid, 'option') if not (cid.startswith('subaru') and re.match('face_option0[13]_on', o))]   # (by the tagger)
         self.cid, self.v = cid, []
         if not opts or not pose_list(cid, 'O'):
             return
@@ -352,6 +369,10 @@ class Options:
                 continue
             G, M = load(job(cid, 'O', (o,)))
             self.v.append((o, G, M, F.max_pool2d(reg, 5, 1, 2), area))
+
+    def overlap(self, a, b):      # two options that change the same part: only one can be on
+        r = {v[0]: (v[3].amax(0) > 0) for v in self.v}
+        return bool((r[a] & r[b]).sum() > .3 * min(int(r[a].sum()), int(r[b].sum())))
 
     def evidence(self, t):        # t [k][2][H][W] at the card's shift -> {option: gain of the variant over the plain card}
         out = {}
@@ -387,6 +408,8 @@ def viterbi(x):                   # per line evidence for "on" -> bool per line
 @torch.no_grad()
 def detect(files):
     t0 = time.time()
+    redo = '--redo' in sys.argv          # only the lines without an accepted state, with another card now, or other options
+    old = ml.jload(os.path.join(ml.DETECT, 'states.json'))['lines'] if redo else {}
     tp = os.path.join(ml.DETECT, 'card_tags.json')
     tags = ml.jload(tp)['lines'] if os.path.exists(tp) else {}
     by, entries = collections.defaultdict(list), {}
@@ -400,13 +423,27 @@ def detect(files):
     render([j for c in by for j in (job(c, 'S'), job(c, 'X'))])
     done, hist, optn = 0, collections.Counter(), collections.Counter()
     for cid, L in sorted(by.items()):
-        m, op = Model(cid), Options(cid)
-        for l in L:                                   # shift and option evidence, from the first sighting with frames
+        keep = {l['key']: old[l['key']] for l in L if old.get(l['key'], {}).get('card') == cid and old[l['key']]['sid'] == l['sid']
+                and (old[l['key']]['how'] in ACCEPT or '--changed' in sys.argv)}
+        op = Options(cid)
+        if len(keep) == len(L) and not op.v and all(list(e['options']) == [x for x in [tags.get(k, {}).get('opt')] if x] for k, e in keep.items()):
+            entries.update(keep)
+            continue
+        m = Model(cid)
+        for l in L:
+            if l['key'] in keep:
+                e = keep[l['key']]
+                l['sight'] = tuple(e.get('sight') or l['sights'][0])
+                l['shift'], l['ev'] = e['shift'], e.get('opt_ev', {})
+                continue                                   # shift and option evidence, from the first sighting with frames
             for s in l['sights']:
                 fr = read(s)
                 if fr:
                     l['sight'] = s
-                    l['shift'] = shift_of(m.G, m.M, fr[1][len(fr[1]) // 2])
+                    q = frame_fit(m, fr[1])
+                    k = len(q) // 2 if q[len(q) // 2] >= q.max() - .15 else int(q.argmax())
+                    l['shift'] = shift_of(m.G, m.M, fr[1][k])
+                    fr = (fr[0], fr[1][torch.from_numpy(np.where(q >= q.max() - .15)[0]).to(D)])
                     if op.v:
                         l['ev'] = op.evidence(torch.roll(fr[1], (-l['shift'][0], -l['shift'][1]), (2, 3)))
                     break
@@ -416,22 +453,37 @@ def detect(files):
         for o in (x[0] for x in op.v):
             for f in dict.fromkeys(l['file'] for l in got):
                 R = [l for l in got if l['file'] == f]
-                for l, on in zip(R, viterbi([l['ev'][o] for l in R])):
-                    if on:
+                for l, on in zip(R, viterbi([l['ev'].get(o, 0.) for l in R])):
+                    if on and not any(op.overlap(o, x) and l['ev'].get(x, 0.) >= l['ev'].get(o, 0.) for x in l['on']):
+                        l['on'] = tuple(x for x in l['on'] if not op.overlap(o, x))
                         l['on'] += (o,)
+        for l in got:
+            o = tags.get(l['key'], {}).get('opt')
+            if o and tags[l['key']]['card'] == cid:
+                l['on'] += (o,)
         for v in sorted({l['on'] for l in got}, key=len):
+            todo = [x for x in got if x['on'] == v and not (x['key'] in keep and tuple(keep[x['key']]['options']) == v)]
+            for x in got:
+                if x['on'] == v and x['key'] in keep and tuple(keep[x['key']]['options']) == v:
+                    entries[x['key']] = keep[x['key']]
+            if not todo:
+                continue
             mv = m if not v else Model(cid, v)
-            for l in (x for x in got if x['on'] == v):
+            for l in todo:
                 best = None
                 for s in [l['sight']] + [s for s in l['sights'] if s != l['sight']]:
                     fr = read(s)
                     if not fr:
                         continue
-                    sh = l['shift'] if s == l['sight'] and not v else shift_of(mv.G, mv.M, fr[1][len(fr[1]) // 2])
+                    if s == l['sight'] and not v:
+                        sh = l['shift']
+                    else:
+                        q = frame_fit(mv, fr[1])
+                        sh = shift_of(mv.G, mv.M, fr[1][len(q) // 2 if q[len(q) // 2] >= q.max() - .15 else int(q.argmax())])
                     e = mv.decide(fr[1], sh, fr[0], offset(s[0]))
-                    if best is None or e['how'] in ('first', 'wide', 'combo'):
+                    if best is None or e['how'] in ACCEPT:
                         best = {**e, 'shift': list(sh), **({'sight': list(s)} if s != l['sights'][0] else {})}
-                    if e['how'] in ('first', 'wide', 'combo'):
+                    if e['how'] in ACCEPT:
                         break
                 entries[l['key']] = {'section': l['file'], 'sid': l['sid'], 'scene': l['scene'], 'card': cid,
                                      **{k: round(x, 4) if isinstance(x, float) else x for k, x in best.items()}, 'options': list(v)}
@@ -448,7 +500,7 @@ def detect(files):
         print(f'  {cid}: {len(got)} of {len(L)} lines; {done}/{n}, {time.time() - t0:.0f} s', flush=True)
     ml.merge_overlay('states.json', files, entries, 'Face / motion per line (detect_states.py; docs/notes/match-algorithms.md)')
     print(f'{len(entries)} lines in {(time.time() - t0) / 60:.1f} min: {dict(hist)}; options {dict(optn)}')
-    c = collections.Counter(e['state'] for e in entries.values() if e['how'] in ('first', 'wide', 'combo'))
+    c = collections.Counter(e['state'] for e in entries.values() if e['how'] in ACCEPT)
     print('most read:', c.most_common(8))
     if len(entries) >= 200:
         if hist['review'] + hist['empty'] > .4 * len(entries):
@@ -460,4 +512,4 @@ def detect(files):
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    detect([f for x in sys.argv[1:] for f in (ml.chapter_files(int(x)) if x.isdigit() else [x])])
+    detect([f for x in sys.argv[1:] if not x.startswith('--') for f in (ml.chapter_files(int(x)) if x.isdigit() else [x])])
