@@ -88,7 +88,7 @@ async function main() {
     } else if (/(?:^|&)motions=cache(?:&|$)/.test(what || '')) {
       console.log(`motion cache in ${minutes} min: archive/detect/${out}${queries.length > 1 ? ' (shards)' : ''}`);
       status = 0;
-    } else if (/(?:^|&)(bgcheck|fidelity)(?:=|&|$)/.test(what || '')) {
+    } else if (/(?:^|&)(bgcheck|fidelity|matchdump)(?:=|&|$)/.test(what || '')) {
       console.log(`background / fidelity check in ${minutes} min: archive/detect/${out}`);
       status = 0;
     } else if (/(?:^|&)motions=traj(?:&|$)/.test(what || '') && /(?:^|&)(set=|calib=fit|variants=1|sheet=)/.test(what || '')) {
@@ -132,6 +132,7 @@ function shardQueries(extra, out) {
       return `detect&${sq.toString()}`;
     });
   }
+  if (q.get('matchdump')) return [...Array(workers)].map((_, k) => { const sq = new URLSearchParams(q); sq.set('shard', `${k}/${workers}`); return `detect&${sq.toString()}`; });
   if (q.get('motions') === 'cache') {         // D6 motion cache: the set's entries dealt out in turn, one binary per page
     return [...Array(workers)].map((_, k) => {
       const sq = new URLSearchParams(q);

@@ -997,6 +997,10 @@ offered as choices in play mode.
   "act,face" pairs part by part): 1,261 lines, nothing else moved. Rule for later chapters: a chapter-wide wrong value
   is fixed once from a per-scene sample, not line by line (x4-chapter-pipeline.md, manual step 2).
 
+### Alternative matchers tested (2026-11-25, `docs/notes/match-algorithms.md`)
+
+Cards by wd-eva02 tag logits on in-line frames: 0.98-1.00 exact outfit on 3011, 3046 and 3054 (raw detector 0.41-0.51), with a lead that marks the look-alike ties. Faces: the tagger fails (57% on client truth); GMSD on the card's mask names 82/83 client acts (correlation 78/83). On story lines a widened search (loop-only `_w` acts, face layers, any time, +-4 px) beat the published state on 25 of 28 blind comparisons. The raw detector's main errors are its sampling (t + 1.0 s overruns short lines, default pose only) and the skipped `_w` motions. The viewer lights cards wrongly on some backgrounds (154a 0.67x, 156a 0.75x, 159a 1.10x). Nothing applied.
+
 ### Chapter 3's manual pass and lock (2026-11-23, `docs/notes/ch3-manual-pass.md`)
 
 - Chapter 3 is locked (`ch00[0-3]`, 105 sections). Report: gaps 17 -> 0, progression issues 4 -> 0, hard errors 1 -> 0,
