@@ -139,7 +139,7 @@ def key(it):
 def line_of(it, text):
     """The item as verify_text takes a line: its own frame times and panel."""
     return dict(video=it['seen_video'], t=it['t'], section=it['section'], index=it['line'], text=text, speaker='', clip=False, alts=[],
-                kind=it['kind'], times=it['times'], native=it['seen_video'].startswith('sb_'))
+                kind=it['kind'], times=it['times'], native=it['seen_video'].startswith(('sb_', 'st_')))
 
 
 def _work(it):

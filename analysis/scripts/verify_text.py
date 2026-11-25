@@ -245,6 +245,11 @@ class Frame:
     """One frame's text region as an ink map, ready to score candidate strings against."""
 
     def __init__(self, img, kind, geom):
+        if kind.startswith('label') and hasattr(geom, 'size'):
+            # a phone capture: the option buttons hang in its middle (normalize_recording.py: rows 209 up), 113 panel px lower
+            # than straightbet's (ocr_video.py OPTION_ROWS); the reply bubble is in the top strip, as the text
+            geom, base = Geom(geom.fx, geom.fy, geom.ox, (209 + 113 / 0.75) * geom.fy, None), geom
+            geom.size = base.size
         self.kind, self.g = kind, geom
         p = PANELS[kind]
         pl, pr, pt, pb = p.get('pad', (12, 14, 14, 14))

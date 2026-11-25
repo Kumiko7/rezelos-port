@@ -60,8 +60,10 @@ To redo: delete `archive/detect/batch/ch<N>/textq.done` (and `retext_backup`).
 - Chapter 1 choices: 15 suspicious fixes looked at: 11 right. The 4 wrong (ことここ, ― for ―― twice, ヘ for へ) are what
   `settle` and the joint `earn` are for.
 
-Story-channel recordings (chapters 5-8) have not been tried: if a label's place differs there, labels end as `unresolved`
-or `unread` and stay flagged.
+Story-channel captures (chapters 5-8): the labels hang 113 panel px lower and are judged on the original capture
+(`Frame` in `verify_text.py`); the reply bubble uses the text's mapping. Sample from 22 captures (OCR text as it is, no
+build yet): 46 of 55 verified (replies 18 of 19, right labels 27 of 31, left labels 1 of 5), 0 before. The left labels that
+fail are short dark-on-light ones judged `ambiguous`; they go to the model and else stay flagged.
 
 ## Retries, and chapters 0-1 published (2026-11-25)
 
@@ -70,6 +72,6 @@ tries in chapter 1 dialogue repeated the first reading. Of 1,084 retried lines 5
 none of those was fixed or held: a reading that equals the current text now ends the line. The rest keeps four tries.
 
 Published: 147 dialogue lines, 210 replies, 3 labels changed; only those fields moved; the lock was taken again by itself;
-a second apply gives the same files. Three passing readings lose to an older hand override: 1009
-`sb_5fbYcBgnE9Q|134.167` (……？ before よくわからない), 1012 `sb_ZLg3RiCXxwo|101.167` (、 after ないんだが), 1025
-`sb_voYBV1xjYEM|214.667` (ふ。 before 君は).
+a second apply gives the same files. Three passing readings lost to an older hand
+override (1009 `sb_5fbYcBgnE9Q|134.167` ……？, 1012 `sb_ZLg3RiCXxwo|101.167` 、, 1025 `sb_voYBV1xjYEM|214.667` ふ。): the
+frames show the readings, the overrides are removed, relocked.
