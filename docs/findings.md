@@ -1001,6 +1001,13 @@ offered as choices in play mode.
 
 Cards by wd-eva02 tag logits on in-line frames: 0.98-1.00 exact outfit on 3011, 3046 and 3054 (raw detector 0.41-0.51), with a lead that marks the look-alike ties. Faces: the tagger fails (57% on client truth); GMSD on the card's mask names 82/83 client acts (correlation 78/83). On story lines a widened search (loop-only `_w` acts, face layers, any time, +-4 px) beat the published state on 25 of 28 blind comparisons. The raw detector's main errors are its sampling (t + 1.0 s overruns short lines, default pose only) and the skipped `_w` motions. The viewer lights cards wrongly on some backgrounds (154a 0.67x, 156a 0.75x, 159a 1.10x). Second test, faces: log-gradient GMSD inside the card's mask on a background-free pose atlas, then a per-face FFT shift search on rejected lines: 82/82 client states, 143/153 held-out pairs of the two chapter 1 recordings (some of which truly differ), 45 of 48 accepted fresh lines right by eye, 22% of lines left for review, 0.3 s a line. Third test: act + face-layer combinations and both collar states bring the review to 11%. Nothing applied.
 
+### The matchers in the pipeline (2026-11-25, `docs/notes/match-algorithms.md`, Production)
+
+Cards and outfits by the wd-eva02 tagger (`detect_tags.py`), faces / motions / options by the gradient state matcher (`detect_states.py`),
+published by `matcher_rules.py`; the older card and D6 results stay as the fallback where the matchers do not decide. Stages `tags` and
+`states` of `chapter_pipeline.py`; chapters 0-4 are redone once by `rematch`. Accepted states: 76% of 3046 + 3054, 90% of 1010 + 1028 + 4011;
+the story channel's captures match as well. Zelga's collar is off on 25 lines of 3054. A PartOpacity option with a fade of 0 was NaN in the viewer.
+
 ### Chapter 3's manual pass and lock (2026-11-23, `docs/notes/ch3-manual-pass.md`)
 
 - Chapter 3 is locked (`ch00[0-3]`, 105 sections). Report: gaps 17 -> 0, progression issues 4 -> 0, hard errors 1 -> 0,

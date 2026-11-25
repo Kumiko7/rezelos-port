@@ -23,7 +23,7 @@ Read before working:
 | `analysis/scripts/` | The pipeline (Python) |
 | `analysis/dump.cs`, `script.json`, `il2cpp.h` | Il2CppDumper output for the client |
 | `analysis/decomp/`, `analysis/ghidra/` | Ghidra pseudo-C per class (git-ignored) and the scripts that produce it (working copy in `tools/ghidra_work/`; needs JDK 21, not 24) |
-| `analysis/overrides/` | Hand-entered corrections the pipeline applies, each with its reason |
+| `analysis/overrides/` | Hand-entered corrections the pipeline applies, each with its reason (`weak`: the matchers win over it) |
 | `archive/external/` | Data from outside sources (fan wiki choice lists), with source URLs |
 | `archive/backup/` | Copies taken before each roll-out (git-ignored) |
 | `viewer/` | Pixi + Live2D viewer; `viewer/tools/` extracts its data; `viewer/public/` is generated |
@@ -59,6 +59,9 @@ batch.bat
 # a later chapter: fetch + OCR its recordings, then build it staged (docs/notes/x2-chapter2-build.md)
 analysis/scripts/fetch_sb.sh archive/playlist_sb_ch2.txt /e/Projects/rezelos/recordings_sb
 analysis/scripts/build_chapter.sh 2
+
+# cards / outfits (tagger) and faces / motions / options (state matcher): stages tags, states; a finished chapter again: rematch
+.venv/Scripts/python.exe -I -X utf8 analysis/scripts/chapter_pipeline.py rematch 3      # docs/notes/match-algorithms.md
 
 # chapters 5-8 come from the story channel's phone captures (st_*; docs/notes/x5-story-channel.md); rec_source.py says which
 

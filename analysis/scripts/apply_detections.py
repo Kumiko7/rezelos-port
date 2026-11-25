@@ -56,6 +56,9 @@ ARCHIVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '
 ANN = os.path.join(ARCHIVE, 'rebuild', 'annotated')
 LIVE2D = os.path.join(ARCHIVE, '..', 'viewer', 'public', 'live2d')
 OVERRIDES = os.path.join(ARCHIVE, '..', 'analysis', 'overrides', 'lines.json')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from matcher_rules import apply_matchers
+
 # Chapter 1 is locked (2026-11-18, docs/notes/ch1-lock.md): its detections are final and corrections go in by hand
 # (OVERRIDES). LOCK holds a hash of each locked section's published file; an apply that would change one stops before
 # writing anything, unless run with --relock (after an intended change: new overrides, a rule meant for every chapter).
@@ -1500,6 +1503,10 @@ def main():
     insert_ovr = collections.defaultdict(list)
     for e in ovr.get('insert', []):
         insert_ovr[e['section']].append(e)
+    tags_by, states_by, match_stats = collections.defaultdict(dict), collections.defaultdict(dict), collections.Counter()
+    for f, to in (('card_tags.json', tags_by), ('states.json', states_by)):
+        for k, e in (load(f) or {}).get('lines', {}).items():
+            to[e['section']][k] = e
     ovr_stats = collections.Counter()
     if load('placement.json') and not scratch:
         shutil.copy2(os.path.join(ARCHIVE, 'detect', 'placement.json'), os.path.join(LIVE2D, 'placement.json'))
@@ -1711,6 +1718,9 @@ def main():
         if remove_ovr.get(name):
             lines[:] = apply_removals(lines, remove_ovr[name], ovr_stats)
         apply_thought_style(lines, thought, text_stats)
+        # the card and face matchers (2026-11-25, matcher_rules.py): they win over the older detectors and the weak overrides
+        strong = {f"{e['video']}|{e['t']}" for e in line_ovr.get(name, []) if not e.get('weak') and ('character' in e['set'] or 'motion' in e['set'])}
+        apply_matchers(lines, tags_by.get(name, {}), states_by.get(name, {}), strong, motion_for, family, match_stats)
         match_motions(lines, ovr_stats)
         ann_text = json.dumps(lines, ensure_ascii=False, indent=2)
         for x in lines:
@@ -1728,6 +1738,30 @@ def main():
         for x in ls:
             x['motion'] = ''
         return digest(json.dumps(ls, ensure_ascii=False, indent=2))
+    # a matcher run over locked sections (card_tags.json / states.json differ from those the lock was taken with) may change
+    # their characters and motions, nothing else; the lock is taken again by itself
+    def matchers_of(n):
+        return digest(json.dumps([sorted((k, e['card'], e['how']) for k, e in tags_by.get(n, {}).items()),
+                                  sorted((k, e['card'], e['how'], e.get('body'), e['state'], e['options']) for k, e in states_by.get(n, {}).items())],
+                                 ensure_ascii=False, default=str))
+
+    def no_cards(text):
+        ls = json.loads(text)
+        for x in ls:
+            x['motion'] = x['character'] = ''
+        return ls
+    rematched = []
+    if not scratch and '--relock' not in args:
+        for _, _, q, t in pending:
+            n = os.path.basename(q)
+            if not LOCKED.search(q) or n not in lock['sections'] or lock['sections'][n] == digest(t):
+                continue
+            if lock.get('matchers', {}).get(n, matchers_of('')) == matchers_of(n) or not os.path.exists(q):
+                continue
+            before = open(q, encoding='utf-8').read()
+            if digest(before) == lock['sections'][n] and no_cards(before) == no_cards(t):
+                rematched.append(n)
+                lock['sections'][n] = digest(t)
     if '--open-motions' in args and not scratch and lock.get('open') != 'motions':
         # taken from the files as published now, before this apply
         lock['motions_only'] = {n: no_motion(open(os.path.join(scenario, n), encoding='utf-8').read())
@@ -1752,6 +1786,11 @@ def main():
         for path, text in ((ann_p, ann_text), (pub_p, pub_text)):
             if not (os.path.exists(path) and open(path, encoding='utf-8').read() == text):
                 open(path, 'w', encoding='utf-8').write(text)
+    if not scratch and (rematched or '--relock' in args):
+        lock['matchers'] = {os.path.basename(q): matchers_of(os.path.basename(q)) for _, _, q, _ in pending if LOCKED.search(q)}
+        if rematched:
+            write_json(LOCK, dict(sorted(lock.items())))
+            print(f'lock: {len(rematched)} sections re-matched (characters and motions only)')
     if '--relock' in args and not scratch:
         lock['sections'] = {os.path.basename(q): digest(t) for _, _, q, t in pending if LOCKED.search(q)}
         lock.pop('open', None)
@@ -1767,6 +1806,7 @@ def main():
     print('commands overlay:', dict(cmd_stats))
     print('voice overlays:', dict(voice_stats))
     print('music rules:', dict(bgm_stats))
+    print('matchers:', dict(sorted(match_stats.items())))
     print('overrides:', dict(ovr_stats), 'scene outfits forced:', sum(len(v) for v in scene_forced.values()))
     if not scratch:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

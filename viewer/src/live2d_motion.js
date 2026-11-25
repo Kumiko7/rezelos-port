@@ -361,7 +361,7 @@ export class Animator {
     }
     for (const o of this.options?.values() ?? []) {
       o.el += dt;
-      const w = Math.min(1, o.el / o.fade);
+      const w = o.fade > 0 ? Math.min(1, o.el / o.fade) : 1;
       for (const c of o.m.sample(o.m.duration)) {
         if (c.target === 'Parameter') {
           const i = this.pIndex.get(c.id);

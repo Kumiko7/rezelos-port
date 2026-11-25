@@ -3,7 +3,7 @@
 batch.sh's chapter lane runs it chapter by chapter; it can also be run by hand. Stages and order (each needs those
 before the arrow; the three chains run in parallel, GPU stages one at a time):
 
-  publish ─> backgrounds ─> frame_store ─> cards ─> variants ─> motions ─┐   GPU chain (frame store itself is CPU)
+  publish ─> backgrounds ─> frame_store ─> cards ─> tags, variants ─> motions ─> states ─┐   GPU chain (frame store itself is CPU)
           ├> audio ─> voices ───────────────────────────────────────────────┤   CPU chain 1
           └> effects ─> text, commands (also after cards) ─> reviews ──────┴> final
 
@@ -21,6 +21,8 @@ before the arrow; the three chains run in parallel, GPU stages one at a time):
                motions' apply and the motions never run twice
   motions      run.mjs detect motions=traj ... sightings=all (motions_ch<N>.json; motion_traj.py check runs inside),
                merged into motions_d6.json; apply
+  tags         the card matcher (detect_tags.py, wd-eva02 tagger; card_tags.json); apply (matcher_rules.py: it wins over cards)
+  states       the face / motion / option matcher (detect_states.py; states.json); apply
   audio        audio_cache.py rec, detect_bgm.py and detect_sfx.py on the chapter's recordings (applied files, merged
                per recording), detect_sfx_residual.py, score_voice_gaps.py cache (inputs of the manual D7 steps)
   effects      survey_events.py tracks, fx_proxy.py build, detect_fx.py events, detect_quake.py scan, fx_library.py scan
@@ -46,6 +48,7 @@ What stays manual is in docs/notes/x4-chapter-pipeline.md. State: archive/detect
 <stage>.log; a stage that is done is skipped, a failed stage stops the stages after it (fix, then run again).
 
 usage: chapter_pipeline.py run <N> [--sections 2011,2711] [--only stage,stage] [--verbose]
+       chapter_pipeline.py rematch <01|N>  a finished chapter (01: chapters 0-1): tags and states only, published (see rematch)
        chapter_pipeline.py motions01      chapters 0-1: their motions only (lock open for motions; see motions01)
          --sections: a test on some sections; state in ch<N>_test/, outputs named *_ch<N>_test*, backup kept for
                      restore
@@ -62,14 +65,15 @@ PY = [os.path.join(ROOT, '.venv', 'Scripts', 'python.exe'), '-I', '-X', 'utf8']
 SYS_PY = ['python', '-I', '-X', 'utf8']            # audio_fp.py needs scipy, which the venv does not have
 VERBOSE = False                                     # --verbose: each command and its result's last lines on stdout
 S = os.path.join(ROOT, 'analysis', 'scripts')
-GPU_JOBS = r'asr_voices|extract_home_voices|ocr_video|run\.mjs'     # other GPU work to wait for (not --by batch OCR)
+GPU_JOBS = r'asr_voices|extract_home_voices|ocr_video|detect_tags|detect_states|run\.mjs'     # other GPU work to wait for (not --by batch OCR)
 STAGES = {        # stage: stages it needs
     'publish': [], 'backgrounds': ['publish'], 'frame_store': ['backgrounds'], 'cards': ['frame_store'],
     'variants': ['cards'], 'motions': ['variants', 'frame_store'],   # (motions reads the frames: directly, so a
     # redone frame store runs first even when cards and variants stay done; 2026-11-22, ch2's rerun read packs mid-rewrite)
+    'tags': ['cards'], 'states': ['tags', 'motions'],
     'audio': ['publish'], 'voices': ['audio'],
     'effects': ['publish'], 'text': ['effects'], 'commands': ['effects', 'cards'], 'reviews': ['commands'],
-    'final': ['motions', 'voices', 'text', 'reviews'],
+    'final': ['states', 'voices', 'text', 'reviews'],
 }
 PUBLISH_LOCK = threading.Lock()     # apply_detections / build_data and the writers of applied files, one at a time
 GPU_LOCK = threading.Lock()
@@ -363,6 +367,92 @@ def st_motions(ctx):
     publish_step(ctx, 'motions')
 
 
+def matcher(ctx, stage, cmd):
+    with GPU_LOCK:
+        wait_gpu(ctx, stage)
+        note(ctx, f'{stage} running')
+        run(ctx, stage, cmd + ctx.files)
+
+
+def st_tags(ctx):
+    mark = os.path.join(ctx.state, 'tags.detected')          # scored: a failed check or apply reruns only the decision
+    if os.path.exists(mark):
+        with PUBLISH_LOCK:
+            run(ctx, 'tags', py('detect_tags.py', 'decide', *ctx.files))
+    else:
+        matcher(ctx, 'tags', py('detect_tags.py'))
+        open(mark, 'w').write(datetime.datetime.now().isoformat())
+    publish_step(ctx, 'tags')
+
+
+def st_states(ctx):
+    mark = os.path.join(ctx.state, 'states.detected')
+    if not os.path.exists(mark):
+        matcher(ctx, 'states', sys_py('detect_states.py'))
+        open(mark, 'w').write(datetime.datetime.now().isoformat())
+    publish_step(ctx, 'states')
+
+
+def rematch(tag):
+    """A finished chapter's characters and motions again, by the matchers (2026-11-25): nothing else of it runs. '01' is
+    chapters 0-1. Locked chapters: the apply takes the lock again by itself when only characters and motions changed.
+    Stages in archive/detect/batch/ch<tag>/ (<stage>.done / .log): rematch_save (archive/backup/ch<tag>_rematch_<stamp>/),
+    rematch_frames, tags, states, rematch (check_structure.py, diff_fields.py, states_report.py)."""
+    if tag == '01':
+        ctx = Ctx01()
+        ctx.n = 1
+    else:
+        ctx = Ctx(int(tag), set())
+        ctx.files = sorted(os.path.basename(p) for p in glob.glob(os.path.join(A, 'rebuild', 'annotated', f'ch{ctx.n:03d}_s*[0-9].json')))
+    done = lambda s: os.path.exists(os.path.join(ctx.state, s + '.done'))
+    mark = lambda s: open(os.path.join(ctx.state, s + '.done'), 'w').write(datetime.datetime.now().isoformat())
+    rec = os.path.join(ctx.state, 'rematch_backup')
+
+    def backup():
+        bk = os.path.join(A, 'backup', f'{ctx.tag}_rematch_{datetime.datetime.now():%Y%m%d_%H%M}')
+        for sub, src in (('scenario', 'scenario'), ('annotated', os.path.join('rebuild', 'annotated'))):
+            os.makedirs(os.path.join(bk, sub), exist_ok=True)
+            for f in ctx.files:
+                if os.path.exists(os.path.join(A, src, f)):
+                    shutil.copy2(os.path.join(A, src, f), os.path.join(bk, sub, f))
+        for p in (os.path.join(D, 'card_tags.json'), os.path.join(D, 'states.json'),
+                  os.path.join(ROOT, 'analysis', 'overrides', 'ch1_lock.json')):
+            if os.path.exists(p):
+                shutil.copy2(p, bk)
+        open(rec, 'w').write(bk)
+
+    def final():
+        bk = open(rec).read().strip()
+        run(ctx, 'rematch', py('check_structure.py', 'archive/scenario', '--json', f'archive/detect/structure_{ctx.tag}.json'), ok=(0, 1))
+        now_dir = os.path.join(ctx.state, 'annotated_now')
+        shutil.rmtree(now_dir, ignore_errors=True)
+        os.makedirs(now_dir)
+        for f in ctx.files:
+            if os.path.exists(os.path.join(A, 'rebuild', 'annotated', f)):
+                shutil.copy2(os.path.join(A, 'rebuild', 'annotated', f), now_dir)
+        run(ctx, 'rematch', py('diff_fields.py', os.path.join(bk, 'annotated'), now_dir), ok=(0, 1))
+        run(ctx, 'rematch', py('states_report.py', tag, '--out', os.path.join(ctx.state, 'states_report.txt')))
+
+    print(f'rematch {ctx.tag}: {len(ctx.files)} sections; state {os.path.relpath(ctx.state, ROOT)}', flush=True)
+    for stage, go in (('rematch_save', backup),
+                      ('rematch_frames', lambda: run(ctx, 'rematch_frames', py('frame_store.py', 'build', *ctx.videos(), '--workers', '4'))),
+                      ('tags', lambda: st_tags(ctx)), ('states', lambda: st_states(ctx)), ('rematch', final)):
+        if done(stage):
+            continue
+        t = time.time()
+        note(ctx, f'{stage} running')
+        try:
+            go()
+        except Exception as e:
+            note(ctx, f'stopped: {stage}: {e}')
+            print(f'  {stage} FAILED: {e}', flush=True)
+            return 1
+        mark(stage)
+        print(f'  {stage} done in {(time.time() - t) / 60:.1f} min', flush=True)
+    note(ctx, 'finished (characters and motions re-matched)')
+    return 0
+
+
 def st_audio(ctx):
     v = ctx.videos()
     # every kind: the residuals subtract the chapter's voice clips and anime clips, so those must be decoded too
@@ -429,6 +519,7 @@ def st_final(ctx):
     run(ctx, 'final', py('diff_fields.py', os.path.join(bk, 'annotated'), 'archive/rebuild/annotated'), ok=(0, 1))
     if not ctx.test:           # what the automatic stages leave: structure, dead ends, progression, wrong sections, reviews
         run(ctx, 'final', py('chapter_report.py', str(ctx.n), '--out', os.path.join(ctx.state, 'report.txt')))
+        run(ctx, 'final', py('states_report.py', str(ctx.n), '--out', os.path.join(ctx.state, 'states_report.txt')))
 
 
 def run_chapter(n, sections, only):
@@ -607,6 +698,8 @@ def main():
         secs = {int(x) for x in a[a.index('--sections') + 1].split(',')} if '--sections' in a else set()
         only = set(a[a.index('--only') + 1].split(',')) if '--only' in a else set()
         sys.exit(run_chapter(int(a[1]), secs, only))
+    if a[0] == 'rematch':
+        sys.exit(rematch(a[1]))
     if a[0] == 'motions01':
         sys.exit(motions01())
     if a[0] == 'restore':

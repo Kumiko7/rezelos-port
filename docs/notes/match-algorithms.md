@@ -168,7 +168,48 @@ ricardo_prison01 4, and eight others. Not tried: combinations in motion, droppin
 **A published gap seen:** no line of chapter 3's data takes zelga01's collar off, and 3054 shows him without it on 25 lines
 (`AC_zelga01_option01_off` exists; the collar pass covered the prison cards only).
 
-## Proposed design (not built)
+## Production (2026-11-25): in the chapter pipeline
+
+| Step | Script | Output |
+| --- | --- | --- |
+| cards and outfits | `detect_tags.py` (venv; the tagger) | `archive/detect/card_tags.json` |
+| faces, motions, options | `detect_states.py` (global python, torch) | `archive/detect/states.json` |
+| publishing | `matcher_rules.py`, called by `apply_detections.py` after the overrides, inserts and removals | character, motion |
+| what is left | `states_report.py N` | `archive/detect/batch/chN/states_report.txt` |
+
+**Cards.** Every model on one neutral background, the empty background's logits subtracted on both sides, gives a shortlist (the right
+model in the first 5 of 303 on every test line); the first 8 and the published one are then rendered on the line's own background. Decided:
+lead >= 0.10 and score >= 0.5; a tie between outfits of one family by the scene's mean (within 0.03 the published outfit stays, else the
+base model); nobody on screen at score >= 0.85, lead >= 0.15. Everything else is `open` and keeps the older detectors' answer. Renders are
+cached per background (`E:/Projects/rezelos/match_cache/tags`).
+
+**States.** As tested above, with the shift by FFT. The atlas is cached per model (about 100 KB a pose, 250,000 poses if every story model is
+rendered). Options are generic: every option clip that changes the picture is compared with the plain card where the two differ, and
+decided along a section's lines (Viterbi); the model's whole atlas is then rendered in that state. In 3054 Zelga's collar is off on his 25
+lines (evidence +0.25 to +0.87), in 3046 on none (-0.9 to -0.01, two outliers at +0.25 the run overrules). The viewer's option layer divided by a fade of 0 (NaN: on and
+off looked the same in the dumps); fixed in `live2d_motion.js`.
+
+**Publishing.** A line the matchers decided gets their card and motion; the others keep what they had. `act_x` when the act's start is seen on
+the line or the state is new, `act_x_w` when only the held loop fits, `face_x` for a face layer on the idle body, `act_b,face_f` for a
+combination, nothing while the picture stays the same. Options go on every line of a scene that uses them (off / on). A card is refused
+where no pose of it has its face there (`empty`).
+
+**Tests** (raw decisions, before any hand work):
+
+| | lines | accepted | look-alike tie | empty | review |
+| --- | --- | --- | --- | --- | --- |
+| 3046 + 3054, states | 369 | 279 (76%) | 43 | 1 | 46 (12%) |
+| 1010 + 1028 + 4011, states | 606 | 545 (90%) | 17 | 17 | 27 (4%) |
+| story channel, ch. 5 (45 lines of one video, states) | 42 | 35 | 5 | 0 | 2 |
+
+Cards against the published data: 3046 / 3054 differ on 29 decided lines, all of them the published data's error as far as looked at (20 lines of
+ルダール without or with another's card). 1010, 1028 and 4011: the 27 lines of 4011's carriage driver are wilhelm01 (the published data had
+roswaal_yukata01). Motions by eye, new against published where they differ: 30 of 30 the new one fits the frames better or as well
+(3046 / 3054: 14, 1010 / 1028 / 4011: 16). Two applies give the same files.
+
+**Speed.** Cards 0.6 s a line on new backgrounds (less once they are cached), states 0.35 s a line, atlas 80 poses a second.
+
+## Proposed design (built: see above)
 
 1. Cards: the tagger on three in-line frames (about 80 s of renders per background and framing, then 0.17 s a line); lead
    >= 0.1 decides, else the scene vote among the tied outfits.

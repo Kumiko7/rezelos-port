@@ -6,6 +6,13 @@ and what a session still has to do by hand.
 
 ## What the batch does (automated)
 
+**Chapters finished before the matchers (0-4).** The chapters lane first runs `chapter_pipeline.py rematch 01`, and `rematch N` when a
+finished chapter's turn comes: backup (`archive/backup/chN_rematch_<stamp>/`), frame store, tags, states, publish, `check_structure.py`,
+`diff_fields.py`, `states_report.py`. Once each (`rematch.done`). Locked chapters open by themselves for characters and motions only:
+`apply_detections.py` records the matchers' overlays in the lock (`matchers`), and when they differ from the recorded ones and nothing but
+character and motion moved, it takes the lock again. Any other change still stops the apply. To redo a chapter: delete its `tags.*`,
+`states.*` and `rematch*` marks in `archive/detect/batch/chN/`.
+
 The **chapters** lane (`analysis/scripts/batch.sh`):
 1. Waits until all of the chapter's straightbet recordings are read. The reading lane reads them in parallel.
 2. Builds the chapter, staged: `build_chapter.sh N`, into `archive/scenario_build_chN`.
@@ -19,6 +26,8 @@ The **chapters** lane (`analysis/scripts/batch.sh`):
 | cards (GPU) | `run.mjs detect placement=keep` (`check_detect.py` inside); merged into `cards.json`; `check_empty_settled.py` | `cards_chN.json`, `cards.json`, `empty_settled.json` | yes |
 | variants (GPU) | the act variant tables of the chapter's cards that no table has yet (`run.mjs detect motions=traj&variants=1&only=…`), then `motion_variants.py groups` | `motion_variants.shard_chN.json`, `motion_groups.json` | yes (through the motions' apply) |
 | motions (GPU) | `run.mjs detect motions=traj&placement=keep&sightings=all&ss=1&ssres=0.5&smooth=high` (`motion_traj.py check` inside); merged into `motions_d6.json` | `motions_chN.json`, `motions_d6.json` | yes |
+| tags (GPU, 2026-11-25) | `detect_tags.py`: the card and outfit per line by the tagger (docs/notes/match-algorithms.md); wins over cards where it decides | `card_tags.json` | yes |
+| states (GPU, 2026-11-25) | `detect_states.py`: face, motion, act + face combinations, options (a collar off); wins over motions where it decides | `states.json` | yes |
 | audio | `audio_cache.py` every kind (recordings, and the voice and anime clips the residuals subtract); `detect_bgm.py` and `detect_sfx.py` on the chapter's recordings; `detect_sfx_residual.py`; `score_voice_gaps.py cache` | `bgm_music.json`, `sfx_hits.json` (merged per recording), `sfx_residual.json`, `archive/audio_cache/` | music and effects yes; the rest feeds the manual D7 steps |
 | effects | `survey_events.py tracks` and `features` (the per-line survey `detect_fx.py` reads its sightings from); `fx_proxy.py build`; `detect_fx.py events`; `detect_quake.py scan`, `fx_library.py scan` on the chapter's recordings | `archive/detect/tracks` / survey files, `archive/proxy/`, `fx_events.json`, `quake_events.json`, `fx_scan_chN.json` | no: inputs of the reviews |
 | voices | D7, decided by measured thresholds: `detect_barks.py` on the chapter's recordings and `decide --chapter N`; `locate_grunts.py`, `score_voice_gaps.py score` and `decide` with `VOICE_CHAPTER=N` | `barks.json`, `voice_cues.json`, `voice_grunts.json`, `voice_gap_scores.json`, `voice_gaps.json` (other chapters' entries kept) | yes |
@@ -38,7 +47,7 @@ The **chapters** lane (`analysis/scripts/batch.sh`):
 - `chapter_pipeline.py status N` lists the stages.
 
 **Order and parallel work.** Three chains run in parallel after publish:
-- GPU chain: backgrounds, frame store, cards, variants, motions;
+- GPU chain: backgrounds, frame store, cards, tags, variants, motions, states;
 - CPU chain 1: audio, then voices;
 - CPU chain 2: effects, then text and commands (commands also waits for cards), then reviews.
 

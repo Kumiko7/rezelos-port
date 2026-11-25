@@ -77,6 +77,11 @@ scores cannot separate (`ch1-lock.md`).
 - The replaced values go to `_src.override.was`, with the reason.
 - `tag` (optional) groups entries a script writes, so it can rewrite them.
 
+**Weak and strong (2026-11-25).** An entry with `"weak": true` is applied as always, but the card and face matchers (`matcher_rules.py`) win over
+its character and motion where they decide. The 931 entries the model-made reviews wrote (reasons beginning `review` or `2026-11-24`) are weak. An entry without
+it is strong: the matchers do not touch that line's character or motion. New hand corrections are strong; leave `weak` out.
+`states_report.py N` lists the weak entries a matcher overruled.
+
 ### `links`: scene links
 
 Relinking a line that ends in FINISH:
