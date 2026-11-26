@@ -355,7 +355,12 @@ export class Player extends EventTarget {
       this.swapping = null;
       const id = ids[0], m = motions[0]?.trim();
       await withMotions(f => st.swapCharacter(ids, f), () => {
-        if (id && seen && line._src.card) {
+        if (id && line._src.state) {
+          // the face / motion matcher decided the line (matcher_rules.py): `motion` is what starts here, empty while the
+          // picture stays; a new card with nothing named takes its idle pose
+          if (m) st.playMotion(m);
+          else if (id !== before) st.playMotion(`AC_${id}__default`);
+        } else if (id && seen && line._src.card) {
           if (line._src.card_motion && m) st.playMotion(m);
           else if (line._src.card_idle || id !== before) st.playMotion(`AC_${id}__default`);
         } else if (id && m) st.playMotion(m);
