@@ -640,12 +640,12 @@
     "bg_picture": "adv_bg076a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru_gown01",
+    "character": "ram01\nrem01",
     "character_image": "",
-    "motion": "",
+    "motion": "\n",
     "voice": "advs_remram_002hon_020107",
     "video": "",
-    "talk_chara": "0\n1",
+    "talk_chara": "0\n0",
     "msg_text": "お客様……？",
     "msg_character": "ラム・レム",
     "command": [
@@ -692,7 +692,7 @@
       },
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.764,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "rem01\nsubaru01",
       "outfit_vote": {
         "subaru": {
@@ -700,7 +700,15 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "subaru_gown01",
+          "motion": "",
+          "talk_chara": "0\n1"
+        },
+        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: Ram (left) and Rem (right) stand together: the two-card layout."
+      }
     }
   },
   {
@@ -4196,7 +4204,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "（ああ……\n　やっぱきらきらしてるじゃねえか……！",
+    "msg_text": "（ああ……\n　やっぱきらきらしてるじゃねぇか……）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -4262,6 +4270,15 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "（ああ……\nやっぱきらきらしてるじゃねえか……！",
+        "classes": [
+          "ins_other",
+          "sub_other",
+          "え>ぇ"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_gown01",
         "clear",
@@ -4495,7 +4512,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "どうしたの？　、山の顔、何かついてる？",
+    "msg_text": "どうしたの？　私の顔、何かついてる？",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -4680,6 +4697,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "どうしたの？　、山の顔、何かついてる？",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "emilia_nemaki01",
         "best",
@@ -6157,6 +6181,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(誰の嫌がらせか知らねぇが、全部まとめて\n取り返して、吠え面かかせてやんよ)",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -6192,7 +6224,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "エミリアとの約束\n絶対に果たしてみせる。\nあの夜を乗り越えて",
+    "msg_text": "（エミリアとの約束、\n　絶対に果たしてみせる。\n　あの夜を乗り越えて――）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -6250,6 +6282,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "エミリアとの約束\n絶対に果たしてみせる。\nあの夜を乗り越えて",
+        "classes": [
+          "ins:、",
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -6399,7 +6439,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "俺をこの屋敷で、雇ってくれ」",
+        "msg_quote": "俺をこの屋敷で、雇ってくれ！",
         "msg_quote_subject": "使用人",
         "transition_list": [
           {
@@ -6467,7 +6507,7 @@
         ],
         "taken": 0,
         "replies": [
-          "俺をこの屋敷で、雇ってくれ」",
+          "俺をこの屋敷で、雇ってくれ！",
           "ご褒美は、エミリアたんを……なんつって"
         ],
         "shown": 5.0,
@@ -6535,6 +6575,9 @@
       "data_bg_music": "",
       "music": "bgm_adv_every04",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "俺をこの屋敷で、雇ってくれ」"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -6742,7 +6785,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "『死に戻り』の原因究明をすべく、再び\n使用人となるスバル。しかし、彼の思い通り\nには事は運ばず……",
+    "msg_text": "――『死に戻り』の原因究明をすべく、再び\n使用人となるスバル。しかし、彼の思い通り\nには事は運ばず……",
     "msg_character": "",
     "command": [
       "",
@@ -6797,6 +6840,13 @@
       "data_bg_music": "",
       "music": "bgm_adv_every01_cd2_04",
       "data_se": "",
+      "text_fix": {
+        "old": "『死に戻り』の原因究明をすべく、再び\n使用人となるスバル。しかし、彼の思い通り\nには事は運ばず……",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -6968,6 +7018,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ループ物のお約束、同じ道を通れば、\n物語は同じ場所へと帰結する――）",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -8352,7 +8409,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "（できる限り前と同じ流れをなぞる……\n　はずだったんだけど………",
+    "msg_text": "（できる限り前と同じ流れをなぞる……\n　はずだったんだけど……）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -8418,6 +8475,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(できる限り前と同じ流れをなぞる……\nはずだったんだけど………",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_nude01",
         "clear",
@@ -9789,7 +9854,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "レムとはまだあんましだけど。\nラムとは仲良くやってるよ",
+        "msg_quote": "レムとはまだあんましだけど、\nラムとは仲良くやってるよ",
         "msg_quote_subject": "素直に答える",
         "transition_list": [
           {
@@ -9813,7 +9878,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "まあ、ぼちぼちって感じかな?",
+        "msg_quote": "まあ、ぼちぼちって感じかな？",
         "msg_quote_subject": "適当に答える",
         "transition_list": [
           {
@@ -9857,8 +9922,8 @@
         ],
         "taken": 0,
         "replies": [
-          "レムとはまだあんましだけど。\nラムとは仲良くやってるよ",
-          "まあ、ぼちぼちって感じかな?"
+          "レムとはまだあんましだけど、\nラムとは仲良くやってるよ",
+          "まあ、ぼちぼちって感じかな？"
         ],
         "shown": 10.17,
         "next": [
@@ -9964,6 +10029,10 @@
           "あ>ぁ"
         ],
         "evidence": "A"
+      },
+      "choice_text": {
+        "0 reply": "レムとはまだあんましだけど。\nラムとは仲良くやってるよ",
+        "1 reply": "まあ、ぼちぼちって感じかな?"
       },
       "tags": [
         "roswaal_nude01",
@@ -12416,6 +12485,15 @@
       "data_motion": "AC_subaru01_act_odoroku",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(やっぱり出てきたな、パック……！\nここで俺はすかさず……！　)",
+        "classes": [
+          "ins_other",
+          "rep_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -12635,7 +12713,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "前回と同じ流れのままに進めようと考え\nていたスバルであったが、何やら様子がおか\nしく……",
+    "msg_text": "――前回と同じ流れのままに進めようと考え\nていたスバルであったが、何やら様子がおか\nしく……",
     "msg_character": "",
     "command": [
       "",
@@ -12683,6 +12761,13 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "前回と同じ流れのままに進めようと考え\nていたスバルであったが、何やら様子がおか\nしく……",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -14859,6 +14944,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ループ物のお約束、同じ道を通れば、\n物語は同じ場所へと帰結する――）",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -14968,6 +15060,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "（まあ、若干流れが変わっちまったが、\nまだギリギリ修正可能、なはず……）",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -16295,7 +16394,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "想定とは色々違ってしまった状況に戸惑\nいつつも、スバルはエミリアの専属執事とし\nて尽力する。",
+    "msg_text": "――想定とは色々違ってしまった状況に戸惑\nいつつも、スバルはエミリアの専属執事とし\nて尽力する。",
     "msg_character": "",
     "command": [
       "",
@@ -16343,6 +16442,13 @@
       "data_character": "emilia01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "想定とは色々違ってしまった状況に戸惑\nいつつも、スバルはエミリアの専属執事とし\nて尽力する。",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -16660,7 +16766,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "確かに!\nエミリアたん専属執事、ナツキ・スバルの\n腕の見せ所だな」",
+        "msg_quote": "確かに！\nエミリアたん専属執事、ナツキ・スバルの\n腕の見せ所だな！",
         "msg_quote_subject": "強気に",
         "transition_list": [
           {
@@ -16684,7 +16790,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "え?あ、ああ、そうだったな。\nわかった、じゃあ、い、いってくる",
+        "msg_quote": "え？　あ、ああ、そうだったな。\nわかった、じゃあ、い、いってくる",
         "msg_quote_subject": "弱気に",
         "transition_list": [
           {
@@ -16728,8 +16834,8 @@
         ],
         "taken": 0,
         "replies": [
-          "確かに!\nエミリアたん専属執事、ナツキ・スバルの\n腕の見せ所だな」",
-          "え?あ、ああ、そうだったな。\nわかった、じゃあ、い、いってくる"
+          "確かに！\nエミリアたん専属執事、ナツキ・スバルの\n腕の見せ所だな！",
+          "え？　あ、ああ、そうだったな。\nわかった、じゃあ、い、いってくる"
         ],
         "shown": 5.67,
         "next": [
@@ -16809,6 +16915,10 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "確かに!\nエミリアたん専属執事、ナツキ・スバルの\n腕の見せ所だな」",
+        "1 reply": "え?あ、ああ、そうだったな。\nわかった、じゃあ、い、いってくる"
+      },
       "tags": [
         "ram01",
         "best",
@@ -17060,7 +17170,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "言わずとも、それぐらいわかるでしょう",
+    "msg_text": "――。\n言わずとも、それぐらいわかるでしょう",
     "msg_character": "ラム",
     "command": [
       "",
@@ -17121,6 +17231,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "言わずとも、それぐらいわかるでしょう",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "ram01",
         "scene",
@@ -22070,7 +22187,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "民草のために鶴闘するエミリアたん……!\nやっぱり天使すぎる……",
+        "msg_quote": "民草のために鶴闘するエミリアたん……！\nやっぱり天使すぎる……",
         "msg_quote_subject": "感動する",
         "transition_list": [
           {
@@ -22115,7 +22232,7 @@
         "taken": 0,
         "replies": [
           "何となくでしか想像できねぇけど\n大変そうなのは伝わってくるな",
-          "民草のために鶴闘するエミリアたん……!\nやっぱり天使すぎる……"
+          "民草のために鶴闘するエミリアたん……！\nやっぱり天使すぎる……"
         ],
         "shown": 7.17,
         "next": [
@@ -22174,6 +22291,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "1 reply": "民草のために鶴闘するエミリアたん……!\nやっぱり天使すぎる……"
+      },
       "tags": [
         "emilia_nemaki01",
         "best",

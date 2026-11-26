@@ -1185,12 +1185,12 @@
     "bg_picture": "adv_bg086a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "roswaal_formal01",
+    "character": "ram01\nrem01",
     "character_image": "",
-    "motion": "",
+    "motion": "\n",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n1",
+    "talk_chara": "0\n0",
     "msg_text": "はーい",
     "msg_character": "ラム・レム",
     "command": [
@@ -1235,7 +1235,7 @@
       "bg_score": 0.944,
       "card": null,
       "card_score": 0.763,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "ram01\nroswaal01",
       "data_motion": "\nAC_roswaal01_act_egao",
       "outfit_vote": {
@@ -1244,7 +1244,15 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "roswaal_formal01",
+          "motion": "",
+          "talk_chara": "0\n1"
+        },
+        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: Ram (left) and Rem (right) stand together: the two-card layout."
+      }
     }
   },
   {
@@ -1959,7 +1967,7 @@
     "voice": "vo_adv_subaru,advk_subaru_kirare02",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "――はい？",
+    "msg_text": "はい？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -2027,6 +2035,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "――はい？",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -3028,7 +3043,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "LP\nちょうど今日のうちに買い出しに\n行く予定です",
+    "msg_text": "――？\nちょうど今日のうちに買い出しに\n行く予定です",
     "msg_character": "ラム",
     "command": [
       "",
@@ -3088,6 +3103,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "LP\nちょうど今日のうちに買い出しに\n行く予定です",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "ram01",
         "scene",
@@ -3166,7 +3188,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "なんだって?もしかして\nネズミでも出たのか?",
+        "msg_quote": "なんだって？　もしかして\nネズミでも出たのか？",
         "msg_quote_subject": "青任転嫁する",
         "transition_list": [
           {
@@ -3211,7 +3233,7 @@
         "taken": 1,
         "replies": [
           "うぐ……す、すみません。\n俺のせいです",
-          "なんだって?もしかして\nネズミでも出たのか?"
+          "なんだって？　もしかして\nネズミでも出たのか？"
         ],
         "shown": 6.33,
         "next": [
@@ -3264,6 +3286,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "1 reply": "なんだって?もしかして\nネズミでも出たのか?"
+      },
       "tags": [
         "ram01",
         "best",
@@ -12813,7 +12838,7 @@
     "voice": "advs_roswaal_002ros_010819",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "スバルくん、ちょっと森の方に用事が\nできたかーあら、それまで子供たちのことを\nよろしく頼んでいいかな？",
+    "msg_text": "スバルくん、ちょっと森の方に用事が\nできたかーぁら、それまで子供たちのことを\nよろしく頼んでいいかな？",
     "msg_character": "ロズワール",
     "command": [
       "",
@@ -12876,6 +12901,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "スバルくん、ちょっと森の方に用事が\nできたかーあら、それまで子供たちのことを\nよろしく頼んでいいかな？",
+        "classes": [
+          "あ>ぁ"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "roswaal01",
         "scene",

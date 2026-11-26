@@ -133,7 +133,17 @@ nothing here needs a detector rerun.
      - `anime picture or still`, `no recording`: nothing to match.
 
      Check each on a frame sheet. Fix by `lines` override: `character` and `motion` set to `''` for an empty screen,
-     or the right card. Chapters 0-4 had 141 such lines (78 in 0-1, 33 in 2, 4 in 3, 26 in 4), not checked yet.
+     or the right card; a line that is right as it is gets an override with its own values, so the list empties. Group
+     shots are several cards on one line (Chara2 / Chara3 layout, left to right). Lines with an override setting
+     `character` leave the list.
+
+     Chapters 0-4 had 141 such lines (78 in 0-1, 33 in 2, 4 in 3, 26 in 4). Chapters 1-3 were checked on 2026-11-26
+     (tag `unmatched-cards`, 92 entries): 30 empty screens, 22 the hooded Felt (citizen_hood01), group shots (the
+     thugs, Ram and Rem, Otto and Ricardo, the two guards, Puck beside Subaru, Ram beside Emilia), 3 big Puck, 13 right
+     as they were. Left: the 17 lines with no recording (nothing to check against) and chapter 4's 26.
+     Open: three dog beasts stand side by side in 2055, 2062 and 2912. The game's data never names a model twice on a
+     line, and there is no group model, so these lines show one urugarumu01 until the client's way of drawing three
+     is read.
    - **Lines the sheet leaves undecided** (no card at 1 s, a fade, an outfit that may be right in places) go into
      `archive/detect/review_hints.json` ({line key: {section, scenario_id, kind, why}}). The Haiku stage's `prefill`
      flags them. A note alone does not reach it.

@@ -1691,7 +1691,7 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
-    "character": "ram01",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -1739,7 +1739,7 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": null,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "",
       "outfit_vote": {
         "ram": {
@@ -1748,6 +1748,12 @@
       },
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
+      "override": {
+        "was": {
+          "character": "ram01"
+        },
+        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: nobody on screen: an empty, dark or black frame, or an effect over the background."
+      },
       "tags": [
         "",
         "open",
@@ -1767,7 +1773,7 @@
     "se": "",
     "character": "ram01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_ram01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1842,6 +1848,10 @@
         "F",
         0.043,
         -0.211
+      ],
+      "matched_from": [
+        "ram01",
+        ""
       ]
     }
   },
@@ -3772,7 +3782,7 @@
     "voice": "vo_adv_rem,advk_rem_demo",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "簡単に言っていますけど。\nかなりの数です。見分けもつきませんし\n正直、不可能に近いかと",
+    "msg_text": "簡単に言っていますけど、\nかなりの数です。見分けもつきませんし\n正直、不可能に近いかと――",
     "msg_character": "レム",
     "command": [
       "",
@@ -3846,6 +3856,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "簡単に言っていますけど。\nかなりの数です。見分けもつきませんし\n正直、不可能に近いかと",
+        "classes": [
+          "ins_other",
+          "。>、"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "scene",
@@ -5353,7 +5371,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "スバルくん、気を付けてください。\n魔獣の臭いが近くに",
+    "msg_text": "――！\nスバルくん、気を付けてください。\n魔獣の臭いが近くに",
     "msg_character": "レム",
     "command": [
       "",
@@ -5419,6 +5437,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "スバルくん、気を付けてください。\n魔獣の臭いが近くに",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "data_command": [
         "",
         "",
@@ -9089,7 +9114,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "くだらねぇ言い合いしてる場合か!\nレムは一刻を争う事態なんだぞ!",
+        "msg_quote": "くだらねぇ言い合いしてる場合か！\nレムは一刻を争う事態なんだぞ！",
         "msg_quote_subject": "レムの体",
         "transition_list": [
           {
@@ -9113,7 +9138,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "ちょっとは状況を考えろ!\nラムだっていつもの余裕が\nまったくないじゃねぇか!",
+        "msg_quote": "ちょっとは状況を考えろ！\nラムだっていつもの余裕が\nまったくないじゃねぇか！",
         "msg_quote_subject": "ラムの様子",
         "transition_list": [
           {
@@ -9157,8 +9182,8 @@
         ],
         "taken": 0,
         "replies": [
-          "くだらねぇ言い合いしてる場合か!\nレムは一刻を争う事態なんだぞ!",
-          "ちょっとは状況を考えろ!\nラムだっていつもの余裕が\nまったくないじゃねぇか!"
+          "くだらねぇ言い合いしてる場合か！\nレムは一刻を争う事態なんだぞ！",
+          "ちょっとは状況を考えろ！\nラムだっていつもの余裕が\nまったくないじゃねぇか！"
         ],
         "shown": 7.17,
         "next": [
@@ -9222,6 +9247,10 @@
           "src"
         ],
         "evidence": "A"
+      },
+      "choice_text": {
+        "0 reply": "くだらねぇ言い合いしてる場合か!\nレムは一刻を争う事態なんだぞ!",
+        "1 reply": "ちょっとは状況を考えろ!\nラムだっていつもの余裕が\nまったくないじゃねぇか!"
       },
       "tags": [
         "subaru_butler01",
@@ -10943,7 +10972,7 @@
     "voice": "advs_subaru_002ram_060516",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "俺とレムは、\nボタンを掛け違えていた……",
+    "msg_text": "（俺とレムは、\n　ボタンを掛け違えていた……）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -11013,6 +11042,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "俺とレムは、\nボタンを掛け違えていた……",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -11048,7 +11084,7 @@
     "voice": "advs_subaru_002ram_060517",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "それと似たようなことが、\nきっとラムとレムの間にもあるんだ",
+    "msg_text": "（それと似たようなことが、\n　きっとラムとレムの間にもあるんだ）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -11117,6 +11153,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "それと似たようなことが、\nきっとラムとレムの間にもあるんだ",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -11148,7 +11191,7 @@
     "voice": "advs_subaru_002ram_060518",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "俺とレムの誤解は解けたんだ。\nこの二人がわかり合えない\nはずがない……」",
+    "msg_text": "（俺とレムの誤解は解けたんだ。\n　この二人がわかり合えない\n　はずがない……）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -11216,6 +11259,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "俺とレムの誤解は解けたんだ。\nこの二人がわかり合えない\nはずがない……」",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -11321,6 +11372,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(だとしたら、俺にできるのは……）",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -12048,7 +12106,7 @@
     "voice": "advs_subaru_002ram_060526",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "じゃあさ、もうこれしかねえよ。\nラム",
+    "msg_text": "じゃあさ、もうこれしかねぇよ。\nラム――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -12118,6 +12176,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "じゃあさ、もうこれしかねえよ。\nラム",
+        "classes": [
+          "ins_other",
+          "え>ぇ"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -12276,7 +12342,7 @@
     "voice": "advs_ram_002ram_060529",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "なるほど。\nバルスにしては妙案かも知れないわね",
+    "msg_text": "――なるほど。\nバルスにしては妙案かも知れないわね",
     "msg_character": "ラム",
     "command": [
       "",
@@ -12346,6 +12412,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "なるほど。\nバルスにしては妙案かも知れないわね",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "ram01",
         "scene",
@@ -13523,7 +13596,7 @@
     "voice": "advs_rem_002ram_060542",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "姉、様…",
+    "msg_text": "姉、様……",
     "msg_character": "レム",
     "command": [
       "",
@@ -13592,6 +13665,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "姉、様…",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "scene",
@@ -14504,7 +14584,7 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "urugarumu_vo_growl01",
-    "character": "ram01",
+    "character": "urugarumu01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -14558,7 +14638,7 @@
       ],
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.738,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "subaru01\nram01",
       "outfit_vote": {
         "ram": {
@@ -14571,6 +14651,12 @@
       "se_onset": {
         "video": "sb_MqFiXTZaddU",
         "offset": -0.17
+      },
+      "override": {
+        "was": {
+          "character": "ram01"
+        },
+        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: three of the dog beasts (urugarumu01) side by side. One card: the game's data never names a model twice on a line, and how the client draws the three is not known (docs/notes/x4-chapter-pipeline.md)."
       }
     }
   },
@@ -15087,7 +15173,7 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
-    "character": "subaru_butler01",
+    "character": "urugarumu01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -15141,7 +15227,7 @@
       ],
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.739,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "subaru01\nram01",
       "outfit_vote": {
         "subaru": {
@@ -15149,7 +15235,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "subaru_butler01"
+        },
+        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: three of the dog beasts (urugarumu01) side by side. One card: the game's data never names a model twice on a line, and how the client draws the three is not known (docs/notes/x4-chapter-pipeline.md)."
+      }
     }
   },
   {
@@ -20049,7 +20141,7 @@
     "voice": "vo_adv_ram,advk_ram_hitei",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "喜ぶのはまだ早いわ。\n頭を潰したとはいえ、\n一匹たりとも逃すわけには一",
+    "msg_text": "喜ぶのはまだ早いわ。\n頭を潰したとはいえ、\n一匹たりとも逃すわけには――",
     "msg_character": "ラム",
     "command": [
       "",
@@ -20123,6 +20215,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "喜ぶのはまだ早いわ。\n頭を潰したとはいえ、\n一匹たりとも逃すわけには一",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "ram01",
         "best",
@@ -20303,7 +20402,7 @@
     "voice": "vo_adv_subaru,advg_subaru_douyou",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ラムリ？\n消耗してるところで、\n大技を使った反動か……！",
+    "msg_text": "ラム！？\n消耗してるところで、\n大技を使った反動か……！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -20376,6 +20475,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ラムリ？\n消耗してるところで、\n大技を使った反動か……！",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "clear",
@@ -21160,7 +21266,7 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "urugarumu_vo_growl01",
-    "character": "subaru_butler01",
+    "character": "urugarumu01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -21214,7 +21320,7 @@
       ],
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.738,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "subaru01\nram01",
       "outfit_vote": {
         "subaru": {
@@ -21227,6 +21333,12 @@
       "se_onset": {
         "video": "sb_MqFiXTZaddU",
         "offset": -0.24
+      },
+      "override": {
+        "was": {
+          "character": "subaru_butler01"
+        },
+        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: three of the dog beasts (urugarumu01) side by side. One card: the game's data never names a model twice on a line, and how the client draws the three is not known (docs/notes/x4-chapter-pipeline.md)."
       }
     }
   },
@@ -21242,7 +21354,7 @@
     "se": "",
     "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru_butler01_act_normal_w,AC_subaru_butler01_face_ikaru",
+    "motion": "AC_subaru_butler01_face_ikaru",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -22356,7 +22468,7 @@
     "voice": "vo_adv_subaru,advg_subaru_kougeki",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "おらあ！　クソ犬ども！\nお前らの大好きな餌が\n逃げちまうぜ！",
+    "msg_text": "――おらぁ！　クソ犬ども！\nお前らの大好きな餌が、\n逃げちまうぜ！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -22421,6 +22533,15 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "おらあ！　クソ犬ども！\nお前らの大好きな餌が\n逃げちまうぜ！",
+        "classes": [
+          "ins:、",
+          "ins_other",
+          "あ>ぁ"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "clear",
@@ -23108,7 +23229,7 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "urugarumu_vo_howl01",
-    "character": "ram01",
+    "character": "urugarumu01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -23162,7 +23283,7 @@
       ],
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.738,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "subaru01\nram01",
       "outfit_vote": {
         "ram": {
@@ -23175,6 +23296,12 @@
       "se_onset": {
         "video": "sb_MqFiXTZaddU",
         "offset": -0.29
+      },
+      "override": {
+        "was": {
+          "character": "ram01"
+        },
+        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: three of the dog beasts (urugarumu01) side by side. One card: the game's data never names a model twice on a line, and how the client draws the three is not known (docs/notes/x4-chapter-pipeline.md)."
       }
     }
   },

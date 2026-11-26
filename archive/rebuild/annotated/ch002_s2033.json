@@ -478,7 +478,7 @@
     "voice": "vo_adv_subaru,advg_subaru_warai",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "いずれエミリアたんにふさわしい。\n強くて賢くて金持ちな男になった暁には……$",
+    "msg_text": "いずれエミリアたんにふさわしい、\n強くて賢くて金持ちな男になった暁には……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -497,7 +497,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "白馬に乗って君をさらいにくるよ!",
+        "msg_quote": "白馬に乗って君をさらいにくるよ！",
         "msg_quote_subject": "白馬",
         "transition_list": [
           {
@@ -521,7 +521,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "カボチャの馬車で君を迎えにくるよ。",
+        "msg_quote": "カボチャの馬車で君を迎えにくるよ！",
         "msg_quote_subject": "カボチャの馬車",
         "transition_list": [
           {
@@ -561,8 +561,8 @@
         ],
         "taken": 0,
         "replies": [
-          "白馬に乗って君をさらいにくるよ!",
-          "カボチャの馬車で君を迎えにくるよ。"
+          "白馬に乗って君をさらいにくるよ！",
+          "カボチャの馬車で君を迎えにくるよ！"
         ],
         "shown": 6.67,
         "faces": [
@@ -663,6 +663,18 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "いずれエミリアたんにふさわしい。\n強くて賢くて金持ちな男になった暁には……$",
+        "classes": [
+          "tail_del_other",
+          "。>、"
+        ],
+        "evidence": "Q"
+      },
+      "choice_text": {
+        "0 reply": "白馬に乗って君をさらいにくるよ!",
+        "1 reply": "カボチャの馬車で君を迎えにくるよ。"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -2134,9 +2146,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "ram01\nrem01",
     "character_image": "",
-    "motion": "",
+    "motion": "\n",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2188,7 +2200,7 @@
       ],
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.743,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "rem01\nsubaru01",
       "outfit_vote": {
         "subaru": {
@@ -2196,7 +2208,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "subaru01",
+          "motion": ""
+        },
+        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: Ram (left) and Rem (right) stand together: the two-card layout."
+      }
     }
   },
   {
@@ -9806,7 +9825,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "あなたは、魔女教の関係者ですか？",
+    "msg_text": "――あなたは、魔女教の関係者ですか？",
     "msg_character": "レム",
     "command": [
       "",
@@ -9872,6 +9891,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "あなたは、魔女教の関係者ですか？",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "best",
@@ -9907,7 +9933,7 @@
     "voice": "vo_adv_subaru,advk_subaru_kirare02",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "魔女、教？　、知らねぇよ………\nそもそも、うちは代々……無宗教………",
+    "msg_text": "魔女、教？　知らねぇよ……\nそもそも、うちは代々……無宗教……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -9981,6 +10007,15 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "魔女、教？　、知らねぇよ………\nそもそも、うちは代々……無宗教………",
+        "classes": [
+          "del:…",
+          "del:…@end",
+          "del:、"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_tshirt01",
         "clear",

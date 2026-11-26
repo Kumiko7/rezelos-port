@@ -15,7 +15,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "牢名主の協力を取りつけたスバル。\nだが、脱獄するためには、まだ足りない。\n思考を巡らすスバルであったが……",
+    "msg_text": "――牢名主の協力を取りつけたスバル。\nだが、脱獄するためには、まだ足りない。\n思考を巡らすスバルであったが……",
     "msg_character": "",
     "command": [
       "",
@@ -68,6 +68,13 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "牢名主の協力を取りつけたスバル。\nだが、脱獄するためには、まだ足りない。\n思考を巡らすスバルであったが……",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -890,6 +897,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(前回は、早々に看守に\n見つかっちまったんだよな……)",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_prison01",
         "clear",
@@ -921,7 +936,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "苦労して塀の外に出ても、\nたぶん監視塔からはまる見えなんだ。",
+    "msg_text": "（苦労して塀の外に出ても、\n　たぶん監視塔からはまる見えなんだ）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -988,6 +1003,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "苦労して塀の外に出ても、\nたぶん監視塔からはまる見えなんだ。",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_prison01",
         "clear",
@@ -1090,6 +1113,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(見つからない……のは無理だ。\nなら、ラジオ体操のときみたいに\n別に目を引くものをつくる……？）",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_prison01",
         "clear",
@@ -5024,7 +5055,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "どうにか、鍵を手に入れられねぇかな?",
+        "msg_quote": "どうにか、鍵を手に入れられねぇかな？",
         "msg_quote_subject": "鍵を入手",
         "transition_list": [
           {
@@ -5048,7 +5079,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "どうにか、錠を壊せねぇかな?",
+        "msg_quote": "どうにか、錠を壊せねぇかな？",
         "msg_quote_subject": "錠を壊す",
         "transition_list": [
           {
@@ -5092,8 +5123,8 @@
         ],
         "taken": 0,
         "replies": [
-          "どうにか、鍵を手に入れられねぇかな?",
-          "どうにか、錠を壊せねぇかな?"
+          "どうにか、鍵を手に入れられねぇかな？",
+          "どうにか、錠を壊せねぇかな？"
         ],
         "shown": 5.33,
         "next": [
@@ -5201,6 +5232,10 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "どうにか、鍵を手に入れられねぇかな?",
+        "1 reply": "どうにか、錠を壊せねぇかな?"
+      },
       "tags": [
         "subaru_prison01",
         "clear",
@@ -6570,7 +6605,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "それは…",
+    "msg_text": "それは……",
     "msg_character": "オットー",
     "command": [
       "",
@@ -6622,6 +6657,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "それは…",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "override": {
         "was": {
           "bg_picture": "adv_bg146a_highroad"
@@ -8573,11 +8615,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
-      "override": {
-        "was": {
-          "msg_text": "そんなときのために用意したこの布で……」"
-        },
-        "reason": "review (the text stage's correction (text_fix.py), held for review: compare it with the bubble); checked on archive\\review\\3056\\shots\\line_82_fix1.png"
+      "text_fix": {
+        "old": "そんなときのために用意したこの布で……」",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
       },
       "tags": [
         "hetaro_prison01",

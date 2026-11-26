@@ -15,7 +15,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "脱獄の件を、オットーに持ちかけたスバ\nル。だが、冤罪を晴らせないままでは意味が\nないため、新たな情報を得ようと動き出す。",
+    "msg_text": "――脱獄の件を、オットーに持ちかけたスバ\nル。だが、冤罪を晴らせないままでは意味が\nないため、新たな情報を得ようと動き出す。",
     "msg_character": "",
     "command": [
       "",
@@ -63,6 +63,13 @@
       "data_bg_music": "",
       "music": "bgm_adv_comical03_cd2_08",
       "data_se": "",
+      "text_fix": {
+        "old": "脱獄の件を、オットーに持ちかけたスバ\nル。だが、冤罪を晴らせないままでは意味が\nないため、新たな情報を得ようと動き出す。",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -4539,7 +4546,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "仲間と脱獄計画を共有するため、スバル\nは食堂へやってくる。",
+    "msg_text": "――仲間と脱獄計画を共有するため、スバル\nは食堂へやってくる。",
     "msg_character": "",
     "command": [
       "",
@@ -4593,6 +4600,13 @@
       "data_character": "rem01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "仲間と脱獄計画を共有するため、スバル\nは食堂へやってくる。",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -6363,14 +6377,18 @@
         }
       },
       "override": {
-        "outfit_swap": "Tibby (ティビー: orange cat ears and tail, prison stripes) read as ram_childhood01 on 30 of her lines. Of the 64 lines read as ram01, ram_childhood01 or citizen_girl01, a frame each (1 s in) shows Tibby in stripes on 53 and no card or a fade on the rest; none shows Ram or the citizen girl (2026-11-23). Her 23 tibby01 lines are left to the Haiku stage.",
-        "was": {
-          "msg_text": "ティビー\nそれにしても下水管の在処まで\n教えてくれるなんて\nネズミさんたちは有能ですです"
-        },
-        "reason": "review (recording bubble has no name line before the text: the first line 'ティビー' was in msg_text); checked on archive\\review\\3046\\shots\\line_64_fix1.png"
+        "outfit_swap": "Tibby (ティビー: orange cat ears and tail, prison stripes) read as ram_childhood01 on 30 of her lines. Of the 64 lines read as ram01, ram_childhood01 or citizen_girl01, a frame each (1 s in) shows Tibby in stripes on 53 and no card or a fade on the rest; none shows Ram or the citizen girl (2026-11-23). Her 23 tibby01 lines are left to the Haiku stage."
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ティビー\nそれにしても下水管の在処まで\n教えてくれるなんて\nネズミさんたちは有能ですです",
+        "classes": [
+          "del_other",
+          "ins:、"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "tibby_prison01",
         "clear",
@@ -6425,7 +6443,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "おいおい、褒められてんのはネズミの方で、\nオットーじゃねぇぞ?",
+        "msg_quote": "おいおい、褒められてんのはネズミの方で、\nオットーじゃねぇぞ？",
         "msg_quote_subject": "指摘する",
         "transition_list": [
           {
@@ -6449,7 +6467,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "まったく有能すぎるネズ公たちだぜ」\nさすがオットーが見つけてきたネズミだ",
+        "msg_quote": "まったく有能すぎるネズ公たちだぜ！\nさすがオットーが見つけてきたネズミだ",
         "msg_quote_subject": "乗っかる",
         "transition_list": [
           {
@@ -6493,8 +6511,8 @@
         ],
         "taken": 0,
         "replies": [
-          "おいおい、褒められてんのはネズミの方で、\nオットーじゃねぇぞ?",
-          "まったく有能すぎるネズ公たちだぜ」\nさすがオットーが見つけてきたネズミだ"
+          "おいおい、褒められてんのはネズミの方で、\nオットーじゃねぇぞ？",
+          "まったく有能すぎるネズ公たちだぜ！\nさすがオットーが見つけてきたネズミだ"
         ],
         "shown": 5.0,
         "next": [
@@ -6598,6 +6616,10 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "おいおい、褒められてんのはネズミの方で、\nオットーじゃねぇぞ?",
+        "1 reply": "まったく有能すぎるネズ公たちだぜ」\nさすがオットーが見つけてきたネズミだ"
+      },
       "tags": [
         "otto_prison01",
         "best",
@@ -9599,6 +9621,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(とは言ったものの、脱獄のアイデアなんて\nそうそう浮かばないよな……）",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_prison01",
         "clear",
@@ -9981,6 +10011,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(となると、\nまずはどうやってそこまで穴を――",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_prison01",
         "clear",
@@ -10478,6 +10516,15 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(やべっ！\nまさか食堂での話、聞かれてたのか？　)",
+        "classes": [
+          "ins_other",
+          "rep_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "data_command": [
         "",
         "",
@@ -15051,7 +15098,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "仲間たちの協力を取り付けた、スバル。\n三日後の大虐殺を阻止すべく、脱獄の準備が\n始まる。",
+    "msg_text": "――仲間たちの協力を取り付けた、スバル。\n三日後の大虐殺を阻止すべく、脱獄の準備が\n始まる。",
     "msg_character": "",
     "command": [
       "",
@@ -15106,6 +15153,13 @@
       "data_motion": "AC_subaru01_act_bikkuri",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "仲間たちの協力を取り付けた、スバル。\n三日後の大虐殺を阻止すべく、脱獄の準備が\n始まる。",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -15717,7 +15771,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "に、に、さんし――！",
+    "msg_text": "にーに、さんし――！",
     "msg_character": "リカード",
     "command": [
       "",
@@ -15783,6 +15837,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "に、に、さんし――！",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "ricardo_prison01",
         "clear",
@@ -19463,7 +19524,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "みなさんが穴のところにくるのを\n見られないように注意する必要がありますがぐ",
+    "msg_text": "みなさんが穴のところに来るのを\n見られないように注意する必要がありますが",
     "msg_character": "ティビー",
     "command": [
       "",
@@ -19532,6 +19593,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "みなさんが穴のところにくるのを\n見られないように注意する必要がありますがぐ",
+        "classes": [
+          "sub_other",
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "tibby_prison01",
         "clear",
@@ -19794,7 +19863,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "体が鈍ってたら、\nいざってときに動けないだろうが、\nそのためにも適度な運動は必要だろ、",
+        "msg_quote": "体が鈍ってたら、\nいざってときに動けないだろうが！\nそのためにも適度な運動は必要だろ！",
         "msg_quote_subject": "熱く答える",
         "transition_list": [
           {
@@ -19862,7 +19931,7 @@
         ],
         "taken": 0,
         "replies": [
-          "体が鈍ってたら、\nいざってときに動けないだろうが、\nそのためにも適度な運動は必要だろ、",
+          "体が鈍ってたら、\nいざってときに動けないだろうが！\nそのためにも適度な運動は必要だろ！",
           "いや、別に意味なんかねぇよ。\n思いついたのがこれだったってだけでさ"
         ],
         "shown": 5.67,
@@ -19977,6 +20046,9 @@
           "ins:、"
         ],
         "evidence": "A"
+      },
+      "choice_text": {
+        "0 reply": "体が鈍ってたら、\nいざってときに動けないだろうが、\nそのためにも適度な運動は必要だろ、"
       },
       "tags": [
         "otto_prison01",
@@ -22981,7 +23053,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "石鹸だよ",
+    "msg_text": "――石鹸だよ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -23047,6 +23119,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "石鹸だよ",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_prison01",
         "clear",

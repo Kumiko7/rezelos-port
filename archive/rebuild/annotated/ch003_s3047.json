@@ -2995,7 +2995,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "なあ、最後に聞くぜ？\nオッサンも",
+    "msg_text": "――。\nなぁ、最後に聞くぜ？\nオッサンも――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -3064,6 +3064,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "なあ、最後に聞くぜ？\nオッサンも",
+        "classes": [
+          "ins_other",
+          "あ>ぁ"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_prison01",
         "clear",
@@ -3960,14 +3968,17 @@
       },
       "data_character": "subaru01",
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
-        "was": {
-          "msg_text": "ああ、看守の見回り時間と、\n経路を把握しててくれたオッサンのおかげだぐ"
-        },
-        "reason": "review (the text stage's correction (text_fix.py), held for review: compare it with the bubble); checked on archive\\review\\3047\\shots\\line_44_fix1.png"
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ああ、看守の見回り時間と、\n経路を把握しててくれたオッサンのおかげだぐ",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_prison01",
         "clear",
@@ -4820,7 +4831,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "シーツの布かなんかで、\nマスクを用意しといたほうがよかったかもなぐ",
+    "msg_text": "シーツの布かなんかで、\nマスクを用意しといたほうがよかったかもな",
     "msg_character": "スバル",
     "command": [
       "",
@@ -4889,6 +4900,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "シーツの布かなんかで、\nマスクを用意しといたほうがよかったかもなぐ",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_prison01",
         "clear",
@@ -6185,7 +6203,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "みんな、ここが正念場だ!\nなんとか乗りきろうぜ!",
+        "msg_quote": "みんな、ここが正念場だ！\nなんとか乗りきろうぜ！",
         "msg_quote_subject": "こらえろ！",
         "transition_list": [
           {
@@ -6253,7 +6271,7 @@
         ],
         "taken": 0,
         "replies": [
-          "みんな、ここが正念場だ!\nなんとか乗りきろうぜ!",
+          "みんな、ここが正念場だ！\nなんとか乗りきろうぜ！",
           null
         ],
         "shown": 5.17,
@@ -6356,6 +6374,9 @@
           "del:…@end"
         ],
         "evidence": "A"
+      },
+      "choice_text": {
+        "0 reply": "みんな、ここが正念場だ!\nなんとか乗りきろうぜ!"
       },
       "tags": [
         "ricardo_prison01",
@@ -10191,9 +10212,9 @@
     "bg_picture": "adv_bg185a_lake",
     "bg_music": "",
     "se": "",
-    "character": "governor01",
+    "character": "prisonguard01\nprisonguard02",
     "character_image": "",
-    "motion": "",
+    "motion": "\n",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -10239,7 +10260,7 @@
       "server_text": "―― おおおお！！",
       "data_bg": "adv_bg154a_prison",
       "bg_score": 0.75,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "otto01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
@@ -10266,7 +10287,14 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "override": {
+        "was": {
+          "character": "governor01",
+          "motion": ""
+        },
+        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: the two prison guards together: the stout one left, the thin one right."
+      }
     }
   },
   {
@@ -13407,6 +13435,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(チクショウ、水中でもお構いなしか……！\nけど、水で電流の効果は散ってる……）",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_prison01",
         "clear",
@@ -13740,6 +13776,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(……さみぃ……氷の中にいるみたいだ……\nそれに……息も……)",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_prison01",
         "clear",
@@ -13836,6 +13880,15 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(負け、るな……こんだけ泳いだなら……\n一度、息継ぎしても……！　)",
+        "classes": [
+          "ins_other",
+          "rep_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "data_command": [
         "",
         "",
