@@ -140,10 +140,16 @@ nothing here needs a detector rerun.
      Chapters 0-4 had 141 such lines (78 in 0-1, 33 in 2, 4 in 3, 26 in 4). Chapters 1-3 were checked on 2026-11-26
      (tag `unmatched-cards`, 92 entries): 30 empty screens, 22 the hooded Felt (citizen_hood01), group shots (the
      thugs, Ram and Rem, Otto and Ricardo, the two guards, Puck beside Subaru, Ram beside Emilia), 3 big Puck, 13 right
-     as they were. Left: the 17 lines with no recording (nothing to check against) and chapter 4's 26.
-     Open: three dog beasts stand side by side in 2055, 2062 and 2912. The game's data never names a model twice on a
-     line, and there is no group model, so these lines show one urugarumu01 until the client's way of drawing three
-     is read.
+     as they were. Left: chapter 4's 26.
+     The three dog beasts side by side in 2055, 2062 and 2912 are `urugarumu01` three times (Chara3); the viewer
+     loads one model instance per repeat (`stage.js` `model(id, copy)`). The game's data never names a model twice
+     on a line, so this follows the frames, not the client.
+   - **Lines with no recording** (`no recording`): dash-only bubbles (――――。) the reader cannot read, restored from
+     the server data by `build_sections.py`, so they have no sighting. They are on screen all the same: place each in
+     its recording between its neighbours by the bubble region's change cuts, then run the tagger (first stage, then
+     the background's renders) and `detect_states.Model.decide` on that span's frames. Chapters 0-2 had 17
+     (2026-11-26, tag `dash-lines`, the span and scores in each reason). The overrides name these lines by
+     `scenario_id` and text (`"video": null`, manual-overrides.md §2).
    - **Lines the sheet leaves undecided** (no card at 1 s, a fade, an outfit that may be right in places) go into
      `archive/detect/review_hints.json` ({line key: {section, scenario_id, kind, why}}). The Haiku stage's `prefill`
      flags them. A note alone does not reach it.

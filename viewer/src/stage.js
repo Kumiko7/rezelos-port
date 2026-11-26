@@ -349,9 +349,11 @@ export class Stage {
   }
 
   // ---- characters ----------------------------------------------------------
-  async model(id) {
-    if (!this.models.has(id)) {
-      this.models.set(id, Live2DModel.from(`/live2d/${id}/${id}.model3.json`, { autoInteract: false, autoUpdate: true })
+  // copy: the nth extra instance of the same model, for a cast that names it more than once (three dog beasts side by side)
+  async model(id, copy = 0) {
+    const key = copy ? `${id}#${copy}` : id;
+    if (!this.models.has(key)) {
+      this.models.set(key, Live2DModel.from(`/live2d/${id}/${id}.model3.json`, { autoInteract: false, autoUpdate: true })
         .then(m => {
           m.animator = new Animator(m, id);
           m.animator.timeScale = this.timeScale;     // the speed mode's Time.timeScale, also for a model loaded after it was set
@@ -363,7 +365,7 @@ export class Stage {
         })
         .catch(e => { console.warn('live2d', id, e); return null; }));
     }
-    return this.models.get(id);
+    return this.models.get(key);
   }
 
   // A model load can move the Cubism Core heap (Animator.heap): every model still on an older heap is given views on the
@@ -399,13 +401,13 @@ export class Stage {
     const key = ids.join('\n');
     if (key === this.castKey) return;
     await this.ready;
-    const models = await Promise.all(ids.map(id => this.model(id)));
+    const models = await Promise.all(ids.map((id, i) => this.model(id, ids.slice(0, i).filter(x => x === id).length)));
     this.cardLayer.removeChildren();
     this.castKey = key;
-    const before = new Set((this.cast || []).map(c => c.id));
+    const before = new Set((this.cast || []).map(c => c.model));
     this.cast = ids.map((id, slot) => ({ id, model: models[slot], slot })).filter(c => c.model);
     // a card that comes on starts in the controller's default state, the idle loop; one that stays keeps its motion
-    for (const c of this.cast) if (!before.has(c.id)) c.model.animator?.idle();
+    for (const c of this.cast) if (!before.has(c.model)) c.model.animator?.idle();
     this.current = this.cast[0] || null;
     for (const c of this.cast) {
       if (c.slot >= 3) continue;                       // Pos4/Pos5: parked off screen

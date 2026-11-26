@@ -10030,12 +10030,12 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "urugarumu_vo_growl01",
-    "character": "urugarumu01",
+    "character": "urugarumu01\nurugarumu01\nurugarumu01",
     "character_image": "",
-    "motion": "",
+    "motion": "\n\n",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "0\n0\n0",
     "msg_text": "グルルルゥ……！",
     "msg_character": "ウルガルムたち",
     "command": [
@@ -10094,9 +10094,11 @@
       },
       "override": {
         "was": {
-          "character": "subaru_butler01"
+          "character": "subaru_butler01",
+          "motion": "",
+          "talk_chara": "0\n0"
         },
-        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: three of the dog beasts (urugarumu01) side by side. One card: the game's data never names a model twice on a line, and how the client draws the three is not known (docs/notes/x4-chapter-pipeline.md)."
+        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: three of the dog beasts (urugarumu01) side by side: the three-card layout, one model instance per entry in the viewer (the game data never names a model twice on a line; how the client draws three is not known)."
       }
     }
   },
@@ -12897,12 +12899,12 @@
     "bg_picture": "adv_bg102a_forest",
     "bg_music": "",
     "se": "urugarumu_vo_growl01",
-    "character": "urugarumu01",
+    "character": "urugarumu01\nurugarumu01\nurugarumu01",
     "character_image": "",
-    "motion": "",
+    "motion": "\n\n",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "0\n0\n0",
     "msg_text": "グルルゥ……",
     "msg_character": "ウルガルムたち",
     "command": [
@@ -12963,9 +12965,11 @@
       },
       "override": {
         "was": {
-          "character": "subaru_butler01"
+          "character": "subaru_butler01",
+          "motion": "",
+          "talk_chara": "0\n0"
         },
-        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: three of the dog beasts (urugarumu01) side by side. One card: the game's data never names a model twice on a line, and how the client draws the three is not known (docs/notes/x4-chapter-pipeline.md)."
+        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: three of the dog beasts (urugarumu01) side by side: the three-card layout, one model instance per entry in the viewer (the game data never names a model twice on a line; how the client draws three is not known)."
       }
     }
   },
@@ -12979,9 +12983,9 @@
     "bg_picture": "adv_bg101a_forest",
     "bg_music": "",
     "se": "",
-    "character": "subaru_butler01",
+    "character": "urugarumuboss01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_urugarumuboss01_act_ikaru",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -13026,7 +13030,7 @@
         220
       ],
       "scene": 40,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "subaru01\nram01",
       "outfit_vote": {
         "subaru": {
@@ -13034,7 +13038,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "subaru_butler01",
+          "motion": ""
+        },
+        "reason": "2026-11-26 a dash-only bubble restored from the server data, which the reader cannot read: placed in sb_SGtq6Sy3SQM at 510.7-513.1 s between its neighbours (bubble changes), matched on those frames: urugarumuboss01 (tagger 0.51), first ikaru fit -0.28 lead 0.170."
+      }
     }
   },
   {
@@ -13561,9 +13572,9 @@
     "bg_picture": "adv_bg101a_forest",
     "bg_music": "",
     "se": "",
-    "character": "rem01",
+    "character": "rem_ogre01",
     "character_image": "",
-    "motion": "AC_rem01_act_egao",
+    "motion": "AC_rem_ogre01_face_odoroku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -13608,7 +13619,7 @@
         231
       ],
       "scene": 40,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "rem01\nsubaru01",
       "data_motion": "AC_rem01_act_egao\n",
       "outfit_vote": {
@@ -13617,7 +13628,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "rem01",
+          "motion": "AC_rem01_act_egao"
+        },
+        "reason": "2026-11-26 a dash-only bubble restored from the server data, which the reader cannot read: placed in sb_SGtq6Sy3SQM at 534.6-536.3 s between its neighbours (bubble changes), matched on those frames: rem_ogre01 (tagger 0.76), wide odoroku fit 0.98 lead 0.091."
+      }
     }
   },
   {
@@ -15153,12 +15171,12 @@
     "bg_picture": "adv_bg102a_forest",
     "bg_music": "",
     "se": "mudslide01",
-    "character": "urugarumu01",
+    "character": "urugarumu01\nurugarumu01\nurugarumu01",
     "character_image": "",
-    "motion": "",
+    "motion": "\n\n",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "0\n0\n0",
     "msg_text": "――ガァアアッ！",
     "msg_character": "ウルガルムたち",
     "command": [
@@ -15263,9 +15281,11 @@
       ],
       "override": {
         "was": {
-          "character": "rem01"
+          "character": "rem01",
+          "motion": "",
+          "talk_chara": "0\n0"
         },
-        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: three of the dog beasts (urugarumu01) side by side. One card: the game's data never names a model twice on a line, and how the client draws the three is not known (docs/notes/x4-chapter-pipeline.md)."
+        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: three of the dog beasts (urugarumu01) side by side: the three-card layout, one model instance per entry in the viewer (the game data never names a model twice on a line; how the client draws three is not known)."
       }
     }
   },
@@ -15575,12 +15595,12 @@
     "bg_picture": "adv_bg102a_forest",
     "bg_music": "",
     "se": "rem_arm_hit_body01",
-    "character": "urugarumu01",
+    "character": "urugarumu01\nurugarumu01\nurugarumu01",
     "character_image": "",
-    "motion": "",
+    "motion": "\n\n",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "0\n0\n0",
     "msg_text": "ギャウゥッ！",
     "msg_character": "ウルガルムたち",
     "command": [
@@ -15684,9 +15704,11 @@
       ],
       "override": {
         "was": {
-          "character": "rem01"
+          "character": "rem01",
+          "motion": "",
+          "talk_chara": "0\n0"
         },
-        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: three of the dog beasts (urugarumu01) side by side. One card: the game's data never names a model twice on a line, and how the client draws the three is not known (docs/notes/x4-chapter-pipeline.md)."
+        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: three of the dog beasts (urugarumu01) side by side: the three-card layout, one model instance per entry in the viewer (the game data never names a model twice on a line; how the client draws three is not known)."
       }
     }
   },
@@ -15702,7 +15724,7 @@
     "se": "",
     "character": "rem_ogre01",
     "character_image": "",
-    "motion": "AC_rem_ogre01_face_shinken_w",
+    "motion": "AC_rem_ogre01_act_normal_w,AC_rem_ogre01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",

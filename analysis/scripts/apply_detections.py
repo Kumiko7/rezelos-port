@@ -1426,7 +1426,15 @@ def apply_line_overrides(lines, entries, stats):
     set without a motion takes the line's motion over to the new model (motion_for)."""
     by_key = line_keys(lines)
     for e in entries:
-        x = find_line(by_key, e, stats, 'line')
+        if e.get('video') is None:
+            # a line no recording sighting names (a dash-only bubble restored from the server data, 2026-11-26): its
+            # scenario_id, checked against the line's text (ids move when a rebuild finds or merges a line)
+            x = next((y for y in lines if y['scenario_id'] == e['scenario_id'] and y['msg_text'] == e['text']), None)
+            if not x:
+                stats['line not found'] += 1
+                print('override: no line', e.get('section'), e['scenario_id'], repr(e['text']))
+        else:
+            x = find_line(by_key, e, stats, 'line')
         if not x:
             continue
         src = x.setdefault('_src', {})

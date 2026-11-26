@@ -25,6 +25,11 @@ overrides last, after every detection overlay, on every run, so a correction sur
 every copy of every line, so an entry survives a rebuild that renumbers lines; `rekey_ids.py` updates the ids. A
 mismatch prints `override: no line ...` and the entry is skipped: look for it in the apply log.
 
+A `lines` entry for a line no recording names (a dash-only bubble restored from the server data) has `"video": null,
+"t": null` and the line's `text` (its `msg_text`); the apply finds it by `section`, `scenario_id` and that text, so a
+rebuild that moves the ids prints `override: no line` instead of setting the wrong line. Put the span the line was
+placed at in the reason (x4-chapter-pipeline.md, "Lines with no recording").
+
 `analysis/scripts/override_stub.py` prints the entries ready to paste:
 
 ```bash

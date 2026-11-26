@@ -11,7 +11,9 @@ files = [f for n in ((0, 1) if arg == '01' else (int(arg),)) for f in ml.chapter
 mine = set(files)
 T = {k: e for k, e in ml.jload(os.path.join(ml.DETECT, 'card_tags.json'))['lines'].items() if e['section'] in mine}
 S = {k: e for k, e in ml.jload(os.path.join(ml.DETECT, 'states.json'))['lines'].items() if e['section'] in mine}
-OV = {(e['video'], round(e['t'], 2)): e for e in ml.jload(os.path.join(ml.ROOT, 'analysis', 'overrides', 'lines.json'))['lines'] if e['section'] in mine}
+OVL = [e for e in ml.jload(os.path.join(ml.ROOT, 'analysis', 'overrides', 'lines.json'))['lines'] if e['section'] in mine]
+OV = {(e['video'], round(e['t'], 2)): e for e in OVL if e.get('video')}
+OV_ID = {(e['section'], e['scenario_id']) for e in OVL if not e.get('video') and 'character' in e['set']}     # lines no sighting names
 out = []
 L = ml.lines(files)
 out.append(f'{len(files)} sections, {len(L)} lines that can show a card')
@@ -27,7 +29,7 @@ for f in files:
     for x in json.load(open(p, encoding='utf-8')) if os.path.exists(p) else []:
         s = x.get('_src') or {}
         cast = x['character'].strip()
-        if cast and not s.get('state') and 'character' not in (OV.get((s.get('video'), round(s['t'], 2) if s.get('t') is not None else None)) or {}).get('set', {}):
+        if cast and not s.get('state') and (f, x['scenario_id']) not in OV_ID and 'character' not in (OV.get((s.get('video'), round(s['t'], 2) if s.get('t') is not None else None)) or {}).get('set', {}):
             # a card the face matcher never ran on: it is the older detectors' (or the build's) and may show nobody
             key = f"{s.get('video')}|{s.get('t')}"
             e = S.get(key)
