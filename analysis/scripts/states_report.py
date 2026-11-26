@@ -21,11 +21,21 @@ no_frame = [l for l in L if l['key'] not in T]
 if no_frame:
     out.append(f'{len(no_frame)} lines have no stored frame')
 over = collections.Counter()
-conflict = []
+conflict, unmatched = [], []
 for f in files:
     p = os.path.join(ml.ANN, f)
     for x in json.load(open(p, encoding='utf-8')) if os.path.exists(p) else []:
         s = x.get('_src') or {}
+        cast = x['character'].strip()
+        if cast and not s.get('state'):
+            # a card the face matcher never ran on: it is the older detectors' (or the build's) and may show nobody
+            key = f"{s.get('video')}|{s.get('t')}"
+            e = S.get(key)
+            why = ('several cards' if '\n' in cast else 'no recording' if not s.get('video')
+                   else 'anime picture or still' if (x.get('bg_picture') or '').startswith(('adv_pic_', 'adv_still_'))
+                   else f"no face of any card there (matcher tried {e['card']})" if e and e['card'] != cast
+                   else 'no matcher reading')
+            unmatched.append(f"{f} {x['scenario_id']}  {cast.replace(chr(10), '+')!r} {x['motion']!r}  {why}  {key}  tags {s.get('tags')}")
         if s.get('matched_from'):
             over['lines whose card or motion the matchers changed'] += 1
             key = f"{s.get('video')}|{s.get('t')}"
@@ -43,6 +53,8 @@ for how in ('review', 'tie', 'empty'):
     out += [f"{e['section']} {e['sid']}  {e['card']}  {(e.get('body') + '+') if e.get('body') else ''}{e['state']} fit {e['fit']} lead {e['lead']}  {e.get('alts', [])[:3]}" for e in R]
 out.append(f'\n== a weak override overruled ({len(conflict)})')
 out += conflict
+out.append(f'\n== card the matchers never ran on: check by hand ({len(unmatched)})')
+out += unmatched
 text = '\n'.join(out) + '\n'
 if '--out' in sys.argv:
     with open(sys.argv[sys.argv.index('--out') + 1], 'w', encoding='utf-8') as fh:

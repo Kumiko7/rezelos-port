@@ -121,6 +121,19 @@ nothing here needs a detector rerun.
      - 痩せた囚人 subaru_prison01 -> prisoner02 (75);
      - Tibby read as Ram, young Ram or the citizen girl -> tibby_prison01 (64);
      - 3033 scene 60's winter coat -> stripes.
+   - **Cards the matchers never ran on** (2026-11-26): `archive/detect/batch/chN/states_report.txt`, last section
+     (`states_report.py N`; chapters 0-1: `01`). These keep the older detectors' or the build's card and motion,
+     which is often wrong, mostly because nobody is on screen:
+     - `no face of any card there`: the tagger's best card has no face in the frames, so the old card stays. Usually
+       an empty room, a dark or black screen, or an effect over the frame (1003:48 shows an empty storeroom, the old
+       card Subaru);
+     - `no matcher reading`: no frame was read, or the card is not a model the matchers know;
+     - `several cards`: cards standing together (1001's three thugs). A one-card line in such a scene cannot show
+       them (1002:275);
+     - `anime picture or still`, `no recording`: nothing to match.
+
+     Check each on a frame sheet. Fix by `lines` override: `character` and `motion` set to `''` for an empty screen,
+     or the right card. Chapters 0-4 had 141 such lines (78 in 0-1, 33 in 2, 4 in 3, 26 in 4), not checked yet.
    - **Lines the sheet leaves undecided** (no card at 1 s, a fade, an outfit that may be right in places) go into
      `archive/detect/review_hints.json` ({line key: {section, scenario_id, kind, why}}). The Haiku stage's `prefill`
      flags them. A note alone does not reach it.
