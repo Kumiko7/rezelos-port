@@ -36,6 +36,7 @@ MAX_IDLE = 0.7           # (no new motion is often right: only flag it when near
 # motion_suspect (motions rendered alike) fails a section above 1% of its lines (at least 2):
 # the 2026-11 breakage hit 1,142 lines; one glitched line in 249 is not the renders breaking
 MIN_CARD = 0.6           # apply_detections.CARD_MIN
+OPEN_SET_MIN = 0.8       # apply_detections.OPEN_SET_MIN: an open-set pick (outside the line's cast) under it is not applied
 MIN_CONFIDENT = 0.3      # share of lines with a confident card: below it the renders don't match
                          # the recordings at all (2026-11-04: cards run before the backgrounds
                          # were applied, so characters were lit for the wrong scene: 0-20%)
@@ -59,14 +60,18 @@ def check_cards(cards):
         names = collections.Counter(motion_name(r) for r in moved)
         top, count = names.most_common(1)[0] if names else ('-', 0)
         share = count / len(moved) if moved else 0
-        suspect = sum(1 for r in moved if r.get('motion_suspect'))
+        # only lines whose card the apply would take: a weak open-set guess is a card that is not there (2026-11-27,
+        # 5041: typhon01 at 0.61 for an off-centre Subaru, on 5 lines; its motions score alike against a frame without it)
+        kept = [r for r in moved if (r.get('card_score') or 0) >= (OPEN_SET_MIN if r.get('open_set') else MIN_CARD)]
+        suspect = sum(1 for r in kept if r.get('motion_suspect'))
+        dropped = sum(1 for r in moved if r.get('motion_suspect')) - suspect
         weak = sum(1 for r in lines if (r.get('card_score') or 0) < MIN_CARD)
         all_lines, all_weak = all_lines + len(lines), all_weak + weak
-        bad = share > (MAX_IDLE if top == 'idle' else MAX_SHARE) or suspect > max(2, 0.01 * len(moved))
+        bad = share > (MAX_IDLE if top == 'idle' else MAX_SHARE) or suspect > max(2, 0.01 * len(kept))
         low = bool(lines) and 1 - weak / len(lines) < MIN_CONFIDENT
         ok &= not bad
         print(f"{'FAIL' if bad else 'low ' if low else 'ok  '} {f:20s} {len(lines):4d} lines  top motion {top} {share:.0%}"
-              f"  suspect {suspect}  weak cards {weak}" + ('  (few confident cards: a screen effect, or broken renders?)' if low else ''))
+              f"  suspect {suspect}" + (f" (+{dropped} on unapplied cards)" if dropped else '') + f"  weak cards {weak}" + ('  (few confident cards: a screen effect, or broken renders?)' if low else ''))
     if all_lines and 1 - all_weak / all_lines < MIN_CONFIDENT:
         print(f'FAIL cards overall: {all_lines - all_weak} of {all_lines} lines with a confident card (renders broken?)')
         ok = False

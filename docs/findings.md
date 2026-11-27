@@ -1078,6 +1078,14 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
   composed into straightbet's layout (`normalize_recording.py`, prefix `st_`): text and cards at 0.7067, backgrounds 0.664,
   pictures 0.941 of the 864-px phone, about the same middle. On 4011 built from them alone every stage scores as on
   straightbet's (OCR 0.928 / 0.926, cards 0.810 / 0.816, backgrounds 183/183, confident motions 36/40).
+- **Chapter 5's cards failed the sanity check on readings the apply drops (2026-11-27).** `check_detect.py` failed 5041 on
+  5 lines whose motions "rendered alike". Every flagged line in the chapter (9) was typhon01, an open-set guess at
+  0.61-0.62 (runner-up green01 0.58-0.59) where the frame shows Subaru standing lower and further right than the centred
+  render. Typhon is in no section's data. Against a frame without it, its motions score alike, so the canary fired.
+  The apply never takes an open-set pick under `OPEN_SET_MIN` (0.8), so these readings were harmless. Chapter 5 itself is
+  healthy: card score median 0.862 (chapter 4: 0.832), 95% confident (94%). The check now counts suspects only on lines
+  whose card the apply would take, and prints the others as `(+n on unapplied cards)`. Chapter 4's results still pass.
+  The cards stage resumed from the saved detection (`cards.detected`), so nothing was detected again.
 - **Event chapters cannot use the scene-card build (2026-11-23).** 910, 912, 915, 916 and 917 are read (122 recordings)
   but the master data has no `AdventureScene` entries for them: each event section is one scene (scene id = section id
   + 0001), and the cached `AdventureSceneProgress` flowcharts are empty. The recordings' title cards are the episode's
