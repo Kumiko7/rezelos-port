@@ -1092,6 +1092,14 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
   pass in 2.3 minutes. So it is not the phone captures' data: a long-lived page lost a request. Its other warnings are
   Pixi deprecation stacks, harmless. `chapter_pipeline.py`'s motions stage now resumes from the shards a cut-off run
   leaves and detects only the missing sections.
+- **The `???` speaker mapped to a card, learned across chapters (2026-11-27).** Chapter 6's cards apply stopped on the lock:
+  ch000_s1:19 and ch001_s1009:83 would change subaru01 -> citizen_hood01. Both are `???` lines no matcher read. The apply's
+  speaker rule casts such a line from the family its label usually shows (`speaker_families`, learned from every
+  chapter's clear readings), and chapters 5-6's readings made `???` citizen_hood. `???` is whoever is not named yet,
+  so it now maps to nobody (`UNNAMED`). Then the line keeps its cast from the data. On the frames: 19 shows a light orb
+  (no card) and 83 shows Elsa as a black silhouette (tagger: empty 0.936; the server data lists nobody). Both have
+  overrides with an empty cast (tag `unnamed-speaker`), applied with --relock. Only those two lines moved in chapters
+  0-3. The structure check is unchanged, and two applies are identical.
 - **Event chapters cannot use the scene-card build (2026-11-23).** 910, 912, 915, 916 and 917 are read (122 recordings)
   but the master data has no `AdventureScene` entries for them: each event section is one scene (scene id = section id
   + 0001), and the cached `AdventureSceneProgress` flowcharts are empty. The recordings' title cards are the episode's

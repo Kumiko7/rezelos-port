@@ -117,6 +117,9 @@ OUTFIT_SWITCH, OUTFIT_BIAS, OUTFIT_RUN_MIN = 0.1, 0.005, 2
 OUTFIT_RUNS = []                        # every non-base run outfit_path picked (for the report and tuning)
 SPEAKER_TIE = 0.05                      # a runner-up this close that is the speaker wins
 SPEAKER_MIN = 3                         # clear-cut readings a speaker label needs before it maps to a family
+# labels that stand for whoever is not named yet: they map to no family. 2026-11-27: ??? had mapped to Subaru, then
+# chapters 5-6's readings made it citizen_hood, which moved two locked lines (a light orb, Elsa's silhouette)
+UNNAMED = re.compile(r'^[?？]+$')
 BLACK, FOG, FOG_MIN = 'adv_bg001_black', 'adv_ef_black_fog:a', 0.005
 # speaker labels OCR misread (each next to the correct label, which is far more frequent)
 NAME_FIXES = {'コリウス': 'ユリウス', '巨大な体躯の老': '巨大な体躯の老人', '巨大な体躯の老ノ': '巨大な体躯の老人',
@@ -507,7 +510,7 @@ def speaker_families(cards, source=None):
     # at least SPEAKER_MIN clear-cut readings: 痩せぎすなチンピラ -> Subaru and トン -> Wilhelm rested on 2 each, and the
     # frames of unread 痩せぎすなチンピラ lines (1003) show the thug, as the server's speaker flags say (2026-11-17)
     return {who: c.most_common(1)[0][0] for who, c in seen.items()
-            if c.most_common(1)[0][1] >= 0.5 * sum(c.values()) and sum(c.values()) >= SPEAKER_MIN}
+            if not UNNAMED.match(who) and c.most_common(1)[0][1] >= 0.5 * sum(c.values()) and sum(c.values()) >= SPEAKER_MIN}
 
 
 STOP, UNKNOWN = 'stop', None
