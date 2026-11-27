@@ -87,6 +87,12 @@ def fam(v):
     return 'k' if v[0].isdigit() else 'sb'
 
 
+def is_phone(v):
+    # the story channel's phone captures (chapters 5-8): that client shows choices as a swipe picker and never draws the
+    # 分岐発生 banner (2026-11-27: max template correlation 0.47-0.50 on all 24 route sightings, none on the frames)
+    return v.startswith('st_')
+
+
 def rl(x, k=2):
     return None if x is None else round(float(x), k)
 
@@ -128,7 +134,7 @@ def junction(lines, by_video):
             te = tr[i0:i1, CI['telop']]
             sg = dict(video=v, t=t, frames=best[2] if best else 0, run_start=rl(best[0] - t) if best else None,
                       run_len=rl(best[1] - best[0]) if best else None, max_corr=rl(te.max() if len(te) else 0, 3),
-                      banner=bool(best and best[2] >= BANNER_FRAMES), fam=fam(v))
+                      banner=bool(best and best[2] >= BANNER_FRAMES), fam=fam(v), phone=is_phone(v))
             rec['sightings'].append(sg)
         out[rec['key']] = rec
     unattributed = [dict(video=v, start=rl(a), frames=n) for v, R in runs.items() for a, b, n in R
@@ -380,7 +386,13 @@ def cmd_detect(args):
 
 def jn_decision(rec):
     """(apply, confidence, note) of setjunction on one choice line from its sightings."""
-    sg = rec['sightings']
+    sg = [s for s in rec['sightings'] if not s.get('phone')]
+    if not sg:
+        # seen on phone captures only, which cannot show the banner: a route choice gets it from its choice record (the
+        # banner was on 61 of 61 route sightings and 2 of 1,084 dialogue-choice sightings of straightbet and くりあ)
+        if rec['has_choice_record'] and rec['route']:
+            return True, 'medium', 'phone captures only (no banner in that client): a route choice record'
+        return None
     yes = [s for s in sg if s['banner']]
     no = [s for s in sg if not s['banner']]
     if not yes:

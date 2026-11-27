@@ -1100,6 +1100,30 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
   (no card) and 83 shows Elsa as a black silhouette (tagger: empty 0.936; the server data lists nobody). Both have
   overrides with an empty cast (tag `unnamed-speaker`), applied with --relock. Only those two lines moved in chapters
   0-3. The structure check is unchanged, and two applies are identical.
+- **Two command detectors did not fit the phone captures (2026-11-27, chapter 6's commands stage failed check_detect).**
+  - setjunction: the 分岐発生 banner was on 85% of 33 route lines. All 5 misses were route lines seen on `st_` only, and every
+    phone sighting tops out at 0.47-0.50 template correlation (straightbet and くりあ: 0.95-1.0). The phone client shows
+    choices as a swipe picker and draws no banner: nothing appears in the -1..8 s window on the frames. `detect_commands.py`
+    now marks phone sightings `phone` (no banner reading). A route line seen only there gets setjunction from its choice
+    record (medium confidence). On straightbet and くりあ the banner was on 61 of 61 route sightings and 2 of 1,084
+    dialogue-choice sightings. `check_detect.py` measures the banner only on sightings that can show it.
+  - playfx cut-ins: 17 events scored in the 0.83-0.88 band that should be empty, all `st_`. The phone captures draw the
+    item picture larger in the normalised frame: the best scale is 0.13, outside the 0.10-0.12 fitted on straightbet. At
+    0.13 real phone cut-ins score 0.96-0.99, against 0.84-0.89 before, so some were missed under 0.85 (058's sword at
+    0.841). False matches stay flat across scales (054 at 0.83 on every scale). `detect_cutin.py` scores `st_` events at
+    0.12-0.14 and re-scores entries made at the old scales. On a sample of 334 phone events (the band ones plus 250
+    random), the band empties: 0 in [0.83, 0.9). The scoring now runs in a process pool (1.8 s an event).
+    The full re-score (5,749 phone events) left 2 in the band: item 039, the cat doll, the same cut-in on both choice
+    paths of 6061. It sits under the library's sepia tint, which holds the colour match at 0.84. A grayscale match
+    lifts it to 0.89 but lifts the false 082 / 054 matches to 0.83-0.86 too, so grayscale is no fix. Both are read by
+    hand: `check_detect.CUTIN_READ` (out of the gap count) and `detect_cutin.HAND` (applied).
+    Then the ambiguity check caught a second tinted cut-in: a book in the sepia hallway, seen on both choice paths.
+    The colour match picks the blue book 084 (0.962 against 0.913). The shape match picks the red book 034 (grayscale
+    0.985 against 0.972), and the strip's cover shows 034's plate. `HAND` names the item, so both sightings agree on
+    034. Two sightings that disagree would make the line a conflict, and it would be dropped.
+  - The commands stage keeps a `commands.detected` mark, and it merges only its own chapter's lines. So a detector
+    change needs the marks of every chapter it touches cleared (here chapters 5 and 6: `commands.detected`,
+    `commands.done`, `reviews.done`, `final.done`).
 - **Event chapters cannot use the scene-card build (2026-11-23).** 910, 912, 915, 916 and 917 are read (122 recordings)
   but the master data has no `AdventureScene` entries for them: each event section is one scene (scene id = section id
   + 0001), and the cached `AdventureSceneProgress` flowcharts are empty. The recordings' title cards are the episode's

@@ -50,4 +50,7 @@ by the test's time limit. Not tested: commands, reviews and variants, which need
   matching itself has the phone geometry but found no clip to be tested on.
 - `detect_bg.py` accepts an anime picture outside the chapter's clip parts at >= 0.93 (the chapter has no clips to name parts).
 - Points and effects read the same panel places; a card reaching past x 102-712 is cut off.
+- **No 分岐発生 banner.** The phone client shows choices as a swipe picker and draws no banner. A route line seen only on
+  phone captures takes setjunction from its choice record (`detect_commands.is_phone`, 2026-11-27).
+- **Cut-in pictures are larger.** Matched at 0.12-0.14 of the item texture (straightbet: 0.10-0.12; `detect_cutin.PHONE_SCALES`).
 - Chapters 910-920 and the story channel's chapters 1-4 stay unread (`READ_ST` in `batch.sh`).

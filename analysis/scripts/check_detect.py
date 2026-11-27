@@ -134,14 +134,18 @@ MIN_WIPES = 3            # wipe-like mid-scene sightings at x1 (the detector mus
 def check_commands(raw):
     ok = True
     J, W = raw['junction'], raw['wipes']
-    route = [r for r in J['lines'].values() if r['has_choice_record'] and r['route']]
-    dial = [r for r in J['lines'].values() if r['has_choice_record'] and not r['route']]
-    share = lambda rs: sum(all(s['banner'] for s in r['sightings']) for r in rs) / max(1, len(rs))
+    # only sightings that can show the banner: the phone captures' client never draws it (detect_commands.is_phone)
+    seen = lambda r: [s for s in r['sightings'] if not s.get('phone', s['video'].startswith('st_'))]
+    phone_only = sum(1 for r in J['lines'].values() if r['has_choice_record'] and not seen(r))
+    route = [r for r in J['lines'].values() if r['has_choice_record'] and r['route'] and seen(r)]
+    dial = [r for r in J['lines'].values() if r['has_choice_record'] and not r['route'] and seen(r)]
+    share = lambda rs: sum(all(s['banner'] for s in seen(r)) for r in rs) / max(1, len(rs))
     sights = [s for r in J['lines'].values() for s in r['sightings']]
     blips = sum(1 for s in sights if 0 < s['frames'] < 30) / max(1, len(sights))
     bad = share(route) < MIN_ROUTE_BANNER or share(dial) > MAX_DIALOGUE_BANNER or blips > MAX_BLIPS
     ok &= not bad
-    print(f"{'FAIL' if bad else 'ok  '} setjunction: banner on {share(route):.0%} of {len(route)} route lines, {share(dial):.1%} of {len(dial)} dialogue choices, blips {blips:.1%} of {len(sights)} sightings")
+    print(f"{'FAIL' if bad else 'ok  '} setjunction: banner on {share(route):.0%} of {len(route)} route lines, {share(dial):.1%} of {len(dial)} dialogue choices, blips {blips:.1%} of {len(sights)} sightings"
+          f"; {phone_only} choice lines seen on phone captures only (no banner there)")
     ctx = W['boundaries_by_context']
     for fam in ('k', 'sb'):
         c = ctx.get(fam + '|mid', {})
@@ -170,6 +174,10 @@ MIN_CUTIN_ITEMS = 5      # distinct item pictures found: 7
 CUTIN_READ = {
     'sb_36LevUGpk94|538.667#0': 'no cut-in in 537.6-541.2 s: Mimi under the white dream vignette, whose dark oval of night '
                                 'scene matched the ghost ship (082) at 0.833, under MIN_CUTIN_SCORE (chapter 4, 第23話)',
+    'st_8870kE6LxHE|758.167#0': 'the red book 034 under the sepia tint of the hallway: its cover shows 034s plate; the colour match picks the blue book 084 (0.962 / 0.913), the shape match 034 (gray 0.985 / 0.972); both choice paths of the line',
+    'st_xNO5KvG9Oo8|777.833#0': 'the red book 034 under the sepia tint of the hallway: its cover shows 034s plate; the colour match picks the blue book 084 (0.962 / 0.913), the shape match 034 (gray 0.985 / 0.972); both choice paths of the line',
+    'st_GZoX5YSvgJo|593.833#1': 'item 039 (the cat doll) on the strip, under the sepia tint of the library, which holds the colour match at 0.84 (grayscale lifts the false 082 / 054 matches as far, so it is no fix; chapter 6, 6061, both choice paths)',
+    'st_wlCTyARtGSg|583.500#1': 'item 039 (the cat doll) on the strip, under the sepia tint of the library, which holds the colour match at 0.84 (grayscale lifts the false 082 / 054 matches as far, so it is no fix; chapter 6, 6061, both choice paths)',
 }
 
 
