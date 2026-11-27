@@ -44,8 +44,12 @@ The **chapters** lane (`analysis/scripts/batch.sh`):
 - `batch.sh status` (or `batch.bat status` from a Windows shell) shows each lane and chapter.
 - A failed stage stops the lane at that chapter (`batch.sh status` shows `stopped: <stage> failed`).
   - Read the end of its log (`<stage>.log`), fix the cause, then run `batch.sh start chapters` (or `batch.bat`).
-  - Stages already done are skipped. The backgrounds and motions stages keep a `.detected` mark, so a failed check
+  - Stages already done are skipped. The backgrounds, cards and motions stages keep a `.detected` mark, so a failed check
     reruns only the check.
+  - A motions run that dies partway (2026-11-27, chapter 5: two of the four pages failed with "Failed to fetch" after
+    about 70 minutes; their sections ran clean on their own) leaves `motions_chN.shard*.json`. Each page saves after
+    every section, so the next start keeps those sections and detects only the missing ones. It then merges them and
+    runs `motion_traj.py check` on the whole chapter.
   - A failing check may be about another chapter's data (see Safety).
 - `chapter_pipeline.py status N` lists the stages.
 
@@ -109,18 +113,6 @@ nothing here needs a detector rerun.
    - **Scene tags of reply lines.** A choice's reply line is often tagged with the next route's scene. Both options
      then seem to enter the same scene, so a key locks the wrong option or none (step 5). Fix: `scene_tags` to the
      choice's scene.
-   - **Chapter-wide problems are fixed once, here, not line by line.** Count each model by scene, and each speaker's
-     cast across the chapter: a speaker shown as several models is usually a look-alike. Check a frame of every line
-     (or of every scene) on a sheet, then fix with one rule-like override:
-     - `outfit_swaps`: a glob of sections, with an optional `speaker`; entries apply in order;
-     - `scenes`: an outfit for a scene;
-     - exceptions by `lines`.
-
-     Chapter 3 had four:
-     - subaru_gown01 -> subaru_prison01 (1,261 lines);
-     - 痩せた囚人 subaru_prison01 -> prisoner02 (75);
-     - Tibby read as Ram, young Ram or the citizen girl -> tibby_prison01 (64);
-     - 3033 scene 60's winter coat -> stripes.
    - **Cards the matchers never ran on** (2026-11-26): `archive/detect/batch/chN/states_report.txt`, last section
      (`states_report.py N`; chapters 0-1: `01`). These keep the older detectors' or the build's card and motion,
      which is often wrong, mostly because nobody is on screen:

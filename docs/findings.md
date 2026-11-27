@@ -1086,6 +1086,12 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
   healthy: card score median 0.862 (chapter 4: 0.832), 95% confident (94%). The check now counts suspects only on lines
   whose card the apply would take, and prints the others as `(+n on unapplied cards)`. Chapter 4's results still pass.
   The cards stage resumed from the saved detection (`cards.detected`), so nothing was detected again.
+- **Chapter 5's motions stage crashed rather than failing its check (2026-11-27).** Two of the four detect pages
+  stopped with `TypeError: Failed to fetch` after about 70 minutes. By then 21 of 23 sections were saved; 5212 and
+  5213 were left. Those two sections' frame packs match their indexes. Run alone (40 lines each, the same query), they
+  pass in 2.3 minutes. So it is not the phone captures' data: a long-lived page lost a request. Its other warnings are
+  Pixi deprecation stacks, harmless. `chapter_pipeline.py`'s motions stage now resumes from the shards a cut-off run
+  leaves and detects only the missing sections.
 - **Event chapters cannot use the scene-card build (2026-11-23).** 910, 912, 915, 916 and 917 are read (122 recordings)
   but the master data has no `AdventureScene` entries for them: each event section is one scene (scene id = section id
   + 0001), and the cached `AdventureSceneProgress` flowcharts are empty. The recordings' title cards are the episode's

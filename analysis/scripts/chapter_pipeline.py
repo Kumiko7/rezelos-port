@@ -258,12 +258,13 @@ def st_frame_store(ctx):
     run(ctx, 'frame_store', py('frame_store.py', 'build', *ctx.videos(), '--workers', '4'))
 
 
-def detect_query(ctx, query, out, stage):
-    workers = str(min(4, len(ctx.files)))
+def detect_query(ctx, query, out, stage, files=None):
+    files = files or ctx.files
+    workers = str(min(4, len(files)))
     with GPU_LOCK:
         wait_gpu(ctx, stage)
         note(ctx, f'{stage}: run.mjs detect')
-        run(ctx, stage, ['node', 'viewer/tools/run.mjs', 'detect', f'{query}&files={",".join(ctx.files)}&out={out}',
+        run(ctx, stage, ['node', 'viewer/tools/run.mjs', 'detect', f'{query}&files={",".join(files)}&out={out}',
                          '--workers', workers], env={'CHECK_DETECT_ARGS': ' '.join(open_quakes(ctx))})
 
 
@@ -363,9 +364,32 @@ def st_motions(ctx):
     out = f'motions_{ctx.tag}.json'
     outputs(ctx, out)
     mark = os.path.join(ctx.state, 'motions.detected')   # detection done: a failed check reruns only the check
+    query = 'motions=traj&placement=keep&sightings=all&ss=1&ssres=0.5&smooth=high'
     if not os.path.exists(mark):
-        detect_query(ctx, 'motions=traj&placement=keep&sightings=all&ss=1&ssres=0.5&smooth=high', out, 'motions')
-        open(mark, 'w').write(datetime.datetime.now().isoformat())
+        # a run cut off halfway leaves its pages' shards, each holding the sections that page finished (it saves after
+        # every section): detect only the rest, then merge. 2026-11-27: chapter 5's two pages died with "Failed to
+        # fetch" after 70 minutes, 21 of 23 sections done; the two left ran clean on their own
+        found = sorted(glob.glob(os.path.join(D, out[:-5] + '*.shard*.json')))
+        shards = [q for q in found if not q.endswith('.timing.json')]
+        done = {}
+        for q in shards:
+            done.update(json.load(open(q, encoding='utf-8')))
+        rest = [f for f in ctx.files if f not in done]
+        if done:
+            note(ctx, f'motions: resuming, {len(done)} sections kept from the cut-off run, {len(rest)} to detect')
+            part = out[:-5] + '.rest.json'
+            if rest:
+                detect_query(ctx, query, part, 'motions', files=rest)
+                done.update(json.load(open(os.path.join(D, part), encoding='utf-8')))
+            json.dump(done, open(os.path.join(D, out), 'w', encoding='utf-8'), indent=1)
+            for q in found + [os.path.join(D, part), os.path.join(D, part[:-5] + '.timing.json')]:
+                if os.path.exists(q):
+                    os.remove(q)
+            open(mark, 'w').write(datetime.datetime.now().isoformat())
+            run(ctx, 'motions', py('motion_traj.py', 'check', f'archive/detect/{out}'))
+        else:
+            detect_query(ctx, query, out, 'motions')
+            open(mark, 'w').write(datetime.datetime.now().isoformat())
     else:
         run(ctx, 'motions', py('motion_traj.py', 'check', f'archive/detect/{out}'))
     with PUBLISH_LOCK:
