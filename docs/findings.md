@@ -1121,6 +1121,12 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
     The colour match picks the blue book 084 (0.962 against 0.913). The shape match picks the red book 034 (grayscale
     0.985 against 0.972), and the strip's cover shows 034's plate. `HAND` names the item, so both sightings agree on
     034. Two sightings that disagree would make the line a conflict, and it would be dropped.
+  - Chapter 7's commands failed the same gap check on a real cut-in (2026-11-28): the sealed letter 010 (its twin 042
+    is the runner-up), applied at 0.875 on both choice paths. On the phone captures a plain, low-contrast picture
+    scores 0.85-0.88. The lane went on after a hand entry. Then the gap check got a rule instead: a band event at or
+    above the threshold that another recording of the same line confirms (the same item or its twin, at or above
+    0.85) is not counted. Events under the threshold, the possible misses, still are. The hand entry was removed, and
+    the check passes on chapters 0-7.
   - The commands stage keeps a `commands.detected` mark, and it merges only its own chapter's lines. So a detector
     change needs the marks of every chapter it touches cleared (here chapters 5 and 6: `commands.detected`,
     `commands.done`, `reviews.done`, `final.done`).

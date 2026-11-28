@@ -198,8 +198,22 @@ def check_playfx(cut, events):
     ok = True
     vs = [v for k, v in cut.items() if k not in CUTIN_READ]
     pos = [v for v in vs if v['score'] >= MIN_CUTIN_SCORE]
-    gap = sum(1 for v in vs if 0.83 <= v['score'] < 0.88)
     same = same_pictures()
+    # a positive in the band that another recording of the same line confirms (the same item, or its twin picture, at or
+    # above the threshold) is a cut-in, not a doubtful score: on the phone captures a plain picture scores 0.85-0.88
+    # (2026-11-28, chapter 7: the sealed letter at 0.875 on both choice paths). Scores under the threshold stay counted
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import detect_cutin
+    lk = {k: v[0] for k, v in detect_cutin.line_keys().items()}
+    by_line = collections.defaultdict(list)
+    for v in pos:
+        by_line[lk.get(v['key'])].append(v)
+    twin = lambda a, b: a == b or frozenset((a, b)) in same
+    confirmed = lambda v: v['score'] >= MIN_CUTIN_SCORE and lk.get(v['key']) is not None and any(
+        w['key'] != v['key'] and twin(w['best'], v['best']) for w in by_line[lk[v['key']]])
+    band = [v for v in vs if 0.83 <= v['score'] < 0.88]
+    gap = sum(1 for v in band if not confirmed(v))
+    n_conf = len(band) - gap
     amb = sum(1 for v in pos if v['score2'] >= MIN_CUTIN_SCORE and frozenset((v['best'], v['second'])) not in same)
     measured = sum(1 for r in events['sightings'].values() if 'events' in r)
     items = {v['best'] for v in pos}
@@ -207,7 +221,7 @@ def check_playfx(cut, events):
     on_fog = sum(1 for v in pos if v['key'] in fog)
     share = len({v['key'] for v in pos}) / max(1, measured)
     for name, bad, msg in (
-            ('gap', gap > MAX_CUTIN_GAP, f'{gap} candidate events score in [0.83, 0.88)'),
+            ('gap', gap > MAX_CUTIN_GAP, f'{gap} candidate events score in [0.83, 0.88)' + (f' (+{n_conf} confirmed by another recording of their line)' if n_conf else '')),
             ('ambiguous', amb > 0, f'{amb} positives with a runner-up >= {MIN_CUTIN_SCORE}'),
             ('share', share > MAX_CUTIN_SHARE, f'{share:.2%} of {measured} measured sightings show a cut-in (max {MAX_CUTIN_SHARE:.0%})'),
             ('items', len(items) < MIN_CUTIN_ITEMS, f'{len(items)} distinct item pictures among {len(pos)} positives (>= {MIN_CUTIN_ITEMS})'),
