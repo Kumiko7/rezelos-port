@@ -96,7 +96,9 @@ a `remove` takes a line out of the current files.
 nothing here needs a detector rerun.
 
 1. **Read the report.** `chapter_report.py N` (the final stage writes `archive/detect/batch/chN/report.txt`; run it
-   again after each step):
+   again after each step). The report does not list the items a check flagged instead of failing: those are in
+   `archive/detect/batch/chN/flags.txt`, one line each with its stage. Check each on the frames, and fix it by
+   override or as a detector fix, or note it as right.
    - `structure`: check_structure's hard errors (`check_structure.py --chapter N`; without `--chapter` it reads
      chapters 0-1 only);
    - `dead ends` (`find_dead_ends.py --sections …`): `gap` = a FINISH no recording carried on; `end` = a FINISH in an
