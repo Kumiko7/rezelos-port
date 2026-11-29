@@ -223,7 +223,7 @@ def window_rewards(ours):
     for sec, lst in by_sec.items():
         reads = collections.defaultdict(list)
         for r in pts.get('ch%03d_s%d.json' % (CHAPTER, sec), []):
-            if all(v is not None and v <= 999 for v in r['points']):
+            if all(v is not None and v <= 9999 for v in r['points']):  # the bar's boxes hold four digits: 魅力 reaches 1020 in chapter 8 (2026-11-29; the limit was 999)
                 reads[r['video']].append((r['t'], r['points']))
         for v in reads:
             reads[v].sort(key=lambda r: r[0])

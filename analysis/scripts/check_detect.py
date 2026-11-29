@@ -96,7 +96,7 @@ def check_bg(bg):
 def check_points(points):
     ok = True
     for f, rs in sorted(points.items()):
-        rejected = sum(1 for r in rs if any(v is None or v > 999 for v in r['points']))
+        rejected = sum(1 for r in rs if any(v is None or v > 9999 for v in r['points']))  # the bar's boxes hold four digits: 魅力 reaches 1020 in chapter 8 (2026-11-29; the limit was 999)
         bad = rs and rejected > len(rs) / 2
         ok &= not bad
         print(f"{'FAIL' if bad else 'ok  '} {f:20s} {len(rs):4d} readings  rejected {rejected}")

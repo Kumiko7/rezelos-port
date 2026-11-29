@@ -1576,7 +1576,7 @@ def main():
                 x['msg_character'] = NAME_FIXES[x['msg_character']]
         # memory points on screen per line (detect_points.py): a new value counts once two
         # readings in a row agree (one misread digit must not flash a wrong value)
-        all_reads = [r for r in points.get(name, []) if all(v is not None and v <= 999 for v in r['points'])]
+        all_reads = [r for r in points.get(name, []) if all(v is not None and v <= 9999 for v in r['points'])]  # the bar's boxes hold four digits: 魅力 reaches 1020 in chapter 8 (2026-11-29; the limit was 999)
         reads = [r for r in all_reads if (lambda x: x and r.get('video', x['_src'].get('video')) == x['_src'].get('video'))(line_of(r))]
         shown = None
         for prev, r in zip([None] + reads, reads):
