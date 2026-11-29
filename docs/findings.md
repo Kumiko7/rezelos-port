@@ -1140,6 +1140,12 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
   complete. The story channel's originals (`recordings_st`, 98 GB, all read) moved to F: behind a junction at the old
   path. The rerun wrote all 56 recordings (24.5 min), and E: has 88 GB free after it. The frame store stage now checks
   free space first (0.6 GB a recording still to build) and fails at once when it is short.
+- **Event chapters build in event mode (2026-11-29, `docs/notes/x6-event-chapters.md`).** `event_cards.py` splits each
+  recording into plays at its menus and matches each play to its section by text. Where versions of one episode are
+  close, they are compared on their own lines. A short later play is a choice reload of the same section. The
+  output is the scene-cards file the build already reads. Section names repeat (第8話 four times), and A/B parts are
+  separate sections, so the playlist title cannot decide. Chapter 910: 27 sections, 1,662 lines, 0 hard errors.
+  The earlier finding that one episode can be two recordings was wrong: 第12話A and B are two sections.
   - The commands stage keeps a `commands.detected` mark, and it merges only its own chapter's lines. So a detector
     change needs the marks of every chapter it touches cleared (here chapters 5 and 6: `commands.detected`,
     `commands.done`, `reviews.done`, `final.done`).

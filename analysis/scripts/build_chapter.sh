@@ -26,7 +26,14 @@ missing=$(for id in $ids; do [ -f "archive/ocr_units/${SRC}_$id.json" ] || echo 
 if [ -n "$missing" ]; then echo "not read yet: $missing"; exit 1; fi
 
 echo "== scene cards"
+if [ "$N" -ge 900 ]; then
+  # an event chapter (910-920): no AdventureScene entries to match title cards against. Each recording's plays are
+  # matched to their section by text (event_cards.py; one scene per section, a short replay is a choice reload)
+  $P analysis/scripts/event_cards.py "$N" archive/scene_cards_${SRC}_ch$N.json --source "$SRC" > archive/detect/scene_cards_ch$N.log
+  tail -3 archive/detect/scene_cards_ch$N.log
+else
 $P analysis/scripts/scene_cards.py "$BASE" "$N" archive/scene_cards_${SRC}_ch$N.json $(for id in $ids; do echo archive/ocr_raw/${SRC}_$id.jsonl; done) | tail -n +1 > archive/detect/scene_cards_ch$N.log
+fi
 echo "== anime clips"
 $P analysis/scripts/match_movies.py archive/movies/thumbs_6fps_48.npz archive/movie_matches_${SRC}_ch$N.json \
   $(for id in $ids; do echo archive/ocr_raw/${SRC}_$id.thumbs.npy; done) > archive/detect/movies_ch$N.log

@@ -32,16 +32,17 @@ cd "$(dirname "$0")/../.." || exit 1
 B=archive/detect/batch
 mkdir -p "$B"
 READABLE="sb st"
-READ_ST="5 6 7 8"          # the story-channel chapters that are read
+READ_ST="5 6 7 8 911 913 914 918 919 920"   # the story-channel chapters that are read (the events with no straightbet video since 2026-11-29)
 SB_DIR=/e/Projects/rezelos/recordings_sb
 ST_DIR=/e/Projects/rezelos/recordings_st
 SB_ORDER="2 3 4 910 912 915 916 917"                                # then any other playlist_sb_ch*.txt
 ST_ORDER="5 6 7 8 911 913 914 918 919 920 912 1 2 3 4 910 915 916 917"  # chapters with no straightbet video first
 GPU_JOBS='text_qwen|asr_voices|extract_home_voices|ocr_video|detect_tags|detect_states|run\.mjs detect'
-CHAPTERS="2 3 4 5 6 7 8"     # chapters with a build (build_chapter.sh); 5-8 from the story channel (rec_source.py). The event
-                             # chapters (910, 912, 915-917) are read but cannot be built yet: the master data has no scenes
-                             # for them (one scene per section, no scene names), so the scene-card build finds no sections
-                             # (2026-11-23); they need a build mode of their own (recording -> section from the playlist title)
+CHAPTERS="2 3 4 5 6 7 8 910 912 915 916 917 911 913 914 918 919 920"
+                             # chapters with a build (build_chapter.sh); 5-8 from the story channel (rec_source.py). The event
+                             # chapters (2026-11-29) build in event mode: event_cards.py matches each recording's plays to their
+                             # section by text (the master data has no scenes for them). 910-917 from straightbet first, then
+                             # the ones only the story channel has (the lane waits for their reading)
 
 lists_of() {          # a source's playlists in download / reading order
   local order f n seen=" "
