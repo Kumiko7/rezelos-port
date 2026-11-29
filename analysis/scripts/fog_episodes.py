@@ -181,6 +181,7 @@ NOT_FOG = [('ch001_s1029.json', 'sb_dPJL3kF3aGI|1247.667', '210: no fog in eithe
     ('ch004_s4033.json', 'sb_1n5207LWJ2I|91.833', "21: Rem's letter: Rem's card on a plain black screen", BLACK),
     ('ch004_s4062.json', 'sb_fHmOcujvgqs|427.833', "99: Rem's remembered words, her card dimmed on a plain black screen between the lit corridor (98, 100)", BLACK),
     ('ch004_s4092.json', 'sb_36LevUGpk94|425.5', '96: narration on a plain black screen (95-96), no card, before the field (97)', BLACK),
+    ('ch004_s4061.json', 'sb_oLN1bqsr-5k|255.167', "50 (4061's rebuilt scene 10): Rem's card on a plain black screen as Subaru passes out (49-52 black)", BLACK),
     ('ch004_s4311.json', 'sb_4sC-tgbXzXo|282.5', "85: Subaru's card on a plain black screen (83-85, Bosch's lines black too), the barn after (86)", BLACK),
 ]
 

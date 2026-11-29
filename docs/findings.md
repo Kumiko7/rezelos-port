@@ -1064,6 +1064,21 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
   card, no section takes the scene's ~60 lines. Open (a rebuild of 4061).
 - **The Gamerch wiki has no 第3章前編 pages**: no wiki choice list exists for chapter 4 or later.
 
+### Lines the reader missed, found from the recordings (2026-11-29, `docs/notes/line-gaps.md`)
+
+- **The server's restored dash lines were partly invented.** Of the 17 lines `build_sections.py` restored from the server
+  data in chapters 0-2 (dash-only bubbles with no sighting), 10 never appear on screen: the server repeats a dash line
+  the recording shows once. They are removed (`dash-lines-unseen`); the other 7 are seen.
+- **Missing lines are found from the bubble signal, not from the server.** A 15 fps cache of the bubble area per
+  recording (`bubble_cache.py`) gives stable runs; a run between two held lines that looks like a bubble and that no
+  line holds is a hidden line (`find_line_gaps.py`). Chapters 0-4: 1025 such bubbles, and 10 full lines in reading units
+  that no line held and no file had.
+- **Short bubbles are read by fit, not by the comparator's line threshold.** 2-6 character texts cannot reach TAU_LINE;
+  among dash, ellipsis and cry patterns, the best fit that explains all ink and beats every rival that is not just the
+  pick with more ink after it is right on every sheet checked (90 readings, `read_hidden_lines.py`).
+- **838 lines added to chapters 1-4** (most of them ―/… bubbles), chapters 0-4 relocked. They carry the neighbour's card
+  and no voice until the matchers and the voice stage run on them.
+
 ### Thought brackets (2026-11-23, `analysis/scripts/thought_text.py`, `thought_brackets.py`)
 
 - The client does not lay out brackets. `TextPanel.SetText` trims line feeds and hands msg_text to TextMeshPro

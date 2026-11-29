@@ -23,6 +23,10 @@ def clean(s):
     return re.sub(r'\[♪\]|[♪\s]', '', s)
 
 
+HAND_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'overrides', 'scene_cards.json')
+HAND = {k: v for k, v in json.load(open(HAND_PATH, encoding='utf-8')).items() if not k.startswith('_')} if os.path.exists(HAND_PATH) else {}
+
+
 def card_events(rows):
     """[(t_start, t_end, route, title)] from consecutive card samples."""
     ev = []
@@ -99,6 +103,14 @@ def main():
             cur_sec, cur_scene, cur_end = best['sec'], best['scene'], best['end']
             out.append(dict(e, sec=best['sec'], scene=best['scene'], scene_name=best['name'], anime=best['anime'],
                             scene_end=best['end'], score=round(score, 1)))
+        # cards the reader missed, entered by hand (analysis/overrides/scene_cards.json, 2026-11-29: 4061's one-character
+        # title 霧 read 「家」 with no route row, so no section took its scene): {video: [{start, end, sec, scene, reason}]}
+        for h in HAND.get(name, []):
+            s = next(x for x in scenes if x['sec'] == h['sec'] and x['scene'] == h['scene'])
+            out.append(dict(start=h['start'], end=h['end'], route=s['route'], title=s['name'], clear=False, sec=h['sec'],
+                            scene=h['scene'], scene_name=s['name'], anime=s['anime'], scene_end=s['end'], score=None,
+                            note='by hand: ' + h['reason']))
+        out.sort(key=lambda o: o['start'])
         res[name] = out
         print(name, ' '.join(f"{o['sec']}:{o['scene']}" if not o['clear'] else 'CLEAR' for o in out), flush=True)
     json.dump(res, open(sys.argv[3], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

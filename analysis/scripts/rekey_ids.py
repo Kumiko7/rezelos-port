@@ -26,11 +26,18 @@ def id_map(old_dir, new_dir):
         name = os.path.basename(p)
         if name.endswith('.videos.json') or not os.path.exists(os.path.join(old_dir, name)):
             continue
+        new_lines = json.load(open(p, encoding='utf-8'))
+        old_lines = json.load(open(os.path.join(old_dir, name), encoding='utf-8'))
+        if [x['scenario_id'] for x in new_lines] == [x['scenario_id'] for x in old_lines] and                 [sightings(x) for x in new_lines] == [sightings(x) for x in old_lines]:
+            # (2026-11-29) a section the rebuild did not touch keeps every id: lines restored from the server share
+            # server positions, which took 1001:12 (a dash line) to 115
+            out.update({(name, x['scenario_id']): x['scenario_id'] for x in old_lines})
+            continue
         where = {}
-        for x in json.load(open(p, encoding='utf-8')):
+        for x in new_lines:
             for k in sightings(x):
                 where[k] = x['scenario_id']
-        for x in json.load(open(os.path.join(old_dir, name), encoding='utf-8')):
+        for x in old_lines:
             hits = {where[k] for k in sightings(x) if k in where}
             out[(name, x['scenario_id'])] = hits.pop() if len(hits) == 1 else None
     return out
@@ -49,6 +56,9 @@ def section_name(v):
 def walk(o, sec, m, st):
     if isinstance(o, dict):
         here = section_name(o.get('sec')) or section_name(o.get('section')) or sec
+        if 'video' in o and o['video'] is None and 'text' in o:
+            st['named by text, left'] += 1          # a 'lines' entry for a line no recording names (manual-overrides.md §2)
+            return
         for k in ('sid', 'scenario_id'):
             if isinstance(o.get(k), int) and here:
                 new = m.get((here, o[k]), 'unknown')

@@ -1405,6 +1405,47 @@ def apply_inserts(lines, entries, sec_id, stats):
         stats['line inserted'] += 1
 
 
+def hidden_inserts(lines, entries, stats):
+    """The bubbles no line held (find_line_gaps.py -> read_hidden_lines.py -> archive/detect/hidden_lines.json, 2026-11-29),
+    as insert entries: each goes between the two lines it was seen between, in the order the recording shows them, when
+    the first's branch leads straight to the second. Only entries whose text the comparator verified (apply)."""
+    by_key = line_keys(lines)
+    groups = collections.defaultdict(list)
+    for e in entries:
+        if e.get('apply'):
+            groups[(e['after']['video'], e['after']['t'], e['before']['t'])].append(e)
+    out, done = [], set()
+    # one recording per pair of neighbours: two recordings of the same play show the same bubble, and both inserted on
+    # A's branch would leave the first unreachable (1010:100-101, 2026-11-29). The one that saw the most is taken.
+    for _, es in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        es.sort(key=lambda e: e['start'])
+        a = find_line(by_key, es[0]['after'], stats, 'hidden line anchor')
+        b = find_line(by_key, es[0]['before'], stats, 'hidden line target')
+        if not a or not b:
+            continue
+        if (a['scenario_id'], b['scenario_id']) in done:
+            stats['hidden line: seen in another recording too'] += len(es)
+            continue
+        done.add((a['scenario_id'], b['scenario_id']))
+        br = next((i for i, x in enumerate(a['branch_list']) for t in (x.get('transition_list') or [])[:1]
+                   if t.get('next_scenario_id') == b['scenario_id'] and not t.get('next_scenario_label')), None)
+        if br is None:
+            stats['hidden line: neighbours not adjacent'] += 1
+            continue
+        prev = dict(scenario_id=a['scenario_id'], video=es[0]['after']['video'], t=es[0]['after']['t'])
+        for k, e in enumerate(es):
+            out.append(dict(section=e['section'], after=prev, branch=br if k == 0 else 0,
+                            to=dict(scenario_id=b['scenario_id'], video=e['before']['video'], t=e['before']['t']),
+                            line=dict(video=e['after']['video'], t=e['start'], msg_character=e['speaker'], msg_text=e['text'],
+                                      character=e['cast']),
+                            reason=f"hidden line (find_line_gaps.py, read_hidden_lines.py {e['status']}): "
+                                   f"{'a reading unit' if e.get('unit') else 'a bubble'} at {e['start']}-{e['end']} s that "
+                                   f"no line held"))
+            prev = dict(video=e['after']['video'], t=e['start'])
+            stats['hidden line inserted'] += 1
+    return out
+
+
 def apply_removals(lines, entries, stats):
     """Lines to take out (analysis/overrides/lines.json 'remove', 2026-11-20): a half-typed reading of the next line that
     the build kept as a line of its own (docs/notes/override-review.md). The line goes from the file; every transition to
@@ -1413,7 +1454,15 @@ def apply_removals(lines, entries, stats):
     by_key = line_keys(lines)
     gone = {}
     for e in entries:
-        x = find_line(by_key, e, stats, 'removed line')
+        if e.get('video') is None:
+            # a line no recording names (restored from the server data) that the recording shows is not there (2026-11-29,
+            # find_line_gaps.py: the server repeats a dash line the screen shows once): by scenario_id and text
+            x = next((y for y in lines if y['scenario_id'] == e['scenario_id'] and y['msg_text'] == e['text']), None)
+            if not x:
+                stats['removed line not found'] += 1
+                print('override: no removed line', e.get('section'), e['scenario_id'], repr(e['text']))
+        else:
+            x = find_line(by_key, e, stats, 'removed line')
         if not x:
             continue
         nxt = [(b.get('transition_list') or [{}])[0].get('next_scenario_id') for b in x['branch_list']]
@@ -1569,6 +1618,9 @@ def main():
     insert_ovr = collections.defaultdict(list)
     for e in ovr.get('insert', []):
         insert_ovr[e['section']].append(e)
+    hidden_by = collections.defaultdict(list)
+    for e in (load('hidden_lines.json') or {}).get('lines', {}).values():
+        hidden_by[e['section']].append(e)
     tags_by, states_by, match_stats = collections.defaultdict(dict), collections.defaultdict(dict), collections.Counter()
     for f, to in (('card_tags.json', tags_by), ('states.json', states_by)):
         for k, e in (load(f) or {}).get('lines', {}).items():
@@ -1782,6 +1834,8 @@ def main():
         apply_choices(lines, choice_ovr.get(name, []), ovr_stats)
         if insert_ovr.get(name):
             apply_inserts(lines, insert_ovr[name], int(re.search(r'_s(\d+)\.json$', name)[1]), ovr_stats)
+        if hidden_by.get(name):
+            apply_inserts(lines, hidden_inserts(lines, hidden_by[name], ovr_stats), int(re.search(r'_s(\d+)\.json$', name)[1]), ovr_stats)
         apply_links(lines, link_ovr.get(name, []), ovr_stats)
         apply_scene_tags(lines, scene_tag_ovr.get(name, []), ovr_stats)
         if remove_ovr.get(name):

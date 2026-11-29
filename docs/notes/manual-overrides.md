@@ -28,7 +28,8 @@ mismatch prints `override: no line ...` and the entry is skipped: look for it in
 A `lines` entry for a line no recording names (a dash-only bubble restored from the server data) has `"video": null,
 "t": null` and the line's `text` (its `msg_text`); the apply finds it by `section`, `scenario_id` and that text, so a
 rebuild that moves the ids prints `override: no line` instead of setting the wrong line. Put the span the line was
-placed at in the reason (x4-chapter-pipeline.md, "Lines with no recording").
+placed at in the reason (x4-chapter-pipeline.md, "Lines with no recording"). A `remove` entry takes the same form
+(`video: null`, `text`) for a restored line the recording does not show (docs/notes/line-gaps.md, `dash-lines-unseen`).
 
 `analysis/scripts/override_stub.py` prints the entries ready to paste:
 
@@ -143,6 +144,14 @@ the next line starts with its text, a few seconds before it; its bubble has no p
   speaker, card, background, and the story clip when one played nowhere.
 - Entries apply in order after `choices` and before `links`, so a second insert can name the first as its `after` (by
   the first's sighting), and a choice's new option can take an inserted line (3011's 殴る).
+- `to` (optional, 2026-11-29): the line the new one leads to, instead of where the branch led. Use it when the `after`
+  line ends in FINISH and the inserted line's sighting is also a copy of an earlier line (a repeated reading the build
+  merged into its first showing): a `links` entry names its line by sighting and would find the earlier copy.
+- A missed **scene title card** is not a line override: `analysis/overrides/scene_cards.json` ({video: [{start, end,
+  sec, scene, reason}]}) adds it to `scene_cards.py`'s output, and the section is rebuilt.
+- After a rebuild, `rekey_ids.py` leaves entries named by text (`"video": null`) alone and keeps every id of a
+  section the rebuild did not change (2026-11-29: lines restored from the server share positions, which once moved
+  1001:12's dash-line entry to another line).
 - For a handful of lines only. A unit the build drops in numbers means a build rule to fix (section 3). 2026-11-23:
   `assemble.good_unit` drops a unit whose reading has a junk row (「ヘAりA..」, a name tab read as text) under its 0.9
   Japanese share: 8 units in all the recordings, 6 of them real lost lines, so they are inserts.

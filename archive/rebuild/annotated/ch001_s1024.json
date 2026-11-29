@@ -2083,7 +2083,7 @@
           {
             "uniq_id": 19,
             "transition_id": 1,
-            "next_scenario_id": 20,
+            "next_scenario_id": 168,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2241,8 +2241,8 @@
       "data_character": "elsa01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_ikaru",
       "outfit_vote": {
-        "subaru": {
-          "outfit": "subaru01"
+        "elsa": {
+          "outfit": "elsa01"
         }
       },
       "data_bg_music": "",
@@ -2285,8 +2285,7 @@
       ],
       "override": {
         "was": {
-          "character": "subaru01",
-          "motion": "AC_subaru01_act_ikaru"
+          "character": "elsa01"
         },
         "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: nobody on screen: an empty, dark or black frame, or an effect over the background."
       },
@@ -4875,7 +4874,7 @@
           {
             "uniq_id": 46,
             "transition_id": 1,
-            "next_scenario_id": 47,
+            "next_scenario_id": 48,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -4930,81 +4929,6 @@
     }
   },
   {
-    "uniq_id": 102400010047,
-    "scenario_id": 47,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg027a_stealshop",
-    "bg_music": "",
-    "se": "",
-    "character": "elsa01",
-    "character_image": "",
-    "motion": "AC_elsa01_act_tameiki",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "――！！",
-    "msg_character": "エルザ",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 47,
-            "transition_id": 1,
-            "next_scenario_id": 48,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ],
-    "_src": {
-      "kind": "server_invisible",
-      "server_text": "――！！",
-      "server_pos": [
-        1024,
-        86
-      ],
-      "scene": 44,
-      "shown": "override",
-      "data_character": "elsa01\nmimi01",
-      "data_motion": "AC_elsa01_act_unazuku\n",
-      "outfit_vote": {
-        "elsa": {
-          "outfit": "elsa01"
-        }
-      },
-      "data_bg_music": "",
-      "data_se": "",
-      "override": {
-        "was": {
-          "motion": "AC_elsa01_act_unazuku"
-        },
-        "reason": "2026-11-26 a dash-only bubble restored from the server data, which the reader cannot read: placed in sb_xxjYXiJRYjQ at 167.4-167.9 s between its neighbours (bubble changes), matched on those frames: elsa01 (tagger 0.37), first tameiki fit -0.40 lead 0.098."
-      }
-    }
-  },
-  {
     "uniq_id": 102400010048,
     "scenario_id": 48,
     "scenario_type": 1,
@@ -5016,7 +4940,7 @@
     "se": "",
     "character": "elsa01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_elsa01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -5102,6 +5026,18 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "removed": [
+          {
+            "scenario_id": 47,
+            "msg_text": "――！！",
+            "video": null,
+            "t": null,
+            "moved": {},
+            "reason": "2026-11-29 find_line_gaps.py: a line restored from the server data that the recording does not show. Between its neighbours (sb_xxjYXiJRYjQ 166.167-168.0 s) the bubble signal has no bubble of its own, only the closing dip or a flash (the server repeats the dash line before it). Its 2026-11-26 placement was that dip."
+          }
+        ]
+      },
       "tags": [
         "elsa01",
         "scene",
@@ -5114,6 +5050,10 @@
         "F",
         0.028,
         0.958
+      ],
+      "matched_from": [
+        "elsa01",
+        ""
       ]
     }
   },
@@ -16827,6 +16767,67 @@
         "elsa01",
         ""
       ]
+    }
+  },
+  {
+    "uniq_id": 102400010168,
+    "scenario_id": 168,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg031b_stealshop",
+    "bg_music": "",
+    "se": "",
+    "character": "elsa01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "……え？",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 19,
+            "transition_id": 1,
+            "next_scenario_id": 20,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "sb_xxjYXiJRYjQ",
+      "t": 101.4,
+      "scene": 44,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 101.4-102.07 s that no line held",
+        "after": 19,
+        "branch": 0
+      },
+      "shown": "override"
     }
   }
 ]

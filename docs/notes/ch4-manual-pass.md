@@ -59,13 +59,18 @@ ton, as 1001:69); Subaru's cave card subaru_petelgeuse01 on eight 4042 lines (th
 (banner IFルート：フェルトへ移行, then 365 and scene 5010). The build had the labels and the reply crossed. The IF path
 reaches 5010 after 10 lines, past the key search's 8, so the option carries the key in a `choices` override.
 
-## Open: 4061's first scene
+## 4061's first scene (rebuilt)
 
-4061's recording (sb_oLN1bqsr-5k) opens with scene 10 霧 (5-274 s: the white whale's attack, Rem's farewell, about 60
-lines). Its title card is one character, read 「家」 with no route row, so `scene_cards.py` found no card, no section
-took the lines, and the section starts at scene 20. It is the hard error left (`c6_missing`). The fix is a card the
-build is given by hand (or a rule for one-character titles), a rebuild of 4061 alone, and the per-line stages for its new
-lines (backgrounds, cards, tags, states, motions: GPU, after chapter 8's lane), then a relock.
+4061's recording (sb_oLN1bqsr-5k) opens with scene 10 霧 (5-274 s: the white whale's attack, Rem's farewell). Its title
+card is one character, read 「家」 with no route row, so `scene_cards.py` found no card, no section took the lines, and
+the section started at scene 20 (`c6_missing`). Fixed by a hand card in `analysis/overrides/scene_cards.json` (3.5-4.67
+s, scene 10), which `scene_cards.py` appends to what it reads; then a rebuild of 4061 alone (95 -> 151 lines), placed in
+`archive/scenario_build` and `archive/rebuild/annotated`, and its per-line stages run in the test mode of
+`chapter_pipeline.py run 4 --sections 4061` (state `archive/detect/batch/ch4_test`; needs the backup marker and a
+`manifest.json` in the backup). Two checks were too strict for a 150-line dream section and are relaxed:
+`check_detect.py` judges the cards' overall share only with 3+ sections, `motion_traj.py` the top act's share only with
+20+ acts. 4061:50 (255.2 s) is a cut to black, not fog (`fog_episodes.py` NOT_FOG). The rekey of the overlays
+(`rekey_ids.py`) moved only 4061's ids.
 
 ## Step 7: effects
 
@@ -81,8 +86,9 @@ then `review_commands.py --chapter 4` (reviewer: Claude (Opus), 2026-11-29).
   effect in the library, and the arc is the same). Two flash candidates showed nothing (`none`).
 - 4041:112's star burst was decided `flash01`, but `fx_review.py flash --cls fx_flash01` no longer lists it as a
   candidate (its line now has a known effect), so the verdict did not land. One effect, open.
-- The three sounds (crowd05_joy, crowd04_cheer, wilhelm_attack01) are decided on their strips but `fx_review.py sounds`
-  did not take the verdicts: open.
+- The three sounds (crowd05_joy, crowd04_cheer, wilhelm_attack01) are decided on their strips, but `fx_review.py sounds`
+  takes verdicts only with `--review`, and by then the white sweeps had given their lines an effect, so they were no
+  longer candidates: open. Decide sounds and flash01 before the whites (the x4 note's step 7 has the order).
 
 Left for the Haiku stage: the 54 held text fixes (`tail_del_other` 43, `weak_evidence` 11).
 

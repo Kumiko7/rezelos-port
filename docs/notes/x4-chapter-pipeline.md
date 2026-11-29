@@ -95,6 +95,17 @@ a `remove` takes a line out of the current files.
 <t1>`, or `rl.grab(video, t, path)` for one frame per line, 1 s in). A sheet of every line in question takes a minute;
 nothing here needs a detector rerun.
 
+**`manual_pass.py`** (2026-11-29, from chapter 4's pass) does the repetitive part:
+- `units <video> <t0> <t1>`: the OCR units in a span. Read this before any frame: it shows the recorder's reloads (a
+  choice line's text again), Complete screens, battles (speaker 「X.0」 / 「X25」, WAVE, VICTORY) and lines the build
+  lost, in seconds;
+- `ends N`: every dead end with its lines and the units from the line to the next one the recording plays;
+- `sheet <out> <section>:<a>-<b> | label|video|t ...`: a frame per line;
+- `fog N`, `unmatched N`: the sheets of steps 4 and 2 (undecided fog labels with two lines either side; the cards
+  the matchers never ran on);
+- `junk N`: battle screens, Complete / flow chart screens, empty texts, cleared junk speakers;
+- `stack` and `verdicts`: step 7's review sheets five at a time, and its verdicts from a text file.
+
 1. **Read the report.** `chapter_report.py N` (the final stage writes `archive/detect/batch/chN/report.txt`; run it
    again after each step). The report does not list the items a check flagged instead of failing: those are in
    `archive/detect/batch/chN/flags.txt`, one line each with its stage. Check each on the frames, and fix it by
@@ -108,12 +119,35 @@ nothing here needs a detector rerun.
    - `wrong section`: lines whose every sighting is in recordings titled as another section. The fix is a rebuild
      (`scene_cards.py`, the build rules), placing only the sections that change (chapter 3's 第12話: 7 of 25);
    - `left to review`: what the Haiku stage gets (step 7).
+   - The report's `structure` line reads `archive/detect/structure_chN.json`, which only the final stage writes: run
+     `check_structure.py --chapter N --json archive/detect/structure_chN.json` after a change, or the report shows the
+     lane's old count.
+   - **A whole scene missing** (`c6_missing` with no detail, "scene 10 霧"): its title card was not read, so no section
+     took its lines (4061: a one-character title read 「家」, no route row). Check the recording's first seconds with
+     `manual_pass.py units`. Fix: the card in `analysis/overrides/scene_cards.json`, `scene_cards.py` for the chapter
+     (only that recording may change), a staged build, and the one section placed (`ch4-manual-pass.md`, "4061").
    - A section outline helps: one row per linear run, with scene, route, END, branches and option labels (a dozen
      lines of script over the annotated file and `AdventureScene`).
 2. **Scene connections and wrong lines:** overrides in `analysis/overrides/lines.json` (`manual-overrides.md`).
    - **Gaps:** a twin on the sibling branch (link to the line after it); parallel replies; a lost link (the recording
      plays straight on: link it, and `drop` the false fork the build made). A route path that is not an END scene
      rejoins where its last line's twin is (3021's オットー / リカード paths -> scene 40).
+     - A path that ends in a Complete screen ends its scene: link it to the next scene's card line (4012:66).
+     - Parallel replies: link A's last line to the first line that answers either option. The finder's
+       `recording next` names where the recording went: a lower line id there is the recorder's reload.
+   - **A repeated reading merged into its earlier copy** (2026-11-29). A line said twice in a scene (4031's
+     「そろそろ…」, 4062's 「ラムに妹なんていないわ」, a crowd chant three times) keeps one line: the second showing's
+     sighting goes into the first's copies, and the first gets a labelless branch to where the second led. Signs: a
+     labelless fork whose far branch's line plays right after a dead end (`recording next`). Fix: an `insert` of the
+     second showing after the dead end with `to` (the line it leads to), and `drop` the fork.
+   - **A replayed choice read as one** (`c3a_replay` hard error: "same as N"): the first showing's options all lead to
+     the first option's line, and the replay copy (after the first option's path) leads to the second. Fix: a `choices`
+     override on the first with both targets, a twin link for the first path's end (`"branch": 0`), `remove` the copy.
+   - **Not lines**: battle callouts and skill names (speaker 「X.0」 / 「X25」), the flow chart screen (「Complete」 with
+     an episode name). `manual_pass.py junk N` lists them; `remove`. Junk speakers on narration boxes are cleared by a
+     rule in the apply (`clean_speakers`); a real-looking wrong name (「スパル」, a name on a time caption) by line.
+   - **Route choice labels**: read the first option's reply on its frame (`review_lines.py choice <sec> <id>`); 4012:329
+     had both labels and the reply crossed, which hid its key (step 5).
    - **Route choices read as plain lines.** Signs: a labelless fork hung off line 1 (a route's first scene, often from
      another recording of the section: 3011's IF：監獄王, 3021's リカードたち reply); a choice whose options all lead to
      one line (3041:48); option labels in `_src.choices`; a later copy of the line. Read the options, the replies and
@@ -134,7 +168,9 @@ nothing here needs a detector rerun.
        them (1002:275);
      - `anime picture or still`, `no recording`: nothing to match.
 
-     Check each on a frame sheet. Fix by `lines` override: `character` and `motion` set to `''` for an empty screen,
+     Check each on a frame sheet (`manual_pass.py unmatched N`). Look-alikes (Mimi, Tibby and Hetaro; outfits) are told
+     apart by the model's texture (`viewer/public/live2d/<model>/textures/texture_00.png`). A scene's other lines
+     usually show its card already: their cast is the answer (4042's eight subaru_petelgeuse01). Fix by `lines` override: `character` and `motion` set to `''` for an empty screen,
      or the right card; a line that is right as it is gets an override with its own values, so the list empties. Group
      shots are several cards on one line (Chara2 / Chara3 layout, left to right). Lines with an override setting
      `character` leave the list.
@@ -146,23 +182,28 @@ nothing here needs a detector rerun.
      The three dog beasts side by side in 2055, 2062 and 2912 are `urugarumu01` three times (Chara3); the viewer
      loads one model instance per repeat (`stage.js` `model(id, copy)`). The game's data never names a model twice
      on a line, so this follows the frames, not the client.
-   - **Lines with no recording** (`no recording`): dash-only bubbles (――――。) the reader cannot read, restored from
-     the server data by `build_sections.py`, so they have no sighting. They are on screen all the same: place each in
-     its recording between its neighbours by the bubble region's change cuts, then run the tagger (first stage, then
-     the background's renders) and `detect_states.Model.decide` on that span's frames. Chapters 0-2 had 17
-     (2026-11-26, tag `dash-lines`, the span and scores in each reason). The overrides name these lines by
-     `scenario_id` and text (`"video": null`, manual-overrides.md §2).
+   - **Lines with no recording** (`no recording`): lines `build_sections.py` restored from the server data, with no
+     sighting. Do not trust them, and do not look for missing lines by hand: `bubble_cache.py` on the chapter's
+     recordings, then `find_line_gaps.py --chapter N` and `read_hidden_lines.py` (docs/notes/line-gaps.md). The
+     detector's `restored` list says which restored lines are on screen (`seen`: keep; `unseen`: a `remove` entry with
+     `video: null` and the text, tag `dash-lines-unseen`); its `bubble` and `unheld` candidates are the lines the reader
+     missed, which the reader reads and the apply inserts (`hidden_lines.json`). Check a sheet of the readings
+     (`manual_pass.py sheet`) before the apply: chapters 0-4 had 10 restored lines that were never on screen and about
+     a thousand bubbles no line held.
    - **Lines the sheet leaves undecided** (no card at 1 s, a fade, an outfit that may be right in places) go into
      `archive/detect/review_hints.json` ({line key: {section, scenario_id, kind, why}}). The Haiku stage's `prefill`
      flags them. A note alone does not reach it.
    - **Voices:** the report's `story voice clips played nowhere`. Run `voice_skeleton.py` (system Python), then
      `place_slot_clips.py --chapter N` (dry run), read what it places, then `--write`, the apply and a `voice`-only diff.
+     Its lines are cut in the dry run's output: compare each clip's reading with its line's text, and drop what does not
+     fit after `--write` (4092:10: a grunt on the time caption 「また、別の日――」).
      Look at what is left with a reading: a clip whose line is missing points at a line the build dropped. Such a line
      is usually still in the OCR units (`archive/ocr_units/<video>.json`); read it on the frame and put it back with an
      `insert` override.
    - **Acts follow the cast by themselves:** the apply's last step (`match_motions`) maps every motion part to the
      shown model's act of the same name, or drops it.
-3. **Choices (wiki).**
+3. **Choices (wiki).** Chapters 1-3 only: the wiki has no pages from 第3章前編 (chapter 4) on; its indexes stop at 新章1
+   (checked 2026-11-29). For chapter 4 and later skip this step: the gains come from the points bar (`apply_rewards`).
    - **The list:** the chapter's Gamerch episode pages. The series index is linked from
      https://gamerch.com/re-zero-rezelos/entry/185359; 新章1's index is entry/187395. A web-reading agent transcribes
      them into `archive/external/choices_chN.json` in chapter 2's schema:
@@ -180,7 +221,8 @@ nothing here needs a detector rerun.
         in `choices_wiki.json`.
 
      Then read `arrows_check` (chapter 3: 70 match, 0 conflicts) and the wiki-only and ours-only counts.
-4. **Fog.** Put every fog label with no decision on one sheet (one frame per line). Put the runs that may be real fog
+4. **Fog.** Put every fog label with no decision on one sheet (one frame per line; `manual_pass.py fog N` draws it
+   with two lines either side). Put the runs that may be real fog
    on a second sheet, with the lines around them. Decide all of them here; it is cheaper than the Haiku stage.
    - **Real fog** (the scene darkens and stays dark to the scene's end): an `EPISODES` entry in `fog_episodes.py`
      (first and last line key, reason).
@@ -213,7 +255,23 @@ nothing here needs a detector rerun.
    - **Commit** this pass's files only, never another lane's overlays.
    - **Write up:** the chapter's `report.txt` numbers and what was left open go into
      `docs/notes/chN-manual-pass.md`.
-7. **Haiku stage (after the lock), per section** (`docs/notes/override-review.md`, `review_brief.md`).
+7. **Effects, in the manual pass** (2026-11-29: chapter 4's 186 items in about an hour, no Haiku stage). Before the
+   lock, so the relock happens once:
+   - `review_lines.py events <section>` for every section, then `manual_pass.py stack` five sheets at a time. A quake is
+     the whole picture zigzagging across the band at the tick; reject cuts through black, fades, pans, a moving event
+     picture between black sides, flat screens. A second event on the same line 0.2-0.3 s after an accepted one is the
+     same shake: reject it as a duplicate.
+   - `review_lines.py effects <section>`: whole-panel white that returns to the scene = `flash02`; white into a skill
+     cut-in or a battle = `battle`; a blue slash arc with an impact = `fx_zangeki02`; a strip that shows nothing = `none`.
+   - Decide with `manual_pass.py verdicts <file>`, then `review_lines.py export <section>` for each, merge the
+     sections' `quake_verdicts.json` and `effect_verdicts.json`, and feed them in this order:
+     `detect_quake.py review --chapter N --verdicts`, `fx_review.py flash --chapter N --cls fx_flash01 --verdicts` (and
+     `--cls fx_flash02`), `fx_review.py sounds --chapter N --review --verdicts` (without `--review` it writes nothing),
+     `fx_review.py whites --chapter N --verdicts` last: a line the whites give an effect stops being a flash or sound
+     candidate, and its flash / sound verdict is lost (chapter 4: 4041:112's flash01, three sounds). Then
+     `review_commands.py --chapter N` and the apply.
+8. **Haiku stage (after the lock), per section** (`docs/notes/override-review.md`, `review_brief.md`): what step 7
+   leaves, and the held text fixes.
    - `review_lines.py prefill` flags the held text fixes (with the proposed text), the undecided fog labels and the
      manual pass's hints.
    - `events` and `effects` draw the open quake, flash, white-sweep, sound and fog items; `verdict` decides them.

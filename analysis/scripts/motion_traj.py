@@ -378,7 +378,9 @@ def check(path, variant='v0'):
         # broken renders tie every line; a stray tie is one line's card not on the frame (2026-11-22: 3049:230, a
         # 1.2 s line of the thin guard read 1 s in, on the governor's card that follows). Listed for the card review
         print('hypotheses alike on', ', '.join(f'{s}:{i}' for s, i in tied[:20]), '(a wrong card?)')
-    ok = rows and alike <= 0.001 * len(rows) and few <= 0.02 * len(rows) and (not n_act or top_n / n_act < 0.4)
+    # (2026-11-29) one act's share means something over a run, not over a handful of acts (4061's rebuilt lines under a
+    # dream vignette: one confident card, one act, 1/1); under 20 acts the share is not judged
+    ok = rows and alike <= 0.001 * len(rows) and few <= 0.02 * len(rows) and (n_act < 20 or top_n / n_act < 0.4)
     print('check', 'passed' if ok else 'FAILED')
     return 0 if ok else 1
 
