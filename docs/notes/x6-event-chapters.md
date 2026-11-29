@@ -46,17 +46,20 @@ format, so `build_sections.py` and everything after run unchanged.
 
 ## Sources
 
-- Straightbet has playlists for 910, 912, 915, 916 and 917, all read, but covers only part of each (910: 24 recordings
-  for 28 sections; 912: 22 for 47; 916: 15 for 34).
-- The story channel has one video per section for every event chapter (911: 224). Since 2026-11-29 its event
-  chapters with no straightbet video (911, 913, 914, 918-920) are in `READ_ST` and are being read.
-- `batch.sh` `CHAPTERS` runs 910, 912, 915, 916 and 917 (straightbet) after chapter 8, then the story-channel ones,
-  which wait for their reading.
+- Straightbet has playlists for 910, 912, 915, 916 and 917 but covers only part of each (910: 24 recordings for 28
+  sections; 912: 22 for 47; 916: 15 for 34). The story channel has one video per section for every event chapter
+  (911: 224).
+- Since 2026-11-29 every event chapter builds from the story channel (`rec_source.chapter_source`, and
+  `src_of_chapter` in `batch.sh`). Chapter 910's straightbet build above was the test of the event mode, not the
+  published build.
+- `batch.sh` `EVENTS` (smallest first: 919 920 918 917 915 910 916 914 913 912 911) is both the reading order (`READ_ST`)
+  and the lane order after chapter 8. The lane waits for each chapter's reading, so the small ones are built while 911
+  (224 recordings) is still being read.
 
 ## Open
 
-- A chapter builds from one source. Filling straightbet's missing event sections from the story channel needs a
-  two-source build, or a switch of those chapters to the story channel once it is read.
+- Event mode on the story channel's phone captures is untested: one video per section and choice path, so no
+  replays, but its menus and title cards may read differently from straightbet's.
 - The heavy stages (voices, commands, reviews) have not run on an event chapter yet. With the 2026-11-29 failure
   handling, a stage that fails stops only what needs it, and the lane goes on.
 - The empty choice labels of 910.

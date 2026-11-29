@@ -32,17 +32,18 @@ cd "$(dirname "$0")/../.." || exit 1
 B=archive/detect/batch
 mkdir -p "$B"
 READABLE="sb st"
-READ_ST="5 6 7 8 911 913 914 918 919 920"   # the story-channel chapters that are read (the events with no straightbet video since 2026-11-29)
+EVENTS="919 920 918 917 915 910 916 914 913 912 911"   # the event chapters, smallest first (2026-11-29)
+READ_ST="5 6 7 8 $EVENTS"  # the story-channel chapters that are read (every event chapter builds from it since 2026-11-29)
 SB_DIR=/e/Projects/rezelos/recordings_sb
 ST_DIR=/e/Projects/rezelos/recordings_st
 SB_ORDER="2 3 4 910 912 915 916 917"                                # then any other playlist_sb_ch*.txt
 ST_ORDER="5 6 7 8 911 913 914 918 919 920 912 1 2 3 4 910 915 916 917"  # chapters with no straightbet video first
 GPU_JOBS='text_qwen|asr_voices|extract_home_voices|ocr_video|detect_tags|detect_states|run\.mjs detect'
-CHAPTERS="2 3 4 5 6 7 8 910 912 915 916 917 911 913 914 918 919 920"
+CHAPTERS="2 3 4 5 6 7 8 $EVENTS"
                              # chapters with a build (build_chapter.sh); 5-8 from the story channel (rec_source.py). The event
                              # chapters (2026-11-29) build in event mode: event_cards.py matches each recording's plays to their
-                             # section by text (the master data has no scenes for them). 910-917 from straightbet first, then
-                             # the ones only the story channel has (the lane waits for their reading)
+                             # section by text (the master data has no scenes for them). All from the story channel, which has
+                             # every section (rec_source.py); the lane waits for each one's reading
 
 lists_of() {          # a source's playlists in download / reading order
   local order f n seen=" "
@@ -57,7 +58,10 @@ read_ids() {          # the videos of a source that are read
   local n
   if [ "$1" = sb ]; then ids_of sb; else for n in $READ_ST; do cut -d'|' -f1 "archive/playlist_st_ch$n.txt"; done | tr -d '' | awk 'NF && !seen[$0]++'; fi
 }
-src_of_chapter() { [ -f "archive/playlist_sb_ch$1.txt" ] && echo sb || echo st; }   # as rec_source.py
+src_of_chapter() {      # as rec_source.py: an event chapter from the story channel when it has a playlist there
+  if [ "$1" -ge 900 ] && [ -f "archive/playlist_st_ch$1.txt" ]; then echo st; return; fi
+  [ -f "archive/playlist_sb_ch$1.txt" ] && echo sb || echo st
+}
 dir_of() { [ "$1" = sb ] && echo "$SB_DIR" || echo "$ST_DIR"; }
 is_read() { [ -f "archive/ocr_units/$1_$2.json" ]; }
 now() { echo "$*" > "$B/$LANE${W:+.w$W}.now"; }   # a worker (W set) has its own line
@@ -317,10 +321,11 @@ status() {
   line="chapters "
   for f in $(lists_of sb) $(for n in $READ_ST; do echo archive/playlist_st_ch$n.txt; done); do
     n=${f##*_ch}; n=${n%.txt}; src=$(src_of_chapter "$n")
+    case $f in *playlist_${src}_ch*) ;; *) continue ;; esac     # a playlist the chapter is not built from (the events' straightbet ones)
     ids=$(cut -d'|' -f1 "$f" | tr -d '\r' | awk NF); cnt=$(echo "$ids" | wc -l); read=0
     for id in $ids; do is_read "$src" "$id" && read=$((read+1)); done
     case $n in
-      [2-8]) if [ "$(cat "$B/built_ch$n" 2>/dev/null)" = "$cnt" ]; then b=", built"; elif grep -qx "build ch$n" "$B/process.failed" 2>/dev/null; then b=", BUILD FAILED"; else b=""; fi ;;
+      [2-8]|9[0-9][0-9]) if [ "$(cat "$B/built_ch$n" 2>/dev/null)" = "$cnt" ]; then b=", built"; elif grep -qx "build ch$n" "$B/process.failed" 2>/dev/null; then b=", BUILD FAILED"; else b=""; fi ;;
       *) b="" ;;
     esac
     line="$line  ch$n $read/$cnt$b"
