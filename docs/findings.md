@@ -1051,6 +1051,19 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
   lines (4 in chapter 3, 1 in chapter 1, 1 in an event chapter not built yet), so they are `insert` overrides (new)
   rather than a rule. The IF：監獄王 entry's two lines (before the recording's first scene card) went in the same way.
 
+### Chapter 4's manual pass, effect review and lock (2026-11-29, `docs/notes/ch4-manual-pass.md`)
+
+- Chapter 4 is locked (`ch00[0-4]`). Gaps 15 -> 0, progression 1 -> 0, both replay hard errors fixed; 26 unmatched
+  cards set from the frames; 153 of 154 quakes and every white sweep decided on the sheets (no Haiku stage).
+- **The build merges a repeated reading into its earlier copy** and leaves a false fork at the copy: a line said twice in
+  one scene (4031's 「そろそろ…」, 4062's 「ラムに妹なんていないわ」, 4211's chant twice) loses its second showing.
+  `insert` takes `to` for these.
+- **The reader takes the points bar or the speed badge for a narration box's name tab** (「0000000」, 「X.5」, 「431」):
+  a rule in the apply clears names mostly not Japanese or ending in an ASCII digit (73 lines in chapters 4-8).
+- **A one-character title card can be missed** (4061's 霧, read 「家」 with no route row): `scene_cards.py` finds no
+  card, no section takes the scene's ~60 lines. Open (a rebuild of 4061).
+- **The Gamerch wiki has no 第3章前編 pages**: no wiki choice list exists for chapter 4 or later.
+
 ### Thought brackets (2026-11-23, `analysis/scripts/thought_text.py`, `thought_brackets.py`)
 
 - The client does not lay out brackets. `TextPanel.SetText` trims line feeds and hands msg_text to TextMeshPro

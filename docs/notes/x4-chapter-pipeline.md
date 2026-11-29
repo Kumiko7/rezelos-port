@@ -142,7 +142,7 @@ nothing here needs a detector rerun.
      Chapters 0-4 had 141 such lines (78 in 0-1, 33 in 2, 4 in 3, 26 in 4). Chapters 1-3 were checked on 2026-11-26
      (tag `unmatched-cards`, 92 entries): 30 empty screens, 22 the hooded Felt (citizen_hood01), group shots (the
      thugs, Ram and Rem, Otto and Ricardo, the two guards, Puck beside Subaru, Ram beside Emilia), 3 big Puck, 13 right
-     as they were. Left: chapter 4's 26.
+     as they were. Chapter 4's 26 on 2026-11-29 (`ch4-manual-pass.md`).
      The three dog beasts side by side in 2055, 2062 and 2912 are `urugarumu01` three times (Chara3); the viewer
      loads one model instance per repeat (`stage.js` `model(id, copy)`). The game's data never names a model twice
      on a line, so this follows the frames, not the client.

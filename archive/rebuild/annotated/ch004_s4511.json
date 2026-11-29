@@ -15,7 +15,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ロム爺の一件で結局、式典には関与でき\nなかったスバル。翌日の午前中、街を歩いて\nいると……",
+    "msg_text": "――ロム爺の一件で結局、式典には関与でき\nなかったスバル。翌日の午前中、街を歩いて\nいると……",
     "msg_character": "",
     "command": [
       "",
@@ -72,6 +72,13 @@
       "se_onset": {
         "video": "sb_n34uyDk8ohU",
         "offset": 0.08
+      },
+      "text_fix": {
+        "old": "ロム爺の一件で結局、式典には関与でき\nなかったスバル。翌日の午前中、街を歩いて\nいると……",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
       },
       "tags": [
         "",
@@ -555,7 +562,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       "quake,cardquake"
     ],
     "branch_list": [
@@ -632,14 +639,32 @@
       ],
       "commands": [
         {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 13.8) -0.2 s from the line's text on sb_n34uyDk8ohU|25.167; 2 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_n34uyDk8ohU|24.97",
+              "sb_n34uyDk8ohU|26.87"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
           "slot": 2,
           "command": "quake,cardquake",
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.6) +1.7 s from the line's text on sb_n34uyDk8ohU|25.167; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.6) +1.7 s from the line's text on sb_n34uyDk8ohU|25.167; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
             "overlay": "archive/detect/quake_review.json",
             "events": [
+              "sb_n34uyDk8ohU|24.97",
               "sb_n34uyDk8ohU|26.87"
             ],
             "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
@@ -2744,7 +2769,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "まさか、奴隷として売られたとが\nメイドとして働かされてるとかか!?",
+        "msg_quote": "まさか、奴隷として売られたとか\nメイドとして働かされてるとかか！？",
         "msg_quote_subject": "売られたのか",
         "transition_list": [
           {
@@ -2789,7 +2814,7 @@
         "taken": 1,
         "replies": [
           "ラインハルトか",
-          "まさか、奴隷として売られたとが\nメイドとして働かされてるとかか!?"
+          "まさか、奴隷として売られたとか\nメイドとして働かされてるとかか！？"
         ],
         "shown": 6.0,
         "next": [
@@ -2854,6 +2879,9 @@
           "dakuten"
         ],
         "evidence": "A"
+      },
+      "choice_text": {
+        "1 reply": "まさか、奴隷として売られたとが\nメイドとして働かされてるとかか!?"
       },
       "tags": [
         "subaru_butler01",
@@ -3310,7 +3338,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "それにラインハルトがフェルトを\n連れてったのは、もう二ヶ月前のことだぜ？　、",
+    "msg_text": "それにラインハルトがフェルトを\n連れてったのは、もう二ヶ月前のことだぜ？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -3376,6 +3404,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "それにラインハルトがフェルトを\n連れてったのは、もう二ヶ月前のことだぜ？　、",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -7281,7 +7316,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "捨て置いても十分と考えておるのか？\nアストレア家の化け物め……、",
+    "msg_text": "捨て置いても十分と考えておるのか？\nアストレア家の化け物め……",
     "msg_character": "ロム爺",
     "command": [
       "",
@@ -7347,6 +7382,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "捨て置いても十分と考えておるのか？\nアストレア家の化け物め……、",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rom01",
         "clear",
@@ -9962,7 +10004,7 @@
     "voice": "vo_adv_felt,advk_felt_hitei",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "受けられても受けたくね一奴がアタシだって\n言ってんだよ！　わかんね一野郎だな」",
+    "msg_text": "受けられても受けたくね一奴がアタシだって\n言ってんだよ！　わかんね一野郎だな！",
     "msg_character": "フェルト",
     "command": [
       "",
@@ -10028,6 +10070,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "受けられても受けたくね一奴がアタシだって\n言ってんだよ！　わかんね一野郎だな」",
+        "classes": [
+          "」>！"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "felt_dress01",
         "clear",
@@ -10865,7 +10914,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "うむ、そうじゃな……",
+    "msg_text": "――。\nうむ、そうじゃな……",
     "msg_character": "ロム爺",
     "command": [
       "",
@@ -10931,6 +10980,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "うむ、そうじゃな……",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rom01",
         "clear",
@@ -12712,7 +12768,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "じゃあ、あとはあの教師が出てくのを待つか\nそれとも今すぐ乱入して、\n強引にフェルトを脱出させるか",
+    "msg_text": "じゃあ、あとはあの教師が出てくのを待つか\nそれとも今すぐ乱入して、\n強引にフェルトを脱出させるか――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -12858,6 +12914,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "じゃあ、あとはあの教師が出てくのを待つか\nそれとも今すぐ乱入して、\n強引にフェルトを脱出させるか",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -13486,7 +13549,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "フェルトは部屋に一人になる",
+    "msg_text": "フェルトは部屋に一人になる――",
     "msg_character": "",
     "command": [
       "stopbgm",
@@ -13541,6 +13604,13 @@
       "data_bg_music": "",
       "music": "stop",
       "data_se": "",
+      "text_fix": {
+        "old": "フェルトは部屋に一人になる",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -14811,7 +14881,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "覚えててくれて嬉しいぜ。それより、",
+    "msg_text": "覚えててくれて嬉しいぜ。それより――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -14866,6 +14936,13 @@
       "data_motion": "\nAC_subaru01_act_egao",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "覚えててくれて嬉しいぜ。それより、",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",

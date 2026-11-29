@@ -207,7 +207,7 @@
     "voice": "advs_petelgeuse_004hon_070102",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "脳が、震、える",
+    "msg_text": "――脳が、震、える",
     "msg_character": "ペテルギウス",
     "command": [
       "",
@@ -276,6 +276,13 @@
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
+      "text_fix": {
+        "old": "脳が、震、える",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "petelgeuse01",
         "clear",
@@ -746,7 +753,7 @@
     "character": "subaru_gown01",
     "character_image": "",
     "motion": "AC_subaru_gown01_act_uru_kuzu",
-    "voice": "",
+    "voice": "advs_subaru_004hon_070105",
     "video": "",
     "talk_chara": "0",
     "msg_text": "あ……",
@@ -815,6 +822,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_subaru_004hon_070105 (reading 'あっ', 0.5 s) between advs_pack_004hon_070104 and advs_petelgeuse_004hon_070106; line 'あ……', text 1.00"
+      },
       "tags": [
         "subaru_gown01",
         "clear",
@@ -2659,7 +2672,7 @@
     "voice": "advs_petelgeuse_004hon_070123",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "サテラ以外の、堕ちたる魔女の名を呼ぶなど",
+    "msg_text": "サテラ以外の、堕ちたる魔女の名を呼ぶなど\n……！",
     "msg_character": "ペテルギウス",
     "command": [
       "",
@@ -2727,6 +2740,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "サテラ以外の、堕ちたる魔女の名を呼ぶなど",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "petelgeuse01",
         "clear",
@@ -3618,7 +3638,7 @@
     "command": [
       "",
       "",
-      "wait,2000<br>se,explosion_l01"
+      "quake,cardquake<br>wait,2000<br>se,explosion_l01"
     ],
     "branch_list": [
       {
@@ -3684,8 +3704,23 @@
         "",
         ""
       ],
-      "data_se_field": "explosion_l01",
       "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 2 frames, peak-to-peak 45.9) +7.2 s from the line's text on sb_rFm3eHrgrqo|246.667; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_rFm3eHrgrqo|253.83"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -3715,6 +3750,7 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "data_se_field": "explosion_l01",
       "tags": [
         "petelgeuse01",
         "clear",
@@ -3750,7 +3786,7 @@
     "voice": "advs_pack_004hon_070131",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "勝ち逃げされたな",
+    "msg_text": "――勝ち逃げされたな",
     "msg_character": "パック",
     "command": [
       "",
@@ -3819,6 +3855,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "勝ち逃げされたな",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "pack_true01",
         "clear",
@@ -5327,7 +5370,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "痛み、死、恐怖、\nそれらが弱者たるスバルの心を砕く。\n一緩慢になった意識の中、彼は聞いた。",
+    "msg_text": "痛み、死、恐怖、\nそれらが弱者たるスバルの心を砕く。\n――緩慢になった意識の中、彼は聞いた。",
     "msg_character": "",
     "command": [
       "",
@@ -5379,6 +5422,13 @@
       "card_score": 0.842,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "痛み、死、恐怖、\nそれらが弱者たるスバルの心を砕く。\n一緩慢になった意識の中、彼は聞いた。",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -5807,7 +5857,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "冷気が、強くなる。",
-    "msg_character": "431",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -5865,6 +5915,7 @@
       "data_character": "pack01",
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
+      "data_speaker": "431",
       "tags": [
         "",
         "clear",
@@ -6564,13 +6615,8 @@
       "bg_score": 0.895,
       "card": null,
       "card_score": 0.762,
-      "shown": "tags",
+      "shown": "carry",
       "data_character": "pack01",
-      "outfit_vote": {
-        "subaru": {
-          "outfit": "subaru_gown01"
-        }
-      },
       "data_bg_music": "",
       "data_se": "",
       "tags": [
@@ -6646,13 +6692,8 @@
       "bg_score": 0.879,
       "card": null,
       "card_score": 0.825,
-      "shown": "tags",
+      "shown": "carry",
       "data_character": "pack01",
-      "outfit_vote": {
-        "subaru": {
-          "outfit": "subaru_gown01"
-        }
-      },
       "data_bg_music": "",
       "data_se": "",
       "tags": [
@@ -6755,7 +6796,7 @@
     "voice": "advs_subaru_004hon_070153",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "聞き覚えのある笑い声だ。\n死ぬほど憎んだ男の声一",
+    "msg_text": "聞き覚えのある笑い声だ。\n死ぬほど憎んだ男の声――",
     "msg_character": "",
     "command": [
       "",
@@ -6813,6 +6854,13 @@
       "data_character": "pack01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "聞き覚えのある笑い声だ。\n死ぬほど憎んだ男の声一",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -7330,7 +7378,7 @@
       ],
       "data_bg": "adv_bg101a_forest",
       "bg_score": null,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "",
       "outfit_vote": {
         "pack": {
@@ -10001,7 +10049,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "そこがスバルくんの\n素敵なところだと思いますけど……」",
+    "msg_text": "そこがスバルくんの\n素敵なところだと思いますけど……",
     "msg_character": "レム",
     "command": [
       "",
@@ -10067,6 +10115,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "そこがスバルくんの\n素敵なところだと思いますけど……」",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "best",
@@ -10844,7 +10899,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "運命に対する敗北を、\nはっきりと告げたのだった。",
-    "msg_character": "umnLC可s:aea5a",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -10902,6 +10957,7 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_speaker": "umnLC可s:aea5a",
       "tags": [
         "",
         "clear",
@@ -11127,7 +11183,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "寒いのは苦手だけど。\n北国の方が食いもんは美味そうだよな",
+        "msg_quote": "寒いのは苦手だけど、\n北国の方が食いもんは美味そうだよな",
         "msg_quote_subject": "食べ物で北へ",
         "transition_list": [
           {
@@ -11172,7 +11228,7 @@
         "taken": 0,
         "replies": [
           "寒いのは苦手だから、\n個人的には西が一押しだ",
-          "寒いのは苦手だけど。\n北国の方が食いもんは美味そうだよな"
+          "寒いのは苦手だけど、\n北国の方が食いもんは美味そうだよな"
         ],
         "shown": 13.67,
         "next": [
@@ -11233,6 +11289,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "1 reply": "寒いのは苦手だけど。\n北国の方が食いもんは美味そうだよな"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -11682,7 +11741,7 @@
     "voice": "advs_rem_004hon_070308",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "今のスバルくんの言い方だとまるで、\nルグニカではない違う国へ\n向かおうとしているような。",
+    "msg_text": "今のスバルくんの言い方だとまるで、\nルグニカではない違う国へ\n向かおうとしているような――",
     "msg_character": "レム",
     "command": [
       "",
@@ -11752,6 +11811,13 @@
       "data_bg_music": "",
       "music": "bgm_adv_heartwarm01_cd1_12",
       "data_se": "",
+      "text_fix": {
+        "old": "今のスバルくんの言い方だとまるで、\nルグニカではない違う国へ\n向かおうとしているような。",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "scene",
@@ -12890,7 +12956,7 @@
     "voice": "advs_subaru_004hon_070320",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "ないこたねえよ。\nはっきりと、言われたんだ。\n言われ続けたんだ。",
+    "msg_text": "ないこたねぇよ。\nはっきりと、言われたんだ。\n――言われ続けたんだ。",
     "msg_character": "スバル",
     "command": [
       "",
@@ -12960,6 +13026,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ないこたねえよ。\nはっきりと、言われたんだ。\n言われ続けたんだ。",
+        "classes": [
+          "ins_other",
+          "え>ぇ"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -13072,7 +13146,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "自分にしか救えない人がいる。\nその傲慢さが、多くの\n大事な人の命を奪った。",
+    "msg_text": "自分にしか救えない人がいる。\n――その傲慢さが、多くの\n大事な人の命を奪った。",
     "msg_character": "",
     "command": [
       "",
@@ -13126,6 +13200,13 @@
       "data_character": "subaru01\nrem01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "自分にしか救えない人がいる。\nその傲慢さが、多くの\n大事な人の命を奪った。",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -17386,7 +17467,7 @@
     "voice": "advs_subaru_004hon_070358",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "――……レム",
+    "msg_text": "……レム",
     "msg_character": "スバル",
     "command": [
       "",
@@ -17456,6 +17537,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "――……レム",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -17697,7 +17785,7 @@
     "voice": "advs_subaru_004hon_070361",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "……れむら",
+    "msg_text": "……れむぅ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -17775,6 +17863,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "……れむら",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -19211,7 +19306,7 @@
     "voice": "advs_rem_004hon_070374",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "レムがー番好きなスバルくんを\n置き去りにしてしまうような気がしますから。",
+    "msg_text": "レムがー番好きなスバルくんを\n置き去りにしてしまうような気がしますから",
     "msg_character": "レム",
     "command": [
       "",
@@ -19280,6 +19375,13 @@
       "data_character": "rem01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "レムがー番好きなスバルくんを\n置き去りにしてしまうような気がしますから。",
+        "classes": [
+          "del:。@end"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "clear",
@@ -20429,7 +20531,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "ふざ、けるな……ッ\n諦めるのが、簡単なわけねぇだろうがぁ!!",
+        "msg_quote": "ふざ、けるな……ッ！\n諦めるのが、簡単なわけねぇだろうがぁ！！",
         "msg_quote_subject": "怒る",
         "transition_list": [
           {
@@ -20453,7 +20555,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "俺が、本気で何とかしようと\nしてねぇってのかッ!\nまだやれって言うのか!!\nまだやれって言うのか!!",
+        "msg_quote": "俺が、本気で何とかしようと\nしてねぇってのかッ！\nまだやれって言うのか！！",
         "msg_quote_subject": "否定する",
         "transition_list": [
           {
@@ -20497,8 +20599,8 @@
         ],
         "taken": 0,
         "replies": [
-          "ふざ、けるな……ッ\n諦めるのが、簡単なわけねぇだろうがぁ!!",
-          "俺が、本気で何とかしようと\nしてねぇってのかッ!\nまだやれって言うのか!!\nまだやれって言うのか!!"
+          "ふざ、けるな……ッ！\n諦めるのが、簡単なわけねぇだろうがぁ！！",
+          "俺が、本気で何とかしようと\nしてねぇってのかッ！\nまだやれって言うのか！！"
         ],
         "shown": 6.5,
         "next": [
@@ -20564,6 +20666,10 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "ふざ、けるな……ッ\n諦めるのが、簡単なわけねぇだろうがぁ!!",
+        "1 reply": "俺が、本気で何とかしようと\nしてねぇってのかッ!\nまだやれって言うのか!!\nまだやれって言うのか!!"
+      },
       "tags": [
         "rem_pokerface01",
         "best",
@@ -22765,7 +22871,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "とにかく竜車を確保して、いや先に最低限の\n旅の荷物を取りに戻るか？\n待てよ、それより",
+    "msg_text": "とにかく竜車を確保して、いや先に最低限の\n旅の荷物を取りに戻るか？\n待てよ、それより――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -22831,6 +22937,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "とにかく竜車を確保して、いや先に最低限の\n旅の荷物を取りに戻るか？\n待てよ、それより",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -22971,7 +23084,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "あぁ、いや、悪い。\n考えなきゃいけないことがいっぱいあって。\n焦っちまった",
+    "msg_text": "――あぁ、いや、悪い。\n考えなきゃいけないことがいっぱいあって。\n焦っちまった",
     "msg_character": "スバル",
     "command": [
       "",
@@ -23037,6 +23150,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "あぁ、いや、悪い。\n考えなきゃいけないことがいっぱいあって。\n焦っちまった",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",

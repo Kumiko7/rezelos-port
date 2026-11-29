@@ -91,7 +91,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "――ークルシュ邸・夜",
+    "msg_text": "――クルシュ邸・夜",
     "msg_character": "",
     "command": [
       "",
@@ -143,6 +143,13 @@
       "card_score": 0.959,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "――ークルシュ邸・夜",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -346,7 +353,7 @@
     "bg_picture": "adv_bg125d_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -371,7 +378,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "付き合う?",
+        "msg_quote": "付き合う？",
         "msg_quote_subject": "付き合うって？",
         "transition_list": [
           {
@@ -438,7 +445,7 @@
         ],
         "taken": 1,
         "replies": [
-          "付き合う?",
+          "付き合う？",
           "……いやこんな綺麗でお淑やかな美女\n知らねぇんだけど"
         ],
         "shown": 5.17,
@@ -459,13 +466,6 @@
       ],
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.879,
-      "shown": "speaker",
-      "data_character": "",
-      "outfit_vote": {
-        "subaru": {
-          "outfit": "subaru01"
-        }
-      },
       "reward_from": {
         "1": "sb_S1WSCHa-gCg"
       },
@@ -492,18 +492,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "付き合う?"
+      },
       "tags": [
         "petelgeuse_undead02",
         "open",
         0.0459
-      ],
-      "state": [
-        "empty",
-        null,
-        "tameiki02",
-        "A",
-        0.004,
-        0.235
       ]
     }
   },
@@ -519,7 +514,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_odoroku",
     "voice": "vo_adv_subaru,advg_subaru_kiduki",
     "video": "",
     "talk_chara": "0",
@@ -602,6 +597,10 @@
         "A",
         0.219,
         -0.185
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
       ]
     }
   },
@@ -1108,7 +1107,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "今日花、夜風か涼やかでいい",
+    "msg_text": "今日は夜風が涼やかでいい",
     "msg_character": "クルシュ",
     "command": [
       "",
@@ -1186,6 +1185,14 @@
       "data_character": "crusch01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "今日花、夜風か涼やかでいい",
+        "classes": [
+          "dakuten",
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "crusch_nemaki01",
         "clear",
@@ -1707,7 +1714,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "「調に……",
+    "msg_text": "順調に……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -1766,6 +1773,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "「調に……",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -2204,7 +2218,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -2265,6 +2279,29 @@
         ],
         "evidence": "B"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 13.7) +3.7 s from the line's text on sb_S1WSCHa-gCg|85.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_S1WSCHa-gCg|88.70"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "crusch_nemaki01",
         "clear",
@@ -2360,6 +2397,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "（ある出来事？　縁談！？\nどっちも気になる話題だけど――",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -2414,7 +2458,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "ある出来事ってのは?",
+        "msg_quote": "ある出来事ってのは？",
         "msg_quote_subject": "ある出来事",
         "transition_list": [
           {
@@ -2438,7 +2482,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "縁談――ってつまり結婚のことだよな?",
+        "msg_quote": "縁談――ってつまり結婚のことだよな？",
         "msg_quote_subject": "縁談",
         "transition_list": [
           {
@@ -2482,8 +2526,8 @@
         ],
         "taken": 0,
         "replies": [
-          "ある出来事ってのは?",
-          "縁談――ってつまり結婚のことだよな?"
+          "ある出来事ってのは？",
+          "縁談――ってつまり結婚のことだよな？"
         ],
         "shown": 5.67,
         "next": [
@@ -2536,6 +2580,18 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(どっちを聞く？　)",
+        "classes": [
+          "rep_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
+      "choice_text": {
+        "0 reply": "ある出来事ってのは?",
+        "1 reply": "縁談――ってつまり結婚のことだよな?"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -2667,7 +2723,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "この屋敷\n最近、人と物の出入りが激しいみたいだが、\nそれと関係あるのか？",
+    "msg_text": "この屋敷――\n最近、人と物の出入りが激しいみたいだが、\nそれと関係あるのか？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -2733,6 +2789,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "この屋敷\n最近、人と物の出入りが激しいみたいだが、\nそれと関係あるのか？",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -4049,7 +4112,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "ケンカなんてしてねぇよ!",
+        "msg_quote": "ケンカなんてしてねぇよ！",
         "msg_quote_subject": "否定する",
         "transition_list": [
           {
@@ -4094,7 +4157,7 @@
         "taken": 0,
         "replies": [
           null,
-          "ケンカなんてしてねぇよ!"
+          "ケンカなんてしてねぇよ！"
         ],
         "shown": 5.17,
         "next": [
@@ -4155,6 +4218,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "1 reply": "ケンカなんてしてねぇよ!"
+      },
       "tags": [
         "ferris_dress01",
         "clear",
@@ -4307,7 +4373,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "……え?",
+        "msg_quote": "……え？",
         "msg_quote_subject": "顔を上げる",
         "transition_list": [
           {
@@ -4380,7 +4446,7 @@
         ],
         "taken": 0,
         "replies": [
-          "……え?",
+          "……え？",
           null
         ],
         "shown": 3.83,
@@ -4437,6 +4503,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "……え?"
+      },
       "tags": [
         "crusch_nemaki01",
         "best",
@@ -4972,7 +5041,7 @@
     "voice": "advs_ferris_004hon_030312",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "そのために何ができるのか、やれるのか",
+    "msg_text": "そのために何ができるのか、やれるのか――",
     "msg_character": "フェリス",
     "command": [
       "",
@@ -5035,6 +5104,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "そのために何ができるのか、やれるのか",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "ferris_dress01",
         "clear",
@@ -6232,7 +6308,7 @@
     "voice": "vo_adv_subaru,advk_subaru_kakugo",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "もう一手に、ご指南お願いします。",
+    "msg_text": "もう一手！　ご指南お願いします！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -6299,6 +6375,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "もう一手に、ご指南お願いします。",
+        "classes": [
+          "sub_other",
+          "。>！"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -7033,7 +7117,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "（――切っ掛けさえあれば\n　何もかも問題なんて消えてなくせる……）",
+    "msg_text": "（――切っ掛けさえあれば、\n　何もかも問題なんて消えてなくせる……）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -7092,6 +7176,15 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(――切っ掛けさえあれば\n何もかも問題なんて消えてなくせる……",
+        "classes": [
+          "ins:、",
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -9709,7 +9802,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "",
+        "msg_quote": "……俺しかいねぇだろ",
         "msg_quote_subject": "俺だ",
         "transition_list": [
           {
@@ -9733,7 +9826,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "(誰が、いる?\nエミリアに手を貸してくれるのは",
+        "msg_quote": "（誰が、いる？\n　エミリアに手を貸してくれるのは）",
         "msg_quote_subject": "誰がいる？",
         "transition_list": [
           {
@@ -9778,7 +9871,7 @@
         "taken": 1,
         "replies": [
           null,
-          "(誰が、いる?\nエミリアに手を貸してくれるのは"
+          "（誰が、いる？\n　エミリアに手を貸してくれるのは）"
         ],
         "shown": 5.83,
         "next": [
@@ -9831,6 +9924,18 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(周りは敵だらけじゃねぇか。\n味方になってやれるのは――",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
+      "choice_text": {
+        "0 reply": "",
+        "1 reply": "(誰が、いる?\nエミリアに手を貸してくれるのは"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -10451,7 +10556,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "エミリア様の、お言いつけを守らなくては。\nスバルくんは治療に専念するようにと。\nレムも、同意見です。今は",
+    "msg_text": "エミリア様の、お言いつけを守らなくては。\nスバルくんは治療に専念するようにと。\nレムも、同意見です。今は――",
     "msg_character": "レム",
     "command": [
       "",
@@ -10510,6 +10615,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "エミリア様の、お言いつけを守らなくては。\nスバルくんは治療に専念するようにと。\nレムも、同意見です。今は",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "scene",
@@ -11703,7 +11815,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "…契約？",
+    "msg_text": "……契約？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -11762,6 +11874,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "…契約？",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -13602,7 +13721,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "ご忠告どうも……」\n他にありがたぁいご忠告はあるかよ、\nフェリスさんよ",
+        "msg_quote": "ご忠告どうも……！\n他にありがたぁいご忠告はあるかよ、\nフェリスさんよ",
         "msg_quote_subject": "忠告を聞く",
         "transition_list": [
           {
@@ -13647,7 +13766,7 @@
         "taken": 0,
         "replies": [
           "決めたぜ。\nエミリアのところに戻る",
-          "ご忠告どうも……」\n他にありがたぁいご忠告はあるかよ、\nフェリスさんよ"
+          "ご忠告どうも……！\n他にありがたぁいご忠告はあるかよ、\nフェリスさんよ"
         ],
         "shown": 5.5,
         "next": [
@@ -13700,6 +13819,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "1 reply": "ご忠告どうも……」\n他にありがたぁいご忠告はあるかよ、\nフェリスさんよ"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -14285,7 +14407,7 @@
           {
             "uniq_id": 145,
             "transition_id": 1,
-            "next_scenario_id": 146,
+            "next_scenario_id": 147,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -14362,126 +14484,6 @@
     }
   },
   {
-    "uniq_id": 403200010146,
-    "scenario_id": 146,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg120a_crusch",
-    "bg_music": "",
-    "se": "",
-    "character": "",
-    "character_image": "",
-    "motion": "",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0",
-    "msg_text": "クルシュとの対話「」]",
-    "msg_character": "Complete",
-    "command": [
-      "",
-      "",
-      "wait,2000<br>se,scene_title"
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 146,
-            "transition_id": 1,
-            "next_scenario_id": 147,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ],
-    "_src": {
-      "video": "sb_S1WSCHa-gCg",
-      "t": 682.167,
-      "ocr": "クルシュとの対話「」]",
-      "scene": 40,
-      "server_match": null,
-      "server_text": null,
-      "copies": [
-        {
-          "video": "sb_S1WSCHa-gCg",
-          "t": 682.167,
-          "next": 139
-        },
-        {
-          "video": "sb_S1WSCHa-gCg",
-          "t": 742.0,
-          "next": 147
-        }
-      ],
-      "data_bg": "adv_bg119a_crusch",
-      "bg_score": null,
-      "data_bg_music": "",
-      "data_se": "",
-      "se_heard": true,
-      "se_onset": {
-        "video": "sb_S1WSCHa-gCg",
-        "offset": 1.9
-      },
-      "data_command": [
-        "",
-        "",
-        ""
-      ],
-      "data_se_field": "scene_title",
-      "commands": [
-        {
-          "slot": 2,
-          "command": "wait,2000",
-          "class": "se_slot2",
-          "confidence": "medium",
-          "evidence": {
-            "onset": {
-              "video": "sb_S1WSCHa-gCg",
-              "offset": 1.9
-            },
-            "typing": 1.1
-          },
-          "source": "archive/detect/sfx_hits.json"
-        },
-        {
-          "slot": 2,
-          "command": "se,scene_title",
-          "class": "se_slot2",
-          "confidence": "medium",
-          "evidence": {
-            "onset": {
-              "video": "sb_S1WSCHa-gCg",
-              "offset": 1.9
-            },
-            "typing": 1.1
-          },
-          "source": "archive/detect/sfx_hits.json"
-        }
-      ],
-      "tags": [
-        "rem_pokerface01",
-        "open",
-        0.0148
-      ]
-    }
-  },
-  {
     "uniq_id": 403200010147,
     "scenario_id": 147,
     "scenario_type": 1,
@@ -14502,7 +14504,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,2000<br>se,scene_title"
     ],
     "branch_list": [
       {
@@ -14544,6 +14546,20 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "removed": [
+          {
+            "scenario_id": 146,
+            "msg_text": "クルシュとの対話「」]",
+            "video": "sb_S1WSCHa-gCg",
+            "t": 682.167,
+            "moved": {
+              "command[2]": "wait,2000<br>se,scene_title"
+            },
+            "reason": "the flow chart screen after scene 40 (682 s: Complete banners, 次に進む), read as a line 「クルシュとの対話」"
+          }
+        ]
+      },
       "tags": [
         "",
         "best",
@@ -15604,7 +15620,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ヴィルヘルム様",
+    "msg_text": "ヴィルヘルム様――",
     "msg_character": "レム",
     "command": [
       "",
@@ -15664,6 +15680,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ヴィルヘルム様",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "best",
@@ -16033,7 +16056,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "竜車はクルシュ邸を発ち\n王都の外へと向かって走る",
+    "msg_text": "竜車はクルシュ邸を発ち\n王都の外へと向かって走る――",
     "msg_character": "",
     "command": [
       "",
@@ -16079,7 +16102,14 @@
       "card_score": 0.711,
       "empty_settled": true,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "竜車はクルシュ邸を発ち\n王都の外へと向かって走る",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      }
     }
   },
   {
@@ -17792,7 +17822,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "……ここは我慢のしどころか\n地竜を滑しちゃ元も子もないもんな",
+        "msg_quote": "……ここは我慢のしどころか\n地竜を潰しちゃ元も子もないもんな",
         "msg_quote_subject": "我慢する",
         "transition_list": [
           {
@@ -17816,7 +17846,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "ダメだ、無理にでも走らせた方が",
+        "msg_quote": "ダメだ、無理にでも走らせた方が――",
         "msg_quote_subject": "それでもいく",
         "transition_list": [
           {
@@ -17860,8 +17890,8 @@
         ],
         "taken": 0,
         "replies": [
-          "……ここは我慢のしどころか\n地竜を滑しちゃ元も子もないもんな",
-          "ダメだ、無理にでも走らせた方が"
+          "……ここは我慢のしどころか\n地竜を潰しちゃ元も子もないもんな",
+          "ダメだ、無理にでも走らせた方が――"
         ],
         "shown": 5.5,
         "next": [
@@ -17909,6 +17939,18 @@
       "se_onset": {
         "video": "sb_S1WSCHa-gCg",
         "offset": 3.33
+      },
+      "text_fix": {
+        "old": "(くっ――どうする？　)",
+        "classes": [
+          "rep_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
+      "choice_text": {
+        "0 reply": "……ここは我慢のしどころか\n地竜を滑しちゃ元も子もないもんな",
+        "1 reply": "ダメだ、無理にでも走らせた方が"
       },
       "data_command": [
         "",
@@ -21062,7 +21104,7 @@
     "voice": "vo_adv_rem,advg_rem_doui",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "はい、",
+    "msg_text": "はい",
     "msg_character": "レム",
     "command": [
       "",
@@ -21130,6 +21172,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "はい、",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_nemaki01",
         "clear",
@@ -21610,7 +21659,7 @@
     "voice": "vo_adv_subaru,advg_subaru_tamerai",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "――！？\nれ、レムさん？　その\n聞きたいことがあるんですが！？",
+    "msg_text": "――！？\nれ、レムさん？　その――\n聞きたいことがあるんですが！？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -21677,6 +21726,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "――！？\nれ、レムさん？　その\n聞きたいことがあるんですが！？",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -23330,7 +23386,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "俺はこんなに……想って、るんだから……」",
+    "msg_text": "俺はこんなに……想って、るんだから……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -23390,6 +23446,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "俺はこんなに……想って、るんだから……」",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -24497,7 +24560,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "――……レム",
+    "msg_text": "……レム",
     "msg_character": "スバル",
     "command": [
       "",
@@ -24558,6 +24621,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "――……レム",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -26126,7 +26196,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "……ありがとよ、",
+    "msg_text": "……ありがとよ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -26186,6 +26256,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "……ありがとよ、",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -26341,10 +26418,10 @@
           {
             "uniq_id": 274,
             "transition_id": 1,
-            "next_scenario_id": 274,
+            "next_scenario_id": 147,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -26376,6 +26453,37 @@
       "data_character": "ferris01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 274,
+                  "transition_id": 1,
+                  "next_scenario_id": 274,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "the recording plays straight on: 274 「ベー！」 (739.7 s), the Complete screen (742 s), then scene 50's card (147, 746.3 s)"
+      },
       "tags": [
         "ferris_dress01",
         "clear",
@@ -26749,6 +26857,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(……いやいや待て待て)",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -26784,7 +26899,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "（なんで他人の力を借りるのを\n　第一に考えてんだよ、俺は、",
+    "msg_text": "（なんで他人の力を借りるのを\n　第一に考えてんだよ、俺は）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -26843,6 +26958,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(なんで他人の力を借りるのを\n第一に考えてんだよ、俺は、",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -26938,6 +27061,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(エミリアの一の騎士は誰だ？\nクルシュさんか？　違う",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -28486,6 +28617,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(――ってことは、\nエミリアにも縁談の話が！？",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -28616,7 +28755,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "べ別に……。ただ",
+    "msg_text": "べ、別に……。ただ――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -28677,6 +28816,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "べ別に……。ただ",
+        "classes": [
+          "ins:、",
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -28712,7 +28859,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "あ、そうそう、ヴィルヘルムさん、\n綺麗な奥さんがいるって前に言ってたな一とぐ",
+    "msg_text": "あ、そうそう、ヴィルヘルムさん、\n綺麗な奥さんがいるって前に言ってたな一と",
     "msg_character": "スバル",
     "command": [
       "",
@@ -28772,6 +28919,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "あ、そうそう、ヴィルヘルムさん、\n綺麗な奥さんがいるって前に言ってたな一とぐ",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",

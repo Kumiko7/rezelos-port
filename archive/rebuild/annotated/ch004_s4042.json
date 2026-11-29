@@ -162,9 +162,9 @@
     "bg_picture": "adv_bg178b_cave",
     "bg_music": "",
     "se": "",
-    "character": "subaru_after20y02",
+    "character": "subaru_petelgeuse01",
     "character_image": "",
-    "motion": "AC_subaru_after20y02_act_unazuku02",
+    "motion": "",
     "voice": "advs_subaru_004hon_040301",
     "video": "",
     "talk_chara": "0",
@@ -231,14 +231,21 @@
         1
       ],
       "motion_face": "face_kuyashii",
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "subaru": {
           "outfit": "subaru_after20y02"
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "subaru_after20y02",
+          "motion": "AC_subaru01_act_unazuku02,AC_subaru01_face_kuyashii"
+        },
+        "reason": "sb_cDftfml3rN8 11.8 s: Subaru in the cave, the same card as the scene's other Subaru lines (subaru_petelgeuse01, checked on 21, 26, 31, 38, 44, 64, 69, 87, 117, 122, 128)"
+      }
     }
   },
   {
@@ -254,7 +261,7 @@
     "character": "petelgeuse01",
     "character_image": "",
     "motion": "AC_petelgeuse01_act_egao",
-    "voice": "vo_adv_petelgeuse,advg_petelgeuse_kantan",
+    "voice": "advs_petelgeuse_004hon_040302_1",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ああ、滑稽なりデスね！　なかなかなかなか\nなかなかに、興が乗る光景デスよ。実に実に\n実にぃ！",
@@ -361,6 +368,12 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "voice": "vo_adv_petelgeuse,advg_petelgeuse_kantan"
+        },
+        "reason": "slot, best of 2 by text: advs_petelgeuse_004hon_040302_1 (reading 'ああ、滑稽なりですね。なかなか、なかなか、なかなかに、今日が乗る滑稽ですよ。実に、実に、実に。', 10.4 s) between advs_subaru_004hon_040301 and advs_petelgeuse_004hon_040303; line 'ああ、滑稽なりデスね！\\u3000なかなかなかなか', text 0.89; replaces the cue vo_adv_petelgeuse,advg_petelgeuse_kantan"
+      },
       "tags": [
         "petelgeuse01",
         "clear",
@@ -389,7 +402,7 @@
     "character": "petelgeuse01",
     "character_image": "",
     "motion": "AC_petelgeuse01_act_furueru_w",
-    "voice": "",
+    "voice": "advs_petelgeuse_004hon_040302_2",
     "video": "",
     "talk_chara": "0",
     "msg_text": "脳が震える……！",
@@ -458,6 +471,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_petelgeuse_004hon_040302_2 (reading 'もうかっこよいな', 3.3 s) between advs_subaru_004hon_040301 and advs_petelgeuse_004hon_040303; line '脳が震える……！', text 0.00"
+      },
       "tags": [
         "petelgeuse01",
         "clear",
@@ -1145,7 +1164,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -1209,6 +1228,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 4 frames, peak-to-peak 65.1) +6.2 s from the line's text on sb_cDftfml3rN8|100.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_cDftfml3rN8|106.23"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "petelgeuse01",
         "clear",
@@ -1339,9 +1381,10 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.7) +0.1 s from the line's text on sb_cDftfml3rN8|108.500; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 31.9) -0.1 s from the line's text on sb_cDftfml3rN8|108.500; 2 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
             "overlay": "archive/detect/quake_review.json",
             "events": [
+              "sb_cDftfml3rN8|108.40",
               "sb_cDftfml3rN8|108.63"
             ],
             "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
@@ -1414,7 +1457,7 @@
     "voice": "advs_petelgeuse_004hon_040311",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ああ、寵愛に背いた我らの怠惰をお許しくだ\nさい！　、愛に！　、愛に報いなければ！",
+    "msg_text": "ああ、寵愛に背いた我らの怠惰をお許しくだ\nさい！　愛に！　愛に報いなければ！",
     "msg_character": "ペテルギウス",
     "command": [
       "",
@@ -1483,6 +1526,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ああ、寵愛に背いた我らの怠惰をお許しくだ\nさい！　、愛に！　、愛に報いなければ！",
+        "classes": [
+          "del:、"
+        ],
+        "evidence": "Q"
+      },
       "data_command": [
         "",
         "",
@@ -2709,7 +2759,7 @@
     "character": "subaru_petelgeuse01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "advs_subaru_004hon_040324",
     "video": "",
     "talk_chara": "0",
     "msg_text": "……う、あぁ",
@@ -2777,6 +2827,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_subaru_004hon_040324 (reading 'え?え?', 2.3 s) between advs_petelgeuse_004hon_040323 and advs_petelgeuse_004hon_040325; line '……う、あぁ', text 0.00"
+      },
       "tags": [
         "subaru_petelgeuse01",
         "scene",
@@ -2812,7 +2868,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "気持ち、悪いー",
+    "msg_text": "気持ち、悪い――",
     "msg_character": "",
     "command": [
       "",
@@ -2865,6 +2921,13 @@
       "empty_settled": true,
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
+      "text_fix": {
+        "old": "気持ち、悪いー",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -3497,7 +3560,7 @@
     "bg_picture": "adv_bg178b_cave",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_petelgeuse01",
     "character_image": "",
     "motion": "",
     "voice": "advs_subaru_004hon_040332",
@@ -3507,7 +3570,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3555,7 +3618,7 @@
       ],
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.792,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "",
       "outfit_vote": {
         "subaru": {
@@ -3563,7 +3626,36 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 13 frames, peak-to-peak 15.5) +0.0 s from the line's text on sb_cDftfml3rN8|310.833; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_cDftfml3rN8|310.87"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "override": {
+        "was": {
+          "character": "subaru01"
+        },
+        "reason": "sb_cDftfml3rN8 311.8 s: Subaru in the cave, the same card as the scene's other Subaru lines (subaru_petelgeuse01, checked on 21, 26, 31, 38, 44, 64, 69, 87, 117, 122, 128)"
+      }
     }
   },
   {
@@ -3730,7 +3822,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "あぁっ!がうぁ!ぐるぁっ!",
+        "msg_quote": "あぁっ！　がうぁ！　ぐるぁっ！",
         "msg_quote_subject": "怒る",
         "transition_list": [
           {
@@ -3775,7 +3867,7 @@
         "taken": 1,
         "replies": [
           "ばぁ!ばああ、",
-          "あぁっ!がうぁ!ぐるぁっ!"
+          "あぁっ！　がうぁ！　ぐるぁっ！"
         ],
         "shown": 5.5,
         "next": [
@@ -3829,6 +3921,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "1 reply": "あぁっ!がうぁ!ぐるぁっ!"
+      },
       "tags": [
         "petelgeuse01",
         "clear",
@@ -6279,7 +6374,7 @@
     "msg_character": "ペテルギウス",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -6337,6 +6432,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 32.7) -0.2 s from the line's text on sb_cDftfml3rN8|520.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_cDftfml3rN8|519.77"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "petelgeuse01",
         "clear",
@@ -6377,7 +6495,7 @@
     "command": [
       "",
       "",
-      "wait,2000<br>se,rem_arm_hit_wood01"
+      "playfx,adv_ef_flash02<br>quake,cardquake<br>wait,2000<br>se,rem_arm_hit_wood01"
     ],
     "branch_list": [
       {
@@ -6446,8 +6564,44 @@
         "",
         ""
       ],
-      "data_se_field": "rem_arm_hit_wood01",
       "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "flash02 on the sweep sheet (review_lines (the whole panel goes white for a moment and the scene comes back)); white run +4.6 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_cDftfml3rN8|527.333",
+                "t": 531.933,
+                "start": 4.6,
+                "run": 2,
+                "base": 66.2,
+                "peak": 211.6
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 15 frames, peak-to-peak 7.4) +5.1 s from the line's text on sb_cDftfml3rN8|527.333; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_cDftfml3rN8|532.40"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -6477,6 +6631,7 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "data_se_field": "rem_arm_hit_wood01",
       "tags": [
         "rem_ogre01",
         "scene",
@@ -8191,7 +8346,7 @@
     "bg_picture": "adv_bg178b_cave",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_petelgeuse01",
     "character_image": "",
     "motion": "",
     "voice": "advs_subaru_004hon_040375",
@@ -8201,7 +8356,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -8243,7 +8398,7 @@
       },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.798,
-      "shown": "speaker",
+      "shown": "override",
       "outfit_vote": {
         "subaru": {
           "outfit": "subaru01"
@@ -8257,6 +8412,35 @@
           "small_kana"
         ],
         "evidence": "B"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 1.6) +0.0 s from the line's text on sb_cDftfml3rN8|658.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_cDftfml3rN8|658.03"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "override": {
+        "was": {
+          "character": "subaru01"
+        },
+        "reason": "sb_cDftfml3rN8 659.0 s: Subaru in the cave, the same card as the scene's other Subaru lines (subaru_petelgeuse01, checked on 21, 26, 31, 38, 44, 64, 69, 87, 117, 122, 128)"
       }
     }
   },
@@ -8270,9 +8454,9 @@
     "bg_picture": "adv_bg178b_cave",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_petelgeuse01",
     "character_image": "",
-    "motion": "AC_subaru01_act_ikaru_hai",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -8328,14 +8512,21 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "subaru": {
           "outfit": "subaru01"
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "subaru01",
+          "motion": "AC_subaru01_act_ikaru_hai"
+        },
+        "reason": "sb_cDftfml3rN8 665.5 s: Subaru in the cave, the same card as the scene's other Subaru lines (subaru_petelgeuse01, checked on 21, 26, 31, 38, 44, 64, 69, 87, 117, 122, 128)"
+      }
     }
   },
   {
@@ -8348,7 +8539,7 @@
     "bg_picture": "adv_bg178b_cave",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_petelgeuse01",
     "character_image": "",
     "motion": "",
     "voice": "advs_subaru_004hon_040376",
@@ -8400,7 +8591,7 @@
       },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.796,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "",
       "outfit_vote": {
         "subaru": {
@@ -8415,6 +8606,12 @@
           "src"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "character": "subaru01"
+        },
+        "reason": "sb_cDftfml3rN8 670.2 s: Subaru in the cave, the same card as the scene's other Subaru lines (subaru_petelgeuse01, checked on 21, 26, 31, 38, 44, 64, 69, 87, 117, 122, 128)"
       }
     }
   },
@@ -9562,7 +9759,7 @@
     "bg_picture": "adv_bg178b_cave",
     "bg_music": "",
     "se": "",
-    "character": "subaru_after20y02",
+    "character": "subaru_petelgeuse01",
     "character_image": "",
     "motion": "",
     "voice": "advs_subaru_004hon_040385",
@@ -9572,7 +9769,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -9614,7 +9811,7 @@
       },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.793,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "al01",
       "outfit_vote": {
         "subaru": {
@@ -9630,6 +9827,35 @@
           "」>！"
         ],
         "evidence": "B"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 12 frames, peak-to-peak 14.8) +0.0 s from the line's text on sb_cDftfml3rN8|760.500; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_cDftfml3rN8|760.50"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "override": {
+        "was": {
+          "character": "subaru_after20y02"
+        },
+        "reason": "sb_cDftfml3rN8 761.5 s: Subaru in the cave, the same card as the scene's other Subaru lines (subaru_petelgeuse01, checked on 21, 26, 31, 38, 44, 64, 69, 87, 117, 122, 128)"
       }
     }
   },
@@ -9649,7 +9875,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "だが、大罪司教はそれ以上スバルに\n言葉をかけることはなくー",
+    "msg_text": "だが、大罪司教はそれ以上スバルに\n言葉をかけることはなく――",
     "msg_character": "",
     "command": [
       "",
@@ -9696,6 +9922,13 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "だが、大罪司教はそれ以上スバルに\n言葉をかけることはなくー",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -10298,7 +10531,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "洞窟に閉じ込められたスバルは脱出の手\n立てもなく、ひたすら大罪司教に対する憎し\nみのみを募らせていた。",
+    "msg_text": "――洞窟に閉じ込められたスバルは脱出の手\n立てもなく、ひたすら大罪司教に対する憎し\nみのみを募らせていた。",
     "msg_character": "",
     "command": [
       "",
@@ -10345,6 +10578,13 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "洞窟に閉じ込められたスバルは脱出の手\n立てもなく、ひたすら大罪司教に対する憎し\nみのみを募らせていた。",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -10441,7 +10681,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -10488,6 +10728,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 13 frames, peak-to-peak 16.5) +0.0 s from the line's text on sb_cDftfml3rN8|837.667; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_cDftfml3rN8|837.70"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "subaru01",
         "scene",
@@ -10811,7 +11074,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "スバルは思も絶え絶えに、怨嗟の言葉を\nひたすら繰り返していたが",
+    "msg_text": "スバルは息も絶え絶えに、怨嗟の言葉を\nひたすら繰り返していたが――",
     "msg_character": "",
     "command": [
       "",
@@ -10857,6 +11120,14 @@
       "card_score": 0.965,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "スバルは思も絶え絶えに、怨嗟の言葉を\nひたすら繰り返していたが",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -11724,7 +11995,7 @@
     "bg_picture": "adv_bg178b_cave",
     "bg_music": "",
     "se": "",
-    "character": "rem_pokerface01",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -11774,7 +12045,7 @@
       "bg_score": 0.938,
       "card": null,
       "card_score": 0.711,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "",
       "outfit_vote": {
         "rem": {
@@ -11783,6 +12054,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "character": "rem_pokerface01"
+        },
+        "reason": "sb_cDftfml3rN8 912.0 s: a magic circle, nobody on screen"
+      },
       "tags": [
         "",
         "open",
@@ -12460,7 +12737,7 @@
     "voice": "advs_rem_004hon_040412",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "い、きて…",
+    "msg_text": "い、きて……",
     "msg_character": "レム",
     "command": [
       "",
@@ -12512,6 +12789,13 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "い、きて…",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -12615,7 +12899,7 @@
     "voice": "advs_subaru_004hon_040415",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "――レム……",
+    "msg_text": "レム……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -12671,6 +12955,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "――レム……",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -12844,7 +13135,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "最後に、生きて、と少女は言った。\n慟哭が、暗い洞窟に響き渡る。",
+    "msg_text": "最後に、生きて、と少女は言った。\n――慟哭が、暗い洞窟に響き渡る。",
     "msg_character": "",
     "command": [
       "",
@@ -12892,6 +13183,13 @@
       "data_character": "subaru01",
       "data_bg_music": "bgm_adv_battle01_cd2_12",
       "data_se": "",
+      "text_fix": {
+        "old": "最後に、生きて、と少女は言った。\n慟哭が、暗い洞窟に響き渡る。",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -13158,7 +13456,7 @@
     "voice": "advs_subaru_004hon_040419",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "――ペテルギウス……",
+    "msg_text": "ペテルギウス……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -13213,6 +13511,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "――ペテルギウス……",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "scene",
@@ -13507,7 +13812,7 @@
     "bg_picture": "adv_bg141a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "advs_subaru_004hon_040421",
@@ -13567,7 +13872,7 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "subaru": {
           "outfit": "subaru01"
@@ -13575,6 +13880,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "character": "subaru01"
+        },
+        "reason": "sb_cDftfml3rN8 1024.3 s: a snow storm, nobody on screen"
+      },
       "tags": [
         "",
         "open",
@@ -13822,7 +14133,7 @@
     "bg_picture": "adv_bg141a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "petelgeuse_undead02",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -13880,7 +14191,7 @@
         1
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "petelgeuse": {
           "outfit": "petelgeuse_undead02"
@@ -13888,6 +14199,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "character": "petelgeuse_undead02"
+        },
+        "reason": "sb_cDftfml3rN8 1046.5 s: a snow storm, nobody on screen"
+      },
       "tags": [
         "",
         "open",
@@ -14396,11 +14713,7 @@
       "data_bg": "adv_bg003a_castletown",
       "bg_score": null,
       "shown": "tags",
-      "outfit_vote": {
-        "subaru": {
-          "outfit": "subaru01"
-        }
-      },
+      "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
       "tags": [
@@ -14417,7 +14730,7 @@
         0.353
       ],
       "matched_from": [
-        "subaru01",
+        "",
         ""
       ]
     }
@@ -14543,12 +14856,8 @@
       "bg_score": 1.0,
       "card": null,
       "card_score": 0.022,
-      "shown": "tags",
-      "outfit_vote": {
-        "subaru": {
-          "outfit": "subaru01"
-        }
-      },
+      "shown": "carry",
+      "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -15010,7 +15319,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "――……レム",
+    "msg_text": "……レム",
     "msg_character": "スバル",
     "command": [
       "",
@@ -15070,6 +15379,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "――……レム",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -15385,7 +15701,7 @@
     "voice": "vo_adv_rem,advg_rem_gimon",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "どうしたんですか？\nまるで死人に会ったような顔をしていますよぐ",
+    "msg_text": "どうしたんですか？\nまるで死人に会ったような顔をしていますよ",
     "msg_character": "レム",
     "command": [
       "",
@@ -15453,6 +15769,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "どうしたんですか？\nまるで死人に会ったような顔をしていますよぐ",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "scene",
@@ -15583,7 +15906,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "お熱いとこ悪いんだがー",
+    "msg_text": "お熱いとこ悪いんだが――",
     "msg_character": "カドモン",
     "command": [
       "",
@@ -15635,6 +15958,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "お熱いとこ悪いんだがー",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "kadomon01",
         "clear",
@@ -15855,7 +16185,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "はい、スバルくん。\nあの",
+    "msg_text": "はい、スバルくん。\nあの――",
     "msg_character": "レム",
     "command": [
       "",
@@ -15915,6 +16245,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "はい、スバルくん。\nあの",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "best",
@@ -16326,7 +16663,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "じゃあほら",
+    "msg_text": "じゃあほら――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -16385,6 +16722,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "じゃあほら",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -17131,7 +17475,7 @@
     "bg_picture": "adv_bg178b_cave",
     "bg_music": "",
     "se": "",
-    "character": "subaru_after20y02",
+    "character": "subaru_petelgeuse01",
     "character_image": "",
     "motion": "",
     "voice": "advs_subaru_004hon_040339",
@@ -17141,7 +17485,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -17183,7 +17527,7 @@
       },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.793,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "kadomon01\nrem01",
       "outfit_vote": {
         "subaru": {
@@ -17191,7 +17535,36 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 14 frames, peak-to-peak 17.1) +0.0 s from the line's text on sb_cDftfml3rN8|373.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_cDftfml3rN8|373.00"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "override": {
+        "was": {
+          "character": "subaru_after20y02"
+        },
+        "reason": "sb_cDftfml3rN8 374.0 s: Subaru in the cave, the same card as the scene's other Subaru lines (subaru_petelgeuse01, checked on 21, 26, 31, 38, 44, 64, 69, 87, 117, 122, 128)"
+      }
     }
   },
   {
@@ -17358,7 +17731,7 @@
     "bg_picture": "adv_bg178b_cave",
     "bg_music": "",
     "se": "",
-    "character": "subaru_after20y02",
+    "character": "subaru_petelgeuse01",
     "character_image": "",
     "motion": "",
     "voice": "advs_subaru_004hon_040326",
@@ -17416,7 +17789,7 @@
       ],
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.793,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "kadomon01\nrem01",
       "outfit_vote": {
         "subaru": {
@@ -17431,6 +17804,12 @@
           "small_kana"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "character": "subaru_after20y02"
+        },
+        "reason": "sb_cDftfml3rN8 272.3 s: Subaru in the cave, the same card as the scene's other Subaru lines (subaru_petelgeuse01, checked on 21, 26, 31, 38, 44, 64, 69, 87, 117, 122, 128)"
       }
     }
   },

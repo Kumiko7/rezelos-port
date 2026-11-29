@@ -2547,7 +2547,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ああ。豪華絢爛っつうか、金ピカっつうか。\nあちこち前衛アートみたいな飾りだらけで。\nなあ、レム？",
+    "msg_text": "ああ。豪華絢爛っつうか、金ピカっつうか。\nあちこち前衛アートみたいな飾りだらけで。\n――なあ、レム？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -2612,6 +2612,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ああ。豪華絢爛っつうか、金ピカっつうか。\nあちこち前衛アートみたいな飾りだらけで。\nなあ、レム？",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -4210,7 +4217,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "お前は竜車の手配を頼む。\nそれから騎士団の方も。\n魔女教のことを報せて、協力させるんだ",
+    "msg_text": "お前は竜車の手配を頼む。\n――それから騎士団の方も。\n魔女教のことを報せて、協力させるんだ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -4275,6 +4282,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "お前は竜車の手配を頼む。\nそれから騎士団の方も。\n魔女教のことを報せて、協力させるんだ",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -4651,7 +4665,7 @@
     "voice": "vo_adv_al,advk_al_kiridasu",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "あ一唇が無事じゃねえからよ。\nまともに吹くのは無理なんだわ",
+    "msg_text": "あ一唇が無事じゃねぇからよ。\nまともに吹くのは無理なんだわ",
     "msg_character": "アル",
     "command": [
       "",
@@ -4725,6 +4739,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "あ一唇が無事じゃねえからよ。\nまともに吹くのは無理なんだわ",
+        "classes": [
+          "え>ぇ"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "al01",
         "clear",
@@ -5054,7 +5075,7 @@
     "voice": "vo_adv_priscilla,advg_priscilla_hikitomeru",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "待っておれ",
+    "msg_text": "――待っておれ",
     "msg_character": "プリシラ",
     "command": [
       "",
@@ -5128,6 +5149,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "待っておれ",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "priscilla_nemaki01",
         "clear",
@@ -5950,7 +5978,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "読み終えた本を、プリシラが放り投げると\n本は宙で",
+    "msg_text": "読み終えた本を、プリシラが放り投げると\n本は宙で――",
     "msg_character": "",
     "command": [
       "",
@@ -6004,6 +6032,13 @@
       "data_character": "subaru01\nal01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "読み終えた本を、プリシラが放り投げると\n本は宙で",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -6031,7 +6066,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -6081,6 +6116,29 @@
       "data_character": "subaru01\nal01",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.0) -0.2 s from the line's text on sb_bouFFKq98Oo|206.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_bouFFKq98Oo|205.80"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -7928,7 +7986,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "それができれば、\n貴様の提案を考えてやる",
+    "msg_text": "――それができれば、\n貴様の提案を考えてやる",
     "msg_character": "プリシラ",
     "command": [
       "",
@@ -7981,7 +8039,14 @@
       "shown": "picture",
       "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "それができれば、\n貴様の提案を考えてやる",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      }
     }
   },
   {
@@ -8253,7 +8318,7 @@
           {
             "uniq_id": 84,
             "transition_id": 1,
-            "next_scenario_id": 85,
+            "next_scenario_id": 102,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8275,10 +8340,15 @@
         ],
         "taken": 0,
         "replies": [
-          null,
-          null
+          "",
+          ""
         ],
         "shown": 6.5,
+        "route": false,
+        "next": [
+          85,
+          102
+        ],
         "faces": [
           "int_down",
           "int_down"
@@ -8328,6 +8398,61 @@
           "mark_swap"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "舐める",
+              "transition_list": [
+                {
+                  "uniq_id": 84,
+                  "transition_id": 1,
+                  "next_scenario_id": 85,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "迷う",
+              "transition_list": [
+                {
+                  "uniq_id": 84,
+                  "transition_id": 1,
+                  "next_scenario_id": 85,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "sb_bouFFKq98Oo: 84 is taken 舐める (85-100, 317-395 s); the recorder reloads it (101, 396 s, the replay copy) and takes 迷う (102, 404 s). The build led both options of 84 to 85"
       },
       "tags": [
         "priscilla_nemaki01",
@@ -8517,7 +8642,7 @@
     "voice": "vo_adv_priscilla,advk_priscilla_butaika",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "本当に貴様\nつまらん男でしかないようじゃな",
+    "msg_text": "本当に貴様――\nつまらん男でしかないようじゃな",
     "msg_character": "プリシラ",
     "command": [
       "",
@@ -8589,6 +8714,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "本当に貴様\nつまらん男でしかないようじゃな",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "priscilla_nemaki01",
         "clear",
@@ -8624,7 +8756,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "プリシラの蹴りが、足を止めようとする\nスバルの顔面に、叩き込まれる。",
+    "msg_text": "プリシラの蹴りが、足を舐めようとする\nスバルの顔面に、叩き込まれる――",
     "msg_character": "",
     "command": [
       "",
@@ -8678,6 +8810,14 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "プリシラの蹴りが、足を止めようとする\nスバルの顔面に、叩き込まれる。",
+        "classes": [
+          "rep_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "data_command": [
         "",
         "",
@@ -9933,7 +10073,7 @@
           {
             "uniq_id": 100,
             "transition_id": 1,
-            "next_scenario_id": 101,
+            "next_scenario_id": 117,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -9973,6 +10113,37 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 100,
+                  "transition_id": 1,
+                  "next_scenario_id": 101,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "twin: 100 「立てるか、兄弟？」 is 116 on the 迷う path; the line after it is 117. The build led 100 into the replay copy 101"
+      },
       "tags": [
         "al01",
         "clear",
@@ -9988,166 +10159,6 @@
       ],
       "matched_from": [
         "al01",
-        ""
-      ]
-    }
-  },
-  {
-    "uniq_id": 405200010101,
-    "scenario_id": 101,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg062d_barielle",
-    "bg_music": "",
-    "se": "",
-    "character": "priscilla_nemaki01",
-    "character_image": "",
-    "motion": "AC_priscilla_nemaki01_act_egao",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0",
-    "msg_text": "ほれ。舐めよ",
-    "msg_character": "プリシラ",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "舐める",
-        "transition_list": [
-          {
-            "uniq_id": 101,
-            "transition_id": 1,
-            "next_scenario_id": 102,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "迷う",
-        "transition_list": [
-          {
-            "uniq_id": 101,
-            "transition_id": 1,
-            "next_scenario_id": 102,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ],
-    "_src": {
-      "video": "sb_bouFFKq98Oo",
-      "t": 396.0,
-      "ocr": "ほれ、舐めよ",
-      "scene": 20,
-      "server_match": null,
-      "server_text": null,
-      "choice": {
-        "labels": [
-          "舐める",
-          "迷う"
-        ],
-        "taken": 1,
-        "replies": [
-          null,
-          null
-        ],
-        "shown": 5.83,
-        "faces": [
-          "int_down",
-          "int_down"
-        ]
-      },
-      "points": [
-        0,
-        0,
-        200,
-        0
-      ],
-      "data_bg": "adv_bg003a_castletown",
-      "bg_score": 0.848,
-      "shown": "speaker",
-      "data_character": "subaru01",
-      "outfit_vote": {
-        "priscilla": {
-          "outfit": "priscilla_nemaki01"
-        }
-      },
-      "pre_wiki": {
-        "gain_points": [
-          [
-            0,
-            0,
-            0,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            0
-          ]
-        ],
-        "labels": [
-          "舐める",
-          "迷う"
-        ],
-        "faces": []
-      },
-      "data_bg_music": "",
-      "data_se": "",
-      "text_fix": {
-        "old": "ほれ、舐めよ",
-        "classes": [
-          "mark_swap"
-        ],
-        "evidence": "B"
-      },
-      "tags": [
-        "priscilla_nemaki01",
-        "clear",
-        0.1069
-      ],
-      "state": [
-        "review",
-        null,
-        "egao",
-        "L",
-        0.026,
-        0.859
-      ],
-      "matched_from": [
-        "priscilla_nemaki01",
         ""
       ]
     }
@@ -10240,6 +10251,18 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "removed": [
+          {
+            "scenario_id": 101,
+            "msg_text": "ほれ。舐めよ",
+            "video": "sb_bouFFKq98Oo",
+            "t": 396.0,
+            "moved": {},
+            "reason": "the replay copy of choice 84 (396 s, the recorder reloaded it); both its options lead to 102"
+          }
+        ]
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -10484,7 +10507,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "貴様の好きなようにするがよい。\n妾の知らぬところで、半魔の娘とでも\n結ばれよ。そして一",
+    "msg_text": "貴様の好きなようにするがよい。\n妾の知らぬところで、半魔の娘とでも\n結ばれよ。そして――",
     "msg_character": "プリシラ",
     "command": [
       "",
@@ -10549,6 +10572,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "貴様の好きなようにするがよい。\n妾の知らぬところで、半魔の娘とでも\n結ばれよ。そして一",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "priscilla_nemaki01",
         "clear",
@@ -10898,7 +10928,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "しかし、妾も暇ではない",
+    "msg_text": "――しかし、妾も暇ではない",
     "msg_character": "プリシラ",
     "command": [
       "",
@@ -10964,6 +10994,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "しかし、妾も暇ではない",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "priscilla_nemaki01",
         "clear",
@@ -11204,7 +11241,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "慌てて足を止めようとするスバルの顔面に、\nプリシラの蹴りが叩き込まれる。",
+    "msg_text": "慌てて足を舐めようとするスバルの顔面に、\nプリシラの蹴りが叩き込まれる――",
     "msg_character": "",
     "command": [
       "",
@@ -11258,6 +11295,14 @@
       "data_character": "subaru01\nal01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "慌てて足を止めようとするスバルの顔面に、\nプリシラの蹴りが叩き込まれる。",
+        "classes": [
+          "rep_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "data_command": [
         "",
         "",
@@ -12306,7 +12351,7 @@
     "character": "",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "advs_mimi_004hon_05020_01",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "すんすん、すんすん",
@@ -12364,6 +12409,12 @@
       "data_motion": "AC_subaru01_act_ikaru\n",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "text, anywhere in the section: advs_mimi_004hon_05020_01 (reading 'すんすんすんすん', 2.1 s) between advs_anastasia_004hon_05020 and advs_mimi_004hon_05020_04; line 'すんすん、すんすん', text 1.00"
+      },
       "tags": [
         "",
         "clear",
@@ -12387,7 +12438,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "おにーさん！　すご一痛そー\nだいじょびー？",
+    "msg_text": "おにーさん！　すご一痛そー！\nだいじょびー？",
     "msg_character": "子猫のような女の子",
     "command": [
       "",
@@ -12453,6 +12504,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "おにーさん！　すご一痛そー\nだいじょびー？",
+        "classes": [
+          "ins:！"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "mimi01",
         "scene",
@@ -12586,7 +12644,7 @@
     "character": "mimi01",
     "character_image": "",
     "motion": "AC_mimi01_act_egao",
-    "voice": "",
+    "voice": "advs_mimi_004hon_05020_03",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "おにーさん、口だけじゃなくて\n血の臭いするよ？　鼻血だばだば出た？",
@@ -12655,6 +12713,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "text, anywhere in the section: advs_mimi_004hon_05020_03 (reading 'お兄さん、口だけじゃなくて血の匂いするよ鼻血ドボドボ出た?', 5.3 s) between advs_anastasia_004hon_05020 and advs_mimi_004hon_05020_04; line 'おにーさん、口だけじゃなくて\\n血の臭いす', text 0.78"
+      },
       "tags": [
         "mimi01",
         "scene",
@@ -12974,7 +13038,7 @@
     "voice": "advs_anastasia_004hon_05022",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "確か……そう、ナツキくんや。\nエミリアの騎士、ナツキ・スバルくん。\nこれは奇遇やないの",
+    "msg_text": "確か……そう、ナツキくんや。\nエミリアの騎士、ナツキ・スバルくん。\n――これは奇遇やないの",
     "msg_character": "アナスタシア",
     "command": [
       "",
@@ -13045,6 +13109,13 @@
       "data_bg_music": "",
       "music": "bgm_adv_fuon02_cd2_14",
       "data_se": "",
+      "text_fix": {
+        "old": "確か……そう、ナツキくんや。\nエミリアの騎士、ナツキ・スバルくん。\nこれは奇遇やないの",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "anastasia_private01",
         "clear",
@@ -13077,7 +13148,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_face_shinken_w",
-    "voice": "",
+    "voice": "advs_subaru_004hon_05020_02",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "アナスタシア・ホーシン……",
@@ -13146,6 +13217,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "text, anywhere in the section: advs_subaru_004hon_05020_02 (reading 'アナスタシア・ホーシン……', 1.9 s) between advs_anastasia_004hon_05020 and advs_mimi_004hon_05020_04; line 'アナスタシア・ホーシン……', text 1.00"
+      },
       "tags": [
         "subaru01",
         "scene",
@@ -14978,7 +15055,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "そう言って彼女は、パンを包んでいた紙に\n羽根ペンでさらさらと何かを書くー",
+    "msg_text": "そう言って彼女は、パンを包んでいた紙に\n羽根ペンでさらさらと何かを書く――",
     "msg_character": "",
     "command": [
       "",
@@ -15032,6 +15109,13 @@
       "data_character": "subaru01\nanastasia01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "そう言って彼女は、パンを包んでいた紙に\n羽根ペンでさらさらと何かを書くー",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -17639,7 +17723,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "大瀑布\n……ふうん",
+    "msg_text": "大瀑布――\n……ふうん",
     "msg_character": "アナスタシア",
     "command": [
       "",
@@ -17704,6 +17788,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "大瀑布\n……ふうん",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "anastasia_private01",
         "clear",
@@ -21634,7 +21725,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -21689,6 +21780,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 3 frames, peak-to-peak 4.8) +2.8 s from the line's text on sb_bouFFKq98Oo|875.167; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_bouFFKq98Oo|877.97"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "anastasia_private01",
         "clear",
@@ -22261,7 +22375,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "スバルは感情のまま\n竜車のメモを破り捨てようとするが",
+    "msg_text": "スバルは感情のまま\n竜車のメモを破り捨てようとするが――",
     "msg_character": "",
     "command": [
       "",
@@ -22309,6 +22423,13 @@
       "data_character": "anastasia01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "スバルは感情のまま\n竜車のメモを破り捨てようとするが",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",

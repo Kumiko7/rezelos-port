@@ -350,7 +350,7 @@
     "msg_character": "村人たち",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -397,7 +397,30 @@
       "shown": "picture",
       "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.0) -0.1 s from the line's text on sb_uP4DUvlElqM|27.667; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_uP4DUvlElqM|27.60"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -3399,6 +3422,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "（いかにも只者じゃなさそうな爺さんだが、\n王都からの使者、ってことは……",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -6074,7 +6104,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "どうです?",
+        "msg_quote": "どうです？",
         "msg_quote_subject": "高級茶です",
         "transition_list": [
           {
@@ -6142,7 +6172,7 @@
         ],
         "taken": 0,
         "replies": [
-          "どうです?",
+          "どうです？",
           "どぞどぞ"
         ],
         "shown": 6.33,
@@ -6204,6 +6234,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "どうです?"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -8304,7 +8337,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "妻は",
+    "msg_text": "妻は――",
     "msg_character": "竜車の御者",
     "command": [
       "",
@@ -8364,6 +8397,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "妻は",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "wilhelm01",
         "scene",
@@ -11342,7 +11382,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "王都にいくんだろ?\n俺もついていくから",
+        "msg_quote": "王都にいくんだろ？\n俺もついていくから",
         "msg_quote_subject": "王都について",
         "transition_list": [
           {
@@ -11366,7 +11406,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "",
+        "msg_quote": "聞いたぞ、王都にいくんだろ！\nだったら俺も一緒に！\nお願い！　連れてって！",
         "msg_quote_subject": "王都にいきたい",
         "transition_list": [
           {
@@ -11410,7 +11450,7 @@
         ],
         "taken": 0,
         "replies": [
-          "王都にいくんだろ?\n俺もついていくから",
+          "王都にいくんだろ？\n俺もついていくから",
           null
         ],
         "shown": 5.67,
@@ -11476,6 +11516,10 @@
           "del:…@end"
         ],
         "evidence": "A"
+      },
+      "choice_text": {
+        "0 reply": "王都にいくんだろ?\n俺もついていくから",
+        "1 reply": ""
       },
       "tags": [
         "emilia01",
@@ -12295,7 +12339,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "さすがだレム!お前は最高に\n頼れるメイドだぜ",
+        "msg_quote": "さすがだレム！　お前は最高に\n頼れるメイドだぜ",
         "msg_quote_subject": "褒める",
         "transition_list": [
           {
@@ -12340,7 +12384,7 @@
         "taken": 0,
         "replies": [
           "レム、レーム、こっちゃこい",
-          "さすがだレム!お前は最高に\n頼れるメイドだぜ"
+          "さすがだレム！　お前は最高に\n頼れるメイドだぜ"
         ],
         "shown": 5.83,
         "next": [
@@ -12392,6 +12436,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "1 reply": "さすがだレム!お前は最高に\n頼れるメイドだぜ"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -12427,7 +12474,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "えへへ…",
+    "msg_text": "えへへ……",
     "msg_character": "レム",
     "command": [
       "",
@@ -12486,6 +12533,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "えへへ…",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "scene",
@@ -15233,7 +15287,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ああした目をしたものは珍しい。\n如何なる経験をすれば、あんな目になるのかぐ",
+    "msg_text": "ああした目をしたものは珍しい。\n如何なる経験をすれば、あんな目になるのか",
     "msg_character": "竜車の御者",
     "command": [
       "",
@@ -15293,6 +15347,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ああした目をしたものは珍しい。\n如何なる経験をすれば、あんな目になるのかぐ",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_shirt01",
         "open",

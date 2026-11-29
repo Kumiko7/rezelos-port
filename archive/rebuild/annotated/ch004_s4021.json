@@ -390,7 +390,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -455,6 +455,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 5 frames, peak-to-peak 32.1) +5.1 s from the line's text on sb_sy3ssb5bPek|26.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_sy3ssb5bPek|31.07"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "felt_dress01",
         "clear",
@@ -3923,6 +3946,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(こいつまで……)",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "clear",
@@ -4024,6 +4054,15 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(俺だってエミリアを……！\n気持ちでは誰にも負けてねぇ！　)",
+        "classes": [
+          "ins_other",
+          "rep_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "clear",
@@ -5520,7 +5559,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "プリシラの目が、細められ\n同時に、周囲の空気に変化が起きた。\n理解し難い、決定的な変化が。",
+    "msg_text": "プリシラの目が、細められ――\n同時に、周囲の空気に変化が起きた。\n理解し難い、決定的な変化が。",
     "msg_character": "",
     "command": [
       "",
@@ -5574,6 +5613,13 @@
       "data_character": "priscilla01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "プリシラの目が、細められ\n同時に、周囲の空気に変化が起きた。\n理解し難い、決定的な変化が。",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "data_command": [
         "",
         "",
@@ -6752,7 +6798,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "くっ、けどよぉ…….",
+        "msg_quote": "くっ、けどよぉ……",
         "msg_quote_subject": "引き下がる",
         "transition_list": [
           {
@@ -6776,7 +6822,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "あそこまで煽られて黙ってられっかよ!",
+        "msg_quote": "あそこまで煽られて黙ってられっかよ！",
         "msg_quote_subject": "我慢できない",
         "transition_list": [
           {
@@ -6820,8 +6866,8 @@
         ],
         "taken": 0,
         "replies": [
-          "くっ、けどよぉ…….",
-          "あそこまで煽られて黙ってられっかよ!"
+          "くっ、けどよぉ……",
+          "あそこまで煽られて黙ってられっかよ！"
         ],
         "shown": 6.33,
         "next": [
@@ -6885,6 +6931,10 @@
           "src"
         ],
         "evidence": "A"
+      },
+      "choice_text": {
+        "0 reply": "くっ、けどよぉ…….",
+        "1 reply": "あそこまで煽られて黙ってられっかよ!"
       },
       "tags": [
         "al01",
@@ -6986,6 +7036,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(悔しいけど、確かにアルの言う通り\nここで騒いでもエミリアに\n迷惑かかるだけだ。けど……)",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -7925,7 +7983,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "クルシュ・カルステン様より\nお願いいたします。\n騎士フェリックス・アーガイル！",
+    "msg_text": "クルシュ・カルステン様より\nお願いいたします。\n――騎士フェリックス・アーガイル！",
     "msg_character": "マーコス騎士団長",
     "command": [
       "",
@@ -7990,6 +8048,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "クルシュ・カルステン様より\nお願いいたします。\n騎士フェリックス・アーガイル！",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "marcos01",
         "clear",
@@ -9660,7 +9725,7 @@
     "voice": "advs_crusch_004hon_020206",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "親竜王国ルグニカー\nかつて龍と交わされた盟約に守られ、\nこの国は繁栄を築き上げてきた",
+    "msg_text": "親竜王国ルグニカ――\nかつて龍と交わされた盟約に守られ、\nこの国は繁栄を築き上げてきた",
     "msg_character": "クルシュ",
     "command": [
       "",
@@ -9729,6 +9794,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "親竜王国ルグニカー\nかつて龍と交わされた盟約に守られ、\nこの国は繁栄を築き上げてきた",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "crusch01",
         "clear",
@@ -9760,7 +9832,7 @@
     "voice": "advs_crusch_004hon_020207",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "竜との盟約による繁栄、大いに結構だ。\nあらゆる苦難は尊きドラゴンにより救われ、\n栄光が約束される",
+    "msg_text": "龍との盟約による繁栄、大いに結構だ。\nあらゆる苦難は尊きドラゴンにより救われ、\n栄光が約束される――",
     "msg_character": "クルシュ",
     "command": [
       "",
@@ -9830,6 +9902,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "竜との盟約による繁栄、大いに結構だ。\nあらゆる苦難は尊きドラゴンにより救われ、\n栄光が約束される",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "crusch01",
         "clear",
@@ -9967,7 +10047,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "広間に、これまで以上の緊張が張り詰める。\nだが、様々な激情がこもり始める中――",
-    "msg_character": "0000000",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -10020,6 +10100,7 @@
       "data_character": "ferris01",
       "data_bg_music": "",
       "data_se": "",
+      "data_speaker": "0000000",
       "tags": [
         "",
         "clear",
@@ -11220,7 +11301,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "王国の歴史と真っ向から打ち合う風格――\nまさしく、王者の資質であった。",
-    "msg_character": "0000000",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -11272,6 +11353,7 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "data_speaker": "0000000",
       "tags": [
         "",
         "clear",
@@ -13332,7 +13414,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ふぅむ。お話はわかりました。\nそれと、もう一つー\nプリシラ様の騎士殿ですが",
+    "msg_text": "ふぅむ。お話はわかりました。\nそれと、もう一つ――\nプリシラ様の騎士殿ですが",
     "msg_character": "腎人マイクロトフ",
     "command": [
       "",
@@ -13398,6 +13480,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ふぅむ。お話はわかりました。\nそれと、もう一つー\nプリシラ様の騎士殿ですが",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "miklotov01",
         "clear",
@@ -15728,7 +15817,7 @@
     "voice": "advs_al_004hon_020232",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "姫さんとこにくるなら、姫さんの意に\n反さない限り、絶対に報われる。\n一天がプリシラを、選んでるからさ",
+    "msg_text": "姫さんとこにくるなら、姫さんの意に\n反さない限り、絶対に報われる。\n――天がプリシラを、選んでるからさ",
     "msg_character": "アル",
     "command": [
       "",
@@ -15797,6 +15886,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "姫さんとこにくるなら、姫さんの意に\n反さない限り、絶対に報われる。\n一天がプリシラを、選んでるからさ",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "al01",
         "clear",
@@ -17371,7 +17467,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "彼の国において、長くその地位を\n盤石としていたリューシカ商工会一\nその商工会をアナスタシア様は",
+    "msg_text": "彼の国において、長くその地位を\n盤石としていたリューシカ商工会――\nその商工会をアナスタシア様は",
     "msg_character": "ユリウス",
     "command": [
       "",
@@ -17437,6 +17533,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "彼の国において、長くその地位を\n盤石としていたリューシカ商工会一\nその商工会をアナスタシア様は",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "julius01",
         "clear",
@@ -20959,10 +21062,10 @@
     "character": "miklotov01",
     "character_image": "",
     "motion": "AC_miklotov01_face_nayamu",
-    "voice": "",
+    "voice": "advs_miklotov_004hon_020257",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ふらむ……",
+    "msg_text": "ふぅむ……",
     "msg_character": "腎人マイクロトフ",
     "command": [
       "",
@@ -21028,6 +21131,19 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ふらむ……",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_miklotov_004hon_020257 (reading 'うーん', 2.0 s) between advs_anastasia_004hon_020256 and advs_miklotov_004hon_020258; line 'ふぅむ……', text 0.00"
+      },
       "tags": [
         "miklotov01",
         "clear",
@@ -21371,7 +21487,7 @@
     "voice": "advs_julius_004hon_020261",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "加えて、ヴォラキア帝国をはじめ隣国との\n小競り合いが続き、また昨年の大飢饉の\n傷も癒えぬ現状では",
+    "msg_text": "加えて、ヴォラキア帝国をはじめ隣国との\n小競り合いが続き、また昨年の大飢饉の\n傷も癒えぬ現状では――",
     "msg_character": "ユリウス",
     "command": [
       "",
@@ -21439,6 +21555,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "加えて、ヴォラキア帝国をはじめ隣国との\n小競り合いが続き、また昨年の大飢饉の\n傷も癒えぬ現状では",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "julius01",
         "clear",
@@ -21679,7 +21802,7 @@
     "voice": "advs_julius_004hon_020264",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ご静聴感謝いたします",
+    "msg_text": "――ご静聴感謝いたします",
     "msg_character": "ユリウス",
     "command": [
       "",
@@ -21749,6 +21872,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ご静聴感謝いたします",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "julius01",
         "clear",
@@ -22230,7 +22360,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "名を呼ばれたフェルトであったが、\n理上に向かいすらせず、その場にて――",
-    "msg_character": "0000000",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -22282,6 +22412,7 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "data_speaker": "0000000",
       "tags": [
         "",
         "clear",
@@ -23161,7 +23292,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "マイクロトフに促され、議事を進めた。\nこうして、いよいよ五人目。",
+    "msg_text": "マイクロトフに促され、議事を進めた。\nこうして、いよいよ五人目――",
     "msg_character": "",
     "command": [
       "",
@@ -23214,6 +23345,13 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "マイクロトフに促され、議事を進めた。\nこうして、いよいよ五人目。",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",

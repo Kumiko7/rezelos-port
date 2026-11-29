@@ -1431,7 +1431,7 @@
     "voice": "vo_adv_crusch,advk_crusch_aratamete",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "一つ、考えを聞こう、ナツキ・スバル",
+    "msg_text": "…………\n一つ、考えを聞こう、ナツキ・スバル",
     "msg_character": "クルシュ",
     "command": [
       "",
@@ -1504,6 +1504,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "一つ、考えを聞こう、ナツキ・スバル",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "crusch01",
         "clear",
@@ -1856,7 +1863,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "それから、武器や防具をクルシュさんが\n買い集めてるってのも王都で聞いた。\nおまけに",
+    "msg_text": "それから、武器や防具をクルシュさんが\n買い集めてるってのも王都で聞いた。\nおまけに――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -1922,6 +1929,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "それから、武器や防具をクルシュさんが\n買い集めてるってのも王都で聞いた。\nおまけに",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -2153,7 +2167,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "スバルが『引っかかった』という光景は一\nいずれも、今の周回のものではない。",
+    "msg_text": "スバルが『引っかかった』という光景は――\nいずれも、今の周回のものではない。",
     "msg_character": "",
     "command": [
       "",
@@ -2206,6 +2220,13 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "スバルが『引っかかった』という光景は一\nいずれも、今の周回のものではない。",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -5517,7 +5538,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "改めて言う。",
+    "msg_text": "――改めて言う",
     "msg_character": "スバル",
     "command": [
       "",
@@ -5577,6 +5598,14 @@
       "data_bg_music": "",
       "music": "bgm_adv_every06_cd3_10",
       "data_se": "",
+      "text_fix": {
+        "old": "改めて言う。",
+        "classes": [
+          "del:。@end",
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -6629,12 +6658,12 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "このラッセルのー言で",
+    "msg_text": "このラッセルのー言で――",
     "msg_character": "",
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -6675,6 +6704,36 @@
       "card_score": 0.952,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "このラッセルのー言で",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 14 frames, peak-to-peak 15.7) +2.0 s from the line's text on sb__jvB580usDY|299.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb__jvB580usDY|301.00"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -6699,7 +6758,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "スバルの緊張の糸は切れ、\n大きく息を吐きながら、\nどかっとソファに座り込む。",
-    "msg_character": "KAL",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -6745,6 +6804,7 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "data_speaker": "KAL",
       "tags": [
         "",
         "clear",
@@ -6870,7 +6930,7 @@
     "voice": "vo_adv_subaru,advg_subaru_aiduchi",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ああ、助かったよラッセルさん。\n討伐がすんだらミーティアはあんたに譲るさぐ",
+    "msg_text": "ああ、助かったよラッセルさん。\n討伐がすんだらミーティアはあんたに譲るさ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -6938,6 +6998,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ああ、助かったよラッセルさん。\n討伐がすんだらミーティアはあんたに譲るさぐ",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -7437,7 +7504,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "",
+        "msg_quote": "予習復習がうまく嵌ったってだけだよ。\nぶっちゃけ心底ホッとしてるぜ、俺",
         "msg_quote_subject": "そんなことない",
         "transition_list": [
           {
@@ -7461,7 +7528,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "だろ?俺もやるときはやるんだよ",
+        "msg_quote": "だろ？　俺もやるときはやるんだよ",
         "msg_quote_subject": "そうだろ？",
         "transition_list": [
           {
@@ -7505,7 +7572,7 @@
         "taken": 1,
         "replies": [
           null,
-          "だろ?俺もやるときはやるんだよ"
+          "だろ？　俺もやるときはやるんだよ"
         ],
         "shown": 6.67,
         "next": [
@@ -7550,6 +7617,10 @@
       "data_bg_music": "",
       "music": "bgm_adv_only02_cd2_25",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "",
+        "1 reply": "だろ?俺もやるときはやるんだよ"
+      },
       "tags": [
         "crusch01",
         "best",
@@ -7896,7 +7967,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "魔女教…",
+    "msg_text": "魔女教……",
     "msg_character": "レム",
     "command": [
       "",
@@ -7955,6 +8026,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "魔女教…",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "best",
@@ -8460,7 +8538,7 @@
     "voice": "advs_subaru_004hon_080102",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": ".？\nどうしたんです、ヴィルヘルムさん？",
+    "msg_text": "――？\nどうしたんです、ヴィルヘルムさん？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -8524,6 +8602,13 @@
       },
       "data_bg_music": "bgm_adv_battle01_cd2_12",
       "data_se": "",
+      "text_fix": {
+        "old": ".？\nどうしたんです、ヴィルヘルムさん？",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -9235,7 +9320,7 @@
     "voice": "advs_subaru_004hon_080110",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "（ヴィルヘルムさんが、アストレア家……。\n　先代の『剣聖』が、妻……】",
+    "msg_text": "（ヴィルヘルムさんが、アストレア家……。\n　先代の『剣聖』が、妻……）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -9385,6 +9470,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(ヴィルヘルムさんが、アストレア家……。\n先代の『剣聖』が、妻……】",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -10174,7 +10267,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "香気に寝てられるわけねぇだろ",
+        "msg_quote": "呑気に寝てられるわけねぇだろ",
         "msg_quote_subject": "眠れない",
         "transition_list": [
           {
@@ -10219,7 +10312,7 @@
         "taken": 0,
         "replies": [
           "そんなわけにいくかよ。\nみんな徹夜で準備してんのに……",
-          "香気に寝てられるわけねぇだろ"
+          "呑気に寝てられるわけねぇだろ"
         ],
         "shown": 5.67,
         "next": [
@@ -10263,6 +10356,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "1 reply": "香気に寝てられるわけねぇだろ"
+      },
       "tags": [
         "ferris_dress01",
         "clear",
@@ -10723,7 +10819,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "クルシュさんにとっても、悲願なのか?\n王選のためとか関係なく?",
+        "msg_quote": "クルシュさんにとっても、悲願なのか？\n王選のためとか関係なく？",
         "msg_quote_subject": "クルシュ",
         "transition_list": [
           {
@@ -10768,7 +10864,7 @@
         "taken": 0,
         "replies": [
           "ヴィルヘルムさんは、\n奥さんを……って言ってたよな",
-          "クルシュさんにとっても、悲願なのか?\n王選のためとか関係なく?"
+          "クルシュさんにとっても、悲願なのか？\n王選のためとか関係なく？"
         ],
         "shown": 5.67,
         "next": [
@@ -10826,6 +10922,9 @@
           "del:…@end"
         ],
         "evidence": "A"
+      },
+      "choice_text": {
+        "1 reply": "クルシュさんにとっても、悲願なのか?\n王選のためとか関係なく?"
       },
       "tags": [
         "subaru01",
@@ -11039,7 +11138,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "先代の『剣聖』",
+    "msg_text": "先代の『剣聖』……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -11099,6 +11198,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "先代の『剣聖』",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -11448,7 +11554,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "習朝。",
+    "msg_text": "――翌朝。",
     "msg_character": "",
     "command": [
       "",
@@ -11500,6 +11606,13 @@
       "card_score": 0.933,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "習朝。",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "best",
@@ -11821,7 +11934,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "俺が地竜一筋十数年の\nベテランにでも見えて",
+    "msg_text": "俺が地竜一筋十数年の\nベテランにでも見え――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -11886,6 +11999,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "俺が地竜一筋十数年の\nベテランにでも見えて",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -12187,7 +12307,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "かつてヴィルヘルムとフェリスが、\nロズワール邸まで乗ってきた竜車の地竜",
+    "msg_text": "かつてヴィルヘルムとフェリスが、\nロズワール邸まで乗ってきた竜車の地竜――",
     "msg_character": "",
     "command": [
       "",
@@ -12241,6 +12361,13 @@
       "data_character": "ferris01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "かつてヴィルヘルムとフェリスが、\nロズワール邸まで乗ってきた竜車の地竜",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -12833,9 +12960,10 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.9) +3.7 s from the line's text on sb__jvB580usDY|684.833; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "note": "card quake (horizontal, 4 frames, peak-to-peak 18.5) +3.5 s from the line's text on sb__jvB580usDY|684.833; 2 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
             "overlay": "archive/detect/quake_review.json",
             "events": [
+              "sb__jvB580usDY|688.37",
               "sb__jvB580usDY|688.57"
             ],
             "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
@@ -13147,7 +13275,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "集まった面々を\n眺めていたスバルだったが",
+    "msg_text": "集まった面々を\n眺めていたスバルだったが――",
     "msg_character": "",
     "command": [
       "",
@@ -13201,6 +13329,13 @@
       "data_character": "rem01\nferris01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "集まった面々を\n眺めていたスバルだったが",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -14400,7 +14535,7 @@
         "quote_voice": "",
         "type": 0,
         "msg_quote": "",
-        "msg_quote_subject": "休めたけれと",
+        "msg_quote_subject": "昨晩は、な",
         "transition_list": [
           {
             "uniq_id": 146,
@@ -14462,7 +14597,7 @@
       ],
       "choice": {
         "labels": [
-          "休めたけれと",
+          "昨晩は、な",
           "休めたけれど"
         ],
         "taken": 1,
@@ -14527,6 +14662,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 label": "休めたけれと"
+      },
       "tags": [
         "crusch_armor01",
         "best",
@@ -16183,7 +16321,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "また新たな戦力が\n白鯨討伐に参戦すべく\n屋敷の広間へと足を踏み入れる。",
+    "msg_text": "――また新たな戦力が、\n白鯨討伐に参戦すべく\n屋敷の広間へと足を踏み入れる。",
     "msg_character": "",
     "command": [
       "",
@@ -16226,7 +16364,15 @@
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.984,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "また新たな戦力が\n白鯨討伐に参戦すべく\n屋敷の広間へと足を踏み入れる。",
+        "classes": [
+          "ins:、",
+          "ins_other"
+        ],
+        "evidence": "Q"
+      }
     }
   },
   {
@@ -17060,7 +17206,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "老人たちの姿に、スバルは\n口元をほころばせていたが",
+    "msg_text": "老人たちの姿に、スバルは\n口元をほころばせていたが――",
     "msg_character": "",
     "command": [
       "",
@@ -17108,6 +17254,13 @@
       "data_character": "subaru01\ncrusch01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "老人たちの姿に、スバルは\n口元をほころばせていたが",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -17513,7 +17666,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "鯨退治の後のお話だ",
+    "msg_text": "――鯨退治の後のお話だ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -17571,6 +17724,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "鯨退治の後のお話だ",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",

@@ -403,7 +403,7 @@
     "command": [
       "",
       "",
-      "wait,2000<br>se,door_open01"
+      "quake,cardquake<br>wait,2000<br>se,door_open01"
     ],
     "branch_list": [
       {
@@ -477,8 +477,23 @@
         "",
         ""
       ],
-      "data_se_field": "door_open01",
       "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 13.8) +7.7 s from the line's text on sb_LrtXJCCLB3g|22.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_LrtXJCCLB3g|29.73"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -508,6 +523,7 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "data_se_field": "door_open01",
       "tags": [
         "subaru01",
         "clear",
@@ -879,7 +895,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "（――切つ掛けさえあれば……」\n　何もかも、問題なんて消えてなくせる）",
+    "msg_text": "（――切っ掛けさえあれば……\n　何もかも、問題なんて消えてなくせる）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -944,6 +960,16 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "――切つ掛けさえあれば……」\n何もかも、問題なんて消えてなくせる)",
+        "classes": [
+          "del_other",
+          "ins_other",
+          "sub_other",
+          "つ>っ"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -2357,7 +2383,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "エミリア…….",
+        "msg_quote": "エミリア……",
         "msg_quote_subject": "エミリア",
         "transition_list": [
           {
@@ -2425,7 +2451,7 @@
         ],
         "taken": 0,
         "replies": [
-          "エミリア…….",
+          "エミリア……",
           "ロズワール……そうだ、あいつ……"
         ],
         "shown": 7.0,
@@ -2490,6 +2516,16 @@
       ],
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(ここから逃げたのは……)",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
+      "choice_text": {
+        "0 reply": "エミリア……."
+      },
       "tags": [
         "subaru01",
         "scene",
@@ -2525,7 +2561,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "そんな希望がほんの一時芽生えるが",
+    "msg_text": "そんな希望がほんの一時芽生えるが――",
     "msg_character": "",
     "command": [
       "",
@@ -2573,6 +2609,13 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "そんな希望がほんの一時芽生えるが",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -2714,10 +2757,10 @@
           {
             "uniq_id": 28,
             "transition_id": 1,
-            "next_scenario_id": 28,
+            "next_scenario_id": 30,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -2737,6 +2780,37 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 28,
+                  "transition_id": 1,
+                  "next_scenario_id": 28,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "parallel replies: 25's エミリア option (26-28) ends at 180 s and the recording reloads 25 (192 s); the ロズワール option (29) goes on to the passage's narration (30), which follows either. Inferred"
+      },
       "tags": [
         "",
         "clear",
@@ -2970,7 +3044,7 @@
     "voice": "vo_adv_subaru,advg_subaru_aiduchi",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "あがうあ！",
+    "msg_text": "――ぁがぅぁ！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -3034,6 +3108,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "あがうあ！",
+        "classes": [
+          "rep_other",
+          "small_kana"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -3377,7 +3459,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "指かもげ、そのまま取つ手に\n貼り付いていた。冷えた金属に触れた瞬間、\n一で凍り付いたのだ。",
+    "msg_text": "指がもげ、そのまま取っ手に\n貼り付いていた。冷えた金属に触れた瞬間、\n一瞬で凍り付いたのだ。",
     "msg_character": "",
     "command": [
       "",
@@ -3425,6 +3507,15 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "指かもげ、そのまま取つ手に\n貼り付いていた。冷えた金属に触れた瞬間、\n一で凍り付いたのだ。",
+        "classes": [
+          "dakuten",
+          "ins_other",
+          "つ>っ"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -3939,7 +4030,7 @@
     "bg_picture": "adv_bg008a_fruitshop",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "pack_true01",
     "character_image": "",
     "motion": "",
     "voice": "advs_pack_004hon_040124",
@@ -3991,13 +4082,6 @@
       },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "",
-      "outfit_vote": {
-        "subaru": {
-          "outfit": "subaru01"
-        }
-      },
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
@@ -4040,7 +4124,14 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "shown": "override",
+      "override": {
+        "was": {
+          "character": ""
+        },
+        "reason": "sb_LrtXJCCLB3g 294 s: the giant cat's black silhouette (??? 「――もう、遅すぎたんだよ」), Puck's true form; the old card subaru01 is wrong"
+      }
     }
   },
   {
@@ -6401,6 +6492,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(――確かに、マナの干渉はない。\nでも……",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "scene",
@@ -6496,6 +6595,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(これは……魔女の瘴気……)",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "best",
@@ -6939,7 +7045,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "うわ言のように囁かれる名前の中に\n自分の名前があることを喜ばしく思う。\nだが、最も多く口にする名前はー",
+    "msg_text": "うわ言のように囁かれる名前の中に、\n自分の名前があることを喜ばしく思う。\nだが、最も多く口にする名前は――",
     "msg_character": "",
     "command": [
       "",
@@ -6987,6 +7093,14 @@
       "data_character": "rem01\nferris01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "うわ言のように囁かれる名前の中に\n自分の名前があることを喜ばしく思う。\nだが、最も多く口にする名前はー",
+        "classes": [
+          "ins:、",
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "best",
@@ -9916,7 +10030,7 @@
     "command": [
       "",
       "",
-      "wait,2000<br>se,weapon_stab01"
+      "quake,cardquake<br>wait,2000<br>se,weapon_stab01"
     ],
     "branch_list": [
       {
@@ -9969,8 +10083,23 @@
         "",
         ""
       ],
-      "data_se_field": "weapon_stab01",
       "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 5 frames, peak-to-peak 40.4) +2.1 s from the line's text on sb_LrtXJCCLB3g|574.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_LrtXJCCLB3g|576.13"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -10000,6 +10129,7 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "data_se_field": "weapon_stab01",
       "tags": [
         "",
         "clear",
@@ -10384,7 +10514,7 @@
     "command": [
       "",
       "quake,cardquake",
-      "wait,2000<br>se,walk_forest01"
+      "quake,cardquake<br>wait,2000<br>se,walk_forest01"
     ],
     "branch_list": [
       {
@@ -10464,10 +10594,28 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.7) -0.1 s from the line's text on sb_LrtXJCCLB3g|596.833; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.7) -0.1 s from the line's text on sb_LrtXJCCLB3g|596.833; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
             "overlay": "archive/detect/quake_review.json",
             "events": [
-              "sb_LrtXJCCLB3g|596.70"
+              "sb_LrtXJCCLB3g|596.70",
+              "sb_LrtXJCCLB3g|602.97"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 16 frames, peak-to-peak 10.8) +6.1 s from the line's text on sb_LrtXJCCLB3g|596.833; 2 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_LrtXJCCLB3g|596.70",
+              "sb_LrtXJCCLB3g|602.97"
             ],
             "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
             "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
@@ -10540,7 +10688,7 @@
     "command": [
       "",
       "",
-      "quake,cardquake<br>wait,2000<br>se,elsa_attack02"
+      "playfx,adv_ef_flash02<br>quake,cardquake<br>wait,2000<br>se,elsa_attack02"
     ],
     "branch_list": [
       {
@@ -10609,6 +10757,27 @@
         ""
       ],
       "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "flash02 on the sweep sheet (review_lines (the whole panel goes white for a moment and the scene comes back)); white run +17.2 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_LrtXJCCLB3g|607.667",
+                "t": 624.867,
+                "start": 17.2,
+                "run": 2,
+                "base": 42.5,
+                "peak": 211.7
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "quake,cardquake",
@@ -11883,9 +12052,9 @@
     "bg_picture": "adv_bg178b_cave",
     "bg_music": "",
     "se": "",
-    "character": "citizen_oldman01",
+    "character": "petelgeuse01",
     "character_image": "",
-    "motion": "AC_citizen_oldman01_act_tameiki",
+    "motion": "",
     "voice": "advs_petelgeuse_004hon_040215",
     "video": "",
     "talk_chara": "0\n1",
@@ -11945,14 +12114,21 @@
         "low: below lead",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "citizen_oldman": {
           "outfit": "citizen_oldman01"
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "citizen_oldman01",
+          "motion": "AC_citizen_oldman01_act_tameiki"
+        },
+        "reason": "sb_LrtXJCCLB3g 738 s: Petelgeuse (green hair, the cave's blue light) speaks as ???; citizen_oldman01 is wrong"
+      }
     }
   },
   {
@@ -12115,11 +12291,11 @@
       },
       "data_bg": "adv_bg119a_crusch",
       "bg_score": null,
-      "shown": "tags",
+      "shown": "carry",
       "data_character": "rem01\nsubaru01",
       "outfit_vote": {
-        "subaru": {
-          "outfit": "subaru01"
+        "petelgeuse": {
+          "outfit": "petelgeuse01"
         }
       },
       "data_bg_music": "",
@@ -12138,7 +12314,7 @@
         -0.399
       ],
       "matched_from": [
-        "subaru01",
+        "petelgeuse01",
         ""
       ]
     }

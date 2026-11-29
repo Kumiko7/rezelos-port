@@ -452,7 +452,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "恥ずかしいから、やっぱやめね?",
+        "msg_quote": "恥ずかしいから、やっぱやめね？",
         "msg_quote_subject": "恥ずかしい",
         "transition_list": [
           {
@@ -476,13 +476,13 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "超うれぴー!\nってきょうび言わねぇな!\nでもマジ嬉しい!",
+        "msg_quote": "超うれぴー！\nってきょうび言わねぇな！\nでもマジ嬉しい！",
         "msg_quote_subject": "超嬉しい",
         "transition_list": [
           {
             "uniq_id": 6,
             "transition_id": 1,
-            "next_scenario_id": 7,
+            "next_scenario_id": 14,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -504,10 +504,15 @@
         ],
         "taken": 0,
         "replies": [
-          "恥ずかしいから、やっぱやめね?",
-          "超うれぴー!\nってきょうび言わねぇな!\nでもマジ嬉しい!"
+          "恥ずかしいから、やっぱやめね？",
+          "超うれぴー！\nってきょうび言わねぇな！\nでもマジ嬉しい！"
         ],
         "shown": 6.0,
+        "route": false,
+        "next": [
+          7,
+          14
+        ],
         "faces": [
           "int_down",
           "int_down"
@@ -555,6 +560,65 @@
           "del:…@end"
         ],
         "evidence": "B"
+      },
+      "choice_text": {
+        "0 reply": "恥ずかしいから、やっぱやめね?",
+        "1 reply": "超うれぴー!\nってきょうび言わねぇな!\nでもマジ嬉しい!"
+      },
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "恥ずかしいから、やっぱやめね？",
+              "msg_quote_subject": "恥ずかしい",
+              "transition_list": [
+                {
+                  "uniq_id": 6,
+                  "transition_id": 1,
+                  "next_scenario_id": 7,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "超うれぴー！\nってきょうび言わねぇな！\nでもマジ嬉しい！",
+              "msg_quote_subject": "超嬉しい",
+              "transition_list": [
+                {
+                  "uniq_id": 6,
+                  "transition_id": 1,
+                  "next_scenario_id": 7,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "sb_m4fRqljqZps: 6 is taken 恥ずかしい (7-12, 25-45 s); the recorder reloads it (13, 45.8 s, the replay copy) and takes 超嬉しい (14, 53.3 s). The build led both options of 6 to 7"
       }
     }
   },
@@ -1129,7 +1193,7 @@
           {
             "uniq_id": 12,
             "transition_id": 1,
-            "next_scenario_id": 13,
+            "next_scenario_id": 20,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -1166,151 +1230,42 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 12,
+                  "transition_id": 1,
+                  "next_scenario_id": 13,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "twin: 12 「――おう、そこの二人」 is 19 on the 超嬉しい path; the line after it is 20 (Kadomon). The build led 12 into the replay copy 13"
+      },
       "tags": [
         "",
         "clear",
         0.335
       ]
-    }
-  },
-  {
-    "uniq_id": 401200010013,
-    "scenario_id": 13,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_pic_112006",
-    "bg_music": "",
-    "se": "",
-    "character": "",
-    "character_image": "",
-    "motion": "",
-    "voice": "",
-    "video": "",
-    "talk_chara": "1\n0",
-    "msg_text": "手を繋ぐってのがさ……",
-    "msg_character": "スバル",
-    "command": [
-      "stopse",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "恥ずかしいから、やっぱやめね?",
-        "msg_quote_subject": "恥ずかしい",
-        "transition_list": [
-          {
-            "uniq_id": 13,
-            "transition_id": 1,
-            "next_scenario_id": 14,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "超うれぴー!\nってきょうび言わねぇな!\nでもマジ嬉しい!",
-        "msg_quote_subject": "超嬉しい",
-        "transition_list": [
-          {
-            "uniq_id": 13,
-            "transition_id": 1,
-            "next_scenario_id": 14,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ],
-    "_src": {
-      "video": "sb_m4fRqljqZps",
-      "t": 45.833,
-      "ocr": "手を繋ぐってのがさ………",
-      "scene": 40,
-      "server_match": null,
-      "server_text": null,
-      "choice": {
-        "labels": [
-          "恥ずかしい",
-          "超嬉しい"
-        ],
-        "taken": 1,
-        "replies": [
-          "恥ずかしいから、やっぱやめね?",
-          "超うれぴー!\nってきょうび言わねぇな!\nでもマジ嬉しい!"
-        ],
-        "shown": 5.33,
-        "faces": [
-          "int_down",
-          "int_down"
-        ]
-      },
-      "points": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "data_bg": "adv_bg003a_castletown",
-      "bg_score": 0.907,
-      "card": null,
-      "card_score": 0.697,
-      "shown": "picture",
-      "data_character": "subaru01\nemilia01",
-      "pre_wiki": {
-        "gain_points": [
-          [
-            0,
-            0,
-            0,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            0
-          ]
-        ],
-        "labels": [
-          "恥ずかしい",
-          "超嬉しい"
-        ],
-        "faces": []
-      },
-      "data_bg_music": "",
-      "data_se": "",
-      "text_fix": {
-        "old": "手を繋ぐってのがさ………",
-        "classes": [
-          "del:…@end"
-        ],
-        "evidence": "B"
-      }
     }
   },
   {
@@ -1332,7 +1287,7 @@
     "msg_text": "往来で女の子と堂々と手を繋いで歩くとか！\nこれぞ男児の本懐！",
     "msg_character": "スバル",
     "command": [
-      "",
+      "stopse",
       "",
       ""
     ],
@@ -1394,6 +1349,20 @@
           "sub_other"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "removed": [
+          {
+            "scenario_id": 13,
+            "msg_text": "手を繋ぐってのがさ……",
+            "video": "sb_m4fRqljqZps",
+            "t": 45.833,
+            "moved": {
+              "command[0]": "stopse"
+            },
+            "reason": "the replay copy of choice 6 (45.8 s, the recorder reloaded it); both its options lead to 14"
+          }
+        ]
       },
       "tags": [
         "subaru_butler01",
@@ -2139,7 +2108,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "ほら、俺の顔に覚えはねぇか?\nこの目つき",
+        "msg_quote": "ほら、俺の顔に覚えはねぇか？\nこの目つき",
         "msg_quote_subject": "思い出して",
         "transition_list": [
           {
@@ -2184,7 +2153,7 @@
         "taken": 0,
         "replies": [
           "せっかく約束を果たそうってきたのに\nつれねぇな",
-          "ほら、俺の顔に覚えはねぇか?\nこの目つき"
+          "ほら、俺の顔に覚えはねぇか？\nこの目つき"
         ],
         "shown": 5.67,
         "next": [
@@ -2244,6 +2213,9 @@
         ],
         "evidence": "A"
       },
+      "choice_text": {
+        "1 reply": "ほら、俺の顔に覚えはねぇか?\nこの目つき"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -2275,7 +2247,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "ああ、あの無一文の小僧が",
+    "msg_text": "――？\nああ、あの無一文の小僧か",
     "msg_character": "カドモン",
     "command": [
       "",
@@ -2326,6 +2298,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ああ、あの無一文の小僧が",
+        "classes": [
+          "dakuten",
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "kadomon01",
         "clear",
@@ -3584,7 +3564,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "明日からあるっていう\n王選の話なんだけど………",
+        "msg_quote": "明日からあるっていう\n王選の話なんだけど……",
         "msg_quote_subject": "王選について",
         "transition_list": [
           {
@@ -3652,7 +3632,7 @@
         ],
         "taken": 0,
         "replies": [
-          "明日からあるっていう\n王選の話なんだけど………",
+          "明日からあるっていう\n王選の話なんだけど……",
           "さっき果物屋のおっちゃんからは\nリンガ10個買ったはずだけど"
         ],
         "shown": 5.33,
@@ -3714,6 +3694,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "明日からあるっていう\n王選の話なんだけど………"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -4415,7 +4398,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "AC_subaru_butler01_face_shinken_w",
-    "voice": "vo_adv_subaru,advg_subaru_gimon",
+    "voice": "advs_subaru_004hon_010402",
     "video": "",
     "talk_chara": "1\n0",
     "msg_text": "あん？",
@@ -4491,6 +4474,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": "vo_adv_subaru,advg_subaru_gimon"
+        },
+        "reason": "slot, the one same-speaker line: advs_subaru_004hon_010402 (reading 'お?', 0.3 s) between advs_julius_004hon_010401 and advs_julius_004hon_010403; line 'あん？', text 0.00; replaces the cue vo_adv_subaru,advg_subaru_gimon"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -5018,7 +5007,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -5069,7 +5058,30 @@
       "se_onset": {
         "video": "sb_m4fRqljqZps",
         "offset": -0.31
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 29.7) +5.8 s from the line's text on sb_m4fRqljqZps|258.333; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_m4fRqljqZps|264.17"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -6406,7 +6418,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "",
+        "msg_quote": "嫌な思いならすでに十分したんですけど！",
         "msg_quote_subject": "すでに十分した",
         "transition_list": [
           {
@@ -6430,7 +6442,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "嫌な思いするってなんで?\n何か気遣ってくれてる?",
+        "msg_quote": "嫌な思いするってなんで？\n何か気遣ってくれてる？",
         "msg_quote_subject": "嫌な思いって？",
         "transition_list": [
           {
@@ -6474,7 +6486,7 @@
         "taken": 1,
         "replies": [
           null,
-          "嫌な思いするってなんで?\n何か気遣ってくれてる?"
+          "嫌な思いするってなんで？\n何か気遣ってくれてる？"
         ],
         "shown": 10.0,
         "next": [
@@ -6534,6 +6546,10 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "",
+        "1 reply": "嫌な思いするってなんで?\n何か気遣ってくれてる?"
+      },
       "tags": [
         "emilia_hood01",
         "clear",
@@ -6845,10 +6861,10 @@
           {
             "uniq_id": 66,
             "transition_id": 1,
-            "next_scenario_id": 66,
+            "next_scenario_id": 67,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -6883,6 +6899,37 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 66,
+                  "transition_id": 1,
+                  "next_scenario_id": 66,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "parallel replies: 63's option A (64-66) ends the scene on 66 「エミリアたん……」 and the Complete screen (409-414 s); option B (495-497, 65) ends it the same way at 448 s and goes on to scene 50's card (67). Link A's last line to 67"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -7668,13 +7715,6 @@
       "bg_score": 0.999,
       "card": null,
       "card_score": 0.997,
-      "shown": "tags",
-      "data_character": "",
-      "outfit_vote": {
-        "subaru": {
-          "outfit": "subaru_tshirt01"
-        }
-      },
       "data_bg_music": "",
       "data_se": "",
       "tags": [
@@ -8342,7 +8382,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "お嬢様、ここにいらっしゃいましたか!",
+        "msg_quote": "お嬢様、ここにいらっしゃいましたか！",
         "msg_quote_subject": "使用人のふり",
         "transition_list": [
           {
@@ -8387,7 +8427,7 @@
         "taken": 0,
         "replies": [
           "待たせてごめんな、ハニー!",
-          "お嬢様、ここにいらっしゃいましたか!"
+          "お嬢様、ここにいらっしゃいましたか！"
         ],
         "shown": 9.83,
         "next": [
@@ -8443,6 +8483,16 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "（一触即発の雰囲気。\nあの子を助けるためには\nどう切り抜けるのが最適だ？）",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
+      "choice_text": {
+        "1 reply": "お嬢様、ここにいらっしゃいましたか!"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -9219,12 +9269,12 @@
     "bg_picture": "adv_bg010a_backstreet",
     "bg_music": "bgm_adv_comical03_cd2_08",
     "se": "",
-    "character": "subaru_tshirt01",
+    "character": "kan01\nchin01\nton01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "advs_awase_tck_004hon_010528",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "0",
     "msg_text": "ああ？",
     "msg_character": "トン・チン・カン",
     "command": [
@@ -9267,7 +9317,7 @@
       "server_text": "ああ？",
       "data_bg": "adv_bg181a_noble",
       "bg_score": 0.784,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "felt01\nsubaru01",
       "outfit_vote": {
         "subaru": {
@@ -9276,7 +9326,15 @@
       },
       "data_bg_music": "",
       "music": "bgm_adv_comical03_cd2_08",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "subaru_tshirt01",
+          "talk_chara": "0\n0",
+          "voice": ""
+        },
+        "reason": "sb_m4fRqljqZps 646.0 s: the three thugs stand together (トン・チン・カン), kan left, chin centre, ton right as in 1001:69; the build's one card subaru_tshirt01 is wrong; slot, the one same-speaker line: advs_awase_tck_004hon_010528 (reading 'あ?', 0.6 s) between advs_subaru_004hon_010527 and advs_subaru_004hon_010529; line 'ああ？', text 0.67"
+      }
     }
   },
   {
@@ -9291,7 +9349,7 @@
     "se": "",
     "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru_butler01_act_odoroku",
+    "motion": "",
     "voice": "advs_subaru_004hon_010529",
     "video": "",
     "talk_chara": "0\n1",
@@ -9579,7 +9637,7 @@
     "voice": "advs_subaru_004hon_010532",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "思い出してくれたか。\nそれじゃここは俺の顔に免じて見逃してくれぐ",
+    "msg_text": "思い出してくれたか。\nそれじゃここは俺の顔に免じて見逃してくれ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -9643,6 +9701,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "思い出してくれたか。\nそれじゃここは俺の顔に免じて見逃してくれぐ",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -9864,7 +9929,7 @@
     "character": "priscilla01",
     "character_image": "",
     "motion": "AC_priscilla01_act_egao",
-    "voice": "",
+    "voice": "advs_priscilla_004hon_010535",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "訂正せい",
@@ -9913,6 +9978,12 @@
       "data_character": "ton01\nfelt01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_priscilla_004hon_010535 (reading 'ていせいせい', 1.2 s) between advs_kan_004hon_010534 and advs_priscilla_004hon_010536; line '訂正せい', text 0.40"
+      },
       "tags": [
         "priscilla01",
         "clear",
@@ -10151,7 +10222,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "言っとくが…..\n俺はラインハルトさん知ってんだぞ、おら!",
+        "msg_quote": "言っとくが……\n俺はラインハルトさん知ってんだぞ、おら！",
         "msg_quote_subject": "虎の威を借る",
         "transition_list": [
           {
@@ -10175,7 +10246,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "(陰の魔法シャマク……。\n俺が使える唯一の魔法し",
+        "msg_quote": "（陰の魔法シャマク……。\n　俺が使える唯一の魔法）",
         "msg_quote_subject": "魔法を使う",
         "transition_list": [
           {
@@ -10219,8 +10290,8 @@
         ],
         "taken": 0,
         "replies": [
-          "言っとくが…..\n俺はラインハルトさん知ってんだぞ、おら!",
-          "(陰の魔法シャマク……。\n俺が使える唯一の魔法し"
+          "言っとくが……\n俺はラインハルトさん知ってんだぞ、おら！",
+          "（陰の魔法シャマク……。\n　俺が使える唯一の魔法）"
         ],
         "shown": 10.0,
         "next": [
@@ -10283,6 +10354,10 @@
           "src"
         ],
         "evidence": "A"
+      },
+      "choice_text": {
+        "0 reply": "言っとくが…..\n俺はラインハルトさん知ってんだぞ、おら!",
+        "1 reply": "(陰の魔法シャマク……。\n俺が使える唯一の魔法し"
       },
       "tags": [
         "subaru_butler01",
@@ -10404,12 +10479,12 @@
     "bg_picture": "adv_bg010a_backstreet",
     "bg_music": "",
     "se": "",
-    "character": "subaru_tshirt01",
+    "character": "kan01\nchin01\nton01",
     "character_image": "",
     "motion": "",
     "voice": "advs_awase_tck_004hon_010540",
     "video": "",
-    "talk_chara": "0\n1",
+    "talk_chara": "0",
     "msg_text": "――な！？",
     "msg_character": "トン・チン・カン",
     "command": [
@@ -10452,7 +10527,7 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.785,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "felt01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_egao",
       "outfit_vote": {
@@ -10471,7 +10546,14 @@
         "confidence": "medium"
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "subaru_tshirt01",
+          "talk_chara": "0\n1"
+        },
+        "reason": "sb_m4fRqljqZps 713.7 s: the three thugs stand together (トン・チン・カン), kan left, chin centre, ton right as in 1001:69; the build's one card subaru_tshirt01 is wrong"
+      }
     }
   },
   {
@@ -11107,10 +11189,10 @@
           {
             "uniq_id": 109,
             "transition_id": 1,
-            "next_scenario_id": 109,
+            "next_scenario_id": 114,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -11146,6 +11228,45 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(これで引いてくれなかったら\nヤバいんだが……",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 109,
+                  "transition_id": 1,
+                  "next_scenario_id": 109,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "parallel replies: 100's bluff option (101-109) stops at 747 s and the recording reloads 100 (753 s); the Shamak option's thoughts (110-113) end where Rom's 「……ん？」 (114) answers either. Inferred: no recording plays on after 109"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -11246,6 +11367,14 @@
       "data_bg_music": "",
       "music": "bgm_adv_comical03_cd2_08",
       "data_se": "",
+      "text_fix": {
+        "old": "(シャマクを使えば、煙にも巻けるし\nこいつらを叩きのめすこともできる）",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -11346,6 +11475,14 @@
       "data_bg_music": "",
       "music": "bgm_adv_battle01_cd2_12",
       "data_se": "",
+      "text_fix": {
+        "old": "(だけど俺は今、ゲートを酷使しすぎてて\nボロボロだって話だ)",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -11381,7 +11518,7 @@
     "voice": "advs_subaru_004hon_010550",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "（そもそも王都にきたのだって\n　その治療が目的で、",
+    "msg_text": "（そもそも王都にきたのだって\n　その治療が目的で）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -11445,6 +11582,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "（そもそも王都にきたのだって\nその治療が目的で、",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -11544,6 +11689,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(こんなところで本当に使っちまって\nいいのか！？",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -11838,12 +11991,12 @@
     "bg_picture": "adv_bg010a_backstreet",
     "bg_music": "",
     "se": "",
-    "character": "subaru_tshirt01",
+    "character": "kan01\nchin01\nton01",
     "character_image": "",
     "motion": "",
     "voice": "advs_awase_tck_004hon_010555",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "0",
     "msg_text": "チクショー、おぼえてろー！",
     "msg_character": "トン・チン・カン",
     "command": [
@@ -11890,7 +12043,7 @@
       },
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.798,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "chin01\nsubaru01",
       "outfit_vote": {
         "subaru": {
@@ -11898,7 +12051,14 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "subaru_tshirt01",
+          "talk_chara": "0\n0"
+        },
+        "reason": "sb_m4fRqljqZps 806.8 s: the three thugs stand together (トン・チン・カン), kan left, chin centre, ton right as in 1001:69; the build's one card subaru_tshirt01 is wrong"
+      }
     }
   },
   {
@@ -11913,7 +12073,7 @@
     "se": "",
     "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru_butler01_face_egao02",
+    "motion": "AC_subaru_butler01_act_normal_w,AC_subaru_butler01_face_egao02",
     "voice": "advs_subaru_004hon_010556",
     "video": "",
     "talk_chara": "0\n1",
@@ -12386,7 +12546,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "AC_subaru_butler01_face_normal02_w",
-    "voice": "vo_adv_subaru,advg_subaru_kiduki",
+    "voice": "advs_subaru_004hon_010561",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "どめこと？",
@@ -12456,6 +12616,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": "vo_adv_subaru,advg_subaru_kiduki"
+        },
+        "reason": "slot, the one same-speaker line: advs_subaru_004hon_010561 (reading 'どういうこと?', 0.8 s) between advs_priscilla_004hon_010560 and advs_subaru_004hon_010562; line 'どめこと？', text 0.60; replaces the cue vo_adv_subaru,advg_subaru_kiduki"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -12491,7 +12657,7 @@
     "voice": "advs_subaru_004hon_010562",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "別に助けてもらわなくても、妾様は\n超強いから全然平気だったんだからねっ」\nみたいなこと？",
+    "msg_text": "別に助けてもらわなくても、妾様は\n超強いから全然平気だったんだからねっ！\n――みたいなこと？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -12555,6 +12721,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "別に助けてもらわなくても、妾様は\n超強いから全然平気だったんだからねっ」\nみたいなこと？",
+        "classes": [
+          "ins_other",
+          "」>！"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -12987,7 +13161,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "聞いてねぇのか?\nラインハルトの奴が\n連れてったって話だけど",
+        "msg_quote": "聞いてねぇのか？\nラインハルトの奴が\n連れてったって話だけど",
         "msg_quote_subject": "真面目に答える",
         "transition_list": [
           {
@@ -13011,7 +13185,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "おっ、気になっちゃう?\nロム爺、もしかしてゴシップ好きか?\n年寄りはワイドショーとか大好きだもんな",
+        "msg_quote": "おっ、気になっちゃう？\nロム爺、もしかしてゴシップ好きか？\n年寄りはワイドショーとか大好きだもんな",
         "msg_quote_subject": "ふざけてみる",
         "transition_list": [
           {
@@ -13055,8 +13229,8 @@
         ],
         "taken": 0,
         "replies": [
-          "聞いてねぇのか?\nラインハルトの奴が\n連れてったって話だけど",
-          "おっ、気になっちゃう?\nロム爺、もしかしてゴシップ好きか?\n年寄りはワイドショーとか大好きだもんな"
+          "聞いてねぇのか？\nラインハルトの奴が\n連れてったって話だけど",
+          "おっ、気になっちゃう？\nロム爺、もしかしてゴシップ好きか？\n年寄りはワイドショーとか大好きだもんな"
         ],
         "shown": 9.33,
         "next": [
@@ -13112,6 +13286,10 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "聞いてねぇのか?\nラインハルトの奴が\n連れてったって話だけど",
+        "1 reply": "おっ、気になっちゃう?\nロム爺、もしかしてゴシップ好きか?\n年寄りはワイドショーとか大好きだもんな"
+      },
       "tags": [
         "rom01",
         "clear",
@@ -15757,7 +15935,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "お前、相当\nファッションセンスやべぇかリ?",
+        "msg_quote": "お前、相当\nファッションセンスやべぇな！？",
         "msg_quote_subject": "男の服装",
         "transition_list": [
           {
@@ -15781,7 +15959,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "エミリアたん\n俺がきたからにはもう安心だ」\n泥船に乗った気でいてくれ!",
+        "msg_quote": "エミリアたん\n俺がきたからにはもう安心だ！\n泥船に乗った気でいてくれ！",
         "msg_quote_subject": "エミリアの安全",
         "transition_list": [
           {
@@ -15825,8 +16003,8 @@
         ],
         "taken": 0,
         "replies": [
-          "お前、相当\nファッションセンスやべぇかリ?",
-          "エミリアたん\n俺がきたからにはもう安心だ」\n泥船に乗った気でいてくれ!"
+          "お前、相当\nファッションセンスやべぇな！？",
+          "エミリアたん\n俺がきたからにはもう安心だ！\n泥船に乗った気でいてくれ！"
         ],
         "shown": 9.5,
         "next": [
@@ -15875,6 +16053,10 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "お前、相当\nファッションセンスやべぇかリ?",
+        "1 reply": "エミリアたん\n俺がきたからにはもう安心だ」\n泥船に乗った気でいてくれ!"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -16543,7 +16725,7 @@
     "voice": "advs_subaru_004hon_0105111",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "大体、人探しなんてのも口実で、\n何を探してたかなんて怪しいもん",
+    "msg_text": "大体、人探しなんてのも口実で、\n何を探してたかなんて怪しいもん――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -16607,6 +16789,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "大体、人探しなんてのも口実で、\n何を探してたかなんて怪しいもん",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -16639,7 +16828,7 @@
     "character": "priscilla01",
     "character_image": "",
     "motion": "AC_priscilla01_act_unazuku",
-    "voice": "",
+    "voice": "advs_priscilla_004hon_0105112",
     "video": "",
     "talk_chara": "1\n0",
     "msg_text": "ふむ",
@@ -16689,6 +16878,12 @@
       "data_motion": "AC_subaru01_act_unazuku\n",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_priscilla_004hon_0105112 (reading 'うむ', 0.9 s) between advs_subaru_004hon_0105111 and advs_priscilla_004hon_0105113; line 'ふむ', text 0.50"
+      },
       "tags": [
         "priscilla01",
         "clear",
@@ -17070,6 +17265,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(……なんかあるのか？　)",
+        "classes": [
+          "rep_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -17205,7 +17408,7 @@
     "voice": "advs_priscilla_004hon_0105121",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "赤いドレスの少女\n待つがいい。\nさっきから気になっておったが\n貴様の持っておるそれはなんじゃ？",
+    "msg_text": "待つがいい。\nさっきから気になっておったが、\n貴様の持っておるそれはなんじゃ？",
     "msg_character": "赤いドレスの少女",
     "command": [
       "",
@@ -17255,6 +17458,14 @@
       "data_character": "subaru01\nfelt01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "赤いドレスの少女\n待つがいい。\nさっきから気になっておったが\n貴様の持っておるそれはなんじゃ？",
+        "classes": [
+          "del_other",
+          "ins:、"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "priscilla01",
         "clear",
@@ -17672,7 +17883,7 @@
     "voice": "advs_subaru_004hon_0105126",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "そりゃ、皮剥いた中身は白いけど……\nまさか皮剥く前のリンガ見たことねぇの！？　、",
+    "msg_text": "そりゃ、皮剥いた中身は白いけど……\nまさか皮剥く前のリンガ見たことねぇの！？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -17736,6 +17947,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "そりゃ、皮剥いた中身は白いけど……\nまさか皮剥く前のリンガ見たことねぇの！？　、",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -18944,7 +19162,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "え、なになに、エミリアたん嫉妬?",
+        "msg_quote": "え、なになに、エミリアたん嫉妬？",
         "msg_quote_subject": "返答を茶化す",
         "transition_list": [
           {
@@ -19012,7 +19230,7 @@
         ],
         "taken": 0,
         "replies": [
-          "え、なになに、エミリアたん嫉妬?",
+          "え、なになに、エミリアたん嫉妬？",
           "それがさぁ、あいつがガラの悪いチンピラに\n絡まれてるのがたまたま目に入っちゃって"
         ],
         "shown": 6.33,
@@ -19066,6 +19284,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "え、なになに、エミリアたん嫉妬?"
+      },
       "tags": [
         "emilia_hood01",
         "clear",
@@ -19506,10 +19727,10 @@
           {
             "uniq_id": 193,
             "transition_id": 1,
-            "next_scenario_id": 193,
+            "next_scenario_id": 200,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -19541,6 +19762,37 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 193,
+                  "transition_id": 1,
+                  "next_scenario_id": 193,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "parallel replies: 188's 茶化す option (189-193) ends on Emilia's 「忘れて」; the other (194-199) ends on 「そう。ならいいの」, then the scene moves to Al and the red-dress girl (200). Inferred"
+      },
       "tags": [
         "emilia_hood01",
         "clear",
@@ -20304,7 +20556,7 @@
     "character": "priscilla01",
     "character_image": "",
     "motion": "AC_priscilla01_face_shinken_w",
-    "voice": "",
+    "voice": "advs_priscilla_004hon_0105137",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "うむ",
@@ -20367,6 +20619,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, best of 2 by text: advs_priscilla_004hon_0105137 (reading 'うむ。', 0.7 s) between advs_al_004hon_0105136 and advs_priscilla_004hon_0105139; line 'うむ', text 1.00"
+      },
       "tags": [
         "priscilla01",
         "clear",
@@ -20470,7 +20728,7 @@
     "character": "priscilla01",
     "character_image": "",
     "motion": "AC_priscilla01_act_odoroku_w",
-    "voice": "",
+    "voice": "advs_priscilla_004hon_0105138",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "……ほお",
@@ -20533,6 +20791,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_priscilla_004hon_0105138 (reading 'ほぉ?', 1.2 s) between advs_al_004hon_0105136 and advs_priscilla_004hon_0105139; line '……ほお', text 0.50"
+      },
       "tags": [
         "priscilla01",
         "clear",
@@ -21403,7 +21667,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "いやでもそこは俺が直接",
+    "msg_text": "いやでもそこは俺が直接――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -21456,6 +21720,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "いやでもそこは俺が直接",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -22445,7 +22716,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "だから、な、俺も一緒に、",
+    "msg_text": "だから、な、俺も一緒に――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -22505,6 +22776,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "だから、な、俺も一緒に、",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -23351,7 +23629,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "二人を乗せた竜車は、王城へと向かう",
+    "msg_text": "二人を乗せた竜車は、王城へと向かう――",
     "msg_character": "",
     "command": [
       "",
@@ -23401,6 +23679,13 @@
       "se_onset": {
         "video": "sb_m4fRqljqZps",
         "offset": -0.25
+      },
+      "text_fix": {
+        "old": "二人を乗せた竜車は、王城へと向かう",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
       },
       "tags": [
         "",
@@ -23829,6 +24114,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(本当に俺、待ってていいのか……？）",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "data_command": [
         "",
         "",
@@ -23957,6 +24249,13 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(だから俺がそばについててやらねぇと)",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -24381,7 +24680,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": ":？\nな、なんですかスバルくん",
+    "msg_text": "――？\nな、なんですかスバルくん",
     "msg_character": "レム",
     "command": [
       "",
@@ -24441,6 +24740,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": ":？\nな、なんですかスバルくん",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "best",
@@ -25424,7 +25730,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "――レム……",
+    "msg_text": "レム……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -25477,6 +25783,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "――レム……",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -25963,6 +26276,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(約束、破るわけにはいかねぇよな……)",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -26058,6 +26378,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(大人しく留守番してるか",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -26232,7 +26560,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "時間経過",
+    "msg_text": "――1時間経過",
     "msg_character": "",
     "command": [
       "",
@@ -26279,6 +26607,13 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "時間経過",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -27078,7 +27413,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "考えすぎですよ。\nこれまで何度もご登城されているんですからぐ",
+    "msg_text": "考えすぎですよ。\nこれまで何度もご登城されているんですから",
     "msg_character": "レム",
     "command": [
       "",
@@ -27138,6 +27473,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "考えすぎですよ。\nこれまで何度もご登城されているんですからぐ",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "best",
@@ -27268,7 +27610,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "スバルくんの心配する気持ちもわかります。\nですが、ロズワール様は西方辺境伯……\nこの王国の重鎮中の重です",
+    "msg_text": "スバルくんの心配する気持ちもわかります。\nですが、ロズワール様は西方辺境伯……\nこの王国の重鎮中の重鎮です",
     "msg_character": "レム",
     "command": [
       "",
@@ -27328,6 +27670,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "スバルくんの心配する気持ちもわかります。\nですが、ロズワール様は西方辺境伯……\nこの王国の重鎮中の重です",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "best",
@@ -27505,7 +27854,7 @@
         "quote_voice": "",
         "type": 0,
         "msg_quote": "意地悪な大貴族の年寄りとかだよ",
-        "msg_quote_subject": "青族たち",
+        "msg_quote_subject": "貴族たち",
         "transition_list": [
           {
             "uniq_id": 276,
@@ -27544,7 +27893,7 @@
       "choice": {
         "labels": [
           "候補者たち",
-          "青族たち"
+          "貴族たち"
         ],
         "taken": 1,
         "replies": [
@@ -27602,6 +27951,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "1 label": "青族たち"
+      },
       "tags": [
         "subaru_butler01",
         "best",
@@ -28702,10 +29054,10 @@
           {
             "uniq_id": 288,
             "transition_id": 1,
-            "next_scenario_id": 288,
+            "next_scenario_id": 297,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -28737,6 +29089,37 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 288,
+                  "transition_id": 1,
+                  "next_scenario_id": 288,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "twin: 288 「あの……もう一度言いますが」 is 296 on 276's other option; the line after it is 297"
+      },
       "tags": [
         "rem_pokerface01",
         "best",
@@ -30303,7 +30686,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "もし見にいったら、きっと――|",
+    "msg_text": "もし見にいったら、きっと――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -30362,6 +30745,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "もし見にいったら、きっと――|",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -32616,7 +33006,7 @@
     "branch_list": [
       {
         "uniq_id": 0,
-        "branch_id": 401227,
+        "branch_id": 0,
         "gain_points": [
           0,
           0,
@@ -32625,8 +33015,8 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "今のうちにってことか……。\nありがとう、レム!",
-        "msg_quote_subject": "今のうちにってことか……",
+        "msg_quote": "このまま留守番を続けろってことだろ！？\nだけど待てっ、レム！　いかないでくれ！",
+        "msg_quote_subject": "留守番を続ける",
         "transition_list": [
           {
             "uniq_id": 329,
@@ -32640,7 +33030,7 @@
       },
       {
         "uniq_id": 0,
-        "branch_id": 401228,
+        "branch_id": 0,
         "gain_points": [
           0,
           0,
@@ -32649,8 +33039,8 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "留守番を続ける",
+        "msg_quote": "今のうちにってことか……\nありがとう、レム！",
+        "msg_quote_subject": "今のうちにってことか……",
         "transition_list": [
           {
             "uniq_id": 329,
@@ -32688,19 +33078,27 @@
       ],
       "choice": {
         "labels": [
-          "今のうちにってことか……",
-          "留守番を続ける"
+          "留守番を続ける",
+          "今のうちにってことか……"
         ],
         "taken": 0,
         "replies": [
-          "今のうちにってことか……。\nありがとう、レム!",
-          null
+          "このまま留守番を続けろってことだろ！？\nだけど待てっ、レム！　いかないでくれ！",
+          "今のうちにってことか……\nありがとう、レム！"
         ],
         "shown": 7.0,
         "route": true,
+        "next": [
+          330,
+          365
+        ],
         "faces": [
           "int_down",
           "int_down"
+        ],
+        "keys": [
+          null,
+          108301
         ]
       },
       "data_bg": "adv_bg181a_noble",
@@ -32743,6 +33141,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "今のうちにってことか……。\nありがとう、レム!"
+      },
       "data_command": [
         "",
         "",
@@ -32781,6 +33182,61 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 401227,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "今のうちにってことか……\nありがとう、レム！",
+              "msg_quote_subject": "今のうちにってことか……",
+              "transition_list": [
+                {
+                  "uniq_id": 329,
+                  "transition_id": 1,
+                  "next_scenario_id": 330,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 401228,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "留守番を続ける",
+              "transition_list": [
+                {
+                  "uniq_id": 329,
+                  "transition_id": 1,
+                  "next_scenario_id": 365,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "sb_m4fRqljqZps 1895.7 s: the first option taken shows the reply 「このまま留守番を続けろってことだろ！？…いかないでくれ！」 and 330 follows (the stay-home path, the 本編 END at 364); 2105.7 s: the other option, reply 「今のうちにってことか……ありがとう、レム！」, banner IFルート：フェルトへ移行, then 365 and scene 5010. The build had the two labels and the reply crossed. Key 108301 (第3章前編 「前奏曲」の鍵, scene 40121010 -> 40125010) locks the IF option; its path enters 5010 only after 10 lines (365-374), past the key search."
+      },
       "tags": [
         "rem_pokerface01",
         "best",
@@ -34932,7 +35388,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "エミリアたんを応援しよう!",
+        "msg_quote": "エミリアたんを応援しよう！",
         "msg_quote_subject": "応援しよう！",
         "transition_list": [
           {
@@ -34976,7 +35432,7 @@
         "taken": 0,
         "replies": [
           "我慢だけだ」\n―レム「",
-          "エミリアたんを応援しよう!"
+          "エミリアたんを応援しよう！"
         ],
         "shown": 8.5,
         "next": [
@@ -35032,6 +35488,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "1 reply": "エミリアたんを応援しよう!"
+      },
       "tags": [
         "subaru_butler01",
         "best",
@@ -35662,7 +36121,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "この調子で、時は流れ",
+    "msg_text": "この調子で、時は流れ――",
     "msg_character": "",
     "command": [
       "",
@@ -35687,10 +36146,10 @@
           {
             "uniq_id": 358,
             "transition_id": 1,
-            "next_scenario_id": 358,
+            "next_scenario_id": 364,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -35710,6 +36169,44 @@
       "data_character": "rem01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "この調子で、時は流れ",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 358,
+                  "transition_id": 1,
+                  "next_scenario_id": 358,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "twin: 358 「この調子で、時は流れ――」 is 363 on 351's other option; the line after it is 364"
+      },
       "tags": [
         "",
         "clear",
@@ -36110,7 +36607,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "この調子で、時は流れ",
+    "msg_text": "この調子で、時は流れ――",
     "msg_character": "",
     "command": [
       "",
@@ -36158,6 +36655,13 @@
       "data_character": "rem01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "この調子で、時は流れ",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -38002,7 +38506,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "そんな派手な竜車が通ったのか。\nちょっと見たかったな",
+    "msg_text": "――？\nそんな派手な竜車が通ったのか。\nちょっと見たかったな",
     "msg_character": "スバル",
     "command": [
       "",
@@ -38062,6 +38566,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "そんな派手な竜車が通ったのか。\nちょっと見たかったな",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -38933,7 +39444,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "抜け道なんかあったりして。\nなんてな….",
+        "msg_quote": "抜け道なんかあったりして。\nなんてな……",
         "msg_quote_subject": "盲点を探す",
         "transition_list": [
           {
@@ -38978,7 +39489,7 @@
         "taken": 0,
         "replies": [
           "警備の緩そうなところとか",
-          "抜け道なんかあったりして。\nなんてな…."
+          "抜け道なんかあったりして。\nなんてな……"
         ],
         "shown": 6.67,
         "next": [
@@ -39039,6 +39550,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "1 reply": "抜け道なんかあったりして。\nなんてな…."
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -39447,7 +39961,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "こんなとこで何してんだ？　、",
+    "msg_text": "こんなとこで何してんだ？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -39587,6 +40101,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "こんなとこで何してんだ？　、",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "best",
@@ -39827,7 +40348,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "スパト\nそういや、俺か\nフェルトがラインハルトに\n連れていかれたこと教えたから",
+    "msg_text": "そういや、俺が\nフェルトがラインハルトに\n連れていかれたこと教えたから――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -39887,6 +40408,15 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "スパト\nそういや、俺か\nフェルトがラインハルトに\n連れていかれたこと教えたから",
+        "classes": [
+          "dakuten",
+          "del_other",
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -39922,7 +40452,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "それで、中を気にしてんのか。\nラインハルトは騎士だから、\n城にきてるかもしれねぇし。けど。",
+    "msg_text": "それで、中を気にしてんのか。\nラインハルトは騎士だから、\n城にきてるかもしれねぇし。けど――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -39982,6 +40512,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "それで、中を気にしてんのか。\nラインハルトは騎士だから、\n城にきてるかもしれねぇし。けど。",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -40017,7 +40554,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "おーい、ロム爺、何やって――|",
+    "msg_text": "おーい、ロム爺、何やって――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -40089,6 +40626,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "おーい、ロム爺、何やって――|",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -40199,7 +40743,7 @@
     "command": [
       "",
       "",
-      "wait,2000<br>se,dodge01"
+      "playfx,adv_ef_flash02<br>wait,2000<br>se,dodge01"
     ],
     "branch_list": [
       {
@@ -40264,8 +40808,28 @@
         "",
         ""
       ],
-      "data_se_field": "dodge01",
       "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "flash02 on the sweep sheet (review_lines (the whole panel goes white for a moment and the scene comes back)); white run +2.2 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_m4fRqljqZps|2279.500",
+                "t": 2281.667,
+                "start": 2.17,
+                "run": 3,
+                "base": 134.3,
+                "peak": 213.6
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -40295,6 +40859,7 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "data_se_field": "dodge01",
       "tags": [
         "rom01",
         "clear",
@@ -40334,7 +40899,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -40398,6 +40963,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.2) -0.1 s from the line's text on sb_m4fRqljqZps|2282.833; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_m4fRqljqZps|2282.73"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "subaru_butler01",
         "clear",
@@ -42002,7 +42590,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "マジか！　いったい、どういう――|",
+    "msg_text": "マジか！　いったい、どういう――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -42062,6 +42650,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "マジか！　いったい、どういう――|",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -42384,7 +42979,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "フェルトをアストレア家から奪い返すー",
+    "msg_text": "フェルトをアストレア家から奪い返す――",
     "msg_character": "ロム爺",
     "command": [
       "",
@@ -42444,6 +43039,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "フェルトをアストレア家から奪い返すー",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rom01",
         "clear",
@@ -42494,7 +43096,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "",
+        "msg_quote": "いやいや、ちょっと待てって",
         "msg_quote_subject": "引き留める",
         "transition_list": [
           {
@@ -42518,7 +43120,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "いや、そこまで聞かせといて。\n蚊帳の外はないんじゃねぇの?\n放っておけるわけねぇだろ",
+        "msg_quote": "いや、そこまで聞かせといて、\n蚊帳の外はないんじゃねぇの？\n放っておけるわけねぇだろ",
         "msg_quote_subject": "一緒にいく",
         "transition_list": [
           {
@@ -42563,7 +43165,7 @@
         "taken": 1,
         "replies": [
           null,
-          "いや、そこまで聞かせといて。\n蚊帳の外はないんじゃねぇの?\n放っておけるわけねぇだろ"
+          "いや、そこまで聞かせといて、\n蚊帳の外はないんじゃねぇの？\n放っておけるわけねぇだろ"
         ],
         "shown": 5.67,
         "next": [
@@ -42607,6 +43209,10 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "",
+        "1 reply": "いや、そこまで聞かせといて。\n蚊帳の外はないんじゃねぇの?\n放っておけるわけねぇだろ"
+      },
       "tags": [
         "rom01",
         "clear",
@@ -44082,7 +44688,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "んなわけねぇだろ！\nええい、チクショウー！！",
+    "msg_text": "んなわけねぇだろ！\nええい、チクショウ――！！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -44142,6 +44748,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "んなわけねぇだろ！\nええい、チクショウー！！",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "clear",
@@ -44727,7 +45340,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "衛兵たちの注意がロム爺に集まった一瞬、\nスバルは角を曲がり、物陰に隠れる。",
+    "msg_text": "衛兵たちの注意がロム爺に集まった一瞬、\nスバルは角を曲がり、物陰に隠れる――",
     "msg_character": "",
     "command": [
       "",
@@ -44774,6 +45387,13 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "衛兵たちの注意がロム爺に集まった一瞬、\nスバルは角を曲がり、物陰に隠れる。",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -45549,7 +46169,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "うばミやっぱそうなのか。",
+    "msg_text": "うげ、やっぱそうなのか",
     "msg_character": "スバル",
     "command": [
       "",
@@ -45609,6 +46229,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "うばミやっぱそうなのか。",
+        "classes": [
+          "del:。@end",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -46037,7 +46665,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "そうかもしれんが……\nとにかく、急いでおるんじゃ。\nここでお前さんと押し問答しておる暇は",
+    "msg_text": "そうかもしれんが……\nとにかく、急いでおるんじゃ。\nここでお前さんと押し問答しておる暇は――",
     "msg_character": "ロム爺",
     "command": [
       "",
@@ -46097,6 +46725,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "そうかもしれんが……\nとにかく、急いでおるんじゃ。\nここでお前さんと押し問答しておる暇は",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rom01",
         "clear",
@@ -46783,7 +47418,7 @@
     "voice": "vo_adv_subaru,advg_subaru_fuman",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "……に用ねえなぁ、俺",
+    "msg_text": "……信用ねぇなぁ、俺",
     "msg_character": "スバル",
     "command": [
       "",
@@ -46851,6 +47486,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "……に用ねえなぁ、俺",
+        "classes": [
+          "sub_other",
+          "え>ぇ"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -47080,7 +47723,7 @@
     "character": "subaru_butler01",
     "character_image": "",
     "motion": "AC_subaru_butler01_act_kessin,AC_subaru_butler01_face_punpun",
-    "voice": "",
+    "voice": "advs_subaru_004hon_0105103",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "……あに？",
@@ -47143,6 +47786,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_subaru_004hon_0105103 (reading 'オーニ?', 0.5 s) between advs_al_004hon_0105102 and advs_subaru_004hon_0105105; line '……あに？', text 0.50"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -47178,7 +47827,7 @@
     "voice": "advs_subaru_004hon_0105105",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "今、日本の慣用句が通じてなかったか？　、",
+    "msg_text": "（今、日本の慣用句が通じてなかったか？）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -47242,6 +47891,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "今、日本の慣用句が通じてなかったか？　、",
+        "classes": [
+          "ins_other",
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -48069,7 +48726,7 @@
     "voice": "advs_priscilla_004hon_010521",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "気安に話しかけるでない凡愚、",
+    "msg_text": "気安く話しかけるでない凡愚",
     "msg_character": "赤いドレスの少女",
     "command": [
       "",
@@ -48119,6 +48776,14 @@
       "data_character": "felt01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "気安に話しかけるでない凡愚、",
+        "classes": [
+          "sub_other",
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "priscilla01",
         "clear",

@@ -939,7 +939,7 @@
     "voice": "advs_mimi_004hon_080305",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "（さんー？　おにーさん、ミミだ\n~、どっかで会った？　、むむっ\n思い出せない感じがジンジョーじゃない。",
+    "msg_text": "んー？　おにーさん、ミミと\nどっかで会った？　むむー\n思い出せない感じがジンジョーじゃない！",
     "msg_character": "ミミ",
     "command": [
       "",
@@ -1009,6 +1009,16 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(さんー？　おにーさん、ミミだ\n~、どっかで会った？　、むむっ\n思い出せない感じがジンジョーじゃない。",
+        "classes": [
+          "del:、",
+          "del_other",
+          "sub_other",
+          "。>！"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "mimi01",
         "clear",
@@ -1984,7 +1994,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "聞けよ！　ったく。",
+    "msg_text": "聞けよ！　ったく。\nけど――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -2009,10 +2019,10 @@
           {
             "uniq_id": 22,
             "transition_id": 1,
-            "next_scenario_id": 22,
+            "next_scenario_id": 25,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -2050,6 +2060,44 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "聞けよ！　ったく。",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 22,
+                  "transition_id": 1,
+                  "next_scenario_id": 22,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "twin: 22 「聞けよ！ったく。けど――」 is 24 on 20's other option; the line after it is 25"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -2180,7 +2228,7 @@
     "voice": "advs_subaru_004hon_080315",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "聞けよ！　ったく。\nけど",
+    "msg_text": "聞けよ！　ったく。\nけど――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -2244,6 +2292,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "聞けよ！　ったく。\nけど",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -3915,7 +3970,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "白鯨出現まで、約3時間。\n詰めを終え、それぞれが思い思いに\n作戦までの時間を過ごす中、スバルはー",
+    "msg_text": "白鯨出現まで、約3時間。\n詰めを終え、それぞれが思い思いに\n作戦までの時間を過ごす中、スバルは――",
     "msg_character": "",
     "command": [
       "",
@@ -3962,6 +4017,13 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "白鯨出現まで、約3時間。\n詰めを終え、それぞれが思い思いに\n作戦までの時間を過ごす中、スバルはー",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -7389,7 +7451,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "……フェリスから、ちょこっと聞きました。\n奥さんの仇である白を、\nずっと追いかけてきたって",
+    "msg_text": "……フェリスから、ちょこっと聞きました。\n奥さんの仇である白鯨を、\nずっと追いかけてきたって",
     "msg_character": "スバル",
     "command": [
       "",
@@ -7448,6 +7510,13 @@
       },
       "data_bg_music": "bgm_adv_battle01_cd2_12",
       "data_se": "",
+      "text_fix": {
+        "old": "……フェリスから、ちょこっと聞きました。\n奥さんの仇である白を、\nずっと追いかけてきたって",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -9771,7 +9840,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "あれは\nあれは――！",
+    "msg_text": "あれは――！",
     "msg_character": "討伐隊",
     "command": [
       "",
@@ -9817,6 +9886,13 @@
       "card_score": 0.99,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "あれは\nあれは――！",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -10136,7 +10212,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "総員",
+    "msg_text": "――総員",
     "msg_character": "クルシュ",
     "command": [
       "stopse",
@@ -10196,6 +10272,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "総員",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "crusch_armor01",
         "clear",
@@ -10231,7 +10314,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "攻撃開始、と声を発しようとした\nその、ほんのわずか半瞬前にー",
+    "msg_text": "攻撃開始、と声を発しようとした\nその、ほんのわずか半瞬前に――",
     "msg_character": "",
     "command": [
       "",
@@ -10278,6 +10361,13 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "攻撃開始、と声を発しようとした\nその、ほんのわずか半瞬前にー",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -10305,7 +10395,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -10357,7 +10447,30 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 4 frames, peak-to-peak 58.7) -0.2 s from the line's text on sb_fyvxYLzu-_Q|637.333; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_fyvxYLzu-_Q|637.17"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {

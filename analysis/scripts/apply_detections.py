@@ -66,7 +66,7 @@ from matcher_rules import apply_matchers
 # line's motion blanked, and while open an apply may change motions there but stops on any other change. --relock
 # closes it (docs/notes/ch1-lock.md, "Motions only").
 LOCK = os.path.join(ARCHIVE, '..', 'analysis', 'overrides', 'ch1_lock.json')
-LOCKED = re.compile(r'ch00[0-3]_s\d+\.json$')        # chapters 0-1 (2026-11-18), chapter 2 (2026-11-22), chapter 3 (2026-11-23)
+LOCKED = re.compile(r'ch00[0-4]_s\d+\.json$')        # chapters 0-1 (2026-11-18), chapter 2 (2026-11-22), chapter 3 (2026-11-23), chapter 4 (2026-11-29)
 GROUPS_LOCKED = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'overrides', 'outfit_groups_locked.json')
 CARD_MIN, CARD_MARGIN = 0.6, 0.03
 OPEN_SET_MIN = 0.8                      # a pick from outside the line's cast families needs more. 0.65 when the open set
@@ -1017,6 +1017,25 @@ def cell_tokens(cell):
     return [t for t in (cell or '').split('<br>') if t != '']
 
 
+JP_CHAR = re.compile(r'[぀-ヿ㐀-鿿ｦ-ﾟ々ー]')
+
+
+def clean_speakers(lines, stats):
+    """A narration box has no name tab, and the reader sometimes takes the points bar or a battle counter above it for
+    one (2026-11-29, chapter 4: 「0000000」 ×7, 「431」, 「KAL」, 「X.5」, 「白鯨2」; every frame checked shows no tab). A name
+    that is mostly not Japanese, or that ends in an ASCII digit, is no speaker. 「Complete」 (a scene's Complete banner
+    read as a line) is left: that line is not a line at all. The read name stays in _src.data_speaker."""
+    for x in lines:
+        n = x.get('msg_character') or ''
+        if not n or n.startswith('Compl') or n in ('???', '？？？'):
+            continue
+        jp = len(JP_CHAR.findall(n))
+        if jp * 2 < len(n.replace(' ', '')) or re.search(r'[0-9]$', n):
+            x.setdefault('_src', {})['data_speaker'] = n
+            x['msg_character'] = ''
+            stats['junk speaker cleared'] += 1
+
+
 def strip_commands(lines):
     """Take the commands an earlier run applied (_src.commands) out of their slots, so applying is a fixpoint and
     apply_bgm / apply_sfx see only what they own."""
@@ -1340,7 +1359,8 @@ def apply_inserts(lines, entries, sec_id, stats):
     "motion", "talk_chara" (optional)}, "reason"}. The new line takes the next free scenario id and sits on the after
     line's branch i: that branch now leads to it, and it leads where the branch led. Its scene is the after line's;
     music, sound and commands are empty (the music plays on). Entries apply in order, so a second insert can name the
-    first as its after line (by the first's sighting). Applied after the choices, before the links."""
+    first as its after line (by the first's sighting). "to" (optional): the line the new one leads to instead. Applied
+    after the choices, before the links."""
     for e in entries:
         x = find_line(line_keys(lines), e['after'], stats, 'insert anchor')
         if not x:
@@ -1362,6 +1382,15 @@ def apply_inserts(lines, entries, sec_id, stats):
         old = json.loads(json.dumps(x['branch_list'][b]))
         br = json.loads(json.dumps(old))
         br.update(branch_id=0, gain_points=[0, 0, 0, 0], quote_voice='', type=0, msg_quote='', msg_quote_subject='')
+        if e.get('to'):
+            # (2026-11-29) the line the new one leads to, where it is not the branch's old target: the after line ended
+            # in FINISH (a reading the build had merged into an earlier copy, which a 'links' entry could not name by
+            # its sighting: that sighting is the copy's)
+            y = find_line(line_keys(lines), e['to'], stats, 'insert target')
+            if not y:
+                continue
+            for t in br.get('transition_list') or []:
+                t.update(next_scenario_id=y['scenario_id'], next_section_id=0, next_scene_id=0, next_scenario_label='')
         new['branch_list'] = [br]
         for t in x['branch_list'][b].get('transition_list') or []:
             t.update(next_scenario_id=nid, next_section_id=0, next_scene_id=0, next_scenario_label='')
@@ -1748,6 +1777,7 @@ def main():
         apply_commands(lines, cmd_overlay, cmd_stats)
         apply_slot2_waits(lines, waits_overlay, cmd_stats)
         apply_se_slot2(lines, cmd_stats)
+        clean_speakers(lines, text_stats)
         apply_line_overrides(lines, line_ovr.get(name, []), ovr_stats)
         apply_choices(lines, choice_ovr.get(name, []), ovr_stats)
         if insert_ovr.get(name):

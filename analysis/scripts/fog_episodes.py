@@ -174,6 +174,14 @@ NOT_FOG = [('ch001_s1029.json', 'sb_dPJL3kF3aGI|1247.667', '210: no fog in eithe
     ('ch003_s3058.json', 'sb_Qn50m3tMPn8|255.333', '89: the sewer (243-264 s): Tibby on a plain black screen', BLACK),
     ('ch003_s3058.json', 'sb_Qn50m3tMPn8|259.667', '91: the sewer (243-264 s): Tibby on a plain black screen', BLACK),
     ('ch003_s3058.json', 'sb_Qn50m3tMPn8|264.167', '93: the sewer (243-264 s): Tibby on a plain black screen', BLACK),
+    # chapter 4 manual pass (2026-11-29): every label a black screen, no fog episode
+    ('ch004_s4033.json', 'sb_1n5207LWJ2I|64.833', "18: Rem's letter (レムからの手紙, 17-21, 61-100 s): Rem's card on a plain black screen", BLACK),
+    ('ch004_s4033.json', 'sb_1n5207LWJ2I|74.333', "19: Rem's letter: Rem's card on a plain black screen", BLACK),
+    ('ch004_s4033.json', 'sb_1n5207LWJ2I|82.833', "20: Rem's letter: Rem's card on a plain black screen", BLACK),
+    ('ch004_s4033.json', 'sb_1n5207LWJ2I|91.833', "21: Rem's letter: Rem's card on a plain black screen", BLACK),
+    ('ch004_s4062.json', 'sb_fHmOcujvgqs|427.833', "99: Rem's remembered words, her card dimmed on a plain black screen between the lit corridor (98, 100)", BLACK),
+    ('ch004_s4092.json', 'sb_36LevUGpk94|425.5', '96: narration on a plain black screen (95-96), no card, before the field (97)', BLACK),
+    ('ch004_s4311.json', 'sb_4sC-tgbXzXo|282.5', "85: Subaru's card on a plain black screen (83-85, Bosch's lines black too), the barn after (86)", BLACK),
 ]
 
 

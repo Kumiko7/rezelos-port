@@ -15,7 +15,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "一白鯨の真の力に圧倒される討伐隊。あた\nり一面、霧に包まれる中、ヴィルヘルムは過\n去を思い出す……",
+    "msg_text": "――白鯨の真の力に圧倒される討伐隊。あた\nり一面、霧に包まれる中、ヴィルヘルムは過\n去を思い出す……",
     "msg_character": "",
     "command": [
       "",
@@ -67,6 +67,13 @@
       "card_score": 0.889,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "一白鯨の真の力に圧倒される討伐隊。あた\nり一面、霧に包まれる中、ヴィルヘルムは過\n去を思い出す……",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -154,9 +161,10 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.4) +6.5 s from the line's text on sb_36LevUGpk94|13.500; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 13.9) +2.6 s from the line's text on sb_36LevUGpk94|13.500; 3 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
             "overlay": "archive/detect/quake_review.json",
             "events": [
+              "sb_36LevUGpk94|16.13",
               "sb_36LevUGpk94|20.00",
               "sb_36LevUGpk94|20.20"
             ],
@@ -880,7 +888,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "また、別の日",
-    "msg_character": "ヴィルヘルム",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -938,6 +946,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "ヴィルヘルム"
+        },
+        "reason": "sb_36LevUGpk94 66.0 s: a narration box (「また、別の日――」), no name tab"
+      },
       "tags": [
         "",
         "clear",
@@ -1531,7 +1545,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "何より",
+    "msg_text": "何より――",
     "msg_character": "",
     "command": [
       "",
@@ -1580,6 +1594,13 @@
         "video": "sb_36LevUGpk94",
         "offset": 1.28
       },
+      "text_fix": {
+        "old": "何より",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "data_command": [
         "",
         "",
@@ -1613,7 +1634,7 @@
               "video": "sb_36LevUGpk94",
               "offset": 1.28
             },
-            "typing": 0.3
+            "typing": 0.5
           },
           "source": "archive/detect/sfx_hits.json"
         },
@@ -1627,7 +1648,7 @@
               "video": "sb_36LevUGpk94",
               "offset": 1.28
             },
-            "typing": 0.3
+            "typing": 0.5
           },
           "source": "archive/detect/sfx_hits.json"
         }
@@ -4141,6 +4162,15 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(そうか……白鯨の霧にやられちまった奴は\nその存在の記憶ごと……！　)",
+        "classes": [
+          "ins_other",
+          "rep_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -6013,7 +6043,7 @@
     "msg_character": "討伐隊の兵士",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -6063,7 +6093,30 @@
       "data_character": "crusch01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_bikkuri",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 4 frames, peak-to-peak 16.8) -0.2 s from the line's text on sb_36LevUGpk94|290.167; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_36LevUGpk94|289.97"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -7057,7 +7110,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "（フェリスなら、汚染の効果は\n　剥がせるみてえだが……）",
+    "msg_text": "（フェリスなら、汚染の効果は\n　剥がせるみてぇだが……）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -7106,6 +7159,15 @@
       "data_motion": "AC_subaru01_act_hohoemu\n",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(フェリスなら、汚染の効果は\n剥がせるみてえだが……",
+        "classes": [
+          "ins_other",
+          "sub_other",
+          "え>ぇ"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -7190,6 +7252,14 @@
       "data_character": "subaru01\nferris01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(……時間が足りねぇ。\n今狙われたら終わりだ",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -7269,7 +7339,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "(怖いし、本当はやりたくねぇけど……)",
+        "msg_quote": "（怖いし、本当はやりたくねぇけど……）",
         "msg_quote_subject": "やりたくない",
         "transition_list": [
           {
@@ -7314,7 +7384,7 @@
         "taken": 0,
         "replies": [
           "今の俺にできることは",
-          "(怖いし、本当はやりたくねぇけど……)"
+          "（怖いし、本当はやりたくねぇけど……）"
         ],
         "shown": 5.33,
         "next": [
@@ -7359,6 +7429,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "1 reply": "(怖いし、本当はやりたくねぇけど……)"
+      },
       "tags": [
         "subaru01",
         "best",
@@ -7390,7 +7463,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "怖いし、上手くいくとは\n限らねえけど……ど",
+    "msg_text": "（怖いし、上手くいくとは\n　限らねぇけど……）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -7439,6 +7512,15 @@
       "data_motion": "AC_subaru01_act_egao\n",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "怖いし、上手くいくとは\n限らねえけど……ど",
+        "classes": [
+          "ins_other",
+          "sub_other",
+          "え>ぇ"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -7933,7 +8015,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "待て、ナツキ・スバル！　この霧の中で",
+    "msg_text": "待て、ナツキ・スバル！　この霧の中で――",
     "msg_character": "クルシュ",
     "command": [
       "",
@@ -7998,6 +8080,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "待て、ナツキ・スバル！　この霧の中で",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "crusch_armor01",
         "clear",
@@ -8415,7 +8504,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "一俺の心臓ならくれてやるから。\n手ぇ貸せよ！！",
+    "msg_text": "――俺の心臓ならくれてやるから、\n手ぇ貸せよ！！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -8481,6 +8570,14 @@
       },
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
+      "text_fix": {
+        "old": "一俺の心臓ならくれてやるから。\n手ぇ貸せよ！！",
+        "classes": [
+          "rep_other",
+          "。>、"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -8725,7 +8822,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_121020",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -8782,7 +8879,7 @@
       ],
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.257,
       "data_bg_music": "",
@@ -9697,7 +9794,7 @@
     "command": [
       "",
       "",
-      "wait,2000<br>se,whitewhale_vo_damage02"
+      "quake,cardquake<br>wait,2000<br>se,whitewhale_vo_damage02"
     ],
     "branch_list": [
       {
@@ -9748,8 +9845,23 @@
         "",
         ""
       ],
-      "data_se_field": "whitewhale_vo_damage02",
       "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 37.4) +5.5 s from the line's text on sb_36LevUGpk94|465.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_36LevUGpk94|470.50"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -9779,6 +9891,7 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "data_se_field": "whitewhale_vo_damage02",
       "tags": [
         "rem_pokerface01",
         "best",
@@ -10015,7 +10128,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "前方から、\n不意に霧を突き破る巨大な大顎が姿を現す。",
-    "msg_character": "3AR",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -10061,7 +10174,8 @@
       "shown": "picture",
       "data_character": "subaru01\nrem01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_speaker": "3AR"
     }
   },
   {
@@ -10085,7 +10199,7 @@
     "command": [
       "",
       "",
-      "wait,2000<br>se,explosion_l01"
+      "quake,cardquake<br>wait,2000<br>se,explosion_l01"
     ],
     "branch_list": [
       {
@@ -10136,8 +10250,23 @@
         "",
         ""
       ],
-      "data_se_field": "explosion_l01",
       "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 4 frames, peak-to-peak 37.3) +2.6 s from the line's text on sb_36LevUGpk94|487.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_36LevUGpk94|489.60"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -10167,6 +10296,7 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "data_se_field": "explosion_l01",
       "tags": [
         "rem_ogre_normal01",
         "scene",
@@ -10297,7 +10427,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "咄嗟に放たれたレムの魔法が白鯨の進路を\n変え、紙一重で切り抜けるが一",
+    "msg_text": "咄嗟に放たれたレムの魔法が白鯨の進路を\n変え、紙一重で切り抜けるが――",
     "msg_character": "",
     "command": [
       "",
@@ -10345,6 +10475,13 @@
       "data_character": "subaru01\nrem01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "咄嗟に放たれたレムの魔法が白鯨の進路を\n変え、紙一重で切り抜けるが一",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -10604,7 +10741,7 @@
     "command": [
       "",
       "quake,cardquake",
-      "wait,2000<br>se,whitewhale_vo_damage02"
+      "playfx,adv_ef_zangeki02<br>wait,2000<br>se,whitewhale_vo_damage02"
     ],
     "branch_list": [
       {
@@ -10698,6 +10835,27 @@
             ],
             "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
             "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_zangeki02",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki02 on the sweep sheet (review_lines (a blue slash arc then the impact, the same as 4513:145 whose library match is fx_zangeki02)); white run +3.4 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_36LevUGpk94|509.167",
+                "t": 512.533,
+                "start": 3.37,
+                "run": 1,
+                "base": 139.5,
+                "peak": 213.8
+              }
+            ]
           },
           "source": "archive/detect/commands.json"
         },
@@ -10916,12 +11074,12 @@
     "bg_picture": "adv_bg147c_highroad",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro01\nmimi01",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "1\n1",
     "msg_text": "「わ――！」\n「は――！」",
     "msg_character": "ヘータロー・ミミ",
     "command": [
@@ -10964,7 +11122,7 @@
       "server_text": null,
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": null,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "subaru01\nrem01",
       "data_bg_music": "",
       "data_se": "",
@@ -10997,7 +11155,14 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "override": {
+        "was": {
+          "character": "tibby01",
+          "talk_chara": "0\n0"
+        },
+        "reason": "sb_36LevUGpk94 524.5 s: ヘータロー・ミミ, two cards: Hetaro left (short hair, wand), Mimi right (braids with bells, the mallet: mimi01's texture); tibby01 is wrong"
+      }
     }
   },
   {
@@ -11582,7 +11747,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "白鯨の背中の上で\nリカードがヴィルヘルムに合流し、\n大口を開けて笑う。",
-    "msg_character": "X.5",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -11628,7 +11793,8 @@
       "empty_settled": true,
       "data_character": "rem01\nwilhelm01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_speaker": "X.5"
     }
   },
   {
@@ -12189,7 +12355,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -12226,7 +12392,30 @@
       "data_bg": "adv_bg001_black",
       "bg_score": null,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 34.3) +1.6 s from the line's text on sb_36LevUGpk94|615.330; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_36LevUGpk94|616.90"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -12658,9 +12847,10 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.0) +1.9 s from the line's text on sb_36LevUGpk94|635.500; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "note": "card quake (horizontal, 5 frames, peak-to-peak 69.3) +1.7 s from the line's text on sb_36LevUGpk94|635.500; 2 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
             "overlay": "archive/detect/quake_review.json",
             "events": [
+              "sb_36LevUGpk94|637.17",
               "sb_36LevUGpk94|637.37"
             ],
             "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
@@ -12781,9 +12971,10 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.0) +0.1 s from the line's text on sb_36LevUGpk94|639.000; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 37.4) -0.1 s from the line's text on sb_36LevUGpk94|639.000; 2 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
             "overlay": "archive/detect/quake_review.json",
             "events": [
+              "sb_36LevUGpk94|638.93",
               "sb_36LevUGpk94|639.13"
             ],
             "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
@@ -12988,7 +13179,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "逃げろ！",
+    "msg_text": "――逃げろ！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -13045,6 +13236,13 @@
       "se_onset": {
         "video": "sb_36LevUGpk94",
         "offset": -0.38
+      },
+      "text_fix": {
+        "old": "逃げろ！",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
       },
       "data_command": [
         "",
@@ -13181,7 +13379,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "だが、それはすでに、間に合わない\nタイミングでの反応に過ぎなかった。",
-    "msg_character": "CルoIak",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -13228,6 +13426,7 @@
       "data_character": "wilhelm01\nricardo01",
       "data_bg_music": "",
       "data_se": "",
+      "data_speaker": "CルoIak",
       "tags": [
         "",
         "clear",

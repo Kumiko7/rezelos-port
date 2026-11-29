@@ -2273,7 +2273,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "愛人ボルドー\nかつては世界の半分を飲み干し、全ての\n生き物を絶望の混沌へ追いやった破滅。\nそれを知らぬとは言わせぬぞ",
+    "msg_text": "かつては世界の半分を飲み干し、全ての\n生き物を絶望の混沌へ追いやった破滅。\nそれを知らぬとは言わせぬぞ",
     "msg_character": "習人ボルドー",
     "command": [
       "",
@@ -2333,6 +2333,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "愛人ボルドー\nかつては世界の半分を飲み干し、全ての\n生き物を絶望の混沌へ追いやった破滅。\nそれを知らぬとは言わせぬぞ",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "bordeaux01",
         "clear",
@@ -2540,7 +2547,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ボルド一様が問題にしていらっしゃる部分は\nこと王選に関しては\n何の意味も持たないことじゃーあないですか",
+    "msg_text": "ボルド一様が問題にしていらっしゃる部分は\nこと王選に関しては\n何の意味も持たないことじゃーぁないですか",
     "msg_character": "ロズワール",
     "command": [
       "",
@@ -2600,6 +2607,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ボルド一様が問題にしていらっしゃる部分は\nこと王選に関しては\n何の意味も持たないことじゃーあないですか",
+        "classes": [
+          "あ>ぁ"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "roswaal01",
         "scene",
@@ -3275,7 +3289,7 @@
     "msg_character": "スバル",
     "command": [
       "wipeout,wipe_side_l",
-      "wipein,wipe_side_l",
+      "wipein,wipe_side_l<br>quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3407,6 +3421,22 @@
                 "type": "sweep"
               }
             ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 12.2) -0.1 s from the line's text on sb_VL9WK-xQWr4|150.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VL9WK-xQWr4|149.90"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
           },
           "source": "archive/detect/commands.json"
         }
@@ -5799,7 +5829,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "その魔力が振るわれたわけでも\nないというのに、\n広間は、凍りついたかのように皆、無言。",
+    "msg_text": "その魔力が振るわれたわけでも\nないというのに――\n広間は、凍りついたかのように皆、無言。",
     "msg_character": "",
     "command": [
       "",
@@ -5847,6 +5877,13 @@
       "data_character": "bordeaux01\npack01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "その魔力が振るわれたわけでも\nないというのに、\n広間は、凍りついたかのように皆、無言。",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -6731,7 +6768,7 @@
     "voice": "advs_pack_004hon_020325",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "うんうん、怒るのは当然だ。謝るよ。\n謝罪するさ。許してね。ごめんね。\nボクが悪かったよ。でも一",
+    "msg_text": "うんうん、怒るのは当然だ。謝るよ。\n謝罪するさ。許してね。ごめんね。\nボクが悪かったよ。でも――",
     "msg_character": "パック",
     "command": [
       "",
@@ -6795,6 +6832,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "うんうん、怒るのは当然だ。謝るよ。\n謝罪するさ。許してね。ごめんね。\nボクが悪かったよ。でも一",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "pack01",
         "scene",
@@ -7020,7 +7064,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ボルドーにしてみれば、今の言葉は\n『意に沿わないのならば氷漬けにする』\nという示威行為そのものであろう。",
-    "msg_character": "0000000",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -7067,6 +7111,7 @@
       "data_character": "bordeaux01\npack01",
       "data_bg_music": "",
       "data_se": "",
+      "data_speaker": "0000000",
       "tags": [
         "",
         "clear",
@@ -7091,7 +7136,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "無論、邪推ではある。\nだが、そんな賢人の言葉にエミリアは――",
-    "msg_character": "0000000",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -7138,6 +7183,7 @@
       "data_character": "bordeaux01\npack01",
       "data_bg_music": "",
       "data_se": "",
+      "data_speaker": "0000000",
       "tags": [
         "",
         "clear",
@@ -7426,7 +7472,7 @@
     "voice": "advs_emilia_004hon_020330",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "改めて、栄誉ある賢人会の皆様。\n私の名前はエミリア",
+    "msg_text": "改めて、栄誉ある賢人会の皆様――\n私の名前はエミリア",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -7491,6 +7537,13 @@
       "data_bg_music": "",
       "music": "bgm_adv_every06_cd3_10",
       "data_se": "",
+      "text_fix": {
+        "old": "改めて、栄誉ある賢人会の皆様。\n私の名前はエミリア",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "emilia01",
         "scene",
@@ -9462,7 +9515,7 @@
     "voice": "advs_bordeaux_004hon_020348",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "私の意見は",
+    "msg_text": "私の意見は――",
     "msg_character": "習人ボルドー",
     "command": [
       "",
@@ -9517,6 +9570,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "私の意見は",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "bordeaux01",
         "clear",
@@ -10093,7 +10153,7 @@
     "voice": "advs_emilia_004hon_020355",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "はい、",
+    "msg_text": "はい",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -10157,6 +10217,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "はい、",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "emilia01",
         "scene",
@@ -10295,7 +10362,7 @@
     "voice": "advs_marcos_004hon_020357",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "では、ありがとうございました",
+    "msg_text": "――では、ありがとうございました",
     "msg_character": "マーコス騎士団長",
     "command": [
       "",
@@ -10358,6 +10425,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "では、ありがとうございました",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "marcos01",
         "clear",

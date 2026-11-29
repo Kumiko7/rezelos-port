@@ -15,7 +15,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "誘拐団は退治したものの、無理してシャ\nマクを使ったことで倒れてしまったスバル。\nそんな彼の前に現れたのは……",
+    "msg_text": "――誘拐団は退治したものの、無理してシャ\nマクを使ったことで倒れてしまったスバル。\nそんな彼の前に現れたのは……",
     "msg_character": "",
     "command": [
       "",
@@ -68,6 +68,13 @@
       "empty_settled": true,
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
+      "text_fix": {
+        "old": "誘拐団は退治したものの、無理してシャ\nマクを使ったことで倒れてしまったスバル。\nそんな彼の前に現れたのは……",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -278,7 +285,7 @@
     "command": [
       "",
       "",
-      "wait,2000<br>se,weapon_attack01"
+      "quake,cardquake<br>wait,2000<br>se,weapon_attack01"
     ],
     "branch_list": [
       {
@@ -349,8 +356,23 @@
         "",
         ""
       ],
-      "data_se_field": "weapon_attack01",
       "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.1) +2.9 s from the line's text on sb_mxDacv0J6BI|13.500; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_mxDacv0J6BI|16.37"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -380,6 +402,7 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "data_se_field": "weapon_attack01",
       "tags": [
         "soldier01",
         "clear",
@@ -1316,7 +1339,7 @@
     "voice": "advs_mimi_004mim_010111",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "おにーさん、すごーがんばった！\nめっちゃ弱々なのによ\nミミは弱々さんのミタカー",
+    "msg_text": "おにーさん、すごーがんばった！\nめっちゃ弱々なのに！\nミミは弱々さんのミタカ！",
     "msg_character": "ミミ",
     "command": [
       "",
@@ -1374,7 +1397,14 @@
       "data_character": "mimi01\nsubaru01",
       "data_motion": "AC_mimi01_act_unazuku\n",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "おにーさん、すごーがんばった！\nめっちゃ弱々なのによ\nミミは弱々さんのミタカー",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      }
     }
   },
   {
@@ -4023,7 +4053,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "と言いかけると同時に、\n彼女』が姿を現した。\nあまりにも出来すぎのタイミングで。",
+    "msg_text": "と言いかけると同時に、\n『彼女』が姿を現した――\nあまりにも出来すぎのタイミングで。",
     "msg_character": "",
     "command": [
       "",
@@ -4077,6 +4107,14 @@
       "data_character": "mimi01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "と言いかけると同時に、\n彼女』が姿を現した。\nあまりにも出来すぎのタイミングで。",
+        "classes": [
+          "ins_other",
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -4430,7 +4468,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "(……いや、勘違いか。初対面だ。\nどっかで見た気もしたんだけどな",
+        "msg_quote": "（……いや、勘違いか。初対面だ。\n　どっかで見た気もしたんだけどな）",
         "msg_quote_subject": "知らない",
         "transition_list": [
           {
@@ -4471,7 +4509,7 @@
         "taken": 0,
         "replies": [
           "いや、知ってるよ",
-          "(……いや、勘違いか。初対面だ。\nどっかで見た気もしたんだけどな"
+          "（……いや、勘違いか。初対面だ。\n　どっかで見た気もしたんだけどな）"
         ],
         "shown": 6.0,
         "faces": [
@@ -4527,6 +4565,9 @@
       "data_bg_music": "",
       "music": "bgm_adv_every05_cd3_04",
       "data_se": "",
+      "choice_text": {
+        "1 reply": "(……いや、勘違いか。初対面だ。\nどっかで見た気もしたんだけどな"
+      },
       "tags": [
         "anastasia_private01",
         "clear",
@@ -4765,11 +4806,11 @@
         1
       ],
       "data_motion": "\nAC_anastasia01_act_egao",
-      "shown": "tags",
+      "shown": "card",
       "data_character": "subaru01\nanastasia01",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
       "data_bg_music": "",
@@ -4788,7 +4829,7 @@
         -0.336
       ],
       "matched_from": [
-        "anastasia01",
+        "anastasia_private01",
         ""
       ]
     }
@@ -4927,11 +4968,11 @@
         1
       ],
       "data_motion": "\nAC_anastasia01_act_egao",
-      "shown": "tags",
+      "shown": "card",
       "data_character": "subaru01\nanastasia01",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
       "data_bg_music": "",
@@ -4948,10 +4989,6 @@
         "L",
         0.107,
         -0.277
-      ],
-      "matched_from": [
-        "anastasia01",
-        ""
       ]
     }
   },
@@ -5022,11 +5059,11 @@
         "low: below lead",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "data_character": "subaru01\nanastasia01",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
       "data_bg_music": "",
@@ -5045,8 +5082,8 @@
         -0.204
       ],
       "matched_from": [
-        "anastasia01",
-        "AC_anastasia01_act_unazuku"
+        "anastasia_private01",
+        "AC_anastasia_private01_act_unazuku"
       ]
     }
   },
@@ -5223,11 +5260,11 @@
         "low: conflict",
         2
       ],
-      "shown": "tags",
+      "shown": "card",
       "data_character": "subaru01\nanastasia01",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
       "voice_pre": "",
@@ -5254,8 +5291,8 @@
         0.942
       ],
       "matched_from": [
-        "anastasia01",
-        "AC_anastasia01_act_bikkuri"
+        "anastasia_private01",
+        "AC_anastasia_private01_act_bikkuri"
       ]
     }
   },
@@ -5432,11 +5469,11 @@
         "low: below lead",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "data_character": "anastasia01\nmimi01",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
       "data_bg_music": "",
@@ -5455,7 +5492,7 @@
         -0.215
       ],
       "matched_from": [
-        "anastasia01",
+        "anastasia_private01",
         ""
       ]
     }
@@ -5726,12 +5763,12 @@
       ],
       "data_bg": "adv_bg181a_noble",
       "bg_score": 0.988,
-      "shown": "tags",
+      "shown": "speaker",
       "data_character": "subaru01\nanastasia01",
       "data_motion": "\nAC_anastasia01_act_egao",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
       "data_bg_music": "",
@@ -5750,8 +5787,8 @@
         -0.209
       ],
       "matched_from": [
-        "anastasia01",
-        "AC_anastasia01_act_egao"
+        "anastasia_private01",
+        "AC_anastasia_private01_act_egao"
       ]
     }
   },
@@ -5925,11 +5962,11 @@
         "low: below lead",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "data_character": "subaru01\nanastasia01",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
       "data_bg_music": "",
@@ -5946,10 +5983,6 @@
         "A",
         0.106,
         -0.407
-      ],
-      "matched_from": [
-        "anastasia01",
-        "AC_anastasia01_act_tameiki"
       ]
     }
   },
@@ -6026,11 +6059,11 @@
         "low: below lead",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "data_character": "subaru01\nanastasia01",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
       "data_bg_music": "",
@@ -6049,8 +6082,8 @@
         -0.204
       ],
       "matched_from": [
-        "anastasia01",
-        "AC_anastasia01_act_unazuku"
+        "anastasia_private01",
+        "AC_anastasia_private01_act_unazuku"
       ]
     }
   },
@@ -6222,11 +6255,11 @@
         "low: below lead",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "data_character": "subaru01\nanastasia01",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
       "data_bg_music": "",
@@ -6245,8 +6278,8 @@
         -0.394
       ],
       "matched_from": [
-        "anastasia01",
-        "AC_anastasia01_act_unazuku"
+        "anastasia_private01",
+        "AC_anastasia_private01_act_unazuku"
       ]
     }
   },
@@ -6411,11 +6444,11 @@
       ],
       "data_bg": "adv_bg181a_noble",
       "bg_score": 0.988,
-      "shown": "tags",
+      "shown": "speaker",
       "data_character": "subaru01\nanastasia01",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
       "data_bg_music": "",
@@ -6434,7 +6467,7 @@
         -0.202
       ],
       "matched_from": [
-        "anastasia01",
+        "anastasia_private01",
         ""
       ]
     }
@@ -6613,11 +6646,11 @@
       ],
       "card_motion": "ac_anastasia_private01_act_unazuku",
       "data_motion": "",
-      "shown": "tags",
+      "shown": "card",
       "data_character": "subaru01\nanastasia01",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
       "data_bg_music": "",
@@ -6636,8 +6669,8 @@
         0.982
       ],
       "matched_from": [
-        "anastasia01",
-        "AC_anastasia01_act_unazuku"
+        "anastasia_private01",
+        "AC_anastasia_private01_act_unazuku"
       ]
     }
   },
@@ -6823,11 +6856,11 @@
         "confident",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "data_character": "subaru01\nanastasia01",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
       "data_bg_music": "",
@@ -6846,8 +6879,8 @@
         0.974
       ],
       "matched_from": [
-        "anastasia01",
-        "AC_anastasia01_act_bikkuri"
+        "anastasia_private01",
+        "AC_anastasia_private01_act_bikkuri"
       ]
     }
   },
@@ -7121,11 +7154,11 @@
         "confident",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "data_character": "subaru01\nanastasia01",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
       "data_bg_music": "",
@@ -7149,10 +7182,6 @@
         "A",
         0.449,
         -0.183
-      ],
-      "matched_from": [
-        "anastasia01",
-        "AC_anastasia01_act_egao"
       ]
     }
   },
@@ -7545,11 +7574,11 @@
       "bg_score": 0.898,
       "card": null,
       "card_score": 0.926,
-      "shown": "tags",
+      "shown": "speaker",
       "data_character": "subaru01\nanastasia01",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
       "data_bg_music": "",
@@ -7566,10 +7595,6 @@
         "L",
         0.034,
         0.972
-      ],
-      "matched_from": [
-        "anastasia01",
-        ""
       ]
     }
   },
@@ -8051,11 +8076,11 @@
         "confident",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "data_character": "subaru01\nanastasia01",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
       "data_bg_music": "",
@@ -8081,8 +8106,8 @@
         -0.216
       ],
       "matched_from": [
-        "anastasia01",
-        "AC_anastasia01_act_bikkuri"
+        "anastasia_private01",
+        "AC_anastasia_private01_act_bikkuri"
       ]
     }
   },
@@ -8251,12 +8276,12 @@
       ],
       "data_bg": "adv_bg181a_noble",
       "bg_score": 0.988,
-      "shown": "tags",
+      "shown": "speaker",
       "data_character": "subaru01\nanastasia01",
       "data_motion": "\nAC_anastasia01_act_egao",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
       "data_bg_music": "",
@@ -8282,8 +8307,8 @@
         -0.218
       ],
       "matched_from": [
-        "anastasia01",
-        "AC_anastasia01_act_egao"
+        "anastasia_private01",
+        "AC_anastasia_private01_act_egao"
       ]
     }
   },
@@ -8360,11 +8385,11 @@
         "low: below lead",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "data_character": "subaru01\nanastasia01",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
       "data_bg_music": "",
@@ -8383,8 +8408,8 @@
         -0.223
       ],
       "matched_from": [
-        "anastasia01",
-        "AC_anastasia01_act_unazuku"
+        "anastasia_private01",
+        "AC_anastasia_private01_act_unazuku"
       ]
     }
   },
@@ -10268,7 +10293,7 @@
     "voice": "vo_adv_subaru,advk_subaru_saisoku",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "その団長さんが、一人残って何の用だよ",
+    "msg_text": "で……\nその団長さんが、一人残って何の用だよ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -10341,6 +10366,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "その団長さんが、一人残って何の用だよ",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -14648,7 +14680,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "もちろん、それは堪えることだが\n自業自得でもある\nそう、スバルは諦めつつあったが……",
+    "msg_text": "もちろん、それは堪えることだが\n自業自得でもある――\nそう、スバルは諦めつつあったが……",
     "msg_character": "",
     "command": [
       "",
@@ -14702,6 +14734,13 @@
       "data_character": "emilia01\nsubaru01",
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
+      "text_fix": {
+        "old": "もちろん、それは堪えることだが\n自業自得でもある\nそう、スバルは諦めつつあったが……",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -14725,7 +14764,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "まったく、もうっ！　これじゃあ",
+    "msg_text": "まったく、もうっ！　これじゃあ――",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -14791,6 +14830,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "まったく、もうっ！　これじゃあ",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "emilia01",
         "scene",
@@ -15221,7 +15267,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "心配かけてたんだな………\n心配だから怒ってくれてたんだ。",
+    "msg_text": "（心配かけてたんだな……\n　心配だから怒ってくれてたんだ）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -15287,6 +15333,15 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "心配かけてたんだな………\n心配だから怒ってくれてたんだ。",
+        "classes": [
+          "del:…",
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -15617,7 +15672,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "（果物屋のおっちゃんの娘も\n　言ってたもんな。\n『心配かけないことが一番喜ぶ』ってた",
+    "msg_text": "（果物屋のおっちゃんの娘も\n　言ってたもんな。\n『心配かけないことが一番喜ぶ』って）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -15683,6 +15738,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(果物屋のおっちゃんの娘も\n言ってたもんな。\n『心配かけないことが一番喜ぶ』ってた",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -17441,12 +17504,13 @@
         "low: below lead",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
+      "data_character": "anastasia01",
       "voice_pre": "",
       "voice_overlay": {
         "how": "cue",
@@ -17471,8 +17535,8 @@
         0.969
       ],
       "matched_from": [
-        "anastasia01",
-        "AC_anastasia01_act_unazuku"
+        "anastasia_private01",
+        "AC_anastasia_private01_act_unazuku"
       ]
     }
   },
@@ -17549,12 +17613,13 @@
         "low: below lead",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "outfit_vote": {
         "anastasia": {
-          "outfit": "anastasia01"
+          "outfit": "anastasia_private01"
         }
       },
+      "data_character": "anastasia01",
       "data_bg_music": "",
       "data_se": "",
       "tags": [
@@ -17571,8 +17636,8 @@
         -0.229
       ],
       "matched_from": [
-        "anastasia01",
-        "AC_anastasia01_act_unazuku"
+        "anastasia_private01",
+        "AC_anastasia_private01_act_unazuku"
       ]
     }
   },

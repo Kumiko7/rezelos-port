@@ -279,7 +279,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "（そうすれば、エミリアたちを連れ出し。\n　魔女教から逃げる時間は十分にある。\n　問題は、どうやって運ぶかだ……）",
+    "msg_text": "（そうすれば、エミリアたちを連れ出し、\n　魔女教から逃げる時間は十分にある。\n　問題は、どうやって運ぶかだ……）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -343,6 +343,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "（そうすれば、エミリアたちを連れ出し。\n魔女教から逃げる時間は十分にある。\n問題は、どうやって運ぶかだ……）",
+        "classes": [
+          "ins_other",
+          "。>、"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -1959,7 +1967,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ここにいる商人と竜車、\n足を金で売ってくれる奴は、\n全員俺に買われてくれ！",
+    "msg_text": "ここにいる商人と竜車――\n足を金で売ってくれる奴は、\n全員俺に買われてくれ！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -2025,6 +2033,13 @@
       "data_bg_music": "",
       "music": "bgm_adv_fuon02_cd2_14",
       "data_se": "",
+      "text_fix": {
+        "old": "ここにいる商人と竜車、\n足を金で売ってくれる奴は、\n全員俺に買われてくれ！",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -6412,7 +6427,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "なあ",
+    "msg_text": "なぁ――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -6471,6 +6486,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "なあ",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -6618,7 +6640,7 @@
         50
       ],
       "scene": 40,
-      "shown": "speaker",
+      "shown": "override",
       "outfit_vote": {
         "subaru": {
           "outfit": "subaru01"
@@ -6645,7 +6667,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "――なぜか、誰もいない。\n竜車は走っていなかった。",
-    "msg_character": "スパル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -6691,6 +6713,12 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スパル"
+        },
+        "reason": "sb_7WnjeiI5wK8 255.5 s: a narration box (「――なぜか、誰もいない。」), no name tab; the reader read 「スパル」"
+      },
       "tags": [
         "",
         "clear",

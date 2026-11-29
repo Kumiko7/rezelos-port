@@ -167,7 +167,7 @@
     "command": [
       "",
       "",
-      "wait,2000<br>se,explosion_l01"
+      "quake,cardquake<br>wait,2000<br>se,explosion_l01"
     ],
     "branch_list": [
       {
@@ -242,8 +242,23 @@
         "",
         ""
       ],
-      "data_se_field": "explosion_l01",
       "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.0) +4.9 s from the line's text on sb_lxQmAFqKxgc|9.167; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_lxQmAFqKxgc|14.03"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -273,6 +288,7 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "data_se_field": "explosion_l01",
       "tags": [
         "crusch_armor01",
         "clear",
@@ -661,9 +677,11 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.3) +7.5 s from the line's text on sb_lxQmAFqKxgc|41.333; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 17.0) +2.3 s from the line's text on sb_lxQmAFqKxgc|41.333; 3 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
             "overlay": "archive/detect/quake_review.json",
             "events": [
+              "sb_lxQmAFqKxgc|43.67",
+              "sb_lxQmAFqKxgc|48.63",
               "sb_lxQmAFqKxgc|48.83"
             ],
             "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
@@ -953,7 +971,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "ああ、布いね",
+        "msg_quote": "ああ、怖いね",
         "msg_quote_subject": "怖い",
         "transition_list": [
           {
@@ -977,7 +995,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "怖くなんかねぇさ!ただ―",
+        "msg_quote": "怖くなんかねぇさ！　ただ――",
         "msg_quote_subject": "怖くない",
         "transition_list": [
           {
@@ -1021,8 +1039,8 @@
         ],
         "taken": 0,
         "replies": [
-          "ああ、布いね",
-          "怖くなんかねぇさ!ただ―"
+          "ああ、怖いね",
+          "怖くなんかねぇさ！　ただ――"
         ],
         "shown": 5.0,
         "next": [
@@ -1083,6 +1101,10 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "ああ、布いね",
+        "1 reply": "怖くなんかねぇさ!ただ―"
+      },
       "tags": [
         "rem_ogre_normal01",
         "open",
@@ -1618,7 +1640,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "――おお――！",
+    "msg_text": "おお――！",
     "msg_character": "討伐隊",
     "command": [
       "",
@@ -1676,6 +1698,13 @@
         "video": "sb_lxQmAFqKxgc",
         "offset": -0.34
       },
+      "text_fix": {
+        "old": "――おお――！",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "Q"
+      },
       "data_command": [
         "",
         "",
@@ -1722,7 +1751,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "射程を無視した無形の剣\n百人ー太刀で有名な、クルシュ様の剣技です",
+    "msg_text": "射程を無視した無形の剣――\n百人ー太刀で有名な、クルシュ様の剣技です",
     "msg_character": "レム",
     "command": [
       "",
@@ -1775,6 +1804,13 @@
         "video": "sb_lxQmAFqKxgc",
         "offset": 7.46
       },
+      "text_fix": {
+        "old": "射程を無視した無形の剣\n百人ー太刀で有名な、クルシュ様の剣技です",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "data_command": [
         "",
         "",
@@ -1792,7 +1828,7 @@
               "video": "sb_lxQmAFqKxgc",
               "offset": 7.46
             },
-            "typing": 3.1
+            "typing": 3.3
           },
           "source": "archive/detect/sfx_hits.json"
         },
@@ -1806,7 +1842,7 @@
               "video": "sb_lxQmAFqKxgc",
               "offset": 7.46
             },
-            "typing": 3.1
+            "typing": 3.3
           },
           "source": "archive/detect/sfx_hits.json"
         }
@@ -2838,7 +2874,7 @@
     "msg_character": "ヴィルヘルム",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       "quake,cardquake<br>wait,2000<br>se,whitewhale_vo_damage02"
     ],
     "branch_list": [
@@ -2913,14 +2949,34 @@
       ],
       "commands": [
         {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.0) -0.0 s from the line's text on sb_lxQmAFqKxgc|214.833; 3 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_lxQmAFqKxgc|214.80",
+              "sb_lxQmAFqKxgc|217.00",
+              "sb_lxQmAFqKxgc|218.80"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
           "slot": 2,
           "command": "quake,cardquake",
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.7) +4.0 s from the line's text on sb_lxQmAFqKxgc|214.833; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "note": "card quake (horizontal, 4 frames, peak-to-peak 27.4) +2.2 s from the line's text on sb_lxQmAFqKxgc|214.833; 3 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
             "overlay": "archive/detect/quake_review.json",
             "events": [
+              "sb_lxQmAFqKxgc|214.80",
+              "sb_lxQmAFqKxgc|217.00",
               "sb_lxQmAFqKxgc|218.80"
             ],
             "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
@@ -3088,7 +3144,7 @@
     "msg_character": "クルシュ",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3137,7 +3193,30 @@
       "se_onset": {
         "video": "sb_lxQmAFqKxgc",
         "offset": 0.03
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 4 frames, peak-to-peak 27.1) -0.2 s from the line's text on sb_lxQmAFqKxgc|223.667; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_lxQmAFqKxgc|223.47"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -3470,7 +3549,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "――おお――！",
+    "msg_text": "おお――！",
     "msg_character": "討伐隊",
     "command": [
       "",
@@ -3528,6 +3607,13 @@
       "se_onset": {
         "video": "sb_lxQmAFqKxgc",
         "offset": -0.21
+      },
+      "text_fix": {
+        "old": "――おお――！",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "Q"
       },
       "data_command": [
         "",
@@ -3594,7 +3680,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "かなり効いた感じがするぜ」\nこのままいけるんじゃねぇか!?",
+        "msg_quote": "かなり効いた感じがするぜ！\nこのままいけるんじゃねぇか！？",
         "msg_quote_subject": "手ごたえあり",
         "transition_list": [
           {
@@ -3618,7 +3704,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "やったか?",
+        "msg_quote": "やったか？",
         "msg_quote_subject": "悪い予感がする",
         "transition_list": [
           {
@@ -3662,8 +3748,8 @@
         ],
         "taken": 0,
         "replies": [
-          "かなり効いた感じがするぜ」\nこのままいけるんじゃねぇか!?",
-          "やったか?"
+          "かなり効いた感じがするぜ！\nこのままいけるんじゃねぇか！？",
+          "やったか？"
         ],
         "shown": 5.83,
         "next": [
@@ -3723,6 +3809,10 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "かなり効いた感じがするぜ」\nこのままいけるんじゃねぇか!?",
+        "1 reply": "やったか?"
+      },
       "tags": [
         "subaru01",
         "best",
@@ -3958,7 +4048,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "（っと、縁起でもねぇ……\n　これじゃ『実は無傷フラグ』だ。",
+    "msg_text": "（っと、縁起でもねぇ……\n　これじゃ『実は無傷フラグ』だ）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -4018,6 +4108,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(っと、縁起でもねぇ……\nこれじゃ『実は無傷フラグ』だ。",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -4049,7 +4147,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "けど、さすがに効いただろ。\nいくら白鯨ったって、\nあれで無傷ってことは、",
+    "msg_text": "けど、さすがに効いただろ。\nいくら白鯨ったって、\nあれで無傷ってことは――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -4109,6 +4207,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "けど、さすがに効いただろ。\nいくら白鯨ったって、\nあれで無傷ってことは、",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -4957,10 +5062,11 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 7 frames, peak-to-peak 8.1) +3.4 s from the line's text on sb_lxQmAFqKxgc|291.500; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 8.1) +3.4 s from the line's text on sb_lxQmAFqKxgc|291.500; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
             "overlay": "archive/detect/quake_review.json",
             "events": [
-              "sb_lxQmAFqKxgc|294.87"
+              "sb_lxQmAFqKxgc|294.87",
+              "sb_lxQmAFqKxgc|297.07"
             ],
             "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
             "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
@@ -5720,7 +5826,7 @@
     "voice": "vo_adv_subaru,advk_subaru_hagemasu",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "気にすんな。\nその分、お前は――|",
+    "msg_text": "気にすんな。\nその分、お前は――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -5871,6 +5977,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "気にすんな。\nその分、お前は――|",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "best",
@@ -6617,7 +6730,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "――おお――！",
+    "msg_text": "おお――！",
     "msg_character": "討伐隊",
     "command": [
       "",
@@ -6670,6 +6783,13 @@
         "video": "sb_lxQmAFqKxgc",
         "offset": -0.27
       },
+      "text_fix": {
+        "old": "――おお――！",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "Q"
+      },
       "data_command": [
         "",
         "",
@@ -6682,9 +6802,10 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.4) +0.1 s from the line's text on sb_lxQmAFqKxgc|389.667; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 38.7) -0.1 s from the line's text on sb_lxQmAFqKxgc|389.667; 2 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
             "overlay": "archive/detect/quake_review.json",
             "events": [
+              "sb_lxQmAFqKxgc|389.53",
               "sb_lxQmAFqKxgc|389.73"
             ],
             "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
@@ -6720,7 +6841,7 @@
     "msg_character": "ヴィルヘルム",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_flash02",
       "wait,2000<br>se,whitewhale_vo_damage02"
     ],
     "branch_list": [
@@ -6794,8 +6915,28 @@
         "",
         ""
       ],
-      "data_se_field": "whitewhale_vo_damage02",
       "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "flash02 on the sweep sheet (review_lines (the whole panel goes white for a moment and the scene comes back)); white run -0.1 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_lxQmAFqKxgc|392.000",
+                "t": 391.933,
+                "start": -0.07,
+                "run": 3,
+                "base": 108.6,
+                "peak": 213.7
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -6825,6 +6966,7 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "data_se_field": "whitewhale_vo_damage02",
       "tags": [
         "wilhelm_weapon01",
         "clear",
@@ -6935,7 +7077,7 @@
     "msg_character": "リカード",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -6991,6 +7133,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 1.6) -0.2 s from the line's text on sb_lxQmAFqKxgc|402.167; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_lxQmAFqKxgc|402.00"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "ricardo01",
         "clear",
@@ -7030,7 +7195,7 @@
     "msg_character": "ヴィルヘルム",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -7086,6 +7251,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 35.0) -0.2 s from the line's text on sb_lxQmAFqKxgc|411.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_lxQmAFqKxgc|410.80"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "wilhelm_weapon02",
         "scene",
@@ -8061,7 +8249,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -8105,6 +8293,29 @@
       "data_character": "subaru01\nwilhelm01",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 39.4) -0.0 s from the line's text on sb_lxQmAFqKxgc|476.167; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_lxQmAFqKxgc|476.13"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "clear",

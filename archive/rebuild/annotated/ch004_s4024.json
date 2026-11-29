@@ -325,7 +325,7 @@
         "confident",
         1
       ],
-      "shown": "tags",
+      "shown": "override",
       "outfit_vote": {
         "subaru": {
           "outfit": "subaru_butler01"
@@ -333,14 +333,17 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "character": "subaru_butler01",
+          "motion": "AC_subaru_butler01_act_kandou_kuzu"
+        },
+        "reason": "sb_bXc89mbWMek 15.0 s: Subaru in the dark butler suit, as the build has it (no matcher reading); right as it is"
+      },
       "tags": [
         "subaru_butler02",
         "scene",
         0.0596
-      ],
-      "matched_from": [
-        "subaru_butler01",
-        "AC_subaru_butler01_act_kandou_kuzu"
       ]
     }
   },
@@ -950,7 +953,7 @@
         1
       ],
       "card_idle": true,
-      "shown": "tags",
+      "shown": "override",
       "outfit_vote": {
         "subaru": {
           "outfit": "subaru_butler01"
@@ -966,14 +969,16 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "character": "subaru_butler01"
+        },
+        "reason": "sb_bXc89mbWMek 35.0 s: Subaru in the dark butler suit, as the build has it (no matcher reading); right as it is"
+      },
       "tags": [
         "subaru_butler02",
         "scene",
         0.0509
-      ],
-      "matched_from": [
-        "subaru_butler01",
-        ""
       ]
     }
   },
@@ -1459,7 +1464,7 @@
         1
       ],
       "motion_face": "face_kuyashii",
-      "shown": "tags",
+      "shown": "override",
       "data_character": "ferris01\nsubaru01",
       "outfit_vote": {
         "subaru": {
@@ -1468,14 +1473,17 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "character": "subaru_butler01",
+          "motion": "AC_subaru01_act_odoroku,AC_subaru01_face_kuyashii"
+        },
+        "reason": "sb_bXc89mbWMek 51.5 s: Subaru in the dark butler suit, as the build has it (no matcher reading); right as it is"
+      },
       "tags": [
         "subaru_butler02",
         "scene",
         0.0407
-      ],
-      "matched_from": [
-        "subaru_butler01",
-        "AC_subaru01_act_odoroku,AC_subaru01_face_kuyashii"
       ]
     }
   },
@@ -1495,7 +1503,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "練兵場だ",
+    "msg_text": "――練兵場だ",
     "msg_character": "ユリウス",
     "command": [
       "",
@@ -1560,6 +1568,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "練兵場だ",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "julius01",
         "clear",
@@ -1595,7 +1610,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "王城に隣接する近衛騎士団詰所。",
+    "msg_text": "――王城に隣接する近衛騎士団詰所。",
     "msg_character": "",
     "command": [
       "",
@@ -1650,6 +1665,13 @@
       "data_bg_music": "",
       "music": "bgm_adv_kinpaku03_cd2_21",
       "data_se": "",
+      "text_fix": {
+        "old": "王城に隣接する近衛騎士団詰所。",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -2767,7 +2789,7 @@
     "msg_character": "騎士たち",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -2822,6 +2844,29 @@
         "video": "sb_bXc89mbWMek",
         "offset": -0.3
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 12.4) -0.2 s from the line's text on sb_bXc89mbWMek|99.500; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_bXc89mbWMek|99.30"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -2845,7 +2890,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "本来ならば、君の無礼は\n斬られたとて不思議はない。が一",
+    "msg_text": "本来ならば、君の無礼は\n斬られたとて不思議はない。が――",
     "msg_character": "ユリウス",
     "command": [
       "",
@@ -2911,6 +2956,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "本来ならば、君の無礼は\n斬られたとて不思議はない。が一",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "julius_mantleoff01",
         "clear",
@@ -3154,7 +3206,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "多少の小細工は、覚悟しろ!",
+        "msg_quote": "多少の小細工は、覚悟しろ！",
         "msg_quote_subject": "卑怯にいく",
         "transition_list": [
           {
@@ -3178,7 +3230,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "いくぞ、うおおお―っ!!",
+        "msg_quote": "いくぞ、うおおお――っ！！",
         "msg_quote_subject": "正々堂々",
         "transition_list": [
           {
@@ -3222,8 +3274,8 @@
         ],
         "taken": 0,
         "replies": [
-          "多少の小細工は、覚悟しろ!",
-          "いくぞ、うおおお―っ!!"
+          "多少の小細工は、覚悟しろ！",
+          "いくぞ、うおおお――っ！！"
         ],
         "shown": 6.0,
         "next": [
@@ -3273,6 +3325,10 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "多少の小細工は、覚悟しろ!",
+        "1 reply": "いくぞ、うおおお―っ!!"
+      },
       "tags": [
         "subaru_shirt01",
         "best",
@@ -3664,7 +3720,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       "quake,cardquake"
     ],
     "branch_list": [
@@ -3727,14 +3783,32 @@
       ],
       "commands": [
         {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 5 frames, peak-to-peak 8.7) -0.1 s from the line's text on sb_bXc89mbWMek|130.000; 2 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_bXc89mbWMek|129.90",
+              "sb_bXc89mbWMek|131.30"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
           "slot": 2,
           "command": "quake,cardquake",
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.2) +1.3 s from the line's text on sb_bXc89mbWMek|130.000; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.2) +1.3 s from the line's text on sb_bXc89mbWMek|130.000; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
             "overlay": "archive/detect/quake_review.json",
             "events": [
+              "sb_bXc89mbWMek|129.90",
               "sb_bXc89mbWMek|131.30"
             ],
             "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
@@ -3898,10 +3972,10 @@
           {
             "uniq_id": 41,
             "transition_id": 1,
-            "next_scenario_id": 41,
+            "next_scenario_id": 51,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -3932,6 +4006,37 @@
           "rep_other"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 41,
+                  "transition_id": 1,
+                  "next_scenario_id": 41,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "parallel replies: 34's sand option (35-41) ends on 「クッ……」 and the recording reloads 34 (141 s); the other (42-49) ends in the duel's battle (174-191 s), then the guard's report (51) answers either. Inferred"
       },
       "tags": [
         "subaru_shirt01",
@@ -4028,6 +4133,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "（俺だって前の世界じゃ、意味なく\n木刀を振りまくってた男だぜ！）",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_shirt01",
         "clear",
@@ -4123,6 +4235,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(あのすかした顔に一発くらい――)",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_shirt01",
         "clear",
@@ -4158,7 +4277,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "一い、",
+    "msg_text": "――遅い",
     "msg_character": "ユリウス",
     "command": [
       "",
@@ -4218,6 +4337,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "一い、",
+        "classes": [
+          "rep_other",
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "data_command": [
         "",
         "",
@@ -4700,7 +4827,7 @@
           {
             "uniq_id": 49,
             "transition_id": 1,
-            "next_scenario_id": 50,
+            "next_scenario_id": 51,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -4780,69 +4907,6 @@
     }
   },
   {
-    "uniq_id": 402400010050,
-    "scenario_id": 50,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_pic_112006",
-    "bg_music": "bgm_btl_adv_boss01",
-    "se": "",
-    "character": "",
-    "character_image": "",
-    "motion": "",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0",
-    "msg_text": "とっておきのシャマクャ",
-    "msg_character": "X.0",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 50,
-            "transition_id": 1,
-            "next_scenario_id": 51,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ],
-    "_src": {
-      "video": "sb_bXc89mbWMek",
-      "t": 183.333,
-      "ocr": "とっておきのシャマクャ",
-      "scene": 50,
-      "server_match": null,
-      "server_text": null,
-      "data_bg": "adv_bg001_black",
-      "bg_score": 0.601,
-      "data_bg_music": "",
-      "music": "bgm_btl_adv_boss01",
-      "data_se": ""
-    }
-  },
-  {
     "uniq_id": 402400010051,
     "scenario_id": 51,
     "scenario_type": 1,
@@ -4918,6 +4982,18 @@
       "data_bg_music": "",
       "music": "bgm_btl_adv_win01",
       "data_se": "",
+      "override": {
+        "removed": [
+          {
+            "scenario_id": 50,
+            "msg_text": "とっておきのシャマクャ",
+            "video": "sb_bXc89mbWMek",
+            "t": 183.333,
+            "moved": {},
+            "reason": "the duel's battle (174-191 s): 「とっておきのシャマク」 is a skill name on the battle screen (speaker 「X.0」, the speed badge), not a line"
+          }
+        ]
+      },
       "tags": [
         "soldier01",
         "clear",
@@ -6717,7 +6793,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -6759,6 +6835,29 @@
       "empty_settled": true,
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 12.6) +3.1 s from the line's text on sb_bXc89mbWMek|254.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_bXc89mbWMek|257.07"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -7026,7 +7125,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -7081,6 +7180,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 15 frames, peak-to-peak 9.6) +5.4 s from the line's text on sb_bXc89mbWMek|269.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_bXc89mbWMek|274.37"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "julius_mantleoff01",
         "clear",
@@ -7490,6 +7612,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(クソッ……あの、鼻っ柱を……)",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_shirt01",
         "clear",
@@ -7578,6 +7707,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "へし折ってやる……\n叩き……潰してやる……)",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_shirt01",
         "clear",
@@ -7856,6 +7993,14 @@
       "data_bg_music": "",
       "music": "stop",
       "data_se": "",
+      "text_fix": {
+        "old": "(今だ！　余所見しやがって――！　)",
+        "classes": [
+          "rep_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_shirt01",
         "clear",
@@ -8208,6 +8353,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(――はあ！　はあ！　はあ！　)",
+        "classes": [
+          "rep_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_shirt01",
         "clear",
@@ -8418,7 +8571,7 @@
     "command": [
       "",
       "",
-      "quake,cardquake"
+      "playfx,adv_ef_zangeki02<br>quake,cardquake"
     ],
     "branch_list": [
       {
@@ -8479,6 +8632,27 @@
         ""
       ],
       "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_zangeki02",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki02 on the sweep sheet (review_lines (a blue slash arc then the impact, the same as 4513:145 whose library match is fx_zangeki02)); white run +3.8 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "sb_bXc89mbWMek|316.000",
+                "t": 319.8,
+                "start": 3.8,
+                "run": 1,
+                "base": 132.8,
+                "peak": 213.9
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "quake,cardquake",
@@ -9869,7 +10043,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "答えに恥する聞いだった。\nあの戦いの意義、そんなものは――",
+    "msg_text": "答えに窮する問いだった。\nあの戦いの意義、そんなものは――",
     "msg_character": "",
     "command": [
       "",
@@ -9923,6 +10097,13 @@
       "data_character": "subaru01\nemilia01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "答えに恥する聞いだった。\nあの戦いの意義、そんなものは――",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -10047,7 +10228,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "何のためにそんなことをしたのか。\nその答えは",
+    "msg_text": "何のためにそんなことをしたのか。\nその答えは――",
     "msg_character": "",
     "command": [
       "",
@@ -10095,6 +10276,13 @@
       "data_character": "subaru01\nemilia01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "何のためにそんなことをしたのか。\nその答えは",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -12358,7 +12546,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "早口に今後の彼の予定を告げるエミリア。\nそこにスバル自身の意思は、\nまったく反映されていない。",
+    "msg_text": "早口に今後の彼の予定を告げるエミリア。\n――そこにスバル自身の意思は\nまったく反映されていない。",
     "msg_character": "",
     "command": [
       "",
@@ -12407,6 +12595,14 @@
       "data_motion": "\nAC_emilia01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "早口に今後の彼の予定を告げるエミリア。\nそこにスバル自身の意思は、\nまったく反映されていない。",
+        "classes": [
+          "del:、",
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -12633,7 +12829,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "俺が言いたいのは\nそういうんじゃないんだよ。\n俺はただ",
+    "msg_text": "俺が言いたいのは\nそういうんじゃないんだよ。\n俺はただ――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -12693,6 +12889,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "俺が言いたいのは\nそういうんじゃないんだよ。\n俺はただ",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_shirt01",
         "clear",
@@ -13722,7 +13925,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "それは言葉にせずとも\n伝わっていると信じていたのに",
+    "msg_text": "それは言葉にせずとも\n伝わっていると信じていたのに――",
     "msg_character": "",
     "command": [
       "",
@@ -13770,6 +13973,13 @@
       "data_character": "subaru01\nemilia01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "それは言葉にせずとも\n伝わっていると信じていたのに",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "data_command": [
         "",
         "",
@@ -14632,7 +14842,7 @@
     "voice": "advs_subaru_004hon_020513",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "お、俺は…",
+    "msg_text": "お、俺は……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -14702,6 +14912,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "お、俺は…",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_shirt01",
         "clear",
@@ -16971,7 +17188,7 @@
     "voice": "advs_subaru_004hon_020534",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "そうだよっ",
+    "msg_text": "そうだよ――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -17035,6 +17252,13 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "そうだよっ",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_shirt01",
         "clear",
@@ -18192,7 +18416,7 @@
     "voice": "advs_subaru_004hon_020544",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "俺は君に！\nこの世界にきて初めて君に、",
+    "msg_text": "俺は君に！\nこの世界にきて初めて君に――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -18248,6 +18472,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "俺は君に！\nこの世界にきて初めて君に、",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_shirt01",
         "clear",
@@ -18283,7 +18514,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "瞬間、",
+    "msg_text": "瞬間――",
     "msg_character": "",
     "command": [
       "",
@@ -18332,6 +18563,13 @@
       "data_motion": "AC_subaru01_act_unazuku\n",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "瞬間、",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -18437,7 +18675,7 @@
     "voice": "advs_subaru_004hon_020547",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "うう……ッ",
+    "msg_text": "う……っ\nうう……ッ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -18499,6 +18737,13 @@
       "data_bg_music": "",
       "music": "bgm_adv_heartwarm01_cd1_12",
       "data_se": "",
+      "text_fix": {
+        "old": "うう……ッ",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_shirt01",
         "clear",
@@ -19162,7 +19407,7 @@
     "character": "subaru_shirt01",
     "character_image": "",
     "motion": "AC_subaru_shirt01_act_oioi,AC_subaru_shirt01_face_kanashimu_w,AC_subaru_shirt01_face_option03_off",
-    "voice": "",
+    "voice": "advs_subaru_004hon_020554",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "……ぁぅ",
@@ -19231,6 +19476,12 @@
           "small_kana"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_subaru_004hon_020554 (reading 'うっうっ', 0.9 s) between advs_emilia_004hon_020553 and advs_emilia_004hon_020555; line '……ぁぅ', text 0.00"
       },
       "tags": [
         "subaru_shirt01",
@@ -19706,7 +19957,7 @@
     "voice": "advs_subaru_004hon_020559",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "俺のおかげで、\nどうにかなってきただろ」",
+    "msg_text": "――俺のおかげで、\nどうにかなってきただろ！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -19770,6 +20021,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "俺のおかげで、\nどうにかなってきただろ」",
+        "classes": [
+          "ins_other",
+          "」>！"
+        ],
+        "evidence": "Q"
+      },
       "data_command": [
         "",
         "",
@@ -20294,7 +20553,7 @@
     "voice": "advs_subaru_004hon_020565",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "全部全部全部。",
+    "msg_text": "全部全部全部――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -20358,6 +20617,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "全部全部全部。",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_shirt01",
         "clear",
@@ -20393,7 +20659,7 @@
     "voice": "advs_subaru_004hon_020566",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "みんな俺が！　「俺がいたおかけだ」",
+    "msg_text": "みんな俺が！　俺がいたおかげだ！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -20449,6 +20715,15 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "みんな俺が！　「俺がいたおかけだ」",
+        "classes": [
+          "dakuten",
+          "del_other",
+          "」>！"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_shirt01",
         "clear",
@@ -22246,7 +22521,7 @@
     "voice": "advs_subaru_004hon_020583",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "君だけは\n他の人間と同じ目で見ることなんて",
+    "msg_text": "君だけは――\n他の人間と同じ目で見ることなんて",
     "msg_character": "スバル",
     "command": [
       "",
@@ -22310,6 +22585,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "君だけは\n他の人間と同じ目で見ることなんて",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_shirt01",
         "clear",
@@ -23247,7 +23529,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "五日の謹慎処分とし、\n兵舎及び王城への登城を禁ずる。\nその間、お前の剣は預かっておく",
+    "msg_text": "――五日の謹慎処分とし、\n兵舎及び王城への登城を禁ずる。\nその間、お前の剣は預かっておく",
     "msg_character": "マーコス騎士団長",
     "command": [
       "",
@@ -23311,6 +23593,13 @@
         "video": "sb_bXc89mbWMek",
         "offset": 5.05
       },
+      "text_fix": {
+        "old": "五日の謹慎処分とし、\n兵舎及び王城への登城を禁ずる。\nその間、お前の剣は預かっておく",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "data_command": [
         "",
         "",
@@ -23328,7 +23617,7 @@
               "video": "sb_bXc89mbWMek",
               "offset": 5.05
             },
-            "typing": 4.0
+            "typing": 4.2
           },
           "source": "archive/detect/sfx_hits.json"
         },
@@ -23342,7 +23631,7 @@
               "video": "sb_bXc89mbWMek",
               "offset": 5.05
             },
-            "typing": 4.0
+            "typing": 4.2
           },
           "source": "archive/detect/sfx_hits.json"
         }
@@ -26141,7 +26430,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "己の行動に恥ずべき点などないと、\n彼は真っ直ぐにフェリスを見つめー",
+    "msg_text": "己の行動に恥ずべき点などないと、\n彼は真っ直ぐにフェリスを見つめ――",
     "msg_character": "",
     "command": [
       "",
@@ -26189,6 +26478,13 @@
       "data_character": "ferris01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "己の行動に恥ずべき点などないと、\n彼は真っ直ぐにフェリスを見つめー",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",

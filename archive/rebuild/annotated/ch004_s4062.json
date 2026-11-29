@@ -2285,7 +2285,7 @@
     "voice": "vo_adv_petra,advg_petra_odoroki",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "――スバル！？",
+    "msg_text": "スバル！？",
     "msg_character": "ペトラ",
     "command": [
       "",
@@ -2359,6 +2359,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "――スバル！？",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "petra01",
         "clear",
@@ -2753,7 +2760,7 @@
     "voice": "vo_adv_ram,advg_ram_subaru",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "一何を気安く触っているの、バルス",
+    "msg_text": "――何を気安く触っているの、バルス",
     "msg_character": "ラム",
     "command": [
       "",
@@ -2827,6 +2834,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "一何を気安く触っているの、バルス",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "ram01",
         "scene",
@@ -3839,7 +3853,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "今の反応を見れば、どうせバルスが\n、でもないことをしたんでしょう",
+    "msg_text": "今の反応を見れば、どうせバルスが\n碌でもないことをしたんでしょう",
     "msg_character": "ラム",
     "command": [
       "",
@@ -3904,6 +3918,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "今の反応を見れば、どうせバルスが\n、でもないことをしたんでしょう",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "ram01",
         "scene",
@@ -4372,10 +4393,10 @@
           {
             "uniq_id": 46,
             "transition_id": 1,
-            "next_scenario_id": 46,
+            "next_scenario_id": 51,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -4413,6 +4434,37 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 46,
+                  "transition_id": 1,
+                  "next_scenario_id": 46,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "twin: 46 「――レムが、死んだ」 is 50 on 38's other option; the line after it is 51"
+      },
       "tags": [
         "subaru_gown01",
         "clear",
@@ -5193,7 +5245,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "やっと純粋に、\nただレムのためだけに流す涙",
+    "msg_text": "やっと純粋に、\nただレムのためだけに流す涙――",
     "msg_character": "",
     "command": [
       "",
@@ -5247,6 +5299,13 @@
       "data_character": "ram01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "やっと純粋に、\nただレムのためだけに流す涙",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -6115,7 +6174,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "レムッテダレノコト？\n質問の意味が呑み込めず、彼は間の抜けた\n慌てぶりを晒すのみであったが、",
+    "msg_text": "――レムッテダレノコト？\n質問の意味が呑み込めず、彼は間の抜けた\n慌てぶりを晒すのみであったが、",
     "msg_character": "",
     "command": [
       "",
@@ -6168,6 +6227,13 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "レムッテダレノコト？\n質問の意味が呑み込めず、彼は間の抜けた\n慌てぶりを晒すのみであったが、",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -6415,30 +6481,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 406204,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 67,
-            "transition_id": 1,
-            "next_scenario_id": 91,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -6507,6 +6549,61 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 406203,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 67,
+                  "transition_id": 1,
+                  "next_scenario_id": 68,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 406204,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 67,
+                  "transition_id": 1,
+                  "next_scenario_id": 91,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "false fork: the recording reaches 91 (392.8 s) from 86 through Ram's 「ラムに、妹なんて、いないわ」 (383.8 s, inserted), which the build had merged into 67"
+      },
       "tags": [
         "ram01",
         "scene",
@@ -6561,7 +6658,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "屋敷の掃除や、料理はどうやってんだよ!\nレムがいなけりゃ、この屋敷はまともに\n回らねぇじゃねぇか!?",
+        "msg_quote": "屋敷の掃除や、料理はどうやってんだよ！\nレムがいなけりゃ、この屋敷はまともに\n回らねぇじゃねぇか！？",
         "msg_quote_subject": "屋敷の仕事は？",
         "transition_list": [
           {
@@ -6585,7 +6682,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "そうだ!\n魔獣の森の騒ぎはどういう話になるんだ。\n俺と、レムとお前とで、魔獣を……",
+        "msg_quote": "そうだ！\n魔獣の森の騒ぎはどういう話になるんだ！\n俺と、レムとお前とで、魔獣を……",
         "msg_quote_subject": "魔獣の件は？",
         "transition_list": [
           {
@@ -6626,8 +6723,8 @@
         ],
         "taken": 1,
         "replies": [
-          "屋敷の掃除や、料理はどうやってんだよ!\nレムがいなけりゃ、この屋敷はまともに\n回らねぇじゃねぇか!?",
-          "そうだ!\n魔獣の森の騒ぎはどういう話になるんだ。\n俺と、レムとお前とで、魔獣を……"
+          "屋敷の掃除や、料理はどうやってんだよ！\nレムがいなけりゃ、この屋敷はまともに\n回らねぇじゃねぇか！？",
+          "そうだ！\n魔獣の森の騒ぎはどういう話になるんだ！\n俺と、レムとお前とで、魔獣を……"
         ],
         "shown": 6.0,
         "next": [
@@ -6699,6 +6796,10 @@
           "del:…@end"
         ],
         "evidence": "A"
+      },
+      "choice_text": {
+        "0 reply": "屋敷の掃除や、料理はどうやってんだよ!\nレムがいなけりゃ、この屋敷はまともに\n回らねぇじゃねぇか!?",
+        "1 reply": "そうだ!\n魔獣の森の騒ぎはどういう話になるんだ。\n俺と、レムとお前とで、魔獣を……"
       },
       "tags": [
         "subaru_gown01",
@@ -8388,10 +8489,10 @@
           {
             "uniq_id": 86,
             "transition_id": 1,
-            "next_scenario_id": 86,
+            "next_scenario_id": 262,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -9588,7 +9689,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg071a_roswaal",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "rem_pokerface01",
@@ -9645,7 +9746,7 @@
       ],
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "card": null,
       "card_score": 0.577,
       "shown": "tags",
@@ -9828,7 +9929,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "1",
-    "msg_text": "勇気を、貸してくれ、レム――|",
+    "msg_text": "勇気を、貸してくれ、レム――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -9899,6 +10000,13 @@
         "video": "sb_fHmOcujvgqs",
         "offset": 2.26
       },
+      "text_fix": {
+        "old": "勇気を、貸してくれ、レム――|",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "data_command": [
         "",
         "",
@@ -9916,7 +10024,7 @@
               "video": "sb_fHmOcujvgqs",
               "offset": 2.26
             },
-            "typing": 1.5
+            "typing": 1.4
           },
           "source": "archive/detect/sfx_hits.json"
         },
@@ -9930,7 +10038,7 @@
               "video": "sb_fHmOcujvgqs",
               "offset": 2.26
             },
-            "typing": 1.5
+            "typing": 1.4
           },
           "source": "archive/detect/sfx_hits.json"
         }
@@ -13013,7 +13121,7 @@
     "voice": "advs_subaru_004hon_060413",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "無茶と無謀を積み重ねて、重ねた無理と\n同じ数だけ死体の山を見ることになる。\nそれが、お前の未来だ",
+    "msg_text": "無茶と無謀を積み重ねて、重ねた無理と\n同じ数だけ死体の山を見ることになる。\n――それが、お前の未来だ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -13072,6 +13180,13 @@
       "data_motion": "\nAC_subaru01_act_hohoemu",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "無茶と無謀を積み重ねて、重ねた無理と\n同じ数だけ死体の山を見ることになる。\nそれが、お前の未来だ",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -13172,7 +13287,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "そんな醜悪な言葉の洪水にエミリアは",
+    "msg_text": "そんな醜悪な言葉の洪水にエミリアは――",
     "msg_character": "",
     "command": [
       "",
@@ -13226,6 +13341,13 @@
       "data_character": "emilia01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "そんな醜悪な言葉の洪水にエミリアは",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -14022,7 +14144,7 @@
     "voice": "advs_emilia_004hon_060422",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "――え？",
+    "msg_text": "え？",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -14092,6 +14214,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "――え？",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "emilia01",
         "scene",
@@ -14832,7 +14961,7 @@
     "voice": "advs_subaru_004hon_060428",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "（――くるならくればいい。\n　心臓ぐらい、くれてやる。",
+    "msg_text": "（――くるならくればいい。\n　心臓ぐらい、くれてやる）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -14896,6 +15025,14 @@
       },
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
+      "text_fix": {
+        "old": "(――くるならくればいい。\n心臓ぐらい、くれてやる。",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_gown01",
         "clear",
@@ -15966,6 +16103,13 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(どういうことだ――。いつもなら……)",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_gown01",
         "clear",
@@ -17433,7 +17577,7 @@
     "character": "",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "advs_subaru_004hon_060445",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "割れ、て……",
@@ -17489,7 +17633,13 @@
       "shown": "picture",
       "data_character": "beatrice01\nemilia01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_subaru_004hon_060445 (reading 'おーれっと', 0.8 s) between advs_beatrice_004hon_060444 and advs_beatrice_004hon_060446; line '割れ、て……', text 0.33"
+      }
     }
   },
   {
@@ -18092,7 +18242,7 @@
     "character": "subaru_gown01",
     "character_image": "",
     "motion": "AC_subaru_gown01_face_odoroku2",
-    "voice": "",
+    "voice": "advs_subaru_004hon_060451",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "――え？",
@@ -18161,6 +18311,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_subaru_004hon_060451 (reading 'ん?', 0.3 s) between advs_beatrice_004hon_060450 and advs_beatrice_004hon_060452; line '――え？', text 0.00"
+      },
       "tags": [
         "subaru_gown01",
         "clear",
@@ -18698,7 +18854,7 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "data_character": "subaru01\nbeatrice01",
       "outfit_vote": {
         "beatrice": {
@@ -18784,7 +18940,7 @@
         "low: below lead",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "data_character": "subaru01\nbeatrice01",
       "outfit_vote": {
         "beatrice": {
@@ -21155,7 +21311,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "――ペテルギウス……",
+    "msg_text": "ペテルギウス……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -21220,6 +21376,13 @@
       "data_character": "subaru01",
       "data_bg_music": "bgm_adv_kinpaku01_cd2_23",
       "data_se": "",
+      "text_fix": {
+        "old": "――ペテルギウス……",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_gown01",
         "clear",
@@ -21255,7 +21418,7 @@
     "voice": "vo_adv_petelgeuse,advg_petelgeuse_odoroki",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "おやおやおや？　その腕に抱いていらっしゃ\nるのはひょっとして……」",
+    "msg_text": "おやおやおや？　その腕に抱いていらっしゃ\nるのはひょっとして……",
     "msg_character": "ペテルギウス",
     "command": [
       "",
@@ -21328,6 +21491,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "おやおやおや？　その腕に抱いていらっしゃ\nるのはひょっとして……」",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "petelgeuse01",
         "clear",
@@ -22161,7 +22331,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "それは、掌の形をした黒い靄。\n似ている。\n脳裏をよぎる記憶に体が一瞬竦み上がるが、",
+    "msg_text": "それは、掌の形をした黒い靄。\n――似ている。\n脳裏をよぎる記憶に体が一瞬竦み上がるが、",
     "msg_character": "",
     "command": [
       "",
@@ -22215,6 +22385,13 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "それは、掌の形をした黒い靄。\n似ている。\n脳裏をよぎる記憶に体が一瞬竦み上がるが、",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -23293,7 +23470,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ずいぶんと大事そうに抱えていたようデス",
+    "msg_text": "ずいぶんと大事そうに抱えていたようデス\nが……",
     "msg_character": "ペテルギウス",
     "command": [
       "",
@@ -23359,6 +23536,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ずいぶんと大事そうに抱えていたようデス",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "state": [
         "empty",
         null,
@@ -23842,7 +24026,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -23905,6 +24089,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 14 frames, peak-to-peak 15.6) +0.1 s from the line's text on sb_fHmOcujvgqs|1160.167; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_fHmOcujvgqs|1160.27"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "subaru_gown01",
         "clear",
@@ -24175,8 +24382,8 @@
       "shown": "tags",
       "data_character": "emilia01",
       "outfit_vote": {
-        "subaru": {
-          "outfit": "subaru01"
+        "petelgeuse": {
+          "outfit": "petelgeuse01"
         }
       },
       "data_bg_music": "",
@@ -24743,6 +24950,67 @@
       "card_score": 0.755,
       "data_bg_music": "",
       "data_se": ""
+    }
+  },
+  {
+    "uniq_id": 406200010262,
+    "scenario_id": 262,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg088a_roswaal",
+    "bg_music": "",
+    "se": "",
+    "character": "ram01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "ラムに、妹なんて、いないわ",
+    "msg_character": "ラム",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 86,
+            "transition_id": 1,
+            "next_scenario_id": 91,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "sb_fHmOcujvgqs",
+      "t": 383.83,
+      "scene": 30,
+      "override": {
+        "inserted": "sb_fHmOcujvgqs 383.8-386.5 s, between 86 and 91: Ram on the frame; the build took the reading for a copy of 67 (「――ラムに妹なんていないわ」)",
+        "after": 86,
+        "branch": 0
+      },
+      "shown": "override"
     }
   }
 ]

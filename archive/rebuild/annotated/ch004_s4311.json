@@ -2608,7 +2608,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ミミとスバルは男たちを追って、\n貧民街の奥へ",
+    "msg_text": "ミミとスバルは男たちを追って、\n貧民街の奥へ――",
     "msg_character": "",
     "command": [
       "",
@@ -2662,6 +2662,13 @@
       "data_character": "subaru01\nmimi01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ミミとスバルは男たちを追って、\n貧民街の奥へ",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -3921,7 +3928,7 @@
     "msg_character": "ミミ",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3979,6 +3986,29 @@
         "video": "sb_4sC-tgbXzXo",
         "offset": -0.38
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.2) -0.2 s from the line's text on sb_4sC-tgbXzXo|132.833; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_4sC-tgbXzXo|132.63"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "mimi01",
         "scene",
@@ -7491,6 +7521,17 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(……マズいな、どうする？　)",
+        "classes": [
+          "rep_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
+      "choice_text": {
+        "1 reply": "(この難しい状況じゃ、\n俺は手が出ねぇ……ミミはどう出る?)"
+      },
       "override": {
         "was": {
           "branch_list": [
@@ -7529,7 +7570,7 @@
               ],
               "quote_voice": "",
               "type": 0,
-              "msg_quote": "(この難しい状況じゃ、\n俺は手が出ねぇ……ミミはどう出る?)",
+              "msg_quote": "（この難しい状況じゃ、\n　俺は手が出ねぇ……ミミはどう出る？）",
               "msg_quote_subject": "まだ様子を見る",
               "transition_list": [
                 {
@@ -7636,6 +7677,15 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "(間違いなくフェリスに叱られるし、\n間違いなくエミリアが悲しむ――\nわかってるけど、仕方ねぇ！　)",
+        "classes": [
+          "ins_other",
+          "rep_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -7777,7 +7827,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "わかった！　まかせる！",
+    "msg_text": "――！\nわかった！　まかせる！",
     "msg_character": "ミミ",
     "command": [
       "",
@@ -7836,6 +7886,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "わかった！　まかせる！",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "mimi01",
         "scene",
@@ -8333,9 +8390,15 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "あのガキ！\nただの腰抜けじゃなかったのか！\nに、逃げ切れね",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "override": {
         "was": {
-          "msg_text": "あのガキ！\nただの腰抜けじゃなかったのか！\nに、逃げ切れね",
           "msg_character": "ボッシコ"
         },
         "reason": "review (recording: the bubble over a plain black screen, no card drawn at 1 s or at the end (the viewer draws Bossh, rowdy01)); checked on archive\\review\\4311\\shots\\line_84_fix2.png"
@@ -8405,7 +8468,7 @@
       "server_text": "へへやってやったぜ。あとは任せた、ミ",
       "data_bg": "adv_bg023a_slum",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
       "shown": "speaker",
       "outfit_vote": {
         "subaru": {
@@ -8464,12 +8527,6 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
-      "override": {
-        "was": {
-          "bg_picture": "adv_bg183a_slum"
-        },
-        "reason": "review (stronger model: wide eyes, teeth showing in a strained grin); checked on archive\\review\\4311\\shots\\line_85_fix3.png"
-      },
       "tags": [
         "subaru_butler01",
         "clear",

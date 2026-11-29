@@ -15,7 +15,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "――全てを諦め逃げ出したいスバル。だが\n彼の言葉を聞いたレムはー",
+    "msg_text": "――全てを諦め逃げ出したいスバル。だが、彼の言葉を聞いたレムは――",
     "msg_character": "",
     "command": [
       "",
@@ -68,6 +68,14 @@
       "empty_settled": true,
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
+      "text_fix": {
+        "old": "――全てを諦め逃げ出したいスバル。だが\n彼の言葉を聞いたレムはー",
+        "classes": [
+          "rep_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -3983,7 +3991,7 @@
         "quote_voice": "",
         "type": 0,
         "msg_quote": "",
-        "msg_quote_subject": "あの爺さんは俺のそこんとこも",
+        "msg_quote_subject": "ヴィルヘルムも",
         "transition_list": [
           {
             "uniq_id": 41,
@@ -4094,6 +4102,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 label": "あの爺さんは俺のそこんとこも"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -6977,7 +6988,7 @@
     "voice": "advs_subaru_004hon_070464",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "どうして…",
+    "msg_text": "どうして……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -7041,6 +7052,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "どうして…",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -11992,7 +12010,7 @@
     "voice": "advs_subaru_004hon_0704104",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "何を……",
+    "msg_text": "何、を……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -12056,6 +12074,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "何を……",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -13005,10 +13030,10 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_face_shinken_w",
-    "voice": "vo_adv_subaru,advk_subaru_rem02",
+    "voice": "advs_subaru_004hon_0704113",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "――……レム",
+    "msg_text": "……レム",
     "msg_character": "スバル",
     "command": [
       "",
@@ -13075,6 +13100,19 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "――……レム",
+        "classes": [
+          "del_other"
+        ],
+        "evidence": "Q"
+      },
+      "override": {
+        "was": {
+          "voice": "vo_adv_subaru,advk_subaru_rem02"
+        },
+        "reason": "slot, the one same-speaker line: advs_subaru_004hon_0704113 (reading 'デマ', 0.6 s) between advs_rem_004hon_0704112 and advs_rem_004hon_0704114; line '……レム', text 0.00; replaces the cue vo_adv_subaru,advk_subaru_rem02"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -15468,7 +15506,7 @@
     "voice": "advs_subaru_004hon_0704135",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "お前の惚れた男が\n最高にかっこいいヒーローに\nなるんだってところを、",
+    "msg_text": "――お前の惚れた男が、\n最高にかっこいいヒーローに\nなるんだってところを！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -15538,6 +15576,15 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "お前の惚れた男が\n最高にかっこいいヒーローに\nなるんだってところを、",
+        "classes": [
+          "ins:、",
+          "ins_other",
+          "、>！"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -15776,7 +15823,7 @@
     "voice": "advs_subaru_004hon_0704136",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "――きみ(エミリア)を見てる。\nきみ(レム)が見てる。だから俯かない",
+    "msg_text": "――きみ（エミリア）を見てる。\nきみ（レム）が見てる。だから俯かない",
     "msg_character": "スバル",
     "command": [
       "",
@@ -15834,6 +15881,13 @@
       "data_character": "subaru01\nrem01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "――きみ(エミリア)を見てる。\nきみ(レム)が見てる。だから俯かない",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",

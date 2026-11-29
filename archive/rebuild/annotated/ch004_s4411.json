@@ -15,7 +15,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "エミリアたちを助ける方法を考えるスバ\nル。そこで思い出したのは、『剣聖』ライン\nハルト。二人は彼の屋敷を訪ねるが……",
+    "msg_text": "――エミリアたちを助ける方法を考えるスバ\nル。そこで思い出したのは、『剣聖』ライン\nハルト。二人は彼の屋敷を訪ねるが……",
     "msg_character": "",
     "command": [
       "",
@@ -69,6 +69,13 @@
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "music": "bgm_adv_fuon02_cd2_14",
       "data_se": "",
+      "text_fix": {
+        "old": "エミリアたちを助ける方法を考えるスバ\nル。そこで思い出したのは、『剣聖』ライン\nハルト。二人は彼の屋敷を訪ねるが……",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -1952,7 +1959,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "やっぱり、二人でいくしかないか",
+        "msg_quote": "やっぱり、二人でいくしかないか――",
         "msg_quote_subject": "二人でいく",
         "transition_list": [
           {
@@ -2020,7 +2027,7 @@
         ],
         "taken": 0,
         "replies": [
-          "やっぱり、二人でいくしかないか",
+          "やっぱり、二人でいくしかないか――",
           "いや、もう少し待ってみるか……"
         ],
         "shown": 5.5,
@@ -2072,6 +2079,9 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "choice_text": {
+        "0 reply": "やっぱり、二人でいくしかないか"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -3025,7 +3035,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       "playfx,adv_ef_flash02"
     ],
     "branch_list": [
@@ -3082,44 +3092,39 @@
       ],
       "commands": [
         {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 12.5) +0.0 s from the line's text on sb_q-NVPgrhfyM|130.667; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_q-NVPgrhfyM|130.67"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
           "slot": 2,
           "command": "playfx,adv_ef_flash02",
           "class": "playfx_flash",
           "confidence": "medium",
           "evidence": {
-            "note": "whole-panel white flash on 1 sighting(s), +2.6 s from the line's text (earliest); reviewed: rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
-            "overlay": "archive/detect/fx_flash_review.json",
-            "onsets": [
+            "note": "flash02 on the sweep sheet (review_lines (the whole panel goes white for a moment and the scene comes back)); white run +2.6 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
               {
                 "sighting": "sb_q-NVPgrhfyM|130.667",
+                "t": 133.267,
                 "start": 2.6,
-                "lead": 0.432,
-                "levels": {
-                  "top": [
-                    82,
-                    224
-                  ],
-                  "bubble": [
-                    61,
-                    238
-                  ],
-                  "ui": [
-                    73,
-                    212
-                  ],
-                  "mid": [
-                    45,
-                    238
-                  ],
-                  "edge": [
-                    38,
-                    237
-                  ]
-                },
-                "whole_panel": true
+                "run": 2,
+                "base": 59.5,
+                "peak": 213.6
               }
-            ],
-            "timing": "no wait written; the flash comes this long after the text in the recordings"
+            ]
           },
           "source": "archive/detect/commands.json"
         }
@@ -3358,7 +3363,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "帰ってくるはずのない『剣聖」\nしかし、彼が差し出した掌の中には、\nスバルが蹴っ飛ばした小石があった。",
+    "msg_text": "帰ってくるはずのない『剣聖』――。\nしかし、彼が差し出した掌の中には、\nスバルが蹴っ飛ばした小石があった。",
     "msg_character": "",
     "command": [
       "",
@@ -3412,6 +3417,13 @@
       "data_character": "rem01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "帰ってくるはずのない『剣聖」\nしかし、彼が差し出した掌の中には、\nスバルが蹴っ飛ばした小石があった。",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -4330,7 +4342,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "……そ、即答か？\nどんな敵かもわからねぇのに――|",
+    "msg_text": "……そ、即答か？\nどんな敵かもわからねぇのに――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -4396,6 +4408,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "……そ、即答か？\nどんな敵かもわからねぇのに――|",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -5348,7 +5367,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "いや、メイザース辺境伯の屋敷となると\n竜車でいくには時間がかかるね",
+    "msg_text": "――いや、メイザース辺境伯の屋敷となると\n竜車でいくには時間がかかるね",
     "msg_character": "ラインハルト",
     "command": [
       "",
@@ -5414,6 +5433,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "いや、メイザース辺境伯の屋敷となると\n竜車でいくには時間がかかるね",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "reinhard01",
         "clear",
@@ -7636,7 +7662,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "友人の頼みで、エミリア様の危機ならば。\n街道でなく、山の中を\n突っ切らせてもらう！",
+    "msg_text": "友人の頼みで、エミリア様の危機ならば。\n――街道でなく、山の中を\n突っ切らせてもらう！",
     "msg_character": "ラインハルト",
     "command": [
       "",
@@ -7701,6 +7727,13 @@
       },
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
+      "text_fix": {
+        "old": "友人の頼みで、エミリア様の危機ならば。\n街道でなく、山の中を\n突っ切らせてもらう！",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "reinhard01",
         "clear",
@@ -8055,7 +8088,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "スバルくん……もう少しで竜車の準備が\nできますし、これ以上遅くなると\n間に合わない可能性が",
+    "msg_text": "スバルくん……もう少しで竜車の準備が\nできますし、これ以上遅くなると\n間に合わない可能性が――",
     "msg_character": "レム",
     "command": [
       "",
@@ -8121,6 +8154,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "スバルくん……もう少しで竜車の準備が\nできますし、これ以上遅くなると\n間に合わない可能性が",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "rem_pokerface01",
         "best",

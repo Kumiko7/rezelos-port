@@ -582,7 +582,7 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "あのな、おっちゃん。\nそういうのは相手をよく見て言えよ?",
+        "msg_quote": "あのな、おっちゃん。\nそういうのは相手をよく見て言えよ？",
         "msg_quote_subject": "全然違う",
         "transition_list": [
           {
@@ -650,7 +650,7 @@
         ],
         "taken": 0,
         "replies": [
-          "あのな、おっちゃん。\nそういうのは相手をよく見て言えよ?",
+          "あのな、おっちゃん。\nそういうのは相手をよく見て言えよ？",
           "何言ってくれちゃってんだよ、おっちゃん。\nやめてくれ、マジで"
         ],
         "shown": 5.83,
@@ -708,6 +708,9 @@
           "、>！"
         ],
         "evidence": "A"
+      },
+      "choice_text": {
+        "0 reply": "あのな、おっちゃん。\nそういうのは相手をよく見て言えよ?"
       },
       "tags": [
         "kadomon01",
@@ -1015,7 +1018,7 @@
     "voice": "vo_adv_priscilla,advk_priscilla_kisama",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "無礼であるぞ",
+    "msg_text": "――無礼であるぞ",
     "msg_character": "プリシラ",
     "command": [
       "",
@@ -1083,6 +1086,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "無礼であるぞ",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "priscilla01",
         "clear",
@@ -2983,7 +2993,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "いいから、ほら、こっちゃこい。\n歩きながら食うぞ、",
+    "msg_text": "いいから、ほら、こっちゃこい。\n歩きながら食うぞ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -3049,6 +3059,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "いいから、ほら、こっちゃこい。\n歩きながら食うぞ、",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -3297,7 +3314,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "確か、こっちだったと思うんだが一",
+    "msg_text": "確か、こっちだったと思うんだが――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -3364,6 +3381,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "確か、こっちだったと思うんだが一",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -5433,7 +5457,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "妾は芸事には目が肥えておる。\nなにせ王都の男どもは妾の歓心を買おうと\n毎日のように",
+    "msg_text": "妾は芸事には目が肥えておる。\nなにせ王都の男どもは妾の歓心を買おうと\n毎日のように――",
     "msg_character": "プリシラ",
     "command": [
       "",
@@ -5499,6 +5523,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "妾は芸事には目が肥えておる。\nなにせ王都の男どもは妾の歓心を買おうと\n毎日のように",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "priscilla01",
         "clear",
@@ -7216,54 +7247,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 421104,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 73,
-            "transition_id": 1,
-            "next_scenario_id": 82,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 421105,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 73,
-            "transition_id": 1,
-            "next_scenario_id": 83,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -7361,6 +7344,61 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 421103,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 73,
+                  "transition_id": 1,
+                  "next_scenario_id": 74,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 421105,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 73,
+                  "transition_id": 1,
+                  "next_scenario_id": 83,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "false fork: the crowd's chant repeats after 81 (334.2 s) and after 82 (340.3 s); the build merged both into 73 and hung 82 and 83 off it. The recording plays 81, chant, 82, chant, 83 (inserted chants); false fork: see the drop of 73 -> 82"
+      },
       "tags": [
         "",
         "best",
@@ -7477,7 +7515,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "俺の地元じゃ、忘年会で新入社員に\n隠し芸させるのも禁止なんだから！\nやめようパワハラ！　ストップ・ザ・し",
+    "msg_text": "俺の地元じゃ、忘年会で新入社員に\n隠し芸させるのも禁止なんだから！\nやめようパワハラ！　ストップ・ザ・芸！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -7535,6 +7573,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "俺の地元じゃ、忘年会で新入社員に\n隠し芸させるのも禁止なんだから！\nやめようパワハラ！　ストップ・ザ・し",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "subaru_butler01",
         "clear",
@@ -8098,10 +8143,10 @@
           {
             "uniq_id": 81,
             "transition_id": 1,
-            "next_scenario_id": 81,
+            "next_scenario_id": 193,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -8195,10 +8240,10 @@
           {
             "uniq_id": 82,
             "transition_id": 1,
-            "next_scenario_id": 82,
+            "next_scenario_id": 194,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -16656,7 +16701,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "お値段ですか？\nはは、当店のお客様からは\nあまり聞かれない質問ですが、",
+    "msg_text": "お値段ですか？\nはは、当店のお客様からは\nあまり聞かれない質問ですが――",
     "msg_character": "店主",
     "command": [
       "",
@@ -16704,6 +16749,13 @@
       "data_character": "subaru01\npriscilla01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "お値段ですか？\nはは、当店のお客様からは\nあまり聞かれない質問ですが、",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
       "tags": [
         "",
         "clear",
@@ -18794,6 +18846,126 @@
         "kadomon01",
         ""
       ]
+    }
+  },
+  {
+    "uniq_id": 421100010193,
+    "scenario_id": 193,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg069a_fountain",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "やーれ！　やーれ！　やーれ！　やーれ！",
+    "msg_character": "観衆",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 81,
+            "transition_id": 1,
+            "next_scenario_id": 82,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "sb_mCHtTChzTiA",
+      "t": 334.17,
+      "scene": 2020,
+      "override": {
+        "inserted": "sb_mCHtTChzTiA 334.2-335.5 s, the crowd's chant again between 81 and 82 (no card, the fountain square); merged into 73 by the build",
+        "after": 81,
+        "branch": 0
+      }
+    }
+  },
+  {
+    "uniq_id": 421100010194,
+    "scenario_id": 194,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg069a_fountain",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "やーれ！　やーれ！　やーれ！　やーれ！",
+    "msg_character": "観衆",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 82,
+            "transition_id": 1,
+            "next_scenario_id": 83,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "sb_mCHtTChzTiA",
+      "t": 340.33,
+      "scene": 2020,
+      "override": {
+        "inserted": "sb_mCHtTChzTiA 340.3-341.8 s, the crowd's chant a third time between 82 and 83 (no card); merged into 73 by the build",
+        "after": 82,
+        "branch": 0
+      }
     }
   }
 ]
