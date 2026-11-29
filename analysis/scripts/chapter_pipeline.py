@@ -116,8 +116,14 @@ FLAGGED = 3     # check_detect.py: only a few single items failed (its FLAG line
 
 
 def flag(ctx, stage, lines):
-    """Items a check flagged instead of failing: appended to the chapter's flags.txt for review (batch.sh status counts them)."""
-    with open(os.path.join(ctx.state, 'flags.txt'), 'a', encoding='utf-8') as fh:
+    """Items a check flagged instead of failing: appended to the chapter's flags.txt for review (batch.sh status counts them).
+    An item already listed is not added again (check_detect.py checks every result file, so a later stage re-flags it)."""
+    p = os.path.join(ctx.state, 'flags.txt')
+    have = {l.split(None, 3)[3].strip() for l in open(p, encoding='utf-8') if len(l.split(None, 3)) == 4} if os.path.exists(p) else set()
+    lines = [l for l in lines if l.strip() not in have]
+    if not lines:
+        return
+    with open(p, 'a', encoding='utf-8') as fh:
         for l in lines:
             fh.write(f'{datetime.datetime.now():%Y-%m-%d %H:%M}  {stage:12s} {l}\n')
     print(f'  {stage}: {len(lines)} item(s) flagged for review (flags.txt)', flush=True)
