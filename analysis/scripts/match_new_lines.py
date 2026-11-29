@@ -6,7 +6,7 @@ the new lines only (the tagger's decision still reads the section's saved scores
 and write only those lines' entries; every other entry of card_tags.json and states.json is checked to be the one
 before.
 
-New lines: those whose _src.override.inserted names read_hidden_lines.py or the `line-gaps` tag. Needs their frames:
+New lines: inserted lines (_src.override.inserted) the tagger has no entry for yet. Needs their frames:
 build_data.py (puts them in the reference timelines) and frame_store.py build <their recordings> --add first.
 
   1 tags     detect_tags.py <sections> --keys <keys.json>   (venv python)
@@ -25,16 +25,19 @@ SYS_PY = 'python'
 
 
 def new_lines(chapters):
-    """{section file: [line key]} of the lines this pipeline added."""
+    """{section file: [line key]} of the inserted lines (read_hidden_lines.py's and the hand inserts) the tagger has
+    no entry for yet: matched lines are left alone, so a second run takes only what was added since."""
+    p = os.path.join(DETECT, 'card_tags.json')
+    have = set(json.load(open(p, encoding='utf-8'))['lines']) if os.path.exists(p) else set()
     out = {}
     for c in chapters:
         for p in sorted(glob.glob(os.path.join(ANN, f'ch{c:03d}_s*[0-9].json'))):
             keys = []
             for x in json.load(open(p, encoding='utf-8')):
                 s = x.get('_src') or {}
-                why = (s.get('override') or {}).get('inserted') or ''
-                if 'read_hidden_lines.py' in why or 'find_line_gaps.py' in why:
-                    keys.append(f"{s['video']}|{s['t']}")
+                k = f"{s.get('video')}|{s.get('t')}"
+                if (s.get('override') or {}).get('inserted') and k not in have:
+                    keys.append(k)
             if keys:
                 out[os.path.basename(p)] = keys
     return out

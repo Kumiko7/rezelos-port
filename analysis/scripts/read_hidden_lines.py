@@ -155,6 +155,9 @@ def snap_speaker(sp, sec):
 # A short text is taken when it is the best of the model's readings and these patterns, explains all the ink, fits at
 # least SHORT_NCC and beats the runner-up by SHORT_MARGIN.
 SHORT_NCC, SHORT_MARGIN, SHORT_LEN = 0.4, 0.05, 6
+SHORT_NCC_RUN = 0.28
+RUN = re.compile('[―…]+')
+KANA = str.maketrans('ッ', 'っ')
 # Runs of 1-8 dashes and 1-6 ellipses, a trailing 。 (――――。 is common); no `…` suffix, which made 「―――…」 a near tie
 # of 「――――」 and listed 「………」 twice (2026-11-29: the narrower list read 4-ellipsis bubbles as 5).
 SHORT = sorted({p + c + x for p in [''] + ['―' * n for n in range(1, 9)] + ['…' * n for n in range(1, 7)]
@@ -178,20 +181,28 @@ def fit_score(fr, text):
     return float(V.ncc(fr.ink, f.R)), float(f.leftover()), float(f.blob())
 
 
-def short_pick(fr, cands):
-    """The best short text for the frame, or None, with the scores."""
+def short_pick(fr, cands, model=()):
+    """The best short text for the frame, or None, with the scores. model: the model's own readings (a tie breaker)."""
     sc = []
     for c in dict.fromkeys(cands):
         n, left, blob = fit_score(fr, c)
         if left <= V.TAU_LEFT and blob <= V.TAU_BLOB:
             sc.append((n, c))
     sc.sort(reverse=True)
-    if not sc or sc[0][0] < SHORT_NCC:
+    # a bubble of dashes or ellipses only has the least ink of all: 「……」 fits at 0.30-0.36 where it is right (31 of
+    # chapters 0-4's unread, the only near candidate 「……。」, which adds ink); such a pick needs SHORT_NCC_RUN
+    if not sc or sc[0][0] < (SHORT_NCC_RUN if RUN.fullmatch(sc[0][1]) else SHORT_NCC):
         return None, sc[:3]
     # a runner-up that is the pick with more after it (――――。, ―――――) is no rival: its extra ink is not on the frame, and
     # had it been, the pick would leave ink unexplained (2026-11-29: 328 of 407 unread were this tie, margins 0.03-0.05)
-    rivals = [n for n, c in sc[1:] if not c.startswith(sc[0][1])]
-    if rivals and sc[0][0] - rivals[0] < SHORT_MARGIN:
+    rivals = [(n, c) for n, c in sc[1:] if not c.startswith(sc[0][1])]
+    if rivals and sc[0][0] - rivals[0][0] < SHORT_MARGIN:
+        # っ and ッ fit alike at this size: the model's reading decides between them, when it read one of the two
+        pair = {sc[0][1], rivals[0][1]}
+        if sc[0][1].translate(KANA) == rivals[0][1].translate(KANA):
+            got = [c for c in pair if c in model]
+            if len(got) == 1:
+                return got[0], sc[:3]
         return None, sc[:3]
     return sc[0][1], sc[:3]
 
@@ -249,7 +260,8 @@ def read(job, tries):
     if job.get('ocr'):
         # an unheld unit has letters: a short fit there is a dash bubble beside it or a choice screen (2058, 2026-11-29)
         return dict(out, status='unread')
-    pick, top = short_pick(best, [r for r in readings if r and len(r.replace(chr(10), '')) <= SHORT_LEN] + SHORT)
+    shorts = [r for r in readings if r and len(r.replace(chr(10), '')) <= SHORT_LEN]
+    pick, top = short_pick(best, shorts + SHORT, shorts)
     out['short_top'] = [(round(n, 3), c) for n, c in top]
     if pick:
         return dict(out, text=pick, apply=True, status='short fit')
@@ -270,8 +282,10 @@ def main():
             if not frs:
                 return e
             best = max(frs, key=lambda f: float(f.ink.sum()))
+            if not is_bubble(best):
+                return dict(e, status='no bubble', apply=False)
             reads = [t['read'] for t in e['tries'] if t.get('read') and len(t['read'].replace(chr(10), '')) <= SHORT_LEN]
-            pick, top = short_pick(best, reads + SHORT)
+            pick, top = short_pick(best, reads + SHORT, reads)
             e = dict(e, short_top=[(round(n, 3), c) for n, c in top])
             return dict(e, text=pick, apply=True, status='short fit') if pick else e
         with concurrent.futures.ThreadPoolExecutor(int(a[a.index('--workers') + 1]) if '--workers' in a else 4) as ex:

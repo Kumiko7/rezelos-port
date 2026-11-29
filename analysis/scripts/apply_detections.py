@@ -48,7 +48,7 @@ With --ann and --scenario the annotated copies are read from and updated in <ann
 copies go to <output dir>; the viewer's placement.json is left alone (a scratch run). --detect reads the
 overlays (bg.json, cards.json, ...) from another directory than archive/detect.
 """
-import fnmatch, collections, glob, hashlib, json, os, re, shutil, sys
+import fnmatch, collections, glob, hashlib, json, os, re, shutil, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # python -I leaves the script's folder out
 from thought_text import is_thought, thought_style
 
@@ -1201,18 +1201,33 @@ def d6_decision(e, src):
     return max(sorted(total), key=lambda h: total[h]), 'confident', own
 
 
+class LineKeys(dict):
+    """{(video, t): line}, the first line with that sighting; .all: every line with it (two clip lines can share one,
+    4082:114-115)."""
+    def __init__(self):
+        super().__init__()
+        self.all = collections.defaultdict(list)
+
+
 def line_keys(lines):
     """{(video, t): line} over every sighting: a rebuild may move a line's first sighting to another recording."""
-    by_key = {}
+    by_key = LineKeys()
     for x in lines:
         s = x.get('_src') or {}
         for c in s.get('copies') or ([{'video': s.get('video'), 't': s['t']}] if s.get('t') is not None else []):
-            by_key.setdefault((c['video'], round(c['t'], 2)), x)
+            k = (c['video'], round(c['t'], 2))
+            by_key.setdefault(k, x)
+            by_key.all[k].append(x)
     return by_key
 
 
 def find_line(by_key, e, stats, what):
-    x = by_key.get((e['video'], round(e['t'], 2)))
+    k = (e['video'], round(e['t'], 2))
+    x = by_key.get(k)
+    if x and 'scenario_id' in e and x['scenario_id'] != e['scenario_id']:
+        # another line with the same sighting may be the one named (2026-11-29: the order of 4082's two clip lines
+        # at 619.5 s changed once hidden lines took ids of their own)
+        x = next((y for y in getattr(by_key, 'all', {}).get(k, []) if y['scenario_id'] == e['scenario_id']), x)
     if not x or ('scenario_id' in e and x['scenario_id'] != e['scenario_id']):
         stats[f'{what} not found'] += 1
         print(f'override: no {what}', e.get('section'), e['video'], e['t'], e.get('scenario_id'))
@@ -1371,7 +1386,15 @@ def apply_inserts(lines, entries, sec_id, stats):
             print('override: insert, no branch', b, 'on', e['section'], x['scenario_id'])
             continue
         new = json.loads(json.dumps({k: v for k, v in x.items() if k != '_src'}))
-        nid = max(y['scenario_id'] for y in lines) + 1
+        used = {y['scenario_id'] for y in lines}
+        if e.get('id') is not None:
+            # (2026-11-29) a hidden line's id comes from its sighting (hidden_inserts), so adding a line elsewhere does
+            # not move it; the next free id from there if taken
+            nid = e['id']
+            while nid in used:
+                nid += 1
+        else:
+            nid = max(used) + 1
         L = e['line']
         new.update(scenario_id=nid, uniq_id=sec_id * 100000000 + 10000 + nid, msg_character=L.get('msg_character', ''),
                    msg_text=L['msg_text'], character=L.get('character', ''), motion=L.get('motion', ''),
@@ -1405,6 +1428,9 @@ def apply_inserts(lines, entries, sec_id, stats):
         stats['line inserted'] += 1
 
 
+HIDDEN_ID_BASE, HIDDEN_ID_SPAN = 10000, 80000
+
+
 def hidden_inserts(lines, entries, stats):
     """The bubbles no line held (find_line_gaps.py -> read_hidden_lines.py -> archive/detect/hidden_lines.json, 2026-11-29),
     as insert entries: each goes between the two lines it was seen between, in the order the recording shows them, when
@@ -1427,6 +1453,12 @@ def hidden_inserts(lines, entries, stats):
             stats['hidden line: seen in another recording too'] += len(es)
             continue
         done.add((a['scenario_id'], b['scenario_id']))
+        nxt = {t.get('next_scenario_id') for x in a['branch_list'] for t in (x.get('transition_list') or [])[:1]
+               if not t.get('next_scenario_label')}
+        if b['scenario_id'] not in nxt:
+            # B's sighting may be shared (two clip lines on one moment, 4082:114-115): the one A leads to
+            b = next((y for y in by_key.all.get((es[0]['before']['video'], round(es[0]['before']['t'], 2)), [])
+                      if y['scenario_id'] in nxt), b)
         br = next((i for i, x in enumerate(a['branch_list']) for t in (x.get('transition_list') or [])[:1]
                    if t.get('next_scenario_id') == b['scenario_id'] and not t.get('next_scenario_label')), None)
         if br is None:
@@ -1434,7 +1466,11 @@ def hidden_inserts(lines, entries, stats):
             continue
         prev = dict(scenario_id=a['scenario_id'], video=es[0]['after']['video'], t=es[0]['after']['t'])
         for k, e in enumerate(es):
-            out.append(dict(section=e['section'], after=prev, branch=br if k == 0 else 0,
+            # a stable id: from the sighting, above every id the build or a hand insert gives (HIDDEN_ID_BASE), so a
+            # line read later elsewhere in the section does not renumber this one (2026-11-29: 45 lines read in a
+            # second pass shifted 114 ids, and the voice overrides naming them missed)
+            hid = HIDDEN_ID_BASE + zlib.crc32(f"{e['after']['video']}|{e['start']}".encode()) % HIDDEN_ID_SPAN
+            out.append(dict(section=e['section'], after=prev, branch=br if k == 0 else 0, id=hid,
                             to=dict(scenario_id=b['scenario_id'], video=e['before']['video'], t=e['before']['t']),
                             line=dict(video=e['after']['video'], t=e['start'], msg_character=e['speaker'], msg_text=e['text'],
                                       character=e['cast']),
@@ -1853,6 +1889,9 @@ def main():
         apply_thought_style(lines, thought, text_stats)
         # the card and face matchers (2026-11-25, matcher_rules.py): they win over the older detectors and the weak overrides
         strong = {f"{e['video']}|{e['t']}" for e in line_ovr.get(name, []) if not e.get('weak') and ('character' in e['set'] or 'motion' in e['set'])}
+        # a hand insert's card was read on its frame like a line override's (2026-11-29: match_new_lines.py runs the
+        # matchers on inserted lines; an insert left without a card is theirs)
+        strong |= {f"{e['line']['video']}|{e['line']['t']}" for e in insert_ovr.get(name, []) if e['line'].get('character')}
         apply_matchers(lines, tags_by.get(name, {}), states_by.get(name, {}), strong, motion_for, family, match_stats)
         match_motions(lines, ovr_stats)
         ann_text = json.dumps(lines, ensure_ascii=False, indent=2)

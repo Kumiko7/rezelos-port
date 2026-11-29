@@ -103,6 +103,22 @@ then `review_commands.py --chapter 4` (reviewer: Claude (Opus), 2026-11-29).
   whole chapter's verdicts: feed it every section's `quake_verdicts.json` merged (`archive/review/quake_verdicts_ch4.json`);
   one section's file alone leaves the others open.
 
+### Leftovers (2026-11-29, after the matchers ran on the new lines)
+
+- Unplaced voice clips with a reading pointed at four lines the build had lost: 4082's Hetaro line (the OCR misread it
+  so badly no line held it), 4012's 「――？／エミリアたん？」, 4072:167 (the name tab read as the text), and Mimi's chant
+  in 4312, shown four times and merged into line 6 (7, 9 and 17 ended in FINISH, 6 forked to where each showing led).
+  Inserts with `to`, line 6's extra branches dropped, its text as the bubble shows it (「は〜、」, ♪); the chant clips in
+  numbering order (010101 on the first showing). Tag `ch4-leftovers`. Played in the viewer: 6 -> 7 -> the second
+  showing -> 8. Unplaced clips 61 -> 55; the rest are grunts with no free line and second takes.
+- The two effects whose verdicts never landed are line overrides: 4041:112 flash01, 4513:145 fx_zangeki02 with
+  se,wilhelm_attack01 (as 1026:75 writes the same slash). The two 4091 crowd sounds were decided `none`: nothing to add.
+- 45 more hidden bubbles read (plain 「……」 at a lower fit, っ/ッ ties by the model's reading; read_hidden_lines.py
+  SHORT_NCC_RUN, KANA), checked on a sheet of 30. Unread now 85: multi-line dash bubbles, mixed ones (「……あ。」,
+  「――……」), menus and anime pictures.
+- Hidden lines now keep their ids (from their sighting, 10000+): a second pass had shifted 114 ids and the voice
+  overrides naming them missed. `rekey_ids.py` moved the references once.
+
 ## Checks
 
 - Applied twice: chapter 4's published and annotated files identical (one hash over all of them).

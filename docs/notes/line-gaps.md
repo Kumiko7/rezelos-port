@@ -39,7 +39,9 @@ The server data is not trusted, so the recordings now decide both what is missin
 4. `apply_detections.py`: `hidden_inserts` turns each applied entry into an insert between its two neighbours, in the
    order the recording shows them, when A's branch leads straight to B. The line overrides that name an inserted line
    (its voice) and the commands overlay (a quake during the bubble: 22 of chapter 4's moved onto new lines) are applied
-   to the inserted lines right after the inserts; before, they ran first and missed them. Chapters 0-4 are locked: diff, then `--relock`.
+   to the inserted lines right after the inserts; before, they ran first and missed them. A hidden line's id comes from
+   its sighting (`HIDDEN_ID_BASE` 10000 + a hash of video and start), so lines read later do not renumber it; a hand
+   insert's card counts as strong against the matchers. Chapters 0-4 are locked: diff, then `--relock`.
 
 ## What was found
 
@@ -78,7 +80,7 @@ The server data is not trusted, so the recordings now decide both what is missin
   test that counts.
 - New lines start with the neighbour's card and no voice. For their frames, `build_data.py` puts the applied bubbles
   in the reference timelines (their run is their span) and `frame_store.py build <videos> --add` decodes only the missing
-  moments (127 recordings, 7215 frames, 2026-11-29). Their cards and motions come from `match_new_lines.py`: both
+  moments (127 recordings, 7215 frames, 2026-11-29). Their cards and motions come from `match_new_lines.py` (inserted lines the tagger has no entry for yet): both
   matchers with `--keys` score only these lines and write only their entries (the tagger's decision reads the
   section's saved scores for the scene's ties); a check stops if any other entry moved. About 12 s a section. Their
   voices: `place_slot_clips.py` (x4 step 2a). Never a whole-section rematch for this: it would rescore every line of
