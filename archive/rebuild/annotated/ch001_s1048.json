@@ -8498,7 +8498,7 @@
     "character": "emilia01",
     "character_image": "",
     "motion": "AC_emilia01_act_odoroku",
-    "voice": "",
+    "voice": "advs_emilia_001ram_040518",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "えっ！？　速い！",
@@ -8561,6 +8561,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_emilia_001ram_040518 (reading 'あ、早い!', 1.1 s) between advs_elsa_001ram_040517 and advs_subaru_001ram_040519; line 'えっ！？\\u3000速い！', text 0.33"
+      },
       "tags": [
         "emilia01",
         "scene",
@@ -11474,7 +11480,7 @@
     "character": "emilia01",
     "character_image": "",
     "motion": "AC_emilia01_act_odoroku,AC_emilia01_face_shinken_w",
-    "voice": "",
+    "voice": "advs_emilia_001ram_040547",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "――ッ！",
@@ -11538,6 +11544,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_emilia_001ram_040547 (reading 'はっ!', 0.4 s) between advs_elsa_001ram_040546 and advs_pack_001ram_040548; line '――ッ！', text 0.00"
+      },
       "tags": [
         "emilia01",
         "scene",
@@ -31544,7 +31556,7 @@
     "character": "ram01",
     "character_image": "",
     "motion": "AC_ram01_act_shinken",
-    "voice": "vo_adv_ram,advg_ram_warai",
+    "voice": "advs_ram_001ram_040826",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "――――。",
@@ -31616,6 +31628,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": "vo_adv_ram,advg_ram_warai"
+        },
+        "reason": "slot, the one same-speaker line: advs_ram_001ram_040826 (reading 'はっ', 0.5 s) between advs_subaru_001ram_040825 and advs_ram_001ram_040827; line '――――。', text 0.00; replaces the cue vo_adv_ram,advg_ram_warai"
+      },
       "tags": [
         "ram01",
         "scene",
@@ -31838,9 +31856,9 @@
     "bg_picture": "adv_bg024b_slum",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_odoroku_w",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -31886,7 +31904,24 @@
         "after": 75,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2011
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "L",
+        0.23,
+        -0.18
+      ],
+      "matched_from": [
+        "emilia01",
+        ""
+      ]
     }
   },
   {
@@ -31899,9 +31934,9 @@
     "bg_picture": "adv_bg024b_slum",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "felt01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_felt01_act_suneru_w",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -31947,7 +31982,24 @@
         "after": 325,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "felt01",
+        "clear",
+        0.1081
+      ],
+      "state": [
+        "first",
+        null,
+        "suneru",
+        "L",
+        0.375,
+        -0.2
+      ],
+      "matched_from": [
+        "emilia01",
+        ""
+      ]
     }
   },
   {
@@ -31960,9 +32012,9 @@
     "bg_picture": "adv_bg024b_slum",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "elsa01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_elsa01_face_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -32008,7 +32060,24 @@
         "after": 326,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "elsa01",
+        "scene",
+        0.0553
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "F",
+        0.168,
+        -0.228
+      ],
+      "matched_from": [
+        "emilia01",
+        ""
+      ]
     }
   }
 ]

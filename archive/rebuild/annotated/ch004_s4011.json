@@ -410,7 +410,7 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.0) -0.1 s from the line's text on sb_uP4DUvlElqM|27.667; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.0) -0.1 s from the line's text on sb_uP4DUvlElqM|27.667; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
             "overlay": "archive/detect/quake_review.json",
             "events": [
               "sb_uP4DUvlElqM|27.60"
@@ -594,7 +594,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "これが思いのほか好評で\n今や村ではー大ムーブメントとなっていた。",
+    "msg_text": "これが思いのほか好評で\n今や村では一大ムーブメントとなっていた。",
     "msg_character": "",
     "command": [
       "",
@@ -648,6 +648,14 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "これが思いのほか好評で\n今や村ではー大ムーブメントとなっていた。",
+        "classes": [
+          "dash",
+          "src"
+        ],
+        "evidence": "B"
+      },
       "tags": [
         "",
         "best",
@@ -15969,7 +15977,7 @@
     "voice": "vo_adv_subaru,advk_subaru_kirare02",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "で一も、その上でお願い！\n連れてって！",
+    "msg_text": "でーも、その上でお願い！\n連れてって！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -16031,6 +16039,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "で一も、その上でお願い！\n連れてって！",
+        "classes": [
+          "dash"
+        ],
+        "evidence": "B"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -18517,7 +18532,7 @@
     "bg_picture": "adv_bg118a_arlamvillage",
     "bg_music": "",
     "se": "",
-    "character": "emilia_hood01",
+    "character": "subaru_butler01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -18565,7 +18580,24 @@
         "after": 25,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0342
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "F",
+        0.083,
+        -0.27
+      ],
+      "matched_from": [
+        "emilia_hood01",
+        ""
+      ]
     }
   },
   {
@@ -18578,10 +18610,10 @@
     "bg_picture": "adv_bg079a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "emilia_hood01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
-    "voice": "",
+    "motion": "AC_subaru_butler01_act_shinken,AC_subaru_butler01_face_odoroku2",
+    "voice": "advs_subaru_004hon_010104_01",
     "video": "",
     "talk_chara": "1",
     "msg_text": "――？",
@@ -18624,9 +18656,30 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 158.33-160.07 s that no line held",
         "after": 31,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_subaru_004hon_010104_01 (reading 'ん?', 0.4 s) between advs_emilia_004hon_010103 and advs_wilhelm_004hon_010105; line '――？', text 0.00"
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0477
+      ],
+      "state": [
+        "combo",
+        "shinken",
+        "odoroku2",
+        "F",
+        0.012,
+        0.97
+      ],
+      "matched_from": [
+        "emilia_hood01",
+        ""
+      ]
     }
   },
   {
@@ -18639,9 +18692,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "ram01",
+    "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_act_shinken02_w",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -18687,7 +18740,24 @@
         "after": 44,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0273
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken02",
+        "L",
+        0.051,
+        -0.215
+      ],
+      "matched_from": [
+        "ram01",
+        ""
+      ]
     }
   },
   {
@@ -18700,9 +18770,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_odoroku2_w",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -18748,7 +18818,24 @@
         "after": 48,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0376
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku2",
+        "L",
+        0.202,
+        -0.25
+      ],
+      "matched_from": [
+        "emilia01",
+        ""
+      ]
     }
   },
   {
@@ -18761,7 +18848,7 @@
     "bg_picture": "adv_bg079a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru_butler01",
+    "character": "wilhelm01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -18809,7 +18896,24 @@
         "after": 56,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "wilhelm01",
+        "scene",
+        0.0955
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.048,
+        -0.174
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   }
 ]

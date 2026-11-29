@@ -82,6 +82,7 @@ def sighting(x, video):
 # in no file, the others subtitles).
 LABEL = re.compile(r'^(Com?p?l?e?te|Compl|本編|第.+[章話]|.ルート|「?.ルート)|ルート[:：]|^[（(].{1,8}[)）]?$|^\(|移行$')
 HELD_SHARE = 0.4
+SAVE_EVERY = 50
 _GRAMS = None
 
 
@@ -294,13 +295,19 @@ def main():
     Q.ensure_server()
     print(len(jobs), 'bubbles to read,', len(old), 'kept', flush=True)
     t0, done = time.time(), dict(old)
+
+    def save():
+        tmp = OUT + '.tmp'
+        json.dump(dict(meta=dict(about=__doc__.split(chr(10))[0], read=time.strftime('%Y-%m-%d %H:%M')), lines=done),
+                  open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        os.replace(tmp, OUT)
+    # saved every SAVE_EVERY bubbles: a long run's progress is in the file, and a stopped run keeps what it read
     with concurrent.futures.ThreadPoolExecutor(workers) as ex:
-        for j, r in zip(jobs, ex.map(lambda j: read(j, tries), jobs)):
+        for n, (j, r) in enumerate(zip(jobs, ex.map(lambda j: read(j, tries), jobs)), 1):
             done[f"{j['video']}|{j['start']}"] = r
-    tmp = OUT + '.tmp'
-    json.dump(dict(meta=dict(about=__doc__.split('\n')[0], read=time.strftime('%Y-%m-%d %H:%M')), lines=done),
-              open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    os.replace(tmp, OUT)
+            if n % SAVE_EVERY == 0:
+                save()
+    save()
     print(collections.Counter(e['status'] for e in done.values()), f'{time.time() - t0:.0f} s')
 
 

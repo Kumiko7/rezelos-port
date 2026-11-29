@@ -2,7 +2,7 @@
 
 The checklist in `x4-chapter-pipeline.md` ("What stays manual, per chapter"), steps 1-6, on chapter 4 (第3章前編
 失墜と迷走の王都, 38 sections) after its lane finished; then step 7's effect items (quakes, flashes, white sweeps,
-sounds), decided here on the sheets instead of by the Haiku stage. Chapter 4 is locked: `LOCKED` in
+sounds), decided here on the sheets. Chapter 4 is locked: `LOCKED` in
 `apply_detections.py` covers `ch00[0-4]` (143 sections). Backup: `archive/backup/ch4_manual_20261129_1732` (annotated,
 scenario, `lines.json`, the lock, and the review overlays before step 7).
 
@@ -14,7 +14,7 @@ scenario, `lines.json`, the lock, and the review overlays before step 7).
 | 4 Fog | 7 labels undecided | 7 black screens (`NOT_FOG`), 0 fog episodes |
 | 5 Locks | key 108301 locked nothing | 4012:329's IF option carries 108301 |
 | 6 Lock | - | applied twice (identical), structure, field diff, relocked |
-| 7 Effects | 154 quakes, 22 white sweeps, 4 flashes, 3 sounds | 1 quake (4071 #4, unclear), 3 sounds left |
+| 7 Effects | 154 quakes, 22 white sweeps, 4 flashes, 3 sounds | 0 quakes (4071 #4 and 14 later events decided, below), 3 sounds left |
 
 ## Step 2: dead ends, lost lines, junk lines
 
@@ -80,7 +80,7 @@ then `review_commands.py --chapter 4` (reviewer: Claude (Opus), 2026-11-29).
 
 - Quakes: 153 decided. Accept when the whole picture zigzags across the band at the tick; reject cuts through black,
   fades, a moving event picture between black sides, pans, flat screens. A second event on the same line 0.2-0.3 s after
-  an accepted one is the same shake (rejected as a duplicate). 4071 #4 (sparks over an orange scene) is left open.
+  an accepted one is the same shake (rejected as a duplicate). 4071 #4 (sparks over an orange scene) was left open, then rejected (no zigzag of the whole picture).
 - White sweeps (22) and flashes: a whole-panel white that returns to the scene is `flash02`; white into a skill cut-in or
   a battle is `battle`; a blue slash arc with an impact is `fx_zangeki02` (4513:145's sound wilhelm_attack01 matched that
   effect in the library, and the arc is the same). Two flash candidates showed nothing (`none`).
@@ -88,9 +88,20 @@ then `review_commands.py --chapter 4` (reviewer: Claude (Opus), 2026-11-29).
   candidate (its line now has a known effect), so the verdict did not land. One effect, open.
 - The three sounds (crowd05_joy, crowd04_cheer, wilhelm_attack01) are decided on their strips, but `fx_review.py sounds`
   takes verdicts only with `--review`, and by then the white sweeps had given their lines an effect, so they were no
-  longer candidates: open. Decide sounds and flash01 before the whites (the x4 note's step 7 has the order).
+  longer candidates: open. Decide sounds and flash01 before the whites (the x4 note's step 6 has the order).
 
-Left for the Haiku stage: the 54 held text fixes (`tail_del_other` 43, `weak_evidence` 11).
+### Held text fixes and the later quake events (2026-11-29, after the missing lines)
+
+- All 118 held text fixes decided on their sheets (`archive/detect/text_review_ch4/`): `tail_del_other` 43,
+  `weak_evidence` 11, `dash` 64. The dash class is judged by the language (一 in 一大 / 一刻 / 一礼, ー in でーも / すごー,
+  ― at a line's end) with the frame for the glyph. 41 applied (6 with ― doubled to ―― as the bubbles show; 2 corrected:
+  4412's 『怠惰』 bracket, 4081's hiragana へ); 77 held, because a later reading had already settled the published
+  line and the fix would have undone it (doubled dashes, 「気安く」).
+- 14 quake events no one had decided: 8 in 4061's rebuilt first scene, 6 where an inserted line made a new line window
+  (4013, 4041, 4091, 4102). 7 accepted, 7 rejected (two duplicates 0.2 s after an accepted shake, a picture between
+  black sides, a bright arc, a sliding panel, a sweeping shape). `detect_quake.py review --chapter N --band --verdicts` takes the
+  whole chapter's verdicts: feed it every section's `quake_verdicts.json` merged (`archive/review/quake_verdicts_ch4.json`);
+  one section's file alone leaves the others open.
 
 ## Checks
 

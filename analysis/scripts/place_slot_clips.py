@@ -15,7 +15,7 @@ replaced, as the client plays one voice per line):
         other option's path (3022's advs_subaru_101hon_020518_01 on line 99).
 Readings Whisper invents on near-silence (ご視聴ありがとうございました, empty) count as no reading.
 
-Writes `lines` overrides (set voice, tag voice-slot-chN) into analysis/overrides/lines.json, replacing that tag's
+Writes `lines` overrides (set voice, tag voice-slot-chN) into analysis/overrides/lines.json, added to that tag's
 entries. Run voice_skeleton.py first (system Python), then this, then apply_detections.py (--relock for a locked
 chapter) and diff_fields.py: only `voice` may move.
 
@@ -124,10 +124,17 @@ def main():
     for e in out:
         print(f"  {e['section'][7:11]}:{e['scenario_id']:<4} {e['reason'][:150]}")
     if a.write:
+        # added to the tag's earlier entries, not in place of them: a clip an earlier run placed is applied, so the
+        # skeleton counts it as placed and this run does not place it again (2026-11-29: a rerun for the 838 new lines
+        # would have dropped chapters 3-4's 53 placements). An earlier entry for the same line wins.
         o = json.load(open(OVR, encoding='utf-8'))
-        o['lines'] = [e for e in o['lines'] if e.get('tag') != tag] + out
-        json.dump(o, open(OVR, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
-        print('->', OVR)
+        line = lambda e: (e['section'], e.get('scenario_id'), e.get('video'), e.get('t'))
+        have = {line(e) for e in o['lines'] if e.get('tag') == tag}
+        o['lines'] += [e for e in out if line(e) not in have]
+        tmp = OVR + '.tmp'
+        json.dump(o, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        os.replace(tmp, OVR)
+        print('->', OVR, len([e for e in out if line(e) not in have]), 'added')
 
 
 _SPEAKERS = None

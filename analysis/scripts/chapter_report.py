@@ -11,7 +11,7 @@ Sections of the report:
                   使用人の日々; chapter 3's 第12話 recordings read as 3047 / 3049). A rebuild fixes these, not an override
   left to review  what no measured rule decided: quake events without a verdict, flash / white / sound entries
                   unreviewed or unclear, text fixes held for review, fog labels with no fog decision. These go to the
-                  Haiku stage (review_lines.py) after the lock
+                  the manual pass's step 6 (review_lines.py events / effects, x4-chapter-pipeline.md)
 
 usage: chapter_report.py <N> [--out archive/detect/batch/ch<N>/report.txt]
        chapter_report.py wrong-sections <annotated dir> <N>      the wrong-section check alone (any annotated copy)
@@ -180,7 +180,7 @@ def report(n):
                     used |= {c.strip() for c in v.replace('\n', ',').split(',') if c.strip()}
         rows.append(f'story voice clips played nowhere: {len(clips - used)} of {len(clips)} (place_slot_clips.py --chapter {n})')
     lt = left_to_review(n)
-    rows.append(f'left to review (Haiku stage): {sum(lt.values())}')
+    rows.append(f'left to review (manual pass, x4 step 6): {sum(lt.values())}')
     rows += [f'  {k}: {v}' for k, v in sorted(lt.items())]
     return rows
 

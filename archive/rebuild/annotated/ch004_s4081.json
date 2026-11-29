@@ -2452,7 +2452,7 @@
     "voice": "vo_adv_crusch,advk_crusch_toou",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "もうーつ問おう、ナツキ・スバル。\n卿が、白鯨が現れると知っている、\nその根拠は？",
+    "msg_text": "もう一つ問おう、ナツキ・スバル。\n卿が、白鯨が現れると知っている、\nその根拠は？",
     "msg_character": "クルシュ",
     "command": [
       "",
@@ -2526,6 +2526,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "もうーつ問おう、ナツキ・スバル。\n卿が、白鯨が現れると知っている、\nその根拠は？",
+        "classes": [
+          "dash",
+          "src"
+        ],
+        "evidence": "B"
+      },
       "tags": [
         "crusch01",
         "clear",
@@ -6723,7 +6731,7 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 14 frames, peak-to-peak 15.7) +2.0 s from the line's text on sb__jvB580usDY|299.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "note": "card quake (horizontal, 14 frames, peak-to-peak 15.7) +2.0 s from the line's text on sb__jvB580usDY|299.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
             "overlay": "archive/detect/quake_review.json",
             "events": [
               "sb__jvB580usDY|301.00"
@@ -12659,7 +12667,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "フェリス、こいつにする。ー目惚れだ",
+    "msg_text": "フェリス、こいつにする。一目惚れだ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -12725,6 +12733,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "フェリス、こいつにする。ー目惚れだ",
+        "classes": [
+          "dash",
+          "src"
+        ],
+        "evidence": "B"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -12960,7 +12976,7 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 4 frames, peak-to-peak 18.5) +3.5 s from the line's text on sb__jvB580usDY|684.833; 2 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "note": "card quake (horizontal, 4 frames, peak-to-peak 18.5) +3.5 s from the line's text on sb__jvB580usDY|684.833; 2 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
             "overlay": "archive/detect/quake_review.json",
             "events": [
               "sb__jvB580usDY|688.37",
@@ -20311,7 +20327,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "へ、へえ、そうなんだあ。\nそれは知らなかったなあ。知らなかったなぁぐ",
+    "msg_text": "へ、へぇ、そうなんだぁ。\nそれは知らなかったなぁ。知らなかったなぁ",
     "msg_character": "スバル",
     "command": [
       "",
@@ -20370,6 +20386,15 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "へ、へえ、そうなんだあ。\nそれは知らなかったなあ。知らなかったなぁぐ",
+        "classes": [
+          "sub_other",
+          "tail_del_other",
+          "あ>ぁ"
+        ],
+        "evidence": "B"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -20695,9 +20720,9 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "rem_ogre_normal01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_rem_ogre_normal01_act_egao",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -20743,7 +20768,24 @@
         "after": 84,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "rem_ogre_normal01",
+        "scene",
+        0.0708
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "A",
+        0.166,
+        -0.401
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -20756,9 +20798,9 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "rem_pokerface01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_rem_pokerface01_act_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -20804,7 +20846,24 @@
         "after": 210,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "rem_pokerface01",
+        "best",
+        0.005
+      ],
+      "state": [
+        "review",
+        null,
+        "punpun",
+        "L",
+        0.034,
+        0.525
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -20819,7 +20878,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -20865,7 +20924,24 @@
         "after": 211,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "override",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1634
+      ],
+      "state": [
+        "tie",
+        null,
+        "tameiki",
+        "A",
+        0.006,
+        0.97
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -20878,9 +20954,9 @@
     "bg_picture": "adv_bg123d_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "wilhelm01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -20926,7 +21002,24 @@
         "after": 6,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1039
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.027,
+        -0.258
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -20941,7 +21034,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_face_odoroku",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -20987,7 +21080,24 @@
         "after": 213,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "override",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2778
+      ],
+      "state": [
+        "review",
+        null,
+        "odoroku",
+        "F",
+        0.015,
+        0.927
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -21047,7 +21157,12 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py corrected): a reading unit at 121.5-124.167 s that no line held",
         "after": 29,
         "branch": 0
-      }
+      },
+      "tags": [
+        "",
+        "clear",
+        0.5483
+      ]
     }
   },
   {
@@ -21108,7 +21223,20 @@
         "after": 31,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "override",
+      "tags": [
+        "crusch01",
+        "clear",
+        0.4862
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.051,
+        -0.269
+      ]
     }
   },
   {
@@ -21121,9 +21249,9 @@
     "bg_picture": "adv_bg123d_crusch",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "rem_pokerface01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_rem_pokerface01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -21169,7 +21297,24 @@
         "after": 48,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "rem_pokerface01",
+        "best",
+        0.0719
+      ],
+      "state": [
+        "tie",
+        null,
+        "tameiki",
+        "A",
+        0.01,
+        0.975
+      ],
+      "matched_from": [
+        "anastasia01",
+        ""
+      ]
     }
   },
   {
@@ -21182,7 +21327,7 @@
     "bg_picture": "adv_bg123d_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "crusch01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -21230,7 +21375,24 @@
         "after": 58,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "crusch01",
+        "clear",
+        0.4833
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.048,
+        -0.258
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -21243,9 +21405,9 @@
     "bg_picture": "adv_bg122a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "patrasche01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_patrasche01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -21290,7 +21452,25 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 652.53-653.8 s that no line held",
         "after": 120,
         "branch": 0
-      }
+      },
+      "tags": [
+        "patrasche01",
+        "clear",
+        0.4252
+      ],
+      "shown": "tags",
+      "state": [
+        "tie",
+        null,
+        "unazuku",
+        "L",
+        0.0,
+        0.988
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -21351,7 +21531,20 @@
         "after": 129,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "override",
+      "tags": [
+        "rom01",
+        "open",
+        0.0792
+      ],
+      "state": [
+        "empty",
+        null,
+        "uru",
+        "A",
+        0.0,
+        0.001
+      ]
     }
   },
   {
@@ -21364,9 +21557,9 @@
     "bg_picture": "adv_bg125d_crusch",
     "bg_music": "",
     "se": "",
-    "character": "ricardo01",
+    "character": "rem_pokerface01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_rem_pokerface01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -21412,7 +21605,24 @@
         "after": 140,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "rem_pokerface01",
+        "best",
+        0.0679
+      ],
+      "state": [
+        "tie",
+        null,
+        "unazuku",
+        "A",
+        0.002,
+        0.981
+      ],
+      "matched_from": [
+        "ricardo01",
+        ""
+      ]
     }
   },
   {
@@ -21425,9 +21635,9 @@
     "bg_picture": "adv_bg125d_crusch",
     "bg_music": "",
     "se": "",
-    "character": "conwood01",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_face_odoroku",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -21473,7 +21683,24 @@
         "after": 168,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2967
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "F",
+        0.047,
+        -0.299
+      ],
+      "matched_from": [
+        "conwood01",
+        ""
+      ]
     }
   },
   {
@@ -21546,9 +21773,9 @@
     "bg_picture": "adv_bg125d_crusch",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -21593,7 +21820,25 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 878.4-879.6 s that no line held",
         "after": 173,
         "branch": 0
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2828
+      ],
+      "shown": "tags",
+      "state": [
+        "wide",
+        null,
+        "tameiki",
+        "A",
+        0.027,
+        0.946
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -21608,7 +21853,7 @@
     "se": "",
     "character": "anastasia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_anastasia01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -21654,7 +21899,24 @@
         "after": 175,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "override",
+      "tags": [
+        "anastasia01",
+        "clear",
+        0.3114
+      ],
+      "state": [
+        "wide",
+        null,
+        "tameiki",
+        "A",
+        0.086,
+        0.933
+      ],
+      "matched_from": [
+        "anastasia01",
+        ""
+      ]
     }
   }
 ]

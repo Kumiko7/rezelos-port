@@ -3430,7 +3430,7 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 9 frames, peak-to-peak 12.2) -0.1 s from the line's text on sb_VL9WK-xQWr4|150.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 12.2) -0.1 s from the line's text on sb_VL9WK-xQWr4|150.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
             "overlay": "archive/detect/quake_review.json",
             "events": [
               "sb_VL9WK-xQWr4|149.90"
@@ -3790,7 +3790,7 @@
     "command": [
       "",
       "",
-      "quake,cardquake<br>wait,2000<br>se,explosion_l01"
+      "wait,2000<br>se,explosion_l01"
     ],
     "branch_list": [
       {
@@ -3855,23 +3855,8 @@
         "",
         ""
       ],
+      "data_se_field": "explosion_l01",
       "commands": [
-        {
-          "slot": 2,
-          "command": "quake,cardquake",
-          "class": "quake",
-          "confidence": "medium",
-          "evidence": {
-            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.7) +3.0 s from the line's text on sb_VL9WK-xQWr4|169.333; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
-            "overlay": "archive/detect/quake_review.json",
-            "events": [
-              "sb_VL9WK-xQWr4|172.37"
-            ],
-            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
-            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
-          },
-          "source": "archive/detect/commands.json"
-        },
         {
           "slot": 2,
           "command": "wait,2000",
@@ -3901,7 +3886,6 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
-      "data_se_field": "explosion_l01",
       "tags": [
         "roswaal01",
         "scene",
@@ -7579,7 +7563,7 @@
     "voice": "advs_emilia_004hon_020331",
     "video": "",
     "talk_chara": "0\n1",
-    "msg_text": "エリオール大森林の永久凍士の世界で\n長い時間を過ごし、\n火のマナを司る大精霊パックを従える一",
+    "msg_text": "エリオール大森林の永久凍土の世界で\n長い時間を過ごし、\n火のマナを司る大精霊パックを従える――",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -7643,6 +7627,14 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "エリオール大森林の永久凍士の世界で\n長い時間を過ごし、\n火のマナを司る大精霊パックを従える一",
+        "classes": [
+          "dash",
+          "sub_other"
+        ],
+        "evidence": "B"
+      },
       "tags": [
         "emilia01",
         "scene",
@@ -11798,9 +11790,9 @@
     "bg_picture": "adv_bg171a_castle",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_act_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -11845,7 +11837,25 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 9.93-11.4 s that no line held",
         "after": 2,
         "branch": 0
-      }
+      },
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0107
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "L",
+        0.052,
+        -0.227
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -11858,9 +11868,9 @@
     "bg_picture": "adv_bg171a_castle",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -11905,7 +11915,25 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 30.0-31.07 s that no line held",
         "after": 8,
         "branch": 0
-      }
+      },
+      "tags": [
+        "subaru_butler01",
+        "clear",
+        0.158
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "syosou",
+        "L",
+        0.287,
+        -0.168
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -11918,9 +11946,9 @@
     "bg_picture": "adv_bg171a_castle",
     "bg_music": "",
     "se": "",
-    "character": "reinhard_formal01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_oioi,AC_subaru_butler01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -11966,7 +11994,24 @@
         "after": 11,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0573
+      ],
+      "state": [
+        "combo",
+        "oioi",
+        "shinken",
+        "F",
+        0.029,
+        0.97
+      ],
+      "matched_from": [
+        "reinhard_formal01",
+        ""
+      ]
     }
   },
   {
@@ -11979,9 +12024,9 @@
     "bg_picture": "adv_bg171a_castle",
     "bg_music": "",
     "se": "",
-    "character": "roswaal01",
+    "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_act_shinken02_w",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -12027,7 +12072,24 @@
         "after": 14,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0179
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken02",
+        "L",
+        0.057,
+        -0.215
+      ],
+      "matched_from": [
+        "roswaal01",
+        ""
+      ]
     }
   },
   {
@@ -12040,7 +12102,7 @@
     "bg_picture": "adv_bg171a_castle",
     "bg_music": "",
     "se": "",
-    "character": "bordeaux01",
+    "character": "emilia01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -12088,7 +12150,24 @@
         "after": 27,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0011
+      ],
+      "state": [
+        "first",
+        null,
+        "normal_soft",
+        "L",
+        0.086,
+        -0.199
+      ],
+      "matched_from": [
+        "bordeaux01",
+        ""
+      ]
     }
   },
   {
@@ -12101,7 +12180,7 @@
     "bg_picture": "adv_bg171a_castle",
     "bg_music": "",
     "se": "",
-    "character": "roswaal01",
+    "character": "emilia01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -12149,7 +12228,24 @@
         "after": 29,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0035
+      ],
+      "state": [
+        "first",
+        null,
+        "normal02",
+        "F",
+        0.074,
+        -0.223
+      ],
+      "matched_from": [
+        "roswaal01",
+        ""
+      ]
     }
   },
   {
@@ -12162,7 +12258,7 @@
     "bg_picture": "adv_bg171a_castle",
     "bg_music": "",
     "se": "",
-    "character": "roswaal01",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -12210,7 +12306,12 @@
         "after": 34,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "",
+        "clear",
+        0.5385
+      ]
     }
   },
   {
@@ -12223,9 +12324,9 @@
     "bg_picture": "adv_bg171a_castle",
     "bg_music": "",
     "se": "",
-    "character": "roswaal01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_bikkuri_w",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -12233,7 +12334,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -12271,7 +12372,47 @@
         "after": 41,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 7.7) -0.4 s from the line's text on sb_VL9WK-xQWr4|172.730; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_VL9WK-xQWr4|172.37"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "subaru_butler01",
+        "clear",
+        0.1928
+      ],
+      "state": [
+        "first",
+        null,
+        "bikkuri",
+        "L",
+        0.437,
+        -0.191
+      ],
+      "matched_from": [
+        "roswaal01",
+        ""
+      ]
     }
   },
   {
@@ -12284,9 +12425,9 @@
     "bg_picture": "adv_bg171a_castle",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_act_shinken02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -12331,7 +12472,25 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 184.07-184.87 s that no line held",
         "after": 44,
         "branch": 0
-      }
+      },
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0175
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "shinken02",
+        "L",
+        0.058,
+        -0.215
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -12344,9 +12503,9 @@
     "bg_picture": "adv_bg171a_castle",
     "bg_music": "",
     "se": "",
-    "character": "pack01",
+    "character": "bordeaux01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_bordeaux01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -12392,7 +12551,24 @@
         "after": 58,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "bordeaux01",
+        "clear",
+        0.4223
+      ],
+      "state": [
+        "tie",
+        null,
+        "unazuku",
+        "A",
+        0.0,
+        0.954
+      ],
+      "matched_from": [
+        "pack01",
+        ""
+      ]
     }
   },
   {
@@ -12405,9 +12581,9 @@
     "bg_picture": "adv_bg171a_castle",
     "bg_music": "",
     "se": "",
-    "character": "pack01",
+    "character": "bordeaux01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_bordeaux01_act_odoroku_w",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -12453,7 +12629,24 @@
         "after": 60,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "bordeaux01",
+        "clear",
+        0.3897
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "L",
+        0.192,
+        -0.38
+      ],
+      "matched_from": [
+        "pack01",
+        ""
+      ]
     }
   },
   {
@@ -12466,9 +12659,9 @@
     "bg_picture": "adv_bg171a_castle",
     "bg_music": "",
     "se": "",
-    "character": "bordeaux01",
+    "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_act_kanashimu_w",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -12514,7 +12707,24 @@
         "after": 103,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.016
+      ],
+      "state": [
+        "first",
+        null,
+        "kanashimu",
+        "L",
+        0.063,
+        -0.178
+      ],
+      "matched_from": [
+        "bordeaux01",
+        ""
+      ]
     }
   },
   {
@@ -12527,9 +12737,9 @@
     "bg_picture": "adv_bg171a_castle",
     "bg_music": "",
     "se": "",
-    "character": "bordeaux01",
+    "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_act_odoroku",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -12575,7 +12785,24 @@
         "after": 105,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0291
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "L",
+        0.033,
+        -0.441
+      ],
+      "matched_from": [
+        "bordeaux01",
+        ""
+      ]
     }
   }
 ]

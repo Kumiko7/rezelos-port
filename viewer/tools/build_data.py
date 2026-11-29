@@ -8,7 +8,7 @@
 
 usage: build_data.py
 """
-import glob, json, os, re, shutil, sys
+import collections, glob, json, os, re, shutil, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 A = os.path.join(ROOT, 'archive')
@@ -351,8 +351,19 @@ def main():
     for f in ['scene_cards.json', 'scene_cards_sb.json'] + sorted(os.path.basename(p) for p in glob.glob(os.path.join(A, 'scene_cards_s[bt]_ch*.json'))):
         if os.path.exists(os.path.join(A, f)):
             cards.update(json.load(open(os.path.join(A, f), encoding='utf-8')))
+    # the bubbles the reader missed and read_hidden_lines.py read (2026-11-29, docs/notes/line-gaps.md): their run is
+    # their span, so the frame store stores their moments and the matchers end them where the bubble ends
+    hidden = collections.defaultdict(list)
+    hp = os.path.join(A, 'detect', 'hidden_lines.json')
+    if os.path.exists(hp):
+        for k, e in json.load(open(hp, encoding='utf-8'))['lines'].items():
+            if e.get('apply') and not e.get('unit'):
+                hidden[k.split('|')[0]].append({'start': e['start'], 'end': e['end'], 'name': e['speaker'], 'text': e['text'],
+                                                'box': [0, 0], 'extras': ['hidden line']})
     for v in titles:
         units = json.load(open(os.path.join(A, 'ocr_units', v + '.json'), encoding='utf-8'))
+        if hidden.get(v):
+            units = sorted(units + hidden[v], key=lambda u: u['start'])
         write_json(os.path.join(OUT, 'reference', v + '.json'),
                    {'video': v, 'cards': cards.get(v, []),
                     'lines': [{'t': u['start'], 'end': u['end'], 'name': u['name'], 'text': u['text'], 'box': u['box'],

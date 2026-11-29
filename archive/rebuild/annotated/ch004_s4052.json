@@ -6128,7 +6128,7 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.0) -0.2 s from the line's text on sb_bouFFKq98Oo|206.000; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.0) -0.2 s from the line's text on sb_bouFFKq98Oo|206.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
             "overlay": "archive/detect/quake_review.json",
             "events": [
               "sb_bouFFKq98Oo|205.80"
@@ -6344,7 +6344,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "そして、スバルが言葉を並べ立て、\n結論に至るまで数分一",
+    "msg_text": "そして、スバルが言葉を並べ立て、\n結論に至るまで数分――",
     "msg_character": "",
     "command": [
       "",
@@ -6398,6 +6398,13 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "そして、スバルが言葉を並べ立て、\n結論に至るまで数分一",
+        "classes": [
+          "dash"
+        ],
+        "evidence": "B"
+      },
       "tags": [
         "",
         "clear",
@@ -8761,7 +8768,7 @@
     "command": [
       "",
       "",
-      "quake,cardquake"
+      ""
     ],
     "branch_list": [
       {
@@ -8818,30 +8825,6 @@
         ],
         "evidence": "Q"
       },
-      "data_command": [
-        "",
-        "",
-        ""
-      ],
-      "commands": [
-        {
-          "slot": 2,
-          "command": "quake,cardquake",
-          "class": "quake",
-          "confidence": "medium",
-          "evidence": {
-            "note": "card quake (horizontal, 7 frames, peak-to-peak 8.1) +3.1 s from the line's text on sb_bouFFKq98Oo|339.333; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
-            "overlay": "archive/detect/quake_review.json",
-            "events": [
-              "sb_bouFFKq98Oo|342.47",
-              "sb_bouFFKq98Oo|343.93"
-            ],
-            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
-            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
-          },
-          "source": "archive/detect/commands.json"
-        }
-      ],
       "tags": [
         "",
         "clear",
@@ -11246,7 +11229,7 @@
     "command": [
       "",
       "",
-      "quake,cardquake"
+      ""
     ],
     "branch_list": [
       {
@@ -11303,31 +11286,6 @@
         ],
         "evidence": "Q"
       },
-      "data_command": [
-        "",
-        "",
-        ""
-      ],
-      "commands": [
-        {
-          "slot": 2,
-          "command": "quake,cardquake",
-          "class": "quake",
-          "confidence": "medium",
-          "evidence": {
-            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.7) +2.8 s from the line's text on sb_bouFFKq98Oo|441.333; 3 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
-            "overlay": "archive/detect/quake_review.json",
-            "events": [
-              "sb_bouFFKq98Oo|444.17",
-              "sb_bouFFKq98Oo|444.37",
-              "sb_bouFFKq98Oo|445.37"
-            ],
-            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
-            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
-          },
-          "source": "archive/detect/commands.json"
-        }
-      ],
       "tags": [
         "",
         "clear",
@@ -12435,7 +12393,7 @@
     "character": "mimi01",
     "character_image": "",
     "motion": "AC_mimi01_act_nayamu",
-    "voice": "",
+    "voice": "advs_mimi_004hon_05020_02",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "おにーさん！　すご一痛そー！\nだいじょびー？",
@@ -12510,6 +12468,12 @@
           "ins:！"
         ],
         "evidence": "Q"
+      },
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_mimi_004hon_05020_02 (reading 'お兄さん、すごい痛そう。大丈夫?', 3.3 s) between advs_mimi_004hon_05020_01 and advs_subaru_004hon_05020_02; line 'おにーさん！\\u3000すご一痛そー！\\nだいじょび', text 0.52"
       },
       "tags": [
         "mimi01",
@@ -21725,7 +21689,7 @@
     "command": [
       "",
       "",
-      "quake,cardquake"
+      ""
     ],
     "branch_list": [
       {
@@ -21780,29 +21744,6 @@
       },
       "data_bg_music": "",
       "data_se": "",
-      "data_command": [
-        "",
-        "",
-        ""
-      ],
-      "commands": [
-        {
-          "slot": 2,
-          "command": "quake,cardquake",
-          "class": "quake",
-          "confidence": "medium",
-          "evidence": {
-            "note": "card quake (horizontal, 3 frames, peak-to-peak 4.8) +2.8 s from the line's text on sb_bouFFKq98Oo|875.167; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
-            "overlay": "archive/detect/quake_review.json",
-            "events": [
-              "sb_bouFFKq98Oo|877.97"
-            ],
-            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
-            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
-          },
-          "source": "archive/detect/commands.json"
-        }
-      ],
       "tags": [
         "anastasia_private01",
         "clear",
@@ -25988,9 +25929,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "rem01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_rem01_face_odoroku",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -26036,7 +25977,24 @@
         "after": 27,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "rem01",
+        "best",
+        0.0107
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "F",
+        0.036,
+        -0.212
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -26051,7 +26009,7 @@
     "se": "",
     "character": "al01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_al01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -26097,7 +26055,24 @@
         "after": 37,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "override",
+      "tags": [
+        "al01",
+        "clear",
+        0.2319
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "A",
+        0.349,
+        -0.301
+      ],
+      "matched_from": [
+        "al01",
+        ""
+      ]
     }
   },
   {
@@ -26110,9 +26085,9 @@
     "bg_picture": "adv_bg062d_barielle",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_odoroku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -26157,7 +26132,25 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 208.47-209.27 s that no line held",
         "after": 61,
         "branch": 0
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2781
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "L",
+        0.205,
+        -0.196
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -26170,9 +26163,9 @@
     "bg_picture": "adv_bg062d_barielle",
     "bg_music": "",
     "se": "",
-    "character": "priscilla_nemaki01",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -26218,7 +26211,24 @@
         "after": 68,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2426
+      ],
+      "state": [
+        "first",
+        null,
+        "syosou",
+        "L",
+        0.264,
+        -0.186
+      ],
+      "matched_from": [
+        "priscilla_nemaki01",
+        ""
+      ]
     }
   },
   {
@@ -26291,9 +26301,9 @@
     "bg_picture": "adv_bg062d_barielle",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_bikkuri_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -26301,8 +26311,8 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
-      ""
+      "quake,cardquake",
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -26338,7 +26348,66 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 342.87-343.93 s that no line held",
         "after": 88,
         "branch": 0
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 8.1) -0.4 s from the line's text on sb_bouFFKq98Oo|342.870; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_bouFFKq98Oo|342.47",
+              "sb_bouFFKq98Oo|343.93"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.3) +1.1 s from the line's text on sb_bouFFKq98Oo|342.870; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_bouFFKq98Oo|342.47",
+              "sb_bouFFKq98Oo|343.93"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2609
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "bikkuri",
+        "L",
+        0.421,
+        -0.204
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -26351,9 +26420,9 @@
     "bg_picture": "adv_bg062d_barielle",
     "bg_music": "",
     "se": "",
-    "character": "priscilla_nemaki01",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_normal_w,AC_subaru01_face_odoroku",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -26399,7 +26468,24 @@
         "after": 90,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru01",
+        "scene",
+        0.0479
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "F",
+        0.052,
+        -0.275
+      ],
+      "matched_from": [
+        "priscilla_nemaki01",
+        ""
+      ]
     }
   },
   {
@@ -26412,9 +26498,9 @@
     "bg_picture": "adv_bg062d_barielle",
     "bg_music": "",
     "se": "",
-    "character": "priscilla_nemaki01",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -26460,7 +26546,24 @@
         "after": 106,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2355
+      ],
+      "state": [
+        "first",
+        null,
+        "syosou",
+        "A",
+        0.256,
+        -0.196
+      ],
+      "matched_from": [
+        "priscilla_nemaki01",
+        ""
+      ]
     }
   },
   {
@@ -26521,7 +26624,20 @@
         "after": 108,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "override",
+      "tags": [
+        "priscilla_nemaki01",
+        "clear",
+        0.3842
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.02,
+        -0.209
+      ]
     }
   },
   {
@@ -26534,9 +26650,9 @@
     "bg_picture": "adv_bg062d_barielle",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_bikkuri_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -26544,8 +26660,8 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
-      ""
+      "quake,cardquake",
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -26581,7 +26697,68 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 444.6-445.33 s that no line held",
         "after": 112,
         "branch": 0
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.7) -0.4 s from the line's text on sb_bouFFKq98Oo|444.600; 3 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_bouFFKq98Oo|444.17",
+              "sb_bouFFKq98Oo|444.37",
+              "sb_bouFFKq98Oo|445.37"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.3) +0.8 s from the line's text on sb_bouFFKq98Oo|444.600; 3 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_bouFFKq98Oo|444.17",
+              "sb_bouFFKq98Oo|444.37",
+              "sb_bouFFKq98Oo|445.37"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2705
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "bikkuri",
+        "L",
+        0.409,
+        -0.214
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -26594,9 +26771,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "al01",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_nayamu,AC_subaru01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -26642,7 +26819,24 @@
         "after": 118,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1359
+      ],
+      "state": [
+        "tie",
+        "nayamu",
+        "shinken",
+        "F",
+        0.004,
+        0.955
+      ],
+      "matched_from": [
+        "al01",
+        ""
+      ]
     }
   },
   {
@@ -26655,9 +26849,9 @@
     "bg_picture": "adv_bg013a_street",
     "bg_music": "",
     "se": "",
-    "character": "anastasia_private01",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_odoroku",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -26703,7 +26897,24 @@
         "after": 128,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1631
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "A",
+        0.198,
+        -0.272
+      ],
+      "matched_from": [
+        "anastasia_private01",
+        ""
+      ]
     }
   },
   {
@@ -26716,9 +26927,9 @@
     "bg_picture": "adv_bg057a1_cafeteria",
     "bg_music": "",
     "se": "",
-    "character": "anastasia_private01",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_face_kuyashii",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -26764,7 +26975,24 @@
         "after": 210,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1823
+      ],
+      "state": [
+        "first",
+        null,
+        "kuyashii",
+        "F",
+        0.061,
+        -0.257
+      ],
+      "matched_from": [
+        "anastasia_private01",
+        ""
+      ]
     }
   },
   {
@@ -26777,9 +27005,9 @@
     "bg_picture": "adv_bg057a1_cafeteria",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_ikaru_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -26787,7 +27015,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -26824,7 +27052,48 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 878.27-879.2 s that no line held",
         "after": 213,
         "branch": 0
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 3 frames, peak-to-peak 4.8) -0.3 s from the line's text on sb_bouFFKq98Oo|878.270; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_bouFFKq98Oo|877.97"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2053
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "L",
+        0.218,
+        -0.248
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -26837,9 +27106,9 @@
     "bg_picture": "adv_bg057a1_cafeteria",
     "bg_music": "",
     "se": "",
-    "character": "anastasia_private01",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -26885,7 +27154,24 @@
         "after": 221,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1526
+      ],
+      "state": [
+        "first",
+        null,
+        "syosou",
+        "L",
+        0.212,
+        -0.252
+      ],
+      "matched_from": [
+        "anastasia_private01",
+        ""
+      ]
     }
   },
   {
@@ -26898,7 +27184,7 @@
     "bg_picture": "adv_bg057a1_cafeteria",
     "bg_music": "",
     "se": "",
-    "character": "anastasia_private01",
+    "character": "subaru01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -26946,7 +27232,24 @@
         "after": 227,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1336
+      ],
+      "state": [
+        "first",
+        null,
+        "syosou",
+        "L",
+        0.217,
+        -0.248
+      ],
+      "matched_from": [
+        "anastasia_private01",
+        ""
+      ]
     }
   },
   {
@@ -26959,7 +27262,7 @@
     "bg_picture": "adv_bg057a1_cafeteria",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "subaru01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -27006,7 +27309,25 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 961.27-962.4 s that no line held",
         "after": 237,
         "branch": 0
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.16
+      ],
+      "shown": "tags",
+      "state": [
+        "wide",
+        null,
+        "syosou",
+        "A",
+        0.011,
+        0.933
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -27019,9 +27340,9 @@
     "bg_picture": "adv_bg057a1_cafeteria",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "rem_pokerface01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_rem_pokerface01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -27066,7 +27387,25 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 1020.13-1021.33 s that no line held",
         "after": 253,
         "branch": 0
-      }
+      },
+      "tags": [
+        "rem_pokerface01",
+        "scene",
+        0.0363
+      ],
+      "shown": "tags",
+      "state": [
+        "review",
+        null,
+        "unazuku",
+        "A",
+        0.023,
+        0.897
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   }
 ]

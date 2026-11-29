@@ -1,19 +1,10 @@
-# X4: a chapter's automated heavy stages, and what stays manual (2026-11-19, updated 2026-11-23)
+# X4: a chapter's automated heavy stages, and what stays manual (2026-11-19, updated 2026-11-29)
 
 `batch.bat` runs chapters 2-8 through the machine-heavy part of the pipeline, one chapter at a time, in order. A
 chapter is finished before the next one starts. This note is the checklist for each chapter: what the batch has done,
 and what a session still has to do by hand.
 
 ## What the batch does (automated)
-
-**Chapters finished before the matchers (0-4).** The chapters lane first runs `chapter_pipeline.py rematch 01`, and `rematch N` when a
-finished chapter's turn comes: backup (`archive/backup/chN_rematch_<stamp>/`), frame store, tags, states, publish, `check_structure.py`,
-`diff_fields.py`, `states_report.py`. Once each (`rematch.done`). Locked chapters open by themselves for characters and motions only:
-`apply_detections.py` records the matchers' overlays in the lock (`matchers`), and when they differ from the recorded ones and nothing but
-character and motion moved, it takes the lock again. Any other change still stops the apply. To redo a chapter: delete its `tags.*`,
-`states.*` and `rematch*` marks in `archive/detect/batch/chN/`.
-
-Then `chapter_pipeline.py retext 01` / `retext N`, once each (`textq.done`): the `textq` stage of a chapter finished before it existed.
 
 The **chapters** lane (`analysis/scripts/batch.sh`):
 1. Waits until all of the chapter's straightbet recordings are read. The reading lane reads them in parallel.
@@ -34,8 +25,8 @@ The **chapters** lane (`analysis/scripts/batch.sh`):
 | effects | `survey_events.py tracks` and `features` (the per-line survey `detect_fx.py` reads its sightings from); `fx_proxy.py build`; `detect_fx.py events`; `detect_quake.py scan`, `fx_library.py scan` on the chapter's recordings | `archive/detect/tracks` / survey files, `archive/proxy/`, `fx_events.json`, `quake_events.json`, `fx_scan_chN.json` | no: inputs of the reviews |
 | voices | D7, decided by measured thresholds: `detect_barks.py` on the chapter's recordings and `decide --chapter N`; `locate_grunts.py`, `score_voice_gaps.py score` and `decide` with `VOICE_CHAPTER=N` | `barks.json`, `voice_cues.json`, `voice_grunts.json`, `voice_gap_scores.json`, `voice_gaps.json` (other chapters' entries kept) | yes |
 | commands | D4 detectors that decide by their own validated thresholds: `detect_commands.py detect` (setjunction, wipes), `detect_cutin.py commands` (item cut-ins), `review_commands.py`, `check_detect.py`; missing survey tracks and the cut-in textures are made first | `commands_detect.json`, `commands.json`, `fx_cutin.json` | yes |
-| text | `verify_text.py run --sections … --native`; `text_fix.py build` with `archive/detect/text_precision.json` (chapter 1's measured table); `text_fix.py sheets`; `text_fix.py merge` into `text_fix.json` (reviewed entries kept) | `text_verify_chN.json`, `text_fix_chN.json`, `archive/detect/text_review_chN/`, `text_fix.json` | yes; the held lines go to the Haiku stage |
-| reviews (2026-11-22) | per chapter, other chapters' entries kept: `detect_quake.py review --band`, `fx_review.py flash --auto` (fx_flash02, fx_flash01), `whites --auto`, `sounds --review`, `fog_episodes.py`, `fog_states.py`, `review_commands.py` | `quake_review.json`, `fx_flash_review.json`, `fx_white_review.json`, `fx_sound_review.json`, `fog.json`, `commands.json` | the measured rules yes; the rest goes to the Haiku stage |
+| text | `verify_text.py run --sections … --native`; `text_fix.py build` with `archive/detect/text_precision.json` (chapter 1's measured table); `text_fix.py sheets`; `text_fix.py merge` into `text_fix.json` (reviewed entries kept) | `text_verify_chN.json`, `text_fix_chN.json`, `archive/detect/text_review_chN/`, `text_fix.json` | yes; the held lines are decided in the manual pass (step 6) |
+| reviews (2026-11-22) | per chapter, other chapters' entries kept: `detect_quake.py review --band`, `fx_review.py flash --auto` (fx_flash02, fx_flash01), `whites --auto`, `sounds --review`, `fog_episodes.py`, `fog_states.py`, `review_commands.py` | `quake_review.json`, `fx_flash_review.json`, `fx_white_review.json`, `fx_sound_review.json`, `fog.json`, `commands.json` | the measured rules yes; the rest is decided in the manual pass (step 6) |
 | textq (GPU, 2026-11-25) | `verify_choices.py` (choice labels and replies), then `text_qwen.py run` on the flagged lines and `choices` on the choices (docs/notes/text-qwen.md) | `choice_verify_chN.json`, `text_qwen.json`, `choice_text.json` | what passes the comparator, yes; the rest stays flagged |
 | final | `apply_detections.py`; `build_data.py`; `check_structure.py`; `diff_fields.py` against the backup; `chapter_report.py N` | `structure_chN.json`; the summary in `final.log`; `batch/chN/report.txt` | — |
 
@@ -72,12 +63,12 @@ The reading lane's OCR waits while a chapter's Whisper or detection runs, so the
 **Variants come before motions, and motions run once.** The variant groups (acts whose renders the matcher cannot
 tell apart) are read only by `apply_detections.py` (`d6_class`: a motion's lead is measured against the best act of
 another group). The detection run does not use them. So the groups are computed right after cards, before the motions'
-apply, and a chapter with new models never needs its motions run again (the old step 7 said it did; it was wrong).
+apply, and a chapter with new models never needs its motions run again.
 
 **Safety.**
-- `apply_detections.py` refuses any change to a locked chapter (`LOCKED`: chapters 0-3 since 2026-11-23).
+- `apply_detections.py` refuses any change to a locked chapter (`LOCKED`: chapters 0-4 since 2026-11-29).
 - The quake verdict checks (`check_detect.py` in the backgrounds, commands and reviews stages) allow open events in
-  their own chapter and in every chapter whose lane finished its reviews stage, whose leftovers wait for the Haiku stage
+  their own chapter and in every chapter whose lane finished its reviews stage, whose leftovers wait for the manual pass
   (`open_quakes`). On 2026-11-23 chapter 4's backgrounds check had failed on chapter 3's 105 open events.
 - Results are merged into the applied files per section or per recording, so another chapter's entries stay as they
   were.
@@ -85,8 +76,8 @@ apply, and a chapter with new models never needs its motions run again (the old 
 
 ## What stays manual, per chapter
 
-Rewritten 2026-11-22 after the triage (`x4-manual-triage-plan.md`) and again 2026-11-23 after chapter 3's pass
-(`ch3-manual-pass.md` is the worked example; chapter 2's is `ch2-manual-pass.md`). In order, after the chapter's lane
+The worked examples are the chapters' notes: `ch4-manual-pass.md` (the latest: the `manual_pass.py` tools, the missing
+lines, the effect review in the pass), `ch3-manual-pass.md`, `ch2-manual-pass.md`. In order, after the chapter's lane
 shows `finished`. Back up `archive/rebuild/annotated`, `archive/scenario` and `analysis/overrides/lines.json` first
 (`archive/backup/chN_manual_<stamp>/`). Override scripts that name lines read ids and sightings from that backup, since
 a `remove` takes a line out of the current files.
@@ -104,7 +95,7 @@ nothing here needs a detector rerun.
 - `fog N`, `unmatched N`: the sheets of steps 4 and 2 (undecided fog labels with two lines either side; the cards
   the matchers never ran on);
 - `junk N`: battle screens, Complete / flow chart screens, empty texts, cleared junk speakers;
-- `stack` and `verdicts`: step 7's review sheets five at a time, and its verdicts from a text file.
+- `stack` and `verdicts`: step 6's review sheets five at a time, and its verdicts from a text file.
 
 1. **Read the report.** `chapter_report.py N` (the final stage writes `archive/detect/batch/chN/report.txt`; run it
    again after each step). The report does not list the items a check flagged instead of failing: those are in
@@ -118,7 +109,7 @@ nothing here needs a detector rerun.
    - `progression`: route conditions no reachable END meets, keys that lock nothing (step 5);
    - `wrong section`: lines whose every sighting is in recordings titled as another section. The fix is a rebuild
      (`scene_cards.py`, the build rules), placing only the sections that change (chapter 3's 第12話: 7 of 25);
-   - `left to review`: what the Haiku stage gets (step 7).
+   - `left to review`: what step 6 decides.
    - The report's `structure` line reads `archive/detect/structure_chN.json`, which only the final stage writes: run
      `check_structure.py --chapter N --json archive/detect/structure_chN.json` after a change, or the report shows the
      lane's old count.
@@ -182,17 +173,11 @@ nothing here needs a detector rerun.
      The three dog beasts side by side in 2055, 2062 and 2912 are `urugarumu01` three times (Chara3); the viewer
      loads one model instance per repeat (`stage.js` `model(id, copy)`). The game's data never names a model twice
      on a line, so this follows the frames, not the client.
-   - **Lines with no recording** (`no recording`): lines `build_sections.py` restored from the server data, with no
-     sighting. Do not trust them, and do not look for missing lines by hand: `bubble_cache.py` on the chapter's
-     recordings, then `find_line_gaps.py --chapter N` and `read_hidden_lines.py` (docs/notes/line-gaps.md). The
-     detector's `restored` list says which restored lines are on screen (`seen`: keep; `unseen`: a `remove` entry with
-     `video: null` and the text, tag `dash-lines-unseen`); its `bubble` and `unheld` candidates are the lines the reader
-     missed, which the reader reads and the apply inserts (`hidden_lines.json`). Check a sheet of the readings
-     (`manual_pass.py sheet`) before the apply: chapters 0-4 had 10 restored lines that were never on screen and about
-     a thousand bubbles no line held.
-   - **Lines the sheet leaves undecided** (no card at 1 s, a fade, an outfit that may be right in places) go into
-     `archive/detect/review_hints.json` ({line key: {section, scenario_id, kind, why}}). The Haiku stage's `prefill`
-     flags them. A note alone does not reach it.
+   - **Lines with no recording** (`no recording`): lines `build_sections.py` restored from the server data. Do not
+     trust them, and do not look for missing lines by hand: step 2a decides both.
+   - **Lines the sheet leaves undecided** (no card at 1 s, a fade, an outfit that may be right in places): list them in
+     `archive/detect/review_hints.json` ({line key: {section, scenario_id, kind, why}}) and decide them in step 6 on
+     a closer sheet (more frames, `review_lines.py frames`). A note alone gets lost.
    - **Voices:** the report's `story voice clips played nowhere`. Run `voice_skeleton.py` (system Python), then
      `place_slot_clips.py --chapter N` (dry run), read what it places, then `--write`, the apply and a `voice`-only diff.
      Its lines are cut in the dry run's output: compare each clip's reading with its line's text, and drop what does not
@@ -202,28 +187,28 @@ nothing here needs a detector rerun.
      `insert` override.
    - **Acts follow the cast by themselves:** the apply's last step (`match_motions`) maps every motion part to the
      shown model's act of the same name, or drops it.
-3. **Choices (wiki).** Chapters 1-3 only: the wiki has no pages from 第3章前編 (chapter 4) on; its indexes stop at 新章1
-   (checked 2026-11-29). For chapter 4 and later skip this step: the gains come from the points bar (`apply_rewards`).
-   - **The list:** the chapter's Gamerch episode pages. The series index is linked from
-     https://gamerch.com/re-zero-rezelos/entry/185359; 新章1's index is entry/187395. A web-reading agent transcribes
-     them into `archive/external/choices_chN.json` in chapter 2's schema:
-     - `episode`, `section` (the scene name), `choice`, `left`, `right`;
-     - gains as [知力,勇気,ノリ,魅力], or null;
-     - `mapping`, `note`, `source`.
-
-     Its output is a candidate list; the arrows decide.
-   - **`EPISODE_SECTIONS_CHN`** in `reconcile_choices.py`: episode key -> sections, from the master data's section names
-     (route + 第N話). Add the chapter to the `--chapter` map.
-   - **The run:**
-     1. `reconcile_choices.py --chapter N --requests archive/detect/arrow_requests_chN.json --out <scratch>` (a dry run).
-     2. `detect_arrows.py archive/detect/arrow_requests_chN.json archive/detect/arrows_chN.json` (a few minutes).
-     3. `reconcile_choices.py --chapter N --arrows archive/detect/arrows_chN.json`, which replaces the chapter's entries
-        in `choices_wiki.json`.
-
-     Then read `arrows_check` (chapter 3: 70 match, 0 conflicts) and the wiki-only and ours-only counts.
+2a. **Lines the reader missed** (2026-11-29, `docs/notes/line-gaps.md`; chapters 0-4 gained 838). After step 2's links
+   (the detector reads which lines lead to which), before the fog and effects:
+   1. `bubble_cache.py <the chapter's recordings> --workers 4` (GPU ffmpeg; about 25 s a recording; the story channel's
+      normalised recordings have the same layout).
+   2. `find_line_gaps.py --chapter N` -> `archive/detect/line_gaps_chN.json`. Its `restored` list: `unseen` restored
+      lines get a `remove` entry (`video: null`, the text, tag `dash-lines-unseen`).
+   3. `read_hidden_lines.py archive/detect/line_gaps_chN.json --workers 4 --tries 2` (local Qwen; about 5 s a bubble,
+      saved every 50; `report` counts them). Check a sheet of 30 accepted readings on their bubbles, and look at the
+      unread ones that are long lines: where the OCR and the model agree but the comparator called it ambiguous, an
+      `insert` override (tag `line-gaps`; 2064:201).
+   4. The apply puts them in (`hidden_inserts`); diff (only new lines and their branches) and `check_structure.py`.
+   5. Their frames and matchers: `build_data.py` (the bubbles go into the reference timelines), `frame_store.py build
+      <their recordings> --add --workers 4` (only the missing moments), `match_new_lines.py --chapters N` (tagger and
+      state matcher on the sections with new lines; only the new lines' entries are written back), the apply.
+   6. Their voices: `voice_skeleton.py` (system Python), `place_slot_clips.py --chapter N` (dry run: most of the grunts
+      and breaths no line played land on these bubbles; Whisper's 「ご視聴ありがとうございました」 on a breath is expected,
+      a clip whose reading is a word on a dash line is not: drop it after `--write`), the apply, a `voice` diff.
+3. **Choices (wiki).** Skip from chapter 4 on: the Gamerch wiki has no pages from 第3章前編 on (checked 2026-11-29); the
+   gains come from the points bar (`apply_rewards`). Chapters 1-3's run is in `x4-history.md`.
 4. **Fog.** Put every fog label with no decision on one sheet (one frame per line; `manual_pass.py fog N` draws it
    with two lines either side). Put the runs that may be real fog
-   on a second sheet, with the lines around them. Decide all of them here; it is cheaper than the Haiku stage.
+   on a second sheet, with the lines around them. Decide all of them here.
    - **Real fog** (the scene darkens and stays dark to the scene's end): an `EPISODES` entry in `fog_episodes.py`
      (first and last line key, reason).
    - **A plain black screen with a card** (sewers, underwater, nightmares): `NOT_FOG` with `BLACK`. Check the
@@ -244,7 +229,33 @@ nothing here needs a detector rerun.
      the option `"key": <id>` in its `choices` override.
    - **Then play mode** (`run.bat`): each locked option shows its lock, and clearing a section on each route opens
      what the chart says.
-6. **Check, lock and commit.**
+6. **Effects and what the sheets left open** (2026-11-29: chapter 4's 186 items in about an hour). Before the
+   lock, so the relock happens once:
+   - `review_lines.py events <section>` for every section, then `manual_pass.py stack` five sheets at a time. A quake is
+     the whole picture zigzagging across the band at the tick; reject cuts through black, fades, pans, a moving event
+     picture between black sides, flat screens. A second event on the same line 0.2-0.3 s after an accepted one is the
+     same shake: reject it as a duplicate.
+   - `review_lines.py effects <section>`: whole-panel white that returns to the scene = `flash02`; white into a skill
+     cut-in or a battle = `battle`; a blue slash arc with an impact = `fx_zangeki02`; a strip that shows nothing = `none`.
+   - Decide with `manual_pass.py verdicts <file>` (or `review_lines.py verdict <section> #n accept|reject "<why>"`), then `review_lines.py export <section>` for each, merge the
+     sections' `quake_verdicts.json` and `effect_verdicts.json` (all of the chapter's: a review run takes the whole
+     chapter's verdicts from the file it is given, so one section's file leaves the others open), and feed them in this order:
+     `detect_quake.py review --chapter N --band --verdicts <merged>` (`--band` as the pipeline runs it: without it the band rule's accepts are dropped), `fx_review.py flash --chapter N --cls fx_flash01 --verdicts` (and
+     `--cls fx_flash02`), `fx_review.py sounds --chapter N --review --verdicts` (without `--review` it writes nothing),
+     `fx_review.py whites --chapter N --verdicts` last: a line the whites give an effect stops being a flash or sound
+     candidate, and its flash / sound verdict is lost (chapter 4: 4041:112's flash01, three sounds). Then
+     `review_commands.py --chapter N` and the apply.
+   - **Held text fixes** (the text stage's lines its class table did not apply: `tail_del_other`, `weak_evidence`,
+     `dash`; chapter 4 had 118): decide them on their sheets (`archive/detect/text_review_chN/`, `text_fix.py sheets`).
+     A fix may apply only where the published line still reads as its starting `text`: a later reading (text_qwen,
+     its dash rule doubling ― to ――) often settled the line already, and the fix, built from the OCR reading, would
+     undo it (chapter 4: 77 of 118 so; 「気安く」 back to the OCR's 「気安に」). Of the rest, a `dash` fix writes single ―
+     where the bubble shows ――: double them. In `text_fix.json`, a fix the frame shows gets `apply: true` and a
+     `review` note `visual: ...`; a superseded or wrong one a note `held: ...` (a re-merge keeps both). Then the apply
+     and a `msg_text` diff.
+   - **Fog labels the sheet left open and review hints** (`review_hints.json`) are decided here too, on the same
+     sheets: there is no later review stage.
+7. **Check, lock and commit.**
    - **Reproducible:** `apply_detections.py` twice, and the chapter's files are identical (hash them).
      `check_structure.py --chapter N`: 0 hard errors.
    - **Field diff:** `diff_fields.py <backup>/annotated archive/rebuild/annotated --renumbered`. If another chapter's
@@ -255,30 +266,6 @@ nothing here needs a detector rerun.
    - **Commit** this pass's files only, never another lane's overlays.
    - **Write up:** the chapter's `report.txt` numbers and what was left open go into
      `docs/notes/chN-manual-pass.md`.
-7. **Effects, in the manual pass** (2026-11-29: chapter 4's 186 items in about an hour, no Haiku stage). Before the
-   lock, so the relock happens once:
-   - `review_lines.py events <section>` for every section, then `manual_pass.py stack` five sheets at a time. A quake is
-     the whole picture zigzagging across the band at the tick; reject cuts through black, fades, pans, a moving event
-     picture between black sides, flat screens. A second event on the same line 0.2-0.3 s after an accepted one is the
-     same shake: reject it as a duplicate.
-   - `review_lines.py effects <section>`: whole-panel white that returns to the scene = `flash02`; white into a skill
-     cut-in or a battle = `battle`; a blue slash arc with an impact = `fx_zangeki02`; a strip that shows nothing = `none`.
-   - Decide with `manual_pass.py verdicts <file>`, then `review_lines.py export <section>` for each, merge the
-     sections' `quake_verdicts.json` and `effect_verdicts.json`, and feed them in this order:
-     `detect_quake.py review --chapter N --verdicts`, `fx_review.py flash --chapter N --cls fx_flash01 --verdicts` (and
-     `--cls fx_flash02`), `fx_review.py sounds --chapter N --review --verdicts` (without `--review` it writes nothing),
-     `fx_review.py whites --chapter N --verdicts` last: a line the whites give an effect stops being a flash or sound
-     candidate, and its flash / sound verdict is lost (chapter 4: 4041:112's flash01, three sounds). Then
-     `review_commands.py --chapter N` and the apply.
-8. **Haiku stage (after the lock), per section** (`docs/notes/override-review.md`, `review_brief.md`): what step 7
-   leaves, and the held text fixes.
-   - `review_lines.py prefill` flags the held text fixes (with the proposed text), the undecided fog labels and the
-     manual pass's hints.
-   - `events` and `effects` draw the open quake, flash, white-sweep, sound and fog items; `verdict` decides them.
-   - `export` writes the line overrides and `quake_verdicts.json`, `effect_verdicts.json` and `fog_verdicts.json`.
-   - A stronger model checks those and feeds them to `detect_quake.py review --verdicts`,
-     `fx_review.py ... --verdicts` and `fog_episodes.py --review`; then `review_commands.py --chapter N`, the apply and
-     `--relock`.
 
 Automatic, for reference:
 - the text merge (the `text` stage; `dash` lines stay unapplied);
@@ -290,130 +277,5 @@ Automatic, for reference:
 
 Music stops and gaps read the くりあ recordings only, so a straightbet-only chapter has nothing to do there.
 
-## Chapter-1-only code found while setting this up
-
-| Where | What | Fixed? |
-| --- | --- | --- |
-| `viewer/tools/build_data.py` | reference timelines from `playlist_sb.txt` and `scene_cards_sb.json` only: later chapters' recordings had no timeline, so no frame store, detection or comparison | yes: every `playlist_sb_ch*.txt`, `scene_cards_sb_ch*.json` |
-| `analysis/scripts/audio_cache.py` | recordings from `ch00*` sections only (events `ch910`+ missed) | yes: `ch*` |
-| `analysis/scripts/verify_text.py` | native originals only in `archive/recordings_sb` (chapter 1's 35) | yes: falls back to `E:/Projects/rezelos/recordings_sb` |
-| `reconcile_choices.py`, `fog_episodes.py`, `apply_detections.py` (wiki by section) | chapter 1's wiki list and hand-listed fog episodes | partly: per chapter (`--chapter`); the wiki list and real fog episodes stay manual |
-| `motion_traj.py` `section_lines` | `ch001_*` | no: used by the evaluation sets only, not by `check` |
-| `detect_points.py` | re-read every rebuilt section: 8.7 min, and its chapter-1 readings drift a little, so the lock stopped the apply (sections 1002, 1003, 1045) | yes: given section files, it reads those only and merges |
-| `check_empty_settled.py` | re-checked every section; its OpenCV seeks vary slightly, so chapter 1 moved (1003, 1009) | yes: given section files, those only, merged |
-| `apply_detections.py` | publishes only the sections that have an annotated copy (`finalize_rebuild.py` made it) | `chapter_pipeline.py` places the annotated copy at publish |
-| `audio_fp.py` users (`detect_bgm`, `detect_sfx`, `detect_sfx_residual`, `score_voice_gaps`, `locate_voices`) | need scipy, which the venv lacks | run on the system Python |
-
-## Test on section 2512 (2026-11-20)
-
-Run as `chapter_pipeline.py run 2 --sections 2512 --verbose`, then restored from its backup. The runs stopped twice
-on chapter-1 drift (above) and resumed after each fix, the finished stages skipped.
-
-**Time per stage** (65 lines, one recording):
-
-| Stage | Time |
-| --- | --- |
-| publish | 12 s |
-| backgrounds and points | 1.1 min |
-| frame store | 6 s |
-| cards | 0.4 min |
-| motions | 3.3 min |
-| audio | under 1 min |
-| effects | 18 s |
-| text | 34 s |
-| final | 6 s |
-
-`diff_fields.py` showed the 6,784 chapter 0-1 lines unchanged.
-
-**Results.**
-- Backgrounds: every line has one.
-- Points: 50/67 sightings read.
-- Text: 45 verified, 10 corrected (9 to apply, 1 for review).
-- Music: 2 segments.
-- Effects: 3 confirmed hits.
-- Cards:
-  - a card on 89% of lines (chapter 1: 86%); median score 0.84 (0.89);
-  - median margin over the runner-up 0.004 (0.038). The margin is low mostly between near-identical models: subaru01 /
-    subaru_petelgeuse01 and beatrice01 / beatrice_after20y01.
-- Motions: median lead 0.0044 (chapter 1: 0.0082). A single ×5 sighting per line, where chapter 1 also has the
-  くりあ ×1 recordings.
-
-**Compared with the recording** (`run.mjs compare 2512:1-40`, contact sheet looked at line by line):
-- Backgrounds, characters, outfits, text and bubbles match.
-- Same differences as chapter 1's straightbet scenes:
-  - poses (the recording's act pose against the viewer's);
-  - the character slightly larger in the recording;
-  - a sepia flashback filter not drawn (line 13).
-- Scores against chapter 1's straightbet reports:
-
-| Report | scene | card | face | bubble | text |
-| --- | --- | --- | --- | --- | --- |
-| 2512 1-40 | 0.61 | 0.68 | 0.68 | 0.81 | 0.99 |
-| 1003 | 0.66 | 0.63 | 0.50 | 0.79 | 0.98 |
-| 1004 (578 lines) | 0.60 | - | - | 0.79 | 0.99 |
-| 1006 | 0.40 | 0.33 | 0.30 | 0.84 | 0.98 |
-
-  The best-fitting zoom is 1.111, as for chapter 1's straightbet recordings.
-
-## Chapter 2, full run (2026-11-20)
-
-46 sections, 7,467 lines, 46 recordings. The run began at 09:30 and finished at 15:06. One stop: the background check failed on section
-2063. Its switches were real (an event-picture sequence, one picture per line), so the check no longer counts switches
-to `adv_pic_*` (0f7d170). After the restart the stages already done were skipped.
-
-| Stage | Time |
-| --- | --- |
-| publish | 0.7 min |
-| effects | 21 min |
-| audio | 71 min |
-| text | 89 min |
-| frame store | 24 min (134,049 frames, 0 failed) |
-| cards | 24 min |
-| motions | 152 min |
-| final | 0.1 min |
-
-| Measure | Chapter 2 | Chapter 1 |
-| --- | --- | --- |
-| cards: median score | 0.861 | 0.889 |
-| cards: median margin over the runner-up | 0.025 | 0.038 |
-| cards: lines below 0.8 | 30% | 24% |
-| cards: `check_detect --cards` | 138/138 ok | 102/102 ok |
-| motions: lead quartiles | 0.0013 / 0.0038 / 0.0090 | 0.0032 / 0.0091 / 0.0224 |
-| motions: lines given an act | 66% | 52% |
-| text: verified / corrected / unresolved | 73% / 18% / 9% | 69% / 17% / 13% (straightbet 9%) |
-| points: readings rejected | 0 | 0 |
-| `check_structure` hard errors | 0 | 2 |
-
-- Cards are a little weaker than chapter 1's, as the 2512 test showed. Near-identical outfit models are the usual
-  runner-up.
-- Motion leads are about half of chapter 1's. Every line has a single ×5 sighting; chapter 1 also has the くりあ ×1
-  recordings. 5,509 of the motions applied are marked "low: below lead", so they are the first candidates for review.
-- Lines given an act are up from 52% to 66%. Some of that may be weak sightings picking an act over idle. A compare
-  of a few scenes will show it.
-- The cards log's "motion failed to load …__default" warnings are known. Chapter 1's run had 451, and the strict render
-  skips those candidates.
-- In `diff_fields`, chapter 1 lines moved since the publish backup: 16 lines removed and about 65 overrides. These are
-  the override reviews committed at the same time by another session (1005, 1012, 1019, 1020 and partial-copy
-  removals), not this pipeline.
-
-## Making the voices, commands and variants stages automatic (2026-11-20)
-
-Problems found while running them on chapter 2, and the fixes:
-- **A full re-decide would move chapter 1.** `barks.json`, `commands.json` and the voice overlays name lines by
-  (section, scenario id), and the overrides' `remove` shifts a locked chapter's ids. A full `detect_barks.py decide`
-  moved 627 chapter-1 cues. A full `detect_commands.py` and `detect_cutin.py` rewrite left 94 of chapter 1's 514
-  command entries, and `review_commands.py` stopped on the id mismatch.
-  - Fix: every one of these stages takes only its chapter's entries and keeps the rest (`decide --chapter N`,
-    `VOICE_CHAPTER=N`, the commands merge in `chapter_pipeline.py`).
-  - `review_commands.py` (the reviewed classes) is part of the manual review.
-- **Pipeline data in old sessions' temp folders.** The survey tracks, the effect strips and the cut-in textures were
-  kept there, and the 8 くりあ tracks and the textures were already gone. All three now live in `archive/work/`
-  (git-ignored), and the commands stage remakes missing tracks and textures.
-- **Steps the batch never ran.**
-  - `survey_events.py features` was missing, so chapter 2 got no effect events.
-  - The voice clips were not cached (`audio_cache.py rec` only), so the residuals kept the story voices. 9,392 clips
-    were decoded; the residuals of all 106 straightbet recordings were rebuilt.
-- **`detect_cutin.py` dropped what it could not re-score.** It re-scored every event and lost those whose strips were
-  gone. It now keeps earlier scores.
-- **Chapter 1 only:** `locate_grunts.py` and `voice_skeleton.py` read `asr_ch01.json` and `voice_report.json` only.
-  They now read every chapter's (`all_asr`, `all_reports`).
+How this was set up and tested (chapter-1-only code, the 2512 test, chapter 2's first run, the stages made
+automatic, the one-off rematch of chapters 0-4): `x4-history.md`.

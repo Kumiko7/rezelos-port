@@ -318,7 +318,7 @@
     "voice": "advs_subaru_004hon_070103",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "パックーー！",
+    "msg_text": "パック――！",
     "msg_character": "スバル",
     "command": [
       "",
@@ -392,6 +392,13 @@
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
+      "text_fix": {
+        "old": "パックーー！",
+        "classes": [
+          "dash"
+        ],
+        "evidence": "B"
+      },
       "data_command": [
         "",
         "",
@@ -1269,7 +1276,7 @@
     "command": [
       "",
       "",
-      "quake,cardquake"
+      ""
     ],
     "branch_list": [
       {
@@ -1318,30 +1325,6 @@
       "data_character": "pack01",
       "data_bg_music": "",
       "data_se": "",
-      "data_command": [
-        "",
-        "",
-        ""
-      ],
-      "commands": [
-        {
-          "slot": 2,
-          "command": "quake,cardquake",
-          "class": "quake",
-          "confidence": "medium",
-          "evidence": {
-            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.3) +2.1 s from the line's text on sb_rFm3eHrgrqo|71.833; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
-            "overlay": "archive/detect/quake_review.json",
-            "events": [
-              "sb_rFm3eHrgrqo|73.93",
-              "sb_rFm3eHrgrqo|74.13"
-            ],
-            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
-            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
-          },
-          "source": "archive/detect/commands.json"
-        }
-      ],
       "tags": [
         "",
         "clear",
@@ -3482,7 +3465,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ペテルギウスの哄笑には\n一切の揺らきがない。",
+    "msg_text": "ペテルギウスの哄笑には\n一切の揺らぎがない。",
     "msg_character": "",
     "command": [
       "",
@@ -3534,6 +3517,13 @@
       "card_score": 0.877,
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "ペテルギウスの哄笑には\n一切の揺らきがない。",
+        "classes": [
+          "dakuten"
+        ],
+        "evidence": "C"
+      },
       "tags": [
         "",
         "clear",
@@ -3711,7 +3701,7 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 2 frames, peak-to-peak 45.9) +7.2 s from the line's text on sb_rFm3eHrgrqo|246.667; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "note": "card quake (horizontal, 2 frames, peak-to-peak 45.9) +7.2 s from the line's text on sb_rFm3eHrgrqo|246.667; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
             "overlay": "archive/detect/quake_review.json",
             "events": [
               "sb_rFm3eHrgrqo|253.83"
@@ -23647,17 +23637,17 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "petelgeuse01",
     "character_image": "",
-    "motion": "",
-    "voice": "",
+    "motion": "AC_petelgeuse01_face_bikkuri",
+    "voice": "advs_petelgeuse_004hon_070109",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――！？",
     "msg_character": "ペテルギウス",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -23693,8 +23683,54 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 74.2-76.2 s that no line held",
         "after": 13,
-        "branch": 0
-      }
+        "branch": 0,
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_petelgeuse_004hon_070109 (reading 'ううっ', 0.7 s) between advs_pack_004hon_070108 and advs_pack_004hon_070110; line '――！？', text 0.00"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 9.3) -0.3 s from the line's text on sb_rFm3eHrgrqo|74.200; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "sb_rFm3eHrgrqo|73.93",
+              "sb_rFm3eHrgrqo|74.13"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "petelgeuse01",
+        "clear",
+        0.4296
+      ],
+      "shown": "tags",
+      "state": [
+        "review",
+        null,
+        "bikkuri",
+        "F",
+        0.036,
+        0.867
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -23707,10 +23743,10 @@
     "bg_picture": "adv_bg179c_forest",
     "bg_music": "",
     "se": "",
-    "character": "pack_true01",
+    "character": "subaru_gown01",
     "character_image": "",
-    "motion": "",
-    "voice": "",
+    "motion": "AC_subaru_gown01_act_syosou",
+    "voice": "advs_subaru_004hon_070112",
     "video": "",
     "talk_chara": "1",
     "msg_text": "――――",
@@ -23753,9 +23789,30 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 96.0-98.13 s that no line held",
         "after": 16,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_subaru_004hon_070112 (reading 'ふっふっふ', 0.8 s) between advs_pack_004hon_070111 and advs_petelgeuse_004hon_070113; line '――――', text 0.00"
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru_gown01",
+        "clear",
+        0.3043
+      ],
+      "state": [
+        "first",
+        null,
+        "syosou",
+        "A",
+        0.096,
+        -0.325
+      ],
+      "matched_from": [
+        "pack_true01",
+        ""
+      ]
     }
   },
   {
@@ -23768,9 +23825,9 @@
     "bg_picture": "adv_bg179c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "petelgeuse01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_petelgeuse01_face_odoroku_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -23815,7 +23872,25 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 137.93-139.87 s that no line held",
         "after": 22,
         "branch": 0
-      }
+      },
+      "tags": [
+        "petelgeuse01",
+        "clear",
+        0.3877
+      ],
+      "shown": "tags",
+      "state": [
+        "wide",
+        null,
+        "odoroku",
+        "F",
+        0.028,
+        0.938
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -23828,9 +23903,9 @@
     "bg_picture": "adv_bg179c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "subaru_gown01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_gown01_face_zetsubou",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -23875,7 +23950,25 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 265.13-268.33 s that no line held",
         "after": 39,
         "branch": 0
-      }
+      },
+      "tags": [
+        "subaru_gown01",
+        "clear",
+        0.287
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "zetsubou",
+        "F",
+        0.193,
+        -0.288
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -23890,7 +23983,7 @@
     "se": "",
     "character": "pack_true01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_pack_true01_act_ikaru",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -23936,7 +24029,24 @@
         "after": 43,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "override",
+      "tags": [
+        "pack_true01",
+        "clear",
+        0.1364
+      ],
+      "state": [
+        "review",
+        null,
+        "ikaru",
+        "A",
+        1.0,
+        0.69
+      ],
+      "matched_from": [
+        "pack_true01",
+        ""
+      ]
     }
   },
   {
@@ -23949,10 +24059,10 @@
     "bg_picture": "adv_bg179c_forest",
     "bg_music": "",
     "se": "",
-    "character": "pack_true01",
+    "character": "subaru_gown01",
     "character_image": "",
-    "motion": "",
-    "voice": "",
+    "motion": "AC_subaru_gown01_face_kanrui_kuzu",
+    "voice": "advs_subaru_004hon_070141",
     "video": "",
     "talk_chara": "1",
     "msg_text": "…………",
@@ -23995,9 +24105,30 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 353.87-357.13 s that no line held",
         "after": 50,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_subaru_004hon_070141 (reading 'ご視聴ありがとうございました', 1.9 s) between advs_pack_004hon_070140 and advs_pack_004hon_070142; line '…………'"
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru_gown01",
+        "clear",
+        0.2711
+      ],
+      "state": [
+        "wide",
+        null,
+        "kanrui_kuzu",
+        "F",
+        0.094,
+        0.967
+      ],
+      "matched_from": [
+        "pack_true01",
+        ""
+      ]
     }
   },
   {
@@ -24010,9 +24141,9 @@
     "bg_picture": "adv_bg179c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "subaru_gown01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_gown01_act_oioi,AC_subaru_gown01_face_kanashimu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -24057,7 +24188,25 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 370.93-374.73 s that no line held",
         "after": 52,
         "branch": 0
-      }
+      },
+      "tags": [
+        "subaru_gown01",
+        "clear",
+        0.2819
+      ],
+      "shown": "tags",
+      "state": [
+        "combo",
+        "oioi",
+        "kanashimu",
+        "F",
+        0.014,
+        0.969
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -24070,9 +24219,9 @@
     "bg_picture": "adv_bg009a_fruitshop",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_syosou,AC_subaru01_face_zetsubou",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -24117,7 +24266,25 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 505.2-506.4 s that no line held",
         "after": 77,
         "branch": 0
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1342
+      ],
+      "shown": "tags",
+      "state": [
+        "combo",
+        "syosou",
+        "zetsubou",
+        "F",
+        0.052,
+        0.958
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -24130,9 +24297,9 @@
     "bg_picture": "adv_bg012a_street",
     "bg_music": "",
     "se": "",
-    "character": "rem_pokerface01",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_normal_w,AC_subaru01_face_kyodatsu",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -24178,7 +24345,24 @@
         "after": 95,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.291
+      ],
+      "state": [
+        "first",
+        null,
+        "kyodatsu",
+        "F",
+        0.176,
+        -0.232
+      ],
+      "matched_from": [
+        "rem_pokerface01",
+        ""
+      ]
     }
   },
   {
@@ -24191,10 +24375,10 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "rem_pokerface01",
     "character_image": "",
-    "motion": "",
-    "voice": "",
+    "motion": "AC_rem_pokerface01_face_shinken_w",
+    "voice": "advs_rem_004hon_070313",
     "video": "",
     "talk_chara": "1",
     "msg_text": "え……",
@@ -24237,9 +24421,30 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 792.73-794.87 s that no line held",
         "after": 125,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_rem_004hon_070313 (reading 'え?', 0.8 s) between advs_subaru_004hon_070312 and advs_subaru_004hon_070314; line 'え……', text 1.00"
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "rem_pokerface01",
+        "best",
+        0.0649
+      ],
+      "state": [
+        "tie",
+        null,
+        "shinken",
+        "F",
+        0.002,
+        0.977
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -24252,10 +24457,10 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "rem_pokerface01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "advs_rem_004hon_070329",
     "video": "",
     "talk_chara": "1",
     "msg_text": "――――",
@@ -24298,9 +24503,30 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 933.47-935.93 s that no line held",
         "after": 146,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_rem_004hon_070329 (reading '…', 1.1 s) between advs_subaru_004hon_070328 and advs_subaru_004hon_070330; line '――――'"
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "rem_pokerface01",
+        "best",
+        0.0631
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "L",
+        0.181,
+        -0.315
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -24313,10 +24539,10 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "rem_pokerface01",
     "character_image": "",
-    "motion": "",
-    "voice": "",
+    "motion": "AC_rem_pokerface01_act_kangaeru",
+    "voice": "advs_rem_004hon_070332",
     "video": "",
     "talk_chara": "1",
     "msg_text": "――――",
@@ -24359,9 +24585,30 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 950.33-952.6 s that no line held",
         "after": 148,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_rem_004hon_070332 (reading 'ご視聴ありがとうございました', 0.9 s) between advs_subaru_004hon_070331 and advs_subaru_004hon_070333; line '――――'"
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "rem_pokerface01",
+        "scene",
+        0.0279
+      ],
+      "state": [
+        "first",
+        null,
+        "kangaeru",
+        "A",
+        0.134,
+        -0.34
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -24374,9 +24621,9 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_face_kanrui_kuzu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -24421,7 +24668,25 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 1015.6-1017.2 s that no line held",
         "after": 160,
         "branch": 0
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1901
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "kanrui_kuzu",
+        "F",
+        0.103,
+        -0.169
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -24434,10 +24699,10 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "rem_pokerface01",
     "character_image": "",
-    "motion": "",
-    "voice": "",
+    "motion": "AC_rem_pokerface01_act_kangaeru_w",
+    "voice": "advs_rem_004hon_070385",
     "video": "",
     "talk_chara": "1",
     "msg_text": "…………",
@@ -24480,9 +24745,30 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 1376.2-1379.27 s that no line held",
         "after": 211,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_rem_004hon_070385 (reading 'もっ…', 1.7 s) between advs_subaru_004hon_070384 and advs_subaru_004hon_070386; line '…………', text 0.00"
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "rem_pokerface01",
+        "scene",
+        0.0257
+      ],
+      "state": [
+        "first",
+        null,
+        "kangaeru",
+        "L",
+        0.15,
+        -0.337
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -24495,10 +24781,10 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "rem_pokerface01",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
-    "voice": "",
+    "motion": "AC_subaru01_face_kanrui_kuzu",
+    "voice": "advs_subaru_004hon_070398",
     "video": "",
     "talk_chara": "1",
     "msg_text": "…………",
@@ -24541,9 +24827,30 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 1484.33-1486.47 s that no line held",
         "after": 216,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_subaru_004hon_070398 (reading 'ふぅ', 0.7 s) between advs_rem_004hon_070397 and advs_rem_004hon_070399; line '…………', text 0.00"
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1893
+      ],
+      "state": [
+        "first",
+        null,
+        "kanrui_kuzu",
+        "F",
+        0.054,
+        -0.324
+      ],
+      "matched_from": [
+        "rem_pokerface01",
+        ""
+      ]
     }
   },
   {
@@ -24556,9 +24863,9 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_tameiki02,AC_subaru01_face_kanashimu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -24603,7 +24910,25 @@
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 1490.93-1493.0 s that no line held",
         "after": 217,
         "branch": 0
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2914
+      ],
+      "shown": "tags",
+      "state": [
+        "combo",
+        "tameiki02",
+        "kanashimu",
+        "F",
+        0.031,
+        0.989
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   }
 ]

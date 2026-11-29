@@ -24,7 +24,10 @@ Store: archive/frames/<video>.pack (the JPEGs back to back) and <video>.json
   {video, fps, crop: [x, y, w, h], frames: {"<index>": [offset, length]}}.
 Served by the viewer at /frames/<video>?t=<seconds> (vite.config.js); 404 when the frame is not stored.
 
-usage: frame_store.py build [video ...] [--workers N] [--force]    (default: every recording with a reference timeline)
+usage: frame_store.py build [video ...] [--workers N] [--force | --add]    (default: every recording with a reference timeline)
+  --add: only the moments the store lacks (lines added since it was built), decoded in short clusters (one seek each, a
+         cluster ends where the next frame is more than GAP_ADD frames on) and appended to the pack; the rest is kept
+         (2026-11-29: 838 lines added to 120 recordings; a full build decodes every recording again)
        frame_store.py stats
 """
 import concurrent.futures, glob, json, math, os, re, shutil, subprocess, sys, tempfile
@@ -41,6 +44,7 @@ END_LEAD = 0.15
 MOTION_G = (0.3, 0.55, 0.8, 1.1, 1.4, 1.8, 2.3, 3.0, 3.8, 4.8, 6.0, 7.5)   # motion_traj.js MOTION_G + LATE_G (game s)
 QUALITY = 2                                     # ffmpeg mjpeg -q:v (2 = best usable)
 CHUNK = 400                                     # frames per ffmpeg call (see build)
+GAP_ADD = 300                                   # --add: frames between two moments that still share one decode
 
 
 def frame_index(t, fps):
@@ -83,6 +87,68 @@ def natural_size(path):
     if a > b:
         return round(w * a / b), h
     return w, h
+
+
+def decode(src, want, fps, nw, nh, tmp, start_number=0):
+    """The frames `want` (sorted indices, at most CHUNK, one seek) as JPEGs numbered from start_number in tmp."""
+    x, y, w, h = CROP
+    first = want[0]
+    script = os.path.join(tmp, f'filter{start_number}.txt')
+    with open(script, 'w', encoding='ascii') as f:
+        terms = '+'.join('eq(n\\,%d)' % (i - first) for i in want)
+        f.write(f"select='{terms}',scale={nw}:{nh}:in_color_matrix=bt709:out_color_matrix=bt601:in_range=tv:out_range=pc:"
+                f"flags=accurate_rnd+full_chroma_int+full_chroma_inp+bilinear,crop={w}:{h}:{x}:{y},format=yuvj444p")
+    subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-ss', f'{(first - 0.5) / fps:.6f}', '-i', src,
+                    '-t', f'{(want[-1] - first + 1.5) / fps:.6f}', '-/filter:v', script,
+                    '-fps_mode', 'passthrough', '-an', '-c:v', 'mjpeg', '-q:v', str(QUALITY),
+                    '-start_number', str(start_number), os.path.join(tmp, '%06d.jpg')], check=True)
+
+
+def add(video):
+    """--add: the moments the store lacks, appended to the pack."""
+    src = os.path.join(RECORDINGS, video + '.mp4')
+    pack, index = os.path.join(STORE, video + '.pack'), os.path.join(STORE, video + '.json')
+    if not os.path.exists(index):
+        return build(video)
+    have = json.load(open(index, encoding='utf-8'))
+    fps = have['fps']
+    nw, nh = have.get('natural') or natural_size(src)
+    duration = probe(src)[1]
+    stored = {int(k) for k in have['frames']}
+    miss = sorted({frame_index(t, fps) for t in moments(video) if t < duration} - stored)
+    if not miss:
+        return video, 'up to date', 0
+    groups, cur = [], [miss[0]]
+    for i in miss[1:]:
+        if i - cur[-1] > GAP_ADD or len(cur) >= CHUNK:
+            groups.append(cur)
+            cur = []
+        cur.append(i)
+    groups.append(cur)
+    tmp = tempfile.mkdtemp(prefix=f'frames_{video}_')
+    try:
+        k0, done = 0, []
+        for g in groups:
+            decode(src, g, fps, nw, nh, tmp, k0)
+            got = [os.path.join(tmp, f'{k:06d}.jpg') for k in range(k0, k0 + len(g))]
+            ok = [(i, q) for i, q in zip(g, got) if os.path.exists(q)]
+            if len(ok) < len(g) and g is not groups[-1]:
+                raise RuntimeError(f'{video}: asked for {len(g)} frames at {g[0]}, ffmpeg wrote {len(ok)}')
+            done += ok
+            k0 += len(g)
+        frames, off = dict(have['frames']), os.path.getsize(pack)
+        with open(pack, 'ab') as out:
+            for i, q in done:
+                b = open(q, 'rb').read()
+                out.write(b)
+                frames[str(i)] = [off, len(b)]
+                off += len(b)
+        tmpi = index + '.part'
+        json.dump(dict(have, frames=frames), open(tmpi, 'w', encoding='utf-8'))
+        os.replace(tmpi, index)
+        return video, f'{len(done)} frames added in {len(groups)} decodes', len(done)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def build(video, force=False):
@@ -164,7 +230,7 @@ def main():
                              if os.path.exists(os.path.join(RECORDINGS, os.path.basename(p)[:-5] + '.mp4')))
     def one(v):
         try:
-            return build(v, force)
+            return add(v) if '--add' in args else build(v, force)
         except Exception as e:             # one recording's failure must not stop the others
             return v, f'FAILED: {e}', 0
     total, failed = 0, 0

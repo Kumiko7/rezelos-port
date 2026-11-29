@@ -6,7 +6,7 @@ wd-eva02 tagger) and detect_states.py (which face / motion). Lines and their rec
   dump(jobs, ...)     renders from the viewer (run.mjs detect matchdump=<job>; viewer/src/match_dump.js)
 
 Caches (atlases, tags, the tagger's weights) are in CACHE; everything there but models/ can be rebuilt."""
-import glob, json, os, re, subprocess, time
+import glob, json, os, re, subprocess, sys, time
 import numpy as np, cv2
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -162,10 +162,30 @@ def chapter_files(n):
                   if re.search(r'_s\d+\.json$', p))
 
 
+def plain_args():
+    """The command line's section / chapter arguments: not flags, not a flag's value."""
+    a = sys.argv[1:]
+    return [x for i, x in enumerate(a) if not x.startswith('--') and (i == 0 or a[i - 1] != '--keys')]
+
+
+def only_keys():
+    """--keys <file.json> (a list of line keys): the matchers score these lines only and write only their entries
+    (2026-11-29: the lines read_hidden_lines.py added; match_new_lines.py). None without it."""
+    if '--keys' not in sys.argv:
+        return None
+    return set(jload(sys.argv[sys.argv.index('--keys') + 1]))
+
+
 def merge_overlay(name, files, entries, doc):
-    """Replace these sections' entries of an overlay (keyed by line key); every other section's stay."""
+    """Replace these sections' entries of an overlay (keyed by line key); every other section's stay. With --keys:
+    only those lines' entries are written, every other entry stays as it was."""
     p = os.path.join(DETECT, name)
     old = jload(p)['lines'] if os.path.exists(p) else {}
-    mine = set(files)
-    keep = {k: e for k, e in old.items() if e['section'] not in mine}
+    keys = only_keys()
+    if keys is not None:
+        keep = old
+        entries = {k: e for k, e in entries.items() if k in keys}
+    else:
+        mine = set(files)
+        keep = {k: e for k, e in old.items() if e['section'] not in mine}
     write_json(p, {'_doc': doc, 'lines': dict(sorted({**keep, **entries}.items()))})

@@ -1830,12 +1830,22 @@ def main():
         apply_slot2_waits(lines, waits_overlay, cmd_stats)
         apply_se_slot2(lines, cmd_stats)
         clean_speakers(lines, text_stats)
-        apply_line_overrides(lines, line_ovr.get(name, []), ovr_stats)
+        # lines the inserts below add do not exist yet: their own line overrides (a voice place_slot_clips.py gave one) and
+        # their commands (a quake during the hidden bubble) are applied right after the inserts (2026-11-29)
+        late = {f"{e['line']['video']}|{e['line']['t']}" for e in insert_ovr.get(name, [])} | \
+               {f"{e['after']['video']}|{e['start']}" for e in hidden_by.get(name, []) if e.get('apply')}
+        is_late = lambda e: e.get('video') is not None and f"{e['video']}|{e['t']}" in late
+        apply_line_overrides(lines, [e for e in line_ovr.get(name, []) if not is_late(e)], ovr_stats)
         apply_choices(lines, choice_ovr.get(name, []), ovr_stats)
+        before = {id(x) for x in lines}
         if insert_ovr.get(name):
             apply_inserts(lines, insert_ovr[name], int(re.search(r'_s(\d+)\.json$', name)[1]), ovr_stats)
         if hidden_by.get(name):
             apply_inserts(lines, hidden_inserts(lines, hidden_by[name], ovr_stats), int(re.search(r'_s(\d+)\.json$', name)[1]), ovr_stats)
+        added = [x for x in lines if id(x) not in before]
+        if added:
+            apply_commands(added, cmd_overlay, cmd_stats)
+            apply_line_overrides(added, [e for e in line_ovr.get(name, []) if is_late(e)], ovr_stats)
         apply_links(lines, link_ovr.get(name, []), ovr_stats)
         apply_scene_tags(lines, scene_tag_ovr.get(name, []), ovr_stats)
         if remove_ovr.get(name):

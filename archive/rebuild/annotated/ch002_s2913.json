@@ -3179,7 +3179,7 @@
     "character": "ram01",
     "character_image": "",
     "motion": "AC_ram01_act_ikaru_w",
-    "voice": "vo_adv_ram,advk_ram_hananarasu",
+    "voice": "advs_ram_002ram_060617",
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "ハッ！",
@@ -3256,6 +3256,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "voice": "vo_adv_ram,advk_ram_hananarasu"
+        },
+        "reason": "slot, the one same-speaker line: advs_ram_002ram_060617 (reading 'ふっ', 0.3 s) between advs_subaru_002ram_060616 and advs_subaru_002ram_060618; line 'ハッ！', text 0.00; replaces the cue vo_adv_ram,advk_ram_hananarasu"
+      },
       "tags": [
         "ram01",
         "clear",
@@ -8293,8 +8299,8 @@
     "se": "",
     "character": "subaru_gown01",
     "character_image": "",
-    "motion": "",
-    "voice": "",
+    "motion": "AC_subaru_gown01_face_odoroku2",
+    "voice": "advs_subaru_002ram_060607",
     "video": "",
     "talk_chara": "1",
     "msg_text": "――――",
@@ -8337,9 +8343,30 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 98.27-100.53 s that no line held",
         "after": 20,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_subaru_002ram_060607 (reading 'ご視聴ありがとうございました', 0.9 s) between advs_ram_002ram_060606 and advs_subaru_002ram_060608; line '――――'"
       },
-      "shown": "override"
+      "shown": "override",
+      "tags": [
+        "subaru_gown01",
+        "clear",
+        0.1782
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku2",
+        "F",
+        0.128,
+        -0.173
+      ],
+      "matched_from": [
+        "subaru_gown01",
+        ""
+      ]
     }
   },
   {
@@ -8354,8 +8381,8 @@
     "se": "",
     "character": "rem_pokerface01",
     "character_image": "",
-    "motion": "",
-    "voice": "",
+    "motion": "AC_rem_pokerface01_face_odoroku",
+    "voice": "advs_rem_002ram_060649",
     "video": "",
     "talk_chara": "1",
     "msg_text": "――――",
@@ -8398,9 +8425,30 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 343.67-346.47 s that no line held",
         "after": 66,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_rem_002ram_060649 (reading 'うわぁ…', 1.5 s) between advs_ram_002ram_060648 and advs_rem_002ram_060650; line '――――', text 0.00"
       },
-      "shown": "override"
+      "shown": "override",
+      "tags": [
+        "rem_pokerface01",
+        "best",
+        0.0783
+      ],
+      "state": [
+        "review",
+        null,
+        "odoroku",
+        "F",
+        0.002,
+        0.859
+      ],
+      "matched_from": [
+        "rem_pokerface01",
+        ""
+      ]
     }
   }
 ]

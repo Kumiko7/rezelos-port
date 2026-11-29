@@ -220,6 +220,9 @@ def detect(files):
     t0 = time.time()
     tagger = Tagger()
     L = ml.lines(files)
+    keys = ml.only_keys()
+    if keys is not None:                 # --keys: only these lines are tagged and scored; the rest keep their scores
+        L = [l for l in L if l['key'] in keys]
     bgs = sorted({l['bg'] for l in L})
     print(f'{len(files)} sections, {len(L)} lines, {len(bgs)} backgrounds', flush=True)
     tag_renders(tagger, {NEUTRAL: set(ml.models()) | {''}, **{b: {''} for b in bgs if b != NEUTRAL}})
@@ -261,8 +264,11 @@ def detect(files):
                 if v:
                     opts[l['file']][l['key']] = v
     for f in files:
-        ml.write_json(os.path.join(OUT, 'scores', f), per.get(f, {}))
-        ml.write_json(os.path.join(OUT, 'scores', f + '.options'), opts.get(f, {}))
+        for name, got in ((f, per.get(f, {})), (f + '.options', opts.get(f, {}))):
+            p = os.path.join(OUT, 'scores', name)
+            if keys is not None and os.path.exists(p):      # --keys: added to the section's saved scores
+                got = {**ml.jload(p), **got}
+            ml.write_json(p, got)
     print(f'scored {sum(map(len, per.values()))} lines in {(time.time() - t0) / 60:.1f} min', flush=True)
 
 
@@ -359,7 +365,7 @@ def decide(files):
 
 
 if __name__ == '__main__':
-    a = [x for x in sys.argv[1:] if not x.startswith('--')]
+    a = ml.plain_args()
     only = a and a[0] == 'decide'
     a = a[1:] if only else a
     if not a:

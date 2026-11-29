@@ -10041,7 +10041,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_normal_w,AC_subaru01_face_kessin",
-    "voice": "",
+    "voice": "advs_subaru_001wil_040504",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "――！！",
@@ -10146,6 +10146,12 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "override": {
+        "was": {
+          "voice": ""
+        },
+        "reason": "slot, the one same-speaker line: advs_subaru_001wil_040504 (reading 'うっ', 0.4 s) between advs_subaru_001wil_040503 and advs_emilia_001wil_040505; line '――！！', text 0.00"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -10277,7 +10283,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_odoroku",
-    "voice": "vo_adv_subaru,advg_subaru_gimon",
+    "voice": "advs_subaru_001wil_040506",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "…………っ",
@@ -10355,6 +10361,12 @@
           "つ>っ"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "voice": "vo_adv_subaru,advg_subaru_gimon"
+        },
+        "reason": "slot, the one same-speaker line: advs_subaru_001wil_040506 (reading 'おっ', 0.3 s) between advs_emilia_001wil_040505 and advs_emilia_001wil_040507; line '…………っ', text 0.00; replaces the cue vo_adv_subaru,advg_subaru_gimon"
       },
       "tags": [
         "subaru01",
@@ -18461,9 +18473,9 @@
     "bg_picture": "adv_bg031c_stealshop",
     "bg_music": "",
     "se": "",
-    "character": "wilhelm01",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_face_bikkuri",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -18509,7 +18521,24 @@
         "after": 13,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "tags",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2114
+      ],
+      "state": [
+        "first",
+        null,
+        "bikkuri",
+        "F",
+        0.108,
+        -0.269
+      ],
+      "matched_from": [
+        "wilhelm01",
+        ""
+      ]
     }
   }
 ]

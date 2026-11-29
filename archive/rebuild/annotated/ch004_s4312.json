@@ -363,7 +363,7 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.1) +2.9 s from the line's text on sb_mxDacv0J6BI|13.500; 1 accepted event(s) on 1 sighting(s); reviewed: Claude (Opus) on the kymograph sheets, 2026-11-29 chapter 4 manual pass",
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.1) +2.9 s from the line's text on sb_mxDacv0J6BI|13.500; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
             "overlay": "archive/detect/quake_review.json",
             "events": [
               "sb_mxDacv0J6BI|16.37"
@@ -1187,7 +1187,7 @@
     "voice": "advs_mimi_004mim_010109",
     "video": "",
     "talk_chara": "1\n0",
-    "msg_text": "きずのなおり、すご一早くなる！\nおにーさんもこれでだいじょうび！",
+    "msg_text": "きずのなおり、すごー早くなる！\nおにーさんもこれでだいじょうび！",
     "msg_character": "ミミ",
     "command": [
       "",
@@ -1244,7 +1244,14 @@
       "empty_settled": true,
       "data_character": "mimi01\nsubaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "きずのなおり、すご一早くなる！\nおにーさんもこれでだいじょうび！",
+        "classes": [
+          "dash"
+        ],
+        "evidence": "B"
+      }
     }
   },
   {
@@ -3843,7 +3850,7 @@
     "voice": "vo_adv_mimi,advg_mimi_aiduchi",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "かえるかえる、お嬢のとこー！",
+    "msg_text": "かえるかえる、お嬢のとこ－！",
     "msg_character": "ミミ",
     "command": [
       "",
@@ -3917,6 +3924,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "かえるかえる、お嬢のとこー！",
+        "classes": [
+          "dash"
+        ],
+        "evidence": "B"
+      },
       "tags": [
         "mimi01",
         "scene",
@@ -4215,7 +4229,7 @@
     "voice": "vo_adv_mimi,advg_mimi_kiduki",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "あ！　お嬢だー！！",
+    "msg_text": "あ！　お嬢だー！",
     "msg_character": "ミミ",
     "command": [
       "",
@@ -4289,6 +4303,13 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "text_fix": {
+        "old": "あ！　お嬢だー！！",
+        "classes": [
+          "tail_del_other"
+        ],
+        "evidence": "B"
+      },
       "tags": [
         "mimi01",
         "scene",
@@ -17754,7 +17775,7 @@
     "se": "",
     "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_odoroku_w",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -17800,7 +17821,24 @@
         "after": 52,
         "branch": 0
       },
-      "shown": "override"
+      "shown": "override",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0597
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "L",
+        0.198,
+        -0.205
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   }
 ]

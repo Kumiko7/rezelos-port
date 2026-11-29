@@ -413,7 +413,10 @@ def detect(files):
     tp = os.path.join(ml.DETECT, 'card_tags.json')
     tags = ml.jload(tp)['lines'] if os.path.exists(tp) else {}
     by, entries = collections.defaultdict(list), {}
+    keys = ml.only_keys()              # --keys: only these lines (the others keep their entries)
     for l in ml.lines(files):
+        if keys is not None and l['key'] not in keys:
+            continue
         g = tags.get(l['key'])
         l['card'] = g['card'] if g and g['how'] != 'open' else l['character']
         if l['card'] in ml.models() and pose_list(l['card'], 'S'):
@@ -512,4 +515,4 @@ def detect(files):
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    detect([f for x in sys.argv[1:] if not x.startswith('--') for f in (ml.chapter_files(int(x)) if x.isdigit() else [x])])
+    detect([f for x in ml.plain_args() for f in (ml.chapter_files(int(x)) if x.isdigit() else [x])])
