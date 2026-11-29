@@ -1135,6 +1135,11 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
   longer stop it. They are flagged (exit 3, `chN/flags.txt`) and the stage goes on. A real failure stops the stages
   that need it. The other stages of the chapter keep running, and the lane moves on to the next chapter
   (docs/notes/x4-chapter-pipeline.md).
+- **Chapter 8's frame store stopped on a full E: (2026-11-29).** 39 of 56 recordings failed with `No space left on device`
+  after 29 minutes. Nothing half-written was left: a recording's pack is built in a temp folder and moved in when
+  complete. The story channel's originals (`recordings_st`, 98 GB, all read) moved to F: behind a junction at the old
+  path. The rerun wrote all 56 recordings (24.5 min), and E: has 88 GB free after it. The frame store stage now checks
+  free space first (0.6 GB a recording still to build) and fails at once when it is short.
   - The commands stage keeps a `commands.detected` mark, and it merges only its own chapter's lines. So a detector
     change needs the marks of every chapter it touches cleared (here chapters 5 and 6: `commands.detected`,
     `commands.done`, `reviews.done`, `final.done`).

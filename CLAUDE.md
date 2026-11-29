@@ -32,7 +32,9 @@ Game files, recordings, caches and generated viewer data are git-ignored.
 
 Disk (2026-11-20, C: was full): `archive/recordings`, `archive/proxy` and (2026-11-24) `archive/frames` are junctions to `E:\Projects\rezelos\c_moved\` (NVMe);
 `tools`, `archive/recordings_sb` and `archive/client_caps` are junctions to `F:\Projects\rezelos\c_moved\` (HDD). Paths are
-unchanged. Later chapters' originals are on `E:\Projects\rezelos\recordings_sb`, `recordings_st`.
+unchanged. Later chapters' originals are on `E:\Projects\rezelos\recordings_sb` and `recordings_st`; `recordings_st` (98 GB)
+is a junction to `F:\Projects\rezelos\recordings_st` since 2026-11-29 (E: was full and the frame store stopped). E: holds the
+frame store (about 0.5 GB a recording): check its free space before a chapter's frame_store stage.
 
 ## Commands
 

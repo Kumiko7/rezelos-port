@@ -274,6 +274,14 @@ def st_backgrounds(ctx):
 
 
 def st_frame_store(ctx):
+    # room first: a full disk fails each recording only at its end (2026-11-29, chapter 8: E: full, 39 of 56 failed after
+    # 29 minutes). About 0.5 GB a recording (story channel packs 0.46-0.52 GB), with a margin
+    store = os.path.join(A, 'frames')
+    todo = [v for v in ctx.videos() if not os.path.exists(os.path.join(store, v + '.json'))]
+    need, free = 0.6 * len(todo), shutil.disk_usage(store).free / 1e9
+    if need and free < need:
+        raise RuntimeError(f'frame store: {len(todo)} recordings to build need about {need:.0f} GB, '
+                           f'{os.path.realpath(store)} has {free:.0f} GB free')
     run(ctx, 'frame_store', py('frame_store.py', 'build', *ctx.videos(), '--workers', '4'))
 
 
