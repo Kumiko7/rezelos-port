@@ -238,7 +238,11 @@ def check_playfx(cut, events):
     twin = lambda a, b: a == b or frozenset((a, b)) in same
     confirmed = lambda v: v['score'] >= MIN_CUTIN_SCORE and lk.get(v['key']) is not None and any(
         w['key'] != v['key'] and twin(w['best'], v['best']) for w in by_line[lk[v['key']]])
-    band = [v for v in vs if 0.83 <= v['score'] < 0.88]
+    # flat: the score hardly drops at a scale well under the drawn size (detect_cutin.far_scores), so no picture is there
+    flat = lambda v: v.get('far') is not None and v['far'] >= v['score'] - 0.05
+    band_all = [v for v in vs if 0.83 <= v['score'] < 0.88]
+    band = [v for v in band_all if not flat(v)]
+    n_flat = len(band_all) - len(band)
     doubt = [v for v in band if not confirmed(v)]
     gap = len(doubt)
     n_conf = len(band) - gap
@@ -253,7 +257,7 @@ def check_playfx(cut, events):
     flagged = {'gap': gap > MAX_CUTIN_GAP and minor('cut-in score in the doubtful band', [item(v) for v in doubt]),
                'ambiguous': amb > 0 and minor('cut-in with a close runner-up', [item(v) for v in amb_v])}
     for name, bad, msg in (
-            ('gap', gap > MAX_CUTIN_GAP and not flagged['gap'], f'{gap} candidate events score in [0.83, 0.88)' + (f' (+{n_conf} confirmed by another recording of their line)' if n_conf else '')),
+            ('gap', gap > MAX_CUTIN_GAP and not flagged['gap'], f'{gap} candidate events score in [0.83, 0.88)' + (f' (+{n_conf} confirmed by another recording of their line)' if n_conf else '') + (f' (+{n_flat} flat across scales: no picture)' if n_flat else '')),
             ('ambiguous', amb > 0 and not flagged['ambiguous'], f'{amb} positives with a runner-up >= {MIN_CUTIN_SCORE}'),
             ('share', share > MAX_CUTIN_SHARE, f'{share:.2%} of {measured} measured sightings show a cut-in (max {MAX_CUTIN_SHARE:.0%})'),
             ('items', len(items) < MIN_CUTIN_ITEMS, f'{len(items)} distinct item pictures among {len(pos)} positives (>= {MIN_CUTIN_ITEMS})'),

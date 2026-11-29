@@ -128,6 +128,30 @@ def rescore(out, sets):
     return n
 
 
+FAR = 0.03      # below the recording's smallest scale: a drawn picture drops there, a false match does not
+
+
+def far_scores(out):
+    """For the events near the threshold (0.80-0.90): the best item's score at a scale well under the drawn size, as 'far'.
+    A real cut-in peaks at its size (phone: 0.96 at 0.13, 0.53-0.60 at 0.09); a dark picture matching a dark scene is flat
+    (082 on chapter 8's trench: 0.82-0.85 at every scale), so far ~ score marks a false match (check_detect: not doubtful).
+    2026-11-29."""
+    n = 0
+    for v in out.values():
+        if 0.8 <= v['score'] < 0.9 and 'far' not in v:
+            im = cv2.imread(d.strip_path(v['key'], v['event']))
+            if im is None:
+                continue
+            s = scales_of(v['key'])[0] - FAR
+            p = [f for f in glob.glob(os.path.join(TEX, 'ADV_cutin_item*.png')) if os.path.basename(f)[14:-4] == v['best']][0]
+            t0 = cv2.imread(p, cv2.IMREAD_UNCHANGED)
+            a = t0[..., 3:4] / 255.0 if t0.shape[2] == 4 else 1.0
+            t = cv2.resize((t0[..., :3] * a + 255 * (1 - a)).astype(np.uint8)[100:924, 100:924], None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+            v['far'] = round(max(float(cv2.matchTemplate(im[:, f * 204:(f + 1) * 204], t, cv2.TM_CCOEFF_NORMED).max()) for f in range(5)), 3)
+            n += 1
+    return n
+
+
 def line_keys():
     """sighting key (video|t) -> (line key video|t of _src, section, scenario_id)"""
     m = {}
@@ -149,6 +173,7 @@ def commands():
     sets = {sc: load_items(sc) for sc in (SCALES, PHONE_SCALES)}
     out = json.load(open(os.path.join(d.DETECT, 'fx_cutin.json'), encoding='utf-8'))
     print('rescored', rescore(out, sets))
+    print('far scores', far_scores(out))
     json.dump(out, open(os.path.join(d.DETECT, 'fx_cutin.json'), 'w', encoding='utf-8'), indent=0)
     lk = line_keys()
     ev = json.load(open(d.OUT_EVENTS, encoding='utf-8'))
