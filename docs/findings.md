@@ -1127,6 +1127,14 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
     above the threshold that another recording of the same line confirms (the same item or its twin, at or above
     0.85) is not counted. Events under the threshold, the possible misses, still are. The hand entry was removed, and
     the check passes on chapters 0-7.
+- **Chapter 8: points over 999 are real (2026-11-29).** The backgrounds stage failed the points check on 8313: 108 of 147
+  readings rejected, all from one recording, all 魅力 = 1020. The frame shows 1020. The bar's boxes hold four digits, and
+  the 999 limit (check_detect, apply_detections, reconcile_choices) assumed three. Now 9999. No earlier chapter has a value
+  over 999, so locked chapters cannot change.
+- **When the batch stops (2026-11-29).** A few single items failing a check (at most 2 sections, events or lines) no
+  longer stop it. They are flagged (exit 3, `chN/flags.txt`) and the stage goes on. A real failure stops the stages
+  that need it. The other stages of the chapter keep running, and the lane moves on to the next chapter
+  (docs/notes/x4-chapter-pipeline.md).
   - The commands stage keeps a `commands.detected` mark, and it merges only its own chapter's lines. So a detector
     change needs the marks of every chapter it touches cleared (here chapters 5 and 6: `commands.detected`,
     `commands.done`, `reviews.done`, `final.done`).

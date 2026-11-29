@@ -112,11 +112,24 @@ class Ctx:
         return sorted(vids)
 
 
+FLAGGED = 3     # check_detect.py: only a few single items failed (its FLAG lines); the stage goes on
+
+
+def flag(ctx, stage, lines):
+    """Items a check flagged instead of failing: appended to the chapter's flags.txt for review (batch.sh status counts them)."""
+    with open(os.path.join(ctx.state, 'flags.txt'), 'a', encoding='utf-8') as fh:
+        for l in lines:
+            fh.write(f'{datetime.datetime.now():%Y-%m-%d %H:%M}  {stage:12s} {l}\n')
+    print(f'  {stage}: {len(lines)} item(s) flagged for review (flags.txt)', flush=True)
+
+
 def run(ctx, stage, cmd, ok=(0,), env=None):
-    """Run one command, its output appended to the stage's log; a failure raises."""
+    """Run one command, its output appended to the stage's log; a failure raises. Exit FLAGGED (a check that flagged a few
+    items) counts as success: its FLAG lines go to the chapter's flags.txt (2026-11-29)."""
     log = os.path.join(ctx.state, stage + '.log')
     with open(log, 'a', encoding='utf-8') as fh:
         fh.write(f'\n$ {" ".join(cmd)}   [{datetime.datetime.now():%H:%M:%S}]\n'); fh.flush()
+        start = fh.tell()
         t = time.time()
         r = subprocess.run(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                            env=dict(os.environ, PYTHONIOENCODING='utf-8', **(env or {})))
@@ -128,6 +141,12 @@ def run(ctx, stage, cmd, ok=(0,), env=None):
         tail = [l for l in open(log, encoding='utf-8', errors='replace').read().splitlines() if l.strip()][-4:-1]
         for l in tail:
             print(f'        | {l[:160]}', flush=True)
+    if r.returncode == FLAGGED and FLAGGED not in ok:
+        with open(log, encoding='utf-8', errors='replace') as fh:
+            fh.seek(start)
+            got = [l.strip()[len('FLAG '):] for l in fh.read().splitlines() if l.strip().startswith('FLAG ')]
+        flag(ctx, stage, got or [f'flagged items (see {os.path.relpath(log, ROOT)})'])
+        return
     if r.returncode not in ok:
         raise RuntimeError(f'{os.path.basename(cmd[len(PY)] if cmd[0] == PY[0] else cmd[0])} exited {r.returncode} (see {os.path.relpath(log, ROOT)})')
 

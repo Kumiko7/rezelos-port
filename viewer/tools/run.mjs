@@ -106,7 +106,9 @@ async function main() {
       // verdicts are left for review; 2026-11-23, chapter 4's cards failed on chapter 3's open quakes)
       const extra = (process.env.CHECK_DETECT_ARGS || '').split(/\s+/).filter(Boolean);
       status = python('check_detect.py')(path.join(ROOT, 'archive', 'detect', out), ...extra);
-      if (status) console.log('sanity checks FAILED: do not apply these results');
+      // 3: only a few single items failed (FLAG lines): the results stand, the items are for review (chapter_pipeline.py)
+      if (status === 3) console.log('sanity checks passed with flagged items (FLAG lines): results kept');
+      else if (status) console.log('sanity checks FAILED: do not apply these results');
     }
   } finally {
     await browser.close();

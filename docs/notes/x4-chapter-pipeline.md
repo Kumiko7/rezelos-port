@@ -42,8 +42,16 @@ The **chapters** lane (`analysis/scripts/batch.sh`):
 **Where to look.**
 - State and logs: `archive/detect/batch/chN/` (`<stage>.done`, `<stage>.log`, `now`, `backup` = the backup folder).
 - `batch.sh status` (or `batch.bat status` from a Windows shell) shows each lane and chapter.
-- A failed stage stops the lane at that chapter (`batch.sh status` shows `stopped: <stage> failed`).
-  - Read the end of its log (`<stage>.log`), fix the cause, then run `batch.sh start chapters` (or `batch.bat`).
+- **Minor failures are flagged, not fatal (2026-11-29).** A `check_detect.py` check that fails on at most `MINOR_ITEMS` (2)
+  single items flags them: one to two sections (cards, backgrounds, points), cut-in events (doubtful band, close runner-up)
+  or setjunction lines. The results are kept, the items print as `FLAG` lines, and the exit status is 3. `run.mjs` passes it
+  through, and `chapter_pipeline.run()` counts it as success, appending the items to `chN/flags.txt` (`batch.sh status`
+  shows the count). More items, or a run-wide check (overall card confidence, quake calibration, arrows, wipes), still fail.
+- **A failed stage stops only what needs it.** Inside the chapter every stage that does not depend on it keeps running.
+  Then the chapter is recorded as stopped, and the lane goes on with the next chapter. A failed build, rematch, retext or
+  unread recordings do the same. The lane ends with `finished … with stopped chapters: chN …`.
+  - Read the end of its log (`<stage>.log`), fix the cause, then run `batch.sh start chapters` (or `batch.bat`): finished
+    chapters are skipped, and the stopped one carries on from its failed stage.
   - Stages already done are skipped. The backgrounds, cards and motions stages keep a `.detected` mark, so a failed check
     reruns only the check.
   - A motions run that dies partway (2026-11-27, chapter 5: two of the four pages failed with "Failed to fetch" after

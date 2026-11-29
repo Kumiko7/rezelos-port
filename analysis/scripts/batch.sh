@@ -176,31 +176,40 @@ retext() {                # retext <01|N>: a finished chapter's flagged texts an
   echo "== chapter $1 retext stopped $(date)"
   return 1
 }
+# A chapter that stops (a failed stage, build, rematch or retext, or recordings not read) does not end the lane: it is
+# recorded and the lane goes on with the next chapter; inside a chapter, chapter_pipeline.py keeps running every stage that
+# does not need the failed one. A check that fails on a few single items flags them (ch<N>/flags.txt) and goes on (2026-11-29).
+STOPPED=""
+stop_chapter() {          # stop_chapter <N> <why>: noted, the lane goes on
+  STOPPED="$STOPPED ch$1"
+  now "chapter $1 stopped $(date '+%m-%d %H:%M'): $2"
+  echo "== chapter $1 stopped $(date): $2"
+}
 lane_chapters() {
   echo "== started $(date)"
-  local n r t cnt
+  local n r t cnt skip
   # chapters 0-1 (locked, built by hand): their motions only, redone once (2026-11-20, straightbet read at x1 and face
   # motions; the lock opens for the motion field only and is closed by hand: apply_detections.py --relock)
   if [ ! -f "$B/ch01/final.done" ]; then
     now "chapters 0-1: motions only (chapter_pipeline.py motions01; archive/detect/batch/ch01/)"
     echo "motions chapters 0-1 $(date)"
     if ! .venv/Scripts/python.exe -I -X utf8 analysis/scripts/chapter_pipeline.py motions01; then
-      now "stopped $(date '+%m-%d %H:%M'): chapters 0-1 motions: $(cat "$B/ch01/now" 2>/dev/null)"
-      echo "== chapters 0-1 stopped $(date)"; return
+      stop_chapter 01 "motions: $(cat "$B/ch01/now" 2>/dev/null)"
     fi
   fi
   # chapters 0-1 and then every finished chapter: characters and motions by the matchers, once (chapter_pipeline.py rematch)
-  rematch 01 || return
-  retext 01 || return
+  rematch 01 || stop_chapter 01 "rematch: $(cat "$B/ch01/now" 2>/dev/null)"
+  retext 01 || stop_chapter 01 "retext: $(cat "$B/ch01/now" 2>/dev/null)"
   for n in $CHAPTERS; do
+    skip=""
     while read -r r t < <(chapter_read "$n") && [ "$r" != "$t" ]; do
       if lane_running process; then
         now "chapter $n: waiting for its reading ($r/$t read)"; sleep 300
       else
-        now "stopped $(date '+%m-%d %H:%M'): chapter $n has $r/$t recordings read and the reading lane is not running"
-        echo "== stopped $(date)"; return
+        stop_chapter "$n" "$r/$t recordings read and the reading lane is not running"; skip=1; break
       fi
     done
+    [ -n "$skip" ] && continue
     cnt=$t
     if [ "$(cat "$B/built_ch$n" 2>/dev/null)" != "$cnt" ]; then
       wait_gpu
@@ -209,22 +218,25 @@ lane_chapters() {
       if analysis/scripts/build_chapter.sh "$n" > "archive/detect/build_chapter_ch$n.log" 2>&1; then
         echo "$cnt" > "$B/built_ch$n"
       else
-        now "stopped $(date '+%m-%d %H:%M'): chapter $n's build FAILED (archive/detect/build_chapter_ch$n.log)"
-        echo "== build chapter $n FAILED $(date)"; return
+        stop_chapter "$n" "build FAILED (archive/detect/build_chapter_ch$n.log)"; continue
       fi
     fi
-    if [ -f "$B/ch$n/final.done" ] && { [ -f "$B/ch$n/rematch_backup" ] || [ ! -f "$B/ch$n/states.done" ]; }; then rematch "$n" || return; fi
+    if [ -f "$B/ch$n/final.done" ] && { [ -f "$B/ch$n/rematch_backup" ] || [ ! -f "$B/ch$n/states.done" ]; }; then rematch "$n" || { stop_chapter "$n" "rematch: $(cat "$B/ch$n/now" 2>/dev/null)"; continue; }; fi
     # finished before the text stage existed (2026-11-25): that stage alone; a new chapter runs it inside the pipeline
-    if [ -f "$B/ch$n/final.done" ]; then retext "$n" || return; fi
+    if [ -f "$B/ch$n/final.done" ]; then retext "$n" || { stop_chapter "$n" "retext: $(cat "$B/ch$n/now" 2>/dev/null)"; continue; }; fi
     now "chapter $n: heavy stages (chapter_pipeline.py; archive/detect/batch/ch$n/)"
     echo "pipeline chapter $n $(date)"
     if ! .venv/Scripts/python.exe -I -X utf8 analysis/scripts/chapter_pipeline.py run "$n"; then
-      now "stopped $(date '+%m-%d %H:%M'): chapter $n: $(cat "$B/ch$n/now" 2>/dev/null)"
-      echo "== chapter $n stopped $(date)"; return
+      stop_chapter "$n" "$(cat "$B/ch$n/now" 2>/dev/null)"
     fi
   done
-  now "finished $(date '+%m-%d %H:%M')"
-  echo "== finished $(date)"
+  if [ -n "$STOPPED" ]; then
+    now "finished $(date '+%m-%d %H:%M') with stopped chapters:$STOPPED (batch.bat status; fix, then batch.bat start chapters)"
+    echo "== finished $(date) with stopped chapters:$STOPPED"
+  else
+    now "finished $(date '+%m-%d %H:%M')"
+    echo "== finished $(date)"
+  fi
 }
 lane_process() {
   echo "== started $(date)"
@@ -283,7 +295,8 @@ status() {
     if [ "$lane" = chapters ]; then
       for f in "$B"/ch[0-9]*/now; do
         case "$f" in *_test/*) continue ;; esac
-        [ -f "$f" ] && printf '  %-20s %s\n' "$(basename "$(dirname "$f")")" "$(cat "$f")"
+        [ -f "$f" ] && printf '  %-20s %s%s\n' "$(basename "$(dirname "$f")")" "$(cat "$f")" \
+          "$([ -s "$(dirname "$f")/flags.txt" ] && echo "  [$(wc -l < "$(dirname "$f")/flags.txt") flagged: $(dirname "$f")/flags.txt]")"
       done
     fi
     if [ "$s" = running ]; then
