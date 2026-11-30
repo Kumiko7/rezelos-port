@@ -1078,6 +1078,10 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
   pick with more ink after it is right on every sheet checked (90 readings, `read_hidden_lines.py`).
 - **838 lines added to chapters 1-4** (most of them ―/… bubbles), chapters 0-4 relocked. They carry the neighbour's card
   and no voice until the matchers and the voice stage run on them.
+- **A gap with an unread reading unit still has its bubbles read** (2026-11-30). One verdict per gap hid them: 4012's
+  two Emilia dash bubbles either side of Subaru's unheld 「――？ エミリアたん？」 were seen but never read (13 runs in 12
+  gaps of chapters 0-4; 12 placed, all real on a sheet). The detector leaves inserted lines out, so a rerun keeps its
+  gaps and keys (counting them gave 456 false 0.4 s runs); the apply places a reading among lines inserted since.
 
 ### Thought brackets (2026-11-23, `analysis/scripts/thought_text.py`, `thought_brackets.py`)
 

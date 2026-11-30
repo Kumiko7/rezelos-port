@@ -1434,7 +1434,8 @@ HIDDEN_ID_BASE, HIDDEN_ID_SPAN = 10000, 80000
 def hidden_inserts(lines, entries, stats):
     """The bubbles no line held (find_line_gaps.py -> read_hidden_lines.py -> archive/detect/hidden_lines.json, 2026-11-29),
     as insert entries: each goes between the two lines it was seen between, in the order the recording shows them, when
-    the first's branch leads straight to the second. Only entries whose text the comparator verified (apply)."""
+    the first's branch leads straight to the second, or through inserted lines only (each reading then after the last
+    of those the recording shows before it). Only entries whose text the comparator verified (apply)."""
     by_key = line_keys(lines)
     groups = collections.defaultdict(list)
     for e in entries:
@@ -1453,31 +1454,60 @@ def hidden_inserts(lines, entries, stats):
             stats['hidden line: seen in another recording too'] += len(es)
             continue
         done.add((a['scenario_id'], b['scenario_id']))
-        nxt = {t.get('next_scenario_id') for x in a['branch_list'] for t in (x.get('transition_list') or [])[:1]
-               if not t.get('next_scenario_label')}
+        succ = lambda x: [t.get('next_scenario_id') for y in x['branch_list'] for t in (y.get('transition_list') or [])[:1]
+                          if not t.get('next_scenario_label')]
+        nxt = set(succ(a))
         if b['scenario_id'] not in nxt:
             # B's sighting may be shared (two clip lines on one moment, 4082:114-115): the one A leads to
             b = next((y for y in by_key.all.get((es[0]['before']['video'], round(es[0]['before']['t'], 2)), [])
                       if y['scenario_id'] in nxt), b)
-        br = next((i for i, x in enumerate(a['branch_list']) for t in (x.get('transition_list') or [])[:1]
-                   if t.get('next_scenario_id') == b['scenario_id'] and not t.get('next_scenario_label')), None)
-        if br is None:
+        # lines inserted between A and B since the gap was found (find_line_gaps.py leaves inserted lines out, so its gap
+        # spans them: 4012:167-168 holds the hand insert 515, with a bubble either side, 2026-11-30): the path A -> B
+        # through them, and each reading goes after the last of them that the recording shows before it
+        by_id = {x['scenario_id']: x for x in lines}
+        path = [a]
+        while b['scenario_id'] not in succ(path[-1]):
+            n = succ(path[-1])
+            y = by_id.get(n[0]) if len(n) == 1 else None
+            if not y or not ((y.get('_src') or {}).get('override') or {}).get('inserted') or y in path:
+                path = None
+                break
+            path.append(y)
+        if path is None:
             stats['hidden line: neighbours not adjacent'] += 1
             continue
-        prev = dict(scenario_id=a['scenario_id'], video=es[0]['after']['video'], t=es[0]['after']['t'])
-        for k, e in enumerate(es):
+        path.append(b)
+        video = es[0]['after']['video']
+
+        def seen_at(x):
+            s = x.get('_src') or {}
+            ts = [c['t'] for c in s.get('copies') or [{'video': s.get('video'), 't': s.get('t')}]
+                  if c.get('video') == video and c.get('t') is not None]
+            return ts[0] if ts else None
+        prev, k_prev = None, None
+        for e in es:
+            k = max(i for i in range(len(path) - 1) if i == 0 or (seen_at(path[i]) is not None and seen_at(path[i]) <= e['start']))
+            anchor, target = path[k], path[k + 1]
+            if k != k_prev:
+                prev = dict(scenario_id=anchor['scenario_id'], video=video,
+                            t=es[0]['after']['t'] if k == 0 else seen_at(anchor))
+                br = next((i for i, x in enumerate(anchor['branch_list']) for t in (x.get('transition_list') or [])[:1]
+                           if t.get('next_scenario_id') == target['scenario_id'] and not t.get('next_scenario_label')), 0)
+                first = True
+            k_prev = k
             # a stable id: from the sighting, above every id the build or a hand insert gives (HIDDEN_ID_BASE), so a
             # line read later elsewhere in the section does not renumber this one (2026-11-29: 45 lines read in a
             # second pass shifted 114 ids, and the voice overrides naming them missed)
             hid = HIDDEN_ID_BASE + zlib.crc32(f"{e['after']['video']}|{e['start']}".encode()) % HIDDEN_ID_SPAN
-            out.append(dict(section=e['section'], after=prev, branch=br if k == 0 else 0, id=hid,
-                            to=dict(scenario_id=b['scenario_id'], video=e['before']['video'], t=e['before']['t']),
+            to_t = e['before']['t'] if target is b else seen_at(target)
+            out.append(dict(section=e['section'], after=prev, branch=br if first else 0, id=hid,
+                            to=dict(scenario_id=target['scenario_id'], video=e['before']['video'], t=to_t),
                             line=dict(video=e['after']['video'], t=e['start'], msg_character=e['speaker'], msg_text=e['text'],
                                       character=e['cast']),
                             reason=f"hidden line (find_line_gaps.py, read_hidden_lines.py {e['status']}): "
                                    f"{'a reading unit' if e.get('unit') else 'a bubble'} at {e['start']}-{e['end']} s that "
                                    f"no line held"))
-            prev = dict(video=e['after']['video'], t=e['start'])
+            prev, first = dict(video=e['after']['video'], t=e['start']), False
             stats['hidden line inserted'] += 1
     return out
 

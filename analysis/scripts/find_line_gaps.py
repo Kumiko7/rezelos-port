@@ -138,6 +138,7 @@ def hidden_bubbles(a, runs, ta, tb, pool=None):
 
 
 NEXT = {}       # (section, id) -> the ids its branches lead to
+INSERTED = set()    # (section, id) of inserted lines (load_lines leaves them out)
 
 
 def between(a, b, limit=8):
@@ -152,7 +153,7 @@ def between(a, b, limit=8):
                 return d
             if j not in seen and d + 1 < limit:
                 seen.add(j)
-                frontier.append((j, d + 1))
+                frontier.append((j, d if (a['sec'], j) in INSERTED else d + 1))     # inserted lines are not counted
     return None
 
 
@@ -165,6 +166,16 @@ def load_lines(chapters):
                 continue
             sec = int(re.search(r'_s(\d+)\.json$', p)[1])
             for x in json.load(open(p, encoding='utf-8')):
+                if ((x.get('_src') or {}).get('override') or {}).get('inserted'):
+                    # inserted lines (this detector's finds and the hand inserts) are left out: the gaps stay those of
+                    # the build, so a rerun reads the same bubbles under the same keys and finds only what is new.
+                    # Counted, a hidden line has no unit and its gap starts at its bubble's start: a rerun after the
+                    # 884 inserts found 456 runs, mostly the 0.4 s close-and-open (2026-11-30). apply_detections places
+                    # each reading by time among the lines inserted between its neighbours.
+                    NEXT[(sec, x['scenario_id'])] = [t['next_scenario_id'] for b in x.get('branch_list') or []
+                                                     for t in (b.get('transition_list') or [])[:1] if not t.get('next_scenario_label')]
+                    INSERTED.add((sec, x['scenario_id']))
+                    continue
                 info = dict(sec=sec, id=x['scenario_id'], text=x['msg_text'], speaker=x['msg_character'],
                             choice=len(x.get('branch_list') or []) > 1,
                             next=[t['next_scenario_id'] for b in x.get('branch_list') or []
@@ -323,6 +334,12 @@ def candidates(gaps, th):
         lim = th.get(g['kind'], {}).get('limit', 2.0)
         if g['unheld']:
             out.append(dict(g, verdict='unheld'))
+            # the gap's bubbles beside the units are read too (2026-11-30: 4012:167-168 had Emilia's two dash bubbles
+            # either side of the unheld 「――？ エミリアたん？」, and the unit verdict alone left them unread; 13 runs in
+            # 12 gaps of chapters 0-4). A run a unit overlaps is that unit.
+            rest = [h for h in g['hidden'] or [] if not any(u['start'] < h[1] and u['end'] > h[0] for u in g['unheld'])]
+            if rest and len(rest) > max(g.get('restored', 0), g['path'] or 0) and not ({'battle', 'movie', 'choice', 'screen'} & set(g['why'])):
+                out.append(dict(g, hidden=rest, verdict='bubble'))
         elif g['hidden'] and len(g['hidden']) > max(g.get('restored', 0), g['path'] or 0) and not ({'battle', 'movie', 'choice', 'screen'} & set(g['why'])):
             out.append(dict(g, verdict='bubble'))
         elif g['hidden'] is None and g['dead'] > lim and not g['why']:

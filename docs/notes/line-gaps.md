@@ -21,7 +21,14 @@ The server data is not trusted, so the recordings now decide both what is missin
      closed state over textured scenes (24 of 24 false).
    - verdict `bubble`: more hidden bubbles than the data has lines between A and B (`between`: the fewest on a path),
      and no battle, movie, choice or screen in the gap.
-   - verdict `unheld`: OCR units in the gap that no line holds and that read like dialogue.
+   - verdict `unheld`: OCR units in the gap that no line holds and that read like dialogue. The gap's hidden runs that no
+     such unit overlaps are also given as a `bubble` candidate (2026-11-30): before, the unit verdict alone left them
+     unread (4012:167-168, Emilia's two dash bubbles either side of Subaru's unheld 「――？ エミリアたん？」; 13 runs in
+     12 gaps of chapters 0-4).
+   - Inserted lines (`_src.override.inserted`: this pipeline's own finds and the hand inserts) are left out of the held
+     lines and do not count in `between`: the gaps stay the build's, so a rerun gives the same runs under the same keys
+     and the reader skips what it has read. Counted, a hidden line has no unit, its gap starts at its bubble's start,
+     and a rerun after the 884 inserts found 456 runs, mostly the 0.4 s close-and-open between lines.
    - verdict `silent`: only when there is no cache; dead time above the recording kind's q95 change time + 0.6 s.
    - `restored`: each line restored from the server data, `seen` when its span holds bubbles of its own, `unseen` when
      it holds none.
@@ -37,7 +44,9 @@ The server data is not trusted, so the recordings now decide both what is missin
      ellipses, っ/ッ/ん, ！/？/！？/！！/。): taken when all ink is explained, best ncc ≥ 0.4 and 0.05 ahead of the runner-up
      (`short fit`). The comparator's TAU_LINE 0.6 is for full lines; a 2-4 character bubble cannot reach it.
 4. `apply_detections.py`: `hidden_inserts` turns each applied entry into an insert between its two neighbours, in the
-   order the recording shows them, when A's branch leads straight to B. The line overrides that name an inserted line
+   order the recording shows them, when A's branch leads straight to B or through inserted lines only (each reading then
+   goes after the last of those the recording shows before it: 4012's two bubbles either side of the hand insert 515).
+   The line overrides that name an inserted line
    (its voice) and the commands overlay (a quake during the bubble: 22 of chapter 4's moved onto new lines) are applied
    to the inserted lines right after the inserts; before, they ran first and missed them. A hidden line's id comes from
    its sighting (`HIDDEN_ID_BASE` 10000 + a hash of video and start), so lines read later do not renumber it; a hand
@@ -64,8 +73,7 @@ The server data is not trusted, so the recordings now decide both what is missin
 - Unheld units: eight full lines in chapter 4 and two in chapter 2 were in no file and not in the server data (for
   example 4033:81, 4081:29, 4052:108, 4111:45, 4012:360, 4212:187; the number is the line before). A unit that is a
   neighbour's line half typed out is no line (`typing`; 1001's 「おお―一」), and a short fit on a unit is refused (2058's
-  choice screen read as ――――). 1006's ―――― bubble beside a wanted poster is lost that way: a gap with an unheld unit
-  gets no bubble verdict.
+  choice screen read as ――――). A gap with an unheld unit got no bubble verdict until 2026-11-30 (see step 2).
 - Applied: 838 lines (ch1 25, ch2 339, ch3 135, ch4 339; 755 of them begin with ― or …). 12 were not placed (their
   neighbours are not adjacent in the data), 1 has a target with no sighting, 6 were the same bubble seen in a second
   recording of the same play (one recording per pair of neighbours; both inserted made the first unreachable). Chapters
