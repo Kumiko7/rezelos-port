@@ -1088,6 +1088,14 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
   overrides). Most open lines are empty screens and letters.
 - **A closed voice slot pins its clip** when Whisper hears nothing: both neighbours placed, one line between them
   (4012's nine-sound 「ぬぐぐ……」 was over the short-line limit). A reading that disagrees still blocks it.
+- **Backgrounds behind a wide card or a fog vignette have no reading** (2026-11-30). detect_bg compares only the side
+  strips; Bossh's and Schiller's cards fill them (4512's hideout, adv_bg183a_slum, scored ≤ 0.48 on 10 lines and
+  borrowed the alley or a weak whale match), and so does the white whale's fog (4102:81-83 is adv_bg147c_highroad).
+  The white whale CG adv_pic_115020 resembles a fogged highroad: its only published sightings (4102:81-83,
+  4512:81-83, from 0.69/0.71 matches) were all wrong; 13 overrides (tag `whale-cg`).
+- **The Reinhard IF route splits inside 4112, as built** (2026-11-30): the game's flowchart in sb_FRVIct88s08
+  (272-276 s) goes from 1030's 「……そっか、仕方ねぇな」 straight to 「IFルート：ラインハルト 事件発生！」 (scene 4010,
+  chart position beside 1040), and 4411/4412 have no death or return before Reinhard is asked for help.
 
 ### Thought brackets (2026-11-23, `analysis/scripts/thought_text.py`, `thought_brackets.py`)
 
