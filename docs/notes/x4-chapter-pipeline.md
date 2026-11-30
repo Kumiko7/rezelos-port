@@ -203,7 +203,10 @@ nothing here needs a detector rerun.
       state matcher on the sections with new lines; only the new lines' entries are written back), the apply.
    6. Their voices: `voice_skeleton.py` (system Python), `place_slot_clips.py --chapter N` (dry run: most of the grunts
       and breaths no line played land on these bubbles; Whisper's 「ご視聴ありがとうございました」 on a breath is expected,
-      a clip whose reading is a word on a dash line is not: drop it after `--write`), the apply, a `voice` diff.
+      a clip whose reading is a word on a dash line is not: drop it after `--write`), the apply, a `voice` diff. A
+      closed slot (both neighbour clips placed, one line between them) places its clip whatever the text when Whisper
+      heard nothing (4012's 「ぬぐぐぐぐぐぐぐぐ……」); with a reading that differs it is left for you (3047:80's scream,
+      Whisper's 「うわあああ」 on 「うおおおおっ！」, went in by hand, tag `voice-hand-ch3`).
 3. **Choices (wiki).** Skip from chapter 4 on: the Gamerch wiki has no pages from 第3章前編 on (checked 2026-11-29); the
    gains come from the points bar (`apply_rewards`). Chapters 1-3's run is in `x4-history.md`.
 4. **Fog.** Put every fog label with no decision on one sheet (one frame per line; `manual_pass.py fog N` draws it
@@ -231,6 +234,11 @@ nothing here needs a detector rerun.
      what the chart says.
 6. **Effects and what the sheets left open** (2026-11-29: chapter 4's 186 items in about an hour). Before the
    lock, so the relock happens once:
+   - **Cards the tagger left `open`** (`card_tags.json` how `open`: the apply keeps the card it had, often the old card
+     detector's `_src.card`). Re-decide the chapter's open entries from the saved scores (`detect_tags.decide` in
+     memory, write back only the open keys that change; a stale entry can sit on scores that now read `clear`:
+     4011:148-152's Wilhelm, 2026-11-30), then sheet the lines still publishing `_src.card` and override the wrong ones
+     (4092:35/37: conwood01 was not among the tagger's scores under night light).
    - `review_lines.py events <section>` for every section, then `manual_pass.py stack` five sheets at a time. A quake is
      the whole picture zigzagging across the band at the tick; reject cuts through black, fades, pans, a moving event
      picture between black sides, flat screens. A second event on the same line 0.2-0.3 s after an accepted one is the

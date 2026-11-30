@@ -8,7 +8,8 @@ so chapter 1's text-only placement (ch1-lock.md) left them; the slot and the spe
 Two passes, a line never takes two clips, and only lines with no story clip are filled (a generic cue vo_adv_* is
 replaced, as the client plays one voice per line):
   slot  the clip's same-speaker candidates in its slot (a `mob` clip: lines of unnamed speakers, whom no clip family
-        voices). One candidate: placed when its text is a short exclamation (<= SHORT characters) or reads like the
+        voices). A closed slot (both neighbours placed, no other clip missing there) with one line and no reading:
+        placed whatever the text. One candidate otherwise: placed when its text is a short exclamation (<= SHORT characters) or reads like the
         clip (ratio >= TEXT_MIN). Several: the one whose text reads like the clip, TEXT_MIN and LEAD ahead.
   text  a clip with a real reading (>= 4 characters) and no slot placement: the same-speaker line of its section with no
         story clip whose text reads like it (TEXT_ANY, LEAD ahead). Catches a second take named _01 that belongs to the
@@ -95,6 +96,14 @@ def main():
         if len(cands) == 1:
             t = cands[0]['text']
             r = ratio(reading, t) if reading else 0.0
+            # a closed slot: both neighbours placed, this the only clip missing between them, one line there, and no reading
+            # to contradict it (2026-11-30: 4012's 「ぬぐぐぐぐぐぐぐぐ……」 between Julius's 010412 and 010414 is nine sounds,
+            # and Whisper hears nothing in it). A real reading that differs still blocks: 4022's 「またね。」 on a dash
+            # bubble, 4042's 「ふふ」 on a narration line labelled スバル.
+            if (u['prev'] and u['next'] and len(u.get('unplaced_between') or [u['clip']]) == 1 and len(u['candidates']) == 1
+                    and not reading):
+                place(u, u['sec'], cands[0]['sid'], 'slot, the one line of a closed slot', r if reading else None)
+                continue
             if len(kana(t)) <= SHORT or r >= TEXT_MIN:
                 place(u, u['sec'], cands[0]['sid'], 'slot, the one same-speaker line', r if reading else None)
                 continue

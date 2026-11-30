@@ -1082,6 +1082,12 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
   two Emilia dash bubbles either side of Subaru's unheld 「――？ エミリアたん？」 were seen but never read (13 runs in 12
   gaps of chapters 0-4; 12 placed, all real on a sheet). The detector leaves inserted lines out, so a rerun keeps its
   gaps and keys (counting them gave 456 false 0.4 s runs); the apply places a reading among lines inserted since.
+- **An `open` tagger entry falls back to the old card detector** (2026-11-30). Chapters 0-8 had 815 open entries; on
+  the saved scores 36 re-decide (27 in chapters 0-4, 9 published cards changed, all right on a sheet: 4011:148-152 was
+  roswaal_yukata01 for Wilhelm). Of the 8 chapter 0-4 lines left on old-detector cards, 2 were wrong (4092:35/37,
+  overrides). Most open lines are empty screens and letters.
+- **A closed voice slot pins its clip** when Whisper hears nothing: both neighbours placed, one line between them
+  (4012's nine-sound 「ぬぐぐ……」 was over the short-line limit). A reading that disagrees still blocks it.
 
 ### Thought brackets (2026-11-23, `analysis/scripts/thought_text.py`, `thought_brackets.py`)
 
