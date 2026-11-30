@@ -278,6 +278,9 @@ def cmd_merge(argv):
     new = json.load(open(src, encoding='utf8'))['lines']
     full = json.load(open(dst, encoding='utf8'))
     secs = {v['section'] for v in new.values()}
+    if not secs:        # no line corrected (2026-11-30, chapter 920: 6 lines, none corrected): nothing to merge
+        print(f'{os.path.basename(src)}: no lines, nothing merged')
+        return
     old = full['lines']
     kept = {k: v for k, v in old.items() if v.get('section') not in secs or (k in new and decided(v))}
     out = {**{k: v for k, v in new.items()}, **kept}

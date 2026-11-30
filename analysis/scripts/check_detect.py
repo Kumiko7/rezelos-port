@@ -41,8 +41,48 @@ FLAGGED = 3
 FLAGS = []
 
 
+_VIDEO_CHAPTER = None
+
+
+def chapter_of(item):
+    """The chapter an item belongs to: its section (ch008_s8057, 8057:12), or its recording through the scene cards
+    (st_x|26.167#0). None when it cannot be told."""
+    global _VIDEO_CHAPTER
+    m = re.match(r'ch(\d{3})_s', item) or re.match(r'(\d{4,6})\b', item)
+    if m:
+        return int(m.group(1)) if len(m.group(1)) == 3 else int(m.group(1)) // 1000
+    m = re.match(r'((?:st|sb|cl)_[^|\s]+)\|', item)
+    if not m:
+        return None
+    if _VIDEO_CHAPTER is None:
+        import glob
+        _VIDEO_CHAPTER = {}
+        for p in glob.glob(os.path.join(ARCHIVE, 'scene_cards_s[bt]_ch*.json')):
+            n = re.search(r'_ch(\d+)\.json$', p)
+            if n:
+                for v in json.load(open(p, encoding='utf-8')):
+                    _VIDEO_CHAPTER[v] = int(n.group(1))
+    return _VIDEO_CHAPTER.get(m.group(1))
+
+
 def minor(check, items):
-    """items: the failing items of one check. True (go on) when there are none, or few enough to flag."""
+    """items: the failing items of one check. True (go on) when there are none, or few enough to flag.
+    Run for one chapter (REZ_CHAPTER, set by chapter_pipeline.py), another chapter's few items are that chapter's,
+    flagged by its own check: printed as notes, not counted or flagged again (2026-11-30: chapter 8's 8057 was flagged
+    in chapters 918-920 too, and 918's cards check failed on three sections of three chapters). Another chapter with
+    more than MINOR_ITEMS still counts: something broke there."""
+    own = os.environ.get('REZ_CHAPTER')
+    if own and own.isdigit():
+        by = collections.defaultdict(list)
+        for it in items:
+            by[chapter_of(it)].append(it)
+        items = []
+        for c, its in by.items():
+            if c is None or c == int(own) or len(its) > MINOR_ITEMS:
+                items += its
+            else:
+                for it in its:
+                    print(f'note {check}: {it} (chapter {c}: flagged by its own check)')
     if not items:
         return True
     if len(items) > MINOR_ITEMS:
@@ -53,6 +93,7 @@ def minor(check, items):
     return True
 MAX_SHARE = 0.4          # one act motion on more lines than this: the renders probably broke
 MAX_IDLE = 0.7           # (no new motion is often right: only flag it when nearly universal)
+MIN_SHARE_LINES = 12     # the shares need a sample: 920002 (6 lines, 3 smiles) is not broken renders (2026-11-30)
 # motion_suspect (motions rendered alike) fails a section above 1% of its lines (at least 2):
 # the 2026-11 breakage hit 1,142 lines; one glitched line in 249 is not the renders breaking
 MIN_CARD = 0.6           # apply_detections.CARD_MIN
@@ -61,6 +102,12 @@ MIN_CONFIDENT = 0.3      # share of lines with a confident card: below it the re
                          # the recordings at all (2026-11-04: cards run before the backgrounds
                          # were applied, so characters were lit for the wrong scene: 0-20%)
 MAX_SWITCH_RATE = 0.25   # background changes per line
+
+
+# sections whose motion share was checked against the scene by hand: real, not broken renders
+CARDS_READ = {
+    'ch008_s8057.json': 'ikaru 51%: a battle (the captain reported dead, shelling, a comrade killed, the men shouting at each other); read 2026-11-30',
+}
 
 
 def motion_name(r):
@@ -88,9 +135,9 @@ def check_cards(cards):
         dropped = sum(1 for r in moved if r.get('motion_suspect')) - suspect
         weak = sum(1 for r in lines if (r.get('card_score') or 0) < MIN_CARD)
         all_lines, all_weak = all_lines + len(lines), all_weak + weak
-        bad = share > (MAX_IDLE if top == 'idle' else MAX_SHARE) or suspect > max(2, 0.01 * len(kept))
+        bad = (len(moved) >= MIN_SHARE_LINES and share > (MAX_IDLE if top == 'idle' else MAX_SHARE)) or suspect > max(2, 0.01 * len(kept))
         low = bool(lines) and 1 - weak / len(lines) < MIN_CONFIDENT
-        if bad:
+        if bad and f not in CARDS_READ:
             failing.append(f'{f} (top motion {top} {share:.0%}, suspect {suspect})')
         print(f"{'FAIL' if bad else 'low ' if low else 'ok  '} {f:20s} {len(lines):4d} lines  top motion {top} {share:.0%}"
               f"  suspect {suspect}" + (f" (+{dropped} on unapplied cards)" if dropped else '') + f"  weak cards {weak}" + ('  (few confident cards: a screen effect, or broken renders?)' if low else ''))

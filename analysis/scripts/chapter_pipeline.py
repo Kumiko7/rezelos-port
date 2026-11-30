@@ -138,7 +138,10 @@ def run(ctx, stage, cmd, ok=(0,), env=None):
         start = fh.tell()
         t = time.time()
         r = subprocess.run(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                           env=dict(os.environ, PYTHONIOENCODING='utf-8', **(env or {})))
+                           env=dict(os.environ, PYTHONIOENCODING='utf-8',
+                                    # check_detect.py flags only this chapter's items (2026-11-30)
+                                    **({'REZ_CHAPTER': str(ctx.n)} if isinstance(getattr(ctx, 'n', None), int) else {}),
+                                    **(env or {})))
         fh.write(f'[exit {r.returncode} after {time.time() - t:.0f} s]\n')
     if VERBOSE:
         i = next((k for k, c in enumerate(cmd) if c.endswith(('.py', '.mjs'))), 0)

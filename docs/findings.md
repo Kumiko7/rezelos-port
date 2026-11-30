@@ -1169,6 +1169,12 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
   - Chapter 8's reviews stopped because fx_review.py's whites read event mode's report (`scene_cards_st_ch919.report.json`)
     as recordings: the cards glob `scene_cards_s[bt]_ch*.json` matched it. That glob also feeds build_data.py and
     locate_voices.py. The report is now `archive/event_report_<src>_chN.json`.
+  - Flags went to the wrong chapter (2026-11-30). check_detect.py checks every chapter's result files, so chapter 8's 8057
+    was flagged in 918, 919 and 920 too, and 918's cards check failed on three sections of three chapters (over the
+    2-item limit). chapter_pipeline.py now passes `REZ_CHAPTER`. Another chapter's few items are printed as notes and
+    not counted, since that chapter's own check flagged them; a chapter with more than 2 still fails the check. The motion
+    share needs 12 lines with a motion (920002: 6 lines, 3 smiles). 8057 (a battle, ikaru 51%) and the cut-in 073 were
+    checked by hand (`CARDS_READ`, `CUTIN_READ`). `text_fix.py merge` no longer crashes on a chapter with no corrected line (920).
 - **Chapter 8's frame store stopped on a full E: (2026-11-29).** 39 of 56 recordings failed with `No space left on device`
   after 29 minutes. Nothing half-written was left: a recording's pack is built in a temp folder and moved in when
   complete. The story channel's originals (`recordings_st`, 98 GB, all read) moved to F: behind a junction at the old
