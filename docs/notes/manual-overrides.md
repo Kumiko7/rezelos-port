@@ -105,6 +105,10 @@ Dropping a false branch:
  "drop": {"scenario_id": 106, "video": "sb_LrtYOP_uEaw", "t": 886.67}, "reason": "..."}
 ```
 
+- **`start`:** `"start": true` moves the line to the front of the file: the section starts there (the viewer, the
+  local server and build_data play from the first line). For a build that put another scene's opener first and hung
+  the real start off it (4112, 2026-11-30; the server's section start is AdventureSceneProgress is_section_start).
+  Drop the fork it hung off the old first line and link whatever led nowhere to that line.
 - **`to`:** the line's one FINISH branch now continues at the target. Add `"branch": i` to relink another branch.
 - **`drop`:** removes the branch leading to that target. Use it for a copy of another branch, a UI screen read as a
   line, or a fork the build hung off line 1 once the path has a real link.

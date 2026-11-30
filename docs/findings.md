@@ -1096,6 +1096,10 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
 - **The Reinhard IF route splits inside 4112, as built** (2026-11-30): the game's flowchart in sb_FRVIct88s08
   (272-276 s) goes from 1030's 「……そっか、仕方ねぇな」 straight to 「IFルート：ラインハルト 事件発生！」 (scene 4010,
   chart position beside 1040), and 4411/4412 have no death or return before Reinhard is asked for help.
+  The build had the section wrong around it: 1040's opener first with 1030 hung off it (play started in 1040), and
+  the 「やだいやだいやだいっ！」 path (Emilia stays) tagged 4010 and ending in FINISH, so a clear on that path counted
+  as the Reinhard route and opened 4411 without 4010 playing. Fixed by overrides (a new `links` `start`, a dropped fork,
+  a link into 1040, a scene tag): ends are now 2010, 3010 and 4010 only, and key 1063 locks 「……そっか、仕方ねぇな」.
 
 ### Thought brackets (2026-11-23, `analysis/scripts/thought_text.py`, `thought_brackets.py`)
 

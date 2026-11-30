@@ -1247,6 +1247,17 @@ def apply_links(lines, entries, stats):
         if not x:
             continue
         was = json.loads(json.dumps(x['branch_list']))
+        if e.get('start'):
+            # the section starts at this line: the client, the viewer and the local server play from the file's first
+            # line (4112: the build put 1040's opener first and hung the real start, 1030's, off it; the server's
+            # section start is 1030's opener). Ids and branches stay; only the order moves
+            lines.remove(x)
+            lines.insert(0, x)
+            stats['section start moved'] += 1
+            src = x.setdefault('_src', {})
+            src.setdefault('override', {})['start'] = True
+            src['override']['reason'] = '; '.join(r for r in (src['override'].get('reason'), e['reason']) if r)
+            continue
         if e.get('finish'):
             # the path ends here (the section's end, or a route that continues in another section): its one branch
             if len(x['branch_list']) != 1:

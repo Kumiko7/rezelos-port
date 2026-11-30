@@ -12202,6 +12202,38 @@
    },
    "tag": "ch4-leftovers",
    "reason": "line 6 is the chant's first showing (21.7 s), which leads to 7; the later showings are inserted after 7, 9 and 17 and lead to 8, 10 and 18"
+  },
+  {
+   "section": "ch004_s4112.json",
+   "scenario_id": 293,
+   "video": "sb_FRVIct88s08",
+   "t": 5.5,
+   "start": true,
+   "reason": "4112's structure (2026-11-30): the server's section start (AdventureSceneProgress is_section_start, scenario 1) is 1030's opener 「――エミリアを元気づけることに…」, and sb_FRVIct88s08 plays 1030 → 「……そっか、仕方ねぇな」 → the flowchart → 4010 事件発生！ (272-276 s), then reloads the choice, 「やだいやだいやだいっ！」 (Emilia stays, 669-825 s) → 1040's opener (840 s). The build put 1040's opener first and hung 1030 off it, and ended the やだい path in FINISH tagged 4010, so play mode started in 1040 and cleared 4112 on the Reinhard route without 4010: the section starts at 1030's opener"
+  },
+  {
+   "section": "ch004_s4112.json",
+   "scenario_id": 1,
+   "video": "sb_FRVIct88s08",
+   "t": 840.333,
+   "drop": {
+    "scenario_id": 293,
+    "video": "sb_FRVIct88s08",
+    "t": 5.5
+   },
+   "reason": "4112's structure (2026-11-30): the server's section start (AdventureSceneProgress is_section_start, scenario 1) is 1030's opener 「――エミリアを元気づけることに…」, and sb_FRVIct88s08 plays 1030 → 「……そっか、仕方ねぇな」 → the flowchart → 4010 事件発生！ (272-276 s), then reloads the choice, 「やだいやだいやだいっ！」 (Emilia stays, 669-825 s) → 1040's opener (840 s). The build put 1040's opener first and hung 1030 off it, and ended the やだい path in FINISH tagged 4010, so play mode started in 1040 and cleared 4112 on the Reinhard route without 4010: the build's fork to 1030 dropped"
+  },
+  {
+   "section": "ch004_s4112.json",
+   "scenario_id": 472,
+   "video": "sb_FRVIct88s08",
+   "t": 824.833,
+   "to": {
+    "scenario_id": 1,
+    "video": "sb_FRVIct88s08",
+    "t": 840.333
+   },
+   "reason": "4112's structure (2026-11-30): the server's section start (AdventureSceneProgress is_section_start, scenario 1) is 1030's opener 「――エミリアを元気づけることに…」, and sb_FRVIct88s08 plays 1030 → 「……そっか、仕方ねぇな」 → the flowchart → 4010 事件発生！ (272-276 s), then reloads the choice, 「やだいやだいやだいっ！」 (Emilia stays, 669-825 s) → 1040's opener (840 s). The build put 1040's opener first and hung 1030 off it, and ended the やだい path in FINISH tagged 4010, so play mode started in 1040 and cleared 4112 on the Reinhard route without 4010: the end of the やだい path runs on into 1040"
   }
  ],
  "remove": [
@@ -13371,6 +13403,21 @@
    },
    "reason": "The リカード reply of the choice at 54 (scene 21); tagged 6030, so key 101101 (target 8030) locked nothing.",
    "tag": "ch3-manual"
+  },
+  {
+   "section": "ch004_s4112.json",
+   "scene": 1030,
+   "from": {
+    "scenario_id": 446,
+    "video": "sb_FRVIct88s08",
+    "t": 669.833
+   },
+   "until": {
+    "scenario_id": 472,
+    "video": "sb_FRVIct88s08",
+    "t": 824.833
+   },
+   "reason": "4112's structure (2026-11-30): the server's section start (AdventureSceneProgress is_section_start, scenario 1) is 1030's opener 「――エミリアを元気づけることに…」, and sb_FRVIct88s08 plays 1030 → 「……そっか、仕方ねぇな」 → the flowchart → 4010 事件発生！ (272-276 s), then reloads the choice, 「やだいやだいやだいっ！」 (Emilia stays, 669-825 s) → 1040's opener (840 s). The build put 1040's opener first and hung 1030 off it, and ended the やだい path in FINISH tagged 4010, so play mode started in 1040 and cleared 4112 on the Reinhard route without 4010: the やだい path is 1030's, before 1040's title"
   }
  ],
  "outfit_swaps": [
