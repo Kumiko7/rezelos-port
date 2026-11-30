@@ -1163,6 +1163,12 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
   longer stop it. They are flagged (exit 3, `chN/flags.txt`) and the stage goes on. A real failure stops the stages
   that need it. The other stages of the chapter keep running, and the lane moves on to the next chapter
   (docs/notes/x4-chapter-pipeline.md).
+  - A stopped chapter must not fail the others' checks (2026-11-30). Chapter 8's reviews stage stopped, and its 340
+    unreviewed quake events and 130 unapplied verdicts then failed chapter 919's backgrounds check. `open_quakes()` now
+    also counts a chapter that scanned its effects but has not finished its reviews stage as open and unapplied.
+  - Chapter 8's reviews stopped because fx_review.py's whites read event mode's report (`scene_cards_st_ch919.report.json`)
+    as recordings: the cards glob `scene_cards_s[bt]_ch*.json` matched it. That glob also feeds build_data.py and
+    locate_voices.py. The report is now `archive/event_report_<src>_chN.json`.
 - **Chapter 8's frame store stopped on a full E: (2026-11-29).** 39 of 56 recordings failed with `No space left on device`
   after 29 minutes. Nothing half-written was left: a recording's pack is built in a temp folder and moved in when
   complete. The story channel's originals (`recordings_st`, 98 GB, all read) moved to F: behind a junction at the old

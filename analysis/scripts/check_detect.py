@@ -207,6 +207,7 @@ CUTIN_READ = {
     'st_xNO5KvG9Oo8|777.833#0': 'the red book 034 under the sepia tint of the hallway: its cover shows 034s plate; the colour match picks the blue book 084 (0.962 / 0.913), the shape match 034 (gray 0.985 / 0.972); both choice paths of the line',
     'st_GZoX5YSvgJo|593.833#1': 'item 039 (the cat doll) on the strip, under the sepia tint of the library, which holds the colour match at 0.84 (grayscale lifts the false 082 / 054 matches as far, so it is no fix; chapter 6, 6061, both choice paths)',
     'st_wlCTyARtGSg|583.500#1': 'item 039 (the cat doll) on the strip, under the sepia tint of the library, which holds the colour match at 0.84 (grayscale lifts the false 082 / 054 matches as far, so it is no fix; chapter 6, 6061, both choice paths)',
+    'st_EU9oB-HRu90|26.167#0': 'the letter 073, as matched: 33.6-34.4 s shows its tilt to the left and curled corner; the runner-up 090 (0.898) is a narrower letter leaning the other way (chapter 8, flagged 2026-11-29, read 2026-11-30)',
 }
 
 

@@ -16,7 +16,7 @@ lines (the server only donates the identity here; the lines come from the record
 A recording is split into plays at its menus (plays()). The first play is matched as above; a short later play
 (REPLAY_MAX) or one that decides nothing is a reload of a choice and gets the same section, so build_sections.py's
 replay logic makes it the choice's other branch. Each play gets a card at its first story unit naming (section,
-EVENT_SCENE) and a CLEAR card after its last. The versions a decision passed over are reported (<out>.report.json:
+EVENT_SCENE) and a CLEAR card after its last. The versions a decision passed over are reported (event_report_<src>_chN.json beside <out>:
 alternates), not built: the recordings show one episode.
 
 usage: event_cards.py <N> <out.json> [--source sb|st]
@@ -101,6 +101,14 @@ def plays(units):
 REPLAY_MAX = 8           # story units: a play this short after the first is a reload of a choice, not a section of its own
 
 
+def report_path(out):
+    """event_report_<src>_chN.json beside the cards: outside the scene_cards_s[bt]_ch*.json glob the readers of the
+    cards use (a report there was read as recordings: fx_review.py's whites, 2026-11-30)."""
+    d, f = os.path.split(out)
+    return os.path.join(d, f.replace('scene_cards_', 'event_report_', 1) if f.startswith('scene_cards_') else
+                        f.replace('.json', '.report.json'))
+
+
 def main():
     n, out = int(sys.argv[1]), sys.argv[2]
     src = sys.argv[sys.argv.index('--source') + 1] if '--source' in sys.argv else rec_source.chapter_source(n)
@@ -154,7 +162,7 @@ def main():
     print('versions not built (the same episode as the section built):', alt or '-')
     print('sections without a recording:', ', '.join(map(str, missing)) or 'none')
     json.dump(dict(alternates={str(k): v for k, v in alt.items()}, missing=missing, undecided=undecided),
-              open(out.replace('.json', '.report.json'), 'w', encoding='utf-8'), indent=1)
+              open(report_path(out), 'w', encoding='utf-8'), indent=1)
 
 
 if __name__ == '__main__':

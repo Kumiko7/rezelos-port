@@ -34,7 +34,7 @@ format, so `build_sections.py` and everything after run unchanged.
    same section, and the build's replay logic makes it the choice's other branch.
 5. Each play gets a card at its first story unit, naming (section, scene 1), and a CLEAR card after its last. The span
    widens from the first and last matched units to the neighbouring story units.
-6. `<out>.report.json`: the versions passed over (`alternates`, not built), sections without a recording, and the
+6. `archive/event_report_<src>_chN.json`: the versions passed over (`alternates`, not built), sections without a recording, and the
    undecided recordings.
 
 ## Chapter 910 from straightbet (24 recordings)

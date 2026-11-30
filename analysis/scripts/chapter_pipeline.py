@@ -169,10 +169,16 @@ def py(script, *a):
 def open_quakes(ctx):
     """check_detect.py arguments for the chapters whose quake events may lack a verdict: this one, and every chapter
     whose lane finished its reviews stage (what no rule decided waits for its Haiku stage; chapter_report.py counts it).
-    2026-11-23: chapter 4's backgrounds check failed on chapter 3's 105 events left for review."""
-    chs = {ctx.n} | {int(m) for m in (os.path.basename(os.path.dirname(f))[2:] for f in
-                                      glob.glob(os.path.join(D, 'batch', 'ch*', 'reviews.done'))) if m.isdigit()}
-    return [a for c in sorted(chs) for a in ('--open', str(c))]
+    2026-11-23: chapter 4's backgrounds check failed on chapter 3's 105 events left for review.
+    Another chapter that scanned its effects but has not finished its reviews stage (stopped, or not there yet) is
+    open and unapplied too: nothing has decided or applied its events. 2026-11-30: chapter 919's backgrounds check
+    failed on chapter 8's 340 events and 130 verdicts, left by its stopped reviews stage."""
+    ch = lambda name: {int(m) for m in (os.path.basename(os.path.dirname(f))[2:] for f in
+                                        glob.glob(os.path.join(D, 'batch', 'ch*', name))) if m.isdigit()}
+    reviewed = ch('reviews.done')
+    pending = ch('effects.done') - reviewed - {ctx.n}
+    return [a for c in sorted({ctx.n} | reviewed | pending) for a in ('--open', str(c))] + \
+        [a for c in sorted(pending) for a in ('--unapplied', str(c))]
 
 
 def publish_step(ctx, stage):
