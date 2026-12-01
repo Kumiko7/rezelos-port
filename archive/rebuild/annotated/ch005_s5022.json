@@ -3793,7 +3793,7 @@
     "command": [
       "",
       "",
-      "wait,1700<br>se,cutin_item01"
+      "wait,1700<br>se,cutin_item01<br>playfx,adv_cutin_item009"
     ],
     "branch_list": [
       {
@@ -3915,6 +3915,16 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            "wait,1700<br>se,cutin_item01"
+          ]
+        },
+        "reason": "The item card shows while the line's bubble is up, with the cue already there (178.66 s of st_rAmPy2dR_6Q); the picture was missing"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -6023,7 +6033,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "こちらの態度にラムは訝しげだが、\nスバルはこの場でそれ以上の言及は避けた。\nレムへの、スバルの持て余す感情のためだ。",
-    "msg_character": "ラム",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -6088,6 +6098,12 @@
       "data_character": "ram01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "ラム"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row"
+      },
       "tags": [
         "",
         "open",
@@ -11009,7 +11025,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "見渡せば、そこは\n見たことのある地獄絵図。",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -11075,6 +11091,12 @@
       "data_bg_music": "",
       "music": "bgm_adv_kinpaku04_cd1_13",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row"
+      },
       "tags": [
         "",
         "clear",
@@ -14346,7 +14368,7 @@
     "command": [
       "",
       "",
-      "playfx,adv_cutin_item029<br>wait,2000<br>se,cutin_item01"
+      "wait,1900<br>se,cutin_item01<br>playfx,adv_cutin_item029"
     ],
     "branch_list": [
       {
@@ -14497,6 +14519,16 @@
         }
       ],
       "data_se_field": "cutin_item01",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            "playfx,adv_cutin_item029<br>wait,2000<br>se,cutin_item01"
+          ]
+        },
+        "reason": "The item card shows while the line's bubble is up, 1.9 s after the typing with its cue (680.82 s of st_rAmPy2dR_6Q), not at its end"
+      },
       "tags": [
         "subaru01",
         "clear",

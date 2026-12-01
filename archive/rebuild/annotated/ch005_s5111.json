@@ -11631,7 +11631,7 @@
     "command": [
       "",
       "",
-      ""
+      "se,cutin_item01<br>playfx,adv_cutin_item030"
     ],
     "branch_list": [
       {
@@ -11692,6 +11692,16 @@
       "data_character": "anastasia01\notto01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "The item card shows while the line's bubble is up, at the end of the typing with its cue (597.30 s of st_RBxqevgLZCQ)"
+      },
       "tags": [
         "",
         "best",
@@ -12376,7 +12386,7 @@
     "msg_character": "ケティ",
     "command": [
       "",
-      "",
+      "playfx,adv_cutin_item030",
       ""
     ],
     "branch_list": [
@@ -12439,9 +12449,14 @@
       "override": {
         "was": {
           "voice": "",
-          "character": "subaru_nude01"
+          "character": "subaru_nude01",
+          "command": [
+            "",
+            "",
+            ""
+          ]
         },
-        "reason": "slot, the one same-speaker line: advs_ketty_005ana_010267 (reading 'クゥゥゥゥ', 0.6 s) between advs_anastasia_005ana_010266 and advs_crusch_005ana_010268; line '――ひぃっ！', text 0.00; A white screen, nobody on it (frame)",
+        "reason": "slot, the one same-speaker line: advs_ketty_005ana_010267 (reading 'クゥゥゥゥ', 0.6 s) between advs_anastasia_005ana_010266 and advs_crusch_005ana_010268; line '――ひぃっ！', text 0.00; A white screen, nobody on it (frame); The card shows over this line's character before the bubble (641 s of st_Y-yMAPsWPMw)",
         "removed": [
           {
             "scenario_id": 111,
@@ -12475,7 +12490,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg050a_highroad",
+    "bg_picture": "adv_bg001_white",
     "bg_music": "",
     "se": "",
     "character": "crusch_armor01",
@@ -12546,6 +12561,12 @@
       "data_character": "anastasia01\notto01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg050a_highroad"
+        },
+        "reason": "The frame shows a white screen"
+      },
       "tags": [
         "crusch_armor01",
         "clear",
@@ -12572,7 +12593,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg050a_highroad",
+    "bg_picture": "adv_bg001_white",
     "bg_music": "",
     "se": "",
     "character": "crusch_armor01",
@@ -12649,6 +12670,12 @@
       "data_motion": "\nAC_crusch01_act_bikkuri",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg050a_highroad"
+        },
+        "reason": "The frame shows a white screen"
+      },
       "tags": [
         "crusch_armor01",
         "clear",
@@ -12675,7 +12702,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg050a_highroad",
+    "bg_picture": "adv_bg001_white",
     "bg_music": "",
     "se": "",
     "character": "crusch_armor01",
@@ -12747,6 +12774,12 @@
       "data_motion": "\nAC_crusch01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg050a_highroad"
+        },
+        "reason": "The frame shows a white screen"
+      },
       "tags": [
         "crusch_armor01",
         "best",
@@ -14503,7 +14536,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "鋭利な殺意は、\n一直線にアナスタシアに向かう。",
-    "msg_character": "ケティ",
+    "msg_character": "",
     "command": [
       "",
       "quake,cardquake",
@@ -14608,6 +14641,12 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "msg_character": "ケティ"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row"
+      },
       "tags": [
         "anastasia01",
         "clear",
@@ -19463,9 +19502,10 @@
         "after": 116,
         "branch": 0,
         "was": {
-          "voice": ""
+          "voice": "",
+          "bg_picture": "adv_bg001_white"
         },
-        "reason": "slot, the one same-speaker line: advs_ketty_005ana_010271 (reading 'ぬっ', 0.3 s) between advs_crusch_005ana_010270 and advs_ketty_005ana_010272; line '――――', text 0.00"
+        "reason": "slot, the one same-speaker line: advs_ketty_005ana_010271 (reading 'ぬっ', 0.3 s) between advs_crusch_005ana_010270 and advs_ketty_005ana_010272; line '――――', text 0.00; Inserted bubble: it took the white of the line it follows; the frame shows the highroad"
       },
       "shown": "override",
       "tags": [

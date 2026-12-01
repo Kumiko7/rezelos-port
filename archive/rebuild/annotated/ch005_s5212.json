@@ -496,7 +496,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "皆を説得しなければ、とスバルは意気込むが",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -561,6 +561,12 @@
       "data_character": "julius01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row"
+      },
       "tags": [
         "",
         "best",
@@ -2832,7 +2838,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "返事はない。\nその沈黙が何より雄弁な答えだった。\n親しく過ごした、村の人々が――",
-    "msg_character": "村人たち",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -2897,6 +2903,12 @@
       "data_character": "villager_man01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "村人たち"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row"
+      },
       "tags": [
         "",
         "best",
@@ -3012,7 +3024,7 @@
     "msg_text": "私が一緒だとスバルに迷惑がかかるから……",
     "msg_character": "エミリア",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -3082,6 +3094,26 @@
       "shown": "card",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 13.5,
+            "sepia": 4.8,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "emilia_nemaki02",
         "scene",
@@ -3120,7 +3152,7 @@
     "msg_text": "これも俺の身勝手だって、\nそういうことなのか……？",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -3204,6 +3236,19 @@
       "data_bg_music": "",
       "music": "bgm_adv_fuon06_cd3_09",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "subaru01",
         "clear",
@@ -6619,7 +6664,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "軽蔑と共に吐き捨てるプリシラに、\n反論する声は一つも上がらなかった。",
-    "msg_character": "村人たち",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -6684,6 +6729,12 @@
       "data_character": "subaru01\npriscilla01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "村人たち"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row"
+      },
       "tags": [
         "",
         "best",
@@ -7751,8 +7802,8 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "――ざわめきが解く間に広がった。",
-    "msg_character": "村人たち",
+    "msg_text": "――ざわめきが瞬く間に広がった。",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -7816,6 +7867,13 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "村人たち",
+          "msg_text": "――ざわめきが解く間に広がった。"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row; The narration box reads 瞬く, not 解く"
+      },
       "tags": [
         "",
         "best",
@@ -23391,7 +23449,7 @@
     "character": "",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "advs_villagers_005priscilla_010443",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――！！",
@@ -23434,7 +23492,11 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 434.8-436.73 s that no line held",
         "after": 69,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "voice": ""
+        },
+        "reason": "The clip plays at 434.86 s of st_-J71rVUo-HE (waveform correlation), on this bubble"
       },
       "tags": [
         "",

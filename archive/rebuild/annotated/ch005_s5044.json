@@ -3677,7 +3677,7 @@
     "msg_text": "……これからも、レムを\n隣に置いてくれますか？",
     "msg_character": "レム",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -3752,6 +3752,26 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.999,
+            "plain": 23.8,
+            "sepia": 4.2,
+            "negative": 37.4,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "rem01",
         "best",
@@ -3790,7 +3810,7 @@
     "msg_text": "それで、まぁ、\n色々と言ってくれてるわけですよ……",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -3857,6 +3877,19 @@
         ],
         "evidence": "A"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "subaru01",
         "clear",

@@ -4,7 +4,7 @@ import * as PIXI from 'pixi.js';
 import { after, sleep, everyTick, skipping, setSkipping } from './clock.js';
 import { instantiate, TMPText, animate } from './unityui.js';
 import { W, H, REC, family } from './stage.js';
-import { CommandRunner, hasCommand, parseCommand } from './commands.js';
+import { CommandRunner, hasCommand, parseCommand, profileOf } from './commands.js';
 
 // a dialogue choice, measured from the line going out (02 10:02.0): press 1.8 s before,
 // select (handle past the collider) 1.5 s, decide 1.2 s; the screen then stays blurred
@@ -323,6 +323,7 @@ export class Player extends EventTarget {
     if (token !== this.token) return null;
     this.heldPanel?.show(false);                  // the previous line's bubble stayed up while the picture wiped out
     this.heldPanel = null;
+    st.setProfile(profileOf(line));              // sepia / negative flashbacks: with the new picture, after a wipe-out
     // a background change after the first is made in the card dissolve (stage.swapCharacter), as the client does; while a card
     // swap from the previous line is still running, or for a clip, it is set at once
     if (line.bg_picture && st.bgName && line.bg_picture !== st.bgName && !this.swapping && !line.video) st.deferBackground(line.bg_picture);

@@ -486,7 +486,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "五度目の初対面にスバルの心は震える。\nレムやラムに対する戸惑いも恐怖も\n依然として残っている。しかし――",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -539,6 +539,12 @@
       "data_character": "rem01\nram01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スバル」"
+      },
       "tags": [
         "",
         "clear",
@@ -9035,7 +9041,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_108004",
+    "bg_picture": "adv_bg079a_roswaal",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -9096,7 +9102,13 @@
       "data_character": "subaru01\npack01",
       "data_motion": "\nAC_pack01_act_nayamu",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_pic_108004"
+        },
+        "reason": "The frames show the garden by day; the line had adv_pic_108004, carried over unmeasured"
+      }
     }
   },
   {
@@ -15810,7 +15822,7 @@
     "msg_text": "私は――",
     "msg_character": "エミリア",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -15874,6 +15886,26 @@
         ],
         "evidence": "Q"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.903,
+            "plain": 21.4,
+            "sepia": 10.4,
+            "negative": 40.0,
+            "samples": "2/2"
+          }
+        }
+      ],
       "tags": [
         "emilia02",
         "scene",
@@ -15912,7 +15944,7 @@
     "msg_text": "――サテラ",
     "msg_character": "エミリア",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -15969,6 +16001,26 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.932,
+            "plain": 19.3,
+            "sepia": 7.5,
+            "negative": 39.7,
+            "samples": "2/3"
+          }
+        }
+      ],
       "tags": [
         "emilia02",
         "scene",
@@ -16007,7 +16059,7 @@
     "msg_text": "……なあ、嫉妬の魔女の名前を騙るのって、\nどんなときだろうな",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -16064,6 +16116,19 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "subaru01",
         "clear",
@@ -16407,7 +16472,7 @@
     "msg_text": "趣味が悪いよ……",
     "msg_character": "パック",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -16471,6 +16536,26 @@
         ],
         "evidence": "B"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.985,
+            "plain": 19.3,
+            "sepia": 7.5,
+            "negative": 39.7,
+            "samples": "2/4"
+          }
+        }
+      ],
       "tags": [
         "pack01",
         "scene",
@@ -16509,7 +16594,7 @@
     "msg_text": "そうか。それで……",
     "msg_character": "スバル",
     "command": [
-      "stopbgm",
+      "stopbgm<br>profileset,off",
       "",
       ""
     ],
@@ -16568,6 +16653,19 @@
       "data_bg_music": "",
       "music": "stop",
       "data_se": "",
+      "data_command": [
+        "stopbgm",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "subaru01",
         "clear",
@@ -17434,7 +17532,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_108005",
+    "bg_picture": "adv_bg079a_roswaal",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -17483,7 +17581,11 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 467.93-468.87 s that no line held",
         "after": 101,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "bg_picture": "adv_pic_108005"
+        },
+        "reason": "The frames show the garden by day; the line had adv_pic_108005, carried over unmeasured"
       }
     }
   },

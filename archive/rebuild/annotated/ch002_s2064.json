@@ -2251,7 +2251,7 @@
     "msg_text": "レムは何も変わってない。\nまたあのときと同じ罪を\n重ねてしまいました――",
     "msg_character": "レム",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -2296,7 +2296,27 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "music": "bgm_adv_heartwarm03_cd2_16",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.666,
+            "plain": 19.8,
+            "sepia": 4.1,
+            "negative": 46.4,
+            "samples": "4/4"
+          }
+        }
+      ]
     }
   },
   {
@@ -2318,7 +2338,7 @@
     "msg_text": "レムがスバルくんに\n手を差し伸べるのを躊躇ったから、\nスバルくんは死にかけたんです――",
     "msg_character": "レム",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -2362,7 +2382,27 @@
       "empty_settled": true,
       "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 18.3,
+            "sepia": 2.0,
+            "negative": 28.8,
+            "samples": "4/4"
+          }
+        }
+      ]
     }
   },
   {
@@ -2384,7 +2424,7 @@
     "msg_text": "あの時、魔女の臭いがして……\n本当は届いたはずの腕を、\n伸ばせなかったから……",
     "msg_character": "レム",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -2435,7 +2475,27 @@
           "del:…@end"
         ],
         "evidence": "B"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 18.3,
+            "sepia": 2.0,
+            "negative": 28.8,
+            "samples": "4/4"
+          }
+        }
+      ]
     }
   },
   {
@@ -2457,7 +2517,7 @@
     "msg_text": "なんだか知らねえが、その罪滅ぼしに、\nてめぇ一人で片をつけようって\n腹だったのか？",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -2514,6 +2574,19 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "subaru_butler01",
         "scene",
@@ -8347,7 +8420,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "突如、空から降り注いだ無数の炎弾が、\n魔獣の群れを焼きつくした。",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -8398,6 +8471,12 @@
       "se_onset": {
         "video": "sb_FAP9j-fK6mI",
         "offset": 0.23
+      },
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スバル」"
       },
       "tags": [
         "",
@@ -20256,7 +20335,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_111027",
+    "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
     "character": "subaru_butler01",
@@ -20305,7 +20384,11 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 270.6-271.87 s that no line held",
         "after": 72,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "bg_picture": "adv_pic_111027"
+        },
+        "reason": "The frames show the forest at night; the line had adv_pic_111027, carried over unmeasured"
       },
       "shown": "override"
     }
@@ -20551,7 +20634,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_104001",
+    "bg_picture": "adv_bg076a_roswaal",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -20600,7 +20683,11 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 443.33-444.47 s that no line held",
         "after": 101,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "bg_picture": "adv_pic_104001"
+        },
+        "reason": "The frames show the bedroom; the line had adv_pic_104001, carried over unmeasured"
       }
     }
   },

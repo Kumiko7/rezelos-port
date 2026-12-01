@@ -2376,7 +2376,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "いぶかしむ商人たちに、\nスバルは多少の嘘を交えて言葉を紡ぐ――",
-    "msg_character": "オットー・商人たち",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -2429,6 +2429,12 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "オットー・商人たち"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「オットー・商人たち」"
+      },
       "tags": [
         "",
         "clear",
@@ -7714,7 +7720,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "畳んでいた携帯を開き、\nその空白に光を当てて聞を追い払う。",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "stopse",
       "",
@@ -7761,6 +7767,12 @@
       "data_character": "subaru01\notto01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スバル」"
+      },
       "tags": [
         "",
         "clear",
@@ -8054,7 +8066,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "飛沫を伴う突風と、咆哮が轟く。\nそして――",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -8105,6 +8117,12 @@
       "se_onset": {
         "video": "sb_7WnjeiI5wK8",
         "offset": -0.29
+      },
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スバル」"
       },
       "tags": [
         "",
@@ -8576,7 +8594,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_116007",
+    "bg_picture": "adv_bg161c_carriage",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -8625,7 +8643,11 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 313.53-314.87 s that no line held",
         "after": 85,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "bg_picture": "adv_pic_116007"
+        },
+        "reason": "The frames show the dragon carriage at night; the line had adv_pic_116007, carried over unmeasured"
       }
     }
   }

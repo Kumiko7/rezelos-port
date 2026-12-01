@@ -197,7 +197,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "竜車の列は、一旦街道で停止する。\n御者は、休憩のためと言っていたが――",
-    "msg_character": "エミリア",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -261,6 +261,12 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "エミリア"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row"
+      },
       "tags": [
         "",
         "best",
@@ -1556,7 +1562,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "魔法による感覚共有で、スバルとユリウスの\n五感は今、完全にシンクロしている。\n故にユリウスはスバルの視覚を通して、",
-    "msg_character": "スバル・ユリウス",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -1620,6 +1626,12 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバル・ユリウス"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row"
+      },
       "tags": [
         "",
         "clear",
@@ -2335,7 +2347,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "戦いを優勢に進めるユリウス、",
-    "msg_character": "ユリウス",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -2399,6 +2411,12 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "ユリウス"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row"
+      },
       "tags": [
         "",
         "clear",
@@ -5142,7 +5160,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "岩壁に阻まれ、ユリウスの剣は届かない。\n――もしも、ここで戦っていたのが\nユリウス一人だけだったならば、だ。",
-    "msg_character": "ユリウス",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -5206,6 +5224,12 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "ユリウス"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row"
+      },
       "tags": [
         "",
         "clear",
@@ -7165,7 +7189,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_cutin_item030"
     ],
     "branch_list": [
       {
@@ -7229,6 +7253,16 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "The item card shows while the line's bubble is up, at the end of the typing, silent (400.0 s of st_MXqob_1ugVI)"
+      },
       "tags": [
         "octopus01",
         "open",
@@ -12282,7 +12316,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg001_black",
+    "bg_picture": "adv_bg102a_forest",
     "bg_music": "",
     "se": "",
     "character": "subaru01",
@@ -12294,7 +12328,7 @@
     "msg_text": "禁忌の言葉を口にした瞬間、\n世界は色を失い、動きが止まる。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,negative",
       "",
       ""
     ],
@@ -12363,10 +12397,31 @@
       "shown": "override",
       "override": {
         "was": {
-          "character": ""
+          "character": "",
+          "bg_picture": "adv_bg001_black"
         },
-        "reason": "Subaru stands there in the negative-colour flashback (frame)"
+        "reason": "Subaru stands there in the negative-colour flashback (frame); The frame shows the cliff in the negative profile"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,negative",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.01,
+            "plain": 41.9,
+            "sepia": 56.9,
+            "negative": 9.9,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "subaru01",
         "open",
@@ -12381,7 +12436,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg001_black",
+    "bg_picture": "adv_bg102a_forest",
     "bg_music": "",
     "se": "",
     "character": "subaru01",
@@ -12393,7 +12448,7 @@
     "msg_text": "――そして、\nそれはスバルを迎えにやってきた。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,negative",
       "",
       ""
     ],
@@ -12455,10 +12510,31 @@
       "shown": "override",
       "override": {
         "was": {
-          "character": ""
+          "character": "",
+          "bg_picture": "adv_bg001_black"
         },
-        "reason": "Subaru stands there in the negative-colour flashback (frame)"
+        "reason": "Subaru stands there in the negative-colour flashback (frame); The frame shows the cliff in the negative profile"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,negative",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.01,
+            "plain": 41.9,
+            "sepia": 56.9,
+            "negative": 9.9,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "bossghost01",
         "open",
@@ -12485,7 +12561,7 @@
     "msg_text": "自意識すら曖昧な暗闇に、\nふいの変化が生じた。\n世界の色が変わる。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -12552,6 +12628,19 @@
       "data_character": "subaru01",
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -12566,7 +12655,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg141a_roswaal",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "petelgeuse01",
@@ -12660,6 +12749,12 @@
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg141a_roswaal"
+        },
+        "reason": "The frame shows a black screen"
+      },
       "tags": [
         "petelgeuse01",
         "clear",
@@ -12686,7 +12781,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg141a_roswaal",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "satella_shadow01",
@@ -12759,6 +12854,12 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg141a_roswaal"
+        },
+        "reason": "The frame shows a black screen"
+      },
       "tags": [
         "satella_shadow01",
         "best",
@@ -12785,7 +12886,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg141a_roswaal",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "satella_shadow01",
@@ -12858,6 +12959,12 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg141a_roswaal"
+        },
+        "reason": "The frame shows a black screen"
+      },
       "tags": [
         "satella_shadow01",
         "best",
@@ -12884,7 +12991,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg141a_roswaal",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "petelgeuse01",
@@ -12974,6 +13081,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg141a_roswaal"
+        },
+        "reason": "The frame shows a black screen"
+      },
       "tags": [
         "petelgeuse01",
         "clear",
@@ -13176,7 +13289,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg240d_demoncastle",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "petelgeuse01",
@@ -13258,6 +13371,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg240d_demoncastle"
+        },
+        "reason": "The frame shows a black screen"
+      },
       "tags": [
         "petelgeuse01",
         "best",
@@ -15745,7 +15864,7 @@
     "position": "",
     "bg_picture": "adv_bg102a_forest",
     "bg_music": "",
-    "se": "cutin_item01",
+    "se": "",
     "character": "",
     "character_image": "",
     "motion": "",
@@ -15757,7 +15876,7 @@
     "command": [
       "",
       "",
-      ""
+      "se,cutin_item01<br>playfx,adv_cutin_item029"
     ],
     "branch_list": [
       {
@@ -15817,9 +15936,15 @@
       },
       "override": {
         "was": {
-          "msg_character": "ふと足元を見れば"
+          "msg_character": "ふと足元を見れば",
+          "command": [
+            "",
+            "",
+            ""
+          ],
+          "se": "cutin_item01"
         },
-        "reason": "Narration box with no name tab: the speaker was the first row of this or the previous bubble, or a screen icon, read as the name"
+        "reason": "Narration box with no name tab: the speaker was the first row of this or the previous bubble, or a screen icon, read as the name; The item card shows while the line's bubble is up, at the end of the typing; its cue was in the se field, 4 s early (938.64 s)"
       },
       "tags": [
         "",
@@ -16087,7 +16212,7 @@
     "command": [
       "",
       "",
-      "playfx,adv_cutin_item030"
+      ""
     ],
     "branch_list": [
       {
@@ -16174,6 +16299,16 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            "playfx,adv_cutin_item030"
+          ]
+        },
+        "reason": "No card on this bubble (953-957 s of st_MXqob_1ugVI): the event it was matched on runs into the card before 158"
+      },
       "tags": [
         "julius01",
         "clear",
@@ -16212,7 +16347,7 @@
     "msg_text": "フェリスからの連絡だ。\n問題が発生したようだ",
     "msg_character": "ユリウス",
     "command": [
-      "",
+      "se,cutin_item01<br>playfx,adv_cutin_item030",
       "",
       ""
     ],
@@ -16285,6 +16420,14 @@
       "data_bg_music": "",
       "data_se": "",
       "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "The card shows on the empty scene after 「――？」, with its cue (960.20 s of st_MXqob_1ugVI), before this line's card and text",
         "removed": [
           {
             "scenario_id": 157,
@@ -16837,7 +16980,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg240d_demoncastle",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "satella_shadow01",
@@ -16915,7 +17058,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg240d_demoncastle",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "satella_shadow01",
@@ -17866,7 +18009,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_125003",
+    "bg_picture": "adv_bg102a_forest",
     "bg_music": "",
     "se": "",
     "character": "subaru01",
@@ -17917,11 +18060,17 @@
         "after": 146,
         "branch": 0,
         "was": {
-          "character": ""
+          "character": "",
+          "bg_picture": "adv_pic_125003"
         },
-        "reason": "The card on screen (frame sheet)"
+        "reason": "The card on screen (frame sheet); The frame shows the cliff"
       },
-      "shown": "override"
+      "shown": "override",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2332
+      ]
     }
   },
   {

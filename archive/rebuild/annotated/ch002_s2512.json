@@ -815,7 +815,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "ラムは、エミリアと他愛ないやり取りをする\nスバルに向けられる視線に気づく。",
-    "msg_character": "ラム",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -867,6 +867,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "ラム"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「ラム」"
+      },
       "tags": [
         "",
         "clear",
@@ -891,7 +897,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "遠くからスバルを射貫くように見つめる\nレム。その視線には、濃い疑念が\n練り込まれているのをラムは感じ取った。",
-    "msg_character": "レム",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -950,6 +956,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "レム"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「レム」"
+      },
       "tags": [
         "rem_pokerface01",
         "best",
@@ -1090,7 +1102,7 @@
     "msg_text": "レムには、きっと通じるはずだ……",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1147,6 +1159,26 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.951,
+            "plain": 17.0,
+            "sepia": 5.8,
+            "negative": 42.8,
+            "samples": "2/4"
+          }
+        }
+      ],
       "tags": [
         "subaru_butler01",
         "scene",
@@ -1185,7 +1217,7 @@
     "msg_text": "（バルスは身の潔白を証明するのではなく\n　レムを信じると言った）",
     "msg_character": "ラム",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -1250,6 +1282,19 @@
         ],
         "evidence": "Q"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "ram01",
         "scene",
@@ -4886,7 +4931,7 @@
     "msg_text": "スバルは初日にベアトリスにやられた\n全身を炎で炙られたような感覚を\n思い出した。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -4934,7 +4979,27 @@
       "shown": "picture",
       "data_character": "subaru01\nbeatrice01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.987,
+            "plain": 37.3,
+            "sepia": 5.3,
+            "negative": 47.5,
+            "samples": "4/4"
+          }
+        }
+      ]
     }
   },
   {
@@ -4956,7 +5021,7 @@
     "msg_text": "あの強引なマナドレインって、\n死ぬ可能性があんのかよ！？",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -5019,6 +5084,19 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "subaru01",
         "clear",

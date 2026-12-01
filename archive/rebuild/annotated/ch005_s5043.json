@@ -3436,7 +3436,7 @@
     "command": [
       "",
       "",
-      "wait,1900<br>se,cutin_item01"
+      "wait,1900<br>se,cutin_item01<br>playfx,adv_cutin_item009"
     ],
     "branch_list": [
       {
@@ -3549,6 +3549,16 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            "wait,1900<br>se,cutin_item01"
+          ]
+        },
+        "reason": "The item card shows while the line's bubble is up, with the cue already there (202.19 s of st_Hug633ZHoP0); the picture was missing"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -3774,7 +3784,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,1800<br>se,cutin_item01<br>playfx,adv_cutin_item028"
     ],
     "branch_list": [
       {
@@ -3837,6 +3847,16 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "The item card shows while the line's bubble is up, 1.8 s after the typing with its cue (223.32 s of st_Hug633ZHoP0)"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -6236,7 +6256,7 @@
     "msg_text": "――きっと、あの王城の一室で交わした\n問答のやり直しでもある。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -6294,7 +6314,27 @@
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.982,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 21.3,
+            "sepia": 2.2,
+            "negative": 47.4,
+            "samples": "4/4"
+          }
+        }
+      ]
     }
   },
   {
@@ -6316,7 +6356,7 @@
     "msg_text": "あのときの自分の、整理のつかない感情の\n数々が蘇る。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -6397,7 +6437,27 @@
           "motion": "AC_bitter01_act_nayamu"
         },
         "reason": "A still picture fills the screen, no card (frame)"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.999,
+            "plain": 21.3,
+            "sepia": 2.2,
+            "negative": 47.4,
+            "samples": "4/4"
+          }
+        }
+      ]
     }
   },
   {
@@ -6419,7 +6479,7 @@
     "msg_text": "エミリアと再会し、言葉を交わす場面を\n得て、伝えたい気持ちや言葉は山のように\nあった。星のようにあった。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -6476,6 +6536,19 @@
       "data_character": "emilia01",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -8021,7 +8094,7 @@
     "msg_text": "ありがとう、スバル。私を助けてくれて",
     "msg_character": "エミリア",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -8096,6 +8169,16 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "The recording shows Emilia in the sepia profile on black (the tint detector skips flat side strips)"
+      },
       "tags": [
         "emilia01",
         "best",
@@ -8134,7 +8217,7 @@
     "msg_text": "やがて魔石が限界を超えて白熱し、\n光が膨れ上がる。――次の瞬間だ。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -8195,6 +8278,16 @@
       "card_score": 0.994,
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "The sepia of 81 ends here"
+      },
       "tags": [
         "",
         "clear",
@@ -8307,7 +8400,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "手は動かないし、声も出てこない。",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -8371,6 +8464,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row"
+      },
       "tags": [
         "",
         "clear",
@@ -20901,7 +21000,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_125017",
+    "bg_picture": "adv_bg161a_carriage",
     "bg_music": "",
     "se": "",
     "character": "emilia01",
@@ -20952,11 +21051,17 @@
         "after": 29,
         "branch": 0,
         "was": {
-          "character": ""
+          "character": "",
+          "bg_picture": "adv_pic_125017"
         },
-        "reason": "The card on screen (frame)"
+        "reason": "The card on screen (frame); The frame shows the dragon carriage"
       },
-      "shown": "override"
+      "shown": "override",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0044
+      ]
     }
   },
   {
@@ -20966,7 +21071,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_125017",
+    "bg_picture": "adv_bg161a_carriage",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -21015,8 +21120,17 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py by hand): a reading unit at 181.167-183.667 s that no line held",
         "after": 12584,
-        "branch": 0
-      }
+        "branch": 0,
+        "was": {
+          "bg_picture": "adv_pic_125017"
+        },
+        "reason": "The frame shows the dragon carriage"
+      },
+      "tags": [
+        "",
+        "clear",
+        0.5102
+      ]
     }
   },
   {

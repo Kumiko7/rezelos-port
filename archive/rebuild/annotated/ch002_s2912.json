@@ -289,7 +289,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "ラムが一直線に走り抜けた繁みの奥に、\n犬の魔獣たちはいた。",
-    "msg_character": "ラム",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -399,6 +399,12 @@
         }
       ],
       "data_se_field": "urugarumu_vo_growl01",
+      "override": {
+        "was": {
+          "msg_character": "ラム"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「ラム」"
+      },
       "tags": [
         "",
         "clear",
@@ -1005,7 +1011,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "鬼気迫る強さを発揮したラム。\nその一方で、額には大粒の汗が浮かび\n足許はおぼつかなくなっていた。",
-    "msg_character": "ラム",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -1051,6 +1057,12 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "ラム"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「ラム」"
+      },
       "tags": [
         "",
         "clear",
@@ -1698,9 +1710,9 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "ラムは瞑目し、千里眼で敵を探る。\n数多の生き物の視界を、次から次へと\n飛び移って――",
-    "msg_character": "ラム",
+    "msg_character": "",
     "command": [
-      "",
+      "profileset,negative",
       "",
       ""
     ],
@@ -1750,10 +1762,31 @@
       "data_se": "",
       "override": {
         "was": {
-          "character": "ram01"
+          "character": "ram01",
+          "msg_character": "ラム"
         },
-        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: nobody on screen: an empty, dark or black frame, or an effect over the background."
+        "reason": "2026-11-26 a card the matchers never ran on, checked on the frames: nobody on screen: an empty, dark or black frame, or an effect over the background.; Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「ラム」"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,negative",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.0,
+            "plain": 20.8,
+            "sepia": 47.8,
+            "negative": 2.1,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "",
         "open",
@@ -10670,7 +10703,7 @@
     "msg_text": "言うことはできるけど、\nレムは聞かないでしょうね",
     "msg_character": "ラム",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -10744,6 +10777,26 @@
         ],
         "evidence": "B"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.963,
+            "plain": 16.9,
+            "sepia": 5.8,
+            "negative": 42.8,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "ram01",
         "best",
@@ -10782,7 +10835,7 @@
     "msg_text": "レムは、ラムの言葉を素直に\n受け取ってはくれないから",
     "msg_character": "ラム",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -10847,6 +10900,26 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.959,
+            "plain": 16.9,
+            "sepia": 5.8,
+            "negative": 42.8,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "ram01",
         "best",
@@ -10881,7 +10954,7 @@
     "msg_text": "スバルは、かつてラムが口にした言葉を\n思い出し、その意味をようやく悟った。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -10942,6 +11015,19 @@
         ],
         "evidence": "B"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -16867,7 +16953,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "子犬の魔獣が魔法陣を展開すると、\n地面の土が盛り上がってレムを\n攻撃した。",
-    "msg_character": "レム",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -16937,6 +17023,12 @@
       "se_onset": {
         "video": "sb_MqFiXTZaddU",
         "offset": -0.18
+      },
+      "override": {
+        "was": {
+          "msg_character": "レム"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「レム」"
       },
       "tags": [
         "",
@@ -21801,7 +21893,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ラムはボッコの実を落とし、\n風の魔法で犬の魔獣を迎撃した。",
-    "msg_character": "ラム",
+    "msg_character": "",
     "command": [
       "",
       "quake,cardquake",
@@ -21907,6 +21999,12 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "msg_character": "ラム"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「ラム」"
+      },
       "tags": [
         "urugarumu01",
         "clear",
@@ -24076,7 +24174,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "突如、空から降り注ぐ無数の火炎弾、\nそれらはスバルに飛びかからんとしていた\nウルガルムの群れを一挙に焼き尽くした。",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "playfx,adv_ef_on_fire<br>quake,cardquake",
@@ -24173,6 +24271,12 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スバル」"
+      },
       "tags": [
         "ghost01",
         "open",
@@ -26919,7 +27023,7 @@
     "msg_text": "――――",
     "msg_character": "ラム",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -26958,6 +27062,19 @@
         "after": 19,
         "branch": 0
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "ram01",
         "best",

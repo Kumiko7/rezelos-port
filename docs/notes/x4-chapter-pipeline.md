@@ -209,6 +209,11 @@ nothing here needs a detector rerun.
       closed slot (both neighbour clips placed, one line between them) places its clip whatever the text when Whisper
       heard nothing (4012's 「ぬぐぐぐぐぐぐぐぐ……」); with a reading that differs it is left for you (3047:80's scream,
       Whisper's 「うわあああ」 on 「うおおおおっ！」, went in by hand, tag `voice-hand-ch3`).
+2b. **What no report lists** (2026-12-01, from the second pass over chapters 1-5; `ch6-onwards.md` has the details).
+   After the hidden lines, before the effects:
+   - `detect_tint.py N` (sepia and negative screens -> `tint.json`; the apply writes `profileset`);
+   - `check_backgrounds.py N` (carried-over backgrounds), `check_boxes.py N` (narration with a speaker),
+     `scan_cutins.py N` (item cards and their cue): candidate lists, each decided on frames, fixed by override.
 3. **Choices (wiki).** Skip from chapter 4 on: the Gamerch wiki has no pages from 第3章前編 on (checked 2026-11-29); the
    gains come from the points bar (`apply_rewards`). Chapters 1-3's run is in `x4-history.md`. On phone captures,
    check every option against the reward popup under the bar and correct with `gains` overrides (chapter 5: 25 of 103

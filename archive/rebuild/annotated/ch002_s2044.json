@@ -5465,7 +5465,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "スバルはエミリアの心追いを踏みにじり、\n部屋から飛び出した。背後から魔法が\nぶつかり合う激しい爆音が轟く。",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -5554,6 +5554,12 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スバル」"
+      },
       "tags": [
         "",
         "clear",
@@ -5914,7 +5920,7 @@
           {
             "uniq_id": 59,
             "transition_id": 1,
-            "next_scenario_id": 60,
+            "next_scenario_id": 70330,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8093,7 +8099,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "あと一歩踏み出せば、終わる。\nこの、どうしようもない状況から、\n形はどうあれ抜け出せると――",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -8141,6 +8147,12 @@
       "data_motion": "AC_subaru01_act_unazuku",
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スバル」"
+      },
       "tags": [
         "",
         "clear",
@@ -11170,7 +11182,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "呆然と、何かに気づいたスバルに、\n業を煮やしたラムの風の刃が飛ぶ。",
-    "msg_character": "ラム",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -11217,6 +11229,12 @@
       "data_character": "subaru01\nram01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "ラム"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「ラム」"
+      },
       "tags": [
         "",
         "clear",
@@ -13834,7 +13852,7 @@
     "msg_text": "――絶対に、殺してやる！！",
     "msg_character": "ラム",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -13892,6 +13910,26 @@
         ],
         "evidence": "Q"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 18.7,
+            "sepia": 12.6,
+            "negative": 25.6,
+            "samples": "1/1"
+          }
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -13918,7 +13956,7 @@
     "msg_text": "だから、同じように、\nこの世界を認めないと吠える代わりに――",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -13964,6 +14002,19 @@
       "data_motion": "\nAC_ram01_act_unazuku",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -15935,6 +15986,84 @@
         "F",
         0.017,
         -0.433
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 204400080330,
+    "scenario_id": 70330,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg071a_roswaal",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_gown01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 59,
+            "transition_id": 1,
+            "next_scenario_id": 60,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "sb_rDQ6JOSAFs4",
+      "t": 272.13,
+      "scene": 9050,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 272.13-273.67 s that no line held",
+        "after": 59,
+        "branch": 0
+      },
+      "tags": [
+        "subaru_gown01",
+        "clear",
+        0.2187
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "kanashimu",
+        "F",
+        0.052,
+        -0.388
       ],
       "matched_from": [
         "",

@@ -11490,7 +11490,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "満を持して放たれたスバルの根拠に、\n周囲はどう反応したものかという顔つきだ。",
-    "msg_character": "一同",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -11555,6 +11555,12 @@
       "data_character": "ricardo01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "一同"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row"
+      },
       "tags": [
         "",
         "clear",
@@ -15872,7 +15878,7 @@
     "msg_text": "メイザース辺境伯が\n積み荷は言い値で買い取るって条件で",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -15936,7 +15942,27 @@
       "shown": "picture",
       "data_character": "subaru01\njulius01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 17.6,
+            "sepia": 2.5,
+            "negative": 33.0,
+            "samples": "4/4"
+          }
+        }
+      ]
     }
   },
   {
@@ -15958,7 +15984,7 @@
     "msg_text": "ロズワール邸とアーラム村の人たち\nまとめて避難させてくれねぇかってな",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -16029,7 +16055,27 @@
           "src"
         ],
         "evidence": "A"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 17.6,
+            "sepia": 2.5,
+            "negative": 33.0,
+            "samples": "4/4"
+          }
+        }
+      ]
     }
   },
   {
@@ -16051,7 +16097,7 @@
     "msg_text": "あとは、一足先に\nクルシュさんのところの使者が\n親書を持って屋敷に向かってる",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -16129,6 +16175,19 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "subaru01",
         "clear",
@@ -20747,7 +20806,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "街道の彼方に、緑の木々が薄く見えた。\n――長い平原の終わりと、ロズワール邸や\nアーラム村を囲む大森林の入口だ。",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -20812,6 +20871,12 @@
       "data_character": "subaru01\njulius01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row"
+      },
       "tags": [
         "",
         "best",
@@ -23339,7 +23404,7 @@
           {
             "uniq_id": 216,
             "transition_id": 1,
-            "next_scenario_id": 217,
+            "next_scenario_id": 80426,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -23404,7 +23469,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "高く切り立った岩壁が、正面に広がった。\n魔女教徒の隠れる洞窟のある、あの岸壁だ。\nそして洞窟の前には、",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -23469,6 +23534,12 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row"
+      },
       "tags": [
         "",
         "clear",
@@ -33283,6 +33354,84 @@
     }
   },
   {
+    "uniq_id": 501200090426,
+    "scenario_id": 80426,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg103a_forest",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru01",
+    "character_image": "",
+    "motion": "AC_subaru01_act_odoroku2",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――お",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 216,
+            "transition_id": 1,
+            "next_scenario_id": 217,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_ptb-VYygNvY",
+      "t": 1352.4,
+      "scene": 30,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py by hand): a bubble at 1352.4-1354.8 s that no line held",
+        "after": 216,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1885
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku2",
+        "A",
+        0.017,
+        -0.369
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
+    }
+  },
+  {
     "uniq_id": 501200074997,
     "scenario_id": 64997,
     "scenario_type": 1,
@@ -33294,7 +33443,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_normal_w,AC_subaru01_face_shinken02_w",
     "voice": "",
     "video": "",
     "talk_chara": "1",

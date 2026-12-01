@@ -3213,7 +3213,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ラインハルトは、その場で真上へ跳躍する\n彼の身体能力なら、\n森のどんな木よりも高く跳ぶことができる。",
-    "msg_character": "ラインハルト",
+    "msg_character": "",
     "command": [
       "",
       "quake,cardquake",
@@ -3303,6 +3303,12 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "msg_character": "ラインハルト"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「ラインハルト」"
+      },
       "tags": [
         "",
         "clear",
@@ -4751,7 +4757,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "――メイザース領の森・夜",
-    "msg_character": "ラインハルト",
+    "msg_character": "",
     "command": [
       "stopbgm",
       "",
@@ -4805,6 +4811,12 @@
       "data_bg_music": "",
       "music": "stop",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "ラインハルト"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「ラインハルト」"
+      },
       "tags": [
         "",
         "clear",
@@ -9722,7 +9734,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg147c_highroad",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -9771,7 +9783,11 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 172.8-173.33 s that no line held",
         "after": 37558,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "bg_picture": "adv_bg147c_highroad"
+        },
+        "reason": "The frames show a black screen; the line had adv_bg147c_highroad, carried over unmeasured"
       },
       "tags": [
         "whitewhale02",

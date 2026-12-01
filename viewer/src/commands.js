@@ -20,6 +20,15 @@ export function parseCommand(cell) {
   return cell.toLowerCase().replaceAll('<br>', '\n').replaceAll('"', '').split('\n').filter(l => l !== '').map(l => l.split(','));
 }
 
+// the line's profileset argument (the last one), or null. The client reads it from command[] as the line is set up
+// (ADVPlayer.SetPPSProfile) and keeps the profile until another profileset; here it holds for its line, so every line
+// under a profile names it (the published data does) and a jump into the middle of a flashback shows it.
+export function profileOf(line) {
+  let name = null;
+  for (const cell of line.command || []) for (const a of parseCommand(cell)) if (a[0] === 'profileset') name = (a[1] || '').trim();
+  return name;
+}
+
 // does any slot (or only `slot`) of the line hold command `name`
 export function hasCommand(line, name, slot = null) {
   return (line.command || []).some((cell, i) => (slot == null || i === slot) && parseCommand(cell).some(a => a[0] === name));

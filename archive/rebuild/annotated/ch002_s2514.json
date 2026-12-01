@@ -539,7 +539,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "四度目の初対面にスバルの心は震える。\nラムが生きていることの喜び。\nレムに対する恐怖心と戸惑い――。",
-    "msg_character": "スパル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -592,6 +592,12 @@
       "data_character": "rem01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スパル"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スパル」"
+      },
       "tags": [
         "",
         "clear",
@@ -4215,7 +4221,7 @@
     "msg_text": "こっちに関しちゃまだ解決の糸口も\n掴めちゃいないが……レムが犯人の\n可能性だけは否定する",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -4277,6 +4283,26 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.962,
+            "plain": 39.2,
+            "sepia": 6.4,
+            "negative": 46.0,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "rem_pokerface01",
         "clear",
@@ -4315,7 +4341,7 @@
     "msg_text": "俺は、そのために戻ってきたんだ",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -4377,6 +4403,19 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "subaru_butler01",
         "scene",
@@ -13342,7 +13381,7 @@
           {
             "uniq_id": 129,
             "transition_id": 1,
-            "next_scenario_id": 130,
+            "next_scenario_id": 38868,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -14358,7 +14397,7 @@
           {
             "uniq_id": 140,
             "transition_id": 1,
-            "next_scenario_id": 141,
+            "next_scenario_id": 82785,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -17163,7 +17202,7 @@
     "msg_text": "私は――",
     "msg_character": "エミリア",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -17226,6 +17265,26 @@
         ],
         "evidence": "Q"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.902,
+            "plain": 21.2,
+            "sepia": 10.1,
+            "negative": 39.7,
+            "samples": "2/2"
+          }
+        }
+      ],
       "tags": [
         "emilia02",
         "scene",
@@ -17264,7 +17323,7 @@
     "msg_text": "――サテラ",
     "msg_character": "エミリア",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -17320,6 +17379,26 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.927,
+            "plain": 19.4,
+            "sepia": 7.5,
+            "negative": 39.7,
+            "samples": "3/4"
+          }
+        }
+      ],
       "tags": [
         "emilia02",
         "scene",
@@ -17358,7 +17437,7 @@
     "msg_text": "……なあ、嫉妬の魔女の名前を騙るのって、\nどんなときだろうな",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -17415,6 +17494,19 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "subaru01",
         "clear",
@@ -17750,7 +17842,7 @@
     "msg_text": "趣味が悪いよ……",
     "msg_character": "パック",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -17814,6 +17906,26 @@
         ],
         "evidence": "B"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.983,
+            "plain": 19.4,
+            "sepia": 7.5,
+            "negative": 39.7,
+            "samples": "2/3"
+          }
+        }
+      ],
       "tags": [
         "pack01",
         "scene",
@@ -17852,7 +17964,7 @@
     "msg_text": "そうか。それで……",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -17910,6 +18022,19 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "subaru01",
         "clear",
@@ -19151,7 +19276,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_108005",
+    "bg_picture": "adv_bg079a_roswaal",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -19200,8 +19325,168 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 475.2-476.13 s that no line held",
         "after": 118,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "bg_picture": "adv_pic_108005"
+        },
+        "reason": "The frames show the garden by day; the line had adv_pic_108005, carried over unmeasured"
       }
+    }
+  },
+  {
+    "uniq_id": 251400048868,
+    "scenario_id": 38868,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg079a_roswaal",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_butler01",
+    "character_image": "",
+    "motion": "AC_subaru_butler01_face_odoroku",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "…………",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 129,
+            "transition_id": 1,
+            "next_scenario_id": 130,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "sb_qmCiKlU5G-k",
+      "t": 505.53,
+      "scene": 5020,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 505.53-506.33 s that no line held",
+        "after": 129,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0411
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "F",
+        0.132,
+        -0.162
+      ],
+      "matched_from": [
+        "emilia_nemaki01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 251400092785,
+    "scenario_id": 82785,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg092d_roswaal",
+    "bg_music": "",
+    "se": "",
+    "character": "rem_pokerface01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "…………",
+    "msg_character": "レム",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 140,
+            "transition_id": 1,
+            "next_scenario_id": 141,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "sb_qmCiKlU5G-k",
+      "t": 541.73,
+      "scene": 5030,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 541.73-542.73 s that no line held",
+        "after": 140,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "rem_pokerface01",
+        "best",
+        0.0852
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.022,
+        -0.178
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {

@@ -18688,7 +18688,7 @@
     "position": "",
     "bg_picture": "adv_bg050d_highroad",
     "bg_music": "",
-    "se": "cutin_item01",
+    "se": "",
     "character": "anastasia01",
     "character_image": "",
     "motion": "AC_anastasia01_act_ikaru",
@@ -18700,7 +18700,7 @@
     "command": [
       "",
       "",
-      "playfx,adv_cutin_item030"
+      "se,cutin_item01<br>playfx,adv_cutin_item030"
     ],
     "branch_list": [
       {
@@ -18814,6 +18814,17 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            "playfx,adv_cutin_item030"
+          ],
+          "se": "cutin_item01"
+        },
+        "reason": "The item card shows while the line's bubble is up, at the end of the typing; its cue was in the se field, 1.3 s early"
+      },
       "tags": [
         "anastasia01",
         "clear",

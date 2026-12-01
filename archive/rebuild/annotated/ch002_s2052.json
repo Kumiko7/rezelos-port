@@ -6238,7 +6238,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "――ロズワール邸の衣装部屋・昼",
-    "msg_character": "エミリア",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -6290,6 +6290,12 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "エミリア"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「エミリア」"
+      },
       "tags": [
         "",
         "clear",
@@ -11295,7 +11301,7 @@
           {
             "uniq_id": 107,
             "transition_id": 1,
-            "next_scenario_id": 108,
+            "next_scenario_id": 70667,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -13697,6 +13703,84 @@
       ],
       "matched_from": [
         "subaru_butler01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 205200080667,
+    "scenario_id": 70667,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg076b_roswaal",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_butler01",
+    "character_image": "",
+    "motion": "AC_subaru_butler01_act_normal_w,AC_subaru_butler01_face_odoroku",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――！",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 107,
+            "transition_id": 1,
+            "next_scenario_id": 108,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "sb_bNecxyeeHXM",
+      "t": 484.8,
+      "scene": 60,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 484.8-486.87 s that no line held",
+        "after": 107,
+        "branch": 0
+      },
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0728
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "F",
+        0.07,
+        -0.224
+      ],
+      "matched_from": [
+        "",
         ""
       ]
     }

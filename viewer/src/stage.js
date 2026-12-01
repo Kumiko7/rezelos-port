@@ -128,6 +128,24 @@ void main() {
   gl_FragColor = vec4(lit * c.a, c.a);
 }`;
 
+// profileset,<name> (ADVPlayer.SetPPSProfile): a global post-process volume over the scene, not over the UI.
+// sepia is ImageEffectSepia (pps_profile_sepia: weight 0.829, colour 1 / 0.816 / 0.392; BT.709 luminance in gamma space,
+// 3/255 against cl_lib_b07). negative is the curve fitted on the same capture's background strips (b, g, r), steeper
+// than 1 - x. The other profiles (day, evening, battle, ...) differ by a few percent and are not drawn.
+const PROFILE_FRAG = `
+precision mediump float;
+varying vec2 vTextureCoord;
+uniform sampler2D uSampler;
+uniform float negative;
+void main() {
+  vec4 c = texture2D(uSampler, vTextureCoord);
+  if (c.a <= 0.0) { gl_FragColor = c; return; }
+  vec3 x = clamp(c.rgb / c.a, 0.0, 1.0);
+  vec3 sepia = mix(x, dot(x, vec3(0.2126729, 0.7151522, 0.0721750)) * vec3(1.0, 0.8160377, 0.3915094), 0.829);
+  vec3 inverted = vec3(0.977, 0.975, 0.955) - vec3(1.099, 1.107, 1.089) * x;
+  gl_FragColor = vec4(clamp(mix(sepia, inverted, negative), 0.0, 1.0) * c.a, c.a);
+}`;
+
 export class Stage {
   constructor(app) {
     this.app = app;
@@ -437,7 +455,18 @@ export class Stage {
   // An empty, black stage: no background, cards, effects or clip (play mode, before a new section or start point, so the
   // previous one's picture does not show between the title card and the first line). A background still loading is dropped
   // when it arrives (setBackground checks bgName).
+  // the scene's colour profile: 'sepia', 'negative', or anything else for none
+  setProfile(name) {
+    const on = name === 'sepia' || name === 'negative';
+    if (!on) { this.root.filters = null; return; }
+    this.profileFilter ??= new PIXI.Filter(undefined, PROFILE_FRAG, { negative: 0 });
+    this.profileFilter.uniforms.negative = name === 'negative' ? 1 : 0;
+    this.root.filterArea = this.app.screen;
+    this.root.filters = [this.profileFilter];
+  }
+
   clear() {
+    this.setProfile(null);
     this.pendingBg = null;
     this.bgName = null;
     this.fx?.destroy();

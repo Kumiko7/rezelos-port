@@ -5656,7 +5656,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "スバルは玉座の間から追い出される",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -5709,6 +5709,12 @@
       "data_character": "emilia01\nknight01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スバル」"
+      },
       "tags": [
         "",
         "clear",
@@ -13967,7 +13973,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg128a_castle",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -14016,7 +14022,11 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 238.4-240.27 s that no line held",
         "after": 55,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "bg_picture": "adv_bg128a_castle"
+        },
+        "reason": "The frames show a black screen; the line had adv_bg128a_castle, carried over unmeasured"
       },
       "tags": [
         "priscilla_2022swimsuit01",

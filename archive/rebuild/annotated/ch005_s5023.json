@@ -3984,7 +3984,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "手足は凍てつき、氷の中に封じられた。\n男は、もう動けない。",
-    "msg_character": "痩せた老人",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -4049,6 +4049,12 @@
       "data_character": "ferris01\npack01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "痩せた老人"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row"
+      },
       "tags": [
         "",
         "clear",
@@ -14958,7 +14964,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_123013",
+    "bg_picture": "adv_bg136a_arlamvillage",
     "bg_music": "",
     "se": "",
     "character": "subaru01",
@@ -15009,11 +15015,17 @@
         "after": 43,
         "branch": 0,
         "was": {
-          "character": ""
+          "character": "",
+          "bg_picture": "adv_pic_123013"
         },
-        "reason": "The card on screen (frame sheet)"
+        "reason": "The card on screen (frame sheet); The frame shows the burnt village"
       },
-      "shown": "override"
+      "shown": "override",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1336
+      ]
     }
   },
   {

@@ -103,14 +103,16 @@ Sheets decided and fed through `detect_quake.py review --chapter 5 --band`, `fx_
 
 ## Left open
 
+Taken up the same day in `ch5-followup.md` (what is settled and what is still open is there):
+
 - 5033:24's red burst, and the four clips above.
 - 5031:60-61 tint the cards sepia; the data holds nothing for that.
 - The text stage was not run again for lines this pass added; the hidden-line reader's own comparator checked those.
 
 ## For the other chapters
 
-- Locked chapters: `subaru_petelgeuse01` has no `option02` act on 21 lines of 4042 and on 2513:125, so the viewer
-  probably draws the model's default blood there. Not checked against their frames, not changed.
+- Locked chapters: the 21 lines of 4042 and 2513:125 first suspected here are not the possessed model: their frames show
+  `subaru01` with tear and hollow-eye motions (`ch5-followup.md`).
 - Phone-capture chapters (6-8, events): `detect_partial.py` has run for chapter 5 only; `detect_points.py` ran before
   the digit fix, so run it again; check rewards against the popups; shared voice packs, `???` tabs and pale bubbles are
   fixed in code and take effect on a rerun. The 90-point crystal is verified for chapter 5 only.

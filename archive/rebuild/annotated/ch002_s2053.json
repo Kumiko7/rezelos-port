@@ -7578,7 +7578,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "ムラオサはスバルの肩を叩いて、\n満足げにうなずく。",
-    "msg_character": "ムラオサ",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -7625,6 +7625,12 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "ムラオサ"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「ムラオサ」"
+      },
       "tags": [
         "",
         "best",
@@ -12009,7 +12015,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_108014",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -12058,7 +12064,11 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 127.2-127.4 s that no line held",
         "after": 30,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "bg_picture": "adv_pic_108014"
+        },
+        "reason": "The frames show a black screen; the line had adv_pic_108014, carried over unmeasured"
       }
     }
   },

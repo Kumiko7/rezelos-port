@@ -2394,7 +2394,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "メイド服姿で寝台に横たわったまま、\n動かないラム。レムがその体に\n縋り付いて慟哭している。",
-    "msg_character": "ロズワール",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -2441,6 +2441,12 @@
       "data_character": "emilia01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "ロズワール"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「ロズワール」"
+      },
       "tags": [
         "",
         "clear",
@@ -3837,7 +3843,7 @@
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "突如、スバルめがけて迫りくる鉄球。\n巨大な質量を、エミリアがとっさに\n生み出した氷の壁が受け止めた。",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -3884,6 +3890,12 @@
       "data_character": "beatrice01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スバル」"
+      },
       "tags": [
         "",
         "clear",
@@ -4791,7 +4803,7 @@
     "video": "",
     "talk_chara": "0\n1",
     "msg_text": "エミリアの呼びかけにも応じず」\nロズワールはラムの前で俯いたまま\n微動だにしない。",
-    "msg_character": "ロズワール",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -4866,6 +4878,12 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "msg_character": "ロズワール"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「ロズワール」"
+      },
       "tags": [
         "",
         "clear",
@@ -6674,7 +6692,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "狂気も孕んだレムの瞳から、\n殺意が溢れ出ている。",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -6729,6 +6747,12 @@
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スバル」"
+      },
       "tags": [
         "",
         "clear",
@@ -8303,7 +8327,7 @@
     "msg_text": "レムが、本気でバルスのことを、\n警戒しているわ",
     "msg_character": "ラム",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -8359,6 +8383,26 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.958,
+            "plain": 17.0,
+            "sepia": 5.8,
+            "negative": 42.8,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "ram01",
         "best",
@@ -12094,9 +12138,9 @@
     "bg_picture": "adv_bg107a_forest",
     "bg_music": "",
     "se": "",
-    "character": "subaru_petelgeuse01",
+    "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru_petelgeuse01_face_kessin_sanity",
+    "motion": "AC_subaru01_act_bikkuri,AC_subaru01_face_option04_on",
     "voice": "advs_subaru_002ram_040920",
     "video": "",
     "talk_chara": "1\n0",
@@ -12155,7 +12199,7 @@
         1
       ],
       "card_idle": true,
-      "shown": "tags",
+      "shown": "override",
       "data_character": "subaru01\nrem01",
       "outfit_vote": {
         "subaru": {
@@ -12164,22 +12208,16 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "motion": ""
+        },
+        "reason": "Frames 556-563 s: Subaru under the healing light, the scene's normal Subaru with scratches; no blood"
+      },
       "tags": [
         "subaru_petelgeuse01",
         "scene",
         0.0689
-      ],
-      "state": [
-        "review",
-        null,
-        "kessin_sanity",
-        "F",
-        0.049,
-        0.836
-      ],
-      "matched_from": [
-        "subaru01",
-        ""
       ]
     }
   },
@@ -12498,7 +12536,7 @@
     "msg_text": "そのバルスの能天気さが、\nレムにとってのきっかけになることも\nあるかもしれない",
     "msg_character": "ラム",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -12555,6 +12593,26 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.958,
+            "plain": 17.0,
+            "sepia": 5.8,
+            "negative": 42.8,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "ram01",
         "best",
@@ -12593,7 +12651,7 @@
     "msg_text": "もしも、そんなことがあったら……",
     "msg_character": "ラム",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -12656,6 +12714,26 @@
         ],
         "evidence": "B"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.959,
+            "plain": 17.0,
+            "sepia": 5.8,
+            "negative": 42.8,
+            "samples": "3/3"
+          }
+        }
+      ],
       "tags": [
         "ram01",
         "best",
@@ -12690,7 +12768,7 @@
     "msg_text": "信じてあげて、レムのことを",
     "msg_character": "ラム",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -12754,6 +12832,26 @@
         ],
         "evidence": "B"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.956,
+            "plain": 16.9,
+            "sepia": 5.8,
+            "negative": 42.8,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "rem01",
         "open",
@@ -12792,7 +12890,7 @@
     "msg_text": "（おい、本気で言ってんのかよ姉様……）",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -12860,6 +12958,19 @@
         ],
         "evidence": "Q"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "subaru01",
         "scene",
@@ -13498,7 +13609,7 @@
     "msg_text": "もちろんだ！\n俺はレムを信じる",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -13566,6 +13677,26 @@
         },
         "reason": "2026-11-26 a card the matchers never ran on, checked on the frames and right as it is: Subaru as butler in sepia."
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.953,
+            "plain": 18.1,
+            "sepia": 7.2,
+            "negative": 43.4,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "subaru_butler02",
         "scene",
@@ -13592,7 +13723,7 @@
     "msg_text": "約束、しちまったんだ……\nお前のことを、信じるって",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -13653,6 +13784,19 @@
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "subaru01",
         "scene",
@@ -14234,7 +14378,7 @@
     "msg_text": "――冗談で言っているわけではないわよ。\n本当に、死ぬことになるわ",
     "msg_character": "ラム",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -14291,6 +14435,26 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.956,
+            "plain": 17.0,
+            "sepia": 5.8,
+            "negative": 42.8,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "ram01",
         "best",
@@ -14329,7 +14493,7 @@
     "msg_text": "（言った通りになっちまったな……）",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -14397,6 +14561,19 @@
         ],
         "evidence": "Q"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "subaru01",
         "scene",
@@ -15451,7 +15628,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "スバルは落ちていく。\n体がバラバラになりそうなほど\n加速して、終わりに近づいていく。",
-    "msg_character": "スバルは落ちていく",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -15498,6 +15675,12 @@
       "data_character": "ram01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバルは落ちていく"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スバルは落ちていく」"
+      },
       "tags": [
         "",
         "clear",
@@ -16606,7 +16789,7 @@
     "msg_text": "――――",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -16646,6 +16829,19 @@
         "branch": 0
       },
       "shown": "override",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "subaru01",
         "clear",

@@ -20107,7 +20107,7 @@
     "msg_text": "以後、お見知りおきを。\n――ナツキ・スバル殿",
     "msg_character": "ラッセル",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -20170,6 +20170,26 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.929,
+            "plain": 13.6,
+            "sepia": 7.5,
+            "negative": 30.2,
+            "samples": "2/4"
+          }
+        }
+      ],
       "tags": [
         "russell01",
         "clear",
@@ -20208,7 +20228,7 @@
     "msg_text": "そうか、ラッセルって男が\n顔を見せたのもそれが理由……",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -20279,6 +20299,19 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "subaru01",
         "clear",
@@ -21780,7 +21813,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "スバルは椅子から立ち上がり、\nアナスタシアに詰め寄ろうとする。\nが、そんな彼の前に立ちはだかったのは一",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -21827,6 +21860,12 @@
       "data_character": "anastasia01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スバル」"
+      },
       "tags": [
         "",
         "clear",
@@ -22497,7 +22536,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "悔しさで唇を噛みつつ、思いとどまる。\n今はこの紙切れ一枚が、生命線だ。",
-    "msg_character": "スパル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -22544,6 +22583,12 @@
       "data_character": "anastasia01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スパル"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スパル」"
+      },
       "tags": [
         "",
         "clear",
@@ -24772,7 +24817,7 @@
     "msg_text": "ケタケタケタケタケタケタケタ\nケタケタケタケタケタケタ\nケタケタケタケタケタケタケタ",
     "msg_character": "ペテルギウス",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -24815,6 +24860,26 @@
       "data_character": "subaru01\nrem01",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.995,
+            "plain": 11.8,
+            "sepia": 5.4,
+            "negative": 21.1,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "petelgeuse01",
         "clear",
@@ -24853,7 +24918,7 @@
     "msg_text": "屋敷に帰るんだ。\n戻って、エミリアやラムを連れ出す",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -24911,6 +24976,19 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "state": [
         "empty",
         null,
@@ -25427,7 +25505,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "お情けで恵んでもらった戦利品だ。\nレムは心からの賞賛していたのであろうが、\nスバルの口には乾いた笑いが自然と浮かぶ。",
-    "msg_character": "レム",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -25474,6 +25552,12 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "レム"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「レム」"
+      },
       "tags": [
         "",
         "clear",
@@ -26238,7 +26322,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_116004",
+    "bg_picture": "adv_bg062d_barielle",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -26287,7 +26371,11 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 289.13-290.8 s that no line held",
         "after": 81,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "bg_picture": "adv_pic_116004"
+        },
+        "reason": "The frames show the Barielle hall; the line had adv_pic_116004, carried over unmeasured"
       }
     }
   },

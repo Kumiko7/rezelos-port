@@ -6078,7 +6078,7 @@
     "msg_text": "息抜きが、必要なんだよ、\n俺たちにはよ",
     "msg_character": "太った看守",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -6126,6 +6126,26 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 8.6,
+            "sepia": 2.8,
+            "negative": 18.6,
+            "samples": "2/4"
+          }
+        }
+      ],
       "tags": [
         "prisonguard01",
         "clear",
@@ -6164,7 +6184,7 @@
     "msg_text": "どうした、459番！\n手を動かせ、手を！",
     "msg_character": "太った看守",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -6228,6 +6248,19 @@
         ],
         "evidence": "B"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "prisonguard01",
         "clear",

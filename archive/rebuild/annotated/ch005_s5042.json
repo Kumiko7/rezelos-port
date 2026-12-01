@@ -3711,7 +3711,7 @@
     "command": [
       "",
       "",
-      "wait,5100<br>se,cutin_item01"
+      "wait,5100<br>se,cutin_item01<br>playfx,adv_cutin_item009"
     ],
     "branch_list": [
       {
@@ -3824,6 +3824,16 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            "wait,5100<br>se,cutin_item01"
+          ]
+        },
+        "reason": "The item card shows while the line's bubble is up, with the cue already there (211.62 s of st_4pYcMUl_hPI); the picture was missing"
+      },
       "tags": [
         "otto01",
         "clear",
@@ -8480,7 +8490,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg050a_highroad",
+    "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "mudslide01",
     "character": "petelgeuse_undead01",
@@ -8567,9 +8577,10 @@
       },
       "override": {
         "was": {
-          "character": "petelgeuse01"
+          "character": "petelgeuse01",
+          "bg_picture": "adv_bg050a_highroad"
         },
-        "reason": "The undead Petelgeuse in the purple aura (frame, texture)"
+        "reason": "The undead Petelgeuse in the purple aura (frame, texture); The frame shows the dark forest"
       }
     }
   },
@@ -11933,7 +11944,7 @@
     "msg_text": "スバルが一番、エミリアに手を差し伸べて\nほしいと願っていたあの場所で、\nエミリアは彼に背を向けた。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -11995,7 +12006,27 @@
       "data_motion": "AC_subaru01_act_unazuku",
       "data_bg_music": "",
       "music": "bgm_adv_heartwarm01_cd1_12",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.999,
+            "plain": 21.2,
+            "sepia": 2.2,
+            "negative": 47.4,
+            "samples": "4/4"
+          }
+        }
+      ]
     }
   },
   {
@@ -12017,7 +12048,7 @@
     "msg_text": "それは重大な裏切りだったはずだ。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -12098,7 +12129,27 @@
           "motion": "AC_bitter01_act_nayamu"
         },
         "reason": "A still picture fills the screen, no card (frame)"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.999,
+            "plain": 21.2,
+            "sepia": 2.2,
+            "negative": 47.4,
+            "samples": "4/4"
+          }
+        }
+      ]
     }
   },
   {
@@ -12120,7 +12171,7 @@
     "msg_text": "――エミリアの人生は、\n期待とは無縁の人生だった。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -12189,7 +12240,20 @@
           "motion": ""
         },
         "reason": "Emilia stands on the black screen (no card was matched there: the lines read as fog)"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ]
     }
   },
   {
@@ -13003,7 +13067,7 @@
     "msg_text": "討伐隊の人々は、勝手を知らないはずの\n領地であまりに手際が良すぎた。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -13061,7 +13125,27 @@
       "data_bg": "adv_bg146a_highroad",
       "bg_score": 0.937,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 20.6,
+            "sepia": 5.8,
+            "negative": 42.8,
+            "samples": "4/4"
+          }
+        }
+      ]
     }
   },
   {
@@ -13083,7 +13167,7 @@
     "msg_text": "ラムが彼らに反発しないのも、討伐隊に\nスバルが加わっていたのなら頷ける。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -13141,7 +13225,27 @@
       "data_bg": "adv_bg146a_highroad",
       "bg_score": 0.938,
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 20.6,
+            "sepia": 5.8,
+            "negative": 42.8,
+            "samples": "4/4"
+          }
+        }
+      ]
     }
   },
   {
@@ -13163,7 +13267,7 @@
     "msg_text": "村人たちにとって、スバルは村を救った\n恩人だ。彼の提案を無下にしないのも\n当然だろう。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -13239,6 +13343,26 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.999,
+            "plain": 20.2,
+            "sepia": 9.9,
+            "negative": 43.3,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "subaru01",
         "clear",
@@ -13277,7 +13401,7 @@
     "msg_text": "何より、討伐隊と共に村に残り、脅威を引き\nつけて村人やエミリアを先に避難させるなん\nて、考えてみればあまりにスバルらしい。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -13350,6 +13474,26 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.999,
+            "plain": 19.9,
+            "sepia": 9.3,
+            "negative": 43.2,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "subaru01",
         "clear",
@@ -13384,7 +13528,7 @@
     "msg_text": "彼らしすぎる。\nそれはエミリアの知る、\nナツキ・スバルの行いらしすぎて――",
     "msg_character": "",
     "command": [
-      "stopse",
+      "stopse<br>profileset,sepia",
       "",
       ""
     ],
@@ -13465,6 +13609,26 @@
         ],
         "evidence": "A"
       },
+      "data_command": [
+        "stopse",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.998,
+            "plain": 20.5,
+            "sepia": 10.1,
+            "negative": 43.3,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "subaru01",
         "clear",
@@ -13499,7 +13663,7 @@
     "msg_text": "どうして……",
     "msg_character": "エミリア",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -13574,6 +13738,19 @@
       },
       "data_bg_music": "bgm_adv_comical01_cd2_06",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "emilia01",
         "scene",
@@ -13634,7 +13811,7 @@
           {
             "uniq_id": 126,
             "transition_id": 1,
-            "next_scenario_id": 127,
+            "next_scenario_id": 51911,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -14739,7 +14916,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
     "character": "petelgeuse_undead01",
@@ -14822,9 +14999,10 @@
       },
       "override": {
         "was": {
-          "character": "petelgeuse01"
+          "character": "petelgeuse01",
+          "bg_picture": "adv_bg161a_carriage"
         },
-        "reason": "The undead Petelgeuse in the purple aura (frame, texture)"
+        "reason": "The undead Petelgeuse in the purple aura (frame, texture); The frame shows the dark forest"
       }
     }
   },
@@ -14944,7 +15122,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
     "character": "petelgeuse_undead01",
@@ -15026,9 +15204,10 @@
       },
       "override": {
         "was": {
-          "character": "petelgeuse01"
+          "character": "petelgeuse01",
+          "bg_picture": "adv_bg161a_carriage"
         },
-        "reason": "The undead Petelgeuse in the purple aura (frame, texture)"
+        "reason": "The undead Petelgeuse in the purple aura (frame, texture); The frame shows the dark forest"
       }
     }
   },
@@ -15039,7 +15218,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -15111,7 +15290,13 @@
       "shown": "narration",
       "data_character": "otto01\nsubaru01",
       "data_bg_music": "bgm_adv_kinpaku01_cd2_23",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg161a_carriage"
+        },
+        "reason": "The frame shows the dark forest"
+      }
     }
   },
   {
@@ -15234,7 +15419,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -15313,6 +15498,12 @@
           "ins_other"
         ],
         "evidence": "Q"
+      },
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg161a_carriage"
+        },
+        "reason": "The frame shows the dark forest"
       }
     }
   },
@@ -15323,7 +15514,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -15402,6 +15593,12 @@
           "src"
         ],
         "evidence": "A"
+      },
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg161a_carriage"
+        },
+        "reason": "The frame shows the dark forest"
       }
     }
   },
@@ -15412,7 +15609,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -15484,7 +15681,13 @@
       "shown": "narration",
       "data_character": "emilia01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg161a_carriage"
+        },
+        "reason": "The frame shows the dark forest"
+      }
     }
   },
   {
@@ -16227,7 +16430,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg050a_highroad",
     "bg_music": "",
     "se": "",
     "character": "petelgeuse_undead01",
@@ -16308,9 +16511,10 @@
       },
       "override": {
         "was": {
-          "character": "petelgeuse01"
+          "character": "petelgeuse01",
+          "bg_picture": "adv_bg161a_carriage"
         },
-        "reason": "The undead Petelgeuse in the purple aura (frame, texture)"
+        "reason": "The undead Petelgeuse in the purple aura (frame, texture); The frame shows the high road by day behind the burning or hovering Petelgeuse"
       }
     }
   },
@@ -16685,7 +16889,7 @@
     "command": [
       "stopse",
       "",
-      ""
+      "wait,1400<br>se,cutin_item01<br>playfx,adv_cutin_item009"
     ],
     "branch_list": [
       {
@@ -16757,6 +16961,16 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "command": [
+            "stopse",
+            "",
+            ""
+          ]
+        },
+        "reason": "The item card shows while the line's bubble is up, 1.4 s after the typing with its cue (959.67 s of st_4pYcMUl_hPI)"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -16783,7 +16997,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg050a_highroad",
     "bg_music": "",
     "se": "",
     "character": "petelgeuse_undead01",
@@ -16858,9 +17072,10 @@
       "data_se": "",
       "override": {
         "was": {
-          "character": "petelgeuse01"
+          "character": "petelgeuse01",
+          "bg_picture": "adv_bg161a_carriage"
         },
-        "reason": "The undead Petelgeuse in the purple aura (frame, texture)"
+        "reason": "The undead Petelgeuse in the purple aura (frame, texture); The frame shows the high road by day behind the burning or hovering Petelgeuse"
       }
     }
   },
@@ -17783,7 +17998,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg050a_highroad",
     "bg_music": "",
     "se": "",
     "character": "petelgeuse_undead02",
@@ -17857,9 +18072,10 @@
       "data_se": "",
       "override": {
         "was": {
-          "character": "petelgeuse01"
+          "character": "petelgeuse01",
+          "bg_picture": "adv_bg161a_carriage"
         },
-        "reason": "The burning Petelgeuse (frame, texture)"
+        "reason": "The burning Petelgeuse (frame, texture); The frame shows the high road by day behind the burning or hovering Petelgeuse"
       }
     }
   },
@@ -17870,7 +18086,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg050a_highroad",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -17942,7 +18158,13 @@
       "shown": "narration",
       "data_character": "petelgeuse01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg161a_carriage"
+        },
+        "reason": "The frame shows the high road by day behind the burning or hovering Petelgeuse"
+      }
     }
   },
   {
@@ -18059,7 +18281,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg050a_highroad",
     "bg_music": "",
     "se": "",
     "character": "petelgeuse_undead02",
@@ -18134,9 +18356,10 @@
       "data_se": "",
       "override": {
         "was": {
-          "character": "petelgeuse01"
+          "character": "petelgeuse01",
+          "bg_picture": "adv_bg161a_carriage"
         },
-        "reason": "The burning Petelgeuse (frame, texture)"
+        "reason": "The burning Petelgeuse (frame, texture); The frame shows the high road by day behind the burning or hovering Petelgeuse"
       }
     }
   },
@@ -18523,7 +18746,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg050a_highroad",
     "bg_music": "",
     "se": "",
     "character": "petelgeuse_undead02",
@@ -18605,9 +18828,10 @@
       },
       "override": {
         "was": {
-          "character": "petelgeuse01"
+          "character": "petelgeuse01",
+          "bg_picture": "adv_bg161a_carriage"
         },
-        "reason": "The burning Petelgeuse (frame, texture)"
+        "reason": "The burning Petelgeuse (frame, texture); The frame shows the high road by day behind the burning or hovering Petelgeuse"
       }
     }
   },
@@ -19484,7 +19708,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg050a_highroad",
     "bg_music": "",
     "se": "",
     "character": "petelgeuse_undead02",
@@ -19566,9 +19790,10 @@
       },
       "override": {
         "was": {
-          "character": "petelgeuse01"
+          "character": "petelgeuse01",
+          "bg_picture": "adv_bg161a_carriage"
         },
-        "reason": "The burning Petelgeuse (frame, texture)"
+        "reason": "The burning Petelgeuse (frame, texture); The frame shows the high road by day behind the burning or hovering Petelgeuse"
       }
     }
   },
@@ -19579,7 +19804,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg050a_highroad",
     "bg_music": "",
     "se": "",
     "character": "petelgeuse_undead02",
@@ -19613,7 +19838,7 @@
           {
             "uniq_id": 184,
             "transition_id": 1,
-            "next_scenario_id": 185,
+            "next_scenario_id": 17266,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -19654,9 +19879,10 @@
       "data_se": "",
       "override": {
         "was": {
-          "character": "petelgeuse01"
+          "character": "petelgeuse01",
+          "bg_picture": "adv_bg161a_carriage"
         },
-        "reason": "The burning Petelgeuse (frame, texture)"
+        "reason": "The burning Petelgeuse (frame, texture); The frame shows the high road by day behind the burning or hovering Petelgeuse"
       }
     }
   },
@@ -19667,7 +19893,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg050a_highroad",
     "bg_music": "",
     "se": "",
     "character": "petelgeuse_undead02",
@@ -19677,7 +19903,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "涙が、溢れる。\n血の涙ではない、本物の涙が。",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -19747,9 +19973,11 @@
       "data_se": "",
       "override": {
         "was": {
-          "character": "subaru01"
+          "character": "subaru01",
+          "msg_character": "スバル",
+          "bg_picture": "adv_bg161a_carriage"
         },
-        "reason": "The burning Petelgeuse (frame, texture)"
+        "reason": "The burning Petelgeuse (frame, texture); Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row; The frame shows the high road by day behind the burning or hovering Petelgeuse"
       }
     }
   },
@@ -19760,7 +19988,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg050a_highroad",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -19832,7 +20060,13 @@
       "shown": "narration",
       "data_character": "petelgeuse01\nsubaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg161a_carriage"
+        },
+        "reason": "The frame shows the high road by day behind the burning or hovering Petelgeuse"
+      }
     }
   },
   {
@@ -19842,7 +20076,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg050a_highroad",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -19914,7 +20148,13 @@
       "shown": "narration",
       "data_character": "petelgeuse01\nsubaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg161a_carriage"
+        },
+        "reason": "The frame shows the high road by day behind the burning or hovering Petelgeuse"
+      }
     }
   },
   {
@@ -19924,7 +20164,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg050a_highroad",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -19996,7 +20236,13 @@
       "shown": "narration",
       "data_character": "petelgeuse01\nsubaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg161a_carriage"
+        },
+        "reason": "The frame shows the high road by day behind the burning or hovering Petelgeuse"
+      }
     }
   },
   {
@@ -20006,7 +20252,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg050a_highroad",
     "bg_music": "",
     "se": "",
     "character": "petelgeuse_undead02",
@@ -20081,9 +20327,10 @@
       "data_se": "",
       "override": {
         "was": {
-          "character": "petelgeuse01"
+          "character": "petelgeuse01",
+          "bg_picture": "adv_bg161a_carriage"
         },
-        "reason": "The burning Petelgeuse (frame, texture)"
+        "reason": "The burning Petelgeuse (frame, texture); The frame shows the high road by day behind the burning or hovering Petelgeuse"
       }
     }
   },
@@ -20094,7 +20341,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg050a_highroad",
     "bg_music": "",
     "se": "",
     "character": "petelgeuse_undead02",
@@ -20171,9 +20418,10 @@
       "override": {
         "was": {
           "character": "petelgeuse01",
-          "motion": "AC_petelgeuse01_act_ikaru"
+          "motion": "AC_petelgeuse01_act_ikaru",
+          "bg_picture": "adv_bg161a_carriage"
         },
-        "reason": "The burning Petelgeuse (frame, texture)"
+        "reason": "The burning Petelgeuse (frame, texture); The frame shows the high road by day behind the burning or hovering Petelgeuse"
       }
     }
   },
@@ -20631,7 +20879,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg050a_highroad",
     "bg_music": "",
     "se": "",
     "character": "petelgeuse_undead02",
@@ -20713,9 +20961,10 @@
       },
       "override": {
         "was": {
-          "character": "petelgeuse01"
+          "character": "petelgeuse01",
+          "bg_picture": "adv_bg161a_carriage"
         },
-        "reason": "The burning Petelgeuse (frame, texture)"
+        "reason": "The burning Petelgeuse (frame, texture); The frame shows the high road by day behind the burning or hovering Petelgeuse"
       }
     }
   },
@@ -21364,7 +21613,7 @@
           {
             "uniq_id": 202,
             "transition_id": 1,
-            "next_scenario_id": 203,
+            "next_scenario_id": 39857,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -21791,7 +22040,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg161a_carriage",
+    "bg_picture": "adv_bg050a_highroad",
     "bg_music": "",
     "se": "",
     "character": "petelgeuse_undead02",
@@ -21868,9 +22117,10 @@
       "override": {
         "was": {
           "character": "petelgeuse01",
-          "motion": "AC_petelgeuse01_act_bikkuri"
+          "motion": "AC_petelgeuse01_act_bikkuri",
+          "bg_picture": "adv_bg161a_carriage"
         },
-        "reason": "The burning Petelgeuse (frame, texture)"
+        "reason": "The burning Petelgeuse (frame, texture); The frame shows the high road by day behind the burning or hovering Petelgeuse"
       }
     }
   },
@@ -22253,7 +22503,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "最後の最後、スバルの鼻先に伸びた一本の\n『見えざる手』",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -22311,6 +22561,12 @@
       "empty_settled": true,
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row"
+      },
       "tags": [
         "",
         "clear",
@@ -23022,7 +23278,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ただスバルの胸にだけ、憐憫という楔を\n打ち込んで、今度こそ本当にー",
-    "msg_character": "ペテルギウス",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -23087,6 +23343,12 @@
       "data_character": "subaru01\npetelgeuse01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "ペテルギウス"
+        },
+        "reason": "Narration box on the frame (no name tab), after the speaker's own dash bubble or none: the speaker came with the matched server row"
+      },
       "tags": [
         "",
         "clear",
@@ -24571,6 +24833,79 @@
     }
   },
   {
+    "uniq_id": 504200061911,
+    "scenario_id": 51911,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg103a_forest",
+    "bg_music": "",
+    "se": "",
+    "character": "petelgeuse_undead01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――！！",
+    "msg_character": "ペテルギウス",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 126,
+            "transition_id": 1,
+            "next_scenario_id": 127,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_4pYcMUl_hPI",
+      "t": 773.2,
+      "scene": 30,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py by hand): a bubble at 773.2-775.4 s that no line held",
+        "after": 126,
+        "branch": 0,
+        "was": {
+          "bg_picture": "adv_bg161a_carriage"
+        },
+        "reason": "Inserted bubble: the frames show the forest behind the undead card, not the carriage of the line before"
+      },
+      "shown": "override",
+      "state": [
+        "empty",
+        null,
+        "unazuku",
+        "A",
+        0.006,
+        0.266
+      ]
+    }
+  },
+  {
     "uniq_id": 504200058804,
     "scenario_id": 48804,
     "scenario_type": 1,
@@ -24649,13 +24984,160 @@
     }
   },
   {
+    "uniq_id": 504200027266,
+    "scenario_id": 17266,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg161a_carriage",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru01",
+    "character_image": "",
+    "motion": "AC_subaru01_act_normal_w,AC_subaru01_face_shinken02_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 184,
+            "transition_id": 1,
+            "next_scenario_id": 185,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_4pYcMUl_hPI",
+      "t": 1104.9,
+      "scene": 30,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py by hand): a bubble at 1104.9-1107.0 s that no line held",
+        "after": 184,
+        "branch": 0,
+        "was": {
+          "bg_picture": "adv_bg050a_highroad"
+        },
+        "reason": "Inserted bubble: Subaru in the carriage (strip match 4 against 54)"
+      },
+      "shown": "override",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1659
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken02",
+        "F",
+        0.034,
+        -0.37
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 504200049857,
+    "scenario_id": 39857,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg050a_highroad",
+    "bg_music": "",
+    "se": "",
+    "character": "petelgeuse_undead02",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――ッ！！",
+    "msg_character": "ペテルギウス",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 202,
+            "transition_id": 1,
+            "next_scenario_id": 203,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_4pYcMUl_hPI",
+      "t": 1203.8,
+      "scene": 30,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py by hand): a bubble at 1203.8-1206.0 s that no line held",
+        "after": 202,
+        "branch": 0,
+        "was": {
+          "bg_picture": "adv_bg161a_carriage"
+        },
+        "reason": "Inserted bubble: the sky of the lines after it, not the carriage"
+      },
+      "shown": "override"
+    }
+  },
+  {
     "uniq_id": 504200069905,
     "scenario_id": 59905,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_125009",
+    "bg_picture": "adv_bg161a_carriage",
     "bg_music": "",
     "se": "",
     "character": "subaru01",
@@ -24706,11 +25188,17 @@
         "after": 210,
         "branch": 0,
         "was": {
-          "character": ""
+          "character": "",
+          "bg_picture": "adv_pic_125009"
         },
-        "reason": "The card on screen (frame sheet)"
+        "reason": "The card on screen (frame sheet); The frame shows the dragon carriage"
       },
-      "shown": "override"
+      "shown": "override",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2214
+      ]
     }
   },
   {

@@ -1233,6 +1233,30 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
   no sections; it needs an event mode (recording -> section from the playlist title, one scene each). The chapters lane
   leaves them out; `build_chapter.sh` now fails when it builds nothing.
 
+## What the reports did not list: the second pass over chapters 1-5 (2026-12-01, `docs/notes/ch5-followup.md`)
+
+- **Sepia and negative.** The client grades the whole scene under `profileset,<name>` and keeps it until the next one
+  (`ADVPlayer.SetPPSProfile`, line setup). Sepia is `x*(1-w) + w*lum(x)*colour` with w 0.829, colour (1, 0.816, 0.392),
+  BT.709 luma in gamma space (fitted on the real-client capture cl_lib_b07, 3 levels MAE); negative inverts. The server
+  data holds no `profileset` in any chapter seen, so flashbacks published in full colour. `detect_tint.py` finds them
+  by the share of lit pixels the sepia formula can produce at all and by the side strips against every background under
+  each profile. The share alone is not enough: dim warm rooms and black screens reach 0.985 too, so it counts only
+  where no plain background fits about as well, on frames before the next line (`docs/notes/ch5-followup.md`).
+- **Backgrounds are carried over where nothing measured them**: inserted lines (hidden bubbles took the previous
+  line's picture), the line before a still (took the still), lines under wide cards, and rebuilt sections whose per-line
+  background step never ran (4061: one picture published behind about ninety lines of carriage and road under the white
+  whale fog). `check_backgrounds.py` lists candidates.
+- **Narration with a speaker.** The build kept the matched server row's speaker on many narration lines (a dash bubble
+  before them). The navy box on the frame decides; `check_boxes.py` lists candidates by the box outline.
+- **Item cards.** The event-strip detector (`detect_cutin.py`) found 7 of chapter 5's cut-in lines on the phone
+  captures; a whole-recording scan by the card's frame and picture, with the cue `cutin_item01` found by waveform
+  correlation (0.8-0.99 against 0.1-0.2), found them all (`scan_cutins.py`).
+- **Voices by waveform.** Normalised cross-correlation of a clip against a recording (200-5000 Hz) places it: 0.8-0.98
+  where it plays, under 0.5 elsewhere. Three of chapter 5's four unplaced clips went in this way; the fourth is silent.
+- **Possessed Subaru** is not always `subaru_petelgeuse01`: the cave in 4042 and 2513:125 are `subaru01` with its
+  tear and hollow-eye motions (the state matcher accepts 17 of 22 lines for it; no frame shows the other model's blood).
+- 5033:24's red burst is `adv_ef_attack_01`, frame for frame.
+
 ## Re-running the pipeline
 
 Run Python scripts with `python -I` (isolated: a script folder must never shadow a standard module).

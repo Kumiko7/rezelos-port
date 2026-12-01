@@ -544,7 +544,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "中にいたのは、村の子どもたちであった。\nレムは、子どもたちを守り、死んだのだ。\nだが――",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -590,7 +590,13 @@
       "empty_settled": true,
       "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スバル」"
+      }
     }
   },
   {
@@ -882,7 +888,7 @@
     "msg_text": "（――切っ掛けさえあれば……\n　何もかも、問題なんて消えてなくせる）",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -954,6 +960,26 @@
         ],
         "evidence": "Q"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.913,
+            "plain": 32.1,
+            "sepia": 7.5,
+            "negative": 39.6,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "subaru01",
         "clear",
@@ -992,7 +1018,7 @@
     "msg_text": "違う…\n俺は、こんなことを、望んだんじゃ……",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -1058,6 +1084,19 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "subaru01",
         "scene",
@@ -2924,7 +2963,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "通路の奥には、金属の扉があり\n隙間から冷たい風が吹き込んでいた。\nスバルが取つ手に手をかけると……",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -3005,6 +3044,12 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スバル」"
+      },
       "tags": [
         "",
         "clear",
@@ -3875,7 +3920,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "すでに痛みも感じない。冷たくもない。\n苦痛は脳だけで感じているものだ。\nだが、それすらも………",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -3926,6 +3971,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スバル」"
+      },
       "tags": [
         "",
         "clear",
@@ -9625,7 +9676,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "突如、レムの心に\n自分のものではない感情の紛糾があった。",
-    "msg_character": "突如、レムの心に",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -9672,6 +9723,12 @@
       "data_character": "ferris01\nrem01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "突如、レムの心に"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「突如、レムの心に」"
+      },
       "tags": [
         "",
         "clear",
@@ -10092,7 +10149,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "何者かの攻撃を受け、竜車は横転。\nスバルは、車から投げ出される。",
-    "msg_character": "レム",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -10202,6 +10259,12 @@
         }
       ],
       "data_se_field": "fall_down",
+      "override": {
+        "was": {
+          "msg_character": "レム"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「レム」"
+      },
       "tags": [
         "",
         "clear",
@@ -10873,7 +10936,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "やれる。まだやれる。\n――決して有利な戦いではなかったが\n後ろのスバルさえ守りきれば自分の勝ちだ。",
-    "msg_character": "レム",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -10920,6 +10983,12 @@
       "data_character": "rem01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "レム"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「レム」"
+      },
       "tags": [
         "",
         "clear",

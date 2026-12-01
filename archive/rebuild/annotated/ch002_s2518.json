@@ -4061,9 +4061,9 @@
         "evidence": "B"
       },
       "tags": [
-        "cain01",
+        "dine01",
         "open",
-        0.0096
+        0.0043
       ]
     }
   },
@@ -13222,7 +13222,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "スバルを取り巻く森の闇の奥で、\n無数の魔獣の瞳が爛々と光っている。",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -13279,6 +13279,12 @@
       "se_onset": {
         "video": "sb_wb3QskdpKt4",
         "offset": -0.2
+      },
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スバル」"
       }
     }
   },
@@ -19661,7 +19667,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "深く敵陣に斬り込んでいったレムが、\n子犬の魔獣へと鉄球を振り下ろし、\nその小さな体を吹き飛ばした。",
-    "msg_character": "子犬の魔獣",
+    "msg_character": "",
     "command": [
       "",
       "quake,cardquake",
@@ -19736,6 +19742,12 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "msg_character": "子犬の魔獣"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「子犬の魔獣」"
+      },
       "tags": [
         "",
         "clear",
@@ -20895,7 +20907,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "レムは悟る。子犬の魔獣が魔法陣を展開した\nのは囮だ。伸びきった鎖の鉄球。\nそれを引き戻すよりも早く――",
-    "msg_character": "レム",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -20951,6 +20963,12 @@
       "se_onset": {
         "video": "sb_wb3QskdpKt4",
         "offset": -0.14
+      },
+      "override": {
+        "was": {
+          "msg_character": "レム"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「レム」"
       },
       "tags": [
         "",
@@ -22616,7 +22634,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "犬の魔獣の攻撃を受けるレムは、\n闇雲に腕を振り回して魔法を放ち、\n犬の魔獣たちを追い払った。",
-    "msg_character": "レム",
+    "msg_character": "",
     "command": [
       "",
       "quake,cardquake",
@@ -22719,6 +22737,12 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "msg_character": "レム"
+        },
+        "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「レム」"
+      },
       "tags": [
         "",
         "clear",
@@ -24105,7 +24129,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_pic_109007",
+    "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -24154,7 +24178,11 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 326.87-329.6 s that no line held",
         "after": 97,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "bg_picture": "adv_pic_109007"
+        },
+        "reason": "The frames show the forest at night; the line had adv_pic_109007, carried over unmeasured"
       }
     }
   },

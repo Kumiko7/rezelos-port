@@ -1348,7 +1348,7 @@
     "msg_text": "銀髪の半魔を推薦するとは……\n汚らわしい。玉座の間に入れることすら\n恐れ多いとなぜ気付かない",
     "msg_character": "禿頭の賢人",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1402,6 +1402,26 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.935,
+            "plain": 32.1,
+            "sepia": 11.6,
+            "negative": 41.3,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "bordeaux01",
         "clear",
@@ -1440,7 +1460,7 @@
     "msg_text": "ボルドー殿、口が過ぎますな",
     "msg_character": "白髪の賢人",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1510,6 +1530,26 @@
         ],
         "evidence": "B"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.977,
+            "plain": 29.3,
+            "sepia": 8.5,
+            "negative": 40.0,
+            "samples": "3/3"
+          }
+        }
+      ],
       "tags": [
         "miklotov01",
         "clear",
@@ -1548,7 +1588,7 @@
     "msg_text": "マイクロトフ殿こそおわかりか？\n銀髪の半魔は、かの『嫉妬の魔女』の\n語り継がれる容姿そのものではないか！",
     "msg_character": "習人ボルドー",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1597,6 +1637,26 @@
       "data_character": "subaru01\nroswaal01",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.939,
+            "plain": 32.0,
+            "sepia": 11.5,
+            "negative": 41.1,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "bordeaux01",
         "clear",
@@ -1635,7 +1695,7 @@
     "msg_text": "……というわけなーぁんだよ",
     "msg_character": "ロズワール",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -1697,6 +1757,19 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "roswaal01",
         "scene",
@@ -11010,6 +11083,166 @@
     }
   },
   {
+    "uniq_id": 411100070223,
+    "scenario_id": 60223,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg132a_castletown",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_butler01",
+    "character_image": "",
+    "motion": "AC_subaru_butler01_act_shinken,AC_subaru_butler01_face_doya",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "よっしゃ、絶対E・M・Tスマイルに\nしてやろうぜ――相棒！",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 45,
+            "transition_id": 1,
+            "next_scenario_id": 28862,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "sb_lELMh9R7YG0",
+      "t": 184.333,
+      "scene": 1020,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py verified): a reading unit at 184.333-188.667 s that no line held",
+        "after": 45,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0426
+      ],
+      "state": [
+        "review",
+        "shinken",
+        "doya",
+        "F",
+        0.036,
+        0.924
+      ],
+      "matched_from": [
+        "pack01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 411100038862,
+    "scenario_id": 28862,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg076a_roswaal",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia01",
+    "character_image": "",
+    "motion": "AC_emilia01_act_uru_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 45,
+            "transition_id": 1,
+            "next_scenario_id": 46,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "sb_lELMh9R7YG0",
+      "t": 190.8,
+      "scene": 1020,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 190.8-191.93 s that no line held",
+        "after": 60223,
+        "branch": 0,
+        "was": {
+          "bg_picture": "adv_bg132a_castletown"
+        },
+        "reason": "The frames show the bedroom; the line had adv_bg132a_castletown, carried over unmeasured"
+      },
+      "shown": "override",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0005
+      ],
+      "state": [
+        "first",
+        null,
+        "uru",
+        "L",
+        0.263,
+        -0.228
+      ],
+      "matched_from": [
+        "emilia01",
+        ""
+      ]
+    }
+  },
+  {
     "uniq_id": 411100080853,
     "scenario_id": 70853,
     "scenario_type": 1,
@@ -11021,7 +11254,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "AC_emilia01_face_normal02_w",
+    "motion": "AC_emilia01_act_normal_w,AC_emilia01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -11317,84 +11550,6 @@
       ],
       "matched_from": [
         "subaru_butler01",
-        ""
-      ]
-    }
-  },
-  {
-    "uniq_id": 411100070223,
-    "scenario_id": 60223,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg132a_castletown",
-    "bg_music": "",
-    "se": "",
-    "character": "subaru_butler01",
-    "character_image": "",
-    "motion": "AC_subaru_butler01_act_shinken,AC_subaru_butler01_face_doya",
-    "voice": "",
-    "video": "",
-    "talk_chara": "1",
-    "msg_text": "よっしゃ、絶対E・M・Tスマイルに\nしてやろうぜ――相棒！",
-    "msg_character": "スバル",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 45,
-            "transition_id": 1,
-            "next_scenario_id": 46,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ],
-    "_src": {
-      "video": "sb_lELMh9R7YG0",
-      "t": 184.333,
-      "scene": 1020,
-      "override": {
-        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py verified): a reading unit at 184.333-188.667 s that no line held",
-        "after": 45,
-        "branch": 0
-      },
-      "shown": "tags",
-      "tags": [
-        "subaru_butler01",
-        "scene",
-        0.0426
-      ],
-      "state": [
-        "review",
-        "shinken",
-        "doya",
-        "F",
-        0.036,
-        0.924
-      ],
-      "matched_from": [
-        "pack01",
         ""
       ]
     }

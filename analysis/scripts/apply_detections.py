@@ -593,6 +593,39 @@ SE_SLOT2_SB = 0.7           # s after the line's start (straightbet, tapped thro
 SE_WAIT = 2.0               # s: the wait of a slot-2 effect only straightbet shows (speed mode skips waits)
 
 
+def apply_tint(lines, overlay, stats):
+    """archive/detect/tint.json (detect_tint.py): the screens the recordings show in sepia or negative get
+    profileset,<name> in slot 0, every one of them (the viewer holds a profile for its line only), and the first line after
+    them profileset,off, which is how the client's grammar ends one (ADVPlayer.SetPPSProfile keeps a profile until the
+    next profileset). Runs once the links and removals are in, so "after" is the published graph."""
+    tinted = set()
+    for x in lines:
+        src = x.get('_src') or {}
+        e = overlay.get(f"{src.get('video')}|{src.get('t')}")
+        if not e:
+            continue
+        if e['scenario_id'] != x['scenario_id']:
+            stats['tint: stale'] += 1
+            continue
+        cmd = f"profileset,{e['profile']}"
+        src.setdefault('data_command', list(x['command']))
+        join_command(x['command'], 0, cmd)
+        src.setdefault('commands', []).append({'slot': 0, 'command': cmd, 'class': 'profileset', 'source': 'archive/detect/tint.json',
+                                              'evidence': {k: e.get(k) for k in ('share', 'plain', 'sepia', 'negative', 'samples')}})
+        tinted.add(x['scenario_id'])
+        stats[cmd] += 1
+    after = {t.get('next_scenario_id') for x in lines if x['scenario_id'] in tinted for b in x['branch_list']
+             for t in (b.get('transition_list') or [])[:1] if not t.get('next_scenario_label')}
+    for x in lines:
+        if x['scenario_id'] in after - tinted:
+            src = x.setdefault('_src', {})
+            src.setdefault('data_command', list(x['command']))
+            join_command(x['command'], 0, 'profileset,off')
+            src.setdefault('commands', []).append({'slot': 0, 'command': 'profileset,off', 'class': 'profileset_off',
+                                                  'source': 'archive/detect/tint.json'})
+            stats['profileset,off'] += 1
+
+
 def apply_se_slot2(lines, stats):
     """An effect heard after the typing is a slot-2 command, not the line's `se` field: the client plays the field
     at line setup (SetupSE in InitScenario) and command[2] when the typing ends. In the くりあ recordings (x1) the
@@ -1715,6 +1748,7 @@ def main():
     text_stats = collections.Counter()
     thought = (load('thought_brackets.json') or {}).get('lines', {})
     cmd_overlay = (load('commands.json') or {}).get('lines', {})
+    tint_overlay = (load('tint.json') or {}).get('lines', {})
     waits_overlay = (load('slot2_waits.json') or {}).get('lines', {})
     fog = (load('fog.json') or {}).get('lines', {})
     cmd_stats = collections.Counter()
@@ -1995,6 +2029,7 @@ def main():
         apply_scene_tags(lines, scene_tag_ovr.get(name, []), ovr_stats)
         if remove_ovr.get(name):
             lines[:] = apply_removals(lines, remove_ovr[name], ovr_stats)
+        apply_tint(lines, tint_overlay, cmd_stats)
         apply_thought_style(lines, thought, text_stats)
         # the card and face matchers (2026-11-25, matcher_rules.py): they win over the older detectors and the weak overrides
         strong = {f"{e['video']}|{e['t']}" for e in line_ovr.get(name, []) if not e.get('weak') and ('character' in e['set'] or 'motion' in e['set'])}

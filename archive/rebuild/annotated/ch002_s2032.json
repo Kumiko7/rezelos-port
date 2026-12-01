@@ -4498,7 +4498,7 @@
     "msg_text": "あの強引なマナドレインって、\n死ぬ可能性があんのかよ！？",
     "msg_character": "スバル",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -4547,7 +4547,27 @@
       "data_character": "subaru01\nbeatrice01",
       "data_motion": "AC_subaru01_act_bikkuri\n",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.988,
+            "plain": 37.3,
+            "sepia": 5.3,
+            "negative": 47.4,
+            "samples": "4/4"
+          }
+        }
+      ]
     }
   },
   {
@@ -4569,7 +4589,7 @@
     "msg_text": "マナは生命カそのものでもあるのよ。\nそれを強引に吸い出し続ければ\n衰弱死させることだってできるかしら",
     "msg_character": "ベアトリス",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -4631,6 +4651,19 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "beatrice01",
         "scene",
