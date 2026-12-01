@@ -38,7 +38,7 @@ SB_DIR=/e/Projects/rezelos/recordings_sb
 ST_DIR=/e/Projects/rezelos/recordings_st
 SB_ORDER="2 3 4 910 912 915 916 917"                                # then any other playlist_sb_ch*.txt
 ST_ORDER="5 6 7 8 911 913 914 918 919 920 912 1 2 3 4 910 915 916 917"  # chapters with no straightbet video first
-GPU_JOBS='text_qwen|asr_voices|extract_home_voices|ocr_video|detect_tags|detect_states|run\.mjs detect'
+GPU_JOBS='text_qwen|read_hidden_lines|asr_voices|extract_home_voices|ocr_video|detect_tags|detect_states|run\.mjs detect'
 CHAPTERS="2 3 4 5 6 7 8 $EVENTS"
                              # chapters with a build (build_chapter.sh); 5-8 from the story channel (rec_source.py). The event
                              # chapters (2026-11-29) build in event mode: event_cards.py matches each recording's plays to their

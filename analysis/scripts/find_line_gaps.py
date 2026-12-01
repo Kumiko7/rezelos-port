@@ -78,7 +78,9 @@ def explains(u):
 # long. Two runs are the same kind when their mean difference is under SAME (a bubble against a bubble: 1-5; a bubble
 # against the closed state: 60+, measured on 1048:199-203).
 FPS = bubble_cache.FPS
-RUN_EPS, RUN_MIN, SAME, HIDDEN_MIN, MIN_STD = 4.0, 3, 12.0, 0.2, 15.0
+RUN_EPS, RUN_MIN, SAME, HIDDEN_MIN, MIN_STD = 4.0, 3, 12.0, 0.2, 8.0
+# MIN_STD: a dash bubble over a pale sky measures 13-15 (5043's hill, 2026-12-01: 17 lines under the old 15.0); the
+# reader's own bubble test (read_hidden_lines.is_bubble) rejects the closed state that also passes there
 
 
 def bubble_runs(video):

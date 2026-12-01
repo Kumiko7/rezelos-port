@@ -186,6 +186,19 @@ the next line starts with its text, a few seconds before it; its bubble has no p
 A `links` entry with `"finish": true` ends a line's one branch (FINISH): the section's end, or a route that continues
 in another section.
 
+### `gains`: a choice's rewards
+
+```json
+{"section": "ch005_s5012.json", "scenario_id": 10, "video": "...", "t": ...,
+ "gains": {"0": [100, -20, 0, 0], "1": [-20, 100, 0, 0]}, "reason": "..."}
+```
+
+- Option index (left to right) -> [知識, 勇気, ノリ, 魅力], as the reward popup under the points bar shows it in the
+  recording that takes the option. Options not named keep their value. Applies right after `choices`; the old values go
+  to `_src.override.was.gain_points`.
+- Read the popup, not the bar: a loss is invisible there while the stat is 0, and the story channel's recorder adds 90
+  of its own (`ch5-manual-pass.md`).
+
 ### `scene_tags`: lines in the wrong scene
 
 ```json

@@ -1064,6 +1064,21 @@ fixed; chapter 3: about 170 of 452. About half the replies of chapters 1-4 had h
   card, no section takes the scene's ~60 lines. Open (a rebuild of 4061).
 - **The Gamerch wiki has no 第3章前編 pages**: no wiki choice list exists for chapter 4 or later.
 
+### Chapter 5's manual pass and lock (2026-12-01, `docs/notes/ch5-manual-pass.md`)
+
+- Chapter 5 is locked (`ch00[0-5]`, 168 sections; 5183 lines). Gaps 0 (2 route ends), progression 0, structure 0 hard,
+  4 story clips unplaced. The first phone-capture chapter: the note's table lists what its captures broke.
+- **A reward popup under the points bar is the true reward.** The bar cannot show a loss while a stat is 0, and the
+  recorder's memory crystal adds 90 to 知識 / 勇気 / 魅力 gains: bar-derived values were wrong on 25 of 103 options.
+  Override list `gains` (`manual-overrides.md`); ノリ rewards reach 500.
+- **AUTO play types every line**, so a stray reading breaks the typing chain and leaves half lines and false forks
+  (`detect_partial.py`: 149 removed).
+- **One story clip can sit in several sections' voice packs** (`voice_packs.py` reads the decoded folders).
+- **`subaru_petelgeuse01` draws blood by default** (`Param_blood` 1); `AC_subaru_petelgeuse01_option02_on` hides it,
+  `option02_off` shows it (viewer render). Chapter 5's possessed lines carry it; 4042 and 2513:125 do not.
+- Hidden bubbles: a `???` name tab was read as narration, and dash bubbles on pale skies fell under the threshold; both
+  fixed in the readers.
+
 ### Lines the reader missed, found from the recordings (2026-11-29, `docs/notes/line-gaps.md`)
 
 - **The server's restored dash lines were partly invented.** Of the 17 lines `build_sections.py` restored from the server

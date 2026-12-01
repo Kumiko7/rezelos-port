@@ -21,6 +21,7 @@ import collections, glob, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from audio_cache import ARCHIVE, ROOT  # noqa: E402
+import voice_packs  # noqa: E402
 
 ANN = os.environ.get('AUDIO_ANN') or os.path.join(ARCHIVE, 'rebuild', 'annotated')
 NAME = re.compile(r'advs_(.+?)_(\d{3})([a-z]+)_(\d+)(?:_(\d+))?$')
@@ -122,10 +123,11 @@ def pack_sec(pack):
 def index(secs, asr, rep):
     """groups {(sec, group): clips by n}, where {clip: (sec, i)}, replies, speaker token -> names"""
     groups = collections.defaultdict(list)
-    for c, v in asr.items():
-        p = parse(c)
-        if p:
-            groups[(pack_sec(v['pack']), p['group'])].append(c)
+    for pack, clips in voice_packs.by_pack(asr).items():          # a clip can be in several sections' packs
+        for c in clips:
+            p = parse(c)
+            if p:
+                groups[(pack_sec(pack), p['group'])].append(c)
     for g in groups.values():
         g.sort(key=lambda c: parse(c)['n'])
     where, replies = {}, {}
@@ -149,6 +151,11 @@ def measure():
     secs, asr, rep = load()
     groups, where, replies, tok_names, names = index(secs, asr, rep)
     ranks = {sec: script_order(lines) for sec, lines in secs.items()}
+    # each section's own placements: a shared clip is placed (or not) in each section that holds it, while `where`
+    # keeps only its last line
+    inside = {sec: {c: (sec, i) for i, x in enumerate(lines) for c in story_clips(x)} for sec, lines in secs.items()}
+    said = {(sec, b['quote_voice']) for sec, lines in secs.items() for x in lines for b in x['branch_list']
+            if b.get('quote_voice')} | {(r['sec'], r['clip']) for r in rep['replies']}
     out = {'speakers': {t: dict(cn.most_common(6)) for t, cn in sorted(names.items())}}
 
     # ---- numbering: contiguous n per group (regular names), placed clips in script order
@@ -170,7 +177,8 @@ def measure():
                                      'irregular_in_group': [c for c, p in zip(cl, ps) if not p['regular']]})
         if sec not in secs:
             continue
-        pl = [(parse(c)['n'], ranks[sec][where[c][1]], c) for c in cl if c in where and where[c][0] == sec]
+        here = inside.get(sec, {})
+        pl = [(parse(c)['n'], ranks[sec][here[c][1]], c) for c in cl if c in here]
         for (n1, r1, c1), (n2, r2, c2) in zip(pl, pl[1:]):
             num['placed_pairs'] += 1
             if r2 < r1:
@@ -192,11 +200,12 @@ def measure():
             continue
         lines, rk = secs[sec], ranks[sec]
         inv = {r: i for i, r in rk.items()}
-        pl = sorted(rk[where[c][1]] for c in cl if c in where and where[c][0] == sec)
+        here = inside[sec]
+        pl = sorted(rk[here[c][1]] for c in cl if c in here)
         if len(pl) < 2:
             continue
         spk = {parse(c)['speaker'] for c in cl}
-        seq = [(parse(c)['n'], rk[where[c][1]] if c in where and where[c][0] == sec else None, c) for c in cl]
+        seq = [(parse(c)['n'], rk[here[c][1]] if c in here else None, c) for c in cl]
 
         def gap_kind(cl, r):
             """'between consecutive': the placed clips around rank r have consecutive places in the
@@ -240,7 +249,7 @@ def measure():
         cov['groups'] += 1
         cov['groups_fewer_clips_than_lines'] += len(cl) < L
         # consecutive numbers both placed in this section: what lies strictly between their lines?
-        placed = [(parse(c)['n'], rk[where[c][1]]) for c in cl if c in where and where[c][0] == sec]
+        placed = [(parse(c)['n'], rk[here[c][1]]) for c in cl if c in here]
         for (n1, r1), (n2, r2) in zip(placed, placed[1:]):
             if int(n2) - int(n1) != 1 or r2 <= r1:
                 continue
@@ -258,8 +267,9 @@ def measure():
     # ---- unplaced clips: the lines the numbering gap names
     cands = []
     for (sec, g), cl in sorted(groups.items()):
+        here = inside.get(sec, {})
         for j, c in enumerate(cl):
-            if c in where or c in replies:
+            if c in here or (sec, c) in said or (sec not in secs and (c in where or c in replies)):
                 continue
             p = parse(c)
             row = {'clip': c, 'sec': sec, 'group': g, 'n': p['n'], 'speaker': p['speaker'], 'asr': asr[c]['text'],
@@ -270,17 +280,17 @@ def measure():
                 continue
             lines, rk = secs[sec], ranks[sec]
             inv = {r: i for i, r in rk.items()}
-            prev = next((d for d in reversed(cl[:j]) if d in where and where[d][0] == sec), None)
-            nxt = next((d for d in cl[j + 1:] if d in where and where[d][0] == sec), None)
-            lo = rk[where[prev][1]] if prev else -1
-            hi = rk[where[nxt][1]] if nxt else len(lines)
+            prev = next((d for d in reversed(cl[:j]) if d in here), None)
+            nxt = next((d for d in cl[j + 1:] if d in here), None)
+            lo = rk[here[prev][1]] if prev else -1
+            hi = rk[here[nxt][1]] if nxt else len(lines)
             row.update({'prev': prev, 'next': nxt})
             if lo >= hi:
                 row['why'] = 'neighbours out of order'
                 lo, hi = -1, len(lines)
             a = cl.index(prev) + 1 if prev else 0
             b = cl.index(nxt) if nxt else len(cl)
-            row['unplaced_between'] = [d for d in cl[a:b] if d not in where and d not in replies]
+            row['unplaced_between'] = [d for d in cl[a:b] if d not in here and (sec, d) not in said]
             nm = tok_names.get(p['speaker'], set())
             cand = []
             for r in range(lo + 1, hi):

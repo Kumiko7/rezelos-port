@@ -120,6 +120,8 @@ nothing here needs a detector rerun.
    - A section outline helps: one row per linear run, with scene, route, END, branches and option labels (a dozen
      lines of script over the annotated file and `AdventureScene`).
 2. **Scene connections and wrong lines:** overrides in `analysis/overrides/lines.json` (`manual-overrides.md`).
+   - **Phone captures first (chapter 5 on, 2026-12-01):** `detect_partial.py N` (lines caught while they typed; the
+     apply removes them; not a pipeline stage) before reading gaps and forks.
    - **Gaps:** a twin on the sibling branch (link to the line after it); parallel replies; a lost link (the recording
      plays straight on: link it, and `drop` the false fork the build made). A route path that is not an END scene
      rejoins where its last line's twin is (3021's オットー / リカード paths -> scene 40).
@@ -208,7 +210,9 @@ nothing here needs a detector rerun.
       heard nothing (4012's 「ぬぐぐぐぐぐぐぐぐ……」); with a reading that differs it is left for you (3047:80's scream,
       Whisper's 「うわあああ」 on 「うおおおおっ！」, went in by hand, tag `voice-hand-ch3`).
 3. **Choices (wiki).** Skip from chapter 4 on: the Gamerch wiki has no pages from 第3章前編 on (checked 2026-11-29); the
-   gains come from the points bar (`apply_rewards`). Chapters 1-3's run is in `x4-history.md`.
+   gains come from the points bar (`apply_rewards`). Chapters 1-3's run is in `x4-history.md`. On phone captures,
+   check every option against the reward popup under the bar and correct with `gains` overrides (chapter 5: 25 of 103
+   wrong from the bar; `ch5-manual-pass.md`).
 4. **Fog.** Put every fog label with no decision on one sheet (one frame per line; `manual_pass.py fog N` draws it
    with two lines either side). Put the runs that may be real fog
    on a second sheet, with the lines around them. Decide all of them here.

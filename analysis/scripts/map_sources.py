@@ -61,6 +61,7 @@ def main():
         for s in c['section_list']:
             secs[s['id']] = dict(s, chapter=c['chapter_id'])
     scene_names = {x['section_id']: [norm(y['name']) for y in x['scene_list']] for x in base['AdventureScene']}
+    scene_routes = {x['section_id']: {norm(y.get('route_name')) for y in x['scene_list']} for x in base['AdventureScene']}
     by_ch = collections.defaultdict(list)
     for s in secs.values():
         by_ch[s['chapter']].append(s)
@@ -101,8 +102,11 @@ def main():
                 if not hits:            # event variants: 第15話A / 第26話-1 are sections named 第15話 / 第26話
                     hits = [s for s in cands if norm(s['name']) == re.sub(r'話[A-Z]?(-\d)?$', '話', norm(ep))]
                 if rt and len(hits) > 1:
+                    # last, a route's opening inside a shared section: 5011 (本編) holds the IFルート：プリシラ scene its 第1話
+                    # videos play, while the master data names 5312 「IFルート：パーティ プリシラver.」 (2026-12-01)
                     narrowed = [s for s in hits if norm(s['route_name']) == rt] or \
-                               [s for s in hits if rt and (rt in norm(s['route_name']) or norm(s['route_name']) in rt)]
+                               [s for s in hits if rt and (rt in norm(s['route_name']) or norm(s['route_name']) in rt)] or \
+                               [s for s in hits if rt in scene_routes.get(s['id'], ())]
                     hits = narrowed or hits
                 if len(hits) > 1:
                     t = norm(title)

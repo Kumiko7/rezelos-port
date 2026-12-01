@@ -1,9 +1,9 @@
 {
  "meta": {
   "script": "analysis/scripts/fx_review.py flash",
-  "file": "archive\\detect\\fx_scan_ch4.json",
+  "file": "archive\\detect\\fx_scan_ch5.json",
   "sheets": [
-   "archive/detect/fx_review_sheets/flash_fx_flash01_00.jpg"
+   "archive/detect/fx_review_sheets/flash_fx_flash02_00.jpg"
   ],
   "note": "not applied; keyed by line key (video|t of _src). Slot 2: the flash comes with the text already on screen (1-8 s into the line), which is after command[1]; a wait before it is likely and not measured. The slot and the moment in the line (the flash comes at the line start in the client) are not checked against the recordings"
  },
@@ -3003,11 +3003,11 @@
    "review": null,
    "status": "unreviewed"
   },
-  "sb_YPvQtEv9LFs|642.833": {
-   "section": "ch004_s4513.json",
-   "scenario_id": 187,
+  "st_Xq0Pk0kEMqo|817.0": {
+   "section": "ch006_s6063.json",
+   "scenario_id": 133,
    "se": "",
-   "text": "ラインハルト、受け取れ！",
+   "text": "『見えざる手』が、スバルの右腕を掴み、\n力任せに引き千切った。",
    "class": "playfx_flash",
    "command": "playfx,adv_ef_flash02",
    "slot": 2,
@@ -3015,32 +3015,32 @@
     "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
     "onsets": [
      {
-      "key": "sb_YPvQtEv9LFs|642.833@2.9",
+      "key": "st_Xq0Pk0kEMqo|817.000@-0.1",
       "n": 0,
-      "sighting": "sb_YPvQtEv9LFs|642.833",
-      "onset": 645.733,
-      "start": 2.9,
-      "score": 0.877,
-      "lead": 0.432,
+      "sighting": "st_Xq0Pk0kEMqo|817.000",
+      "onset": 816.867,
+      "start": -0.133,
+      "score": 0.722,
+      "lead": 0.481,
       "levels": {
        "top": [
-        36,
-        238
+        0,
+        236
        ],
        "bubble": [
-        34,
-        238
+        0,
+        223
        ],
        "ui": [
-        80,
-        212
+        49,
+        208
        ],
        "mid": [
-        37,
-        234
+        0,
+        237
        ],
        "edge": [
-        39,
+        1,
         237
        ]
       },
@@ -3056,15 +3056,15 @@
    "review": {
     "verdict": "flash02",
     "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
-    "reason": "sb_YPvQtEv9LFs|642.833@2.9: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+    "reason": "st_Xq0Pk0kEMqo|817.000@-0.1: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
    },
    "status": "flash02"
   },
-  "sb_YPvQtEv9LFs|645.833": {
-   "section": "ch004_s4513.json",
-   "scenario_id": 188,
+  "st_jc7N-o7cmnc|606.5": {
+   "section": "ch006_s6062.json",
+   "scenario_id": 115,
    "se": "",
-   "text": "そう言って、フェルトが投げつけたのは――",
+   "text": "うおー！　黒いのいっぱい！\nきもちわるー！",
    "class": "playfx_flash",
    "command": "playfx,adv_ef_flash02",
    "slot": 2,
@@ -3072,245 +3072,1321 @@
     "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
     "onsets": [
      {
-      "key": "sb_YPvQtEv9LFs|645.833@-0.1",
+      "key": "st_FEITMLl5nog|595.833@4.6",
       "n": 1,
-      "sighting": "sb_YPvQtEv9LFs|645.833",
-      "onset": 645.733,
-      "start": -0.1,
-      "score": 0.877,
-      "lead": 0.432,
-      "levels": {
-       "top": [
-        36,
-        238
-       ],
-       "bubble": [
-        34,
-        238
-       ],
-       "ui": [
-        80,
-        212
-       ],
-       "mid": [
-        37,
-        234
-       ],
-       "edge": [
-        39,
-        237
-       ]
-      },
-      "whole_panel": true,
-      "review": {
-       "verdict": "flash02",
-       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
-       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
-      }
-     }
-    ]
-   },
-   "review": {
-    "verdict": "flash02",
-    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
-    "reason": "sb_YPvQtEv9LFs|645.833@-0.1: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
-   },
-   "status": "flash02"
-  },
-  "sb_q-NVPgrhfyM|130.667": {
-   "section": "ch004_s4411.json",
-   "scenario_id": 31,
-   "se": "",
-   "text": "スバルは己の不甲斐なさに憤り、\n足元の小石を派手に蹴っ飛ばす。",
-   "class": "playfx_flash",
-   "command": "playfx,adv_ef_flash02",
-   "slot": 2,
-   "evidence": {
-    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
-    "onsets": [
-     {
-      "key": "sb_q-NVPgrhfyM|130.667@2.6",
-      "n": 2,
-      "sighting": "sb_q-NVPgrhfyM|130.667",
-      "onset": 133.267,
-      "start": 2.6,
-      "score": 0.861,
-      "lead": 0.432,
-      "levels": {
-       "top": [
-        82,
-        224
-       ],
-       "bubble": [
-        61,
-        238
-       ],
-       "ui": [
-        73,
-        212
-       ],
-       "mid": [
-        45,
-        238
-       ],
-       "edge": [
-        38,
-        237
-       ]
-      },
-      "whole_panel": true,
-      "review": {
-       "verdict": "flash02",
-       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
-       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
-      }
-     }
-    ]
-   },
-   "review": {
-    "verdict": "flash02",
-    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
-    "reason": "sb_q-NVPgrhfyM|130.667@2.6: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
-   },
-   "status": "flash02"
-  },
-  "sb_LrtXJCCLB3g|596.833": {
-   "section": "ch004_s4041.json",
-   "scenario_id": 112,
-   "se": "",
-   "text": "――あぁ！　あ、ぁぁっ！",
-   "class": "playfx_flash",
-   "command": null,
-   "slot": 2,
-   "evidence": {
-    "rule": "fx_flash01 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
-    "onsets": [
-     {
-      "key": "sb_LrtXJCCLB3g|596.833@5.9",
-      "n": 0,
-      "sighting": "sb_LrtXJCCLB3g|596.833",
-      "onset": 602.733,
-      "start": 5.9,
-      "score": 0.517,
-      "lead": 0.244,
+      "sighting": "st_FEITMLl5nog|595.833",
+      "onset": 600.467,
+      "start": 4.634,
+      "score": 0.862,
+      "lead": 0.46,
       "levels": {
        "top": [
         72,
-        73
+        222
        ],
        "bubble": [
-        30,
-        35
+        31,
+        222
        ],
        "ui": [
-        56,
-        56
+        62,
+        208
        ],
        "mid": [
-        28,
-        133
+        23,
+        237
        ],
        "edge": [
         26,
-        39
+        237
        ]
       },
-      "whole_panel": false,
-      "review": null
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
      }
     ]
    },
-   "review": null,
-   "status": "unreviewed"
-  },
-  "sb_S1WSCHa-gCg|1051.333": {
-   "section": "ch004_s4032.json",
-   "scenario_id": 225,
-   "se": "",
-   "text": "なんで抱き着いてきて\nいらっしゃるんでしょうか……？",
-   "class": "playfx_flash",
-   "command": null,
-   "slot": 2,
-   "evidence": {
-    "rule": "fx_flash01 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
-    "onsets": [
-     {
-      "key": "sb_S1WSCHa-gCg|1051.333@0.1",
-      "n": 1,
-      "sighting": "sb_S1WSCHa-gCg|1051.333",
-      "onset": 1051.4,
-      "start": 0.067,
-      "score": 0.712,
-      "lead": 0.116,
-      "levels": {
-       "top": [
-        60,
-        60
-       ],
-       "bubble": [
-        162,
-        174
-       ],
-       "ui": [
-        87,
-        87
-       ],
-       "mid": [
-        90,
-        90
-       ],
-       "edge": [
-        61,
-        59
-       ]
-      },
-      "whole_panel": false,
-      "review": null
-     }
-    ]
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_FEITMLl5nog|595.833@4.6: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
    },
-   "review": null,
-   "status": "unreviewed"
+   "status": "flash02"
   },
-  "sb_VrekvFJ6cTU|522.167": {
-   "section": "ch004_s4412.json",
-   "scenario_id": 120,
+  "st_l8ZHsNbz1X8|700.667": {
+   "section": "ch006_s6161.json",
+   "scenario_id": 130,
    "se": "",
-   "text": "……終われない！　こんな最低最悪の\n怠惰のまま、終われるはずがないのデス！",
+   "text": "うおー！　黒いのいっぱい！\nきもちわるー！",
    "class": "playfx_flash",
-   "command": null,
+   "command": "playfx,adv_ef_flash02",
    "slot": 2,
    "evidence": {
-    "rule": "fx_flash01 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
     "onsets": [
      {
-      "key": "sb_VrekvFJ6cTU|522.167@3.2",
+      "key": "st_l8ZHsNbz1X8|700.667@4.7",
       "n": 2,
-      "sighting": "sb_VrekvFJ6cTU|522.167",
-      "onset": 525.333,
-      "start": 3.166,
-      "score": 0.251,
-      "lead": 0.107,
+      "sighting": "st_l8ZHsNbz1X8|700.667",
+      "onset": 705.333,
+      "start": 4.666,
+      "score": 0.865,
+      "lead": 0.454,
       "levels": {
        "top": [
-        67,
-        67
+        72,
+        222
        ],
        "bubble": [
-        170,
-        167
+        31,
+        237
        ],
        "ui": [
-        58,
-        58
+        62,
+        208
        ],
        "mid": [
-        13,
-        24
+        23,
+        237
        ],
        "edge": [
-        15,
-        15
+        26,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     },
+     {
+      "key": "st_0rUA227x6ds|699.667@4.7",
+      "n": 9,
+      "sighting": "st_0rUA227x6ds|699.667",
+      "onset": 704.4,
+      "start": 4.733,
+      "score": 0.864,
+      "lead": 0.438,
+      "levels": {
+       "top": [
+        72,
+        222
+       ],
+       "bubble": [
+        31,
+        237
+       ],
+       "ui": [
+        62,
+        208
+       ],
+       "mid": [
+        23,
+        237
+       ],
+       "edge": [
+        26,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_l8ZHsNbz1X8|700.667@4.7: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels) | st_0rUA227x6ds|699.667@4.7: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_IbSvavK8Fig|607.667": {
+   "section": "ch006_s6053.json",
+   "scenario_id": 117,
+   "se": "",
+   "text": "そこだぁぁああああぁっ！",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_OnCzXxC1_DU|600.333@2.1",
+      "n": 3,
+      "sighting": "st_OnCzXxC1_DU|600.333",
+      "onset": 602.4,
+      "start": 2.067,
+      "score": 0.876,
+      "lead": 0.448,
+      "levels": {
+       "top": [
+        53,
+        222
+       ],
+       "bubble": [
+        11,
+        223
+       ],
+       "ui": [
+        77,
+        208
+       ],
+       "mid": [
+        25,
+        237
+       ],
+       "edge": [
+        29,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     },
+     {
+      "key": "st_IbSvavK8Fig|607.667@2.1",
+      "n": 4,
+      "sighting": "st_IbSvavK8Fig|607.667",
+      "onset": 609.8,
+      "start": 2.133,
+      "score": 0.876,
+      "lead": 0.44,
+      "levels": {
+       "top": [
+        53,
+        222
+       ],
+       "bubble": [
+        11,
+        237
+       ],
+       "ui": [
+        77,
+        208
+       ],
+       "mid": [
+        25,
+        237
+       ],
+       "edge": [
+        29,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_OnCzXxC1_DU|600.333@2.1: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels) | st_IbSvavK8Fig|607.667@2.1: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_ZyZISdW6EHk|148.5": {
+   "section": "ch006_s6024.json",
+   "scenario_id": 24,
+   "se": "jump01",
+   "text": "敵の足音を聞いて、\nスバルはとっさに背後に跳んだ。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_ZyZISdW6EHk|148.500@-0.1",
+      "n": 5,
+      "sighting": "st_ZyZISdW6EHk|148.500",
+      "onset": 148.4,
+      "start": -0.1,
+      "score": 0.873,
+      "lead": 0.439,
+      "levels": {
+       "top": [
+        0,
+        236
+       ],
+       "bubble": [
+        0,
+        223
+       ],
+       "ui": [
+        49,
+        208
+       ],
+       "mid": [
+        0,
+        237
+       ],
+       "edge": [
+        1,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_ZyZISdW6EHk|148.500@-0.1: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_Xq0Pk0kEMqo|711.5": {
+   "section": "ch006_s6063.json",
+   "scenario_id": 118,
+   "se": "",
+   "text": "首を締め上げられたスバルは、\nそのまま『見えざる手』によって\n宙づりにされた。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_Xq0Pk0kEMqo|711.500@-0.2",
+      "n": 6,
+      "sighting": "st_Xq0Pk0kEMqo|711.500",
+      "onset": 711.333,
+      "start": -0.167,
+      "score": 0.872,
+      "lead": 0.439,
+      "levels": {
+       "top": [
+        0,
+        236
+       ],
+       "bubble": [
+        0,
+        223
+       ],
+       "ui": [
+        49,
+        208
+       ],
+       "mid": [
+        0,
+        237
+       ],
+       "edge": [
+        1,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_Xq0Pk0kEMqo|711.500@-0.2: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_JZyzKmmIQX0|722.5": {
+   "section": "ch006_s6261.json",
+   "scenario_id": 132,
+   "se": "",
+   "text": "うおー！　黒いのいっぱい！\nき",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_JZyzKmmIQX0|724.000@4.8",
+      "n": 7,
+      "sighting": "st_JZyzKmmIQX0|724.000",
+      "onset": 728.8,
+      "start": 4.8,
+      "score": 0.867,
+      "lead": 0.439,
+      "levels": {
+       "top": [
+        72,
+        222
+       ],
+       "bubble": [
+        31,
+        237
+       ],
+       "ui": [
+        62,
+        208
+       ],
+       "mid": [
+        23,
+        237
+       ],
+       "edge": [
+        26,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     },
+     {
+      "key": "st_KZJtkZ20pT4|724.667@4.7",
+      "n": 12,
+      "sighting": "st_KZJtkZ20pT4|724.667",
+      "onset": 729.4,
+      "start": 4.733,
+      "score": 0.864,
+      "lead": 0.435,
+      "levels": {
+       "top": [
+        72,
+        222
+       ],
+       "bubble": [
+        31,
+        237
+       ],
+       "ui": [
+        62,
+        208
+       ],
+       "mid": [
+        23,
+        237
+       ],
+       "edge": [
+        26,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_JZyzKmmIQX0|724.000@4.8: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels) | st_KZJtkZ20pT4|724.667@4.7: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_JZyzKmmIQX0|729.0": {
+   "section": "ch006_s6261.json",
+   "scenario_id": 133,
+   "se": "",
+   "text": "魔女教徒たちの手から一斉に放たれる魔法。\nミミはそれを軽やかな身のこなしで回避し、\n茂みの奥へと逃げ込んだ。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_JZyzKmmIQX0|729.000@-0.2",
+      "n": 8,
+      "sighting": "st_JZyzKmmIQX0|729.000",
+      "onset": 728.8,
+      "start": -0.2,
+      "score": 0.867,
+      "lead": 0.439,
+      "levels": {
+       "top": [
+        72,
+        222
+       ],
+       "bubble": [
+        31,
+        237
+       ],
+       "ui": [
+        62,
+        208
+       ],
+       "mid": [
+        23,
+        237
+       ],
+       "edge": [
+        26,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_JZyzKmmIQX0|729.000@-0.2: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_xX6uwG6dD7E|621.167": {
+   "section": "ch006_s6162.json",
+   "scenario_id": 105,
+   "se": "",
+   "text": "ペテルギウスの攻撃は激化し、\n「見えざる手』がスバルの足首を掴んだ",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_xX6uwG6dD7E|621.167@4.7",
+      "n": 10,
+      "sighting": "st_xX6uwG6dD7E|621.167",
+      "onset": 625.867,
+      "start": 4.7,
+      "score": 0.876,
+      "lead": 0.436,
+      "levels": {
+       "top": [
+        0,
+        236
+       ],
+       "bubble": [
+        49,
+        234
+       ],
+       "ui": [
+        49,
+        208
+       ],
+       "mid": [
+        0,
+        237
+       ],
+       "edge": [
+        1,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_xX6uwG6dD7E|621.167@4.7: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_wSvaVgkh4ng|647.667": {
+   "section": "ch006_s6262.json",
+   "scenario_id": 100,
+   "se": "",
+   "text": "ペテルギウスの攻撃は激化し、\n「見えざる手』がスバルの足首を掴んだ",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_wSvaVgkh4ng|647.667@4.7",
+      "n": 11,
+      "sighting": "st_wSvaVgkh4ng|647.667",
+      "onset": 652.4,
+      "start": 4.733,
+      "score": 0.875,
+      "lead": 0.436,
+      "levels": {
+       "top": [
+        0,
+        236
+       ],
+       "bubble": [
+        49,
+        237
+       ],
+       "ui": [
+        49,
+        208
+       ],
+       "mid": [
+        0,
+        237
+       ],
+       "edge": [
+        1,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_wSvaVgkh4ng|647.667@4.7: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_Xq0Pk0kEMqo|629.333": {
+   "section": "ch006_s6063.json",
+   "scenario_id": 100,
+   "se": "",
+   "text": "ペテルギウスの攻撃は激化し、\n「見えざる手』がスバルの足首を掴んだ",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_Xq0Pk0kEMqo|629.333@4.7",
+      "n": 13,
+      "sighting": "st_Xq0Pk0kEMqo|629.333",
+      "onset": 634.0,
+      "start": 4.667,
+      "score": 0.875,
+      "lead": 0.434,
+      "levels": {
+       "top": [
+        0,
+        236
+       ],
+       "bubble": [
+        49,
+        237
+       ],
+       "ui": [
+        49,
+        208
+       ],
+       "mid": [
+        0,
+        237
+       ],
+       "edge": [
+        1,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_Xq0Pk0kEMqo|629.333@4.7: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_ZyZISdW6EHk|316.667": {
+   "section": "ch006_s6024.json",
+   "scenario_id": 47,
+   "se": "",
+   "text": "シャマクの闇の中に、白刃が閃く。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_ZyZISdW6EHk|316.667@1.5",
+      "n": 14,
+      "sighting": "st_ZyZISdW6EHk|316.667",
+      "onset": 318.2,
+      "start": 1.533,
+      "score": 0.875,
+      "lead": 0.433,
+      "levels": {
+       "top": [
+        0,
+        236
+       ],
+       "bubble": [
+        41,
+        100
+       ],
+       "ui": [
+        49,
+        208
+       ],
+       "mid": [
+        0,
+        237
+       ],
+       "edge": [
+        1,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_ZyZISdW6EHk|316.667@1.5: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_ZyZISdW6EHk|596.333": {
+   "section": "ch006_s6024.json",
+   "scenario_id": 93,
+   "se": "",
+   "text": "喚くペテルギウスに対して、スバルは\n二撃、三撃と容赦なく剣を振るった。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_ZyZISdW6EHk|596.333@3.3",
+      "n": 15,
+      "sighting": "st_ZyZISdW6EHk|596.333",
+      "onset": 599.667,
+      "start": 3.334,
+      "score": 0.866,
+      "lead": 0.431,
+      "levels": {
+       "top": [
+        34,
+        236
+       ],
+       "bubble": [
+        55,
+        106
+       ],
+       "ui": [
+        61,
+        208
+       ],
+       "mid": [
+        23,
+        237
+       ],
+       "edge": [
+        26,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_ZyZISdW6EHk|596.333@3.3: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_l1PIFyD4Gyo|872.167": {
+   "section": "ch006_s6042.json",
+   "scenario_id": 145,
+   "se": "",
+   "text": "羽交い締めにしたチンピラに\n頭突きを喰らわせ、怯んだところを\nたたらを踏むように投げ飛ばす。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_kA8dHgNFEHM|849.167@5.9",
+      "n": 16,
+      "sighting": "st_kA8dHgNFEHM|849.167",
+      "onset": 855.067,
+      "start": 5.9,
+      "score": 0.862,
+      "lead": 0.431,
+      "levels": {
+       "top": [
+        96,
+        222
+       ],
+       "bubble": [
+        69,
+        237
+       ],
+       "ui": [
+        59,
+        208
+       ],
+       "mid": [
+        38,
+        237
+       ],
+       "edge": [
+        50,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     },
+     {
+      "key": "st_l1PIFyD4Gyo|872.167@5.8",
+      "n": 22,
+      "sighting": "st_l1PIFyD4Gyo|872.167",
+      "onset": 878.0,
+      "start": 5.833,
+      "score": 0.859,
+      "lead": 0.408,
+      "levels": {
+       "top": [
+        96,
+        222
+       ],
+       "bubble": [
+        69,
+        237
+       ],
+       "ui": [
+        59,
+        208
+       ],
+       "mid": [
+        38,
+        237
+       ],
+       "edge": [
+        50,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_kA8dHgNFEHM|849.167@5.9: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels) | st_l1PIFyD4Gyo|872.167@5.8: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_kA8dHgNFEHM|855.167": {
+   "section": "ch006_s6042.json",
+   "scenario_id": 279,
+   "se": "",
+   "text": "がぁっ――",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_kA8dHgNFEHM|855.167@-0.1",
+      "n": 17,
+      "sighting": "st_kA8dHgNFEHM|855.167",
+      "onset": 855.067,
+      "start": -0.1,
+      "score": 0.862,
+      "lead": 0.431,
+      "levels": {
+       "top": [
+        96,
+        222
+       ],
+       "bubble": [
+        69,
+        237
+       ],
+       "ui": [
+        59,
+        208
+       ],
+       "mid": [
+        38,
+        237
+       ],
+       "edge": [
+        50,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_kA8dHgNFEHM|855.167@-0.1: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_2SJzOFi-ESY|82.167": {
+   "section": "ch006_s6025.json",
+   "scenario_id": 14,
+   "se": "",
+   "text": "慌てて飛び退いて、スバルは\n『見えざる手』による攻撃を回避した。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_2SJzOFi-ESY|82.167@-0.0",
+      "n": 18,
+      "sighting": "st_2SJzOFi-ESY|82.167",
+      "onset": 82.133,
+      "start": -0.034,
+      "score": 0.865,
+      "lead": 0.429,
+      "levels": {
+       "top": [
+        34,
+        236
+       ],
+       "bubble": [
+        31,
+        223
+       ],
+       "ui": [
+        62,
+        208
+       ],
+       "mid": [
+        23,
+        237
+       ],
+       "edge": [
+        26,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_2SJzOFi-ESY|82.167@-0.0: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_ZyZISdW6EHk|875.333": {
+   "section": "ch006_s6024.json",
+   "scenario_id": 137,
+   "se": "",
+   "text": "剣を掴んだままでいた右手を義手の隙間に\n突っ込んで、安全装置を解除する。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_ZyZISdW6EHk|875.333@5.1",
+      "n": 19,
+      "sighting": "st_ZyZISdW6EHk|875.333",
+      "onset": 880.467,
+      "start": 5.134,
+      "score": 0.867,
+      "lead": 0.422,
+      "levels": {
+       "top": [
+        34,
+        236
+       ],
+       "bubble": [
+        60,
+        237
+       ],
+       "ui": [
+        62,
+        208
+       ],
+       "mid": [
+        23,
+        237
+       ],
+       "edge": [
+        26,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_ZyZISdW6EHk|875.333@5.1: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_ZyZISdW6EHk|908.167": {
+   "section": "ch006_s6024.json",
+   "scenario_id": 144,
+   "se": "",
+   "text": "真ん中から折れた剣を拾い上げて、\nペテルギウスの首を薙ぐ。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_ZyZISdW6EHk|908.167@2.9",
+      "n": 20,
+      "sighting": "st_ZyZISdW6EHk|908.167",
+      "onset": 911.067,
+      "start": 2.9,
+      "score": 0.867,
+      "lead": 0.419,
+      "levels": {
+       "top": [
+        34,
+        236
+       ],
+       "bubble": [
+        54,
+        104
+       ],
+       "ui": [
+        61,
+        208
+       ],
+       "mid": [
+        23,
+        237
+       ],
+       "edge": [
+        26,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_ZyZISdW6EHk|908.167@2.9: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_ZyZISdW6EHk|365.0": {
+   "section": "ch006_s6024.json",
+   "scenario_id": 58,
+   "se": "elsa_attack01",
+   "text": "スバルはとっさにその場を飛び退いて、\n黒い靄の攻撃をかわした。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_ZyZISdW6EHk|365.000@4.2",
+      "n": 21,
+      "sighting": "st_ZyZISdW6EHk|365.000",
+      "onset": 369.2,
+      "start": 4.2,
+      "score": 0.863,
+      "lead": 0.411,
+      "levels": {
+       "top": [
+        34,
+        236
+       ],
+       "bubble": [
+        56,
+        237
+       ],
+       "ui": [
+        62,
+        208
+       ],
+       "mid": [
+        23,
+        237
+       ],
+       "edge": [
+        26,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_ZyZISdW6EHk|365.000@4.2: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_l1PIFyD4Gyo|878.167": {
+   "section": "ch006_s6042.json",
+   "scenario_id": 146,
+   "se": "",
+   "text": "がぁっ――",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_l1PIFyD4Gyo|878.167@-0.2",
+      "n": 23,
+      "sighting": "st_l1PIFyD4Gyo|878.167",
+      "onset": 878.0,
+      "start": -0.167,
+      "score": 0.859,
+      "lead": 0.408,
+      "levels": {
+       "top": [
+        96,
+        222
+       ],
+       "bubble": [
+        69,
+        237
+       ],
+       "ui": [
+        59,
+        208
+       ],
+       "mid": [
+        38,
+        237
+       ],
+       "edge": [
+        50,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_l1PIFyD4Gyo|878.167@-0.2: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_VIAfBkC05ew|791.5": {
+   "section": "ch006_s6042.json",
+   "scenario_id": 576,
+   "se": "",
+   "text": "――た、頼むら",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_VIAfBkC05ew|791.500@2.0",
+      "n": 24,
+      "sighting": "st_VIAfBkC05ew|791.500",
+      "onset": 793.467,
+      "start": 1.967,
+      "score": 0.779,
+      "lead": 0.346,
+      "levels": {
+       "top": [
+        70,
+        151
+       ],
+       "bubble": [
+        102,
+        138
+       ],
+       "ui": [
+        64,
+        139
+       ],
+       "mid": [
+        24,
+        141
+       ],
+       "edge": [
+        26,
+        139
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_VIAfBkC05ew|791.500@2.0: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_4UUNeouTAwM|813.167": {
+   "section": "ch006_s6042.json",
+   "scenario_id": 466,
+   "se": "",
+   "text": "――た、頼むぅ",
+   "class": "playfx_flash",
+   "command": null,
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_4UUNeouTAwM|813.167@2.0",
+      "n": 25,
+      "sighting": "st_4UUNeouTAwM|813.167",
+      "onset": 815.2,
+      "start": 2.033,
+      "score": 0.768,
+      "lead": 0.33,
+      "levels": {
+       "top": [
+        69,
+        145
+       ],
+       "bubble": [
+        125,
+        129
+       ],
+       "ui": [
+        64,
+        133
+       ],
+       "mid": [
+        24,
+        133
+       ],
+       "edge": [
+        25,
+        131
        ]
       },
       "whole_panel": false,
@@ -3321,11 +4397,11 @@
    "review": null,
    "status": "unreviewed"
   },
-  "sb_VrekvFJ6cTU|525.5": {
-   "section": "ch004_s4412.json",
-   "scenario_id": 121,
+  "st_ZyZISdW6EHk|538.167": {
+   "section": "ch006_s6024.json",
+   "scenario_id": 86,
    "se": "",
-   "text": "ワタシは誰よりも勤勉に努めてきたのデス！\n誰よりも魔女の寵愛に応えるために……",
+   "text": "しかし、相手はそれを\n察知していたかのように\n黒い靄状の掌で攻撃を逸らす。",
    "class": "playfx_flash",
    "command": null,
    "slot": 2,
@@ -3333,33 +4409,33 @@
     "rule": "fx_flash01 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
     "onsets": [
      {
-      "key": "sb_VrekvFJ6cTU|525.500@-0.2",
-      "n": 3,
-      "sighting": "sb_VrekvFJ6cTU|525.500",
-      "onset": 525.333,
-      "start": -0.167,
-      "score": 0.251,
-      "lead": 0.107,
+      "key": "st_ZyZISdW6EHk|538.167@0.0",
+      "n": 0,
+      "sighting": "st_ZyZISdW6EHk|538.167",
+      "onset": 538.2,
+      "start": 0.033,
+      "score": 0.614,
+      "lead": 0.408,
       "levels": {
        "top": [
-        67,
-        67
+        34,
+        34
        ],
        "bubble": [
-        170,
-        167
+        44,
+        48
        ],
        "ui": [
-        58,
-        58
+        62,
+        62
        ],
        "mid": [
-        13,
-        24
+        24,
+        23
        ],
        "edge": [
-        15,
-        15
+        26,
+        26
        ]
       },
       "whole_panel": false,
@@ -3369,6 +4445,1793 @@
    },
    "review": null,
    "status": "unreviewed"
+  },
+  "st_Xq0Pk0kEMqo|675.0": {
+   "section": "ch006_s6063.json",
+   "scenario_id": 109,
+   "se": "",
+   "text": "ガァッ！\nげッ、ぐふっ……！",
+   "class": "playfx_flash",
+   "command": null,
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash01 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_Xq0Pk0kEMqo|675.000@3.7",
+      "n": 1,
+      "sighting": "st_Xq0Pk0kEMqo|675.000",
+      "onset": 678.733,
+      "start": 3.733,
+      "score": 0.478,
+      "lead": 0.273,
+      "levels": {
+       "top": [
+        0,
+        0
+       ],
+       "bubble": [
+        171,
+        157
+       ],
+       "ui": [
+        60,
+        59
+       ],
+       "mid": [
+        58,
+        157
+       ],
+       "edge": [
+        2,
+        23
+       ]
+      },
+      "whole_panel": false,
+      "review": null
+     }
+    ]
+   },
+   "review": null,
+   "status": "unreviewed"
+  },
+  "st_Xq0Pk0kEMqo|678.833": {
+   "section": "ch006_s6063.json",
+   "scenario_id": 110,
+   "se": "",
+   "text": "があああ",
+   "class": "playfx_flash",
+   "command": null,
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash01 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_Xq0Pk0kEMqo|678.833@-0.1",
+      "n": 2,
+      "sighting": "st_Xq0Pk0kEMqo|678.833",
+      "onset": 678.733,
+      "start": -0.1,
+      "score": 0.478,
+      "lead": 0.273,
+      "levels": {
+       "top": [
+        0,
+        0
+       ],
+       "bubble": [
+        171,
+        157
+       ],
+       "ui": [
+        60,
+        59
+       ],
+       "mid": [
+        58,
+        157
+       ],
+       "edge": [
+        2,
+        23
+       ]
+      },
+      "whole_panel": false,
+      "review": null
+     }
+    ]
+   },
+   "review": null,
+   "status": "unreviewed"
+  },
+  "st_xX6uwG6dD7E|581.667": {
+   "section": "ch006_s6162.json",
+   "scenario_id": 100,
+   "se": "",
+   "text": "『見えざる手』による、息もつかせぬ\n殴打の連撃。一撃一撃が重く、左手の\n義手も盾にしなければ防ぎきれない。",
+   "class": "playfx_flash",
+   "command": null,
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash01 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_xX6uwG6dD7E|581.667@-0.1",
+      "n": 3,
+      "sighting": "st_xX6uwG6dD7E|581.667",
+      "onset": 581.533,
+      "start": -0.134,
+      "score": 0.552,
+      "lead": 0.269,
+      "levels": {
+       "top": [
+        0,
+        1
+       ],
+       "bubble": [
+        0,
+        9
+       ],
+       "ui": [
+        49,
+        50
+       ],
+       "mid": [
+        0,
+        127
+       ],
+       "edge": [
+        1,
+        36
+       ]
+      },
+      "whole_panel": false,
+      "review": null
+     }
+    ]
+   },
+   "review": null,
+   "status": "unreviewed"
+  },
+  "st_vNTU4Lne_dI|21.833": {
+   "section": "ch007_s7011.json",
+   "scenario_id": 2,
+   "se": "",
+   "text": "イット・ワズ・ア・フィアサム・バトル\n恐ろしい戦いだった……",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_B67HwQ-DlUY|21.833@4.8",
+      "n": 0,
+      "sighting": "st_B67HwQ-DlUY|21.833",
+      "onset": 26.667,
+      "start": 4.834,
+      "score": 0.862,
+      "lead": 0.363,
+      "levels": {
+       "top": [
+        0,
+        236
+       ],
+       "bubble": [
+        168,
+        237
+       ],
+       "ui": [
+        49,
+        208
+       ],
+       "mid": [
+        0,
+        237
+       ],
+       "edge": [
+        1,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     },
+     {
+      "key": "st_vNTU4Lne_dI|21.833@4.4",
+      "n": 1,
+      "sighting": "st_vNTU4Lne_dI|21.833",
+      "onset": 26.2,
+      "start": 4.367,
+      "score": 0.854,
+      "lead": 0.362,
+      "levels": {
+       "top": [
+        0,
+        236
+       ],
+       "bubble": [
+        168,
+        237
+       ],
+       "ui": [
+        49,
+        208
+       ],
+       "mid": [
+        0,
+        237
+       ],
+       "edge": [
+        1,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_B67HwQ-DlUY|21.833@4.8: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels) | st_vNTU4Lne_dI|21.833@4.4: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_TxoZT2kdtnU|413.0": {
+   "section": "ch008_s8053.json",
+   "scenario_id": 71,
+   "se": "",
+   "text": "これまでもそうであったように、\nヴィルヘルムは強靭な脚力で\n上空のマダラとの距離を一気に詰めた。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_xRsWV7pk1D8|409.833@6.0",
+      "n": 0,
+      "sighting": "st_xRsWV7pk1D8|409.833",
+      "onset": 415.8,
+      "start": 5.967,
+      "score": 0.872,
+      "lead": 0.443,
+      "levels": {
+       "top": [
+        80,
+        222
+       ],
+       "bubble": [
+        67,
+        234
+       ],
+       "ui": [
+        64,
+        208
+       ],
+       "mid": [
+        46,
+        237
+       ],
+       "edge": [
+        39,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     },
+     {
+      "key": "st_TxoZT2kdtnU|413.000@6.0",
+      "n": 5,
+      "sighting": "st_TxoZT2kdtnU|413.000",
+      "onset": 419.0,
+      "start": 6.0,
+      "score": 0.87,
+      "lead": 0.426,
+      "levels": {
+       "top": [
+        80,
+        222
+       ],
+       "bubble": [
+        67,
+        237
+       ],
+       "ui": [
+        64,
+        208
+       ],
+       "mid": [
+        46,
+        237
+       ],
+       "edge": [
+        39,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_xRsWV7pk1D8|409.833@6.0: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels) | st_TxoZT2kdtnU|413.000@6.0: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_TxoZT2kdtnU|419.167": {
+   "section": "ch008_s8053.json",
+   "scenario_id": 72,
+   "se": "",
+   "text": "途中、行く手を阻むベスパルの群れは\nことごとく両断し、\n敵を己の間合いに収める。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_xRsWV7pk1D8|416.000@-0.2",
+      "n": 1,
+      "sighting": "st_xRsWV7pk1D8|416.000",
+      "onset": 415.8,
+      "start": -0.2,
+      "score": 0.872,
+      "lead": 0.443,
+      "levels": {
+       "top": [
+        80,
+        222
+       ],
+       "bubble": [
+        67,
+        234
+       ],
+       "ui": [
+        64,
+        208
+       ],
+       "mid": [
+        46,
+        237
+       ],
+       "edge": [
+        39,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     },
+     {
+      "key": "st_TxoZT2kdtnU|419.167@-0.2",
+      "n": 6,
+      "sighting": "st_TxoZT2kdtnU|419.167",
+      "onset": 419.0,
+      "start": -0.167,
+      "score": 0.87,
+      "lead": 0.426,
+      "levels": {
+       "top": [
+        80,
+        222
+       ],
+       "bubble": [
+        67,
+        237
+       ],
+       "ui": [
+        64,
+        208
+       ],
+       "mid": [
+        46,
+        237
+       ],
+       "edge": [
+        39,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_xRsWV7pk1D8|416.000@-0.2: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels) | st_TxoZT2kdtnU|419.167@-0.2: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_nLjYjjMP_UI|27.333": {
+   "section": "ch008_s8054.json",
+   "scenario_id": 4,
+   "se": "wilhelm_attack01",
+   "text": "周囲を飛び回るベスパルを\n双剣で斬り捨てながら、\nタルコは一歩ずつこちらに向かってくる。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_BGO1UxEZUQY|27.167@-0.2",
+      "n": 2,
+      "sighting": "st_BGO1UxEZUQY|27.167",
+      "onset": 27.0,
+      "start": -0.167,
+      "score": 0.86,
+      "lead": 0.433,
+      "levels": {
+       "top": [
+        62,
+        222
+       ],
+       "bubble": [
+        29,
+        206
+       ],
+       "ui": [
+        90,
+        208
+       ],
+       "mid": [
+        43,
+        237
+       ],
+       "edge": [
+        39,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_BGO1UxEZUQY|27.167@-0.2: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_KJPOS3p_O1w|605.333": {
+   "section": "ch008_s8024.json",
+   "scenario_id": 103,
+   "se": "",
+   "text": "『犬鬼』の双剣による、嵐のごとき\n上段、中段、下段への三連撃――！",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_KJPOS3p_O1w|605.333@4.9",
+      "n": 3,
+      "sighting": "st_KJPOS3p_O1w|605.333",
+      "onset": 610.2,
+      "start": 4.867,
+      "score": 0.869,
+      "lead": 0.432,
+      "levels": {
+       "top": [
+        23,
+        236
+       ],
+       "bubble": [
+        56,
+        223
+       ],
+       "ui": [
+        83,
+        208
+       ],
+       "mid": [
+        45,
+        237
+       ],
+       "edge": [
+        44,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_KJPOS3p_O1w|605.333@4.9: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_KJPOS3p_O1w|610.333": {
+   "section": "ch008_s8024.json",
+   "scenario_id": 104,
+   "se": "wilhelm_attack01",
+   "text": "剣鬼』は防御に徹してなんとか凌ぎきった\nものの、太刀風が生む不可視の",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_KJPOS3p_O1w|610.333@-0.1",
+      "n": 4,
+      "sighting": "st_KJPOS3p_O1w|610.333",
+      "onset": 610.2,
+      "start": -0.133,
+      "score": 0.869,
+      "lead": 0.432,
+      "levels": {
+       "top": [
+        23,
+        236
+       ],
+       "bubble": [
+        56,
+        223
+       ],
+       "ui": [
+        83,
+        208
+       ],
+       "mid": [
+        45,
+        237
+       ],
+       "edge": [
+        44,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_KJPOS3p_O1w|610.333@-0.1: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_EPYbeUwq96E|859.333": {
+   "section": "ch008_s8041.json",
+   "scenario_id": 145,
+   "se": "magic_wind02",
+   "text": "ヴィルヘルムの剣とマダラの槍が交わる寸前\n巨大な影が風に乗って現れ、それを遮った。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_EPYbeUwq96E|859.333@5.5",
+      "n": 7,
+      "sighting": "st_EPYbeUwq96E|859.333",
+      "onset": 864.867,
+      "start": 5.534,
+      "score": 0.862,
+      "lead": 0.416,
+      "levels": {
+       "top": [
+        158,
+        222
+       ],
+       "bubble": [
+        89,
+        234
+       ],
+       "ui": [
+        96,
+        208
+       ],
+       "mid": [
+        79,
+        237
+       ],
+       "edge": [
+        76,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     },
+     {
+      "key": "st_GAttFb-cUl4|863.833@5.6",
+      "n": 10,
+      "sighting": "st_GAttFb-cUl4|863.833",
+      "onset": 869.4,
+      "start": 5.567,
+      "score": 0.861,
+      "lead": 0.41,
+      "levels": {
+       "top": [
+        158,
+        222
+       ],
+       "bubble": [
+        89,
+        237
+       ],
+       "ui": [
+        96,
+        208
+       ],
+       "mid": [
+        79,
+        237
+       ],
+       "edge": [
+        76,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_EPYbeUwq96E|859.333@5.5: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels) | st_GAttFb-cUl4|863.833@5.6: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_EPYbeUwq96E|865.0": {
+   "section": "ch008_s8041.json",
+   "scenario_id": 146,
+   "se": "wilhelm_attack01",
+   "text": "影は犬の牙のごとく二本の剣を携えていて、\n振り下ろされた直後、槍の先端と\nマダラの首が放物線を描きながら宙を舞う。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_EPYbeUwq96E|865.000@-0.1",
+      "n": 8,
+      "sighting": "st_EPYbeUwq96E|865.000",
+      "onset": 864.867,
+      "start": -0.133,
+      "score": 0.862,
+      "lead": 0.416,
+      "levels": {
+       "top": [
+        158,
+        222
+       ],
+       "bubble": [
+        89,
+        234
+       ],
+       "ui": [
+        96,
+        208
+       ],
+       "mid": [
+        79,
+        237
+       ],
+       "edge": [
+        76,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     },
+     {
+      "key": "st_GAttFb-cUl4|869.500@-0.1",
+      "n": 11,
+      "sighting": "st_GAttFb-cUl4|869.500",
+      "onset": 869.4,
+      "start": -0.1,
+      "score": 0.861,
+      "lead": 0.41,
+      "levels": {
+       "top": [
+        158,
+        222
+       ],
+       "bubble": [
+        89,
+        237
+       ],
+       "ui": [
+        96,
+        208
+       ],
+       "mid": [
+        79,
+        237
+       ],
+       "edge": [
+        76,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_EPYbeUwq96E|865.000@-0.1: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels) | st_GAttFb-cUl4|869.500@-0.1: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_liVAZhann_k|882.167": {
+   "section": "ch008_s8057.json",
+   "scenario_id": 175,
+   "se": "",
+   "text": "クソ……",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_liVAZhann_k|882.167@2.0",
+      "n": 9,
+      "sighting": "st_liVAZhann_k|882.167",
+      "onset": 884.2,
+      "start": 2.033,
+      "score": 0.858,
+      "lead": 0.412,
+      "levels": {
+       "top": [
+        150,
+        236
+       ],
+       "bubble": [
+        199,
+        237
+       ],
+       "ui": [
+        96,
+        208
+       ],
+       "mid": [
+        79,
+        237
+       ],
+       "edge": [
+        76,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_liVAZhann_k|882.167@2.0: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_liVAZhann_k|604.0": {
+   "section": "ch008_s8057.json",
+   "scenario_id": 115,
+   "se": "explosion_l01",
+   "text": "十本近い矢をその一身に引き受けて、\nさらにそれが巻き起こす爆炎と爆風が\nロットの体を蹂躙した。",
+   "class": "playfx_flash",
+   "command": null,
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_liVAZhann_k|604.000@-0.1",
+      "n": 12,
+      "sighting": "st_liVAZhann_k|604.000",
+      "onset": 603.867,
+      "start": -0.133,
+      "score": 0.698,
+      "lead": 0.393,
+      "levels": {
+       "top": [
+        150,
+        253
+       ],
+       "bubble": [
+        153,
+        176
+       ],
+       "ui": [
+        96,
+        197
+       ],
+       "mid": [
+        79,
+        224
+       ],
+       "edge": [
+        76,
+        223
+       ]
+      },
+      "whole_panel": false,
+      "review": null
+     }
+    ]
+   },
+   "review": null,
+   "status": "unreviewed"
+  },
+  "st_3ZWivcxmEas|111.5": {
+   "section": "ch008_s8311.json",
+   "scenario_id": 16,
+   "se": "",
+   "text": "おらぁっ！",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_3ZWivcxmEas|111.500@2.2",
+      "n": 13,
+      "sighting": "st_3ZWivcxmEas|111.500",
+      "onset": 113.667,
+      "start": 2.167,
+      "score": 0.773,
+      "lead": 0.372,
+      "levels": {
+       "top": [
+        123,
+        236
+       ],
+       "bubble": [
+        200,
+        237
+       ],
+       "ui": [
+        77,
+        208
+       ],
+       "mid": [
+        116,
+        237
+       ],
+       "edge": [
+        119,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_3ZWivcxmEas|111.500@2.2: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_yOg4TpSYy9g|186.333": {
+   "section": "ch008_s8055.json",
+   "scenario_id": 33,
+   "se": "",
+   "text": "真っ先に動いたヴィルヘルムは\nスバルを守る立ち回りをした。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_yOg4TpSYy9g|186.333@-0.2",
+      "n": 14,
+      "sighting": "st_yOg4TpSYy9g|186.333",
+      "onset": 186.133,
+      "start": -0.2,
+      "score": 0.841,
+      "lead": 0.359,
+      "levels": {
+       "top": [
+        62,
+        222
+       ],
+       "bubble": [
+        29,
+        237
+       ],
+       "ui": [
+        90,
+        208
+       ],
+       "mid": [
+        43,
+        237
+       ],
+       "edge": [
+        40,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_yOg4TpSYy9g|186.333@-0.2: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_TxoZT2kdtnU|468.5": {
+   "section": "ch008_s8053.json",
+   "scenario_id": 81,
+   "se": "",
+   "text": "振り下ろした刃の切っ先は\n僅かながらマダラに届かない。",
+   "class": "playfx_flash",
+   "command": null,
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash01 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_xRsWV7pk1D8|465.167@4.9",
+      "n": 0,
+      "sighting": "st_xRsWV7pk1D8|465.167",
+      "onset": 470.067,
+      "start": 4.9,
+      "score": 0.579,
+      "lead": 0.313,
+      "levels": {
+       "top": [
+        81,
+        82
+       ],
+       "bubble": [
+        54,
+        62
+       ],
+       "ui": [
+        64,
+        66
+       ],
+       "mid": [
+        46,
+        156
+       ],
+       "edge": [
+        39,
+        70
+       ]
+      },
+      "whole_panel": false,
+      "review": null
+     }
+    ]
+   },
+   "review": null,
+   "status": "unreviewed"
+  },
+  "st_bmE2_Vnbfi8|362.667": {
+   "section": "ch918_s918016.json",
+   "scenario_id": 69,
+   "se": "",
+   "text": "深めに守っていたエミリアが手を伸ばすも、\nまたもグラブは弾き飛ばされる。",
+   "class": "playfx_flash",
+   "command": null,
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_bmE2_Vnbfi8|362.667@-0.1",
+      "n": 0,
+      "sighting": "st_bmE2_Vnbfi8|362.667",
+      "onset": 362.533,
+      "start": -0.134,
+      "score": 0.514,
+      "lead": 0.3,
+      "levels": {
+       "top": [
+        173,
+        175
+       ],
+       "bubble": [
+        158,
+        157
+       ],
+       "ui": [
+        147,
+        149
+       ],
+       "mid": [
+        169,
+        234
+       ],
+       "edge": [
+        161,
+        193
+       ]
+      },
+      "whole_panel": false,
+      "review": null
+     }
+    ]
+   },
+   "review": null,
+   "status": "unreviewed"
+  },
+  "st_k_tiwEUGJ7M|14.167": {
+   "section": "ch917_s917022.json",
+   "scenario_id": 2,
+   "se": "",
+   "text": "迫りくるレムに、\nベアトリスは魔法を撃ち込んで接近を拒む。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_k_tiwEUGJ7M|14.167@4.4",
+      "n": 0,
+      "sighting": "st_k_tiwEUGJ7M|14.167",
+      "onset": 18.533,
+      "start": 4.366,
+      "score": 0.852,
+      "lead": 0.417,
+      "levels": {
+       "top": [
+        32,
+        236
+       ],
+       "bubble": [
+        56,
+        223
+       ],
+       "ui": [
+        94,
+        220
+       ],
+       "mid": [
+        54,
+        237
+       ],
+       "edge": [
+        51,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_k_tiwEUGJ7M|14.167@4.4: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_k_tiwEUGJ7M|18.667": {
+   "section": "ch917_s917022.json",
+   "scenario_id": 3,
+   "se": "",
+   "text": "だが、レムの鋭い踏み込みは、\n両者を分かつ距離を暖く間に消失させる。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_k_tiwEUGJ7M|18.667@-0.1",
+      "n": 1,
+      "sighting": "st_k_tiwEUGJ7M|18.667",
+      "onset": 18.533,
+      "start": -0.134,
+      "score": 0.852,
+      "lead": 0.417,
+      "levels": {
+       "top": [
+        32,
+        236
+       ],
+       "bubble": [
+        56,
+        223
+       ],
+       "ui": [
+        94,
+        220
+       ],
+       "mid": [
+        54,
+        237
+       ],
+       "edge": [
+        51,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_k_tiwEUGJ7M|18.667@-0.1: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_k_tiwEUGJ7M|216.167": {
+   "section": "ch917_s917022.json",
+   "scenario_id": 37,
+   "se": "",
+   "text": "――紫電一閃。光の粒子を纏った剣が、\n決して壊れるはずのない箱を両断した。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_k_tiwEUGJ7M|216.167@5.1",
+      "n": 2,
+      "sighting": "st_k_tiwEUGJ7M|216.167",
+      "onset": 221.267,
+      "start": 5.1,
+      "score": 0.847,
+      "lead": 0.414,
+      "levels": {
+       "top": [
+        33,
+        236
+       ],
+       "bubble": [
+        60,
+        223
+       ],
+       "ui": [
+        94,
+        220
+       ],
+       "mid": [
+        54,
+        237
+       ],
+       "edge": [
+        51,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_k_tiwEUGJ7M|216.167@5.1: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_CD0VrSZ7PYM|358.667": {
+   "section": "ch916_s916006.json",
+   "scenario_id": 77,
+   "se": "",
+   "text": "強化された肉体が、降り注ぐ魔弾を弾き、\n軌道を逸らす。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_CD0VrSZ7PYM|358.667@-0.1",
+      "n": 0,
+      "sighting": "st_CD0VrSZ7PYM|358.667",
+      "onset": 358.533,
+      "start": -0.134,
+      "score": 0.85,
+      "lead": 0.448,
+      "levels": {
+       "top": [
+        23,
+        236
+       ],
+       "bubble": [
+        30,
+        237
+       ],
+       "ui": [
+        89,
+        220
+       ],
+       "mid": [
+        47,
+        237
+       ],
+       "edge": [
+        56,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_CD0VrSZ7PYM|358.667@-0.1: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_VGdLklDec-w|21.5": {
+   "section": "ch916_s916015.json",
+   "scenario_id": 4,
+   "se": "",
+   "text": "魔王の圧倒的な力が全てを弾き返す。\n何度も、何度も何度も地に叩きつけられ――",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_VGdLklDec-w|21.500@-0.2",
+      "n": 1,
+      "sighting": "st_VGdLklDec-w|21.500",
+      "onset": 21.333,
+      "start": -0.167,
+      "score": 0.844,
+      "lead": 0.402,
+      "levels": {
+       "top": [
+        23,
+        236
+       ],
+       "bubble": [
+        29,
+        234
+       ],
+       "ui": [
+        89,
+        220
+       ],
+       "mid": [
+        47,
+        237
+       ],
+       "edge": [
+        56,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_VGdLklDec-w|21.500@-0.2: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_MrjFFdUuUaA|134.667": {
+   "section": "ch005_s5033.json",
+   "scenario_id": 24,
+   "se": "",
+   "text": "男は岩肌に躊躇いなく、何度も額を\n打ち付ける。血が流れ出すが、常軌を逸した\n自傷は奴にとって日常茶飯事だ。",
+   "class": "playfx_flash",
+   "command": null,
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash01 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_MrjFFdUuUaA|134.667@0.3",
+      "n": 0,
+      "sighting": "st_MrjFFdUuUaA|134.667",
+      "onset": 134.933,
+      "start": 0.266,
+      "score": 0.473,
+      "lead": 0.259,
+      "levels": {
+       "top": [
+        125,
+        125
+       ],
+       "bubble": [
+        62,
+        62
+       ],
+       "ui": [
+        156,
+        156
+       ],
+       "mid": [
+        132,
+        199
+       ],
+       "edge": [
+        113,
+        121
+       ]
+      },
+      "whole_panel": false,
+      "review": {
+       "verdict": "unclear",
+       "reason": "review_lines (a red burst with orange sparks as the man strikes his head: not the flash01 colours)",
+       "by": "model review of the contact sheet (a candidate until a human confirms)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "unclear",
+    "by": "model review of the contact sheet (a candidate until a human confirms)",
+    "reason": "st_MrjFFdUuUaA|134.667@0.3: unclear: review_lines (a red burst with orange sparks as the man strikes his head: not the flash01 colours)"
+   },
+   "status": "unclear"
+  },
+  "st_xJdTDqfqvGM|1603.667": {
+   "section": "ch005_s5012.json",
+   "scenario_id": 266,
+   "se": "",
+   "text": "絶叫と共に、教信者の影が膨れ\n複数の黒い腕となって襲いくる。\nそれは人体を容易く破壊する不可視の魔手。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_xJdTDqfqvGM|1603.667@6.7",
+      "n": 0,
+      "sighting": "st_xJdTDqfqvGM|1603.667",
+      "onset": 1610.333,
+      "start": 6.666,
+      "score": 0.829,
+      "lead": 0.432,
+      "levels": {
+       "top": [
+        145,
+        222
+       ],
+       "bubble": [
+        82,
+        223
+       ],
+       "ui": [
+        156,
+        208
+       ],
+       "mid": [
+        131,
+        237
+       ],
+       "edge": [
+        112,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     },
+     {
+      "key": "st_ptb-VYygNvY|1571.000@6.7",
+      "n": 2,
+      "sighting": "st_ptb-VYygNvY|1571.000",
+      "onset": 1577.667,
+      "start": 6.667,
+      "score": 0.833,
+      "lead": 0.425,
+      "levels": {
+       "top": [
+        145,
+        222
+       ],
+       "bubble": [
+        82,
+        237
+       ],
+       "ui": [
+        156,
+        207
+       ],
+       "mid": [
+        131,
+        237
+       ],
+       "edge": [
+        112,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_xJdTDqfqvGM|1603.667@6.7: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels) | st_ptb-VYygNvY|1571.000@6.7: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_xJdTDqfqvGM|1610.5": {
+   "section": "ch005_s5012.json",
+   "scenario_id": 267,
+   "se": "dodge01",
+   "text": "だが黒い指先が届く――その直前、\nスバルも大きくその場で身を翻していた。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_xJdTDqfqvGM|1610.500@-0.2",
+      "n": 1,
+      "sighting": "st_xJdTDqfqvGM|1610.500",
+      "onset": 1610.333,
+      "start": -0.167,
+      "score": 0.829,
+      "lead": 0.432,
+      "levels": {
+       "top": [
+        145,
+        222
+       ],
+       "bubble": [
+        82,
+        223
+       ],
+       "ui": [
+        156,
+        208
+       ],
+       "mid": [
+        131,
+        237
+       ],
+       "edge": [
+        112,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     },
+     {
+      "key": "st_ptb-VYygNvY|1577.833@-0.2",
+      "n": 3,
+      "sighting": "st_ptb-VYygNvY|1577.833",
+      "onset": 1577.667,
+      "start": -0.166,
+      "score": 0.833,
+      "lead": 0.425,
+      "levels": {
+       "top": [
+        145,
+        222
+       ],
+       "bubble": [
+        82,
+        237
+       ],
+       "ui": [
+        156,
+        207
+       ],
+       "mid": [
+        131,
+        237
+       ],
+       "edge": [
+        112,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_xJdTDqfqvGM|1610.500@-0.2: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels) | st_ptb-VYygNvY|1577.833@-0.2: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_4pYcMUl_hPI|981.333": {
+   "section": "ch005_s5042.json",
+   "scenario_id": 160,
+   "se": "invisible_hand02",
+   "text": "その腕は竜車の荷台に激突し、\nとっさに飛びのくスバルを掠めていく。",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_4pYcMUl_hPI|981.333@4.7",
+      "n": 4,
+      "sighting": "st_4pYcMUl_hPI|981.333",
+      "onset": 986.067,
+      "start": 4.734,
+      "score": 0.788,
+      "lead": 0.382,
+      "levels": {
+       "top": [
+        121,
+        222
+       ],
+       "bubble": [
+        71,
+        223
+       ],
+       "ui": [
+        123,
+        208
+       ],
+       "mid": [
+        61,
+        237
+       ],
+       "edge": [
+        160,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_4pYcMUl_hPI|981.333@4.7: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
+  },
+  "st_PEqhsjOvLcI|320.0": {
+   "section": "ch005_s5021.json",
+   "scenario_id": 58,
+   "se": "cloth_cape01",
+   "text": "踏ん張り、抵抗するものの\nスバルの力では敵うはずもなく、\nそのまま彼を引き摺って離脱を試み――",
+   "class": "playfx_flash",
+   "command": "playfx,adv_ef_flash02",
+   "slot": 2,
+   "evidence": {
+    "rule": "fx_flash02 onset leading the no-effect classes by >= 0.1; whole panel = top bar, bubble, UI bar and middle all brighten by >= 30 grey levels at the peak (the client's flash02 does)",
+    "onsets": [
+     {
+      "key": "st_PEqhsjOvLcI|320.000@6.7",
+      "n": 5,
+      "sighting": "st_PEqhsjOvLcI|320.000",
+      "onset": 326.667,
+      "start": 6.667,
+      "score": 0.772,
+      "lead": 0.369,
+      "levels": {
+       "top": [
+        151,
+        222
+       ],
+       "bubble": [
+        110,
+        237
+       ],
+       "ui": [
+        157,
+        208
+       ],
+       "mid": [
+        111,
+        237
+       ],
+       "edge": [
+        91,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     },
+     {
+      "key": "st_Q5CAK7Lx3fo|312.333@6.6",
+      "n": 6,
+      "sighting": "st_Q5CAK7Lx3fo|312.333",
+      "onset": 318.933,
+      "start": 6.6,
+      "score": 0.776,
+      "lead": 0.363,
+      "levels": {
+       "top": [
+        151,
+        222
+       ],
+       "bubble": [
+        110,
+        237
+       ],
+       "ui": [
+        156,
+        208
+       ],
+       "mid": [
+        111,
+        237
+       ],
+       "edge": [
+        91,
+        237
+       ]
+      },
+      "whole_panel": true,
+      "review": {
+       "verdict": "flash02",
+       "reason": "whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)",
+       "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)"
+      }
+     }
+    ]
+   },
+   "review": {
+    "verdict": "flash02",
+    "by": "rule: whole-panel fx_flash02 (fx_review.py flash --auto)",
+    "reason": "st_PEqhsjOvLcI|320.000@6.7: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels) | st_Q5CAK7Lx3fo|312.333@6.6: flash02: whole-panel white (top bar, bubble, UI bar and picture each brighten by >= 30 grey levels)"
+   },
+   "status": "flash02"
   }
  }
 }

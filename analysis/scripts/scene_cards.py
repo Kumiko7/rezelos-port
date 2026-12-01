@@ -17,6 +17,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # python -I l
 from chapter_report import playlist_sections  # noqa: E402
 
 ROUTE_Y, TITLE_Y = (455, 505), (505, 550)
+# the left edge of a card's two centred rows: the longest route name, IFルート：パーティ アナスタシアver., starts near
+# x 180 (2026-12-01: 250 there lost every card of 5311 and 5312, so neither section was built)
+ROUTE_X = (150, 460)
 
 
 def clean(s):
@@ -31,7 +34,7 @@ def card_events(rows):
     """[(t_start, t_end, route, title)] from consecutive card samples."""
     ev = []
     for r in rows:
-        route = [l['text'] for l in r['lines'] if ROUTE_Y[0] <= l['box'][1] <= ROUTE_Y[1] and 250 <= l['box'][0] <= 460]
+        route = [l['text'] for l in r['lines'] if ROUTE_Y[0] <= l['box'][1] <= ROUTE_Y[1] and ROUTE_X[0] <= l['box'][0] <= ROUTE_X[1]]
         title = [l['text'] for l in r['lines'] if TITLE_Y[0] <= l['box'][1] <= TITLE_Y[1] and 150 <= l['box'][0] <= 460]
         if not (route and title):
             continue

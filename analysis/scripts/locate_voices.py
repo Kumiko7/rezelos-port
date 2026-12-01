@@ -53,7 +53,8 @@ def main():
             for h, t in pairs(peaks(load(c))):
                 table[h].append((k, t))
         found = collections.defaultdict(list)
-        for video in recordings_of(sec):
+        searched = recordings_of(sec)
+        for video in searched:
             votes = collections.Counter()
             for h, tq in pairs(peaks(load(os.path.join(ARCHIVE, 'recordings', video + '.mp4')))):
                 for k, tr in table.get(h, ()):
@@ -78,7 +79,10 @@ def main():
                     if n >= MIN_VOTES:
                         found[names[k]].append({'video': video, 't': round(start / FPS, 2), 'votes': int(n)})
         for c in names:
-            hits[c] = sorted(found.get(c, []), key=lambda h: -h['votes'])
+            # a clip can be in several sections' packs (voice_packs.py): the hearings in other sections' recordings
+            # stay (2026-12-01: 5312's search replaced 5311's of their 123 shared clips)
+            other = [h for h in hits.get(c, []) if h['video'] not in searched]
+            hits[c] = sorted(other + found.get(c, []), key=lambda h: -h['votes'])
         n_found = sum(1 for c in names if hits[c])
         print(f"{sec} {len(names)} clips, {n_found} heard in {len(recordings_of(sec))} recordings", flush=True)
     json.dump(hits, open(out_path, 'w', encoding='utf-8'), indent=1)

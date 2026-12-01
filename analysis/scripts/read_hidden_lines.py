@@ -53,8 +53,11 @@ def speaker_of(video, t0, t1):
         if t0 <= r['t'] <= t1:
             for l in r['lines']:
                 x, y = l['box'][:2]
-                if NAME_BOX[0] <= x <= NAME_BOX[1] and NAME_BOX[2] <= y <= NAME_BOX[3] and not JUNK_NAME.match(l['text']):
-                    names[l['text']] += 1
+                if NAME_BOX[0] <= x <= NAME_BOX[1] and NAME_BOX[2] <= y <= NAME_BOX[3]:
+                    if re.fullmatch(r'[?？]{2,}', l['text']):       # the unnamed speaker: a bubble, not narration
+                        names['???'] += 1          # as build_sections writes it (2026-12-01: 5041's stayed unread)
+                    elif not JUNK_NAME.match(l['text']):
+                        names[l['text']] += 1
     return names.most_common(1)[0][0] if names else ''
 
 

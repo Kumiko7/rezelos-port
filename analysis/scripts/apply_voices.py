@@ -24,6 +24,9 @@ import collections, glob, json, os, re, sys
 import pykakasi
 from rapidfuzz import fuzz
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # python -I leaves the script's folder out
+import voice_packs  # noqa: E402
+
 KKS = pykakasi.kakasi()
 THRESH = 70
 ARCHIVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive')
@@ -53,9 +56,7 @@ def parse(clip):
 def main():
     build, asr, rep_path = sys.argv[1], json.load(open(sys.argv[2], encoding='utf-8')), sys.argv[3]
     hits = json.load(open(os.path.join(ARCHIVE, 'detect', 'voice_hits.json'), encoding='utf-8'))
-    by_pack = collections.defaultdict(list)
-    for clip, v in asr.items():
-        by_pack[v['pack']].append(clip)
+    by_pack = voice_packs.by_pack(asr)                   # a clip can be in several sections' packs
     # speaker token -> display names, learned from lines the server voiced
     tok2name = collections.defaultdict(collections.Counter)
     for p in glob.glob(os.path.join(SERVER, 'ch*_s*.json')):

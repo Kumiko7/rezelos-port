@@ -101,7 +101,8 @@ def main():
             # and Whisper hears nothing in it). A real reading that differs still blocks: 4022's 「またね。」 on a dash
             # bubble, 4042's 「ふふ」 on a narration line labelled スバル.
             if (u['prev'] and u['next'] and len(u.get('unplaced_between') or [u['clip']]) == 1 and len(u['candidates']) == 1
-                    and not reading):
+                    and not reading and not (len(kana(t)) > 8 and u['dur'] < 0.06 * len(kana(t)))):
+                # (the last condition: a clip far too short to say the line is not its voice, 5313:49's 0.5 s on 16 sounds)
                 place(u, u['sec'], cands[0]['sid'], 'slot, the one line of a closed slot', r if reading else None)
                 continue
             if len(kana(t)) <= SHORT or r >= TEXT_MIN:

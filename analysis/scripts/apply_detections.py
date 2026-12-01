@@ -66,7 +66,7 @@ from matcher_rules import apply_matchers
 # line's motion blanked, and while open an apply may change motions there but stops on any other change. --relock
 # closes it (docs/notes/ch1-lock.md, "Motions only").
 LOCK = os.path.join(ARCHIVE, '..', 'analysis', 'overrides', 'ch1_lock.json')
-LOCKED = re.compile(r'ch00[0-4]_s\d+\.json$')        # chapters 0-1 (2026-11-18), chapter 2 (2026-11-22), chapter 3 (2026-11-23), chapter 4 (2026-11-29)
+LOCKED = re.compile(r'ch00[0-5]_s\d+\.json$')        # chapters 0-1 (2026-11-18), chapter 2 (2026-11-22), chapter 3 (2026-11-23), chapter 4 (2026-11-29), chapter 5 (2026-12-01)
 GROUPS_LOCKED = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'overrides', 'outfit_groups_locked.json')
 CARD_MIN, CARD_MARGIN = 0.6, 0.03
 OPEN_SET_MIN = 0.8                      # a pick from outside the line's cast families needs more. 0.65 when the open set
@@ -797,9 +797,15 @@ def apply_wiki(lines, entries, stats):
 
 REWARD_LINES = 4            # lines after a choice the bar's change is looked for in
 MAX_GAIN = 50
+# The story channel's phone captures add the recorder's own memory crystal after each reward: first the choice's value
+# pops up, then 「90 記憶結晶」 on each gaining stat but ノリ, and the bar moves by both. Chapter 5, 2026-12-01: popups at
+# 5012:42, 5013:44, 5023:14, 5041:72 and 5312:13; the other options' bar changes fit it. {chapter: (bonus, stats)}.
+# Chapters not listed keep the plain reading (MAX_GAIN then rejects the larger ones).
+CRYSTAL = {5: (90, (0, 1, 3))}
+MAX_GAIN_PHONE = 500        # 5044:8 and 5313:7 give ノリ 500 (popups)
 
 
-def apply_rewards(lines, reads):
+def apply_rewards(lines, reads, crystal=None):
     by_vt = {(r.get('video'), round(r['t'], 2)): r['points'] for r in reads}
     timeline = collections.defaultdict(list)          # video -> [(t, scenario_id)]
     for x in lines:
@@ -831,7 +837,14 @@ def apply_rewards(lines, reads):
                     break
                 if after and after != before:
                     gain = [b - a for a, b in zip(before, after)]
-                    if all(-MAX_GAIN <= g <= MAX_GAIN for g in gain) and any(gain):
+                    limit = MAX_GAIN
+                    if crystal and cp['video'].startswith('st_'):
+                        bonus, boosted = crystal
+                        if any(0 < gain[j] <= bonus for j in boosted):
+                            break                       # not a change with the bonus in it: a misreading
+                        gain = [g - bonus if j in boosted and g > 0 else g for j, g in enumerate(gain)]
+                        limit = MAX_GAIN_PHONE
+                    if all(-limit <= g <= limit for g in gain) and any(gain):
                         x['branch_list'][k]['gain_points'] = gain
                         s.setdefault('reward_from', {})[str(k)] = cp['video']
                     break
@@ -1337,6 +1350,35 @@ def apply_choices(lines, entries, stats):
         stats['choice made'] += 1
 
 
+def apply_gains(lines, entries, stats):
+    """Choice rewards read off the recording's popups ('gains' overrides, 2026-12-01). The points bar cannot show a loss on
+    a stat that is at 0, and a phone capture's bar also carries the recorder's memory crystal, so a gain worked out from
+    the bar can be wrong where the popup under the bar is not (chapter 5: 25 of 103 options). {"section", "scenario_id",
+    "video", "t" (the choice line), "gains": {"<option index>": [知識, 勇気, ノリ, 魅力]}, "reason"}. After the choices,
+    which carry their own gain."""
+    by_key = line_keys(lines)
+    for e in entries:
+        x = find_line(by_key, e, stats, 'gain line')
+        if not x:
+            continue
+        src = x.setdefault('_src', {})
+        for k, g in e['gains'].items():
+            if int(k) >= len(x['branch_list']):
+                stats['gain: no such option'] += 1
+                print('override: no such option', e['section'], x['scenario_id'], k)
+                continue
+            b = x['branch_list'][int(k)]
+            if b['gain_points'] == g:
+                continue
+            ov = src.setdefault('override', {})
+            ov.setdefault('was', {}).setdefault('gain_points', {})[k] = b['gain_points']
+            ov['reason'] = '; '.join(r for r in (ov.get('reason'), e['reason']) if r)
+            b['gain_points'] = list(g)
+            stats['gain set'] += 1
+        if src.get('choice'):
+            src['choice']['faces'] = [face_from_gain(b['gain_points']) for b in x['branch_list'][:2]]
+
+
 def apply_scene_tags(lines, entries, stats):
     """Scene tags (analysis/overrides/lines.json 'scene_tags', 2026-11-22): lines the build put in the wrong scene (_src.scene),
     where the recording's scene card was not read. 'from' names the first line, 'until' the last (both like the line
@@ -1442,11 +1484,12 @@ def apply_inserts(lines, entries, sec_id, stats):
 HIDDEN_ID_BASE, HIDDEN_ID_SPAN = 10000, 80000
 
 
-def hidden_inserts(lines, entries, stats):
+def hidden_inserts(lines, entries, stats, passing=()):
     """The bubbles no line held (find_line_gaps.py -> read_hidden_lines.py -> archive/detect/hidden_lines.json, 2026-11-29),
     as insert entries: each goes between the two lines it was seen between, in the order the recording shows them, when
     the first's branch leads straight to the second, or through inserted lines only (each reading then after the last
-    of those the recording shows before it). Only entries whose text the comparator verified (apply)."""
+    of those the recording shows before it). Only entries whose text the comparator verified (apply). `passing`: ids of
+    half-typed lines the removals take out later, which a path may run through too (5114:147 -> 148 -> 149)."""
     by_key = line_keys(lines)
     groups = collections.defaultdict(list)
     for e in entries:
@@ -1480,7 +1523,8 @@ def hidden_inserts(lines, entries, stats):
         while b['scenario_id'] not in succ(path[-1]):
             n = succ(path[-1])
             y = by_id.get(n[0]) if len(n) == 1 else None
-            if not y or not ((y.get('_src') or {}).get('override') or {}).get('inserted') or y in path:
+            if not y or y in path or not (((y.get('_src') or {}).get('override') or {}).get('inserted')
+                                          or y['scenario_id'] in passing):
                 path = None
                 break
             path.append(y)
@@ -1510,9 +1554,11 @@ def hidden_inserts(lines, entries, stats):
             # line read later elsewhere in the section does not renumber this one (2026-11-29: 45 lines read in a
             # second pass shifted 114 ids, and the voice overrides naming them missed)
             hid = HIDDEN_ID_BASE + zlib.crc32(f"{e['after']['video']}|{e['start']}".encode()) % HIDDEN_ID_SPAN
-            to_t = e['before']['t'] if target is b else seen_at(target)
+            to_v, to_t = (e['before']['video'], e['before']['t']) if target is b else (video, seen_at(target))
+            if to_t is None:            # a half-typed line on the path that only another recording shows
+                to_v, to_t = target['_src']['video'], target['_src']['t']
             out.append(dict(section=e['section'], after=prev, branch=br if first else 0, id=hid,
-                            to=dict(scenario_id=target['scenario_id'], video=e['before']['video'], t=to_t),
+                            to=dict(scenario_id=target['scenario_id'], video=to_v, t=to_t),
                             line=dict(video=e['after']['video'], t=e['start'], msg_character=e['speaker'], msg_text=e['text'],
                                       character=e['cast']),
                             reason=f"hidden line (find_line_gaps.py, read_hidden_lines.py {e['status']}): "
@@ -1529,7 +1575,7 @@ def apply_removals(lines, entries, stats):
     it continues at its one successor; its voice, music and sound effect and its non-empty command slots go to the
     successor where that has none. The successor's _src.override.removed keeps the line. Returns the lines left."""
     by_key = line_keys(lines)
-    gone = {}
+    gone, fold = {}, set()
     for e in entries:
         if e.get('video') is None:
             # a line no recording names (restored from the server data) that the recording shows is not there (2026-11-29,
@@ -1545,11 +1591,15 @@ def apply_removals(lines, entries, stats):
         nxt = [(b.get('transition_list') or [{}])[0].get('next_scenario_id') for b in x['branch_list']]
         # one successor; a replay copy of a choice whose options both lead to one line counts (3041:141, 2026-11-23)
         y = next((z for z in lines if z['scenario_id'] == nxt[0]), None) if len(set(nxt)) == 1 else None
-        if not y or x.get('is_root'):
+        if e.get('into'):          # a partly typed line whose own path does not go on to the full one (detect_partial.py)
+            y = find_line(by_key, e['into'], stats, 'full line')
+        if not y or y is x or x.get('is_root'):
             stats['remove: not one successor'] += 1
             print('override: cannot remove', e['section'], x['scenario_id'], '(a root, or not exactly one successor)')
             continue
         gone[x['scenario_id']] = (x, y, e['reason'])
+        if e.get('partial'):
+            fold.add(x['scenario_id'])
     for i, (x, y, reason) in gone.items():
         while y['scenario_id'] in gone:            # two removed in a row: the first continues past the second
             y = gone[y['scenario_id']][1]
@@ -1564,10 +1614,20 @@ def apply_removals(lines, entries, stats):
                 y['command'][s] = c
                 moved[f'command[{s}]'] = c
         for z in lines:
+            rewired = False
             for b in z['branch_list']:
                 for t in b.get('transition_list') or []:
                     if t.get('next_scenario_id') == i and not t.get('next_scenario_label'):
                         t['next_scenario_id'] = y['scenario_id']
+                        rewired = True
+            if i in fold and rewired:       # a fork between a half line and the full one is no fork any more
+                seen, kept = set(), []
+                for b in z['branch_list']:
+                    k = tuple((t.get('next_scenario_id'), t.get('next_scenario_label')) for t in b.get('transition_list') or [])
+                    if b.get('msg_quote_subject') or k not in seen:
+                        kept.append(b)
+                    seen.add(k)
+                z['branch_list'] = kept
             ch = (z.get('_src') or {}).get('choice')
             if ch and ch.get('next'):
                 ch['next'] = [y['scenario_id'] if n == i else n for n in ch['next']]
@@ -1689,12 +1749,18 @@ def main():
     choice_ovr = collections.defaultdict(list)
     for e in ovr.get('choices', []):
         choice_ovr[e['section']].append(e)
+    gain_ovr = collections.defaultdict(list)
+    for e in ovr.get('gains', []):
+        gain_ovr[e['section']].append(e)
     scene_tag_ovr = collections.defaultdict(list)
     for e in ovr.get('scene_tags', []):
         scene_tag_ovr[e['section']].append(e)
     insert_ovr = collections.defaultdict(list)
     for e in ovr.get('insert', []):
         insert_ovr[e['section']].append(e)
+    # lines that are another line caught while it typed (detect_partial.py): taken out as a `remove` entry would
+    for e in (load('partial_typed.json') or {}).get('lines', {}).values():
+        remove_ovr[e['section']].append(dict(e, partial=True, reason=f"partly typed (detect_partial.py): the full line is {e['to']}"))
     hidden_by = collections.defaultdict(list)
     for e in (load('hidden_lines.json') or {}).get('lines', {}).values():
         hidden_by[e['section']].append(e)
@@ -1894,7 +1960,7 @@ def main():
         # a choice's reward: what the points bar gained across it, in each recording that took
         # an option (straightbet took both). The bar counts up during the following line, so
         # the reward is the first change in the next few lines that recording showed.
-        apply_rewards(lines, all_reads)
+        apply_rewards(lines, all_reads, CRYSTAL.get(int(name[2:5])))
         apply_wiki(lines, wiki_by_section.get(name, {}), wiki_stats)
         apply_faces(lines)
         apply_voice_overlays(lines, voice_cues, voice_grunts, voice_stats, voice_gaps)
@@ -1914,11 +1980,13 @@ def main():
         is_late = lambda e: e.get('video') is not None and f"{e['video']}|{e['t']}" in late
         apply_line_overrides(lines, [e for e in line_ovr.get(name, []) if not is_late(e)], ovr_stats)
         apply_choices(lines, choice_ovr.get(name, []), ovr_stats)
+        apply_gains(lines, gain_ovr.get(name, []), ovr_stats)
         before = {id(x) for x in lines}
         if insert_ovr.get(name):
             apply_inserts(lines, insert_ovr[name], int(re.search(r'_s(\d+)\.json$', name)[1]), ovr_stats)
         if hidden_by.get(name):
-            apply_inserts(lines, hidden_inserts(lines, hidden_by[name], ovr_stats), int(re.search(r'_s(\d+)\.json$', name)[1]), ovr_stats)
+            apply_inserts(lines, hidden_inserts(lines, hidden_by[name], ovr_stats,
+                                               {e['scenario_id'] for e in remove_ovr.get(name, []) if e.get('partial')}), int(re.search(r'_s(\d+)\.json$', name)[1]), ovr_stats)
         added = [x for x in lines if id(x) not in before]
         if added:
             apply_commands(added, cmd_overlay, cmd_stats)
