@@ -188,6 +188,7 @@ NOT_FOG = [('ch001_s1029.json', 'sb_dPJL3kF3aGI|1247.667', '210: no fog in eithe
     ('ch005_s5042.json', 'st_4pYcMUl_hPI|680.167', "5042:111-115: Emilia's card on a plain black screen as the narration turns to her life (116-117 black, no card)", BLACK),
     ('ch005_s5042.json', 'st_4pYcMUl_hPI|684.833', "5042:111-115: Emilia's card on a plain black screen as the narration turns to her life (116-117 black, no card)", BLACK),
     ('ch005_s5042.json', 'st_4pYcMUl_hPI|690.167', "5042:111-115: Emilia's card on a plain black screen as the narration turns to her life (116-117 black, no card)", BLACK),
+    ('ch006_s6024.json', 'st_ZyZISdW6EHk|115.0', "18: a cultist's card on the plain black screen of the fight in the dark (17-35 all black)", BLACK),
 ]
 
 

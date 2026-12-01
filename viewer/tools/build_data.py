@@ -56,7 +56,8 @@ def progression(base, rebuilt):
     keys       AdventureScenarioBranchCondition: a key (key_name) opens a choice option in scene `source` leading to
                scene `target` (the scene the key is named after). Earned from the AdventureChallenge whose prize it is,
                else (medal exchange, a branch taken, ???) on clearing the section holding the locked option.
-    locks      per rebuilt section: {scenario_id: {option: key id}}, the options whose path enters a key's target scene
+    locks      per rebuilt section: {scenario_id: {option: key id, or ids of which any opens it}}, the options whose path
+               enters a key's target scene
     keyLines   per rebuilt section: {scenario_id: key id}, lines announcing 「…」の鍵を入手
     chapters   AdventureChapterUnlockCondition (condition 5: a main-quest stage, QuestBattleStage) and the shortcut key
     """
@@ -144,10 +145,10 @@ def progression(base, rebuilt):
             keys[k['id']]['stat'] = [{'知力': 0, '知識': 0, '勇気': 1, 'ノリ': 2, '魅力': 3}[ms[1]], int(ms[2])]
 
     # rebuilt sections: which choice options lead into a key's target scene, and which lines announce a key
-    targets = defaultdict(dict)                       # section -> {target scene num: key id}
+    targets = defaultdict(dict)                       # section -> {target scene num: key ids (more than one: any opens)}
     for kid, k in keys.items():
         if k['target'] and k['type'] >= 7:
-            targets[k['section']][k['target'] % 10000] = kid
+            targets[k['section']].setdefault(k['target'] % 10000, []).append(kid)
     locks, key_lines = {}, {}
     end_routes = {}                                   # rebuilt section -> routes of the scenes its reachable ENDs are in
     for fname in sorted(f for f in rebuilt if re.fullmatch(r'ch\d+_s\d+\.json', f)):
@@ -203,9 +204,11 @@ def progression(base, rebuilt):
                     if len(y['branch_list']) != 1 or len(seen) >= 2:
                         break
                     n = y['branch_list'][0]['transition_list'][0]['next_scenario_id']
-                kid = next((targets[sid][s] for s in seen if s in targets[sid]), None)
-                if kid and keys[kid]['source'] % 10000 == here:
-                    locks.setdefault(sid, {}).setdefault(x['scenario_id'], {})[opt] = kid
+                # 6061's 「勝利のために」 is two keys, one per challenge, on one option: either opens it
+                kids = next((targets[sid][s] for s in seen if s in targets[sid]), [])
+                kids = [k for k in kids if keys[k]['source'] % 10000 == here]
+                if kids:
+                    locks.setdefault(sid, {}).setdefault(x['scenario_id'], {})[opt] = kids[0] if len(kids) == 1 else kids
 
     # chapters: condition 5 = a main-quest stage cleared (QuestBattleStage, area = the story chapter it follows)
     quest = {}
@@ -232,7 +235,8 @@ def progression(base, rebuilt):
                      and all(stuck(*r) for r in c['any']) for ref, route in c['any']})
     # choice keys of a rebuilt section that lock no option there (the choice or the path into the key's scene is not rebuilt)
     unplaced = sorted(kid for kid, k in keys.items() if k['type'] >= 7 and k['section'] in end_routes
-                      and not any(kid in o.values() for o in locks.get(k['section'], {}).values()))
+                      and not any(kid in (v if isinstance(v, list) else [v])
+                                  for o in locks.get(k['section'], {}).values() for v in o.values()))
     print(f"progression: {len(sections)} sections ({len(unresolved)} conditions unresolved), {len(keys)} keys, "
           f"{sum(len(v) for v in locks.values())} locked choices, {sum(len(v) for v in key_lines.values())} key lines, "
           f"{len(no_end)} route conditions no END reaches, {len(unplaced)} keys locking nothing")

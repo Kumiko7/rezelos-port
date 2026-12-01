@@ -99,8 +99,9 @@ export class Progression {
     const at = this.data.locks[section.id]?.[line.scenario_id];
     if (!at) return null;
     const out = line.branch_list.map((_, i) => {
-      const kid = at[i];
-      if (kid == null) return null;
+      if (at[i] == null) return null;
+      const ids = [at[i]].flat();     // more than one key on an option: any of them opens it
+      const kid = ids.find(id => this.hasKey(id)) ?? ids[0];
       const k = this.key(kid);
       if (k?.stat) return (points?.[k.stat[0]] ?? 0) >= k.stat[1] ? null : { key: kid, name: '', how: k.how || '', stat: k.stat };
       if (this.hasKey(kid)) return null;

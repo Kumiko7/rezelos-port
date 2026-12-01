@@ -1301,3 +1301,13 @@ ezelos`.
 | `archive/detect/` | Detection results (`bg.json`, `cards.json`, `placement.json`, `points.json`) and comparison reports |
 | `analysis/scripts/` | Pipeline: `rzclient.py`, `fetch_all_scenarios.py`, `ocr_video.py`, `scene_cards.py`, `build_sections.py`, `apply_voices.py`, `minor_choices.py`, `finalize_rebuild.py`, `detect_bg.py`, `detect_points.py`, `apply_detections.py`, `compare_*.py` |
 | `viewer/` | The viewer (`npm run dev --prefix viewer`, port 5180); `viewer/tools/` extracts its data from the game assets |
+
+### Chapter 6's manual pass and lock (2026-12-02, `docs/notes/ch6-manual-pass.md`)
+
+- Chapter 6 is locked (`ch00[0-6]`, 192 sections; 5140 lines). 708 hidden bubbles inserted (1675 found; 83 read by
+  hand), 234 half-typed or doubled lines removed, 38 choices, 222 + 6 voices, 185 + 4 sepia lines, 100 white sweeps and
+  151 + 31 quakes decided on frames. Structure 0 hard, two applies identical, chapters 0-5 untouched.
+- The viewer draws the speaker's card on a line with no card, no `_src.card` and no `_src.shown` (`player.js`). Inserted
+  lines on stills and black screens hit it; `ch6-shown` overrides fix chapter 6's 42; chapters 4-5 have the same kind.
+- An effect seen in a recording that lacks the next (hidden) bubble lands on the line before it, 5 s into the line:
+  10 doubles in chapter 6, rejected by hand; `fx_review.py whites` now assigns a white before a line's text to that line.

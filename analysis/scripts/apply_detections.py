@@ -66,7 +66,7 @@ from matcher_rules import apply_matchers
 # line's motion blanked, and while open an apply may change motions there but stops on any other change. --relock
 # closes it (docs/notes/ch1-lock.md, "Motions only").
 LOCK = os.path.join(ARCHIVE, '..', 'analysis', 'overrides', 'ch1_lock.json')
-LOCKED = re.compile(r'ch00[0-5]_s\d+\.json$')        # chapters 0-1 (2026-11-18), chapter 2 (2026-11-22), chapter 3 (2026-11-23), chapter 4 (2026-11-29), chapter 5 (2026-12-01)
+LOCKED = re.compile(r'ch00[0-6]_s\d+\.json$')        # chapters 0-1 (2026-11-18), chapter 2 (2026-11-22), chapter 3 (2026-11-23), chapter 4 (2026-11-29), chapter 5 (2026-12-01), chapter 6 (2026-12-02)
 GROUPS_LOCKED = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'overrides', 'outfit_groups_locked.json')
 CARD_MIN, CARD_MARGIN = 0.6, 0.03
 OPEN_SET_MIN = 0.8                      # a pick from outside the line's cast families needs more. 0.65 when the open set
@@ -124,6 +124,9 @@ BLACK, FOG, FOG_MIN = 'adv_bg001_black', 'adv_ef_black_fog:a', 0.005
 # speaker labels OCR misread (each next to the correct label, which is far more frequent)
 NAME_FIXES = {'コリウス': 'ユリウス', '巨大な体躯の老': '巨大な体躯の老人', '巨大な体躯の老ノ': '巨大な体躯の老人',
               '巨大な体躯の老〉': '巨大な体躯の老人'}
+# 2026-12-01: names misread from chapter 6 on (the earlier chapters are locked as published)
+NAME_FIXES_FROM6 = {'エルサ': 'エルザ', 'エルウ': 'エルザ', 'スパル': 'スバル', 'スハル': 'スバル', 'ペアトリス': 'ベアトリス', '三ミ': 'ミミ',
+                    'ペテルギルス': 'ペテルギウス', 'パトラッシコ': 'パトラッシュ'}
 NL = '\n'
 # outfits share a family (emilia_hood01 -> emilia); generic NPCs are their own (citizen_girl01 -> citizen_girl)
 family = lambda cid: re.sub(r'\d+$', '', cid) if re.match(r'(citizen|villager|yubisaki)_', cid) else re.match(r'[a-z]+', cid).group()
@@ -1828,10 +1831,11 @@ def main():
         n_bg = n_card = 0
         flat = set()                    # lines whose frame is plain (no card can be seen against it)
         scene_bg = None                 # the last real background: what a black fog darkens
+        names = {**NAME_FIXES, **(NAME_FIXES_FROM6 if int(name[2:5]) >= 6 else {})}
         for x in lines:
-            if x['msg_character'] in NAME_FIXES:
+            if x['msg_character'] in names:
                 x.setdefault('_src', {}).setdefault('data_msg_character', x['msg_character'])
-                x['msg_character'] = NAME_FIXES[x['msg_character']]
+                x['msg_character'] = names[x['msg_character']]
         # memory points on screen per line (detect_points.py): a new value counts once two
         # readings in a row agree (one misread digit must not flash a wrong value)
         all_reads = [r for r in points.get(name, []) if all(v is not None and v <= 9999 for v in r['points'])]  # the bar's boxes hold four digits: 魅力 reaches 1020 in chapter 8 (2026-11-29; the limit was 999)

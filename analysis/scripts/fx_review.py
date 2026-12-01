@@ -698,6 +698,7 @@ def white_runs(video):
 # a white run whose scene card starts this soon after it is the wash into the scene title (chapters 1-2's reviewed
 # sweeps: 55 of 55 called so were title transitions, 2 titles fall outside; at 2 s one flash02 comes in)
 TITLE_AFTER = 1.5
+BEFORE_TEXT = 1.8                             # s: a white this soon before a line's text is that line's
 
 
 def scene_card_starts():
@@ -720,6 +721,17 @@ def cmd_whites(a):
         if k in own and not m.get('movie'):
             v, t = k.rsplit('|', 1)
             by_video[v].append((float(t) - 0.3, float(t) + (m.get('dur') or 0) + 0.2, k))
+    # lines inserted after the survey (hidden bubbles) have no sight_meta: their window runs to the next line's text
+    starts = collections.defaultdict(list)            # video -> [(t, sighting key)] of every line sighting
+    for k in own:
+        v, t = k.rsplit('|', 1)
+        starts[v].append((float(t), k))
+    for v, xs in starts.items():
+        xs.sort()
+        for i, (t, k) in enumerate(xs):
+            if k not in sm:
+                nxt = xs[i + 1][0] if i + 1 < len(xs) else t + fx_library.BODY
+                by_video[v].append((t - 0.3, min(nxt - 0.3, t + fx_library.BODY), k))
     done = set()
     for f in (OV_FLASH, OV_SOUND):
         if os.path.exists(f):
@@ -737,11 +749,17 @@ def cmd_whites(a):
             hist[(min(run, 8), base < WHITE_BASE)] += 1
             if run > WHITE_MAX_RUN or base >= WHITE_BASE:
                 continue
+            # a flash just before a bubble's text belongs to that line (the client plays it before the text), whatever
+            # window of the line before still covers it (chapter 6: the white and the slashes between two bubbles)
+            soon = [(t1, k) for t1, k in starts[v] if -0.1 <= t1 - t <= BEFORE_TEXT]
             hit = [k for a0, a1, k in by_video[v] if a0 <= t <= a1]
-            if not hit:
+            if soon:
+                k = min(soon)[1]
+            elif hit:
+                k = max(hit, key=lambda k: float(k.rsplit('|', 1)[1]))
+            else:
                 hist['outside a line'] += 1
                 continue
-            k = max(hit, key=lambda k: float(k.rsplit('|', 1)[1]))
             cand[own[k]['key']].append({'sighting': k, 't': t, 'start': round(t - float(k.rsplit('|', 1)[1]), 2),
                                         'run': run, 'base': base, 'peak': peak})
     print(f'{n_runs} white runs; (run length capped at 8, darker baseline): count', sorted(
