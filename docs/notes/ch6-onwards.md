@@ -9,9 +9,12 @@ this note lists only what is new or different.
 
 - Chapters 0-5 are locked. The second pass over 1-5 is in `ch5-followup.md`.
 - Chapter lane (`batch.bat status`): chapters 6, 7, 8 and events 910, 915, 917-920 have finished their automated
-  stages; 916 stopped at `textq`; 912-914 and 911 are still being read or waiting. Flags to read:
+  stages; 916 stopped at `textq`; 914, 913, 912 and 911 are not built. Flags to read:
   `archive/detect/batch/ch915/flags.txt` (2), `ch916` (2), `ch918` (1). The lane was stopped by hand at 14:37 for the
-  chapter 5 work (`bash analysis/scripts/batch.sh start chapters`).
+  chapter 5 work and **has not been restarted** (`bash analysis/scripts/batch.sh start chapters`). It runs for many
+  hours: ask first, and see the disk limit below before it reaches 911.
+- Reading: 656 of the story channel's recordings are read; the reading lane stopped at 20:28 over one chapter 912
+  recording that is not downloaded.
 - None of chapters 6-8 or the events has had a manual pass.
 - Free space: C: 87 GB, E: 98 GB, F: 1.7 TB.
 - **Ask the user before starting any run of about an hour or more**, with the estimate.
@@ -91,8 +94,8 @@ the new models; a model drawn as an effect card (4061:20's `whitewhale01`) is no
 
 ## Machine limits
 
-- E: (frame store, later originals) had about 100 GB free on 2026-12-01. A recording's frame store is about 0.5 GB:
-  the event chapter 911 (224 recordings) does not fit. Free space or move the store before its `frame_store` stage.
+- E: (frame store, later originals) had 98 GB free on 2026-12-01. A recording's frame store is about 0.5 GB:
+  the event chapter 911 (224 recordings, about 110 GB) does not fit. Free space or move the store before its `frame_store` stage.
 - RAM (32 GB): run the whole-recording scans (`detect_tint.py`, `scan_cutins.py`, audio correlation) one or two at a
   time, never beside the reading lane's OCR in numbers. Three at once made an OCR job fail on 2026-12-01.
 - One GPU job at a time.
