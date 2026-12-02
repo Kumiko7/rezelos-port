@@ -17658,7 +17658,7 @@
     "command": [
       "",
       "quake,cardquake",
-      ""
+      "playfx,adv_ef_attack_01"
     ],
     "branch_list": [
       {
@@ -17754,6 +17754,16 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "quake,cardquake",
+            ""
+          ]
+        },
+        "reason": "st_l1PIFyD4Gyo 851.5 s, on the frames: a yellow-white starburst over the card for about 0.2 s as the line opens (cardquake follows). Its texture ADV_ef_flash_add_03 is the main particle of adv_ef_attack_01 (lifetimes 0.1-0.25 s, playOnAwake); chosen as the closest client prefab, no library onset exists to confirm it. The scene's 6262:232 has none on its frames."
+      },
       "tags": [
         "rowdy02",
         "clear",
@@ -42995,7 +43005,7 @@
     "command": [
       "profileset,sepia",
       "quake,cardquake",
-      ""
+      "playfx,adv_ef_attack_01"
     ],
     "branch_list": [
       {
@@ -43112,9 +43122,14 @@
       ],
       "override": {
         "was": {
-          "bg_picture": "adv_bg071a_roswaal"
+          "bg_picture": "adv_bg071a_roswaal",
+          "command": [
+            "",
+            "quake,cardquake",
+            ""
+          ]
         },
-        "reason": "st_xNO5KvG9Oo8 1032.667 s: the library (sepia) (published adv_bg071a_roswaal)"
+        "reason": "st_xNO5KvG9Oo8 1032.667 s: the library (sepia) (published adv_bg071a_roswaal); st_xNO5KvG9Oo8 1032.667 s, on the frames: a yellow-white starburst over the card for about 0.2 s as the line opens (cardquake follows). Its texture ADV_ef_flash_add_03 is the main particle of adv_ef_attack_01 (lifetimes 0.1-0.25 s, playOnAwake); chosen as the closest client prefab, no library onset exists to confirm it. The scene's 6262:232 has none on its frames."
       },
       "tags": [
         "subaru_butler01",

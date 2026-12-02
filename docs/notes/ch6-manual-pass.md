@@ -69,10 +69,8 @@ bubbles right; the 6041 still lines match after the `ch6-shown` fix. Not played 
 
 ## Left open
 
-- The yellow-white impact burst (6025:33, 6042:141, 6042:362, 6262:231-232): its starburst texture is `ADV_ef_flash_add_03`,
-  used by `adv_ef_attack_01` / `adv_ef_foot_attack_01` / flash01 / flash03 (extracted to `bgfx`). None has a library onset,
-  so none is put on a line; which prefab and slot it is stays open.
-- 59 unread hidden bubbles.
+- The yellow-white impact burst: `adv_ef_attack_01` (its texture ADV_ef_flash_add_03 is the burst; no library onset to confirm) on 6025:33, 6042:141, 6042:362, 6262:231 (tag `ch6-fx-burst`, seen on the frames at each line's opening; 6262:232 has none). Not rendered in the viewer.
+- 59 unread hidden bubbles: about 45 in 6041 are the typing start of the next real line or of a dash line already inserted (bubble-detector artefacts, not missing lines); the rest were not checked one by one (6263 104.47 フェリス「――ッ！？」 is a real short line).
 
 ## Resolved afterwards (2026-12-02)
 

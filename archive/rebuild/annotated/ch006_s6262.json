@@ -19765,7 +19765,7 @@
     "msg_text": "ペテルギウスの『見えざる手』が\n全方位からスバルを襲う。",
     "msg_character": "",
     "command": [
-      "",
+      "playfx,adv_ef_attack_01",
       "quake,cardquake",
       "quake,cardquake<br>wait,2400<br>se,invisible_hand02"
     ],
@@ -19897,6 +19897,16 @@
         }
       ],
       "data_se_field": "invisible_hand02",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "quake,cardquake",
+            "quake,cardquake<br>wait,2400<br>se,invisible_hand02"
+          ]
+        },
+        "reason": "st_wSvaVgkh4ng 1320.5 s, on the frames: a yellow-white starburst over the card for about 0.2 s as the line opens (cardquake follows). Its texture ADV_ef_flash_add_03 is the main particle of adv_ef_attack_01 (lifetimes 0.1-0.25 s, playOnAwake); chosen as the closest client prefab, no library onset exists to confirm it. The scene's 6262:232 has none on its frames."
+      },
       "tags": [
         "subaru_after20y02",
         "scene",
