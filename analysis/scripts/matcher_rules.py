@@ -71,6 +71,12 @@ def apply_matchers(lines, tags, states, strong, motion_for, family, stats):
                 if g['card'] and old and family(old) == family(g['card']) and '\n' not in m else ''
             s['shown'] = 'tags'
             stats['card ' + ('emptied' if not g['card'] else 'added' if not old else 'outfit' if family(old) == family(g['card']) else 'other character')] += 1
+        elif g and g['how'] != 'open' and not g['card'] and not cast and not s.get('shown') and not x.get('video'):
+            # the tagger settled on nobody and the cast is empty: say so, or the viewer draws the speaker's card on a
+            # line the build gave no `shown` (an inserted line: the shown-card step runs before the inserts). Chapter 6:
+            # 13 of 13 such lines had nobody on screen (2026-12-02)
+            s['shown'] = 'tags'
+            stats['nobody settled: shown'] += 1
         now = x['character'].strip() if len(cast) < 2 else None
         if not now:
             if now == '' or not e:

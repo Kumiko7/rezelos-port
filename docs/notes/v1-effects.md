@@ -27,7 +27,7 @@ Regenerate the effect data with:
 
 ```
 extract_bg_fx.py archive/files/AssetBundle/assets viewer/public/bgfx            (backgrounds)
-extract_bg_fx.py archive/files/AssetBundle/assets viewer/public/bgfx adv_ef_flash02 adv_ef_zangeki01 adv_ef_zangeki02 adv_ef_protect01 adv_ef_iceshield01 adv_ef_smoke01 adv_ef_juliusspecial01 adv_ef_shion_magic adv_ef_explosion01 adv_ef_black_fog
+extract_bg_fx.py archive/files/AssetBundle/assets viewer/public/bgfx adv_ef_flash02 adv_ef_zangeki01 adv_ef_zangeki02 adv_ef_protect01 adv_ef_iceshield01 adv_ef_smoke01 adv_ef_juliusspecial01 adv_ef_shion_magic adv_ef_explosion01 adv_ef_black_fog adv_ef_invisible_big_dark_smoke adv_ef_invisible_dark_smoke adv_ef_flash01 adv_ef_flash03 adv_ef_attack_01 adv_ef_foot_attack_01 adv_ef_electric_shock01_l adv_ef_electric_shock01_s
 ```
 
 The full background run changes the 25 background files in two ways only:

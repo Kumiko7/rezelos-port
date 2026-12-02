@@ -1311,3 +1311,4 @@ ezelos`.
   lines on stills and black screens hit it; `ch6-shown` overrides fix chapter 6's 42; chapters 4-5 have the same kind.
 - An effect seen in a recording that lacks the next (hidden) bubble lands on the line before it, 5 s into the line:
   10 doubles in chapter 6, rejected by hand; `fx_review.py whites` now assigns a white before a line's text to that line.
+- Fixed 2026-12-02: the viewer's speaker-card fallback no longer fires on lines with no card and no detection (`shown='empty'`); the purple lightning over Petelgeuse is `adv_ef_invisible_big_dark_smoke` and the undead's aura `adv_ef_invisible_dark_smoke` (docs/notes/ch6-manual-pass.md); the yellow-white burst is still unplaced (starburst texture of attack_01 / flash03).

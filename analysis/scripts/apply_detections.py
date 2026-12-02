@@ -451,6 +451,10 @@ def apply_shown_cards(lines, speaker_fam, tagged, stats):
         # is on screen on 86% / 93% of such lines that have a confident reading); a label from the run that emptied
         # a line stays
         if not cast and (not spk or src.get('empty_settled') or picture or still):
+            # nobody on screen, decided here: say so, or the viewer (which falls back to the speaker's card on a rebuilt
+            # line with no `shown`) draws a card over the still / black screen (chapter 6, 2026-12-02: 42 lines)
+            src['shown'] = 'empty'
+            stats['empty'] += 1
             continue
         src.pop('shown', None)
         pick, motion, by = None, '', None

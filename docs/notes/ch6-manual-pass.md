@@ -69,7 +69,19 @@ bubbles right; the 6041 still lines match after the `ch6-shown` fix. Not played 
 
 ## Left open
 
-- The yellow-white impact burst (6025:33, 6042:141, 6042:362, 6262:231-232) is not in the effect library: no command.
-- The purple lightning over Petelgeuse (6262:34936) is an unidentified effect; the line has a black background.
-- 59 unread hidden bubbles; the 42 cards of `ch6-shown`-type lines in chapters 4-5 (above).
+- The yellow-white impact burst (6025:33, 6042:141, 6042:362, 6262:231-232): its starburst texture is `ADV_ef_flash_add_03`,
+  used by `adv_ef_attack_01` / `adv_ef_foot_attack_01` / flash01 / flash03 (extracted to `bgfx`). None has a library onset,
+  so none is put on a line; which prefab and slot it is stays open.
+- 59 unread hidden bubbles.
+
+## Resolved afterwards (2026-12-02)
+
+- The purple lightning over Petelgeuse (6262:34936) is `adv_ef_invisible_big_dark_smoke`: the library capture cl_lib_b01
+  226-231 s draws the same tendrils as st_wSvaVgkh4ng 1015.6-1017.2. The aura of the undead Petelgeuse (6163:89,
+  st_41C-27Qo9xY 429-431 s) is `adv_ef_invisible_dark_smoke` (cl_lib_b01 250-256 s). Both are `playfx` command overrides
+  (tag `ch6-fx-smoke`), applied with `--relock`; only `command` moved.
+- Viewer bug (no card, no detection: the speaker's card was drawn): fixed in code. `apply_shown_cards` marks such lines
+  `_src.shown='empty'`; `matcher_rules` marks settled "nobody" lines `shown='tags'`. 41 lines in chapters 4-5 had to be
+  emptied by `nobody-unshown` overrides. Published data moved only in `msg_character`, `talk_chara` and the cards' `character`/`motion`.
+- Names: 38 `name-fix-locked` overrides (エルサ in chapter 1; スハル, パトラッシコ, 三ミ in chapters 4-5).
 - Chapter 6 was not played in the viewer end to end.
