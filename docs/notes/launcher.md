@@ -47,7 +47,8 @@ the prefabs' RectTransforms converted to a top-left origin.
   - section cards (`img_section_base_01`: route 24 #b8afbe, title 32, thumbnail 324 x 136 in `img_section_frame`, scene
     count, Clear label) in two columns, in story order (`byStory`), scrolling.
 
-  Replaced on 2026-11-19 by the chapter chart (`docs/notes/viewer-locks-chart.md`). A card opens the
+  Replaced on 2026-11-19 by the chapter chart (`docs/notes/viewer-locks-chart.md`); restyled on 2026-12-02 with the
+  client's pictures, and the scene list replaced by a full-screen flowchart (`docs/notes/story-select-redesign.md`). A card opens the
   section's detail as a dialog: あらすじ (index `summary`), はじめから, and a scene list (`sceneStarts`, as in the old
   menu).
 - **Home character** (`menu_home_chara_ui` / `menu_home_chara_cell`): `bg_common_01` and the title bar, an interactive

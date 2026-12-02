@@ -77,6 +77,8 @@ analysis/scripts/build_chapter.sh 2
 .venv/Scripts/python.exe -I -X utf8 viewer/tools/extract_gallery.py --workers 4
 # the select screens' thumbnails, section backgrounds and list faces (after build_data.py or extract_gallery.py)
 .venv/Scripts/python.exe -I -X utf8 viewer/tools/extract_thumbs.py
+# the story screens' client pictures (ADV_CH chapter diamonds, adv_sc scene thumbnails) and the flowchart grid (after build_data.py)
+.venv/Scripts/python.exe -I -X utf8 viewer/tools/extract_story_ui.py
 # the home character's voices (all home cues; Whisper for the balloon text, GPU; hand fixes in viewer/tools/home_voice_fixes.json)
 .venv/Scripts/python.exe -I -X utf8 viewer/tools/extract_home_voices.py
 # a gallery card's voices for the picture viewer (BattleCardVoice list + battle voices; after extract_gallery.py)

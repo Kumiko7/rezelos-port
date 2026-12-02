@@ -23,6 +23,8 @@ import {
 } from './ui.js';
 
 const SAVE_KEY = 'rezelos.saves', PROGRESS_KEY = 'rezelos.progress';
+// the story select's and the section select's background (the client's memory door, as in its story screens)
+const STORY_BG = 'home_bg002a_memory_door';
 const SLOTS = 12;
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
@@ -135,6 +137,11 @@ export class Shell {
     // the progression locks (progress.js): sections, choice keys, chapters, kept in the progress store
     this.prog = new Progression(progression, this.story, this.chapters, this.progress, () => store.set(PROGRESS_KEY, this.progress));
     this.sectionBgs ||= {};
+    // the story select's pictures and the scene grid (extract_story_ui.py)
+    json('/data/scene_chart.json').then(c => {
+      this.chart = c ? { sections: c.sections || {}, thumbs: new Set(c.thumbs || []), chapters: new Set(c.chapters || []),
+                         scripted: c.scripted || {} } : null;
+    });
     // each home look's card face (extract_thumbs.py: model_faces.json -> gallery/thumb); fetched with the list's first use
     this.modelFaces = json('/data/model_faces.json').then(x => x || {});
     this.bgmList ||= [settings.homeBgm];
@@ -197,11 +204,11 @@ export class Shell {
   async warmStory() {
     const chapters = this.chapters.filter(c => c.id !== 99);
     const focus = chapters.find(c => c.id === (this.progress.last?.chapter ?? 1)) || chapters[0];
-    const thumbs = await Promise.all(chapters.map(ch => this.chapterBg(ch).then(n => this.thumbUrl(n))));
+    const thumbs = await Promise.all(chapters.map(ch => this.chapterPic(ch) || this.chapterBg(ch).then(n => this.thumbUrl(n))));
     const ui = ['img_adv_quest_caption_base', 'img_adv_quest_base_01', 'img_adv_quest_base_02', 'img_adv_quest_base_03',
       'img_adv_quest_label', 'ic_lock_01', 'ic_back', 'ic_home', 'img_section_base_01', 'img_section_base_02', 'ic_anim_tag',
       'ic_chart', 'img_end_line', 'img_base_title_02', 'menu_home_chara_selecting'].map(n => `/ui/${n}.png`);
-    const bg = focus ? `/bg/${await this.chapterBg(focus)}.png` : null;
+    const bg = focus ? `/bg/${STORY_BG}.png` : null;
     const load = u => PIXI.Texture.fromURL(u).then(tx => tx.baseTexture).catch(() => null);
     const bts = (await Promise.all([...thumbs, ...ui].map(load))).filter(Boolean);
     const bgBt = bg && await load(bg);
@@ -280,6 +287,7 @@ export class Shell {
     const old = this.current;
     this.closeDialogs();
     const build = { home: () => this.buildHome(), story: () => this.buildStory(...args), sections: () => this.buildSections(...args),
+                    chart: () => this.buildChart(...args),
                     chara: () => this.buildChara(), gallery: () => this.buildGallery() }[name];
     const next = await build();
     if (old) {
@@ -355,6 +363,20 @@ export class Shell {
 
   // a background's small picture (bg_thumb, extract_thumbs.py) where there is one, else the full one
   thumbUrl(name) { return this.thumbs?.has(name) ? `/bg_thumb/${name}.jpg` : `/bg/${name}.png`; }
+
+  // the client's story pictures (extract_story_ui.py): a chapter's diamond (ADV_CH_NN), a scene's thumbnail (adv_sc_<id>);
+  // null where the bundles have none (the caller falls back to a background)
+  chapterPic(ch) { return this.chart?.chapters?.has(ch.id) ? `/ui/story/ch/${ch.id}.jpg` : null; }
+  scenePic(id) { return this.chart?.thumbs?.has(id) ? `/ui/story/sc/${id}.jpg` : null; }
+  // a section's picture: its root scene's thumbnail (the first one it has), else its first background
+  sectionPic(s) {
+    const pos = this.chart?.sections?.[s.id] || {};
+    const scenes = [...(s.scenes || [])].sort((a, b) => (pos[b.id]?.[2] || 0) - (pos[a.id]?.[2] || 0));
+    for (const x of scenes) { const u = this.scenePic(x.id); if (u) return Promise.resolve(u); }
+    return this.bgOf(s).then(n => (n ? this.thumbUrl(n) : null));
+  }
+  // the scenes of a section seen in play (progress.scenes[sid]: scene numbers)
+  seenScenes(s) { return new Set(this.progress.scenes?.[s.id] || []); }
 
   // ---- the home character: actual Live2D models from the story viewer ----
   // slot: -1 a single look at live2d_root; 0 / 1 a pair card's left / right model (live2d_root2_left / _right, PAIR_DX
@@ -820,8 +842,7 @@ export class Shell {
     const chapters = this.chapters.filter(c => c.id !== 99);
     let focus = Math.max(0, chapters.findIndex(c => c.id === (focusId ?? this.progress.last?.chapter ?? 1)));
     const view = new PIXI.Container();
-    const bgHolder = new PIXI.Container();
-    view.addChild(bgHolder);
+    view.addChild(cover(`/bg/${STORY_BG}.png`, { dim: 0.12 }));
     const f = frame();
     view.addChild(f);
     const screen = { view };
@@ -843,7 +864,11 @@ export class Shell {
     catTxt.view.x = -20;
     const capTitle = labelAt(cap, '', 25 + 689 / 2, -100, { size: 43, color: '#eef3f5', w: 689, align: 'left' });
     const capEx = labelAt(cap, '', 27 + 721 / 2, 11, { size: 31, color: '#bee3f2', w: 721, h: 117, align: 'left', font: 'DB', wrap: true });
-    const capClear = labelAt(cap, '', 28 + 600 / 2, 110, { size: 32, color: '#7fbdd6', w: 600, align: 'left', font: 'B' });
+    // 章END到達ルート数 and its count, a crown before it once every END is reached (adv_select_cell: ic_complete)
+    const capClear = labelAt(cap, '', 28 + 420 / 2, 110, { size: 32, color: '#7fbdd6', w: 420, align: 'left', font: 'B' });
+    const capCrown = imgAt('ic_complete', 470, 108, 48, 33);
+    cap.addChild(capCrown);
+    const capCount = labelAt(cap, '', 500 + 200 / 2, 110, { size: 32, color: '#ffffff', w: 200, align: 'left', font: 'B' });
     f.addChild(cap);
     // the title bar (root_title: img_base_title_01, 257 down)
     const bar = new PIXI.Container();
@@ -888,15 +913,12 @@ export class Shell {
       capEx.set(!this.playable(ch) ? '未収録：このチャプターのストーリーデータはまだ復元されていません。'
         : locked ? `${t('adv_select_cell_lock_condition')}：${this.prog.chapterLockTexts(ch).join(' ')}`
         : clean(ch.sections?.[0]?.summary || '').replace(/\n/g, ''));
-      const cleared = secs.filter(s => this.progress.cleared[s.id]).length;
-      capClear.set(this.playable(ch) ? `クリア済みセクション　${cleared}/${secs.length}` : '');
-      this.chapterBg(ch).then(name => {
-        if (focus !== chapters.indexOf(ch) || view.destroyed) return;
-        const nb = cover(`/bg/${name}.png`, { dim: 0.25 });
-        nb.alpha = 0;
-        bgHolder.addChild(nb);
-        tween(300, k => { nb.alpha = k; }).then(() => { while (bgHolder.children.length > 1) bgHolder.removeChildAt(0).destroy({ children: true }); });
-      });
+      const ends = secs.filter(s => s.end), reached = ends.filter(s => this.progress.cleared[s.id]).length;
+      const shown = this.playable(ch) && ends.length;
+      capClear.set(shown ? '章END到達ルート数' : '');
+      capCount.set(shown ? `${reached}/${ends.length}` : '');
+      capCrown.visible = !!shown;
+      capCrown.alpha = shown && reached === ends.length ? 1 : 0.35;
       if (instant) { y = target; layout(); }
     };
     const tick = () => { if (Math.abs(target - y) > 0.001) { y += (target - y) * 0.2; layout(); } };
@@ -950,9 +972,10 @@ export class Shell {
     thumb.addChild(mask);
     thumb.mask = mask;
     face.addChild(thumb);
-    this.chapterBg(ch).then(name => {
+    const pic = this.chapterPic(ch);
+    (pic ? Promise.resolve(pic) : this.chapterBg(ch).then(name => this.thumbUrl(name))).then(url => {
       if (v.destroyed) return;
-      const s = PIXI.Sprite.from(this.thumbUrl(name));
+      const s = PIXI.Sprite.from(url);
       const fit = () => { if (s.destroyed) return; const k = 360 / Math.min(s.texture.width, s.texture.height); s.scale.set(k); s.anchor.set(0.5); };
       if (s.texture.valid) fit(); else s.texture.once('update', fit);
       thumb.addChild(s);
@@ -997,6 +1020,105 @@ export class Shell {
     if (home) mk('ic_home', VIS_X0 + VIS_W - 106.5, () => this.show('home'), 'cancel');
   }
 
+  // Panning and zoom over a chart map (the section select, the flowchart): drag (DOM pointer events, so a drag that starts
+  // on a cell pans too; past 12 px the cell's tap is cancelled), two fingers pinch, the wheel scrolls (Shift: across),
+  // Ctrl + wheel or + / - zoom, arrows pan.
+  // bounds: the map's extent in its own units; opts: top, viewH (the window in frame units), zoom, start(map, zoom, top, viewH)
+  // places the map before the first clamp. Returns { list, keys, leave, zoom(), focus(x, y) }
+  mapControls(f, map, bounds, opts) {
+    const { top: TOP, viewH: VIEW_H } = opts;
+    let zoom = opts.zoom ?? 1.15;
+    const clamp = () => {
+      zoom = Math.max(0.3, Math.min(1.5, zoom));
+      map.scale.set(zoom);
+      const w = (bounds.x1 - bounds.x0) * zoom, h = (bounds.y1 - bounds.y0) * zoom;
+      const left = VIS_X0, right = VIS_X0 + VIS_W;
+      map.x = w <= VIS_W ? (left + right) / 2 - (bounds.x0 + bounds.x1) / 2 * zoom
+        : Math.min(left - bounds.x0 * zoom, Math.max(right - bounds.x1 * zoom, map.x));
+      map.y = h <= VIEW_H ? TOP + VIEW_H / 2 - (bounds.y0 + bounds.y1) / 2 * zoom
+        : Math.min(TOP - bounds.y0 * zoom, Math.max(TOP + VIEW_H - bounds.y1 * zoom, map.y));
+    };
+    const zoomAt = (k, fx = FW / 2, fy = TOP + VIEW_H / 2) => {
+      const mx = (fx - map.x) / zoom, my = (fy - map.y) / zoom;
+      zoom *= k;
+      zoom = Math.max(0.3, Math.min(1.5, zoom));
+      map.x = fx - mx * zoom; map.y = fy - my * zoom;
+      clamp();
+    };
+    opts.start?.(map, zoom, TOP, VIEW_H);
+    clamp();
+    const canvas = this.app.view;
+    const toFrame = e => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W / f.scale.x - f.x / f.scale.x, y: (e.clientY - r.top) / r.height * H / f.scale.y - f.y / f.scale.y }; };
+    const ptrs = new Map();
+    let pinch = null, vel = { x: 0, y: 0 }, last = 0;
+    const down = e => {
+      if (this.dialogs.length || e.button === 2) return;
+      ptrs.set(e.pointerId, toFrame(e));
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: zoom }; }
+      vel = { x: 0, y: 0 };
+    };
+    const move = e => {
+      if (!ptrs.has(e.pointerId)) return;
+      const p = toFrame(e), o = ptrs.get(e.pointerId);
+      ptrs.set(e.pointerId, p);
+      if (pinch && ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()];
+        const k = pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / Math.max(1, pinch.d) / zoom;
+        zoomAt(k, (a.x + b.x) / 2, (a.y + b.y) / 2);
+        return;
+      }
+      map.x += p.x - o.x; map.y += p.y - o.y;
+      const now = performance.now();
+      vel = { x: (p.x - o.x) / Math.max(1, now - last) * 16, y: (p.y - o.y) / Math.max(1, now - last) * 16 };
+      last = now;
+      clamp();
+    };
+    const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; };
+    canvas.addEventListener('pointerdown', down);
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    const tick = () => {
+      if (ptrs.size || (Math.abs(vel.x) < 0.2 && Math.abs(vel.y) < 0.2)) return;
+      map.x += vel.x; map.y += vel.y; vel.x *= 0.92; vel.y *= 0.92;
+      clamp();
+    };
+    PIXI.Ticker.shared.add(tick);
+    const screen = {};
+    screen.list = { wheel: (dy, e) => {
+      if (e?.ctrlKey) { zoomAt(dy > 0 ? 1 / 1.1 : 1.1); return; }
+      if (e?.shiftKey) map.x -= dy; else map.y -= dy;
+      clamp();
+    } };
+    screen.keys = e => {
+      const step = 160;
+      if (e.key === '+' || e.key === '=') zoomAt(1.15);
+      else if (e.key === '-') zoomAt(1 / 1.15);
+      else if (e.key === 'ArrowUp') map.y += step;
+      else if (e.key === 'ArrowDown') map.y -= step;
+      else if (e.key === 'ArrowLeft') map.x += step;
+      else if (e.key === 'ArrowRight') map.x -= step;
+      else return false;
+      clamp();
+      return true;
+    };
+    screen.leave = () => {
+      PIXI.Ticker.shared.remove(tick);
+      canvas.removeEventListener('pointerdown', down);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+    };
+    screen.zoom = () => zoom;
+    // centre a point of the map in the window (glides there)
+    screen.focus = (x, y) => {
+      const tx = FW / 2 - x * zoom, ty = TOP + VIEW_H / 2 - y * zoom, x0 = map.x, y0 = map.y;
+      vel = { x: 0, y: 0 };
+      tween(260, k => { map.x = x0 + (tx - x0) * k; map.y = y0 + (ty - y0) * k; clamp(); });
+    };
+    return screen;
+  }
+
   // ======================================================================================================================
   // SECTIONS: the chapter's chart (adv_section_select_ui: ScrollViewSections, cells adv_section_part_ui_01 / _02 for IF routes)
   //
@@ -1009,8 +1131,7 @@ export class Shell {
   async buildSections(ch) {
     const SX = 290, SY = 325, Y0 = 100, CW = 525, CH = 262, END_Y = 264;
     const view = new PIXI.Container();
-    const name = await this.chapterBg(ch);
-    view.addChild(cover(`/bg/${name}.png`, { dim: 0.45 }));
+    view.addChild(cover(`/bg/${STORY_BG}.png`, { dim: 0.12 }));
     const f = frame();
     view.addChild(f);
     const P = this.prog;
@@ -1059,7 +1180,7 @@ export class Shell {
       if (!playable.has(s.id)) { this.toast('未収録：このセクションはまだ復元されていません'); return; }
       if (!P.sectionOpen(s)) { this.openCondition(s); return; }
       this.remember(s);
-      this.openSection(s);
+      this.show('chart', s);
     };
     for (const s of nodes) {
       const p = at(s);
@@ -1086,105 +1207,28 @@ export class Shell {
     head.addChild(imgAt('img_base_title_02', 0, 0, 1010, 184));
     head.addChild(imgAt('fill', 0, -10, 956, 2, { tint: 0x888692 }));
     labelAt(head, this.chapterTitle(ch), 0, -50, { size: 40, color: '#eff4f6', w: 920 });
+    // each count with a crown once it is full (ic_complete)
     const row = (title, n, max, y) => {
       labelAt(head, title, -449 + 150, y, { size: 32, color: '#b6adbc', w: 300, align: 'left', font: 'DB' });
       labelAt(head, `${n}/${max}`, -139.3 + 136, y, { size: 32, color: n === max && max ? '#34ffdb' : '#b6adbc', w: 272, align: 'left', font: 'DB' });
+      if (max && n === max) head.addChild(imgAt('ic_complete', 30, y - 2, 42, 29));
     };
     row(t('adv_section_chart_txt_chapter_end'), ends.filter(cleared).length, ends.length, 22);
     row(t('adv_section_chart_txt_complete_num'), secs.filter(cleared).length, secs.length, 61);
     f.addChild(head);
     this.backButtons(f, () => this.show('story', ch.id));
 
-    // ---- panning and zoom: drag (DOM pointer events, so a drag that starts on a cell pans too; past 12 px the cell's tap is
-    // cancelled), two fingers pinch, the wheel scrolls (Shift: across), Ctrl + wheel or + / - zoom, arrows pan
+    // ---- panning and zoom (mapControls)
     const xs = nodes.map(s => at(s).x), ys = nodes.map(s => at(s).y);
     const bounds = { x0: Math.min(...xs, 0) - CW / 2 - 300, x1: Math.max(...xs, 0) + CW / 2 + 300,
                      y0: Math.min(...ys, Y0) - CH / 2 - 240, y1: Math.max(...ys, Y0) + END_Y + 240 };
     const TOP = 400, VIEW_H = FH - TOP - 200;                 // the map's window under the header, above the back buttons
-    let zoom = 1.15;
-    const clamp = () => {
-      zoom = Math.max(0.3, Math.min(1.5, zoom));
-      map.scale.set(zoom);
-      const w = (bounds.x1 - bounds.x0) * zoom, h = (bounds.y1 - bounds.y0) * zoom;
-      const left = VIS_X0, right = VIS_X0 + VIS_W;
-      map.x = w <= VIS_W ? (left + right) / 2 - (bounds.x0 + bounds.x1) / 2 * zoom
-        : Math.min(left - bounds.x0 * zoom, Math.max(right - bounds.x1 * zoom, map.x));
-      map.y = h <= VIEW_H ? TOP + VIEW_H / 2 - (bounds.y0 + bounds.y1) / 2 * zoom
-        : Math.min(TOP - bounds.y0 * zoom, Math.max(TOP + VIEW_H - bounds.y1 * zoom, map.y));
-    };
-    const zoomAt = (k, fx = FW / 2, fy = TOP + VIEW_H / 2) => {
-      const mx = (fx - map.x) / zoom, my = (fy - map.y) / zoom;
-      zoom *= k;
-      zoom = Math.max(0.3, Math.min(1.5, zoom));
-      map.x = fx - mx * zoom; map.y = fy - my * zoom;
-      clamp();
-    };
-    // open on the section last played, else the root (firstRootPosY: near the top)
-    const focus = byId.get(lastId) || nodes.find(s => s.root) || nodes[0];
-    if (focus) { const p = at(focus); map.x = FW / 2 - p.x * zoom; map.y = TOP + (byId.has(lastId) ? VIEW_H * 0.4 : CH / 2 * zoom + 32) - p.y * zoom; }
-    clamp();
-    const canvas = this.app.view;
-    const toFrame = e => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W / f.scale.x - f.x / f.scale.x, y: (e.clientY - r.top) / r.height * H / f.scale.y - f.y / f.scale.y }; };
-    const ptrs = new Map();
-    let pinch = null, vel = { x: 0, y: 0 }, last = 0;
-    const down = e => {
-      if (this.dialogs.length || e.button === 2) return;
-      ptrs.set(e.pointerId, toFrame(e));
-      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: zoom }; }
-      vel = { x: 0, y: 0 };
-    };
-    const move = e => {
-      if (!ptrs.has(e.pointerId)) return;
-      const p = toFrame(e), o = ptrs.get(e.pointerId);
-      ptrs.set(e.pointerId, p);
-      if (pinch && ptrs.size === 2) {
-        const [a, b] = [...ptrs.values()];
-        const k = pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / Math.max(1, pinch.d) / zoom;
-        zoomAt(k, (a.x + b.x) / 2, (a.y + b.y) / 2);
-        return;
-      }
-      map.x += p.x - o.x; map.y += p.y - o.y;
-      const now = performance.now();
-      vel = { x: (p.x - o.x) / Math.max(1, now - last) * 16, y: (p.y - o.y) / Math.max(1, now - last) * 16 };
-      last = now;
-      clamp();
-    };
-    const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; };
-    canvas.addEventListener('pointerdown', down);
-    window.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', up);
-    window.addEventListener('pointercancel', up);
-    const tick = () => {
-      if (ptrs.size || (Math.abs(vel.x) < 0.2 && Math.abs(vel.y) < 0.2)) return;
-      map.x += vel.x; map.y += vel.y; vel.x *= 0.92; vel.y *= 0.92;
-      clamp();
-    };
-    PIXI.Ticker.shared.add(tick);
-    const screen = { view };
-    screen.list = { wheel: (dy, e) => {
-      if (e?.ctrlKey) { zoomAt(dy > 0 ? 1 / 1.1 : 1.1); return; }
-      if (e?.shiftKey) map.x -= dy; else map.y -= dy;
-      clamp();
-    } };
-    screen.keys = e => {
-      const step = 160;
-      if (e.key === '+' || e.key === '=') zoomAt(1.15);
-      else if (e.key === '-') zoomAt(1 / 1.15);
-      else if (e.key === 'ArrowUp') map.y += step;
-      else if (e.key === 'ArrowDown') map.y -= step;
-      else if (e.key === 'ArrowLeft') map.x += step;
-      else if (e.key === 'ArrowRight') map.x -= step;
-      else return false;
-      clamp();
-      return true;
-    };
-    screen.leave = () => {
-      PIXI.Ticker.shared.remove(tick);
-      canvas.removeEventListener('pointerdown', down);
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', up);
-      window.removeEventListener('pointercancel', up);
-    };
+    const screen = this.mapControls(f, map, bounds, { top: TOP, viewH: VIEW_H, zoom: 1.15, start: (map, zoom) => {
+      // open on the section last played, else the root (firstRootPosY: near the top)
+      const focus = byId.get(lastId) || nodes.find(s => s.root) || nodes[0];
+      if (focus) { const p = at(focus); map.x = FW / 2 - p.x * zoom; map.y = TOP + (byId.has(lastId) ? VIEW_H * 0.4 : CH / 2 * zoom + 32) - p.y * zoom; }
+    } });
+    screen.view = view;
     screen.map = map;
     screen.enter = () => clip('adv_section_select_ui_entry', { safe_area: f });
     return screen;
@@ -1222,9 +1266,9 @@ export class Shell {
     face.addChild(th);
     const covered = !playable || !open;
     if (!covered) {
-      this.bgOf(s).then(name => {
-        if (v.destroyed || !name) return;
-        const sp = PIXI.Sprite.from(this.thumbUrl(name));
+      this.sectionPic(s).then(url => {
+        if (v.destroyed || !url) return;
+        const sp = PIXI.Sprite.from(url);
         const fit = () => { if (sp.destroyed) return; const k = Math.max(324 / sp.texture.width, 136 / sp.texture.height); sp.scale.set(k); sp.anchor.set(0.5); };
         if (sp.texture.valid) fit(); else sp.texture.once('update', fit);
         th.addChildAt(sp, 1);
@@ -1255,11 +1299,17 @@ export class Shell {
     if (covered) btn.alpha = 0.5;
     face.addChild(btn);
     if (playable && this.progress.cleared[s.id]) {
-      const b = new PIXI.Container();
-      b.position.set(-196, -40);
-      b.addChild(imgAt('img_adv_quest_label', 0, 0, 150, 40));
-      labelAt(b, 'Clear', 0, -2, { size: 26, color: '#5b4f86', w: 140 });
-      face.addChild(b);
+      // Complete (every scene seen) in gold over the thumbnail's corner, as the client's section cells; else the Clear badge
+      const seen = this.seenScenes(s);
+      const nums = this.chart?.scripted?.[s.id] || s.scenes?.map(x => x.num) || [];
+      if (nums.length && nums.every(n => seen.has(n))) completeMark(face, -170, -26);
+      else {
+        const b = new PIXI.Container();
+        b.position.set(-196, -40);
+        b.addChild(imgAt('img_adv_quest_label', 0, 0, 150, 40));
+        labelAt(b, 'Clear', 0, -2, { size: 26, color: '#5b4f86', w: 140 });
+        face.addChild(b);
+      }
     }
     if (!playable) face.alpha = 0.75;
     button(v, onTap, { hit: new PIXI.Rectangle(-262, -131, 525, 262), press: face });
@@ -1347,40 +1397,251 @@ export class Shell {
     return v;
   }
 
-  // the section's detail (adv_section_detail_ui's content in a dialog): synopsis, start, a scene to start from
-  async openSection(s) {
+  // ======================================================================================================================
+  // FLOWCHART: a section's scenes (Stella.Scenes.ADVSectionChartMap: ScrollViewScenes, cells adv_scene_part_ui_01 / _02 for an
+  // IF route), full screen as the later client shows it (フローチャート, bg_common_01, スタートへ / 現在地 / 開放可能シーン, 次に進む).
+  //
+  // From the client: a scene sits on Settings.SceneParam's grid, x = 320 pos_x, y = 240 pos_y down (AdventureScene pos_x /
+  // pos_y, data/scene_chart.json); its cell is the hexagon img_thumbnail_mask (249 x 79 half-extents) with adv_sc_<id> in it,
+  // img_chart_frame_01 / _02 over it, the title bottom left, Complete top left (root_ic_upper_left), root_section_end 210
+  // below (img_end_line, END, the route), the wrap-up label 107 above (adv_section_wrap_up_cell: img_chart_challenge),
+  // NEXT (adv_scene_next) at root_next, adv_current_location_cover (img_now_place_frame) on the scene picked.
+  //
+  // Not from the client: the routes between scenes come from the script (a line of one scene branching into another:
+  // sceneEdges), since the server's next_scene_list is cached for one section only; the wrap-up label is the first line of
+  // the choice that leads into the scene (the server's own label text is not cached); a scene is open once seen, once one
+  // before it is seen, at the root, when the section is cleared, or with the story locks off; else it is ??? as in the client.
+  async buildChart(s) {
+    const SX = 320, SY = 240, END_Y = 210;
+    const view = new PIXI.Container();
+    view.addChild(cover('/ui/bg_common_01.png'));
+    const f = frame();
+    view.addChild(f);
     const { lines } = await this.sectionFile(s);
     const starts = sceneStarts(lines);
+    const edges = sceneEdges(lines);
+    const seen = this.seenScenes(s);
+    const pos = this.chart?.sections?.[s.id] || {};
     const scenes = s.scenes.filter(sc => starts.has(sc.num));
-    const d = this.dialog(this.sectionLabel(s), { width: 907, height: 1180 });
-    labelAt(d.body, t('adv_section_detail_synopsis'), 0, 30, { size: 36, color: '#51505a', w: 760 });
-    d.body.addChild(imgAt('img_line_01', 0, 62, 790, 4));
-    labelAt(d.body, clean(s.summary).replace(/\n/g, ''), 0, 160, { size: 34, color: '#51505a', w: 760, h: 170, font: 'DB', wrap: true, valign: 'top', align: 'left' });
-    labelAt(d.body, 'シーンから始める', 0, 290, { size: 36, color: '#51505a', w: 760 });
-    d.body.addChild(imgAt('img_line_01', 0, 322, 790, 4));
-    const list = new ScrollList({
-      x: -400, y: 340, w: 780, h: 520, rowH: 96, count: scenes.length,
-      build: i => {
-        const sc = scenes[i];
-        const row = new PIXI.Container();
-        const face = new PIXI.Container();
-        face.addChild(imgAt('btn_common_m_02', 390, 46, 760, 82));
-        labelAt(face, String(sc.num), 70, 40, { size: 34, color: '#8a84a0', w: 80, font: 'B' });
-        labelAt(face, clean(sc.name) || '—', 430, 40, { size: 34, color: '#51505a', w: 600, align: 'left', font: 'DB' });
-        row.addChild(face);
-        button(row, () => { this.closeDialogs(); this.startStory(s, starts.get(sc.num), { titleCard: true }); },
-          { hit: new PIXI.Rectangle(10, 5, 760, 82), press: face });
-        return row;
-      },
+    // scenes with no grid position (sections the master data does not list) go down one column in story order
+    const nodes = scenes.map((sc, i) => {
+      const p = pos[sc.id];
+      return { sc, x: SX * (p ? p[0] : 0), y: SY * (p ? p[1] : i), root: p ? !!p[2] : i === 0, end: p ? !!p[3] : !!sc.end,
+               ifRoute: p ? p[4] === 1 : /^IF/.test(sc.route || '') };
     });
-    d.body.addChild(list.view);
-    d.list = list;
-    const startBtn = commonButton('はじめから', () => { this.closeDialogs(); this.startStory(s, null, { titleCard: true }); }, { kind: 'purple', w: 380 });
-    startBtn.position.set(-200, 960);
-    const close = commonButton('閉じる', () => this.closeDialog(d), { w: 340 });
-    close.position.set(200, 960);
-    d.body.addChild(startBtn, close);
-    d.onClose = () => list.destroy();
+    const byNum = new Map(nodes.map(n => [n.sc.num, n]));
+    // the routes: the script's, else (a scene the script reaches from no other) the scene above it in its column, or the
+    // nearest scene of the row above
+    const links = [];
+    for (const n of nodes) {
+      const from = [...edges].filter(([, to]) => to.has(n.sc.num)).map(([a]) => byNum.get(a)).filter(Boolean);
+      if (!from.length && !n.root) {
+        const above = nodes.filter(o => o.y < n.y).sort((a, b) => (b.y - a.y) || (Math.abs(a.x - n.x) - Math.abs(b.x - n.x)));
+        if (above[0]) from.push(above[0]);
+      }
+      for (const a of from) links.push([a, n, edges.get(a.sc.num)?.get(n.sc.num) || null]);
+    }
+    // an entry: the root, or a scene no other leads into (the master's root may be a scene the rebuild has no lines for:
+    // 1001's プロローグ, the anime opening)
+    for (const n of nodes) n.entry = n.root || !links.some(([, b]) => b === n);
+    const P = this.prog;
+    const open = n => !P.storyLocks || n.entry || seen.has(n.sc.num) || !!this.progress.cleared[s.id]
+      || links.some(([a, b]) => b === n && seen.has(a.sc.num));
+
+    // the title bar and the section under it
+    const bar = new PIXI.Container();
+    bar.addChild(imgAt('img_base_title_01', FW / 2, 110, 1480, 99));
+    labelAt(bar, t('adv_section_chart_txt_title'), FW / 2, 110, { size: 44, color: '#ffffff', w: 600 });
+    f.addChild(bar);
+    const done = nodes.filter(n => seen.has(n.sc.num)).length;
+    labelAt(f, this.sectionLabel(s), FW / 2, 196, { size: 34, color: '#51505a', w: 940, font: 'B' });
+    labelAt(f, `${t('adv_section_chart_txt_scene_clear')}　${done}/${nodes.length}`, FW / 2, 244, { size: 28, color: '#6c6878', w: 600, font: 'DB' });
+
+    const TOP = 280, PANEL = 380, VIEW_H = FH - TOP - PANEL;
+    const map = new PIXI.Container();
+    const lineG = new PIXI.Graphics(), cells = new PIXI.Container(), over = new PIXI.Container();
+    map.addChild(lineG, cells, over);
+    f.addChild(map);
+    const clipMask = fill(VIS_W, VIEW_H, 0xffffff);
+    clipMask.position.set(VIS_X0, TOP);
+    f.addChild(clipMask);
+    map.mask = clipMask;
+
+    // route lines (as the section chart's): down from the parent, across in the gap above the child's row, down into it
+    const W8 = 8, GREY = 0xdbe1ef, PASSED = 0x34ffdb;
+    const seg = (x0, y0, x1, y1, c) => {
+      lineG.beginFill(c);
+      if (x0 === x1) lineG.drawRect(x0 - W8 / 2, Math.min(y0, y1) - W8 / 2, W8, Math.abs(y1 - y0) + W8);
+      else lineG.drawRect(Math.min(x0, x1) - W8 / 2, y0 - W8 / 2, Math.abs(x1 - x0) + W8, W8);
+      lineG.endFill();
+    };
+    for (const pass of [false, true]) {
+      for (const [a, b] of links) {
+        const passed = seen.has(a.sc.num) && seen.has(b.sc.num);
+        if (passed !== pass) continue;
+        const col = passed ? PASSED : GREY;
+        if (a.x === b.x) seg(a.x, a.y, b.x, b.y, col);
+        else { const ym = b.y - SY / 2; seg(a.x, a.y, a.x, ym, col); seg(a.x, ym, b.x, ym, col); seg(b.x, ym, b.x, b.y, col); }
+      }
+      for (const n of nodes) if (n.end && seen.has(n.sc.num) === pass) seg(n.x, n.y, n.x, n.y + END_Y, pass ? PASSED : GREY);
+    }
+
+    // the scene to go on with (NEXT): the autosave's scene in this section, else the first open scene not seen, else the root
+    const auto = this.saves.auto;
+    const autoScene = auto?.section === s.id ? lines.find(x => x.scenario_id === auto.line)?._src?.scene : null;
+    const order = [...nodes].sort((a, b) => (a.y - b.y) || (a.x - b.x));
+    const next = byNum.get(autoScene) || order.find(n => open(n) && !seen.has(n.sc.num)) || order.find(n => n.entry) || order[0];
+    let picked = next;
+    let screen = null;
+    const nowFrame = imgAt('img_now_place_frame', 0, 0, 553, 218);
+    over.addChild(nowFrame);
+    const status = labelAt(f, '', FW / 2, FH - PANEL + 150, { size: 30, color: '#51505a', w: 940, font: 'DB' });
+    const pick = (n, focus = false) => {
+      picked = n;
+      nowFrame.position.set(n.x - 553 / 2, n.y - 218 / 2);     // (imgAt's offset: the sprite's top left)
+      status.set(`${n === next ? 'NEXT　' : ''}${open(n) ? clean(n.sc.name) || '—' : '???'}`);
+      if (focus) screen?.focus(n.x, n.y);
+    };
+    const go = n => {
+      if (!n || !open(n)) { this.toast(t('adv_section_chart_txt_lock')); return; }
+      const id = starts.get(n.sc.num);
+      this.startStory(s, id === lines[0]?.scenario_id ? null : id, { titleCard: true });
+    };
+
+    for (const n of nodes) {
+      const cell = this.sceneCell(s, n, { open: open(n), seen: seen.has(n.sc.num) }, () => (picked === n ? go(n) : pick(n)));
+      cell.position.set(n.x, n.y);
+      cells.addChild(cell);
+      if (n.end) {
+        const e = new PIXI.Container();
+        e.position.set(n.x, n.y + END_Y);
+        e.addChild(imgAt('img_end_line', 0, -2, 362, 22));
+        labelAt(e, t('adv_section_chart_txt_scene_end'), 0, -27, { size: 28, color: '#51505a', w: 330, font: 'B' });
+        labelAt(e, n.sc.route || '本編', 0, 27, { size: 28, color: '#51505a', w: 450, font: 'DB' });
+        cells.addChild(e);
+      }
+    }
+    // the wrap-up labels over the scenes a choice leads into
+    const wrapped = new Set();
+    for (const [, b, text] of links) {
+      if (!text || wrapped.has(b)) continue;
+      wrapped.add(b);
+      const w = new PIXI.Container();
+      w.position.set(b.x, b.y - 107);
+      w.addChild(imgAt('img_chart_challenge', 0, 0, 593, 78));
+      labelAt(w, text, 0, -11, { size: 30, color: '#fffeed', w: 446 });
+      over.addChild(w);
+    }
+    // NEXT (adv_scene_next) at the scene's left tip, bobbing
+    let bob = null;
+    if (next) {
+      const nx = new PIXI.Container();
+      nx.position.set(next.x - 262, next.y - 24);
+      nx.addChild(imgAt('img_next_02', 1, 12, 151, 137, { alpha: 0.5 }));
+      nx.addChild(imgAt('img_next_01', 0, 0, 143, 137));
+      labelAt(nx, t('adv_section_chart_txt_next_icon'), 0, -82, { size: 32, color: '#ffffff', w: 140, font: 'B' });
+      over.addChild(nx);
+      const y0 = nx.y;
+      bob = () => { nx.y = y0 + Math.sin(performance.now() / 380) * 6; };
+      PIXI.Ticker.shared.add(bob);
+    }
+
+    // the panel: スタートへ, 現在地, 開放可能シーン; the scene picked; 次に進む
+    const panel = new PIXI.Container();
+    panel.position.set(0, FH - PANEL);
+    const pb = fill(VIS_W, PANEL, 0xc9c4da, 0.9);
+    pb.position.set(VIS_X0, 0);
+    const pl = fill(VIS_W, 3, 0xffffff, 0.8);
+    pl.position.set(VIS_X0, 0);
+    panel.addChild(pb, pl);
+    f.addChild(panel);
+    f.addChild(status.view);
+    const unseenOpen = () => order.filter(n => open(n) && !seen.has(n.sc.num));
+    let cycle = -1;
+    const sub = (text, x, fn) => {
+      const b = new PIXI.Container();
+      const face = new PIXI.Container();
+      face.addChild(imgAt('btn_common_s_01', 0, 0, 300, 70));
+      labelAt(face, text, 0, -2, { size: 30, color: '#4a4953', w: 280, font: 'DB' });
+      b.addChild(face);
+      b.position.set(x, FH - PANEL + 70);
+      button(b, fn, { hit: new PIXI.Rectangle(-150, -35, 300, 70), press: face });
+      f.addChild(b);
+      return b;
+    };
+    sub(t('adv_section_chart_txt_to_start_btn'), FW / 2 - 330, () => { const r = order.find(n => n.entry) || order[0]; if (r) pick(r, true); });
+    sub(t('adv_section_chart_txt_location_btn'), FW / 2, () => { if (next) pick(next, true); });
+    const openBtn = sub(t('adv_section_chart_txt_openable_scene'), FW / 2 + 330, () => {
+      const list = unseenOpen();
+      if (!list.length) return;
+      cycle = (cycle + 1) % list.length;
+      pick(list[cycle], true);
+    });
+    if (!unseenOpen().length) openBtn.alpha = 0.5;
+    const goBtn = commonButton(t('adv_section_chart_txt_go_next_btn'), () => go(picked), { kind: 'purple', w: 460 });
+    goBtn.position.set(FW / 2, FH - PANEL + 250);
+    f.addChild(goBtn);
+    this.backButtons(f, () => this.show('sections', s.chapter));
+
+    const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
+    const bounds = { x0: Math.min(...xs, 0) - 249 - 260, x1: Math.max(...xs, 0) + 249 + 200,
+                     y0: Math.min(...ys, 0) - 80 - 180, y1: Math.max(...ys, 0) + END_Y + 160 };
+    screen = this.mapControls(f, map, bounds, { top: TOP, viewH: VIEW_H, zoom: 0.9, start: (m, zoom) => {
+      if (picked) { m.x = FW / 2 - picked.x * zoom; m.y = TOP + VIEW_H * 0.45 - picked.y * zoom; }
+    } });
+    if (picked) pick(picked);
+    const leave = screen.leave;
+    screen.leave = () => { leave(); if (bob) PIXI.Ticker.shared.remove(bob); };
+    const keys = screen.keys;
+    screen.keys = e => {
+      if (e.key === 'Enter' || e.key === ' ') { go(picked); return true; }
+      return keys(e);
+    };
+    screen.view = view;
+    screen.section = s;
+    screen.enter = () => clip('adv_section_select_ui_entry', { safe_area: f });
+    return screen;
+  }
+
+  // a flowchart cell (adv_scene_part_ui_01, _02 for an IF route): the scene's thumbnail (else the section's first
+  // background) in the hexagon, or ??? while it is not open
+  sceneCell(s, n, { open, seen }, onTap) {
+    const v = new PIXI.Container();
+    const face = new PIXI.Container();
+    v.addChild(face);
+    // img_thumbnail_mask: the hexagon (the prefab's points, y down)
+    const hex = [-186, -79, 189, -79, 249, -20, 185, 79, -189, 79, -249, 21];
+    const th = new PIXI.Container();
+    const mask = new PIXI.Graphics().beginFill(0xffffff).drawPolygon(hex).endFill();
+    th.addChild(mask);
+    th.mask = mask;
+    face.addChild(th);
+    if (open) {
+      const url = this.scenePic(n.sc.id);
+      (url ? Promise.resolve(url) : this.bgOf(s).then(b => (b ? this.thumbUrl(b) : null)).catch(() => null)).then(u => {
+        if (v.destroyed || !u) return;
+        const sp = PIXI.Sprite.from(u);
+        const fit = () => { if (sp.destroyed) return; const k = Math.max(400 / sp.texture.width, 160 / sp.texture.height); sp.scale.set(k); sp.anchor.set(0.5); };
+        if (sp.texture.valid) fit(); else sp.texture.once('update', fit);
+        th.addChildAt(sp, 1);
+      });
+      // a dark band under the title
+      const band = fill(500, 56, 0x000000, 0.35);
+      band.position.set(-250, 24);
+      th.addChild(band);
+    } else {
+      // adv_unknown_cover_01: black, ???
+      const c = fill(500, 200, 0x000000);
+      c.position.set(-250, -100);
+      th.addChild(c);
+      labelAt(th, '???', 0, 0, { size: 32, color: '#ffffff', w: 270 });
+    }
+    face.addChild(imgAt(n.ifRoute ? 'img_chart_frame_02' : 'img_chart_frame_01', 0, 0, 497, 160));
+    if (open) labelAt(face, clean(n.sc.name) || '—', 30, 52, { size: 30, color: '#ffffff', w: 400, align: 'left', font: 'DB' });
+    if (seen) completeMark(face, -150, -46);
+    if (open && n.sc.anime) face.addChild(imgAt('ic_anim_tag', 190, -50, 50, 24));
+    button(v, onTap, { hit: new PIXI.Polygon(hex), press: face });
+    return v;
   }
 
   // ======================================================================================================================
@@ -2262,7 +2523,14 @@ export class Shell {
   }
 
   // a line announcing a key (「…」の鍵を入手): the key is earned there
-  lineShown(section, line) { this.prog.onLine(section, line); }
+  // and the scene it is in is marked seen (the flowchart's Complete marks and NEXT)
+  lineShown(section, line) {
+    this.prog.onLine(section, line);
+    const num = line?._src?.scene;
+    if (num == null || !section) return;
+    const seen = (this.progress.scenes ||= {})[section.id] ||= [];
+    if (!seen.includes(num)) { seen.push(num); store.set(PROGRESS_KEY, this.progress); }
+  }
 
   openSaves(mode) {
     const d = this.dialog(mode === 'save' ? 'セーブ' : 'ロード', { height: 1700 });
@@ -2349,6 +2617,7 @@ export class Shell {
       return;
     }
     if (this.screen === 'sections') this.show('story');
+    else if (this.screen === 'chart') { click('cancel'); this.show('sections', this.current.section.chapter); }
     else if (this.screen && this.screen !== 'home' && this.screen !== 'game') { click('cancel'); this.show('home'); }
   }
 
@@ -2389,4 +2658,37 @@ export function sceneStarts(lines) {
   }
   for (const x of lines) if (x._src?.scene != null && !first.has(x._src.scene)) first.set(x._src.scene, x.scenario_id);
   return first;
+}
+
+// The routes between a section's scenes, from its script: scene a -> scene b when a line of a branches into a line of b.
+// The value is the choice's first line where a choice leads there (the flowchart's wrap-up label), else null.
+export function sceneEdges(lines) {
+  const by = new Map(lines.map(x => [x.scenario_id, x]));
+  const edges = new Map();
+  for (const x of lines) {
+    const a = x._src?.scene;
+    if (a == null) continue;
+    const choice = x.branch_list.length > 1;
+    for (const br of x.branch_list) {
+      const tr = br.transition_list?.[0];
+      if (!tr || tr.next_scenario_label === 'FINISH') continue;
+      const b = by.get(tr.next_scenario_id)?._src?.scene;
+      if (b == null || b === a) continue;
+      const m = edges.get(a) || new Map();
+      edges.set(a, m);
+      const text = choice ? (br.msg_quote_subject || br.msg_quote || '').split('\n')[0].replace(/[　\s]+$/, '') : '';
+      if (!m.has(b) || (text && !m.get(b))) m.set(b, text ? (text.length > 13 ? `${text.slice(0, 12)}…` : text) : null);
+    }
+  }
+  return edges;
+}
+
+// Complete in gold (the client's section and scene cells), its shadow under it
+function completeMark(parent, x, y) {
+  const c = new PIXI.Container();
+  c.position.set(x, y);
+  labelAt(c, 'Complete', 2, 3, { size: 30, color: '#3a2a10', w: 200, font: 'B' }).view.alpha = 0.6;
+  labelAt(c, 'Complete', 0, 0, { size: 30, color: '#f6dc8a', w: 200, font: 'B' });
+  parent.addChild(c);
+  return c;
 }

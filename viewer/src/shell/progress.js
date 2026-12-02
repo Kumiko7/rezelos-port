@@ -4,6 +4,7 @@
 //   progress.cleared[sid]   the section reached an END at least once
 //   progress.routes[sid]    the routes it was cleared on: the route_name of the scene the script ended in (本編, 本編：ユリウスVer.)
 //   progress.keys[kid]      the choice keys held (AdventureScenarioBranchCondition ids)
+//   progress.scenes[sid]    the scene numbers seen in play (shell.lineShown: the flowchart's Complete marks)
 //
 // Two options in the settings: settings.storyLocks (sections and choice options, on by default, as in the game) and
 // settings.chapterLocks (off by default: the game opened a chapter on a main-quest battle, which the viewer has none of).
@@ -175,7 +176,7 @@ export class Progression {
 
   // reset: everything the progression keeps (cleared sections, routes, keys, first viewings); the settings and save slots stay
   reset() {
-    for (const k of ['cleared', 'routes', 'keys', 'seen']) this.p[k] = {};
+    for (const k of ['cleared', 'routes', 'keys', 'seen', 'scenes']) this.p[k] = {};
     this.save();
   }
 }
