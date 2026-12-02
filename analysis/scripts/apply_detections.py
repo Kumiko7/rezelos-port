@@ -66,7 +66,7 @@ from matcher_rules import apply_matchers
 # line's motion blanked, and while open an apply may change motions there but stops on any other change. --relock
 # closes it (docs/notes/ch1-lock.md, "Motions only").
 LOCK = os.path.join(ARCHIVE, '..', 'analysis', 'overrides', 'ch1_lock.json')
-LOCKED = re.compile(r'ch00[0-7]_s\d+\.json$')        # chapters 0-1 (2026-11-18), chapter 2 (2026-11-22), chapter 3 (2026-11-23), chapter 4 (2026-11-29), chapter 5 (2026-12-01), chapter 6 (2026-12-02), chapter 7 (2026-12-02)
+LOCKED = re.compile(r'ch00[0-8]_s\d+\.json$')        # chapters 0-1 (2026-11-18), chapter 2 (2026-11-22), chapter 3 (2026-11-23), chapter 4 (2026-11-29), chapter 5 (2026-12-01), chapter 6 (2026-12-02), chapter 7 (2026-12-02), chapter 8 (2026-12-02)
 GROUPS_LOCKED = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'overrides', 'outfit_groups_locked.json')
 CARD_MIN, CARD_MARGIN = 0.6, 0.03
 OPEN_SET_MIN = 0.8                      # a pick from outside the line's cast families needs more. 0.65 when the open set
@@ -625,6 +625,8 @@ def apply_tint(lines, overlay, stats):
              for t in (b.get('transition_list') or [])[:1] if not t.get('next_scenario_label')}
     for x in lines:
         if x['scenario_id'] in after - tinted:
+            if any(t.startswith('profileset,') and t != 'profileset,off' for t in cell_tokens(x['command'][0])):
+                continue                    # an override already gives this line its own profile (8041:24)
             src = x.setdefault('_src', {})
             src.setdefault('data_command', list(x['command']))
             join_command(x['command'], 0, 'profileset,off')
@@ -1323,6 +1325,12 @@ def apply_links(lines, entries, stats):
         elif e.get('drop'):
             y = find_line(by_key, e['drop'], stats, 'dropped target')
             keep = [b for b in x['branch_list'] if (b.get('transition_list') or [{}])[0].get('next_scenario_id') != (y or {}).get('scenario_id')]
+            if y and 'branch' in e and len(keep) != len(x['branch_list']) - 1:
+                # two branches lead to the target (a copy merged into it, a hidden line put in front of the other one):
+                # 'branch' says which of them goes (2026-12-02, 8059:60, 91, 197, 8313:53)
+                # (the branch may still name a line the build merged into the target later: it goes by its index)
+                b = x['branch_list'][e['branch']]
+                keep = [c for c in x['branch_list'] if c is not b]
             if not y or len(keep) != len(x['branch_list']) - 1:
                 stats['drop: no such branch'] += 1
                 print('override: no branch to drop', e['section'], x['scenario_id'], e['drop'])

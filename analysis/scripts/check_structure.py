@@ -19,7 +19,8 @@ import glob, json, os, re, sys
 from collections import Counter, deque
 from difflib import SequenceMatcher
 
-KNOWN_MISSING = {(1001, 20), (1026, 24)}          # in no recording (findings.md)
+KNOWN_MISSING = {(1001, 20), (1026, 24),          # in no recording (findings.md)
+                 (8012, 2010)}                     # 剣聖讃歌, behind key 104001: no recording takes that option (ch8-manual-pass.md)
 UI_WORDS = ('チュートリアル', '閉じる', 'SWIPE', 'LOG', 'AUTO', 'SKIP')
 CHECKS = ['c1_ids', 'c1_trans', 'c2_unreach', 'c2_dropped', 'c2_cycle', 'c3a_replay', 'c3b_routes', 'c3c_same_path',
           'c4_empty_label', 'c4_same_label', 'c4_no_reply', 'c4_garbage', 'c4_halfwidth', 'c4_mismatch',

@@ -1312,3 +1312,11 @@ ezelos`.
 - An effect seen in a recording that lacks the next (hidden) bubble lands on the line before it, 5 s into the line:
   10 doubles in chapter 6, rejected by hand; `fx_review.py whites` now assigns a white before a line's text to that line.
 - Fixed 2026-12-02: the viewer's speaker-card fallback no longer fires on lines with no card and no detection (`shown='empty'`); the purple lightning over Petelgeuse is `adv_ef_invisible_big_dark_smoke` and the undead's aura `adv_ef_invisible_dark_smoke` (docs/notes/ch6-manual-pass.md); the yellow-white burst is still unplaced (starburst texture of attack_01 / flash03).
+
+## Chapter 8 manual pass and lock (2026-12-02)
+
+Chapter 8 (第3章, 36 sections) is locked; details in `docs/notes/ch8-manual-pass.md`. New facts: a white fog vignette washes out
+`detect_bg`'s colour comparison (it chose the Crusch garden for ~320 lines in 8032-8034), so `bg_vignette.py` compares
+contrast-normalised side-strip structure instead; `apply_links` drop accepts a `branch` index for forks whose branches carry
+the same label; a twin only works after a dead-end pred. Open: 8013:106 (path-dependent fork), key 104001, beast Tarco card
+name, 14 held text fixes.
