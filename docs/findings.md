@@ -145,7 +145,7 @@ The prologue and every chapter 1 section are rebuilt with the video as the sourc
 | 1049 | 第13話 | 166 → 153 | 13 | 2 | 8 | 2 |
 | **total** | | 7265 → 6465 | 1008 | 25 | 248 | 74 |
 
-Sections that shrank held other sections' misfiled content on the server. Two scenes are in no recording: 1001 scene 20 and 1026 scene 24. The rebuild has not been played in the game client.
+Sections that shrank held other sections' misfiled content on the server. One scene is in no recording: 1026 scene 24. (1001 scene 20 is the anime opening adv_movie_10101, which straightbet's sb_wSUBxqpD8pI plays at 18.2 s; inserted as a clip line 2026-12-02.) The rebuild has not been played in the game client.
 
 ### Voices
 

@@ -151,6 +151,10 @@ the next line starts with its text, a few seconds before it; its bubble has no p
 - `to` (optional, 2026-11-29): the line the new one leads to, instead of where the branch led. Use it when the `after`
   line ends in FINISH and the inserted line's sighting is also a copy of an earlier line (a repeated reading the build
   merged into its first showing): a `links` entry names its line by sighting and would find the earlier copy.
+- `before` in place of `after` (2026-12-02): the new line opens the section. It goes first in the file (where the
+  player starts) and leads to the line named, which must be the section's first. `line.scene` gives its scene (else
+  the named line's), and `line.clip` makes it a clip line (`video`, no text, `_src.kind` movie). Used once: 1001's
+  scene 20, the anime opening adv_movie_10101, sighted by the audio matcher in sb_wSUBxqpD8pI at 18.2 s.
 - A missed **scene title card** is not a line override: `analysis/overrides/scene_cards.json` ({video: [{start, end,
   sec, scene, reason}]}) adds it to `scene_cards.py`'s output, and the section is rebuilt.
 - After a rebuild, `rekey_ids.py` leaves entries named by text (`"video": null`) alone and keeps every id of a
@@ -367,8 +371,9 @@ Choice by choice, the reasons are in the entries. `find_dead_ends.py` now lists 
 
 ### Open, for later
 
-- **The two scenes no recording covers:** 1001 scene 20 and 1026 scene 24 (`check_structure.py`'s known missing
-  scenes). They need another recording (S0) or the voice-pack skeleton as a lower tier (X5).
+- **The scene no recording covers:** 1026 scene 24 (`check_structure.py`'s known missing scenes). It needs another
+  recording (S0) or the voice-pack skeleton as a lower tier (X5). (1001 scene 20 is the prologue clip, inserted
+  2026-12-02 with `insert` `before`.)
 - **kan01's placement in the three-card cast.** The recording shows him smaller and lower than the viewer draws him
   (1001:69, compare scene 0.72). The model's client placement is worth a look.
 - **The bald thug of 1002:26:** no model found.

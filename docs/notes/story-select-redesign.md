@@ -90,10 +90,10 @@ the hood ears whole at 4011:33. Not checked: the section-end dialog's button (it
   sections open on black, which made most event chapters' diamonds and backgrounds black (913 now shows the amusement
   park). 108 sections still have nothing else.
 - **1001's prologue** (scene 20, adv_movie_10101, 1:22.8): sb_wSUBxqpD8pI plays it from 18.2 s (audio_residual.json,
-  movie, corr 0.99), and 1001's first line follows at 107 s. The insert (an `insert` override with `before`, a new mode
-  in `apply_inserts`) is ready but not applied: the chapter 8 manual pass was writing `lines.json` and
-  `apply_detections.py` at the time. The patch scripts were kept outside the repo; apply them once that pass is committed,
-  then the locked-chapter procedure (manual-overrides.md section 4) and check_structure's KNOWN_MISSING (1001, 20).
+  movie, corr 0.99), and 1001's first line follows at 107 s. Inserted as 1001's first line (id 139, an `insert`
+  override with `before`, a new mode in `apply_inserts`) once the chapter 8 pass was committed: diff_fields shows that
+  line alone (65944 compared, none changed), check_structure keeps its 2 hard errors, the second apply passes the lock.
+  The flowchart's プロローグ is now a scripted scene, and the section opens on the clip.
 - **Scenes the master data or the thumbnails list that no script has lines in** (chapters 1-8): 1001 scene 20
   (プロローグ, above), 1026 scene 24 (交渉, the root; known, no recording), 2517 scene 5100 (村へ, the section's END
   scene), 8012 scene 2010 (剣聖讃歌, known, behind key 104001). Thumbnails only, no master scene: 3031 scene 5010, and

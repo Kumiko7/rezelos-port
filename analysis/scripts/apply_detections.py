@@ -1467,6 +1467,38 @@ def apply_scene_tags(lines, entries, stats):
 CARRY = ('voice', 'bg_music', 'se')        # what a removed line hands on to its successor when that one has none
 
 
+def insert_first(lines, e, sec_id, stats):
+    """An 'insert' entry with "before": a line put ahead of the section's first line (apply_inserts)."""
+    y = find_line(line_keys(lines), e['before'], stats, 'insert anchor')
+    if not y:
+        return
+    if lines.index(y) != 0:
+        stats['insert: before a line that is not the first'] += 1
+        print('override: insert before', y['scenario_id'], 'on', e['section'], ': not the first line')
+        return
+    used = {x['scenario_id'] for x in lines}
+    nid = max(used) + 1
+    L = e['line']
+    new = json.loads(json.dumps({k: v for k, v in y.items() if k != '_src'}))
+    new.update(scenario_id=nid, uniq_id=sec_id * 100000000 + 10000 + nid, msg_character=L.get('msg_character', ''),
+               msg_text=L.get('msg_text', ''), character=L.get('character', ''), motion=L.get('motion', ''),
+               voice=L.get('voice', ''), video=L.get('clip', ''), bg_music='', se='', command=['', '', ''],
+               talk_chara=L.get('talk_chara', '0'))
+    if 'bg_picture' in L:
+        new['bg_picture'] = L['bg_picture']
+    br = json.loads(json.dumps(y['branch_list'][0]))
+    br.update(branch_id=0, gain_points=[0, 0, 0, 0], quote_voice='', type=0, msg_quote='', msg_quote_subject='')
+    br['transition_list'] = [dict(t, next_scenario_id=y['scenario_id'], next_section_id=0, next_scene_id=0,
+                                  next_scenario_label='') for t in (br.get('transition_list') or [])[:1]]
+    new['branch_list'] = [br]
+    new['_src'] = {'video': L['video'], 't': L['t'], 'scene': L.get('scene', (y.get('_src') or {}).get('scene')),
+                   'override': {'inserted': e['reason'], 'before': y['scenario_id']}}
+    if L.get('clip'):
+        new['_src']['kind'] = 'movie'
+    lines.insert(0, new)
+    stats['line inserted'] += 1
+
+
 def apply_inserts(lines, entries, sec_id, stats):
     """Lines the build lost, put back by hand ('insert' overrides, 2026-11-23): a line the OCR read in a recording that
     no published line holds (a junk row put the reading under assemble.good_unit's Japanese share; 8 units in all the
@@ -1476,8 +1508,16 @@ def apply_inserts(lines, entries, sec_id, stats):
     line's branch i: that branch now leads to it, and it leads where the branch led. Its scene is the after line's;
     music, sound and commands are empty (the music plays on). Entries apply in order, so a second insert can name the
     first as its after line (by the first's sighting). "to" (optional): the line the new one leads to instead. Applied
-    after the choices, before the links."""
+    after the choices, before the links.
+
+    "before" in place of "after" (2026-12-02): the new line opens the section, ahead of the line named (the section's
+    first): it goes first in the file, where the player starts, and leads to that line. Its scene is "line.scene" (else
+    the named line's), and "line.clip" makes it a clip line (video, no text: 1001's anime opening, scene 20, which the
+    build had no reading for)."""
     for e in entries:
+        if e.get('before'):
+            insert_first(lines, e, sec_id, stats)
+            continue
         x = find_line(line_keys(lines), e['after'], stats, 'insert anchor')
         if not x:
             continue
