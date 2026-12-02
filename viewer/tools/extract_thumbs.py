@@ -56,11 +56,13 @@ def first_bg(path):
     except (OSError, ValueError):
         return None
     lines = lines.get('lines', lines) if isinstance(lines, dict) else lines
-    for x in lines:
-        b = (x.get('bg_picture') or '').strip()
-        if b:
-            return b
-    return None
+    # the first picture past the plain black / white a section fades in from (439 sections open on adv_bg001_black, which
+    # left the event chapters' cells and backgrounds black); a section with nothing else keeps the plain one
+    names = [b for b in ((x.get('bg_picture') or '').strip() for x in lines) if b]
+    return next((b for b in names if b not in PLAIN), names[0] if names else None)
+
+
+PLAIN = {'adv_bg001_black', 'adv_bg001_white'}
 
 
 def main():

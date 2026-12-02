@@ -76,3 +76,26 @@ on a section whose choice leads into another scene.
 
 Checked in the preview: the synopsis on 2011's flowchart, セクション選択へ from the in-game menu to 2011's flowchart,
 the hood ears whole at 4011:33. Not checked: the section-end dialog's button (it makes the same call as the menu's).
+
+## Event chapters, the prologue clip, scenes not in the scripts (2026-12-02)
+
+- **Event chapters (910-920)** have no client pictures to find: no ADV_CH picture (bundles 01-08 only), no adv_sc
+  thumbnail for any of their scenes, no AdventureScene entry (no scenes, no grid: every section at 0, 0), and no cached
+  table that maps them to an `evt_bnr_*` banner. They keep the screens they had before the redesign (`shell.isEvent`):
+  their own background over the door on the story select (faded in on focus) with クリア済みセクション n/m, their
+  background dimmed on the section select, the sections in one column in story order (where every position is the
+  same), and the section dialog (あらすじ, はじめから, scene list; `openSection`, back from before ec661f2) in place of
+  the flowchart for a section the index has no scenes for (`openSectionView`).
+- **The first background** (`extract_thumbs.py`, `section_bgs.json`) skips plain adv_bg001_black / _white: 439
+  sections open on black, which made most event chapters' diamonds and backgrounds black (913 now shows the amusement
+  park). 108 sections still have nothing else.
+- **1001's prologue** (scene 20, adv_movie_10101, 1:22.8): sb_wSUBxqpD8pI plays it from 18.2 s (audio_residual.json,
+  movie, corr 0.99), and 1001's first line follows at 107 s. The insert (an `insert` override with `before`, a new mode
+  in `apply_inserts`) is ready but not applied: the chapter 8 manual pass was writing `lines.json` and
+  `apply_detections.py` at the time. The patch scripts were kept outside the repo; apply them once that pass is committed,
+  then the locked-chapter procedure (manual-overrides.md section 4) and check_structure's KNOWN_MISSING (1001, 20).
+- **Scenes the master data or the thumbnails list that no script has lines in** (chapters 1-8): 1001 scene 20
+  (プロローグ, above), 1026 scene 24 (交渉, the root; known, no recording), 2517 scene 5100 (村へ, the section's END
+  scene), 8012 scene 2010 (剣聖讃歌, known, behind key 104001). Thumbnails only, no master scene: 3031 scene 5010, and
+  1002-1004 numbers the master data does not have (old scene ids, likely not content). Not rebuilt at all: chapter 9
+  (新章4, raw six-line stubs) and chapter 0's tutorial sections.

@@ -332,7 +332,7 @@ export class Shell {
     this.stage.clear();
     this.player.setSpeed(false);                 // x5 scales the shared ticker: the home character would run at x5
     this.player.gui.view.visible = false;
-    await (sec ? this.show('chart', sec) : this.show('home'));
+    await (!sec ? this.show('home') : sec.scenes?.length ? this.show('chart', sec) : this.show('sections', sec.chapter));
   }
 
   async startStory(section, startId = null, opts = {}) {
@@ -375,6 +375,11 @@ export class Shell {
     for (const x of scenes) { const u = this.scenePic(x.id); if (u) return Promise.resolve(u); }
     return this.bgOf(s).then(n => (n ? this.thumbUrl(n) : null));
   }
+  // the event chapters (910-): no chapter picture, no scene thumbnails, no scenes or grid in the master data; they keep
+  // the screens they had before the redesign (their own background, a column of sections, the section dialog)
+  isEvent(ch) { return ch.id >= 900; }
+  // a section's screen: its flowchart, else (no scenes in the index) the section dialog
+  openSectionView(s) { return s.scenes?.length ? this.show('chart', s) : this.openSection(s); }
   // the scenes of a section seen in play (progress.scenes[sid]: scene numbers)
   seenScenes(s) { return new Set(this.progress.scenes?.[s.id] || []); }
 
@@ -843,6 +848,8 @@ export class Shell {
     let focus = Math.max(0, chapters.findIndex(c => c.id === (focusId ?? this.progress.last?.chapter ?? 1)));
     const view = new PIXI.Container();
     view.addChild(cover(`/bg/${STORY_BG}.png`, { dim: 0.12 }));
+    const bgHolder = new PIXI.Container();         // an event chapter's own background over the door, faded in on focus
+    view.addChild(bgHolder);
     const f = frame();
     view.addChild(f);
     const screen = { view };
@@ -914,11 +921,24 @@ export class Shell {
         : locked ? `${t('adv_select_cell_lock_condition')}：${this.prog.chapterLockTexts(ch).join(' ')}`
         : clean(ch.sections?.[0]?.summary || '').replace(/\n/g, ''));
       const ends = secs.filter(s => s.end), reached = ends.filter(s => this.progress.cleared[s.id]).length;
-      const shown = this.playable(ch) && ends.length;
-      capClear.set(shown ? '章END到達ルート数' : '');
+      const event = this.isEvent(ch);
+      const shown = this.playable(ch) && ends.length && !event;
+      const cleared = secs.filter(s => this.progress.cleared[s.id]).length;
+      capClear.set(shown ? '章END到達ルート数' : event && this.playable(ch) ? `クリア済みセクション　${cleared}/${secs.length}` : '');
       capCount.set(shown ? `${reached}/${ends.length}` : '');
       capCrown.visible = !!shown;
       capCrown.alpha = shown && reached === ends.length ? 1 : 0.35;
+      const fadeTo = nb => {
+        if (nb) { nb.alpha = 0; bgHolder.addChild(nb); }
+        const old = bgHolder.children.filter(c => c !== nb);
+        tween(300, k => { if (nb) nb.alpha = k; else for (const c of old) c.alpha = Math.min(c.alpha, 1 - k); })
+          .then(() => { for (const c of old) if (!c.destroyed) { bgHolder.removeChild(c); c.destroy({ children: true }); } });
+      };
+      if (event) this.chapterBg(ch).then(name => {
+        if (focus !== chapters.indexOf(ch) || view.destroyed) return;
+        fadeTo(cover(`/bg/${name}.png`, { dim: 0.25 }));
+      });
+      else if (bgHolder.children.length) fadeTo(null);
       if (instant) { y = target; layout(); }
     };
     const tick = () => { if (Math.abs(target - y) > 0.001) { y += (target - y) * 0.2; layout(); } };
@@ -1131,15 +1151,18 @@ export class Shell {
   async buildSections(ch) {
     const SX = 290, SY = 325, Y0 = 100, CW = 525, CH = 262, END_Y = 264;
     const view = new PIXI.Container();
-    view.addChild(cover(`/bg/${STORY_BG}.png`, { dim: 0.12 }));
+    view.addChild(this.isEvent(ch) ? cover(`/bg/${await this.chapterBg(ch)}.png`, { dim: 0.45 }) : cover(`/bg/${STORY_BG}.png`, { dim: 0.12 }));
     const f = frame();
     view.addChild(f);
     const P = this.prog;
     const playable = new Map(this.story.filter(s => s.chapter.id === ch.id).map(s => [s.id, s]));
     // the chapter's cells: every section of the chapter (未収録 ones covered); the prologue's tutorial sections share cells,
     // so it shows its playable section only
-    const nodes = (ch.id === 0 ? [...playable.values()] : (ch.sections || []).map(s => playable.get(s.id) || { ...s, chapter: ch }))
+    let nodes = (ch.id === 0 ? [...playable.values()] : (ch.sections || []).map(s => playable.get(s.id) || { ...s, chapter: ch }))
       .filter(s => s.pos);
+    // the event chapters' sections have no grid (every one at 0, 0): one column in story order
+    if (nodes.length > 1 && nodes.every(s => s.pos[0] === nodes[0].pos[0] && s.pos[1] === nodes[0].pos[1]))
+      nodes = nodes.map((s, i) => ({ ...s, pos: [0, i] }));
     const byId = new Map(nodes.map(s => [s.id, s]));
     const at = s => ({ x: SX * s.pos[0], y: Y0 + SY * s.pos[1] });
     const cleared = s => !!this.progress.cleared[s.id];
@@ -1180,7 +1203,7 @@ export class Shell {
       if (!playable.has(s.id)) { this.toast('未収録：このセクションはまだ復元されていません'); return; }
       if (!P.sectionOpen(s)) { this.openCondition(s); return; }
       this.remember(s);
-      this.show('chart', s);
+      this.openSectionView(s);
     };
     for (const s of nodes) {
       const p = at(s);
@@ -1395,6 +1418,42 @@ export class Shell {
     }
     button(v, onTap, { hit: new PIXI.Rectangle(-262, -131, 525, 262), press: face });
     return v;
+  }
+
+  // the section dialog (adv_section_detail_ui's content), for sections the index has no scenes for (the event chapters)
+  async openSection(s) {
+    const { lines } = await this.sectionFile(s);
+    const starts = sceneStarts(lines);
+    const scenes = s.scenes.filter(sc => starts.has(sc.num));
+    const d = this.dialog(this.sectionLabel(s), { width: 907, height: 1180 });
+    labelAt(d.body, t('adv_section_detail_synopsis'), 0, 30, { size: 36, color: '#51505a', w: 760 });
+    d.body.addChild(imgAt('img_line_01', 0, 62, 790, 4));
+    labelAt(d.body, clean(s.summary).replace(/\n/g, ''), 0, 160, { size: 34, color: '#51505a', w: 760, h: 170, font: 'DB', wrap: true, valign: 'top', align: 'left' });
+    labelAt(d.body, 'シーンから始める', 0, 290, { size: 36, color: '#51505a', w: 760 });
+    d.body.addChild(imgAt('img_line_01', 0, 322, 790, 4));
+    const list = new ScrollList({
+      x: -400, y: 340, w: 780, h: 520, rowH: 96, count: scenes.length,
+      build: i => {
+        const sc = scenes[i];
+        const row = new PIXI.Container();
+        const face = new PIXI.Container();
+        face.addChild(imgAt('btn_common_m_02', 390, 46, 760, 82));
+        labelAt(face, String(sc.num), 70, 40, { size: 34, color: '#8a84a0', w: 80, font: 'B' });
+        labelAt(face, clean(sc.name) || '—', 430, 40, { size: 34, color: '#51505a', w: 600, align: 'left', font: 'DB' });
+        row.addChild(face);
+        button(row, () => { this.closeDialogs(); this.startStory(s, starts.get(sc.num), { titleCard: true }); },
+          { hit: new PIXI.Rectangle(10, 5, 760, 82), press: face });
+        return row;
+      },
+    });
+    d.body.addChild(list.view);
+    d.list = list;
+    const startBtn = commonButton('はじめから', () => { this.closeDialogs(); this.startStory(s, null, { titleCard: true }); }, { kind: 'purple', w: 380 });
+    startBtn.position.set(-200, 960);
+    const close = commonButton('閉じる', () => this.closeDialog(d), { w: 340 });
+    close.position.set(200, 960);
+    d.body.addChild(startBtn, close);
+    d.onClose = () => list.destroy();
   }
 
   // ======================================================================================================================
