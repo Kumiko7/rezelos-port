@@ -70,7 +70,7 @@ bubbles right; the 6041 still lines match after the `ch6-shown` fix. Not played 
 ## Left open
 
 - The yellow-white impact burst: `adv_ef_attack_01` (its texture ADV_ef_flash_add_03 is the burst; no library onset to confirm) on 6025:33, 6042:141, 6042:362, 6262:231 (tag `ch6-fx-burst`, seen on the frames at each line's opening; 6262:232 has none). Not rendered in the viewer.
-- 59 unread hidden bubbles: about 45 in 6041 are the typing start of the next real line or of a dash line already inserted (bubble-detector artefacts, not missing lines); the rest were not checked one by one (6263 104.47 フェリス「――ッ！？」 is a real short line).
+- 59 unread hidden bubbles, all checked on frames (2026-12-02): 57 are not lines (typing start of the next published line, a dash or cultist line already held, a flowchart screen, the connection-error popup). Two were real and are inserted by hand in `hidden_lines.json`: 6263 フェリス 「――ッ！？」 and 6042 チンピラ 「――ヘッ！」.
 
 ## Resolved afterwards (2026-12-02)
 
