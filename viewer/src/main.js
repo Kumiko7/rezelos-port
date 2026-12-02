@@ -399,6 +399,8 @@ async function main() {
     const L = (en, jp) => ({ en, jp, toString: () => en });
     const again = [L('Play this section again', 'もう一度プレイ'), () => (shell ? shell.startStory(section, null, { titleCard: true }) : play(section, null, null, { titleCard: true })), 'secondary'];
     const menu = [L('Menu', 'ホームへ'), () => (shell ? shell.goHome({ autosave: false }) : document.body.classList.remove('menu-hidden')), 'secondary'];
+    // セクション選択へ (as in the in-game menu): back to this section's flowchart (play mode only)
+    const chart = shell ? [[L('Section select', 'セクション選択へ'), () => shell.goHome({ autosave: false, to: 'sections' }), 'secondary']] : [];
     // A FINISH before the section's last scene that no section continues is a gap in the rebuild, not the story's end: no
     // recording carried this path on (27 such ends in chapters 0-1, mostly where a 全選択肢 replay reloaded a choice). The line
     // after it in the file belongs to another path, so there is nothing safe to resume from; offer the last choice again.
@@ -417,7 +419,7 @@ async function main() {
           play(section, back.id, null, { points: back.points, keepHistory: k >= 0 });
         }, 'primary']] : []),
           ...(pick ? [[L(`Skip to ${label(pick)}`, `${label(pick)}へ進む`), () => onward(pick), back ? 'secondary' : 'primary']] : []),
-          again, menu]);
+          again, ...chart, menu]);
       return;
     }
     // cleared on the route of the scene it ended in (shell/progress.js: section locks, keys); with the story locks on, only
@@ -442,15 +444,15 @@ async function main() {
     const kicker = label(s);
     if (pick) {
       notice({ kicker, title: 'Section clear', text: `Next: <b>${esc(label(pick))}</b>`, jpTitle: 'セクションクリア', jpText: `次は ${label(pick)}` },
-        [[L('Continue ▶', 'つづきへ'), () => onward(pick), 'primary'], again, menu], player.auto ? 4000 : 0);
+        [[L('Continue ▶', 'つづきへ'), () => onward(pick), 'primary'], again, ...chart, menu], player.auto ? 4000 : 0);
     } else if (cands.length) {
       notice({ kicker, title: 'Section clear', text: 'Where to next?', jpTitle: 'セクションクリア', jpText: 'どのルートに進みますか？' },
-        [...cands.map(x => [label(x), () => onward(x), 'primary']), again, menu]);
+        [...cands.map(x => [label(x), () => onward(x), 'primary']), again, ...chart, menu]);
     } else {
       const ifEnd = /IF/.test(s.route);
       notice({ kicker, title: 'Section clear', text: ifEnd ? 'End of this IF route.' : 'No later section on this route has been rebuilt.',
                jpTitle: 'セクションクリア', jpText: ifEnd ? 'このIFルートはここで終わりです。' : 'このルートの続きはまだ復元されていません。' },
-        [[L('Menu', 'ホームへ'), menu[1], 'primary'], again]);
+        [[L('Menu', 'ホームへ'), menu[1], 'primary'], again, ...chart]);
     }
   }
   player.addEventListener('finished', e => { if (!dev) sectionEnd(e.detail.section, e.detail.last); });

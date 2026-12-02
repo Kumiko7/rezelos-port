@@ -62,3 +62,17 @@ Inferred, not from the client:
 
 Not checked: playing a scene from the chart to its end, 次に進む from an autosave, phone-sized windows, the wrap-up label
 on a section whose choice leads into another scene.
+
+## Follow-ups (2026-12-02)
+
+- The flowchart has the section's synopsis (あらすじ) and its seen-scene count at the top, as the old section detail did;
+  the chart is below it.
+- セクション選択へ (in-game menu) now opens the played section's flowchart, whose back button leads on to the section
+  select. The section-end dialog offers the same button in play mode (`main.js` `sectionEnd`).
+- Tall cards were cut off at the top: the card layer's colour filter took its buffer from the layer's bounds, and
+  pixi-live2d-display gives a model's bounds as its canvas, so whatever a model draws above its canvas was dropped
+  (emilia_hood01's ears, 4011:33). `stage.js` now sets the card layer's `filterArea` to the whole stage. This also shows
+  in the developer view and in renders for `run.mjs compare` / detection, where such parts were missing before.
+
+Checked in the preview: the synopsis on 2011's flowchart, セクション選択へ from the in-game menu to 2011's flowchart,
+the hood ears whole at 4011:33. Not checked: the section-end dialog's button (it makes the same call as the menu's).

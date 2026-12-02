@@ -321,8 +321,8 @@ export class Shell {
 
   // back to the home screen from the story (保存してホームへ: the resume point is kept)
   async goHome({ autosave = true, to = 'home' } = {}) {
-    // セクション選択へ: the section select of the chapter being played
-    const ch = to === 'sections' ? this.story.find(x => x.id === this.player.section?.id)?.chapter : null;
+    // セクション選択へ: the flowchart of the section being played (its back button leads on to the section select)
+    const sec = to === 'sections' ? this.story.find(x => x.id === this.player.section?.id) : null;
     if (this.screen === 'game' && autosave) this.autosave(true);
     this.closeDialogs();
     this.player.stop();
@@ -332,7 +332,7 @@ export class Shell {
     this.stage.clear();
     this.player.setSpeed(false);                 // x5 scales the shared ticker: the home character would run at x5
     this.player.gui.view.visible = false;
-    await (ch ? this.show('sections', ch) : this.show('home'));
+    await (sec ? this.show('chart', sec) : this.show('home'));
   }
 
   async startStory(section, startId = null, opts = {}) {
@@ -1453,11 +1453,18 @@ export class Shell {
     bar.addChild(imgAt('img_base_title_01', FW / 2, 110, 1480, 99));
     labelAt(bar, t('adv_section_chart_txt_title'), FW / 2, 110, { size: 44, color: '#ffffff', w: 600 });
     f.addChild(bar);
+    // the section and its synopsis (あらすじ, as the old section detail had it) over the chart
     const done = nodes.filter(n => seen.has(n.sc.num)).length;
-    labelAt(f, this.sectionLabel(s), FW / 2, 196, { size: 34, color: '#51505a', w: 940, font: 'B' });
-    labelAt(f, `${t('adv_section_chart_txt_scene_clear')}　${done}/${nodes.length}`, FW / 2, 244, { size: 28, color: '#6c6878', w: 600, font: 'DB' });
+    const head = fill(VIS_W - 80, 340, 0xffffff, 0.55);
+    head.position.set(VIS_X0 + 40, 172);
+    f.addChild(head);
+    labelAt(f, this.sectionLabel(s), FW / 2, 210, { size: 36, color: '#51505a', w: 900, font: 'B' });
+    labelAt(f, t('adv_section_detail_synopsis'), FW / 2, 262, { size: 30, color: '#6c6878', w: 760, font: 'DB' });
+    f.addChild(imgAt('img_line_01', FW / 2, 290, 860, 4));
+    labelAt(f, clean(s.summary).replace(/\n/g, ''), FW / 2, 375, { size: 32, color: '#51505a', w: 860, h: 150, font: 'DB', wrap: true, valign: 'top', align: 'left' });
+    labelAt(f, `${t('adv_section_chart_txt_scene_clear')}　${done}/${nodes.length}`, FW / 2, 482, { size: 28, color: '#6c6878', w: 600, font: 'DB' });
 
-    const TOP = 280, PANEL = 380, VIEW_H = FH - TOP - PANEL;
+    const TOP = 520, PANEL = 380, VIEW_H = FH - TOP - PANEL;
     const map = new PIXI.Container();
     const lineG = new PIXI.Graphics(), cells = new PIXI.Container(), over = new PIXI.Container();
     map.addChild(lineG, cells, over);

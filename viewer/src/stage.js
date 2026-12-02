@@ -170,6 +170,9 @@ export class Stage {
     });
     this.cardFilter = new PIXI.Filter(undefined, CARD_FRAG, neutral());
     this.cardLayer.filters = [this.cardFilter];
+    // the filter's buffer covers the whole stage: sized from the layer's bounds, it took each model's bounds, which
+    // pixi-live2d-display gives as the model's canvas, and cut off what is drawn above it (emilia_hood01's ears, 4011:33)
+    this.cardLayer.filterArea = this.app.screen;
     // ?l2dlinear=1 (vite.config.js linearLive2D): the drawables write linear premultiplied colour, so the card layer's
     // buffer is half-float (8-bit linear would band the dark lines) and the filter converts back to sRGB first
     this.cardFilter.uniforms.linearIn = globalThis.__L2D_LINEAR ? 1 : 0;
