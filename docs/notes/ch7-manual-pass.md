@@ -54,11 +54,27 @@ Note for the next session: `bubble_cache.py` fails from the bash tool (ffmpeg: "
   (chapter 7 only) moved bg_picture 40, command 38, scene 80, the choice fields, msg_character 6, msg_text 6, character 1, voice 1,
   and 16 motions; `check_structure.py --chapter 7`: 0 hard errors; progression 0 issues.
 
+## The open items, done afterwards (2026-12-02; applied with `--relock`)
+
+- Route forks 7013:58, 153, 340 and 7014:143 were one line shown several times, not choices (`ch7-twin`). 58: Rem's
+  「さすがはスバルくんです！」 comes after each of Subaru's four ideas (dead ends 74, 221, 241); the repeats (KhCC 375.2, GSld 744.0
+  and 824.7) are inserted after them with `to` 76 / 228 / 242, and 58's three extra branches dropped. 153 (Roswaal, after 152 and
+  after 214) and 7014:143 (after 142 and 320) got one twin each; 340's two branches were the half-typed copies 341 / 356 of 342
+  (removed, and the second branch dropped). No fork with an empty label is left; dead ends are down to the 5 scene ends.
+- Rewards: `detect_points.py` had not been run on chapter 7 with the phone-digit fix (the reads were all 0): rerun, then each option
+  read off its popup (arrow numbers) in the recording that takes it, 10 choices, 17 options (`ch7-gains`; no popup in 30 s for
+  7013:133, 141, 7014:66, 128, 7011:134's second option, 7016:86's first). The bar also moves by the recorder's 110 memory crystal on
+  some rewards (not the same on every option), so bar differences are not the gains: 150 -> 50 + 110.
+- Key 101004 (「強敵と書いて『トモダチ』作戦」の鍵) opens 7013:141's 委任する (scene 3060 is 20 lines on); keys 116301 and 102601 sit
+  on いける！ (7013:133) and ホーシン商会 (7311:20), the options this note's mapping gave them. Progression: 0 issues.
+- Cards: 7011:5 the three dog beasts (urugarumu01 x3), 7011:9 villager_man01 + citizen_oldwoman01 (`ch7-cards`).
+- Backgrounds: 7016:137 starry sky (adv_bg174c_sky), 138-141 and the hidden 72647 the blue colonnade (adv_bg216c_roswaal) (`ch7-bg2`).
+- Fog: no undecided fog label in chapter 7.
+
 ## Left open
 
-- Forks with no labels that are not choices but routes merged into one line: 7013:58 (59 / 76 / 228 / 242), 153 (154 / 205),
-  340 (341 / 356: a half-typed duplicate), 7014:143 (144 / 249). The viewer shows them as choices with empty buttons. Fix like chapter
-  2's twin / replay recipes: an `insert` of the line's second showing with `to`, and `drop` of the extra branch.
-- Rewards: no option has gain points (`gains` against the popup under the points bar not looked at).
-- 7016:137-144 background (deep blue snow night, no stored image fits); 7211:34 effect (yellow lightning); 7011:4, 5, 9 cards; fog.
-- Published item cards 7014:109, 199 and others keep their old timings.
+- 7211:34 (yellow lightning streak and sparks on black after 「ひときわ高まる一刹那――！」): the library has no confirmed effect for it
+  (`adv_ef_electric_shock01_l` is the colour guess in `d4-effects.md`, not evidence); left uncalled.
+- Item cards published earlier (7014:109, 199, ...) keep their old timings; 7011:4 (a line the later build no longer has) was not
+  rechecked.
+- Chapter 7 was not played in the viewer end to end.
