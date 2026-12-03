@@ -46,3 +46,15 @@ every judgement here. Each entry: what, why.
    (2.07% vs the 2% limit, 628 lines) and 916's states check on 'review' + 'empty' = 219 of 547 (40.04% vs 40%; all 189
    'review' lines are `subaru_quest01`, a model the matcher has no poses for). Both limits were marginal misses, not broken
    detection (act histograms normal): `motion_traj.py check` few limit 2% -> 2.5%, `detect_states.py` limit 40% -> 45%.
+10. **Long scans** (tint, cut-ins) for 919, 920, 910, 912, 913, 916, 917, 911 run as one lane (`archive/work/tint_cut_lane.sh`,
+    log `tint_cut_lane.log`); applies wait for it so that tint.json is not read half-written.
+11. **911 and 912 main stages** (the lane stopped at `backgrounds` on the check fixed in decision 1) start with
+    `batch.sh start chapters` after the tint / cut-in lane ends (`after_tint.sh`): one heavy lane at a time (RAM, GPU). The
+    manual pass of 911 and 912 follows their finished lane; the new sections' test-mode results are already merged.
+13. **Quake / flash / sound / white review, 910, 913, 916, 917, 919 (920 has no candidates).** Same rules as 914/915/918
+    (accept = whole-picture zigzag across the band; reject fades from black, flat red / orange screens, pans, white band wipes,
+    the continuous heat-haze shimmer of 913034, textured-wood streaks of 910014/17/18, and copies 0.2-0.3 s after an accepted
+    one). Whites: a blue slash arc is `fx_zangeki02` (17 of the 33 sightings in 916/917), a white blink returning to the same
+    scene is `flash02`, a skill burst into white is `battle`; 919002's doors-into-white is a scene change (`none`). The
+    quake sheets were judged on the thumbnails only (no per-event frame check), as in 914/915/918. 'unreviewed' whites
+    (917017/917021/919001, 6 in 916) keep the measured rule's `playfx_flash`.
