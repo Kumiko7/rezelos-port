@@ -57,9 +57,17 @@
       "server_text": "――アルコルデイセフとゴ流レにち。失われたスバルの記憶を求めて旅をする一行が、次に辺り着いたの！",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.998,
+      "card": null,
+      "card_score": 0.968,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.3698
+      ]
     }
   },
   {
@@ -83,7 +91,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -120,6 +128,9 @@
       "server_text": "――ロボス高地の戦場（追憶郷）・",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.997,
+      "card": null,
+      "card_score": 0.969,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
@@ -129,7 +140,35 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 12.9) +2.9 s from the line's text on st_7Qyxqy0Lpso|12.833; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_7Qyxqy0Lpso|15.77"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "",
+        "clear",
+        0.3502
+      ]
     }
   },
   {
@@ -190,6 +229,9 @@
       "server_text": "どこまでも澄み渡る青空に爆音が辞大地が爆ぜて、災が天へと伸びた。",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.997,
+      "card": null,
+      "card_score": 0.968,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
@@ -197,7 +239,12 @@
       "se_onset": {
         "video": "st_7Qyxqy0Lpso",
         "offset": -0.0
-      }
+      },
+      "tags": [
+        "",
+        "clear",
+        0.3569
+      ]
     }
   },
   {
@@ -221,7 +268,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -258,9 +305,40 @@
       "server_text": "盛大に巻き上げられた土砂を頭から浴びたナツキ・スバルが悲鳴を上",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.998,
+      "card": null,
+      "card_score": 0.968,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 9.6) +5.4 s from the line's text on st_7Qyxqy0Lpso|22.000; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_7Qyxqy0Lpso|27.37"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "",
+        "clear",
+        0.3637
+      ]
     }
   },
   {
@@ -275,7 +353,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_bikkuri,AC_subaru01_face_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -321,8 +399,21 @@
       "server_text": null,
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.95,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.719,
       "data_character": "",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "override": {
@@ -336,7 +427,24 @@
             "reason": "partly typed (detect_partial.py): the full line is 6"
           }
         ]
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.214
+      ],
+      "state": [
+        "combo",
+        "bikkuri",
+        "syosou",
+        "F",
+        0.054,
+        0.96
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -349,9 +457,9 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_face_hukigen",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -397,9 +505,32 @@
       "server_text": null,
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.974,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.3686
+      ],
+      "state": [
+        "first",
+        null,
+        "hukigen",
+        "F",
+        0.245,
+        -0.383
+      ],
+      "matched_from": [
+        "lilac01",
+        ""
+      ]
     }
   },
   {
@@ -412,9 +543,9 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -460,9 +591,41 @@
       "server_text": "だいたい、リアクションが過剰なのよ。追体験なんだから、ここがどこなのかはあなたが一番よくわ",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.956,
-      "shown": "empty",
+      "card": "lilac01",
+      "card_score": 0.89,
+      "data_character": "",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.3834
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.099,
+        -0.254
+      ],
+      "matched_from": [
+        "lilac01",
+        ""
+      ]
     }
   },
   {
@@ -475,9 +638,9 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -523,9 +686,37 @@
       "server_text": "――リアクションって、こういう使い方で合ってるわよね？",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.968,
-      "shown": "empty",
+      "card": "lilac01",
+      "card_score": 0.853,
+      "data_character": "",
+      "card_motion": "ac_lilac01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.3709
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "A",
+        0.055,
+        -0.249
+      ]
     }
   },
   {
@@ -540,7 +731,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -586,7 +777,21 @@
       "server_text": "この状況で、平然と言葉の使い方を優先できる神経が素ハ",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.991,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.766,
+      "card_motion": "ac_subaru01_act_punpun",
+      "data_motion": "AC_subaru01_act_egao",
+      "motion_d6": [
+        "act_punpun",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -595,7 +800,20 @@
           "、>！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2015
+      ],
+      "state": [
+        "first",
+        null,
+        "punpun",
+        "L",
+        0.386,
+        -0.198
+      ]
     }
   },
   {
@@ -608,9 +826,9 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "bgm_adv_every07_cd2_13",
     "se": "",
-    "character": "",
+    "character": "alcor03",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor03_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -656,7 +874,21 @@
       "server_text": "――四十年前の『亜人戦争』の激戦ロボス高地か",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.998,
-      "shown": "empty",
+      "card": "citizen_hood01",
+      "card_score": 0.756,
+      "data_character": "",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_hood": {
+          "outfit": "citizen_hood01"
+        }
+      },
       "data_bg_music": "",
       "music": "bgm_adv_every07_cd2_13",
       "data_se": "",
@@ -666,7 +898,24 @@
           "del:、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "alcor03",
+        "clear",
+        0.3967
+      ],
+      "state": [
+        "first",
+        null,
+        "normal02",
+        "F",
+        0.018,
+        -0.353
+      ],
+      "matched_from": [
+        "citizen_hood01",
+        ""
+      ]
     }
   },
   {
@@ -679,9 +928,9 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tesera01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tesera01_act_tenkyu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -727,9 +976,27 @@
       "server_text": "むせる",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.998,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5798
+      ],
+      "state": [
+        "wide",
+        null,
+        "tenkyu",
+        "A",
+        0.02,
+        0.973
+      ],
+      "matched_from": [
+        "tesera01",
+        ""
+      ]
     }
   },
   {
@@ -742,7 +1009,7 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "lilac01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -790,9 +1057,41 @@
       "server_text": "ここも（可能性の領域）ね。そこの邪精霊のマナが、あなたの追憶郷を無分広げてしまったために、生まれた場所よ",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.956,
-      "shown": "empty",
+      "card": "lilac01",
+      "card_score": 0.898,
+      "data_character": "",
+      "card_motion": "ac_lilac01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.3817
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.087,
+        -0.269
+      ],
+      "matched_from": [
+        "lilac01",
+        "AC_lilac01_act_unazuku"
+      ]
     }
   },
   {
@@ -805,9 +1104,9 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tesera01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tesera01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -853,9 +1152,27 @@
       "server_text": null,
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.997,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5677
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.096,
+        -0.289
+      ],
+      "matched_from": [
+        "tesera01",
+        ""
+      ]
     }
   },
   {
@@ -870,7 +1187,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_oioi,AC_subaru01_face_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -916,9 +1233,40 @@
       "server_text": "人の頭の中をテーマパークか何かだと思ってるだろ！",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.922,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.882,
+      "card_motion": "ac_subaru01_act_ikaru_hai",
+      "data_motion": "AC_subaru01_act_egao",
+      "motion_d6": [
+        "act_ikaru_hai",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1932
+      ],
+      "state": [
+        "review",
+        "oioi",
+        "punpun",
+        "F",
+        0.173,
+        0.915
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_ikaru_hai"
+      ]
     }
   },
   {
@@ -931,9 +1279,9 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "alcor03",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor03_face_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -979,7 +1327,22 @@
       "server_text": "このやり取り、あと何回か見ることになりそうだな",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.998,
-      "shown": "carry",
+      "card": "citizen_hood01",
+      "card_score": 0.744,
+      "data_character": "subaru01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_hood": {
+          "outfit": "citizen_hood01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -988,7 +1351,24 @@
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "alcor03",
+        "clear",
+        0.4076
+      ],
+      "state": [
+        "first",
+        null,
+        "punpun",
+        "F",
+        0.064,
+        -0.415
+      ],
+      "matched_from": [
+        "citizen_hood01",
+        ""
+      ]
     }
   },
   {
@@ -1003,7 +1383,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_zityou,AC_subaru01_face_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1049,9 +1429,40 @@
       "server_text": null,
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.991,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.806,
+      "card_motion": "ac_subaru01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1807
+      ],
+      "state": [
+        "combo",
+        "zityou",
+        "punpun",
+        "F",
+        0.03,
+        0.935
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_nayamu"
+      ]
     }
   },
   {
@@ -1066,7 +1477,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1112,7 +1523,20 @@
       "server_text": "つか、追体験の中のべア子によるとここは「夢幻写本」っていう、夢幻術町、作った魔導書で再現された場所なんだよハ",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.991,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.822,
+      "data_motion": "AC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1121,7 +1545,24 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.3436
+      ],
+      "state": [
+        "combo",
+        "zityou",
+        "normal02",
+        "F",
+        0.042,
+        0.979
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -1136,7 +1577,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_kessin,AC_subaru01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1182,7 +1623,20 @@
       "server_text": "俺は『夢幻写本』なんてーミリも知らねえけど、これも妄想の産物になるわけ？",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.991,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.822,
+      "data_motion": "AC_subaru01_act_egao",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1191,7 +1645,24 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.3501
+      ],
+      "state": [
+        "combo",
+        "kessin",
+        "normal02",
+        "F",
+        0.043,
+        0.979
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -1204,9 +1675,9 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1252,7 +1723,22 @@
       "server_text": "『夢幻写本』は実在するわよ。私が知る限り、三、三冊は確",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.957,
-      "shown": "carry",
+      "card": "lilac01",
+      "card_score": 0.89,
+      "data_character": "subaru01",
+      "card_motion": "ac_lilac01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1261,7 +1747,20 @@
           "ins_other"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "lilac01",
+        "clear",
+        0.3864
+      ],
+      "state": [
+        "wide",
+        null,
+        "unazuku",
+        "A",
+        0.012,
+        0.979
+      ]
     }
   },
   {
@@ -1276,7 +1775,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "AC_subaru01_act_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1305,7 +1804,7 @@
           {
             "uniq_id": 21,
             "transition_id": 1,
-            "next_scenario_id": 22,
+            "next_scenario_id": 37431,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -1322,9 +1821,40 @@
       "server_text": "なんか不思議なことが起こっ",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.983,
-      "shown": "speaker",
+      "card": "subaru_petelgeuse01",
+      "card_score": 0.772,
+      "card_motion": "ac_subaru_petelgeuse01_act_bikkuri",
+      "data_motion": "AC_subaru01_act_unazuku",
+      "motion_d6": [
+        "act_bikkuri",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1731
+      ],
+      "state": [
+        "first",
+        null,
+        "syosou",
+        "L",
+        0.225,
+        -0.224
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_bikkuri"
+      ]
     }
   },
   {
@@ -1337,9 +1867,9 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "alcor03",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1385,9 +1915,41 @@
       "server_text": null,
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.998,
-      "shown": "carry",
+      "card": "citizen_hood01",
+      "card_score": 0.756,
+      "data_character": "subaru01",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "data_motion": "AC_subaru01_act_unazuku\n",
+      "outfit_vote": {
+        "citizen_hood": {
+          "outfit": "citizen_hood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "alcor03",
+        "clear",
+        0.3862
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.086,
+        -0.248
+      ],
+      "matched_from": [
+        "citizen_hood01",
+        ""
+      ]
     }
   },
   {
@@ -1400,7 +1962,7 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "alcor03",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -1448,9 +2010,40 @@
       "server_text": "ナツキ・スバルが本来知り得なかつ記憶や情報も生じた、といっだけの",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.998,
-      "shown": "carry",
+      "card": "citizen_hood01",
+      "card_score": 0.754,
+      "data_character": "subaru01",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_hood": {
+          "outfit": "citizen_hood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "alcor03",
+        "clear",
+        0.3985
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.09,
+        -0.233
+      ],
+      "matched_from": [
+        "citizen_hood01",
+        ""
+      ]
     }
   },
   {
@@ -1463,9 +2056,9 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "tesera01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tesera01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1511,9 +2104,27 @@
       "server_text": "よほどおかしな可能性を追体験したりしない限り、本来のナツキ・スバルの後支障をきたすことはないク",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.998,
-      "shown": "carry",
+      "shown": "speaker",
+      "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "tesera01",
+        "clear",
+        0.58
+      ],
+      "state": [
+        "tie",
+        null,
+        "tameiki",
+        "A",
+        0.004,
+        0.979
+      ],
+      "matched_from": [
+        "tesera01",
+        ""
+      ]
     }
   },
   {
@@ -1526,9 +2137,9 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "tesera01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tesera01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1574,9 +2185,27 @@
       "server_text": "だから、安心して今目の前にある可能性をどんどん受け入れていこう",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.998,
-      "shown": "carry",
+      "shown": "speaker",
+      "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "tesera01",
+        "clear",
+        0.6107
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.095,
+        -0.218
+      ],
+      "matched_from": [
+        "tesera01",
+        ""
+      ]
     }
   },
   {
@@ -1591,7 +2220,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_odoroku",
+    "motion": "AC_subaru01_act_kessin,AC_subaru01_face_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1637,7 +2266,21 @@
       "server_text": "誰かさんの実利に適いすぎてて不安になってくるな！カ",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.99,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.804,
+      "card_motion": "ac_subaru01_act_nayamu",
+      "data_motion": "AC_subaru01_act_odoroku",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1646,7 +2289,24 @@
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2087
+      ],
+      "state": [
+        "combo",
+        "kessin",
+        "punpun",
+        "F",
+        0.046,
+        0.945
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_nayamu"
+      ]
     }
   },
   {
@@ -1659,7 +2319,7 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "lilac01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -1707,9 +2367,41 @@
       "server_text": "その点に関しては、一応私も保証してあげるわ",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.956,
-      "shown": "carry",
+      "card": "lilac01",
+      "card_score": 0.892,
+      "data_character": "subaru01",
+      "card_motion": "ac_lilac01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.3788
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.124,
+        -0.242
+      ],
+      "matched_from": [
+        "lilac01",
+        "AC_lilac01_act_unazuku"
+      ]
     }
   },
   {
@@ -1722,7 +2414,7 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "lilac01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -1770,9 +2462,37 @@
       "server_text": "根っこがあなたである以上、追体験そうそうおかしハ",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.957,
-      "shown": "carry",
+      "card": "lilac01",
+      "card_score": 0.877,
+      "data_character": "subaru01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.3877
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.126,
+        -0.234
+      ]
     }
   },
   {
@@ -1792,7 +2512,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "――その可能性をあえて自分の現実として、\n受け入れるようなことさえしなければ。",
-    "msg_character": "4そ",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -1833,9 +2553,23 @@
       "server_text": "――その可能性をあえて自分の現実受け入れるようなことさえしなけれ！",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.998,
+      "card": null,
+      "card_score": 0.968,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "4そ"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_7Qyxqy0Lpso at 146.667: check_boxes.py candidate, 24 of 46 seen on a sheet, all narration (x6-event-manual.md, 6)"
+      },
+      "tags": [
+        "",
+        "clear",
+        0.3659
+      ]
     }
   },
   {
@@ -1896,9 +2630,17 @@
       "server_text": "そう言いかけたライラは、アルコルと目が合って口を閉ざした。",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.998,
+      "card": null,
+      "card_score": 0.968,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.3616
+      ]
     }
   },
   {
@@ -1913,7 +2655,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1959,10 +2701,40 @@
       "server_text": null,
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.997,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.935,
       "data_character": "",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.3395
+      ],
+      "state": [
+        "first",
+        null,
+        "normal02",
+        "F",
+        0.127,
+        -0.205
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -1975,9 +2747,9 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2023,9 +2795,32 @@
       "server_text": "……どのみち、この《可能性の領域》には、あなたの記憶を食べた忘霊がいるんだから、それを見付けるために追体験は必要よ",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.957,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.3807
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.102,
+        -0.288
+      ],
+      "matched_from": [
+        "lilac01",
+        ""
+      ]
     }
   },
   {
@@ -2086,9 +2881,40 @@
       "server_text": "――ああ、そうか。ギルモア監獄のときと一緒だな",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.93,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "data_motion": "AC_subaru01_act_unazuku",
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.3167
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.015,
+        -0.266
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -2103,7 +2929,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru01_act_normal_w,AC_subaru01_face_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2149,9 +2975,40 @@
       "server_text": "ってことはまた、見付けた忘霊を片っ端から倒していかないといけないわけか",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.908,
+      "data_motion": "AC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2205
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "F",
+        0.159,
+        -0.309
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -2164,9 +3021,9 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "tesera01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_tesera01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2212,9 +3069,28 @@
       "server_text": null,
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.996,
-      "shown": "carry",
+      "shown": "speaker",
+      "data_character": "subaru01",
+      "data_motion": "AC_subaru01_act_hohoemu",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5434
+      ],
+      "state": [
+        "wide",
+        null,
+        "unazuku",
+        "A",
+        0.012,
+        0.978
+      ],
+      "matched_from": [
+        "tesera01",
+        ""
+      ]
     }
   },
   {
@@ -2275,15 +3151,23 @@
       "server_text": "ティセラがそう言った直後、魔石砲の砲弾が一行の傍に着弾した。",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.997,
-      "shown": "narration",
+      "card": null,
+      "card_score": 0.968,
+      "empty_settled": true,
       "data_character": "subaru01",
+      "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
       "se_onset": {
         "video": "st_7Qyxqy0Lpso",
         "offset": 0.1
-      }
+      },
+      "tags": [
+        "",
+        "clear",
+        0.3588
+      ]
     }
   },
   {
@@ -2298,7 +3182,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_face_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2344,9 +3228,40 @@
       "server_text": null,
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.876,
+      "card_motion": "ac_subaru01_act_zuboshi",
+      "data_motion": "",
+      "motion_d6": [
+        "act_zuboshi",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2011
+      ],
+      "state": [
+        "first",
+        null,
+        "punpun",
+        "F",
+        0.101,
+        -0.368
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_zuboshi"
+      ]
     }
   },
   {
@@ -2359,7 +3274,7 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "alcor03",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -2407,9 +3322,40 @@
       "server_text": null,
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.998,
-      "shown": "carry",
+      "card": "citizen_hood01",
+      "card_score": 0.756,
+      "data_character": "subaru01",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_hood": {
+          "outfit": "citizen_hood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "alcor03",
+        "clear",
+        0.4065
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.101,
+        -0.222
+      ],
+      "matched_from": [
+        "citizen_hood01",
+        ""
+      ]
     }
   },
   {
@@ -2424,7 +3370,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_odoroku",
+    "motion": "AC_subaru01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2453,7 +3399,7 @@
           {
             "uniq_id": 39,
             "transition_id": 1,
-            "next_scenario_id": 40,
+            "next_scenario_id": 86674,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2470,9 +3416,40 @@
       "server_text": "ああ、そうだな。ライラは気分悪くなったらいつでも言えよハ",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.926,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "data_motion": "AC_subaru01_act_odoroku",
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2796
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.017,
+        -0.244
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -2487,7 +3464,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_normal_w,AC_subaru01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2533,9 +3510,40 @@
       "server_text": "あ？",
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.938,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "data_motion": "AC_subaru01_act_egao",
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.3619
+      ],
+      "state": [
+        "first",
+        null,
+        "normal02",
+        "F",
+        0.147,
+        -0.208
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -2548,9 +3556,9 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2579,7 +3587,7 @@
           {
             "uniq_id": 41,
             "transition_id": 1,
-            "next_scenario_id": 42,
+            "next_scenario_id": 17041,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2596,9 +3604,41 @@
       "server_text": null,
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.956,
-      "shown": "carry",
+      "card": "lilac01",
+      "card_score": 0.895,
+      "data_character": "subaru01",
+      "card_motion": "ac_lilac01_act_unazuku",
+      "data_motion": "AC_subaru01_act_egao",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.3754
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.09,
+        -0.262
+      ],
+      "matched_from": [
+        "lilac01",
+        "AC_lilac01_act_unazuku"
+      ]
     }
   },
   {
@@ -2611,9 +3651,9 @@
     "bg_picture": "adv_bg229a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_lilac01_face_hukigen",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2659,9 +3699,431 @@
       "server_text": null,
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.971,
-      "shown": "carry",
+      "card": "lilac01",
+      "card_score": 0.815,
+      "data_character": "subaru01",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "data_motion": "AC_subaru01_act_egao\n",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.3798
+      ],
+      "state": [
+        "first",
+        null,
+        "hukigen",
+        "F",
+        0.302,
+        -0.314
+      ],
+      "matched_from": [
+        "lilac01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91200900096674,
+    "scenario_id": 86674,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg229a_highlands",
+    "bg_music": "",
+    "se": "",
+    "character": "lilac01",
+    "character_image": "",
+    "motion": "AC_lilac01_act_nayamu",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――",
+    "msg_character": "ライラ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 39,
+            "transition_id": 1,
+            "next_scenario_id": 15988,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_7Qyxqy0Lpso",
+      "t": 203.27,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 203.27-204.8 s that no line held",
+        "after": 39,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.3331
+      ],
+      "state": [
+        "wide",
+        null,
+        "nayamu",
+        "L",
+        0.037,
+        0.973
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91200900025988,
+    "scenario_id": 15988,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg229a_highlands",
+    "bg_music": "",
+    "se": "",
+    "character": "lilac01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "あ――",
+    "msg_character": "ライラ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 39,
+            "transition_id": 1,
+            "next_scenario_id": 40,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_7Qyxqy0Lpso",
+      "t": 205.2,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 205.2-206.8 s that no line held",
+        "after": 86674,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.3345
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "A",
+        0.024,
+        -0.305
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91200900027041,
+    "scenario_id": 17041,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg229a_highlands",
+    "bg_music": "",
+    "se": "",
+    "character": "alcor03",
+    "character_image": "",
+    "motion": "AC_alcor03_act_hohoemu",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――ふつ",
+    "msg_character": "アルコル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 41,
+            "transition_id": 1,
+            "next_scenario_id": 87113,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_7Qyxqy0Lpso",
+      "t": 215.2,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 215.2-216.93 s that no line held",
+        "after": 41,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "alcor03",
+        "clear",
+        0.3974
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "L",
+        0.101,
+        -0.32
+      ],
+      "matched_from": [
+        "lilac01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91200900097113,
+    "scenario_id": 87113,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg229a_highlands",
+    "bg_music": "",
+    "se": "",
+    "character": "tesera01",
+    "character_image": "",
+    "motion": "AC_tesera01_face_shinken_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――ふっ",
+    "msg_character": "ティセラ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 41,
+            "transition_id": 1,
+            "next_scenario_id": 42,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_7Qyxqy0Lpso",
+      "t": 217.73,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 217.73-219.4 s that no line held",
+        "after": 17041,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5665
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.038,
+        -0.37
+      ],
+      "matched_from": [
+        "lilac01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91200900047431,
+    "scenario_id": 37431,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg229a_highlands",
+    "bg_music": "",
+    "se": "",
+    "character": "alcor03",
+    "character_image": "",
+    "motion": "AC_alcor03_face_kangaeru",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "アルコル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 21,
+            "transition_id": 1,
+            "next_scenario_id": 22,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_7Qyxqy0Lpso",
+      "t": 107.73,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 107.73-109.47 s that no line held",
+        "after": 21,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "alcor03",
+        "clear",
+        0.3986
+      ],
+      "state": [
+        "first",
+        null,
+        "kangaeru",
+        "F",
+        0.183,
+        -0.277
+      ],
+      "matched_from": [
+        "alcor03",
+        ""
+      ]
     }
   }
 ]

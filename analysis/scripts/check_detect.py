@@ -108,6 +108,18 @@ MAX_SWITCH_RATE = 0.25   # background changes per line
 # sections whose motion share was checked against the scene by hand: real, not broken renders
 CARDS_READ = {
     'ch008_s8057.json': 'ikaru 51%: a battle (the captain reported dead, shelling, a comrade killed, the men shouting at each other); read 2026-11-30',
+    # event chapter 912 (2026-12-03): the speaking card's nod / sigh under AUTO typing; 913012, 915004/6, 916008/24 (same kind) were looked at as flags
+    'ch912_s912006.json': 'unazuku 46%: the nod of a speaking card; read 2026-12-03',
+    'ch912_s912011.json': 'unazuku 53%: the nod of a speaking card; read 2026-12-03',
+    'ch912_s912021.json': 'tameiki 45%: a sigh card, not frame-checked; accepted 2026-12-03 (x6-event-manual.md)',
+    'ch912_s912026.json': 'tameiki 54% of 32 lines: a sigh card, not frame-checked; accepted 2026-12-03 (x6-event-manual.md)',
+    'ch911_s911007.json': 'unazuku 86% of 15 lines: a short event section with one or two speaking cards; accepted 2026-12-03 (x6-event-manual.md, 23)',
+    'ch911_s911018.json': 'nayamu 60% of 18 lines: a short event section with one or two speaking cards; accepted 2026-12-03 (x6-event-manual.md, 23)',
+    'ch911_s911085.json': 'unazuku 79% of 16 lines, 15 weak cards (a screen effect): a short event section with one or two speaking cards; accepted 2026-12-03 (x6-event-manual.md, 23)',
+    'ch911_s911127.json': 'unazuku 45% of 37 lines: a short event section with one or two speaking cards; accepted 2026-12-03 (x6-event-manual.md, 23)',
+    'ch911_s911128.json': 'nayamu 57% of 16 lines: a short event section with one or two speaking cards; accepted 2026-12-03 (x6-event-manual.md, 23)',
+    'ch911_s911194.json': 'bikkuri 100% of 21 lines: a short event section with one or two speaking cards; accepted 2026-12-03 (x6-event-manual.md, 23)',
+    'ch912_s912046.json': 'unazuku 41%: the nod of a speaking card; read 2026-12-03',
 }
 
 

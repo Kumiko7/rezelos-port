@@ -57,10 +57,18 @@
       "server_text": "どこかの世界、どこかの国であったかもしれない物語一",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.996,
+      "card": null,
+      "card_score": 0.957,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "music": "bgm_sim_home",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.4004
+      ]
     }
   },
   {
@@ -75,7 +83,7 @@
     "se": "",
     "character": "otto01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_otto01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -121,10 +129,40 @@
       "server_text": "さあ、ナツキさん",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.974,
-      "shown": "speaker",
+      "card": "otto01",
+      "card_score": 0.899,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "otto": {
+          "outfit": "otto01"
+        }
+      },
       "data_bg_music": "",
       "music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "otto01",
+        "clear",
+        0.4648
+      ],
+      "state": [
+        "first",
+        null,
+        "normal02",
+        "F",
+        0.061,
+        -0.388
+      ],
+      "matched_from": [
+        "otto01",
+        ""
+      ]
     }
   },
   {
@@ -139,7 +177,7 @@
     "se": "",
     "character": "otto01",
     "character_image": "",
-    "motion": "AC_otto01_act_bikkuri",
+    "motion": "AC_otto01_act_egao02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -185,9 +223,40 @@
       "server_text": "エミリアさんと、レムさんのどちらか本当に好きな方に「プロポーズ！してください――」",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.97,
-      "shown": "speaker",
+      "card": "otto01",
+      "card_score": 0.861,
+      "card_motion": "ac_otto01_act_egao02",
+      "data_motion": "AC_otto01_act_bikkuri",
+      "motion_d6": [
+        "act_egao02",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "otto": {
+          "outfit": "otto01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "otto01",
+        "clear",
+        0.4852
+      ],
+      "state": [
+        "first",
+        null,
+        "egao02",
+        "L",
+        0.097,
+        -0.284
+      ],
+      "matched_from": [
+        "otto01",
+        "AC_otto01_act_egao02"
+      ]
     }
   },
   {
@@ -200,9 +269,9 @@
     "bg_picture": "adv_bg182a_noble",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_quest01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "AC_subaru_quest01_act_bikkuri,AC_subaru_quest01_face_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -251,8 +320,30 @@
       "shown": "speaker",
       "data_character": "otto01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_unazuku",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_quest01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.3293
+      ],
+      "state": [
+        "review",
+        "bikkuri",
+        "syosou",
+        "F",
+        0.046,
+        0.812
+      ],
+      "matched_from": [
+        "subaru_quest01",
+        "AC_subaru_quest01_act_unazuku"
+      ]
     }
   },
   {
@@ -265,9 +356,9 @@
     "bg_picture": "adv_bg182a_noble",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_quest01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "AC_subaru_quest01_act_normal_w,AC_subaru_quest01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -313,11 +404,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.951,
-      "shown": "speaker",
-      "data_character": "otto01\nsubaru01",
+      "card": "subaru_quest01",
+      "card_score": 0.713,
+      "card_motion": "ac_subaru_quest01_act_kandou_kuzu",
       "data_motion": "\nAC_subaru01_act_unazuku",
+      "motion_d6": [
+        "act_kandou_kuzu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "otto01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_quest01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.1795
+      ],
+      "state": [
+        "review",
+        null,
+        "shinken",
+        "F",
+        0.002,
+        0.903
+      ],
+      "matched_from": [
+        "subaru_quest01",
+        "AC_subaru_quest01_act_kandou_kuzu"
+      ]
     }
   },
   {
@@ -330,13 +451,13 @@
     "bg_picture": "adv_bg182a_noble",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_quest01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru_quest01_face_kangaeru",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "この既視感のあるセリフー\nまるでどこかの王道RPGみたいな展開",
+    "msg_text": "この既視感のあるセリフ――\nまるでどこかの王道RPGみたいな展開",
     "msg_character": "スバル",
     "command": [
       "",
@@ -378,11 +499,47 @@
       "server_text": "この既視感のあるセリフーまるでどこかの王道RP6こ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.973,
-      "shown": "speaker",
-      "data_character": "otto01\nsubaru01",
+      "card": "subaru_quest01",
+      "card_score": 0.698,
       "data_motion": "\nAC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "otto01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_quest01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "この既視感のあるセリフー\nまるでどこかの王道RPGみたいな展開",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.3347
+      ],
+      "state": [
+        "review",
+        null,
+        "kangaeru",
+        "F",
+        0.001,
+        0.901
+      ],
+      "matched_from": [
+        "subaru_quest01",
+        ""
+      ]
     }
   },
   {
@@ -395,13 +552,13 @@
     "bg_picture": "adv_bg182a_noble",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_quest01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru_quest01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "つまり一度おふざけで選ぶべきは一",
+    "msg_text": "つまり一度おふざけで選ぶべきは――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -443,11 +600,47 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.973,
-      "shown": "speaker",
-      "data_character": "otto01\nsubaru01",
+      "card": "subaru_quest01",
+      "card_score": 0.742,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "\nAC_subaru01_act_hohoemu",
+      "shown": "card",
+      "data_character": "otto01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_quest01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "つまり一度おふざけで選ぶべきは一",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.1926
+      ],
+      "state": [
+        "review",
+        null,
+        "shinken",
+        "F",
+        0.007,
+        0.917
+      ],
+      "matched_from": [
+        "subaru_quest01",
+        ""
+      ]
     }
   },
   {
@@ -460,9 +653,9 @@
     "bg_picture": "adv_bg182a_noble",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_quest01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru_quest01_act_kessin,AC_subaru_quest01_face_doya02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -511,8 +704,30 @@
       "shown": "speaker",
       "data_character": "otto01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_hohoemu",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_quest01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.2464
+      ],
+      "state": [
+        "review",
+        "kessin",
+        "doya02",
+        "F",
+        0.048,
+        0.897
+      ],
+      "matched_from": [
+        "subaru_quest01",
+        "AC_subaru_quest01_act_hohoemu"
+      ]
     }
   },
   {
@@ -573,11 +788,37 @@
       "server_text": "ちょ、ふざけないでもらえます！？怒りますよ！真剣に選んでくだこ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.978,
-      "shown": "speaker",
+      "card": "otto01",
+      "card_score": 0.859,
+      "motion_d6": [
+        "act_ikaru",
+        "confident",
+        1
+      ],
+      "card_motion": "ac_otto01_act_ikaru",
+      "shown": "card",
       "data_character": "otto01\nsubaru01",
       "data_motion": "AC_otto01_act_ikaru\n",
+      "outfit_vote": {
+        "otto": {
+          "outfit": "otto01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "otto01",
+        "clear",
+        0.4597
+      ],
+      "state": [
+        "tie",
+        null,
+        "odoroku",
+        "F",
+        0.002,
+        0.969
+      ]
     }
   },
   {
@@ -590,9 +831,9 @@
     "bg_picture": "adv_bg182a_noble",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_quest01",
     "character_image": "",
-    "motion": "AC_subaru01_act_odoroku",
+    "motion": "AC_subaru_quest01_act_bikkuri,AC_subaru_quest01_face_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -600,7 +841,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -641,8 +882,53 @@
       "shown": "speaker",
       "data_character": "otto01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_odoroku",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_quest01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 13.1) -0.2 s from the line's text on st_P-8WonB4aEU|47.500; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_P-8WonB4aEU|47.27"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.3266
+      ],
+      "state": [
+        "review",
+        "bikkuri",
+        "syosou",
+        "F",
+        0.045,
+        0.809
+      ],
+      "matched_from": [
+        "subaru_quest01",
+        "AC_subaru_quest01_act_odoroku"
+      ]
     }
   },
   {
@@ -655,9 +941,9 @@
     "bg_picture": "adv_bg112a_arlamvillage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "",
     "character_image": "",
-    "motion": "AC_subaru01_act_odoroku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -686,7 +972,7 @@
           {
             "uniq_id": 11,
             "transition_id": 1,
-            "next_scenario_id": 12,
+            "next_scenario_id": 66722,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -703,11 +989,23 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.999,
-      "shown": "speaker",
+      "card": null,
+      "card_score": 0.982,
+      "shown": "tags",
       "data_character": "otto01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_odoroku",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_quest01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.5565
+      ]
     }
   },
   {
@@ -720,9 +1018,9 @@
     "bg_picture": "adv_bg112a_arlamvillage",
     "bg_music": "bgm_adv_comical03_cd2_08",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_quest01",
     "character_image": "",
-    "motion": "AC_subaru01_act_bikkuri",
+    "motion": "AC_subaru_quest01_act_bikkuri,AC_subaru_quest01_face_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -730,7 +1028,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -771,6 +1069,11 @@
       "shown": "speaker",
       "data_character": "otto01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_bikkuri",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_quest01"
+        }
+      },
       "data_bg_music": "",
       "music": "bgm_adv_comical03_cd2_08",
       "data_se": "",
@@ -780,7 +1083,47 @@
           "del:、"
         ],
         "evidence": "B"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.1) -0.3 s from the line's text on st_P-8WonB4aEU|63.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_P-8WonB4aEU|62.70"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.4412
+      ],
+      "state": [
+        "review",
+        "bikkuri",
+        "syosou",
+        "F",
+        0.046,
+        0.844
+      ],
+      "matched_from": [
+        "subaru_quest01",
+        "AC_subaru_quest01_act_bikkuri"
+      ]
     }
   },
   {
@@ -793,9 +1136,9 @@
     "bg_picture": "adv_bg112a_arlamvillage",
     "bg_music": "",
     "se": "",
-    "character": "ram01",
+    "character": "ram_quest01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_ram_quest01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -841,10 +1184,41 @@
       "server_text": "憂だしく寝坊した上に、ラムの名前を呼び間違えるだなんて、バルスは今日もとん",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.973,
-      "shown": "speaker",
+      "card": "ram_quest01",
+      "card_score": 0.856,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
       "data_character": "subaru01\nram01",
+      "outfit_vote": {
+        "ram": {
+          "outfit": "ram_quest01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "ram_quest01",
+        "clear",
+        0.4376
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.046,
+        -0.276
+      ],
+      "matched_from": [
+        "ram_quest01",
+        ""
+      ]
     }
   },
   {
@@ -857,9 +1231,9 @@
     "bg_picture": "adv_bg112a_arlamvillage",
     "bg_music": "",
     "se": "",
-    "character": "rem01",
+    "character": "rem_quest01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_rem_quest01_act_hohoemu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -905,10 +1279,41 @@
       "server_text": "スバルくん、おはようございます。お目撃めはいかがですか？",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.999,
-      "shown": "speaker",
+      "card": "rem_nemaki01",
+      "card_score": 0.709,
+      "card_motion": "ac_rem_nemaki01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
       "data_character": "ram01\nrem01",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_quest01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "rem_quest01",
+        "clear",
+        0.406
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "A",
+        0.297,
+        -0.256
+      ],
+      "matched_from": [
+        "rem_quest01",
+        "AC_rem_quest01_act_nayamu"
+      ]
     }
   },
   {
@@ -921,9 +1326,9 @@
     "bg_picture": "adv_bg112a_arlamvillage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_quest01",
     "character_image": "",
-    "motion": "AC_subaru01_act_bikkuri",
+    "motion": "AC_subaru_quest01_face_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -969,11 +1374,41 @@
       "server_text": "目覚めがいいように見える！？寝起きから、姉様にボコボコにされてるんだけど！こ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.976,
-      "shown": "speaker",
-      "data_character": "rem01\nsubaru01",
+      "card": "subaru_butler01",
+      "card_score": 0.766,
+      "card_motion": "ac_subaru_butler01_act_syosou",
       "data_motion": "\nAC_subaru01_act_bikkuri",
+      "motion_d6": [
+        "act_syosou",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "data_character": "rem01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler02"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.3461
+      ],
+      "state": [
+        "review",
+        null,
+        "punpun",
+        "F",
+        0.034,
+        0.806
+      ],
+      "matched_from": [
+        "subaru_butler02",
+        "AC_subaru01_act_syosou"
+      ]
     }
   },
   {
@@ -986,9 +1421,9 @@
     "bg_picture": "adv_bg112a_arlamvillage",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "emilia_quest01",
     "character_image": "",
-    "motion": "AC_emilia01_act_hohoemu",
+    "motion": "AC_emilia_quest01_act_hohoemu04",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1034,11 +1469,37 @@
       "server_text": "もう、スバルは寝てても起きてもすごーく賑",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.93,
-      "shown": "speaker",
-      "data_character": "subaru01\nemilia01",
+      "card": "emilia_quest01",
+      "card_score": 0.832,
+      "card_motion": "ac_emilia_quest01_act_hohoemu04",
       "data_motion": "\nAC_emilia01_act_hohoemu",
+      "motion_d6": [
+        "act_hohoemu04",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nemilia01",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia_quest01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia_quest01",
+        "clear",
+        0.4397
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu04",
+        "L",
+        0.233,
+        -0.266
+      ]
     }
   },
   {
@@ -1051,9 +1512,9 @@
     "bg_picture": "adv_bg112a_arlamvillage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_quest01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_quest01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1099,10 +1560,41 @@
       "server_text": "エミリアたんーごめんな、ギャグとはいえエミリアたんを選ばな",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.956,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.772,
+      "card_motion": "ac_subaru_butler01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
       "data_character": "subaru01\nemilia01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler02"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.3262
+      ],
+      "state": [
+        "review",
+        "tameiki",
+        "nayamu",
+        "F",
+        0.02,
+        0.904
+      ],
+      "matched_from": [
+        "subaru_butler02",
+        "AC_subaru01_act_nayamu"
+      ]
     }
   },
   {
@@ -1115,9 +1607,9 @@
     "bg_picture": "adv_bg112a_arlamvillage",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "emilia_quest01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia_quest01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1163,8 +1655,22 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.919,
-      "shown": "speaker",
+      "card": "emilia_quest01",
+      "card_score": 0.916,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
       "data_character": "subaru01\nemilia01",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia_quest01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1173,7 +1679,24 @@
           "del:、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "emilia_quest01",
+        "clear",
+        0.3972
+      ],
+      "state": [
+        "first",
+        null,
+        "normal02",
+        "F",
+        0.079,
+        -0.224
+      ],
+      "matched_from": [
+        "emilia_quest01",
+        ""
+      ]
     }
   },
   {
@@ -1186,13 +1709,13 @@
     "bg_picture": "adv_bg112a_arlamvillage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_quest01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru_quest01_face_zityou",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "そうだ、姉様のこの事故もきっと、\n俺がエミリアたんを選ばなかったから\nその天罰で",
+    "msg_text": "そうだ、姉様のこの事故もきっと、\n俺がエミリアたんを選ばなかったから\nその天罰で――",
     "msg_character": "スバル",
     "command": [
       "",
@@ -1234,11 +1757,42 @@
       "server_text": "そうだ、姉様のこの事故もきっと、俺がエミリアたんを選ば",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.95,
-      "shown": "speaker",
+      "card": "subaru_butler02",
+      "card_score": 0.744,
+      "shown": "tags",
       "data_character": "subaru01\nemilia01",
       "data_motion": "AC_subaru01_act_egao\n",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler02"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "そうだ、姉様のこの事故もきっと、\n俺がエミリアたんを選ばなかったから\nその天罰で",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.3925
+      ],
+      "state": [
+        "review",
+        null,
+        "zityou",
+        "F",
+        0.006,
+        0.793
+      ],
+      "matched_from": [
+        "subaru_butler02",
+        "AC_subaru01_act_egao"
+      ]
     }
   },
   {
@@ -1251,9 +1805,9 @@
     "bg_picture": "adv_bg112a_arlamvillage",
     "bg_music": "",
     "se": "",
-    "character": "rem01",
+    "character": "rem_quest01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_rem_quest01_face_hohoemu02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1299,10 +1853,40 @@
       "server_text": "すみません。姉様は、スバルくんの寝言でよく眠れなかったそちょっとだけこ機嫌が斜めな",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.999,
-      "shown": "speaker",
+      "card": "rem_quest01",
+      "card_score": 0.869,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "emilia01\nrem01",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_quest01"
+        }
+      },
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "rem_quest01",
+        "clear",
+        0.4662
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu02",
+        "F",
+        0.047,
+        -0.288
+      ],
+      "matched_from": [
+        "rem_quest01",
+        ""
+      ]
     }
   },
   {
@@ -1315,9 +1899,9 @@
     "bg_picture": "adv_bg112a_arlamvillage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_quest01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_quest01_act_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1363,10 +1947,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.979,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.731,
       "data_character": "emilia01\nrem01",
+      "card_motion": "ac_subaru_butler01_act_punpun",
+      "data_motion": "",
+      "motion_d6": [
+        "act_punpun",
+        "confident",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler02"
+        }
+      },
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.353
+      ],
+      "state": [
+        "review",
+        null,
+        "punpun",
+        "L",
+        0.159,
+        0.875
+      ],
+      "matched_from": [
+        "subaru_butler02",
+        "AC_subaru_butler01_act_punpun"
+      ]
     }
   },
   {
@@ -1379,9 +1994,9 @@
     "bg_picture": "adv_bg112a_arlamvillage",
     "bg_music": "",
     "se": "",
-    "character": "ram01",
+    "character": "ram_quest01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_ram_quest01_act_ikaru",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1427,10 +2042,37 @@
       "server_text": "ハッ！",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.984,
-      "shown": "speaker",
+      "card": "ram_quest01",
+      "card_score": 0.842,
       "data_character": "rem01\nsubaru01",
+      "card_motion": "ac_ram_quest01_act_ikaru",
+      "data_motion": "",
+      "motion_d6": [
+        "act_ikaru",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "ram": {
+          "outfit": "ram_quest01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "ram_quest01",
+        "clear",
+        0.428
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "L",
+        0.287,
+        -0.24
+      ]
     }
   },
   {
@@ -1443,9 +2085,9 @@
     "bg_picture": "adv_bg112a_arlamvillage",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "emilia_quest01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia_quest01_face_normal_soft_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1491,10 +2133,41 @@
       "server_text": "はい、そこまで。もう魔王の城は目の前",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.92,
-      "shown": "speaker",
+      "card": "emilia_quest01",
+      "card_score": 0.828,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
       "data_character": "subaru01\nemilia01",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia_quest01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia_quest01",
+        "clear",
+        0.4153
+      ],
+      "state": [
+        "first",
+        null,
+        "normal_soft",
+        "F",
+        0.045,
+        -0.323
+      ],
+      "matched_from": [
+        "emilia_quest01",
+        ""
+      ]
     }
   },
   {
@@ -1507,9 +2180,9 @@
     "bg_picture": "adv_bg112a_arlamvillage",
     "bg_music": "",
     "se": "",
-    "character": "ram01",
+    "character": "ram_quest01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_ram_quest01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1555,10 +2228,40 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.968,
-      "shown": "speaker",
+      "card": "ram_quest01",
+      "card_score": 0.889,
       "data_character": "subaru01\nemilia01",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "ram": {
+          "outfit": "ram_quest01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "ram_quest01",
+        "clear",
+        0.4273
+      ],
+      "state": [
+        "tie",
+        null,
+        "unazuku",
+        "A",
+        0.005,
+        0.965
+      ],
+      "matched_from": [
+        "ram_quest01",
+        ""
+      ]
     }
   },
   {
@@ -1571,9 +2274,9 @@
     "bg_picture": "adv_bg112a_arlamvillage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_quest01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru_quest01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1619,11 +2322,41 @@
       "server_text": "ごめん、エミリアたん。確かにその通りだよな",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.951,
-      "shown": "speaker",
-      "data_character": "subaru01\nemilia01",
+      "card": "subaru_butler01",
+      "card_score": 0.776,
       "data_motion": "AC_subaru01_act_hohoemu\n",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "tags",
+      "data_character": "subaru01\nemilia01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler02"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.3475
+      ],
+      "state": [
+        "review",
+        null,
+        "tameiki",
+        "A",
+        0.012,
+        0.902
+      ],
+      "matched_from": [
+        "subaru_butler02",
+        ""
+      ]
     }
   },
   {
@@ -1636,7 +2369,7 @@
     "bg_picture": "adv_bg112a_arlamvillage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_quest01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -1684,10 +2417,41 @@
       "server_text": "気合いを入れ直して、魔王を倒したらー",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.95,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.781,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "tags",
       "data_character": "subaru01\nemilia01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler02"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.319
+      ],
+      "state": [
+        "review",
+        null,
+        "shinken",
+        "F",
+        0.009,
+        0.896
+      ],
+      "matched_from": [
+        "subaru_butler02",
+        ""
+      ]
     }
   },
   {
@@ -1700,9 +2464,9 @@
     "bg_picture": "adv_bg112a_arlamvillage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_quest01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_quest01_act_kessin,AC_subaru_quest01_face_normal03_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1748,8 +2512,22 @@
       "server_text": "そのときこそ、改めてエミリアたんにー！は",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.897,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.698,
+      "card_motion": "ac_subaru_butler01_act_punpun",
+      "data_motion": "",
+      "motion_d6": [
+        "act_punpun",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
       "data_character": "subaru01\nemilia01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler02"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1758,7 +2536,24 @@
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.3339
+      ],
+      "state": [
+        "review",
+        "kessin",
+        "normal03",
+        "F",
+        0.03,
+        0.868
+      ],
+      "matched_from": [
+        "subaru_butler02",
+        "AC_subaru01_act_punpun"
+      ]
     }
   },
   {
@@ -1819,10 +2614,96 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.999,
-      "shown": "narration",
+      "card": null,
+      "card_score": 0.982,
+      "empty_settled": true,
       "data_character": "subaru01\nemilia01",
+      "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.5434
+      ]
+    }
+  },
+  {
+    "uniq_id": 91108400076722,
+    "scenario_id": 66722,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg112a_arlamvillage",
+    "bg_music": "",
+    "se": "",
+    "character": "ram_quest01",
+    "character_image": "",
+    "motion": "AC_ram_quest01_act_shinken_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――",
+    "msg_character": "ラム",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 11,
+            "transition_id": 1,
+            "next_scenario_id": 12,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_P-8WonB4aEU",
+      "t": 60.6,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 60.6-62.13 s that no line held",
+        "after": 11,
+        "branch": 0
+      },
+      "tags": [
+        "ram_quest01",
+        "clear",
+        0.4234
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "L",
+        0.081,
+        -0.19
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   }
 ]

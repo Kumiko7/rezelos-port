@@ -57,10 +57,17 @@
       "server_text": "――これは、あり得たかもしれない、可能性の一幕。その断片。",
       "data_bg": "adv_bg001_black",
       "bg_score": 1.0,
+      "card": null,
+      "card_score": 0,
       "shown": "empty",
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "music": "bgm_sim_home",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.5574
+      ]
     }
   },
   {
@@ -121,10 +128,17 @@
       "server_text": "――ロズワール邸の玄関ホール・昼",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
+      "card": null,
+      "card_score": 0.984,
       "shown": "empty",
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "music": "bgm_adv_every02_cd2_07",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "open",
+        0.4225
+      ]
     }
   },
   {
@@ -137,9 +151,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru_butler01_act_kangaeru_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -185,9 +199,36 @@
       "server_text": "まずはどこから突つ込んだらいいものか。",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.673,
-      "shown": "speaker",
+      "card": "subaru_butler02",
+      "card_score": 0.644,
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
+      "data_character": "subaru01",
+      "data_motion": "AC_subaru01_act_egao",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0513
+      ],
+      "state": [
+        "first",
+        null,
+        "kangaeru",
+        "L",
+        0.354,
+        -0.241
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_egao"
+      ]
     }
   },
   {
@@ -200,9 +241,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru_butler01_act_zetsubou",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -248,7 +289,22 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.8,
+      "card_motion": "ac_subaru_butler01_act_zetsubou",
+      "data_motion": "AC_subaru01_act_egao",
+      "motion_d6": [
+        "act_zetsubou",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
+      "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -257,7 +313,20 @@
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0939
+      ],
+      "state": [
+        "review",
+        null,
+        "zetsubou",
+        "A",
+        0.039,
+        0.854
+      ]
     }
   },
   {
@@ -270,9 +339,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "AC_anastasia01_act_egao",
+    "motion": "AC_anastasia_kimono01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -318,9 +387,22 @@
       "server_text": "なあに？女の子がめかし込んでるのに、そんな言い章したらあかんよ、ナツキく",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "subaru01\nanastasia01",
+      "card": "anastasia_kimono01",
+      "card_score": 0.788,
+      "card_motion": "ac_anastasia_kimono01_act_unazuku",
       "data_motion": "\nAC_anastasia01_act_egao",
+      "motion_d6": [
+        "act_unazuku",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nanastasia01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -329,7 +411,24 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.1345
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.066,
+        -0.279
+      ],
+      "matched_from": [
+        "anastasia_kimono01",
+        "AC_anastasia_kimono01_act_unazuku"
+      ]
     }
   },
   {
@@ -344,7 +443,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "AC_emilia01_act_hohoemu",
+    "motion": "AC_emilia01_face_bikkuri02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -390,11 +489,41 @@
       "server_text": "そうよ、スバル。こんなに可愛いのに、すごーく失礼じゃない",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
+      "card": "emilia01",
+      "card_score": 0.878,
+      "card_motion": "ac_emilia01_act_hohoemu",
+      "motion_d6": [
+        "act_hohoemu",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "anastasia01\nemilia01",
       "data_motion": "\nAC_emilia01_act_hohoemu",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0058
+      ],
+      "state": [
+        "first",
+        null,
+        "bikkuri02",
+        "F",
+        0.05,
+        -0.284
+      ],
+      "matched_from": [
+        "emilia01",
+        "AC_emilia01_act_hohoemu"
+      ]
     }
   },
   {
@@ -407,9 +536,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_nayamu",
+    "motion": "AC_subaru_butler01_face_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -455,11 +584,41 @@
       "server_text": "いやいやいや、似合ってるとは思うよ？でも突然そんな格好でやってこられたら、反応に困るじゃん？",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.924,
-      "shown": "speaker",
-      "data_character": "emilia01\nsubaru01",
+      "card": "subaru_butler01",
+      "card_score": 0.689,
+      "card_motion": "ac_subaru_butler01_act_odoroku",
       "data_motion": "\nAC_subaru01_act_nayamu",
+      "motion_d6": [
+        "act_odoroku",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "emilia01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0772
+      ],
+      "state": [
+        "review",
+        null,
+        "nayamu",
+        "F",
+        0.171,
+        0.904
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_odoroku"
+      ]
     }
   },
   {
@@ -472,9 +631,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "julius01",
+    "character": "julius_kimono01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_julius_kimono01_act_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -520,10 +679,37 @@
       "server_text": "それが事実だとしても、仮にも騎士を自称する立場なら、すぐに己を律するべきだ。そして、芦飾った女性を称えなくては、ね",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.794,
-      "shown": "speaker",
+      "card": "julius_kimono01",
+      "card_score": 0.896,
+      "card_motion": "ac_julius_kimono01_act_egao",
+      "data_motion": "",
+      "motion_d6": [
+        "act_egao",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
       "data_character": "subaru01\njulius01",
+      "outfit_vote": {
+        "julius": {
+          "outfit": "julius_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "julius_kimono01",
+        "clear",
+        0.2157
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "A",
+        0.07,
+        -0.378
+      ]
     }
   },
   {
@@ -536,9 +722,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_tameiki02,AC_subaru_butler01_face_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -586,6 +772,11 @@
       "bg_score": 0.635,
       "shown": "speaker",
       "data_character": "subaru01\njulius01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -596,7 +787,24 @@
           "つ>っ"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru_butler01",
+        "clear",
+        0.1277
+      ],
+      "state": [
+        "review",
+        "tameiki02",
+        "punpun",
+        "F",
+        0.181,
+        0.915
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -609,9 +817,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "julius01",
+    "character": "julius_kimono01",
     "character_image": "",
-    "motion": "AC_julius01_act_nayamu",
+    "motion": "AC_julius_kimono01_act_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -657,9 +865,22 @@
       "server_text": "オブギョーというのが何かはわからないアナスタシア様が用意してくださった礼服だ。どこかおかこ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.794,
-      "shown": "speaker",
-      "data_character": "subaru01\njulius01",
+      "card": "julius_kimono01",
+      "card_score": 0.896,
+      "card_motion": "ac_julius_kimono01_act_egao",
       "data_motion": "\nAC_julius01_act_nayamu",
+      "motion_d6": [
+        "act_egao",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\njulius01",
+      "outfit_vote": {
+        "julius": {
+          "outfit": "julius_kimono01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -668,7 +889,20 @@
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "julius_kimono01",
+        "clear",
+        0.2103
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "A",
+        0.017,
+        -0.317
+      ]
     }
   },
   {
@@ -681,9 +915,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_zetsubou",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -729,11 +963,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.985,
-      "shown": "speaker",
-      "data_character": "subaru01\njulius01",
+      "card": "subaru_butler01",
+      "card_score": 0.828,
+      "card_motion": "ac_subaru_butler01_act_zetsubou",
       "data_motion": "\nAC_julius01_act_nayamu",
+      "motion_d6": [
+        "act_zetsubou",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\njulius01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0902
+      ],
+      "state": [
+        "review",
+        null,
+        "zetsubou",
+        "F",
+        0.053,
+        0.842
+      ]
     }
   },
   {
@@ -746,9 +1006,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -794,10 +1054,37 @@
       "server_text": "ラインハルトといい、中身が整ってたら服なんか何でもビシッと決まるってか。じゃあ、俺への救いはどこにあるんだよ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.914,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.75,
+      "card_motion": "ac_subaru_butler01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "subaru01\njulius01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0836
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "A",
+        0.35,
+        -0.195
+      ]
     }
   },
   {
@@ -812,7 +1099,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "AC_emilia01_act_nayamu",
+    "motion": "AC_emilia01_act_tameiki02,AC_emilia01_face_hohoemu02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -858,11 +1145,41 @@
       "server_text": "スバルの悩みはよくわからないけど・スバルはその格好、すピーく似合ってるわよ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
-      "data_character": "julius01\nemilia01",
+      "card": "emilia_nemaki01",
+      "card_score": 0.853,
+      "card_motion": "ac_emilia_nemaki01_act_uru",
       "data_motion": "\nAC_emilia01_act_nayamu",
+      "motion_d6": [
+        "act_uru",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "data_character": "julius01\nemilia01",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0088
+      ],
+      "state": [
+        "combo",
+        "tameiki02",
+        "hohoemu02",
+        "F",
+        0.057,
+        0.969
+      ],
+      "matched_from": [
+        "emilia01",
+        "AC_emilia01_act_uru"
+      ]
     }
   },
   {
@@ -875,9 +1192,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_bikkuri",
+    "motion": "AC_subaru_butler01_act_kessin,AC_subaru_butler01_face_doya",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -926,8 +1243,30 @@
       "shown": "speaker",
       "data_character": "emilia01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_bikkuri",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0262
+      ],
+      "state": [
+        "review",
+        "kessin",
+        "doya",
+        "F",
+        0.048,
+        0.921
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_bikkuri"
+      ]
     }
   },
   {
@@ -940,9 +1279,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_nayamu",
+    "motion": "AC_subaru_butler01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -988,11 +1327,41 @@
       "server_text": "で、二人前って晴れ音でどうしたよ。わざわざ綺麗なおべべを見せにくるにはちょっとばかし骨の折れる距離だろ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
-      "data_character": "emilia01\nsubaru01",
+      "card": "subaru_butler01",
+      "card_score": 0.885,
       "data_motion": "\nAC_subaru01_act_nayamu",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "data_character": "emilia01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0313
+      ],
+      "state": [
+        "tie",
+        null,
+        "unazuku",
+        "A",
+        0.002,
+        0.977
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -1005,9 +1374,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "AC_anastasia01_act_egao",
+    "motion": "AC_anastasia_kimono01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1053,11 +1422,37 @@
       "server_text": "もちろん、見せてはいおしまいやないよ？今日はお花見の誘いにきたんやからね",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "subaru01\nanastasia01",
+      "card": "anastasia_kimono01",
+      "card_score": 0.76,
+      "card_motion": "ac_anastasia_kimono01_act_unazuku",
       "data_motion": "\nAC_anastasia01_act_egao",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nanastasia01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.1588
+      ],
+      "state": [
+        "review",
+        null,
+        "tameiki",
+        "F",
+        0.036,
+        0.842
+      ]
     }
   },
   {
@@ -1072,7 +1467,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_act_normal03",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1118,11 +1513,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
+      "card": "emilia_nemaki01",
+      "card_score": 0.834,
       "data_character": "subaru01\nanastasia01",
+      "card_motion": "ac_emilia_nemaki01_act_normal03",
       "data_motion": "\nAC_anastasia01_act_egao",
+      "motion_d6": [
+        "act_normal03",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.005
+      ],
+      "state": [
+        "first",
+        null,
+        "normal03",
+        "A",
+        0.288,
+        -0.236
+      ]
     }
   },
   {
@@ -1135,9 +1556,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_anastasia_kimono01_face_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1183,10 +1604,41 @@
       "server_text": "カララギにある風習なんやけど、あったかい日に満開の花の下みんなで宴会を開くんよ。せやから、そのお誘い",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "anastasia_kimono01",
+      "card_score": 0.825,
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "card_motion": "ac_anastasia_kimono01_act_unazuku",
+      "data_motion": "",
+      "shown": "card",
       "data_character": "subaru01\nanastasia01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.4029
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.144,
+        -0.291
+      ],
+      "matched_from": [
+        "anastasia_kimono01",
+        "AC_anastasia_kimono01_act_unazuku"
+      ]
     }
   },
   {
@@ -1201,7 +1653,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_act_tameiki02,AC_emilia01_face_hohoemu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1247,10 +1699,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
+      "card": "emilia02",
+      "card_score": 0.851,
       "data_character": "subaru01\nanastasia01",
+      "card_motion": "ac_emilia02_act_uru",
+      "data_motion": "",
+      "motion_d6": [
+        "act_uru",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0167
+      ],
+      "state": [
+        "combo",
+        "tameiki02",
+        "hohoemu",
+        "F",
+        0.051,
+        0.969
+      ],
+      "matched_from": [
+        "emilia01",
+        "AC_emilia01_act_uru"
+      ]
     }
   },
   {
@@ -1263,9 +1746,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "AC_anastasia01_act_egao",
+    "motion": "AC_anastasia_kimono01_face_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1311,11 +1794,41 @@
       "server_text": "せやろ？ウチもお気に入りなん。それやから、今日はそのための格好してエミリアさんらを誘いにきたってわけやこ",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "subaru01\nanastasia01",
+      "card": "anastasia_kimono01",
+      "card_score": 0.826,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
       "data_motion": "\nAC_anastasia01_act_egao",
+      "shown": "card",
+      "data_character": "subaru01\nanastasia01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "best",
+        0.0461
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "F",
+        0.279,
+        -0.23
+      ],
+      "matched_from": [
+        "anastasia_kimono01",
+        ""
+      ]
     }
   },
   {
@@ -1330,7 +1843,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "AC_emilia01_act_hohoemu",
+    "motion": "AC_emilia01_face_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1376,11 +1889,41 @@
       "server_text": "それでなんだええ、ありがとう。それに二人も、すごーくよく似合ってるわ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
-      "data_character": "anastasia01\nemilia01",
+      "card": "emilia01",
+      "card_score": 0.833,
+      "card_motion": "ac_emilia01_act_hohoemu03",
       "data_motion": "\nAC_emilia01_act_hohoemu",
+      "motion_d6": [
+        "act_hohoemu03",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "data_character": "anastasia01\nemilia01",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0053
+      ],
+      "state": [
+        "first",
+        null,
+        "egao02",
+        "F",
+        0.184,
+        -0.334
+      ],
+      "matched_from": [
+        "emilia01",
+        "AC_emilia01_act_hohoemu03"
+      ]
     }
   },
   {
@@ -1393,9 +1936,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "julius01",
+    "character": "julius_kimono01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_julius_kimono01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1441,11 +1984,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.81,
-      "shown": "speaker",
+      "card": "julius_kimono01",
+      "card_score": 0.799,
       "data_character": "anastasia01\nemilia01",
+      "card_motion": "ac_julius_kimono01_act_egao",
       "data_motion": "\nAC_emilia01_act_hohoemu",
+      "motion_d6": [
+        "act_egao",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "julius": {
+          "outfit": "julius_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "julius_kimono01",
+        "clear",
+        0.2101
+      ],
+      "state": [
+        "first",
+        null,
+        "tameiki",
+        "A",
+        0.094,
+        -0.334
+      ],
+      "matched_from": [
+        "julius_kimono01",
+        "AC_julius_kimono01_act_egao"
+      ]
     }
   },
   {
@@ -1458,9 +2031,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_oioi,AC_subaru_butler01_face_odoroku2",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1506,8 +2079,22 @@
       "server_text": "カララギのヘえ、お花見か。俺の知ってるイベントに似てるけどルグ二力だと、あんまりそういうのないのか？",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.659,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.623,
+      "card_motion": "ac_subaru_butler01_act_kangaeru",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kangaeru",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
       "data_character": "emilia01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1516,7 +2103,24 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0575
+      ],
+      "state": [
+        "combo",
+        "oioi",
+        "odoroku2",
+        "F",
+        0.018,
+        0.945
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_kangaeru"
+      ]
     }
   },
   {
@@ -1529,9 +2133,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "julius01",
+    "character": "julius_kimono01",
     "character_image": "",
-    "motion": "AC_julius01_act_egao",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1577,11 +2181,37 @@
       "server_text": "――一般には知れていない風習だ。王国では、あえて花の咲く時期に",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.79,
-      "shown": "speaker",
-      "data_character": "subaru01\njulius01",
+      "card": "julius_kimono01",
+      "card_score": 0.948,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "\nAC_julius01_act_egao",
+      "shown": "card",
+      "data_character": "subaru01\njulius01",
+      "outfit_vote": {
+        "julius": {
+          "outfit": "julius_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "julius_kimono01",
+        "clear",
+        0.2124
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.028,
+        -0.221
+      ]
     }
   },
   {
@@ -1594,9 +2224,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_anastasia_kimono01_act_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1642,10 +2272,41 @@
       "server_text": "カララギはわりと掲いた土地が多いから、ちゃんとお花が咲いたことをお祝いするって見方もあるんよ",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "anastasia_kimono01",
+      "card_score": 0.785,
+      "card_motion": "ac_anastasia_kimono01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "julius01\nanastasia01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "best",
+        0.0783
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "L",
+        0.37,
+        -0.224
+      ],
+      "matched_from": [
+        "anastasia_kimono01",
+        "AC_anastasia_kimono01_act_unazuku"
+      ]
     }
   },
   {
@@ -1658,9 +2319,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "AC_subaru_butler01_face_shinken02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1706,11 +2367,41 @@
       "server_text": "なるほど……地域の違いか。確かにルグニカだと、そのあたりのありがたみってのは感じ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.911,
-      "shown": "speaker",
-      "data_character": "anastasia01\nsubaru01",
+      "card": "subaru_butler01",
+      "card_score": 0.754,
+      "card_motion": "ac_subaru_butler01_act_nayamu",
       "data_motion": "\nAC_subaru01_act_unazuku",
+      "motion_d6": [
+        "act_nayamu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "data_character": "anastasia01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0257
+      ],
+      "state": [
+        "tie",
+        null,
+        "shinken02",
+        "F",
+        0.004,
+        0.938
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_nayamu"
+      ]
     }
   },
   {
@@ -1723,9 +2414,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "AC_anastasia01_act_bikkuri",
+    "motion": "AC_anastasia_kimono01_face_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1771,11 +2462,41 @@
       "server_text": "そうそう、ルグニカやと一般的やない！つまり、狙いどころってわけやん？",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "anastasia01\nsubaru01",
+      "card": "anastasia_kimono01",
+      "card_score": 0.852,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "AC_anastasia01_act_bikkuri\n",
+      "shown": "card",
+      "data_character": "anastasia01\nsubaru01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.421
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.171,
+        -0.247
+      ],
+      "matched_from": [
+        "anastasia_kimono01",
+        ""
+      ]
     }
   },
   {
@@ -1788,9 +2509,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_zetsubou",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1836,11 +2557,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.825,
-      "shown": "speaker",
-      "data_character": "anastasia01\nsubaru01",
+      "card": "subaru_butler01",
+      "card_score": 0.732,
+      "card_motion": "ac_subaru_butler01_act_zetsubou",
       "data_motion": "AC_anastasia01_act_bikkuri\n",
+      "motion_d6": [
+        "act_zetsubou",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "anastasia01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0833
+      ],
+      "state": [
+        "review",
+        null,
+        "punpun",
+        "F",
+        0.001,
+        0.857
+      ]
     }
   },
   {
@@ -1853,9 +2600,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "julius01",
+    "character": "julius_kimono01",
     "character_image": "",
-    "motion": "AC_julius01_act_egao",
+    "motion": "AC_julius_kimono01_face_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1901,11 +2648,41 @@
       "server_text": "アナスタシア様のこ竜眼だよ。西の商才を、東の王国でも振るってくださる",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.805,
-      "shown": "speaker",
+      "card": "julius_kimono01",
+      "card_score": 0.899,
+      "card_motion": "ac_julius_kimono01_act_egao",
+      "motion_d6": [
+        "act_egao",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
       "data_character": "subaru01\njulius01",
       "data_motion": "\nAC_julius01_act_egao",
+      "outfit_vote": {
+        "julius": {
+          "outfit": "julius_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "julius_kimono01",
+        "clear",
+        0.2152
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.068,
+        -0.237
+      ],
+      "matched_from": [
+        "julius_kimono01",
+        "AC_julius_kimono01_act_egao"
+      ]
     }
   },
   {
@@ -1918,9 +2695,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_odoroku2",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1966,9 +2743,22 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.927,
-      "shown": "speaker",
-      "data_character": "subaru01\njulius01",
+      "card": "subaru_butler01",
+      "card_score": 0.689,
+      "card_motion": "ac_subaru_butler01_act_odoroku",
       "data_motion": "\nAC_julius01_act_egao",
+      "motion_d6": [
+        "act_odoroku",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\njulius01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1977,7 +2767,24 @@
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0593
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku2",
+        "A",
+        0.256,
+        -0.178
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_odoroku"
+      ]
     }
   },
   {
@@ -1992,7 +2799,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "AC_emilia01_act_egao",
+    "motion": "AC_emilia01_face_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2038,11 +2845,41 @@
       "server_text": "そのお花見のお誘いにきてくれたのね。ふふ、すごーくありがと",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
-      "data_character": "julius01\nemilia01",
+      "card": "emilia01",
+      "card_score": 0.833,
+      "motion_d6": [
+        "act_ikaru05",
+        "low: below lead",
+        1
+      ],
+      "card_motion": "ac_emilia01_act_ikaru05",
       "data_motion": "\nAC_emilia01_act_egao",
+      "shown": "card",
+      "data_character": "julius01\nemilia01",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0046
+      ],
+      "state": [
+        "first",
+        null,
+        "egao02",
+        "F",
+        0.195,
+        -0.318
+      ],
+      "matched_from": [
+        "emilia01",
+        "AC_emilia01_act_ikaru05"
+      ]
     }
   },
   {
@@ -2057,7 +2894,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_face_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2103,10 +2940,41 @@
       "server_text": "ホントは、人の多いところってちょっぴり苦手なんだけど。",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
+      "card": "emilia02",
+      "card_score": 0.882,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
       "data_character": "julius01\nemilia01",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0075
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "F",
+        0.094,
+        -0.341
+      ],
+      "matched_from": [
+        "emilia01",
+        ""
+      ]
     }
   },
   {
@@ -2119,9 +2987,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "AC_anastasia01_act_tameiki",
+    "motion": "AC_anastasia_kimono01_face_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2167,11 +3035,41 @@
       "server_text": "そこはあれやん？エミリアさんの騎士様の出番やろ？",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "emilia01\nanastasia01",
+      "card": "anastasia_kimono01",
+      "card_score": 0.77,
+      "card_motion": "ac_anastasia_kimono01_act_unazuku",
+      "motion_d6": [
+        "act_unazuku",
+        "confident",
+        1
+      ],
       "data_motion": "\nAC_anastasia01_act_tameiki",
+      "shown": "card",
+      "data_character": "emilia01\nanastasia01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.1326
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "F",
+        0.186,
+        -0.338
+      ],
+      "matched_from": [
+        "anastasia_kimono01",
+        "AC_anastasia_kimono01_act_unazuku"
+      ]
     }
   },
   {
@@ -2186,7 +3084,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_act_normal03",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2232,11 +3130,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
-      "data_character": "emilia01\nanastasia01",
+      "card": "emilia_nemaki01",
+      "card_score": 0.833,
+      "card_motion": "ac_emilia_nemaki01_act_normal03",
       "data_motion": "\nAC_anastasia01_act_tameiki",
+      "motion_d6": [
+        "act_normal03",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "emilia01\nanastasia01",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0024
+      ],
+      "state": [
+        "first",
+        null,
+        "normal03",
+        "L",
+        0.21,
+        -0.326
+      ]
     }
   },
   {
@@ -2249,9 +3173,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2297,11 +3221,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.762,
-      "shown": "speaker",
+      "card": "subaru_tshirt01",
+      "card_score": 0.625,
       "data_character": "emilia01\nanastasia01",
+      "card_motion": "ac_subaru_tshirt01_act_punpun",
       "data_motion": "\nAC_anastasia01_act_tameiki",
+      "motion_d6": [
+        "act_punpun",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0934
+      ],
+      "state": [
+        "first",
+        null,
+        "punpun",
+        "L",
+        0.386,
+        -0.201
+      ]
     }
   },
   {
@@ -2314,9 +3264,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru_butler01_act_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2365,6 +3315,11 @@
       "shown": "speaker",
       "data_character": "anastasia01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_egao",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -2373,7 +3328,24 @@
           "、>！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0286
+      ],
+      "state": [
+        "review",
+        null,
+        "syosou",
+        "A",
+        0.004,
+        0.899
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_egao"
+      ]
     }
   },
   {
@@ -2388,7 +3360,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2434,11 +3406,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
+      "card": "emilia02",
+      "card_score": 0.87,
       "data_character": "anastasia01\nsubaru01",
+      "card_motion": "ac_emilia02_act_uru",
       "data_motion": "\nAC_subaru01_act_egao",
+      "motion_d6": [
+        "act_uru",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0058
+      ],
+      "state": [
+        "wide",
+        null,
+        "normal02",
+        "F",
+        0.012,
+        0.981
+      ],
+      "matched_from": [
+        "emilia01",
+        "AC_emilia01_act_uru"
+      ]
     }
   },
   {
@@ -2451,9 +3453,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "julius01",
+    "character": "julius_kimono01",
     "character_image": "",
-    "motion": "AC_julius01_act_egao",
+    "motion": "AC_julius_kimono01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2499,11 +3501,41 @@
       "server_text": "おそらく、彼にしか見えない何かがあるのでしょう",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.786,
-      "shown": "speaker",
-      "data_character": "emilia01\njulius01",
+      "card": "julius_kimono01",
+      "card_score": 0.941,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "\nAC_julius01_act_egao",
+      "shown": "card",
+      "data_character": "emilia01\njulius01",
+      "outfit_vote": {
+        "julius": {
+          "outfit": "julius_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "julius_kimono01",
+        "clear",
+        0.2143
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.071,
+        -0.219
+      ],
+      "matched_from": [
+        "julius_kimono01",
+        ""
+      ]
     }
   },
   {
@@ -2516,9 +3548,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_oioi,AC_subaru_butler01_face_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2567,8 +3599,30 @@
       "shown": "speaker",
       "data_character": "emilia01\njulius01",
       "data_motion": "\nAC_julius01_act_egao",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "clear",
+        0.1255
+      ],
+      "state": [
+        "review",
+        "oioi",
+        "punpun",
+        "F",
+        0.091,
+        0.841
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -2581,9 +3635,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_nayamu,AC_subaru_butler01_face_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2629,11 +3683,38 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.914,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.771,
       "data_character": "emilia01\njulius01",
+      "card_motion": "ac_subaru_butler01_act_nayamu",
       "data_motion": "\nAC_julius01_act_egao",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "motion_face": "face_egao02",
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0197
+      ],
+      "state": [
+        "tie",
+        "kessin",
+        "egao02",
+        "F",
+        0.007,
+        0.938
+      ]
     }
   },
   {
@@ -2648,7 +3729,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_face_hohoemu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2694,11 +3775,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
-      "data_character": "emilia01\njulius01",
+      "card": "emilia02",
+      "card_score": 0.881,
+      "card_motion": "ac_emilia02_act_hohoemu03",
       "data_motion": "\nAC_julius01_act_egao",
+      "motion_d6": [
+        "act_hohoemu03",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "emilia01\njulius01",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0038
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "F",
+        0.127,
+        -0.271
+      ],
+      "matched_from": [
+        "emilia01",
+        "AC_emilia01_act_hohoemu03"
+      ]
     }
   },
   {
@@ -2711,9 +3822,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_zetsubou",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2759,11 +3870,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.824,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.72,
       "data_character": "emilia01\njulius01",
+      "card_motion": "ac_subaru_butler01_act_zetsubou",
       "data_motion": "\nAC_julius01_act_egao",
+      "motion_d6": [
+        "act_zetsubou",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0223
+      ],
+      "state": [
+        "review",
+        null,
+        "zetsubou",
+        "A",
+        0.064,
+        0.809
+      ]
     }
   },
   {
@@ -2776,9 +3913,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_anastasia_kimono01_face_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2824,11 +3961,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "anastasia_kimono01",
+      "card_score": 0.853,
       "data_character": "emilia01\njulius01",
-      "data_motion": "\nAC_julius01_act_egao",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_motion": "\nAC_julius01_act_egao\n",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.4169
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.177,
+        -0.244
+      ],
+      "matched_from": [
+        "anastasia_kimono01",
+        ""
+      ]
     }
   },
   {
@@ -2841,9 +4008,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_kangaeru",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2889,8 +4056,22 @@
       "server_text": "しかし、花見があるってことは当然、花を眺めて騒ぐだけこ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.658,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.63,
+      "card_motion": "ac_subaru_butler01_act_kangaeru",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kangaeru",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "anastasia01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -2899,7 +4080,20 @@
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0531
+      ],
+      "state": [
+        "first",
+        null,
+        "kangaeru",
+        "A",
+        0.339,
+        -0.221
+      ]
     }
   },
   {
@@ -2912,9 +4106,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_anastasia_kimono01_face_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2960,10 +4154,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "anastasia_kimono01",
+      "card_score": 0.775,
+      "card_motion": "ac_anastasia_kimono01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "anastasia01\nsubaru01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.4199
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.09,
+        -0.406
+      ],
+      "matched_from": [
+        "anastasia_kimono01",
+        "AC_anastasia_kimono01_act_unazuku"
+      ]
     }
   },
   {
@@ -2976,9 +4201,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3024,8 +4249,22 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.76,
-      "shown": "speaker",
+      "card": "subaru_tshirt01",
+      "card_score": 0.624,
+      "card_motion": "ac_subaru_tshirt01_act_punpun",
+      "data_motion": "",
+      "motion_d6": [
+        "act_punpun",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "anastasia01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -3034,7 +4273,20 @@
           "。>！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0926
+      ],
+      "state": [
+        "first",
+        null,
+        "punpun",
+        "A",
+        0.379,
+        -0.211
+      ]
     }
   },
   {
@@ -3047,9 +4299,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_anastasia_kimono01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3095,10 +4347,37 @@
       "server_text": "お祭り騒ぎが好きなんは、カララギの人でもルグニカの人でも変わらんことやし",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "anastasia_kimono01",
+      "card_score": 0.761,
+      "card_motion": "ac_anastasia_kimono01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
       "data_character": "anastasia01\nsubaru01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.2327
+      ],
+      "state": [
+        "review",
+        null,
+        "tameiki",
+        "F",
+        0.037,
+        0.843
+      ]
     }
   },
   {
@@ -3111,9 +4390,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "AC_anastasia01_act_egao",
+    "motion": "AC_anastasia_kimono01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3159,11 +4438,37 @@
       "server_text": "せっかく人を集めるんなら、商売に紫げんかったらもったいないや",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "anastasia01\nsubaru01",
+      "card": "anastasia_kimono01",
+      "card_score": 0.625,
+      "card_motion": "ac_anastasia_kimono01_act_nayamu",
       "data_motion": "AC_anastasia01_act_egao\n",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "anastasia01\nsubaru01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.4194
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "A",
+        0.219,
+        -0.411
+      ]
     }
   },
   {
@@ -3176,9 +4481,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "AC_anastasia01_act_bikkuri",
+    "motion": "AC_anastasia_kimono01_act_normal_w,AC_anastasia_kimono01_face_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3224,11 +4529,41 @@
       "server_text": "うまいことやって、ルグニカの新しい娯楽として根付かせられたら、ええ商売になると思うわ",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "anastasia01\nsubaru01",
+      "card": "anastasia_kimono01",
+      "card_score": 0.715,
+      "card_motion": "ac_anastasia_kimono01_act_unazuku",
       "data_motion": "AC_anastasia01_act_bikkuri\n",
+      "motion_d6": [
+        "act_unazuku",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "anastasia01\nsubaru01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.1018
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "F",
+        0.232,
+        -0.29
+      ],
+      "matched_from": [
+        "anastasia_kimono01",
+        "AC_anastasia_kimono01_act_unazuku"
+      ]
     }
   },
   {
@@ -3241,9 +4576,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_face_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3289,11 +4624,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
-      "data_character": "anastasia01\nsubaru01",
+      "card": "subaru_butler01",
+      "card_score": 0.849,
+      "card_motion": "ac_subaru_butler01_act_zuboshi",
       "data_motion": "AC_anastasia01_act_bikkuri\n",
+      "motion_d6": [
+        "act_zuboshi",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "anastasia01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0934
+      ],
+      "state": [
+        "first",
+        null,
+        "punpun",
+        "F",
+        0.066,
+        -0.408
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_zuboshi"
+      ]
     }
   },
   {
@@ -3306,9 +4671,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "julius01",
+    "character": "julius_kimono01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_julius_kimono01_face_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3354,9 +4719,22 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.785,
-      "shown": "speaker",
+      "card": "julius_kimono01",
+      "card_score": 0.942,
       "data_character": "anastasia01\nsubaru01",
-      "data_motion": "AC_anastasia01_act_bikkuri\n",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "data_motion": "AC_anastasia01_act_bikkuri\n\n",
+      "outfit_vote": {
+        "julius": {
+          "outfit": "julius_kimono01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -3365,7 +4743,24 @@
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "julius_kimono01",
+        "clear",
+        0.2178
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.043,
+        -0.262
+      ],
+      "matched_from": [
+        "julius_kimono01",
+        ""
+      ]
     }
   },
   {
@@ -3378,9 +4773,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_anastasia_kimono01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3426,10 +4821,37 @@
       "server_text": "もう、そんなに褒めんの。ウチはただ、ウチのやりたいようやってるだけなんやから",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "anastasia_kimono01",
+      "card_score": 0.625,
+      "card_motion": "ac_anastasia_kimono01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "anastasia01\nsubaru01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.3847
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "A",
+        0.217,
+        -0.416
+      ]
     }
   },
   {
@@ -3442,9 +4864,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_face_odoroku2",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3490,8 +4912,21 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.926,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "anastasia01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -3500,7 +4935,24 @@
           "del:…@end"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0603
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku2",
+        "F",
+        0.111,
+        -0.196
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -3515,7 +4967,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_act_hohoemu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3561,10 +5013,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
+      "card": "emilia01",
+      "card_score": 0.891,
       "data_character": "anastasia01\nsubaru01",
+      "card_motion": "ac_emilia01_act_hohoemu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_hohoemu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0201
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "A",
+        0.032,
+        -0.338
+      ]
     }
   },
   {
@@ -3577,9 +5056,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru_butler01_act_kyodatsu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3628,6 +5107,11 @@
       "shown": "speaker",
       "data_character": "anastasia01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_egao",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -3636,7 +5120,24 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0267
+      ],
+      "state": [
+        "wide",
+        null,
+        "kyodatsu",
+        "A",
+        0.021,
+        0.938
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_egao"
+      ]
     }
   },
   {
@@ -3649,9 +5150,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "julius01",
+    "character": "julius_kimono01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_julius_kimono01_face_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3697,11 +5198,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.792,
-      "shown": "speaker",
+      "card": "julius_kimono01",
+      "card_score": 0.942,
       "data_character": "anastasia01\nsubaru01",
-      "data_motion": "\nAC_subaru01_act_egao",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "data_motion": "\nAC_subaru01_act_egao\n",
+      "outfit_vote": {
+        "julius": {
+          "outfit": "julius_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "julius_kimono01",
+        "clear",
+        0.2155
+      ],
+      "state": [
+        "tie",
+        null,
+        "nayamu",
+        "F",
+        0.007,
+        0.98
+      ],
+      "matched_from": [
+        "julius_kimono01",
+        ""
+      ]
     }
   },
   {
@@ -3714,9 +5245,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_anastasia_kimono01_face_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3762,11 +5293,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "anastasia_kimono01",
+      "card_score": 0.849,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "anastasia01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_egao",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.4555
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.17,
+        -0.248
+      ],
+      "matched_from": [
+        "anastasia_kimono01",
+        ""
+      ]
     }
   },
   {
@@ -3781,7 +5342,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "AC_emilia01_act_egao",
+    "motion": "AC_emilia01_act_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3827,11 +5388,41 @@
       "server_text": "わ、すごーく楽しみ！",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
-      "data_character": "subaru01\nemilia01",
+      "card": "emilia_nemaki01",
+      "card_score": 0.834,
+      "card_motion": "ac_emilia_nemaki01_act_egao",
       "data_motion": "\nAC_emilia01_act_egao",
+      "motion_d6": [
+        "act_egao",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nemilia01",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0059
+      ],
+      "state": [
+        "first",
+        null,
+        "egao02",
+        "A",
+        0.361,
+        -0.191
+      ],
+      "matched_from": [
+        "emilia01",
+        "AC_emilia01_act_egao"
+      ]
     }
   },
   {
@@ -3844,9 +5435,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_anastasia_kimono01_face_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3892,11 +5483,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "anastasia_kimono01",
+      "card_score": 0.783,
       "data_character": "subaru01\nemilia01",
+      "card_motion": "ac_anastasia_kimono01_act_unazuku",
       "data_motion": "\nAC_emilia01_act_egao",
+      "motion_d6": [
+        "act_unazuku",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "best",
+        0.0944
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "F",
+        0.168,
+        -0.381
+      ],
+      "matched_from": [
+        "anastasia_kimono01",
+        "AC_anastasia_kimono01_act_unazuku"
+      ]
     }
   },
   {
@@ -3909,9 +5530,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3957,10 +5578,41 @@
       "server_text": "エミリアたんもこの調子だし、俺も満喫させてもらうかな",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.451,
-      "shown": "speaker",
+      "card": "subaru_tshirt01",
+      "card_score": 0.628,
+      "card_motion": "ac_subaru_tshirt01_act_kessin",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kessin",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
       "data_character": "subaru01\nemilia01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0254
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "L",
+        0.025,
+        -0.426
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_kessin"
+      ]
     }
   },
   {
@@ -3973,9 +5625,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "AC_anastasia01_act_unazuku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4021,11 +5673,37 @@
       "server_text": "気になるとこあったら何でも言うて改善点はしっかり洗い出しとかんとシ",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "emilia01\nanastasia01",
+      "card": "anastasia_kimono01",
+      "card_score": 0.895,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "\nAC_anastasia01_act_unazuku",
+      "shown": "card",
+      "data_character": "emilia01\nanastasia01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.2134
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.126,
+        -0.217
+      ]
     }
   },
   {
@@ -4038,9 +5716,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_odoroku2",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4086,11 +5764,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.93,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.689,
       "data_character": "emilia01\nanastasia01",
+      "card_motion": "ac_subaru_butler01_act_odoroku",
       "data_motion": "\nAC_anastasia01_act_unazuku",
+      "motion_d6": [
+        "act_odoroku",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0598
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku2",
+        "A",
+        0.264,
+        -0.172
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_odoroku"
+      ]
     }
   },
   {
@@ -4103,9 +5811,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "julius01",
+    "character": "julius_kimono01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_julius_kimono01_act_ikaru_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4152,8 +5860,22 @@
       "data_msg_character": "コリウス",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.811,
-      "shown": "speaker",
+      "card": "julius_kimono01",
+      "card_score": 0.817,
+      "card_motion": "ac_julius_kimono01_act_ikaru",
+      "data_motion": "",
+      "motion_d6": [
+        "act_ikaru",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "anastasia01\njulius01",
+      "outfit_vote": {
+        "julius": {
+          "outfit": "julius_kimono01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -4162,7 +5884,24 @@
           "sub_other"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "julius_kimono01",
+        "clear",
+        0.2
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "L",
+        0.277,
+        -0.312
+      ],
+      "matched_from": [
+        "julius_kimono01",
+        "AC_julius_kimono01_act_ikaru"
+      ]
     }
   },
   {
@@ -4175,9 +5914,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4223,10 +5962,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.756,
-      "shown": "speaker",
+      "card": "subaru_tshirt01",
+      "card_score": 0.623,
       "data_character": "anastasia01\njulius01",
+      "card_motion": "ac_subaru_tshirt01_act_punpun",
+      "data_motion": "",
+      "motion_d6": [
+        "act_punpun",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0763
+      ],
+      "state": [
+        "first",
+        null,
+        "punpun",
+        "A",
+        0.389,
+        -0.204
+      ]
     }
   },
   {
@@ -4239,9 +6005,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_anastasia_kimono01_face_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4287,10 +6053,40 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "anastasia_kimono01",
+      "card_score": 0.853,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "anastasia01\njulius01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.4354
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.105,
+        -0.358
+      ],
+      "matched_from": [
+        "anastasia_kimono01",
+        ""
+      ]
     }
   },
   {
@@ -4303,9 +6099,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_odoroku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4351,10 +6147,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.924,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.688,
       "data_character": "anastasia01\njulius01",
+      "card_motion": "ac_subaru_butler01_act_odoroku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_odoroku",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0632
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "A",
+        0.236,
+        -0.199
+      ]
     }
   },
   {
@@ -4369,7 +6192,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_face_normal_soft_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4415,10 +6238,40 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
+      "card": "emilia02",
+      "card_score": 0.936,
       "data_character": "anastasia01\njulius01",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0104
+      ],
+      "state": [
+        "first",
+        null,
+        "normal_soft",
+        "F",
+        0.041,
+        -0.299
+      ],
+      "matched_from": [
+        "emilia01",
+        ""
+      ]
     }
   },
   {
@@ -4431,9 +6284,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru_butler01_act_bikkuri,AC_subaru_butler01_face_odoroku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4482,6 +6335,11 @@
       "shown": "speaker",
       "data_character": "julius01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_egao",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -4490,7 +6348,24 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0621
+      ],
+      "state": [
+        "tie",
+        "bikkuri",
+        "odoroku",
+        "F",
+        0.009,
+        0.954
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_egao"
+      ]
     }
   },
   {
@@ -4503,9 +6378,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_anastasia_kimono01_face_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4551,11 +6426,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "anastasia_kimono01",
+      "card_score": 0.83,
       "data_character": "julius01\nsubaru01",
+      "motion_d6": [
+        "act_unazuku",
+        "confident",
+        1
+      ],
+      "card_motion": "ac_anastasia_kimono01_act_unazuku",
       "data_motion": "\nAC_subaru01_act_egao",
+      "shown": "card",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.324
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.135,
+        -0.309
+      ],
+      "matched_from": [
+        "anastasia_kimono01",
+        "AC_anastasia_kimono01_act_unazuku"
+      ]
     }
   },
   {
@@ -4568,9 +6473,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru_butler01_act_hohoemu,AC_subaru_butler01_face_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4619,8 +6524,30 @@
       "shown": "speaker",
       "data_character": "julius01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_egao",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0264
+      ],
+      "state": [
+        "combo",
+        "hohoemu",
+        "egao02",
+        "F",
+        0.036,
+        0.94
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_egao"
+      ]
     }
   },
   {
@@ -4633,9 +6560,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "AC_anastasia01_act_egao",
+    "motion": "AC_anastasia_kimono01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4681,11 +6608,41 @@
       "server_text": "それとこれとは話が別やね。言うたやろ？褒めたかてなんも出えへんって",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "subaru01\nanastasia01",
+      "card": "anastasia_kimono01",
+      "card_score": 0.873,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "\nAC_anastasia01_act_egao",
+      "shown": "card",
+      "data_character": "subaru01\nanastasia01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.124
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.08,
+        -0.221
+      ],
+      "matched_from": [
+        "anastasia_kimono01",
+        ""
+      ]
     }
   },
   {
@@ -4698,9 +6655,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru_butler01_face_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4746,9 +6703,22 @@
       "server_text": "ブレねえ……ま、それもアナスタシアさんか",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
-      "data_character": "subaru01\nanastasia01",
+      "card": "subaru_butler01",
+      "card_score": 0.885,
+      "card_motion": "ac_subaru_butler01_act_zuboshi",
       "data_motion": "AC_subaru01_act_hohoemu\n",
+      "motion_d6": [
+        "act_zuboshi",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nanastasia01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -4757,7 +6727,24 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0706
+      ],
+      "state": [
+        "first",
+        null,
+        "punpun",
+        "F",
+        0.117,
+        -0.366
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_zuboshi"
+      ]
     }
   },
   {
@@ -4770,9 +6757,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "AC_anastasia01_act_egao",
+    "motion": "AC_anastasia_kimono01_face_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4818,9 +6805,22 @@
       "server_text": "ウチもお花見楽しみやわ。みんなに喜んでもらえたらええなあ",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "subaru01\nanastasia01",
+      "card": "anastasia_kimono01",
+      "card_score": 0.852,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "\nAC_anastasia01_act_egao",
+      "shown": "card",
+      "data_character": "subaru01\nanastasia01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -4829,7 +6829,24 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.4043
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.173,
+        -0.246
+      ],
+      "matched_from": [
+        "anastasia_kimono01",
+        ""
+      ]
     }
   },
   {
@@ -4842,9 +6859,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "julius01",
+    "character": "julius_kimono01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_julius_kimono01_face_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4890,9 +6907,22 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.793,
-      "shown": "speaker",
+      "card": "julius_kimono01",
+      "card_score": 0.894,
       "data_character": "subaru01\nanastasia01",
+      "card_motion": "ac_julius_kimono01_act_egao",
       "data_motion": "\nAC_anastasia01_act_egao",
+      "motion_d6": [
+        "act_egao",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "julius": {
+          "outfit": "julius_kimono01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -4901,7 +6931,24 @@
           "dakuten"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "julius_kimono01",
+        "clear",
+        0.2078
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "F",
+        0.04,
+        -0.281
+      ],
+      "matched_from": [
+        "julius_kimono01",
+        "AC_julius_kimono01_act_egao"
+      ]
     }
   },
   {
@@ -4914,9 +6961,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "AC_anastasia01_act_egao",
+    "motion": "AC_anastasia_kimono01_face_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4962,11 +7009,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "subaru01\nanastasia01",
+      "card": "anastasia_kimono01",
+      "card_score": 0.762,
+      "card_motion": "ac_anastasia_kimono01_act_unazuku",
       "data_motion": "\nAC_anastasia01_act_egao",
+      "motion_d6": [
+        "act_unazuku",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nanastasia01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "best",
+        0.0659
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "F",
+        0.158,
+        -0.394
+      ],
+      "matched_from": [
+        "anastasia_kimono01",
+        "AC_anastasia_kimono01_act_unazuku"
+      ]
     }
   },
   {
@@ -4981,7 +7058,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "AC_emilia01_act_egao",
+    "motion": "AC_emilia01_act_hohoemu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -5027,11 +7104,37 @@
       "server_text": "わ、すごーく楽しみ！",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "speaker",
-      "data_character": "subaru01\nemilia01",
+      "card": "emilia01",
+      "card_score": 0.892,
+      "card_motion": "ac_emilia01_act_hohoemu",
       "data_motion": "\nAC_emilia01_act_egao",
+      "motion_d6": [
+        "act_hohoemu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nemilia01",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0132
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "A",
+        0.059,
+        -0.304
+      ]
     }
   },
   {
@@ -5044,9 +7147,9 @@
     "bg_picture": "adv_bg096a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "anastasia01",
+    "character": "anastasia_kimono01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_anastasia_kimono01_face_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -5092,10 +7195,41 @@
       "server_text": "目いっぱい盛り上がって、新しい商売に紫けられたら上々やわ",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "anastasia_kimono01",
+      "card_score": 0.792,
+      "card_motion": "ac_anastasia_kimono01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
       "data_character": "subaru01\nanastasia01",
+      "outfit_vote": {
+        "anastasia": {
+          "outfit": "anastasia_kimono01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "anastasia_kimono01",
+        "clear",
+        0.4422
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.075,
+        -0.448
+      ],
+      "matched_from": [
+        "anastasia_kimono01",
+        "AC_anastasia_kimono01_act_unazuku"
+      ]
     }
   }
 ]

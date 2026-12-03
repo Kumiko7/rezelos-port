@@ -9,9 +9,9 @@
     "bg_picture": "adv_bg058a_wasteland",
     "bg_music": "",
     "se": "",
-    "character": "theresia01",
+    "character": "theresia_armor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_theresia_armor01_act_ikaru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -20,7 +20,7 @@
     "command": [
       "",
       "",
-      "wait,2400<br>se,wilhelm_attack01"
+      "playfx,adv_ef_zangeki02<br>quake,cardquake<br>wait,2400<br>se,wilhelm_attack01"
     ],
     "branch_list": [
       {
@@ -57,8 +57,21 @@
       "server_text": null,
       "data_bg": "",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "theresia_armor01",
+      "card_score": 0.814,
       "data_character": "",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "theresia": {
+          "outfit": "theresia_armor01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
@@ -71,8 +84,44 @@
         "",
         ""
       ],
-      "data_se_field": "wilhelm_attack01",
       "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_zangeki02",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki02 on the sweep sheet (review_lines (blue slash arc with sparks on black)); white run +3.1 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "st_odwSlENUzHA|10.000",
+                "t": 13.133,
+                "start": 3.13,
+                "run": 1,
+                "base": 108.0,
+                "peak": 221.1
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 2.0) +3.9 s from the line's text on st_odwSlENUzHA|10.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_odwSlENUzHA|13.90"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2400",
@@ -101,6 +150,24 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
+      ],
+      "data_se_field": "wilhelm_attack01",
+      "tags": [
+        "theresia_armor01",
+        "clear",
+        0.5997
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "A",
+        0.217,
+        -0.238
+      ],
+      "matched_from": [
+        "theresia_armor01",
+        ""
       ]
     }
   },
@@ -114,9 +181,9 @@
     "bg_picture": "adv_bg058a_wasteland",
     "bg_music": "",
     "se": "",
-    "character": "theresia01",
+    "character": "theresia_armor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_theresia_armor01_act_normal_w,AC_theresia_armor01_face_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -162,10 +229,39 @@
       "server_text": null,
       "data_bg": "",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "theresia_armor01",
+      "card_score": 0.758,
       "data_character": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "theresia": {
+          "outfit": "theresia_armor01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "theresia_armor01",
+        "clear",
+        0.5551
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "F",
+        0.057,
+        -0.348
+      ],
+      "matched_from": [
+        "theresia_armor01",
+        ""
+      ]
     }
   },
   {
@@ -178,9 +274,9 @@
     "bg_picture": "adv_bg058a_wasteland",
     "bg_music": "",
     "se": "",
-    "character": "theresia01",
+    "character": "theresia_armor01",
     "character_image": "",
-    "motion": "AC_theresia01_act_nayamu",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -226,9 +322,36 @@
       "server_text": "ううん、お礼なんていいの。戦うのは私の役目",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "theresia_armor01",
+      "card_score": 0.829,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "data_motion": "AC_theresia01_act_nayamu",
+      "shown": "card",
+      "outfit_vote": {
+        "theresia": {
+          "outfit": "theresia_armor01"
+        }
+      },
+      "data_character": "theresia01",
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "theresia_armor01",
+        "clear",
+        0.5782
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.068,
+        -0.295
+      ]
     }
   },
   {
@@ -241,9 +364,9 @@
     "bg_picture": "adv_bg058a_wasteland",
     "bg_music": "",
     "se": "",
-    "character": "theresia01",
+    "character": "theresia_armor01",
     "character_image": "",
-    "motion": "AC_theresia01_act_nayamu",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -289,9 +412,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "theresia_armor01",
+      "card_score": 0.798,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "data_motion": "AC_theresia01_act_nayamu",
+      "shown": "card",
+      "outfit_vote": {
+        "theresia": {
+          "outfit": "theresia_armor01"
+        }
+      },
+      "data_character": "theresia01",
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "theresia_armor01",
+        "clear",
+        0.5579
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "F",
+        0.039,
+        -0.365
+      ]
     }
   },
   {
@@ -304,9 +455,9 @@
     "bg_picture": "adv_bg058a_wasteland",
     "bg_music": "bgm_adv_heartwarm03_cd2_16",
     "se": "",
-    "character": "theresia01",
+    "character": "theresia_armor01",
     "character_image": "",
-    "motion": "AC_theresia01_act_nayamu",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -352,10 +503,38 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "theresia_armor01",
+      "card_score": 0.858,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "data_motion": "AC_theresia01_act_nayamu",
+      "shown": "card",
+      "outfit_vote": {
+        "theresia": {
+          "outfit": "theresia_armor01"
+        }
+      },
+      "data_character": "theresia01",
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "music": "bgm_adv_heartwarm03_cd2_16",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "theresia_armor01",
+        "clear",
+        0.5707
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.054,
+        -0.294
+      ]
     }
   },
   {
@@ -368,9 +547,9 @@
     "bg_picture": "adv_bg058a_wasteland",
     "bg_music": "",
     "se": "",
-    "character": "theresia01",
+    "character": "theresia_armor01",
     "character_image": "",
-    "motion": "AC_theresia01_act_egao",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -416,9 +595,37 @@
       "server_text": "私には剣を振る理由がある。それを見つけたから",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "theresia_armor01",
+      "card_score": 0.842,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "data_motion": "AC_theresia01_act_egao",
+      "shown": "card",
+      "outfit_vote": {
+        "theresia": {
+          "outfit": "theresia_armor01"
+        }
+      },
+      "data_character": "theresia01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "theresia_armor01",
+        "clear",
+        0.5731
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.126,
+        -0.221
+      ]
     }
   },
   {
@@ -431,9 +638,9 @@
     "bg_picture": "adv_bg058a_wasteland",
     "bg_music": "",
     "se": "",
-    "character": "theresia01",
+    "character": "theresia_armor01",
     "character_image": "",
-    "motion": "AC_theresia01_act_egao",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -479,9 +686,37 @@
       "server_text": "こうやってあなたを助けられたみたいに他の人たちみんなも守るために……私は剣を振るのこ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "theresia_armor01",
+      "card_score": 0.824,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "data_motion": "AC_theresia01_act_egao",
+      "shown": "card",
+      "outfit_vote": {
+        "theresia": {
+          "outfit": "theresia_armor01"
+        }
+      },
+      "data_character": "theresia01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "theresia_armor01",
+        "clear",
+        0.5768
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "F",
+        0.074,
+        -0.262
+      ]
     }
   },
   {
@@ -494,9 +729,9 @@
     "bg_picture": "adv_bg058a_wasteland",
     "bg_music": "",
     "se": "",
-    "character": "theresia01",
+    "character": "theresia_armor01",
     "character_image": "",
-    "motion": "AC_theresia01_act_egao",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -542,9 +777,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "theresia_armor01",
+      "card_score": 0.849,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "data_motion": "AC_theresia01_act_egao",
+      "shown": "card",
+      "outfit_vote": {
+        "theresia": {
+          "outfit": "theresia_armor01"
+        }
+      },
+      "data_character": "theresia01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "theresia_armor01",
+        "clear",
+        0.5845
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.056,
+        -0.293
+      ]
     }
   },
   {
@@ -557,9 +820,9 @@
     "bg_picture": "adv_bg058a_wasteland",
     "bg_music": "",
     "se": "",
-    "character": "theresia01",
+    "character": "theresia_armor01",
     "character_image": "",
-    "motion": "AC_theresia01_act_egao",
+    "motion": "AC_theresia_armor01_act_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -605,9 +868,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "theresia_armor01",
+      "card_score": 0.706,
+      "card_motion": "ac_theresia_armor01_act_egao",
+      "motion_d6": [
+        "act_egao",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "theresia": {
+          "outfit": "theresia_armor01"
+        }
+      },
+      "data_character": "theresia01",
+      "data_motion": "AC_theresia01_act_egao",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "theresia_armor01",
+        "clear",
+        0.6187
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "A",
+        0.114,
+        -0.425
+      ]
     }
   },
   {
@@ -668,11 +959,19 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "narration",
+      "card": null,
+      "card_score": 0.973,
+      "empty_settled": true,
       "data_character": "theresia01",
       "data_motion": "AC_theresia01_act_egao",
+      "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.5734
+      ]
     }
   },
   {
@@ -692,7 +991,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "剣を握る決意】ガチャが開催中です！\n今なら一日一回無料！\nかつての『剣聖』とともに戦おう！",
-    "msg_character": "し",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -733,11 +1032,25 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "carry",
+      "card": null,
+      "card_score": 0.973,
+      "empty_settled": true,
       "data_character": "theresia01",
       "data_motion": "AC_theresia01_act_egao",
+      "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "し"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_odwSlENUzHA at 57.333 s (sheet of 40 candidates, all narration): the build gave it a neighbouring bubble's speaker"
+      },
+      "tags": [
+        "",
+        "clear",
+        0.5762
+      ]
     }
   }
 ]

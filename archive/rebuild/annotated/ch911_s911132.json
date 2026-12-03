@@ -57,10 +57,17 @@
       "server_text": null,
       "data_bg": "",
       "bg_score": 1.0,
+      "card": null,
+      "card_score": 0,
       "shown": "empty",
       "data_bg_music": "",
       "music": "bgm_adv_comical03_cd2_08",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.5574
+      ]
     }
   },
   {
@@ -75,7 +82,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -121,9 +128,39 @@
       "server_text": "――そこまでよ！",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.999,
-      "shown": "speaker",
+      "card": "emilia02",
+      "card_score": 0.957,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0249
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.033,
+        -0.299
+      ],
+      "matched_from": [
+        "emilia01",
+        ""
+      ]
     }
   },
   {
@@ -145,8 +182,8 @@
     "msg_text": "新たな魔法少女の物語が始まる！",
     "msg_character": "",
     "command": [
-      "",
-      "",
+      "wipeout,wipe_side_l",
+      "wipein,wipe_side_l",
       ""
     ],
     "branch_list": [
@@ -184,10 +221,90 @@
       "server_text": "新たな魔法少女の物語が始まる！",
       "data_bg": "adv_bg001_black",
       "bg_score": 1.0,
+      "card": null,
+      "card_score": 0,
       "shown": "narration",
       "data_character": "emilia01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "wipeout,wipe_side_l",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 1
+            },
+            "prefab": "wipe_side_l",
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "wipe_side_l: the sweep matches the client built-in transition (probe_wipe W7, docs/findings.md, Wipes)",
+            "sightings": [
+              {
+                "video": "st_Zuk9esAzcD0",
+                "tB": 10.833,
+                "run": [
+                  10.3,
+                  8.23
+                ],
+                "kind": "ramp",
+                "bubble_held": 6.17,
+                "out_len": 0.13,
+                "in_len": 0.53,
+                "start_vs_wait": -1.15,
+                "type": "sweep"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "wipein,wipe_side_l",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 1
+            },
+            "prefab": "wipe_side_l",
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "wipe_side_l: the sweep matches the client built-in transition (probe_wipe W7, docs/findings.md, Wipes)",
+            "sightings": [
+              {
+                "video": "st_Zuk9esAzcD0",
+                "tB": 10.833,
+                "run": [
+                  10.3,
+                  8.23
+                ],
+                "kind": "ramp",
+                "bubble_held": 6.17,
+                "out_len": 0.13,
+                "in_len": 0.53,
+                "start_vs_wait": -1.15,
+                "type": "sweep"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "",
+        "clear",
+        0.5574
+      ]
     }
   },
   {
@@ -285,6 +402,8 @@
       "choices": [],
       "data_bg": "adv_bg001_black",
       "bg_score": 1.0,
+      "card": null,
+      "card_score": 0.004,
       "shown": "narration",
       "data_character": "emilia01",
       "pre_wiki": {
@@ -309,7 +428,12 @@
         "faces": []
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.5574
+      ]
     }
   },
   {
@@ -324,7 +448,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_act_hohoemu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -370,9 +494,39 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.996,
-      "shown": "speaker",
+      "card": "emilia01",
+      "card_score": 0.801,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0071
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "A",
+        0.03,
+        -0.331
+      ],
+      "matched_from": [
+        "emilia01",
+        ""
+      ]
     }
   },
   {
@@ -387,7 +541,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -433,9 +587,36 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.996,
-      "shown": "speaker",
+      "card": "emilia_nemaki01",
+      "card_score": 0.738,
+      "card_motion": "ac_emilia_nemaki01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0158
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "A",
+        0.313,
+        -0.18
+      ]
     }
   },
   {
@@ -448,7 +629,7 @@
     "bg_picture": "adv_bg012a_street",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -496,9 +677,18 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.981,
-      "shown": "carry",
+      "card": null,
+      "card_score": 0.927,
+      "empty_settled": true,
+      "data_character": "emilia01",
+      "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "best",
+        0.1346
+      ]
     }
   },
   {
@@ -511,7 +701,7 @@
     "bg_picture": "adv_bg012a_street",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -542,7 +732,7 @@
           {
             "uniq_id": 8,
             "transition_id": 1,
-            "next_scenario_id": 9,
+            "next_scenario_id": 22364,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -559,7 +749,10 @@
       "server_text": "きゃああっ！町",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.982,
+      "card": null,
+      "card_score": 0.927,
       "shown": "carry",
+      "data_character": "emilia01",
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
@@ -602,6 +795,11 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
+      ],
+      "tags": [
+        "",
+        "best",
+        0.1365
       ]
     }
   },
@@ -617,7 +815,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "AC_emilia01_act_odoroku",
+    "motion": "AC_emilia01_act_nayamu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -663,9 +861,40 @@
       "server_text": "ある日から、人を襲う邪精霊がいっぱい現れるようになったの",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.996,
-      "shown": "speaker",
+      "card": "emilia_nemaki01",
+      "card_score": 0.74,
+      "card_motion": "ac_emilia_nemaki01_act_nayamu",
+      "data_motion": "AC_emilia01_act_odoroku",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.014
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "L",
+        0.327,
+        -0.183
+      ],
+      "matched_from": [
+        "emilia01",
+        "AC_emilia01_act_nayamu"
+      ]
     }
   },
   {
@@ -680,7 +909,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "AC_emilia01_act_odoroku",
+    "motion": "AC_emilia01_act_normal_w,AC_emilia01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -726,9 +955,40 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.996,
-      "shown": "speaker",
+      "card": "emilia02",
+      "card_score": 0.804,
+      "data_motion": "AC_emilia01_act_odoroku",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0319
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.019,
+        -0.412
+      ],
+      "matched_from": [
+        "emilia01",
+        ""
+      ]
     }
   },
   {
@@ -789,9 +1049,36 @@
       "server_text": "みんなの幸せを守るため、魔法少女たちが今、立ち上がるから",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.996,
-      "shown": "speaker",
+      "card": "emilia02",
+      "card_score": 0.846,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0048
+      ],
+      "state": [
+        "first",
+        null,
+        "normal_soft",
+        "F",
+        0.018,
+        -0.31
+      ]
     }
   },
   {
@@ -806,7 +1093,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_act_doya",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -852,9 +1139,40 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.922,
-      "shown": "speaker",
+      "card": "emilia_nemaki01",
+      "card_score": 0.747,
+      "card_motion": "ac_emilia_nemaki01_act_egao02",
+      "data_motion": "",
+      "motion_d6": [
+        "act_egao02",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0274
+      ],
+      "state": [
+        "first",
+        null,
+        "doya",
+        "A",
+        0.138,
+        -0.362
+      ],
+      "matched_from": [
+        "emilia01",
+        "AC_emilia01_act_egao02"
+      ]
     }
   },
   {
@@ -867,9 +1185,9 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "pack01",
+    "character": "pack_magical01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_pack_magical01_act_punpun,AC_pack_magical01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -915,10 +1233,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.996,
-      "shown": "speaker",
+      "card": "pack_magical01",
+      "card_score": 0.812,
       "data_character": "emilia01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "tags",
+      "outfit_vote": {
+        "pack": {
+          "outfit": "pack01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "pack_magical01",
+        "clear",
+        0.1048
+      ],
+      "state": [
+        "review",
+        "punpun",
+        "shinken",
+        "F",
+        0.083,
+        0.886
+      ],
+      "matched_from": [
+        "pack01",
+        ""
+      ]
     }
   },
   {
@@ -933,7 +1282,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia01_act_doya_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -979,7 +1328,21 @@
       "server_text": "――スターライト、ウェイクアップ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.922,
-      "shown": "speaker",
+      "card": "emilia_nemaki01",
+      "card_score": 0.75,
+      "card_motion": "ac_emilia_nemaki01_act_egao02",
+      "data_motion": "",
+      "motion_d6": [
+        "act_egao02",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
@@ -1022,6 +1385,23 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
+      ],
+      "tags": [
+        "emilia01",
+        "scene",
+        0.0235
+      ],
+      "state": [
+        "first",
+        null,
+        "doya",
+        "L",
+        0.177,
+        -0.355
+      ],
+      "matched_from": [
+        "emilia01",
+        "AC_emilia01_act_egao02"
       ]
     }
   },
@@ -1035,9 +1415,9 @@
     "bg_picture": "adv_bg205a_comedy",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "emilia_magical01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia_magical01_act_doya_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1083,7 +1463,22 @@
       "server_text": "魔法少女シルバーリリイ、参上よ！星に代わって、こらしめちゃ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.839,
-      "shown": "carry",
+      "card": "emilia_magical01",
+      "card_score": 0.618,
+      "card_motion": "ac_emilia_magical01_act_doya",
+      "data_motion": "",
+      "motion_d6": [
+        "act_doya",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia_magical01"
+        }
+      },
+      "data_character": "emilia01",
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
@@ -1126,6 +1521,23 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
+      ],
+      "tags": [
+        "emilia_magical01",
+        "clear",
+        0.3349
+      ],
+      "state": [
+        "first",
+        null,
+        "doya",
+        "L",
+        0.167,
+        -0.381
+      ],
+      "matched_from": [
+        "emilia_magical01",
+        "AC_emilia_magical01_act_doya"
       ]
     }
   },
@@ -1139,9 +1551,9 @@
     "bg_picture": "adv_bg205a_comedy",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "ram_magical01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_ram_magical01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1187,9 +1599,32 @@
       "server_text": "魔法少女レッドライム、推参。ここからは、ラムも容赦はしないわ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.782,
-      "shown": "carry",
+      "shown": "tags",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia_magical01"
+        }
+      },
+      "data_character": "emilia01",
       "data_bg_music": "bgm_adv_battle01_cd2_12",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "ram_magical01",
+        "clear",
+        0.3712
+      ],
+      "state": [
+        "tie",
+        null,
+        "shinken",
+        "F",
+        0.009,
+        0.965
+      ],
+      "matched_from": [
+        "emilia_magical01",
+        ""
+      ]
     }
   },
   {
@@ -1202,9 +1637,9 @@
     "bg_picture": "adv_bg205a_comedy",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "rem_magical01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_rem_magical01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1250,9 +1685,27 @@
       "server_text": "魔法少女ブルーレモン、推参！鬼がかった一撃",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.992,
-      "shown": "carry",
+      "shown": "tags",
+      "data_character": "emilia01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "rem_magical01",
+        "clear",
+        0.452
+      ],
+      "state": [
+        "wide",
+        null,
+        "shinken",
+        "F",
+        0.022,
+        0.972
+      ],
+      "matched_from": [
+        "rem01",
+        ""
+      ]
     }
   },
   {
@@ -1265,9 +1718,9 @@
     "bg_picture": "adv_bg132b_castletown",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "elsa_magical01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_elsa_magical01_face_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1313,9 +1766,27 @@
       "server_text": "魔法少女、ブラックアザレアーさあ、楽しませてちょ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.788,
-      "shown": "carry",
+      "shown": "tags",
+      "data_character": "emilia01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "elsa_magical01",
+        "clear",
+        0.4136
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "F",
+        0.133,
+        -0.316
+      ],
+      "matched_from": [
+        "rem01",
+        ""
+      ]
     }
   },
   {
@@ -1328,9 +1799,9 @@
     "bg_picture": "adv_bg012a_street",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "emilia_magical01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia_magical01_act_ikaru_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1376,7 +1847,21 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.785,
-      "shown": "carry",
+      "card": "emilia_magical01",
+      "card_score": 0.74,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia_magical01"
+        }
+      },
+      "data_character": "emilia01",
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1385,7 +1870,24 @@
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "emilia_magical01",
+        "clear",
+        0.2571
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "L",
+        0.185,
+        -0.244
+      ],
+      "matched_from": [
+        "emilia_magical01",
+        ""
+      ]
     }
   },
   {
@@ -1398,9 +1900,9 @@
     "bg_picture": "adv_bg012a_street",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "rem_magical01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_rem_magical01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1446,9 +1948,27 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.981,
-      "shown": "carry",
+      "shown": "tags",
+      "data_character": "emilia01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "rem_magical01",
+        "clear",
+        0.3323
+      ],
+      "state": [
+        "wide",
+        null,
+        "shinken",
+        "F",
+        0.013,
+        0.987
+      ],
+      "matched_from": [
+        "rem01",
+        ""
+      ]
     }
   },
   {
@@ -1461,9 +1981,9 @@
     "bg_picture": "adv_bg012a_street",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "emilia_magical01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia_magical01_act_doya",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1509,10 +2029,100 @@
       "server_text": "みんなの幸せ、守っちゃうんだから！",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.779,
-      "shown": "carry",
+      "card": "emilia_magical01",
+      "card_score": 0.732,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia_magical01"
+        }
+      },
       "data_character": "emilia01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia_magical01",
+        "clear",
+        0.207
+      ],
+      "state": [
+        "first",
+        null,
+        "doya",
+        "L",
+        0.254,
+        -0.256
+      ],
+      "matched_from": [
+        "emilia_magical01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91113200032364,
+    "scenario_id": 22364,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg012a_street",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――！",
+    "msg_character": "邪精霊",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 8,
+            "transition_id": 1,
+            "next_scenario_id": 9,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_Zuk9esAzcD0",
+      "t": 32.27,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 32.27-36.4 s that no line held",
+        "after": 8,
+        "branch": 0
+      }
     }
   }
 ]

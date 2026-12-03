@@ -15,7 +15,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "追憶郷にて一",
+    "msg_text": "追憶郷にて――",
     "msg_character": "",
     "command": [
       "",
@@ -57,10 +57,25 @@
       "server_text": "追憶郷にてー",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
+      "card": null,
+      "card_score": 0.983,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "music": "bgm_adv_battle01_cd2_12",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "追憶郷にて一",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
+      "tags": [
+        "",
+        "clear",
+        0.1982
+      ]
     }
   },
   {
@@ -75,7 +90,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_tameiki02,AC_subaru01_face_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -121,10 +136,40 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.95,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.908,
       "data_character": "",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2947
+      ],
+      "state": [
+        "combo",
+        "tameiki02",
+        "punpun",
+        "F",
+        0.182,
+        0.936
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -139,7 +184,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_punpun_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -185,10 +230,41 @@
       "server_text": "気を付けてください！明らかにスバルさんを狙ってます！",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.903,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.759,
       "data_character": "",
+      "card_motion": "ac_shion01_act_punpun",
+      "data_motion": "",
+      "motion_d6": [
+        "act_punpun",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.4416
+      ],
+      "state": [
+        "first",
+        null,
+        "punpun",
+        "L",
+        0.266,
+        -0.201
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_punpun"
+      ]
     }
   },
   {
@@ -249,6 +325,9 @@
       "server_text": "辺りを疑う二人のもとに、どこからか、不気味な声が響く。シ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
+      "card": null,
+      "card_score": 0.984,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
@@ -258,7 +337,12 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "",
+        "clear",
+        0.198
+      ]
     }
   },
   {
@@ -271,7 +355,7 @@
     "bg_picture": "adv_bg169a_memory",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "citizen_hood01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -319,9 +403,36 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.989,
-      "shown": "empty",
+      "card": "citizen_hood01",
+      "card_score": 0.976,
+      "data_character": "",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "citizen_hood": {
+          "outfit": "citizen_hood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "citizen_hood01",
+        "best",
+        0.0055
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.146,
+        -0.181
+      ]
     }
   },
   {
@@ -334,7 +445,7 @@
     "bg_picture": "adv_bg169a_memory",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "citizen_hood01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -344,7 +455,7 @@
     "msg_character": "???",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -382,9 +493,59 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.989,
-      "shown": "empty",
+      "card": "citizen_hood01",
+      "card_score": 0.977,
+      "data_character": "",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "citizen_hood": {
+          "outfit": "citizen_hood01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 13.0) -0.2 s from the line's text on st_p13KQgsxQ08|28.833; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_p13KQgsxQ08|28.60"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "citizen_hood01",
+        "best",
+        0.0024
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.079,
+        -0.183
+      ]
     }
   },
   {
@@ -399,7 +560,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_ikaru",
+    "motion": "AC_subaru01_act_tameiki02,AC_subaru01_face_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -445,7 +606,21 @@
       "server_text": "クソ！人格劫らせたラスポスみたいな台詞吐きやがって！、何なんだよ、あ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.954,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.916,
+      "card_motion": "ac_subaru01_act_egao_kuzu",
+      "data_motion": "AC_subaru01_act_ikaru",
+      "motion_d6": [
+        "act_egao_kuzu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -454,7 +629,24 @@
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.287
+      ],
+      "state": [
+        "combo",
+        "tameiki02",
+        "punpun",
+        "F",
+        0.183,
+        0.931
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_egao_kuzu"
+      ]
     }
   },
   {
@@ -515,9 +707,35 @@
       "server_text": "なんであんなのが追憶郷にいるん",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.952,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.911,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2765
+      ],
+      "state": [
+        "review",
+        "tameiki02",
+        "punpun",
+        "F",
+        0.179,
+        0.929
+      ]
     }
   },
   {
@@ -532,7 +750,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_tutorial,AC_shion01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -578,10 +796,41 @@
       "server_text": "あれは幻です。改重者と同じですよ。忘霊によって、スバルさんの記憶から生み出された存在に違いありません！",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.671,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.767,
       "data_character": "subaru01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.3948
+      ],
+      "state": [
+        "combo",
+        "tutorial",
+        "shinken",
+        "F",
+        0.032,
+        0.975
+      ],
+      "matched_from": [
+        "shion01",
+        ""
+      ]
     }
   },
   {
@@ -596,7 +845,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_nayamu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -642,7 +891,21 @@
       "server_text": "そうなのか？でも俺、あんな魔術知り合った記憶なんかねえけど",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.984,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.836,
+      "card_motion": "ac_subaru01_act_nayamu",
+      "data_motion": "AC_subaru01_act_egao",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -651,7 +914,24 @@
           "え>ぇ"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2098
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "L",
+        0.331,
+        -0.211
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_nayamu"
+      ]
     }
   },
   {
@@ -666,7 +946,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_face_ikaru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -712,8 +992,22 @@
       "server_text": "本物の人間とは限りません。子供の頃、絵本で読んだおとき話に出てくるとか、そういうのかも",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.687,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.733,
       "data_character": "subaru01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -722,7 +1016,24 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "shion01",
+        "clear",
+        0.3974
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "F",
+        0.095,
+        -0.215
+      ],
+      "matched_from": [
+        "shion01",
+        ""
+      ]
     }
   },
   {
@@ -783,10 +1094,37 @@
       "server_text": "ここは記憶の世界。忘霊は記憶に干",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.68,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.738,
       "data_character": "subaru01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.396
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "F",
+        0.137,
+        -0.212
+      ]
     }
   },
   {
@@ -801,7 +1139,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -847,9 +1185,36 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.984,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.838,
+      "card_motion": "ac_subaru01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2223
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "L",
+        0.33,
+        -0.214
+      ]
     }
   },
   {
@@ -910,9 +1275,40 @@
       "server_text": "記憶の片隅に残ってたってことは、きっとちょっと",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.87,
+      "card_motion": "ac_subaru01_act_kyodatsu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kyodatsu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2128
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "F",
+        0.122,
+        -0.379
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_kyodatsu"
+      ]
     }
   },
   {
@@ -927,7 +1323,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_face_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -973,8 +1369,23 @@
       "server_text": "大丈夫です！スバルさんの記憶な元々トラウマだ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.718,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.755,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_tutorial",
+      "data_motion": "",
+      "motion_d6": [
+        "act_tutorial",
+        "confident",
+        1
+      ],
+      "motion_face": "face_kangaeru",
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -983,7 +1394,24 @@
           "、>！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "shion01",
+        "clear",
+        0.4518
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.051,
+        -0.448
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_tutorial,AC_shion01_face_kangaeru"
+      ]
     }
   },
   {
@@ -998,7 +1426,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_bikkuri",
+    "motion": "AC_subaru01_act_tameiki02,AC_subaru01_face_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1044,9 +1472,40 @@
       "server_text": "悲しいこと言うの、やめてくれる！？",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.952,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.914,
+      "card_motion": "ac_subaru01_act_egao_kuzu",
+      "data_motion": "AC_subaru01_act_bikkuri",
+      "motion_d6": [
+        "act_egao_kuzu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2662
+      ],
+      "state": [
+        "review",
+        "tameiki02",
+        "punpun",
+        "F",
+        0.171,
+        0.917
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_egao_kuzu"
+      ]
     }
   },
   {
@@ -1061,7 +1520,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_face_ikaru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1107,10 +1566,41 @@
       "server_text": "さあ、気を引き締めてください！きますよ！",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.69,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.732,
       "data_character": "subaru01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.3923
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "F",
+        0.09,
+        -0.227
+      ],
+      "matched_from": [
+        "shion01",
+        ""
+      ]
     }
   },
   {
@@ -1125,7 +1615,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_tameiki02,AC_subaru01_face_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1171,9 +1661,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.952,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.918,
+      "card_motion": "ac_subaru01_act_egao_kuzu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_egao_kuzu",
+        "confident",
+        1
+      ],
+      "motion_face": "face_kurushimu",
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2769
+      ],
+      "state": [
+        "review",
+        "tameiki02",
+        "punpun",
+        "F",
+        0.175,
+        0.917
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_egao_kuzu,AC_subaru01_face_kurushimu"
+      ]
     }
   }
 ]

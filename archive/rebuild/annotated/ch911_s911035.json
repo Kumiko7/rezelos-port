@@ -57,9 +57,16 @@
       "server_text": "――これは、あり得たかもしれない、可能性の一幕。その断片。",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 1.0,
+      "card": null,
+      "card_score": 0,
       "shown": "empty",
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.5574
+      ]
     }
   },
   {
@@ -120,10 +127,18 @@
       "server_text": "――王都の大通り・昼",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.997,
+      "card": null,
+      "card_score": 0.932,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
       "music": "bgm_adv_every02_cd2_07",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.2093
+      ]
     }
   },
   {
@@ -138,7 +153,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_nayamu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -184,7 +199,21 @@
       "server_text": "エミリアたんの付き添いで久々にきたは相変わらず肝心な用件には立ち会えず、なんか俺、進歩の跡が見ら",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.986,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.799,
+      "card_motion": "ac_subaru01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -193,7 +222,24 @@
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2393
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "L",
+        0.243,
+        -0.319
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_nayamu"
+      ]
     }
   },
   {
@@ -208,7 +254,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "AC_subaru01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -254,9 +300,40 @@
       "server_text": "ま、せっかく王都にきたんだしここはひとつ果物屋のおっちゃんでも冷やかしに",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.997,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.86,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "data_motion": "AC_subaru01_act_unazuku",
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1916
+      ],
+      "state": [
+        "wide",
+        null,
+        "tameiki",
+        "A",
+        0.018,
+        0.975
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -269,9 +346,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -317,7 +394,12 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.997,
-      "shown": "carry",
+      "card": null,
+      "card_score": 0.934,
+      "empty_settled": true,
+      "data_character": "subaru01",
+      "data_motion": "AC_subaru01_act_unazuku",
+      "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
@@ -360,6 +442,11 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
+      ],
+      "tags": [
+        "",
+        "clear",
+        0.1727
       ]
     }
   },
@@ -375,7 +462,7 @@
     "se": "",
     "character": "mimi01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_mimi01_act_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -421,11 +508,42 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.754,
-      "shown": "speaker",
+      "card": "mimi01",
+      "card_score": 0.647,
       "data_character": "subaru01",
+      "motion_d6": [
+        "act_ikaru",
+        "confident",
+        1
+      ],
+      "card_motion": "ac_mimi01_act_ikaru",
+      "motion_face": "face_sakebu",
       "data_motion": "AC_subaru01_act_unazuku",
+      "shown": "card",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "mimi01",
+        "scene",
+        0.0065
+      ],
+      "state": [
+        "wide",
+        null,
+        "egao",
+        "A",
+        0.017,
+        0.967
+      ],
+      "matched_from": [
+        "mimi01",
+        "AC_mimi01_act_ikaru,AC_mimi01_face_sakebu"
+      ]
     }
   },
   {
@@ -438,9 +556,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_hetaro01_face_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -486,11 +604,41 @@
       "server_text": "お姉ちゃん、ハンバルガー食ベながらじゃ何を言ってるのかわからないよ",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.946,
-      "shown": "speaker",
+      "card": "mimi01",
+      "card_score": 0.816,
       "data_character": "subaru01\nhetaro01",
+      "card_motion": "ac_mimi01_act_tameiki",
       "data_motion": "\nAC_hetaro01_act_nayamu",
+      "motion_d6": [
+        "act_tameiki",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "hetaro01",
+        "clear",
+        0.1686
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "F",
+        0.267,
+        -0.333
+      ],
+      "matched_from": [
+        "mimi01",
+        "AC_mimi01_act_tameiki"
+      ]
     }
   },
   {
@@ -505,7 +653,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_zityou,AC_subaru01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -551,11 +699,41 @@
       "server_text": "おお、ミミにヘータローか。いつ出会っても賑やかだな、主に姉の方",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.986,
-      "shown": "speaker",
-      "data_character": "subaru01\nhetaro01",
+      "card": "subaru01",
+      "card_score": 0.805,
+      "card_motion": "ac_subaru01_act_zityou",
       "data_motion": "AC_subaru01_act_egao\n",
+      "motion_d6": [
+        "act_zityou",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2449
+      ],
+      "state": [
+        "combo",
+        "zityou",
+        "normal02",
+        "F",
+        0.045,
+        0.986
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_zityou"
+      ]
     }
   },
   {
@@ -568,9 +746,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_hetaro01_face_egao_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -616,11 +794,41 @@
       "server_text": "はい、ナツキさん、こんにちは。今日はお一人なんですか？",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.953,
-      "shown": "speaker",
+      "card": "mimi01",
+      "card_score": 0.777,
       "data_character": "subaru01\nhetaro01",
+      "card_motion": "ac_mimi01_act_unazuku",
       "data_motion": "\nAC_hetaro01_act_unazuku",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "hetaro01",
+        "clear",
+        0.1984
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.195,
+        -0.322
+      ],
+      "matched_from": [
+        "mimi01",
+        "AC_mimi01_act_unazuku"
+      ]
     }
   },
   {
@@ -635,7 +843,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -681,9 +889,22 @@
       "server_text": "エミリアたんと一緒だったんだけど、今は用事待ちってとこ",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.997,
-      "shown": "speaker",
-      "data_character": "subaru01\nhetaro01",
+      "card": "subaru01",
+      "card_score": 0.91,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "AC_subaru01_act_unazuku\n",
+      "shown": "card",
+      "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -692,7 +913,20 @@
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1943
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.02,
+        -0.226
+      ]
     }
   },
   {
@@ -705,9 +939,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_hetaro01_act_egao_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -753,11 +987,41 @@
       "server_text": "じゃあ、ボクたちと一緒ですね。お嫁の仕事が一段落つくまで、ボクもお姉ちゃんのお目付け役なので“",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.946,
-      "shown": "speaker",
+      "card": "mimi01",
+      "card_score": 0.831,
       "data_character": "subaru01\nhetaro01",
       "data_motion": "\nAC_hetaro01_act_unazuku",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "tags",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "hetaro01",
+        "clear",
+        0.1934
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "L",
+        0.222,
+        -0.259
+      ],
+      "matched_from": [
+        "mimi01",
+        ""
+      ]
     }
   },
   {
@@ -772,7 +1036,7 @@
     "se": "",
     "character": "mimi01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_mimi01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -818,12 +1082,42 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.946,
-      "shown": "speaker",
+      "card": "mimi01",
+      "card_score": 0.768,
       "data_character": "subaru01\nhetaro01",
       "data_motion": "\nAC_hetaro01_act_unazuku",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi01"
+        }
+      },
       "data_bg_music": "",
       "music": "bgm_adv_comical01_cd2_06",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "mimi01",
+        "scene",
+        0.0043
+      ],
+      "state": [
+        "first",
+        null,
+        "tameiki",
+        "A",
+        0.131,
+        -0.345
+      ],
+      "matched_from": [
+        "mimi01",
+        ""
+      ]
     }
   },
   {
@@ -838,7 +1132,7 @@
     "se": "",
     "character": "mimi01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_mimi01_act_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -884,11 +1178,37 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.932,
-      "shown": "speaker",
+      "card": "mimi_after20y01",
+      "card_score": 0.755,
       "data_character": "subaru01\nhetaro01",
+      "card_motion": "ac_mimi_after20y01_act_egao",
       "data_motion": "\nAC_hetaro01_act_unazuku",
+      "motion_d6": [
+        "act_egao",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "mimi01",
+        "scene",
+        0.0023
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "A",
+        0.372,
+        -0.292
+      ]
     }
   },
   {
@@ -903,7 +1223,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -949,11 +1269,37 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.981,
-      "shown": "speaker",
-      "data_character": "subaru01\nhetaro01",
+      "card": "subaru01",
+      "card_score": 0.749,
+      "card_motion": "ac_subaru01_act_punpun",
       "data_motion": "\nAC_hetaro01_act_unazuku",
+      "motion_d6": [
+        "act_punpun",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2361
+      ],
+      "state": [
+        "first",
+        null,
+        "punpun",
+        "L",
+        0.387,
+        -0.204
+      ]
     }
   },
   {
@@ -968,7 +1314,7 @@
     "se": "",
     "character": "mimi01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_mimi01_act_nayamu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1014,10 +1360,41 @@
       "server_text": "そこをなんとかおねがーい！拙者まだまだこんなものではョレノペ",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.915,
-      "shown": "speaker",
+      "card": "mimi_after20y01",
+      "card_score": 0.761,
+      "card_motion": "ac_mimi_after20y01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "hetaro01\nmimi01",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "mimi01",
+        "scene",
+        0.0071
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "L",
+        0.388,
+        -0.185
+      ],
+      "matched_from": [
+        "mimi01",
+        "AC_mimi01_act_nayamu"
+      ]
     }
   },
   {
@@ -1032,7 +1409,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "AC_subaru01_act_hohoemu,AC_subaru01_face_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1078,9 +1455,22 @@
       "server_text": "どこで覚えた武士言葉だよ。“まあ、見てて小腹が減ったのも事実だしわかったわかった。一緒に",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.958,
-      "shown": "speaker",
-      "data_character": "mimi01\nsubaru01",
+      "card": "subaru_petelgeuse01",
+      "card_score": 0.631,
+      "card_motion": "ac_subaru_petelgeuse01_act_kangaeru_sanity",
       "data_motion": "\nAC_subaru01_act_unazuku",
+      "motion_d6": [
+        "act_kangaeru_sanity",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1089,7 +1479,24 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1432
+      ],
+      "state": [
+        "combo",
+        "hohoemu",
+        "egao02",
+        "F",
+        0.021,
+        0.933
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru_petelgeuse01_act_kangaeru_sanity"
+      ]
     }
   },
   {
@@ -1104,7 +1511,7 @@
     "se": "",
     "character": "mimi01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_mimi01_act_banzai_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1150,8 +1557,22 @@
       "server_text": "おー、おにーさん太っ腹！店のハンバルガー全部食ベて、このカンバンはもらつロシ",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.989,
-      "shown": "speaker",
+      "card": "mimi01",
+      "card_score": 0.703,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
       "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1160,7 +1581,24 @@
           "ins:！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "mimi01",
+        "scene",
+        0.0112
+      ],
+      "state": [
+        "first",
+        null,
+        "banzai",
+        "L",
+        0.163,
+        -0.351
+      ],
+      "matched_from": [
+        "mimi01",
+        ""
+      ]
     }
   },
   {
@@ -1175,7 +1613,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1221,10 +1659,37 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.982,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.749,
+      "card_motion": "ac_subaru01_act_punpun",
+      "data_motion": "",
+      "motion_d6": [
+        "act_punpun",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2451
+      ],
+      "state": [
+        "first",
+        null,
+        "punpun",
+        "A",
+        0.421,
+        -0.175
+      ]
     }
   },
   {
@@ -1239,7 +1704,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_tameiki02,AC_subaru01_face_kurushimu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1285,10 +1750,41 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.944,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.886,
+      "card_motion": "ac_subaru01_act_ikaru_hai",
+      "data_motion": "",
+      "motion_d6": [
+        "act_ikaru_hai",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2088
+      ],
+      "state": [
+        "combo",
+        "tameiki02",
+        "kurushimu",
+        "F",
+        0.103,
+        0.983
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_ikaru_hai"
+      ]
     }
   },
   {
@@ -1301,9 +1797,9 @@
     "bg_picture": "adv_bg022a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_hetaro01_act_nayamu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1349,10 +1845,32 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.977,
-      "shown": "speaker",
+      "shown": "tags",
       "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "hetaro01",
+        "clear",
+        0.2844
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "L",
+        0.436,
+        -0.249
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -1367,7 +1885,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "AC_subaru01_face_kurushimu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1413,11 +1931,41 @@
       "server_text": "男には、負けられない戦いってもの",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.998,
-      "shown": "speaker",
-      "data_character": "mimi01\nsubaru01",
+      "card": "subaru01",
+      "card_score": 0.878,
       "data_motion": "\nAC_subaru01_act_unazuku",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1426
+      ],
+      "state": [
+        "first",
+        null,
+        "kurushimu",
+        "F",
+        0.086,
+        -0.339
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -1432,7 +1980,7 @@
     "se": "",
     "character": "mimi01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_mimi01_act_egao_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1478,11 +2026,41 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.697,
-      "shown": "speaker",
-      "data_character": "mimi01\nsubaru01",
+      "card": "mimi_after20y01",
+      "card_score": 0.718,
+      "card_motion": "ac_mimi_after20y01_act_egao",
       "data_motion": "\nAC_subaru01_act_unazuku",
+      "motion_d6": [
+        "act_egao",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "mimi01",
+        "scene",
+        0.0023
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "L",
+        0.406,
+        -0.289
+      ],
+      "matched_from": [
+        "mimi01",
+        "AC_mimi01_act_egao"
+      ]
     }
   },
   {
@@ -1497,7 +2075,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_odoroku",
+    "motion": "AC_subaru01_act_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1543,11 +2121,37 @@
       "server_text": "お、お前の胃袋どうなってんだよ？明らかに俺より多く食ってたはずだろ？",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.991,
-      "shown": "speaker",
-      "data_character": "mimi01\nsubaru01",
+      "card": "subaru01",
+      "card_score": 0.764,
+      "card_motion": "ac_subaru01_act_punpun",
       "data_motion": "\nAC_subaru01_act_odoroku",
+      "motion_d6": [
+        "act_punpun",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1908
+      ],
+      "state": [
+        "first",
+        null,
+        "punpun",
+        "A",
+        0.386,
+        -0.203
+      ]
     }
   },
   {
@@ -1562,7 +2166,7 @@
     "se": "",
     "character": "mimi01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_mimi01_face_egao2_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1608,8 +2212,21 @@
       "server_text": "なんのなんの！ミミ、まだまだこんなもんじゃない！いくらでもいける！",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.684,
-      "shown": "speaker",
+      "card": "mimi01",
+      "card_score": 0.867,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1618,7 +2235,24 @@
           "。>！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "mimi01",
+        "scene",
+        0.002
+      ],
+      "state": [
+        "first",
+        null,
+        "egao2",
+        "F",
+        0.144,
+        -0.32
+      ],
+      "matched_from": [
+        "mimi01",
+        ""
+      ]
     }
   },
   {
@@ -1633,7 +2267,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_zityou,AC_subaru01_face_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1679,10 +2313,41 @@
       "server_text": "いくな！……しかし、マジかよ。この体のどこに、あれだけのハンバルガーが入るんだ？",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.99,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.804,
+      "card_motion": "ac_subaru01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2066
+      ],
+      "state": [
+        "combo",
+        "zityou",
+        "punpun",
+        "F",
+        0.035,
+        0.94
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_nayamu"
+      ]
     }
   },
   {
@@ -1695,9 +2360,9 @@
     "bg_picture": "adv_bg022a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_hetaro01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1743,10 +2408,32 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.978,
-      "shown": "speaker",
+      "shown": "tags",
       "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "hetaro01",
+        "clear",
+        0.2852
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "A",
+        0.408,
+        -0.279
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -1761,7 +2448,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_punpun_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1807,9 +2494,22 @@
       "server_text": "いや、成長期は腹の容量が拡充され特殊な時期を示した言葉じゃねえか",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.991,
-      "shown": "speaker",
-      "data_character": "mimi01\nsubaru01",
+      "card": "subaru01",
+      "card_score": 0.763,
+      "card_motion": "ac_subaru01_act_punpun",
       "data_motion": "\nAC_subaru01_act_egao",
+      "motion_d6": [
+        "act_punpun",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1818,7 +2518,24 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2027
+      ],
+      "state": [
+        "first",
+        null,
+        "punpun",
+        "L",
+        0.38,
+        -0.213
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_punpun"
+      ]
     }
   },
   {
@@ -1833,11 +2550,11 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_kangaeru",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "しかし、うーむ……\n成長、か",
+    "msg_text": "しかし、うーむ……\n――成長、か",
     "msg_character": "スバル",
     "command": [
       "",
@@ -1879,11 +2596,48 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.974,
-      "shown": "speaker",
-      "data_character": "mimi01\nsubaru01",
+      "card": "subaru_petelgeuse01",
+      "card_score": 0.802,
+      "card_motion": "ac_subaru_petelgeuse01_act_kangaeru_sanity",
       "data_motion": "\nAC_subaru01_act_egao",
+      "motion_d6": [
+        "act_kangaeru_sanity",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "しかし、うーむ……\n成長、か",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2909
+      ],
+      "state": [
+        "first",
+        null,
+        "kangaeru",
+        "A",
+        0.355,
+        -0.218
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru_petelgeuse01_act_kangaeru_sanity"
+      ]
     }
   },
   {
@@ -1896,9 +2650,9 @@
     "bg_picture": "adv_bg022a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_hetaro01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1944,11 +2698,41 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.91,
-      "shown": "speaker",
-      "data_character": "mimi01\nsubaru01",
+      "card": "mimi01",
+      "card_score": 0.758,
+      "card_motion": "ac_mimi01_act_unazuku",
       "data_motion": "\nAC_subaru01_act_egao",
+      "motion_d6": [
+        "act_unazuku",
+        "confident",
+        1
+      ],
+      "shown": "tags",
+      "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "hetaro01",
+        "clear",
+        0.1553
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.132,
+        -0.378
+      ],
+      "matched_from": [
+        "mimi01",
+        "AC_mimi01_act_unazuku"
+      ]
     }
   },
   {
@@ -1963,7 +2747,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_zityou,AC_subaru01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2009,11 +2793,41 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.99,
-      "shown": "speaker",
-      "data_character": "mimi01\nsubaru01",
+      "card": "subaru01",
+      "card_score": 0.815,
+      "card_motion": "ac_subaru01_act_nayamu",
       "data_motion": "\nAC_subaru01_act_egao",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.3182
+      ],
+      "state": [
+        "combo",
+        "zityou",
+        "normal02",
+        "F",
+        0.043,
+        0.981
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_nayamu"
+      ]
     }
   },
   {
@@ -2026,9 +2840,9 @@
     "bg_picture": "adv_bg022a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_hetaro01_face_egao_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2074,11 +2888,41 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.909,
-      "shown": "speaker",
-      "data_character": "mimi01\nsubaru01",
+      "card": "mimi01",
+      "card_score": 0.819,
+      "card_motion": "ac_mimi01_act_unazuku",
       "data_motion": "\nAC_subaru01_act_egao",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "hetaro01",
+        "clear",
+        0.1616
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.243,
+        -0.243
+      ],
+      "matched_from": [
+        "mimi01",
+        "AC_mimi01_act_unazuku"
+      ]
     }
   },
   {
@@ -2093,7 +2937,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2139,11 +2983,37 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.998,
-      "shown": "speaker",
-      "data_character": "mimi01\nsubaru01",
+      "card": "subaru01",
+      "card_score": 0.926,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "\nAC_subaru01_act_egao",
+      "shown": "card",
+      "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2673
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.041,
+        -0.239
+      ]
     }
   },
   {
@@ -2158,7 +3028,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_zityou",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2204,9 +3074,22 @@
       "server_text": "星のぼりっていう、布で作った魚を旗みたいに飾ったり、柱に線を書いてどれくらい背が伸びたかを競い合ったり",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.991,
-      "shown": "speaker",
-      "data_character": "mimi01\nsubaru01",
+      "card": "subaru01",
+      "card_score": 0.831,
+      "card_motion": "ac_subaru01_act_zityou",
       "data_motion": "\nAC_subaru01_act_egao",
+      "motion_d6": [
+        "act_zityou",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -2215,7 +3098,20 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2565
+      ],
+      "state": [
+        "first",
+        null,
+        "zityou",
+        "A",
+        0.07,
+        -0.426
+      ]
     }
   },
   {
@@ -2230,7 +3126,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_shinken",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2276,11 +3172,40 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.991,
-      "shown": "speaker",
-      "data_character": "mimi01\nsubaru01",
+      "card": "subaru01",
+      "card_score": 0.819,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "\nAC_subaru01_act_egao",
+      "shown": "card",
+      "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2541
+      ],
+      "state": [
+        "wide",
+        null,
+        "shinken",
+        "A",
+        0.016,
+        0.955
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -2295,7 +3220,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2341,11 +3266,36 @@
       "server_text": "子どもが借られる大きさの鎧兜や武器を飾ったり着せたりして、強い子に育つよう祈るんだ",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.99,
-      "shown": "speaker",
-      "data_character": "mimi01\nsubaru01",
+      "card": "subaru01",
+      "card_score": 0.813,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "\nAC_subaru01_act_egao",
+      "shown": "card",
+      "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2518
+      ],
+      "state": [
+        "wide",
+        null,
+        "shinken",
+        "A",
+        0.023,
+        0.949
+      ]
     }
   },
   {
@@ -2360,7 +3310,7 @@
     "se": "",
     "character": "mimi01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_mimi01_act_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2406,10 +3356,37 @@
       "server_text": "おー、ミミはめっちゃ強い！ヨロイ着たらサイキヨー！",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.697,
-      "shown": "speaker",
+      "card": "mimi_after20y01",
+      "card_score": 0.736,
+      "card_motion": "ac_mimi_after20y01_act_egao",
+      "data_motion": "",
+      "motion_d6": [
+        "act_egao",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "mimi01",
+        "scene",
+        0.0022
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "A",
+        0.405,
+        -0.285
+      ]
     }
   },
   {
@@ -2424,7 +3401,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2470,9 +3447,22 @@
       "server_text": "まあ、お前は気に入りそうだよな。鎧って、ちょっとメカっつーか、ロボ感あるし",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.998,
-      "shown": "speaker",
-      "data_character": "mimi01\nsubaru01",
+      "card": "subaru01",
+      "card_score": 0.909,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "\nAC_subaru01_act_hohoemu",
+      "shown": "card",
+      "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -2481,7 +3471,24 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2608
+      ],
+      "state": [
+        "tie",
+        null,
+        "unazuku",
+        "A",
+        0.001,
+        0.97
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -2496,7 +3503,7 @@
     "se": "",
     "character": "mimi01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_mimi01_act_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2542,11 +3549,41 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.766,
-      "shown": "speaker",
+      "card": "mimi_after20y01",
+      "card_score": 0.63,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
       "data_character": "mimi01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_hohoemu",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "mimi01",
+        "scene",
+        0.0044
+      ],
+      "state": [
+        "wide",
+        null,
+        "egao",
+        "A",
+        0.018,
+        0.968
+      ],
+      "matched_from": [
+        "mimi01",
+        ""
+      ]
     }
   },
   {
@@ -2561,7 +3598,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru01_act_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2607,11 +3644,37 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.991,
-      "shown": "speaker",
-      "data_character": "mimi01\nsubaru01",
+      "card": "subaru01",
+      "card_score": 0.764,
+      "card_motion": "ac_subaru01_act_punpun",
       "data_motion": "\nAC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "act_punpun",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "mimi01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1781
+      ],
+      "state": [
+        "first",
+        null,
+        "punpun",
+        "A",
+        0.398,
+        -0.191
+      ]
     }
   },
   {
@@ -2624,9 +3687,9 @@
     "bg_picture": "adv_bg022a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_hetaro01_act_nayamu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2672,11 +3735,33 @@
       "server_text": "お、お姉ちゃん、あまりわがままを言っちゃダメだよ。ーすみません、ナヨビ",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.977,
-      "shown": "speaker",
+      "shown": "tags",
       "data_character": "subaru01\nhetaro01",
       "data_motion": "\nAC_hetaro01_act_unazuku",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "hetaro01",
+        "clear",
+        0.2752
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "L",
+        0.44,
+        -0.249
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -2691,7 +3776,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru01_act_nayamu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2737,11 +3822,41 @@
       "server_text": "ん、ダメっていうか、あの鎧をどうやって手に",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.99,
-      "shown": "speaker",
-      "data_character": "subaru01\nhetaro01",
+      "card": "subaru01",
+      "card_score": 0.81,
+      "card_motion": "ac_subaru01_act_nayamu",
       "data_motion": "AC_subaru01_act_hohoemu\n",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2502
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "L",
+        0.337,
+        -0.202
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_nayamu"
+      ]
     }
   },
   {
@@ -2756,7 +3871,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_zityou,AC_subaru01_face_odoroku2",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2802,11 +3917,40 @@
       "server_text": "なければ作ればいいんじゃないか？大体の形",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.991,
-      "shown": "speaker",
-      "data_character": "subaru01\nhetaro01",
+      "card": "subaru01",
+      "card_score": 0.828,
       "data_motion": "AC_subaru01_act_egao\n",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.3163
+      ],
+      "state": [
+        "combo",
+        "zityou",
+        "odoroku2",
+        "F",
+        0.015,
+        0.979
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -2821,7 +3965,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_shinken",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2867,11 +4011,40 @@
       "server_text": "ヘータロー、このあたりで革とか丈夫な布とか古道具とかが手に入るところう",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.991,
-      "shown": "speaker",
-      "data_character": "subaru01\nhetaro01",
+      "card": "subaru01",
+      "card_score": 0.819,
       "data_motion": "AC_subaru01_act_egao\n",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2327
+      ],
+      "state": [
+        "wide",
+        null,
+        "shinken",
+        "A",
+        0.024,
+        0.955
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -2884,9 +4057,9 @@
     "bg_picture": "adv_bg022a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_hetaro01_act_nayamu,AC_hetaro01_face_odoroku_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2932,11 +4105,33 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.982,
-      "shown": "speaker",
+      "shown": "tags",
       "data_character": "subaru01\nhetaro01",
       "data_motion": "AC_subaru01_act_egao\n",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "hetaro01",
+        "clear",
+        0.2323
+      ],
+      "state": [
+        "review",
+        "nayamu",
+        "odoroku",
+        "F",
+        0.109,
+        0.921
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -2951,7 +4146,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_hohoemu,AC_subaru01_face_normal03_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2997,11 +4192,40 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.842,
-      "shown": "speaker",
-      "data_character": "subaru01\nhetaro01",
+      "card": "subaru01",
+      "card_score": 0.77,
       "data_motion": "AC_subaru01_act_egao\n",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2292
+      ],
+      "state": [
+        "combo",
+        "hohoemu",
+        "normal03",
+        "F",
+        0.051,
+        0.978
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -3016,7 +4240,7 @@
     "se": "",
     "character": "mimi01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_mimi01_face_daikanki_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3062,11 +4286,41 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.845,
-      "shown": "speaker",
+      "card": "mimi01",
+      "card_score": 0.793,
       "data_character": "subaru01\nhetaro01",
+      "card_motion": "ac_mimi01_act_unazuku",
       "data_motion": "AC_subaru01_act_egao\n",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "mimi01",
+        "scene",
+        0.0017
+      ],
+      "state": [
+        "first",
+        null,
+        "daikanki",
+        "F",
+        0.104,
+        -0.413
+      ],
+      "matched_from": [
+        "mimi01",
+        "AC_mimi01_act_unazuku"
+      ]
     }
   },
   {
@@ -3081,7 +4335,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_face_normal03_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3127,11 +4381,41 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.996,
-      "shown": "speaker",
-      "data_character": "subaru01\nhetaro01",
+      "card": "subaru01",
+      "card_score": 0.915,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "AC_subaru01_act_egao\n",
+      "shown": "card",
+      "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2443
+      ],
+      "state": [
+        "first",
+        null,
+        "normal03",
+        "F",
+        0.04,
+        -0.272
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -3146,7 +4430,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_kangaeru,AC_subaru01_face_doya",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3192,11 +4476,38 @@
       "server_text": "よーし、待ってろ。ここが裁縫スキルと工作スキルの見せ",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.777,
-      "shown": "speaker",
-      "data_character": "subaru01\nhetaro01",
+      "card": "subaru01",
+      "card_score": 0.673,
+      "card_motion": "ac_subaru01_act_kangaeru",
       "data_motion": "AC_subaru01_act_egao\n",
+      "motion_d6": [
+        "act_kangaeru",
+        "confident",
+        1
+      ],
+      "motion_face": "face_doya",
+      "shown": "card",
+      "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2249
+      ],
+      "state": [
+        "review",
+        "oioi",
+        "doya",
+        "F",
+        0.116,
+        0.897
+      ]
     }
   },
   {
@@ -3209,7 +4520,7 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -3257,10 +4568,40 @@
       "server_text": "ナツキさんの故郷の鎧って、そんなに簡単に作れちゃうものなんです",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.96,
-      "shown": "speaker",
+      "card": "mimi01",
+      "card_score": 0.825,
       "data_character": "subaru01\nhetaro01",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "hetaro01",
+        "clear",
+        0.1645
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.115,
+        -0.209
+      ],
+      "matched_from": [
+        "mimi01",
+        ""
+      ]
     }
   },
   {
@@ -3275,7 +4616,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3321,10 +4662,40 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.996,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.888,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2297
+      ],
+      "state": [
+        "wide",
+        null,
+        "tameiki",
+        "A",
+        0.011,
+        0.968
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -3339,7 +4710,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3385,10 +4756,41 @@
       "server_text": "ヘータロー・悪いけどこの革をこれと同じ形に切ってくれないか？",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.996,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.858,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
       "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2669
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.068,
+        -0.211
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -3401,9 +4803,9 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_hetaro01_face_egao_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3449,11 +4851,41 @@
       "server_text": "お手伝いですね。任せてくださし",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.959,
-      "shown": "speaker",
+      "card": "mimi01",
+      "card_score": 0.722,
       "data_character": "subaru01\nhetaro01",
+      "card_motion": "ac_mimi01_act_unazuku",
       "data_motion": "\nAC_hetaro01_act_unazuku",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "hetaro01",
+        "clear",
+        0.1574
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.158,
+        -0.395
+      ],
+      "matched_from": [
+        "mimi01",
+        "AC_mimi01_act_unazuku"
+      ]
     }
   },
   {
@@ -3468,7 +4900,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_egao_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3514,9 +4946,22 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.71,
-      "shown": "speaker",
-      "data_character": "subaru01\nhetaro01",
+      "card": "subaru01",
+      "card_score": 0.632,
+      "card_motion": "ac_subaru01_act_shinken",
       "data_motion": "\nAC_hetaro01_act_unazuku",
+      "motion_d6": [
+        "act_shinken",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -3525,7 +4970,24 @@
           "del:、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2319
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "L",
+        0.166,
+        -0.324
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_shinken"
+      ]
     }
   },
   {
@@ -3538,9 +5000,9 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "bgm_adv_every01_cd2_04",
     "se": "",
-    "character": "mimi01",
+    "character": "mimi_musha01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_mimi_musha01_act_egao,AC_mimi_musha01_face_daikanki_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3586,12 +5048,42 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.867,
-      "shown": "speaker",
+      "card": "mimi_musha01",
+      "card_score": 0.794,
       "data_character": "subaru01\nhetaro01",
-      "data_motion": "\nAC_hetaro01_act_unazuku",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_motion": "\nAC_hetaro01_act_unazuku\n",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi_musha01"
+        }
+      },
       "data_bg_music": "",
       "music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "mimi_musha01",
+        "clear",
+        0.5297
+      ],
+      "state": [
+        "combo",
+        "egao",
+        "daikanki",
+        "F",
+        0.018,
+        0.982
+      ],
+      "matched_from": [
+        "mimi_musha01",
+        ""
+      ]
     }
   },
   {
@@ -3604,9 +5096,9 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "mimi01",
+    "character": "mimi_musha01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_mimi_musha01_act_tameiki,AC_mimi_musha01_face_daikanki_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3652,11 +5144,41 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.849,
-      "shown": "speaker",
+      "card": "mimi_musha01",
+      "card_score": 0.69,
       "data_character": "subaru01\nhetaro01",
-      "data_motion": "\nAC_hetaro01_act_unazuku",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_motion": "\nAC_hetaro01_act_unazuku\n",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi_musha01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "mimi_musha01",
+        "clear",
+        0.5191
+      ],
+      "state": [
+        "combo",
+        "tameiki",
+        "daikanki",
+        "F",
+        0.042,
+        0.984
+      ],
+      "matched_from": [
+        "mimi_musha01",
+        ""
+      ]
     }
   },
   {
@@ -3671,7 +5193,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_bikkuri,AC_subaru01_face_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3717,11 +5239,41 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.709,
-      "shown": "speaker",
-      "data_character": "subaru01\nhetaro01",
+      "card": "subaru01",
+      "card_score": 0.927,
+      "card_motion": "ac_subaru01_act_bikkuri",
       "data_motion": "\nAC_hetaro01_act_unazuku",
+      "motion_d6": [
+        "act_bikkuri",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2935
+      ],
+      "state": [
+        "combo",
+        "bikkuri",
+        "syosou",
+        "F",
+        0.012,
+        0.931
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_bikkuri"
+      ]
     }
   },
   {
@@ -3734,9 +5286,9 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "mimi01",
+    "character": "mimi_musha01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_mimi_musha01_act_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3782,11 +5334,37 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.866,
-      "shown": "speaker",
+      "card": "mimi_musha01",
+      "card_score": 0.618,
       "data_character": "subaru01\nhetaro01",
+      "card_motion": "ac_mimi_musha01_act_egao",
       "data_motion": "\nAC_hetaro01_act_unazuku",
+      "motion_d6": [
+        "act_egao",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi_musha01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "mimi_musha01",
+        "clear",
+        0.5298
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "L",
+        0.377,
+        -0.27
+      ]
     }
   },
   {
@@ -3799,9 +5377,9 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro_musha01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_hetaro_musha01_face_egao_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3847,11 +5425,33 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.91,
-      "shown": "speaker",
+      "shown": "tags",
       "data_character": "subaru01\nhetaro01",
       "data_motion": "\nAC_hetaro01_act_unazuku",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi_musha01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "hetaro_musha01",
+        "clear",
+        0.5619
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.226,
+        -0.311
+      ],
+      "matched_from": [
+        "mimi_musha01",
+        ""
+      ]
     }
   },
   {
@@ -3866,7 +5466,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_shinken",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3912,11 +5512,41 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.949,
-      "shown": "speaker",
-      "data_character": "subaru01\nhetaro01",
+      "card": "subaru01",
+      "card_score": 0.765,
+      "card_motion": "ac_subaru01_act_nayamu",
       "data_motion": "\nAC_hetaro01_act_unazuku",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2569
+      ],
+      "state": [
+        "tie",
+        null,
+        "shinken",
+        "A",
+        0.009,
+        0.952
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_nayamu"
+      ]
     }
   },
   {
@@ -3929,9 +5559,9 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro_musha01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_hetaro_musha01_act_nayamu,AC_hetaro_musha01_face_odoroku_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3977,11 +5607,33 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.96,
-      "shown": "speaker",
+      "shown": "tags",
       "data_character": "subaru01\nhetaro01",
       "data_motion": "\nAC_hetaro01_act_unazuku",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "hetaro_musha01",
+        "clear",
+        0.5726
+      ],
+      "state": [
+        "combo",
+        "nayamu",
+        "odoroku",
+        "F",
+        0.16,
+        0.956
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -3994,9 +5646,9 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "mimi01",
+    "character": "mimi_musha01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_mimi_musha01_act_egao_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4042,10 +5694,41 @@
       "server_text": "おにーさん、ありがとー！",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.866,
-      "shown": "speaker",
+      "card": "mimi_musha01",
+      "card_score": 0.62,
       "data_character": "subaru01\nhetaro01",
+      "card_motion": "ac_mimi_musha01_act_egao",
+      "data_motion": "",
+      "motion_d6": [
+        "act_egao",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi_musha01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "mimi_musha01",
+        "clear",
+        0.544
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "L",
+        0.288,
+        -0.364
+      ],
+      "matched_from": [
+        "mimi_musha01",
+        "AC_mimi_musha01_act_egao"
+      ]
     }
   },
   {
@@ -4060,7 +5743,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_nayamu,AC_subaru01_face_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4106,11 +5789,38 @@
       "server_text": "おお。お前は絶対気に入ると思って",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.949,
-      "shown": "speaker",
-      "data_character": "subaru01\nhetaro01",
+      "card": "subaru01",
+      "card_score": 0.777,
+      "card_motion": "ac_subaru01_act_nayamu",
       "data_motion": "AC_subaru01_act_egao\n",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "motion_face": "face_egao02",
+      "shown": "card",
+      "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2233
+      ],
+      "state": [
+        "tie",
+        "zityou",
+        "egao02",
+        "F",
+        0.009,
+        0.95
+      ]
     }
   },
   {
@@ -4125,7 +5835,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_zityou,AC_subaru01_face_hohoemu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4171,9 +5881,21 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.955,
-      "shown": "speaker",
-      "data_character": "subaru01\nhetaro01",
+      "card": "subaru01",
+      "card_score": 0.782,
       "data_motion": "AC_subaru01_act_egao\n",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -4182,7 +5904,24 @@
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.249
+      ],
+      "state": [
+        "combo",
+        "zityou",
+        "hohoemu",
+        "F",
+        0.053,
+        0.958
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -4195,9 +5934,9 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "mimi01",
+    "character": "mimi_musha01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_mimi_musha01_face_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4245,6 +5984,11 @@
       "bg_score": 0.91,
       "shown": "speaker",
       "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi_musha01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -4253,7 +5997,24 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "mimi_musha01",
+        "clear",
+        0.5144
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.351,
+        -0.307
+      ],
+      "matched_from": [
+        "mimi_musha01",
+        ""
+      ]
     }
   },
   {
@@ -4266,9 +6027,9 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "run01",
-    "character": "tibby01",
+    "character": "hetaro_musha01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_hetaro_musha01_face_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4314,15 +6075,37 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.898,
-      "shown": "speaker",
+      "shown": "tags",
       "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "mimi": {
+          "outfit": "mimi_musha01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
       "se_onset": {
         "video": "st_932YYptsbB0",
         "offset": -0.26
-      }
+      },
+      "tags": [
+        "hetaro_musha01",
+        "clear",
+        0.5665
+      ],
+      "state": [
+        "review",
+        null,
+        "nayamu",
+        "F",
+        0.052,
+        0.902
+      ],
+      "matched_from": [
+        "mimi_musha01",
+        ""
+      ]
     }
   },
   {
@@ -4337,7 +6120,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_face_oioi",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4383,11 +6166,41 @@
       "server_text": "はは。相変わらず語葉がイマイチわかんないけどー早く追",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.996,
-      "shown": "speaker",
-      "data_character": "subaru01\nhetaro01",
+      "card": "subaru01",
+      "card_score": 0.872,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "AC_subaru01_act_egao\n",
+      "shown": "card",
+      "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.227
+      ],
+      "state": [
+        "first",
+        null,
+        "oioi",
+        "F",
+        0.016,
+        -0.332
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -4400,9 +6213,9 @@
     "bg_picture": "adv_bg130a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "tibby01",
+    "character": "hetaro_musha01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_hetaro_musha01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4448,11 +6261,33 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.909,
-      "shown": "speaker",
+      "shown": "tags",
       "data_character": "subaru01\nhetaro01",
       "data_motion": "AC_subaru01_act_egao\n",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "hetaro_musha01",
+        "clear",
+        0.5708
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.085,
+        -0.359
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -4467,7 +6302,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_tameiki",
+    "motion": "AC_subaru01_act_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4513,9 +6348,22 @@
       "server_text": "やれやれ、元気なもんだ。子どもは風の子一つてか！",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.709,
-      "shown": "speaker",
-      "data_character": "subaru01\nhetaro01",
+      "card": "subaru01",
+      "card_score": 0.643,
+      "card_motion": "ac_subaru01_act_egao",
       "data_motion": "AC_subaru01_act_tameiki\n",
+      "motion_d6": [
+        "act_egao",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nhetaro01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -4524,7 +6372,20 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2398
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "A",
+        0.104,
+        -0.387
+      ]
     }
   }
 ]

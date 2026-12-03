@@ -57,10 +57,18 @@
       "server_text": null,
       "data_bg": "",
       "bg_score": 0.997,
+      "card": null,
+      "card_score": 0.872,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
       "music": "bgm_adv_every02_cd2_07",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.4211
+      ]
     }
   },
   {
@@ -73,9 +81,9 @@
     "bg_picture": "adv_bg074a_library",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -121,9 +129,40 @@
       "server_text": "確かに、ここに積まれてる本、どれも結構汚えな",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.862,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.721,
+      "card_motion": "ac_subaru_butler01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0295
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "L",
+        0.315,
+        -0.217
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_nayamu"
+      ]
     }
   },
   {
@@ -136,9 +175,9 @@
     "bg_picture": "adv_bg074a_library",
     "bg_music": "",
     "se": "",
-    "character": "rem01",
+    "character": "rem_pokerface01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_rem_pokerface01_face_normal03_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -147,7 +186,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,2800<br>se,cutin_item01<br>playfx,adv_cutin_item068"
     ],
     "branch_list": [
       {
@@ -184,10 +223,51 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.996,
-      "shown": "speaker",
+      "card": "rem_pokerface01",
+      "card_score": 0.878,
       "data_character": "subaru01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_pokerface01"
+        }
+      },
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "item card 068 on frames (st_ZFTVsMx1Qio at 24.0 s, 5.5 s into the line, typing 2.73 s) with the line's bubble still up (sheet of the cards of 912); scan_cutins.py picture 0.981, cue 0.881"
+      },
+      "tags": [
+        "rem_pokerface01",
+        "best",
+        0.0182
+      ],
+      "state": [
+        "first",
+        null,
+        "normal03",
+        "F",
+        0.016,
+        -0.269
+      ],
+      "matched_from": [
+        "rem_pokerface01",
+        ""
+      ]
     }
   },
   {
@@ -200,9 +280,9 @@
     "bg_picture": "adv_bg001_white",
     "bg_music": "",
     "se": "",
-    "character": "beatrice01",
+    "character": "beatrice_after20y01",
     "character_image": "",
-    "motion": "AC_beatrice01_act_bikkuri",
+    "motion": "AC_beatrice_after20y01_act_odoroku_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -248,11 +328,41 @@
       "server_text": "――まさか！",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "subaru01\nbeatrice01",
+      "card": "beatrice_after20y01",
+      "card_score": 0.669,
+      "card_motion": "ac_beatrice_after20y01_act_odoroku",
       "data_motion": "\nAC_beatrice01_act_bikkuri",
+      "motion_d6": [
+        "act_odoroku",
+        "confident",
+        1
+      ],
+      "shown": "tags",
+      "data_character": "subaru01\nbeatrice01",
+      "outfit_vote": {
+        "beatrice": {
+          "outfit": "beatrice01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "beatrice_after20y01",
+        "scene",
+        0.0929
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "L",
+        0.305,
+        -0.267
+      ],
+      "matched_from": [
+        "beatrice01",
+        "AC_beatrice01_act_odoroku"
+      ]
     }
   },
   {
@@ -267,7 +377,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_oioi,AC_subaru01_face_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -316,8 +426,30 @@
       "shown": "speaker",
       "data_character": "subaru01\nbeatrice01",
       "data_motion": "\nAC_beatrice01_act_bikkuri",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1562
+      ],
+      "state": [
+        "combo",
+        "oioi",
+        "syosou",
+        "F",
+        0.061,
+        0.94
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -330,9 +462,9 @@
     "bg_picture": "adv_bg001_white",
     "bg_music": "",
     "se": "",
-    "character": "rem01",
+    "character": "rem_pokerface01",
     "character_image": "",
-    "motion": "AC_rem01_act_unazuku",
+    "motion": "AC_rem_pokerface01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -378,9 +510,22 @@
       "server_text": "スバルく",
       "data_bg": "adv_bg001_black",
       "bg_score": 1.0,
-      "shown": "speaker",
-      "data_character": "beatrice01\nrem01",
+      "card": "rem_ogre01",
+      "card_score": 0.884,
+      "card_motion": "ac_rem_ogre01_act_tameiki",
       "data_motion": "\nAC_rem01_act_unazuku",
+      "motion_d6": [
+        "act_tameiki",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "beatrice01\nrem01",
+      "outfit_vote": {
+        "rem": {
+          "outfit": "rem_pokerface01"
+        }
+      },
       "data_bg_music": "",
       "music": "stop",
       "data_se": "",
@@ -390,7 +535,20 @@
           "del:。@end"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "rem_pokerface01",
+        "best",
+        0.0184
+      ],
+      "state": [
+        "tie",
+        null,
+        "tameiki",
+        "A",
+        0.006,
+        0.94
+      ]
     }
   },
   {
@@ -451,10 +609,18 @@
       "server_text": "突如としてその本の世界に捕らわれてしまったレム。",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "narration",
+      "card": null,
+      "card_score": 0.871,
+      "empty_settled": true,
       "data_character": "beatrice01\nrem01",
+      "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.4176
+      ]
     }
   },
   {
@@ -515,10 +681,18 @@
       "server_text": "レムを救うため、スバルたちもまた、本へと飛び込む。",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "narration",
+      "card": null,
+      "card_score": 0.872,
+      "empty_settled": true,
       "data_character": "beatrice01\nrem01",
+      "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.4186
+      ]
     }
   },
   {
@@ -579,10 +753,17 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
+      "card": null,
+      "card_score": 0.871,
       "shown": "narration",
       "data_character": "beatrice01\nrem01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.4233
+      ]
     }
   },
   {
@@ -597,11 +778,11 @@
     "se": "",
     "character": "ajin01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_ajin01_act_ikaru",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "臆するな、あの塹壕まで走れーっ！",
+    "msg_text": "――臆するな、あの塹壕まで走れーっ！",
     "msg_character": "獣人の兵士",
     "command": [
       "",
@@ -643,11 +824,40 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.755,
-      "shown": "speaker",
+      "card": "ajin01",
+      "card_score": 0.783,
       "data_character": "beatrice01\nrem01",
+      "card_motion": "ac_ajin01_act_ikaru",
+      "data_motion": "",
+      "motion_d6": [
+        "act_ikaru",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_bg_music": "",
       "music": "bgm_adv_fuon04_cd2_15",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "臆するな、あの塹壕まで走れーっ！",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
+      "tags": [
+        "ajin01",
+        "clear",
+        0.312
+      ],
+      "state": [
+        "review",
+        null,
+        "ikaru",
+        "A",
+        0.388,
+        0.882
+      ]
     }
   },
   {
@@ -660,7 +870,7 @@
     "bg_picture": "adv_bg221a_highlands",
     "bg_music": "",
     "se": "crowd04_cheer",
-    "character": "ajin01",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -670,7 +880,7 @@
     "msg_character": "獣人の兵士たちの声",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -708,15 +918,46 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "carry",
+      "card": null,
+      "card_score": 0.974,
+      "empty_settled": true,
       "data_character": "beatrice01\nrem01",
+      "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
       "se_onset": {
         "video": "st_ZFTVsMx1Qio",
         "offset": -0.3
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 13.0) -0.2 s from the line's text on st_ZFTVsMx1Qio|57.333; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_ZFTVsMx1Qio|57.10"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "",
+        "clear",
+        0.3651
+      ]
     }
   },
   {
@@ -729,9 +970,9 @@
     "bg_picture": "adv_bg222a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "wilhelm01",
+    "character": "wilhelm_kenkibanka01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm_kenkibanka01_face_bikkuri",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -777,10 +1018,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.792,
-      "shown": "speaker",
+      "card": "wilhelm_kenkibanka01",
+      "card_score": 0.916,
       "data_character": "beatrice01\nrem01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm_kenkibanka01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm_kenkibanka01",
+        "clear",
+        0.3687
+      ],
+      "state": [
+        "first",
+        null,
+        "bikkuri",
+        "F",
+        0.019,
+        -0.283
+      ],
+      "matched_from": [
+        "wilhelm_kenkibanka01",
+        ""
+      ]
     }
   },
   {
@@ -793,9 +1065,9 @@
     "bg_picture": "adv_bg222a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "wilhelm01",
+    "character": "wilhelm_kenkibanka01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm_kenkibanka01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -841,10 +1113,41 @@
       "server_text": "間違いありません。ここは、ロボス高地ですパ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.81,
-      "shown": "speaker",
+      "card": "wilhelm_kenkibanka01",
+      "card_score": 0.819,
+      "card_motion": "ac_wilhelm_kenkibanka01_act_bikkuri",
+      "data_motion": "",
+      "motion_d6": [
+        "act_bikkuri",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
       "data_character": "rem01\nwilhelm01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm_kenkibanka01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm_kenkibanka01",
+        "clear",
+        0.3669
+      ],
+      "state": [
+        "tie",
+        null,
+        "unazuku",
+        "A",
+        0.009,
+        0.973
+      ],
+      "matched_from": [
+        "wilhelm_kenkibanka01",
+        "AC_wilhelm_kenkibanka01_act_bikkuri"
+      ]
     }
   },
   {
@@ -905,8 +1208,11 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.996,
-      "shown": "narration",
+      "card": null,
+      "card_score": 0.954,
+      "empty_settled": true,
       "data_character": "rem01\nwilhelm01",
+      "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -916,7 +1222,12 @@
           "ins_other"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "",
+        "clear",
+        0.4878
+      ]
     }
   },
   {
@@ -977,10 +1288,18 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.996,
-      "shown": "narration",
+      "card": null,
+      "card_score": 0.953,
+      "empty_settled": true,
       "data_character": "rem01\nwilhelm01",
+      "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.4878
+      ]
     }
   },
   {
@@ -1041,9 +1360,12 @@
       "server_text": "何であれ、今目の前にあるものが、お前たちが探さなきゃならない主人公描いた世界かし",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "carry",
+      "card": null,
+      "card_score": 0.973,
+      "empty_settled": true,
       "data_character": "wilhelm01\nbeatrice01",
       "data_motion": "\nAC_beatrice01_act_unazuku",
+      "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1052,7 +1374,12 @@
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "",
+        "clear",
+        0.2806
+      ]
     }
   },
   {
@@ -1113,11 +1440,19 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "carry",
+      "card": null,
+      "card_score": 0.973,
+      "empty_settled": true,
       "data_character": "wilhelm01\nbeatrice01",
       "data_motion": "\nAC_beatrice01_act_unazuku",
+      "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.31
+      ]
     }
   },
   {
@@ -1178,8 +1513,11 @@
       "server_text": "『夢幻写本』に描かれた夢一その終わらせれば、外に出ることは可能",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "carry",
+      "card": null,
+      "card_score": 0.974,
+      "empty_settled": true,
       "data_character": "wilhelm01\nbeatrice01",
+      "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1188,7 +1526,12 @@
           "ins_other"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "",
+        "clear",
+        0.2897
+      ]
     }
   },
   {
@@ -1201,9 +1544,9 @@
     "bg_picture": "adv_bg222a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "wilhelm01",
+    "character": "wilhelm_kenkibanka01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm_kenkibanka01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1249,10 +1592,41 @@
       "server_text": "きっと、レム殿はスバル殿がくることを信じて待っています！",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.812,
-      "shown": "speaker",
+      "card": "wilhelm_kenkibanka01",
+      "card_score": 0.821,
+      "motion_d6": [
+        "act_bikkuri",
+        "low: below lead",
+        1
+      ],
+      "card_motion": "ac_wilhelm_kenkibanka01_act_bikkuri",
+      "data_motion": "",
+      "shown": "card",
       "data_character": "wilhelm01\nbeatrice01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm_kenkibanka01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm_kenkibanka01",
+        "clear",
+        0.3399
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.028,
+        -0.294
+      ],
+      "matched_from": [
+        "wilhelm_kenkibanka01",
+        "AC_wilhelm_kenkibanka01_act_bikkuri"
+      ]
     }
   },
   {
@@ -1313,10 +1687,18 @@
       "server_text": "スバルたちは無事にレムを見つけ出",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "narration",
+      "card": null,
+      "card_score": 0.974,
+      "empty_settled": true,
       "data_character": "wilhelm01\nbeatrice01",
+      "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.303
+      ]
     }
   },
   {
@@ -1329,9 +1711,9 @@
     "bg_picture": "adv_bg222a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "emilia_kenkibanka01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia_kenkibanka01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1377,10 +1759,40 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.935,
-      "shown": "speaker",
+      "card": "emilia_kenkibanka01",
+      "card_score": 0.916,
       "data_character": "wilhelm01\nbeatrice01",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia_kenkibanka01",
+        "clear",
+        0.2703
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.025,
+        -0.296
+      ],
+      "matched_from": [
+        "emilia01",
+        ""
+      ]
     }
   },
   {
@@ -1441,10 +1853,17 @@
       "server_text": "元の世界へ、帰還できるのか？",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
+      "card": null,
+      "card_score": 0.975,
       "shown": "narration",
       "data_character": "wilhelm01\nbeatrice01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.2843
+      ]
     }
   },
   {
@@ -1505,10 +1924,18 @@
       "server_text": "人間と亜人の因縁が牙を刺く、この魔導書の世界から。",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.987,
-      "shown": "narration",
+      "card": null,
+      "card_score": 0.91,
+      "empty_settled": true,
       "data_character": "beatrice01\nsubaru01",
+      "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.634
+      ]
     }
   },
   {
@@ -1518,12 +1945,12 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg174c_sky_cloudy",
+    "bg_picture": "adv_bg225c_highlands",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "meleo01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_meleo01_act_kurushimu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1569,10 +1996,33 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "carry",
+      "shown": "tags",
       "data_character": "beatrice01\nsubaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg174c_sky_cloudy"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_ZFTVsMx1Qio at 121.0 s fit adv_bg225c_highlands (error 11.7) and not the published adv_bg174c_sky_cloudy (error 19.7); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
+      },
+      "tags": [
+        "meleo01",
+        "clear",
+        0.332
+      ],
+      "state": [
+        "first",
+        null,
+        "kurushimu",
+        "L",
+        0.111,
+        -0.4
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -1582,12 +2032,12 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg174c_sky_cloudy",
+    "bg_picture": "adv_bg225c_highlands",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tarco01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tarco01_act_shinken02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1633,7 +2083,7 @@
       "server_text": "終わらないんだよ……『亜人戦争』は、何一つ終わってやしないんだ！",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "carry",
+      "shown": "tags",
       "data_character": "beatrice01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
@@ -1643,7 +2093,30 @@
           "。>！"
         ],
         "evidence": "B"
-      }
+      },
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg174c_sky_cloudy"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_ZFTVsMx1Qio at 126.3 s fit adv_bg225c_highlands (error 12.0) and not the published adv_bg174c_sky_cloudy (error 21.3); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
+      },
+      "tags": [
+        "tarco01",
+        "clear",
+        0.424
+      ],
+      "state": [
+        "tie",
+        null,
+        "shinken02",
+        "L",
+        0.002,
+        0.937
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -1704,10 +2177,18 @@
       "server_text": "メインストーリー、新章2前編。",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
-      "shown": "narration",
+      "card": null,
+      "card_score": 0.995,
+      "empty_settled": true,
       "data_character": "beatrice01\nsubaru01",
+      "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.5418
+      ]
     }
   },
   {
@@ -1768,10 +2249,17 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.997,
+      "card": null,
+      "card_score": 0.995,
       "shown": "narration",
       "data_character": "beatrice01\nsubaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.5494
+      ]
     }
   }
 ]

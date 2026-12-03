@@ -57,10 +57,17 @@
       "server_text": "――これは、ありえたかもしれない可能性の一幕。その断",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 1.0,
+      "card": null,
+      "card_score": 0.02,
       "shown": "empty",
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "music": "bgm_sim_home",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.5586
+      ]
     }
   },
   {
@@ -121,10 +128,18 @@
       "server_text": "――クルシュ邸の門前・昼",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.998,
+      "card": null,
+      "card_score": 0.953,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
       "music": "bgm_adv_every02_cd2_07",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "best",
+        0.0871
+      ]
     }
   },
   {
@@ -139,7 +154,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -185,9 +200,40 @@
       "server_text": "――確かにお預かりしました、スバル殿遠路はるばる、ご苦労様です",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.603,
-      "shown": "speaker",
+      "card": "wilhelm01",
+      "card_score": 0.847,
+      "motion_d6": [
+        "act_tameiki",
+        "low: below lead",
+        1
+      ],
+      "card_motion": "ac_wilhelm01_act_tameiki",
+      "data_motion": "",
+      "shown": "card",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1195
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.058,
+        -0.276
+      ],
+      "matched_from": [
+        "wilhelm01",
+        "AC_wilhelm01_act_tameiki"
+      ]
     }
   },
   {
@@ -200,9 +246,9 @@
     "bg_picture": "adv_bg120a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru_butler01_act_shinken",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -248,9 +294,22 @@
       "server_text": "いやあ、「ヴィルヘルムさんだけでもいてくれてよかったです」",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.935,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nsubaru01",
+      "card": "subaru_butler01",
+      "card_score": 0.788,
+      "card_motion": "ac_subaru_butler01_act_nayamu",
       "data_motion": "\nAC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "act_nayamu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -259,7 +318,24 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.021
+      ],
+      "state": [
+        "tie",
+        null,
+        "shinken",
+        "A",
+        0.005,
+        0.94
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_nayamu"
+      ]
     }
   },
   {
@@ -272,9 +348,9 @@
     "bg_picture": "adv_bg120a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "AC_subaru_butler01_act_kessin,AC_subaru_butler01_face_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -320,11 +396,40 @@
       "server_text": "ここまできて誰もいなかったら、途方に暮れてるところでしたから",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.935,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nsubaru01",
+      "card": "subaru_butler01",
+      "card_score": 0.8,
       "data_motion": "\nAC_subaru01_act_unazuku",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0225
+      ],
+      "state": [
+        "tie",
+        "kessin",
+        "egao02",
+        "F",
+        0.007,
+        0.939
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -337,9 +442,9 @@
     "bg_picture": "adv_bg120a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "AC_subaru_butler01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -385,11 +490,41 @@
       "server_text": null,
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.998,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nsubaru01",
+      "card": "subaru_butler01",
+      "card_score": 0.881,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
       "data_motion": "\nAC_subaru01_act_unazuku",
+      "shown": "card",
+      "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0231
+      ],
+      "state": [
+        "tie",
+        null,
+        "tameiki",
+        "A",
+        0.005,
+        0.972
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -450,11 +585,37 @@
       "server_text": null,
       "data_bg": "adv_bg119a_crusch",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nsubaru01",
+      "card": "wilhelm01",
+      "card_score": 0.952,
       "data_motion": "\nAC_subaru01_act_unazuku",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1211
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.06,
+        -0.215
+      ]
     }
   },
   {
@@ -467,9 +628,9 @@
     "bg_picture": "adv_bg120a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -515,11 +676,37 @@
       "server_text": "いや、特に用事とかはないんですけど",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.998,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nsubaru01",
+      "card": "subaru_butler01",
+      "card_score": 0.946,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "\nAC_subaru01_act_unazuku",
+      "shown": "card",
+      "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0274
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.122,
+        -0.21
+      ]
     }
   },
   {
@@ -534,7 +721,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "AC_wilhelm01_act_unazuku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -580,11 +767,37 @@
       "server_text": "それでしたら、当家で休息を取られてからお戻りになられてはいかがかと",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nsubaru01",
+      "card": "wilhelm01",
+      "card_score": 0.953,
       "data_motion": "AC_wilhelm01_act_unazuku\n",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1172
+      ],
+      "state": [
+        "tie",
+        null,
+        "normal",
+        "L",
+        0.007,
+        0.982
+      ]
     }
   },
   {
@@ -599,7 +812,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "AC_wilhelm01_act_egao",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -645,11 +858,37 @@
       "server_text": "遠路の来客をもてなさずに帰すわけここはどうか、私の顔を立てるつも",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nsubaru01",
+      "card": "wilhelm01",
+      "card_score": 0.887,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
       "data_motion": "AC_wilhelm01_act_egao\n",
+      "shown": "card",
+      "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1258
+      ],
+      "state": [
+        "wide",
+        null,
+        "tameiki",
+        "A",
+        0.014,
+        0.981
+      ]
     }
   },
   {
@@ -662,9 +901,9 @@
     "bg_picture": "adv_bg120a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_shinken",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -710,11 +949,41 @@
       "server_text": null,
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.935,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nsubaru01",
+      "card": "subaru_butler01",
+      "card_score": 0.788,
+      "card_motion": "ac_subaru_butler01_act_nayamu",
       "data_motion": "AC_wilhelm01_act_egao\n",
+      "motion_d6": [
+        "act_nayamu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0244
+      ],
+      "state": [
+        "tie",
+        null,
+        "shinken",
+        "A",
+        0.005,
+        0.941
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_nayamu"
+      ]
     }
   },
   {
@@ -729,7 +998,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -775,10 +1044,41 @@
       "server_text": "久方ぶりにお会いしましたので、色々とお話をお聞きしたいと思っておりましたエスコロ",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.614,
-      "shown": "speaker",
+      "card": "wilhelm01",
+      "card_score": 0.805,
+      "card_motion": "ac_wilhelm01_act_tameiki",
+      "data_motion": "",
+      "motion_d6": [
+        "act_tameiki",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
       "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1168
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.099,
+        -0.239
+      ],
+      "matched_from": [
+        "wilhelm01",
+        "AC_wilhelm01_act_tameiki"
+      ]
     }
   },
   {
@@ -793,7 +1093,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "AC_wilhelm01_act_unazuku",
+    "motion": "AC_wilhelm01_act_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -839,11 +1139,41 @@
       "server_text": "ですので、ぜひ私の部屋でおくつろぎを",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nsubaru01",
+      "card": "wilhelm01",
+      "card_score": 0.879,
       "data_motion": "AC_wilhelm01_act_unazuku\n",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1165
+      ],
+      "state": [
+        "wide",
+        null,
+        "egao",
+        "A",
+        0.056,
+        0.982
+      ],
+      "matched_from": [
+        "wilhelm01",
+        ""
+      ]
     }
   },
   {
@@ -856,9 +1186,9 @@
     "bg_picture": "adv_bg120a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru_butler01_face_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -904,9 +1234,22 @@
       "server_text": "ヴィルヘルムさんの部屋！なんだろう……妙にドキドキする",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.998,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nsubaru01",
+      "card": "subaru_butler01",
+      "card_score": 0.92,
       "data_motion": "\nAC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -915,7 +1258,24 @@
           "。>！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0374
+      ],
+      "state": [
+        "review",
+        null,
+        "egao02",
+        "F",
+        0.016,
+        0.929
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -928,9 +1288,9 @@
     "bg_picture": "adv_bg120a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru_butler01_act_kessin,AC_subaru_butler01_face_doya02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -976,11 +1336,42 @@
       "server_text": null,
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.903,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nsubaru01",
+      "card": "subaru_tshirt01",
+      "card_score": 0.728,
+      "card_motion": "ac_subaru_tshirt01_act_punpun",
       "data_motion": "\nAC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "act_punpun",
+        "confident",
+        1
+      ],
+      "motion_face": "face_doya02",
+      "shown": "card",
+      "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0333
+      ],
+      "state": [
+        "combo",
+        "kessin",
+        "doya02",
+        "F",
+        0.043,
+        0.934
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru01_act_punpun,AC_subaru01_face_doya02"
+      ]
     }
   },
   {
@@ -993,14 +1384,14 @@
     "bg_picture": "adv_bg123a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――ヴィルヘルムの部屋・昼",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -1041,10 +1432,23 @@
       "server_text": "――ヴィルヘルムの",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.996,
-      "shown": "speaker",
-      "data_character": "",
+      "card": null,
+      "card_score": 0.959,
+      "empty_settled": true,
+      "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_Tm6r90hGtw0 at 78.333 s (sheet of 40 candidates, all narration): the build gave it a neighbouring bubble's speaker"
+      },
+      "tags": [
+        "",
+        "clear",
+        0.5073
+      ]
     }
   },
   {
@@ -1059,7 +1463,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1105,9 +1509,36 @@
       "server_text": "給仕は不慣れなもので、お見苦しい限りですが、まずはお茶を",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "wilhelm01",
+      "card_score": 0.833,
+      "card_motion": "ac_wilhelm01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1592
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "A",
+        0.034,
+        -0.448
+      ]
     }
   },
   {
@@ -1120,9 +1551,9 @@
     "bg_picture": "adv_bg123a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_face_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1168,10 +1599,41 @@
       "server_text": null,
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.995,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.897,
       "data_character": "wilhelm01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0313
+      ],
+      "state": [
+        "review",
+        null,
+        "egao02",
+        "F",
+        0.02,
+        0.929
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -1186,7 +1648,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm01_act_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1232,9 +1694,40 @@
       "server_text": "それはよかった。きっと茶葉がよかつ",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "wilhelm01",
+      "card_score": 0.919,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1587
+      ],
+      "state": [
+        "wide",
+        null,
+        "egao",
+        "A",
+        0.062,
+        0.976
+      ],
+      "matched_from": [
+        "wilhelm01",
+        ""
+      ]
     }
   },
   {
@@ -1247,9 +1740,9 @@
     "bg_picture": "adv_bg123a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_zityou,AC_subaru_butler01_face_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1295,10 +1788,42 @@
       "server_text": null,
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.941,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.831,
       "data_character": "wilhelm01",
+      "card_motion": "ac_subaru_butler01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "motion_face": "face_egao02",
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0192
+      ],
+      "state": [
+        "combo",
+        "zityou",
+        "egao02",
+        "F",
+        0.02,
+        0.95
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_nayamu,AC_subaru_butler01_face_egao02"
+      ]
     }
   },
   {
@@ -1311,9 +1836,9 @@
     "bg_picture": "adv_bg123a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1359,10 +1884,41 @@
       "server_text": null,
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.995,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.856,
       "data_character": "wilhelm01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0272
+      ],
+      "state": [
+        "tie",
+        null,
+        "unazuku",
+        "A",
+        0.0,
+        0.973
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -1375,9 +1931,9 @@
     "bg_picture": "adv_bg123a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_normal_w,AC_subaru_butler01_face_odoroku2",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1423,10 +1979,40 @@
       "server_text": null,
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.995,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.928,
       "data_character": "wilhelm01",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0489
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku2",
+        "F",
+        0.091,
+        -0.205
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -1441,7 +2027,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm01_act_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1487,9 +2073,40 @@
       "server_text": null,
       "data_bg": "adv_bg119a_crusch",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "wilhelm01",
+      "card_score": 0.831,
+      "motion_d6": [
+        "act_nayamu",
+        "low: below lead",
+        1
+      ],
+      "card_motion": "ac_wilhelm01_act_nayamu",
+      "data_motion": "",
+      "shown": "card",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1572
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "L",
+        0.127,
+        -0.332
+      ],
+      "matched_from": [
+        "wilhelm01",
+        "AC_wilhelm01_act_nayamu"
+      ]
     }
   },
   {
@@ -1502,9 +2119,9 @@
     "bg_picture": "adv_bg123a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_oioi",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1550,10 +2167,41 @@
       "server_text": "奥さん！へえ、さすが美人だ！その格好って、ひょっとして結婚式か",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.963,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.682,
+      "card_motion": "ac_subaru_butler01_act_odoroku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_odoroku",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0243
+      ],
+      "state": [
+        "first",
+        null,
+        "oioi",
+        "A",
+        0.206,
+        -0.354
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_odoroku"
+      ]
     }
   },
   {
@@ -1568,7 +2216,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "AC_wilhelm01_act_unazuku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1614,11 +2262,41 @@
       "server_text": "ええ、そうです",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nsubaru01",
+      "card": "wilhelm01",
+      "card_score": 0.825,
+      "motion_d6": [
+        "act_bikkuri",
+        "confident",
+        1
+      ],
+      "card_motion": "ac_wilhelm01_act_bikkuri",
       "data_motion": "AC_wilhelm01_act_unazuku\n",
+      "shown": "card",
+      "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1561
+      ],
+      "state": [
+        "tie",
+        null,
+        "normal",
+        "L",
+        0.002,
+        0.979
+      ],
+      "matched_from": [
+        "wilhelm01",
+        "AC_wilhelm01_act_bikkuri"
+      ]
     }
   },
   {
@@ -1633,7 +2311,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "AC_wilhelm01_act_egao",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1679,11 +2357,37 @@
       "server_text": "せっかくの晴れ姿だというのに、結婚式だけではもったいないので、思い出に残そうとー",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nsubaru01",
+      "card": "wilhelm01",
+      "card_score": 0.918,
       "data_motion": "AC_wilhelm01_act_egao\n",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1578
+      ],
+      "state": [
+        "tie",
+        null,
+        "tameiki",
+        "A",
+        0.003,
+        0.979
+      ]
     }
   },
   {
@@ -1696,9 +2400,9 @@
     "bg_picture": "adv_bg123a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "AC_subaru_butler01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1744,11 +2448,41 @@
       "server_text": "そのわりには、ヴィルヘルムさんは描かれてないんこ",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.995,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nsubaru01",
+      "card": "subaru_butler01",
+      "card_score": 0.946,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "\nAC_subaru01_act_unazuku",
+      "shown": "card",
+      "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0713
+      ],
+      "state": [
+        "first",
+        null,
+        "normal02",
+        "F",
+        0.125,
+        -0.215
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -1763,7 +2497,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm01_face_bikkuri",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1809,11 +2543,41 @@
       "server_text": null,
       "data_bg": "adv_bg119a_crusch",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nsubaru01",
+      "card": "wilhelm01",
+      "card_score": 0.961,
       "data_motion": "\nAC_subaru01_act_unazuku",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1593
+      ],
+      "state": [
+        "first",
+        null,
+        "bikkuri",
+        "F",
+        0.02,
+        -0.295
+      ],
+      "matched_from": [
+        "wilhelm01",
+        ""
+      ]
     }
   },
   {
@@ -1828,7 +2592,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1874,10 +2638,37 @@
       "server_text": "妻からも一緒にとねだられたのですが、性に合わないと断ったら劫ねてしまい、その後が大変でしたこ",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "wilhelm01",
+      "card_score": 0.893,
+      "card_motion": "ac_wilhelm01_act_tameiki",
+      "data_motion": "",
+      "motion_d6": [
+        "act_tameiki",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
       "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1586
+      ],
+      "state": [
+        "first",
+        null,
+        "tameiki",
+        "A",
+        0.072,
+        -0.231
+      ]
     }
   },
   {
@@ -1892,7 +2683,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "AC_wilhelm01_act_bikkuri",
+    "motion": "AC_wilhelm01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1938,11 +2729,37 @@
       "server_text": "ふてくされた顔のまま描いてもらうわけにもいかず、どうにかなだめようとあの手この手をーこ",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": null,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nsubaru01",
+      "card": "wilhelm01",
+      "card_score": 0.853,
+      "card_motion": "ac_wilhelm01_act_nayamu",
       "data_motion": "AC_wilhelm01_act_bikkuri\n",
+      "motion_d6": [
+        "act_nayamu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1623
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "A",
+        0.249,
+        -0.218
+      ]
     }
   },
   {
@@ -1955,9 +2772,9 @@
     "bg_picture": "adv_bg123a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru_butler01_act_zityou,AC_subaru_butler01_face_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2003,11 +2820,42 @@
       "server_text": "ヴィルヘルムさんが振り回されてるなんて想像できないけどなあこ",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.939,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nsubaru01",
+      "card": "subaru_butler01",
+      "card_score": 0.83,
+      "card_motion": "ac_subaru_butler01_act_nayamu",
       "data_motion": "\nAC_subaru01_act_egao",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "motion_face": "face_egao02",
+      "shown": "card",
+      "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.02
+      ],
+      "state": [
+        "combo",
+        "zityou",
+        "egao02",
+        "F",
+        0.022,
+        0.951
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru01_act_nayamu,AC_subaru01_face_egao02"
+      ]
     }
   },
   {
@@ -2022,7 +2870,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2068,10 +2916,41 @@
       "server_text": "いえいえ、お恥ずかしい限りです。一そうですな、せっかくですからそれにまつわるお話でも。あれはたしかこ",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "wilhelm01",
+      "card_score": 0.817,
+      "card_motion": "ac_wilhelm01_act_tameiki",
+      "data_motion": "",
+      "motion_d6": [
+        "act_tameiki",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
       "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1581
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.08,
+        -0.257
+      ],
+      "matched_from": [
+        "wilhelm01",
+        "AC_wilhelm01_act_tameiki"
+      ]
     }
   },
   {
@@ -2086,7 +2965,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm01_act_normal_w,AC_wilhelm01_face_odoroku_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2132,10 +3011,41 @@
       "server_text": null,
       "data_bg": "adv_bg119a_crusch",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "wilhelm01",
+      "card_score": 0.961,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
       "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1604
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "F",
+        0.025,
+        -0.236
+      ],
+      "matched_from": [
+        "wilhelm01",
+        ""
+      ]
     }
   },
   {
@@ -2148,9 +3058,9 @@
     "bg_picture": "adv_bg123a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_face_odoroku2",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2196,10 +3106,40 @@
       "server_text": null,
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.995,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.924,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0492
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku2",
+        "F",
+        0.092,
+        -0.203
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -2212,13 +3152,13 @@
     "bg_picture": "adv_bg123a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_face_oioi",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "（まさか、ヴィルヘルムさんの惚気話を\n延々と聞かされるとは思わなかった）",
+    "msg_text": "（まさか、ヴィルヘルムさんの惚気話を\n　延々と聞かされるとは思わなかった）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -2260,10 +3200,49 @@
       "server_text": null,
       "data_bg": "adv_bg119a_crusch",
       "bg_score": 0.995,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.911,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
       "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "(まさか、ヴィルヘルムさんの惚気話を\n延々と聞かされるとは思わなかった」",
+        "classes": [
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0446
+      ],
+      "state": [
+        "first",
+        null,
+        "oioi",
+        "F",
+        0.068,
+        -0.272
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -2273,12 +3252,12 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg204a_carriage",
+    "bg_picture": "adv_bg123a_crusch",
     "bg_music": "",
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2324,8 +3303,22 @@
       "server_text": "しばしのつもりが、ずいぶんと引き留めてしまいました。帰りの竜車はこちらで",
       "data_bg": "adv_bg119a_crusch",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "wilhelm01",
+      "card_score": 0.726,
+      "card_motion": "ac_wilhelm01_act_tameiki",
+      "data_motion": "",
+      "motion_d6": [
+        "act_tameiki",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
       "data_character": "wilhelm01\nsubaru01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
@@ -2375,6 +3368,29 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
+      ],
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg204a_carriage"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_Tm6r90hGtw0 at 181.3 s fit adv_bg123a_crusch (error 9.8) and not the published adv_bg204a_carriage (error 25.4); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
+      },
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1023
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.089,
+        -0.253
+      ],
+      "matched_from": [
+        "wilhelm01",
+        "AC_wilhelm01_act_tameiki"
       ]
     }
   },
@@ -2436,9 +3452,17 @@
       "server_text": "――一竜車の中・昼",
       "data_bg": "adv_bg161a_carriage",
       "bg_score": 0.992,
+      "card": null,
+      "card_score": 0.981,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.2893
+      ]
     }
   },
   {
@@ -2451,9 +3475,9 @@
     "bg_picture": "adv_bg204a_carriage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "AC_subaru_butler01_act_zityou,AC_subaru_butler01_face_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2499,9 +3523,42 @@
       "server_text": "ヴィルヘルムさんも、奥さんのこと/あそこまで饒舌に",
       "data_bg": "adv_bg161a_carriage",
       "bg_score": 0.975,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.843,
+      "card_motion": "ac_subaru_butler01_act_nayamu",
+      "data_motion": "AC_subaru01_act_unazuku",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "motion_face": "face_egao02",
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
+      "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.024
+      ],
+      "state": [
+        "combo",
+        "zityou",
+        "egao02",
+        "F",
+        0.019,
+        0.95
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru01_act_nayamu,AC_subaru01_face_egao02"
+      ]
     }
   },
   {
@@ -2514,13 +3571,13 @@
     "bg_picture": "adv_bg204a_carriage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "AC_subaru_butler01_act_oioi,AC_subaru_butler01_face_suneru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ふああ\n聞き疲れて眠くなってきた",
+    "msg_text": "ふぁあ――\n聞き疲れて眠くなってきた",
     "msg_character": "スバル",
     "command": [
       "",
@@ -2562,9 +3619,49 @@
       "server_text": null,
       "data_bg": "adv_bg161a_carriage",
       "bg_score": 0.939,
-      "shown": "speaker",
+      "card": "subaru_winter01",
+      "card_score": 0.79,
+      "card_motion": "ac_subaru_winter01_act_egao_kuzu",
+      "data_motion": "AC_subaru01_act_unazuku",
+      "motion_d6": [
+        "act_egao_kuzu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
+      "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ふああ\n聞き疲れて眠くなってきた",
+        "classes": [
+          "ins_other",
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
+      "tags": [
+        "subaru_butler01",
+        "clear",
+        0.22
+      ],
+      "state": [
+        "review",
+        "oioi",
+        "suneru",
+        "F",
+        0.082,
+        0.657
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_egao_kuzu"
+      ]
     }
   },
   {
@@ -2577,9 +3674,9 @@
     "bg_picture": "adv_bg204a_carriage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2625,9 +3722,36 @@
       "server_text": "そういや、行きも強行軍だったしな。思ったより",
       "data_bg": "adv_bg161a_carriage",
       "bg_score": 0.939,
-      "shown": "speaker",
+      "card": "subaru_winter01",
+      "card_score": 0.793,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "data_motion": "AC_subaru01_act_hohoemu",
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
+      "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "clear",
+        0.2242
+      ],
+      "state": [
+        "review",
+        "oioi",
+        "suneru",
+        "F",
+        0.081,
+        0.65
+      ]
     }
   },
   {
@@ -2640,13 +3764,13 @@
     "bg_picture": "adv_bg204a_carriage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "ぐう、ぐぅ……",
+    "msg_text": "ぐぅ、ぐぅ……",
     "msg_character": "スバル",
     "command": [
       "stopse",
@@ -2671,7 +3795,7 @@
           {
             "uniq_id": 41,
             "transition_id": 1,
-            "next_scenario_id": 42,
+            "next_scenario_id": 27257,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2688,9 +3812,29 @@
       "server_text": "ぐう、ぐう。",
       "data_bg": "adv_bg161a_carriage",
       "bg_score": 0.992,
-      "shown": "speaker",
+      "card": null,
+      "card_score": 0.981,
+      "shown": "tags",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
+      "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "ぐう、ぐぅ……",
+        "classes": [
+          "small_kana"
+        ],
+        "evidence": "Q"
+      },
+      "tags": [
+        "",
+        "clear",
+        0.2663
+      ]
     }
   },
   {
@@ -2703,7 +3847,7 @@
     "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -2712,8 +3856,8 @@
     "msg_text": "ん、誰だ？\n俺を呼んでるのは？",
     "msg_character": "スバル",
     "command": [
-      "",
-      "",
+      "wipeout",
+      "wipein",
       ""
     ],
     "branch_list": [
@@ -2751,9 +3895,95 @@
       "server_text": null,
       "data_bg": "adv_bg161a_carriage",
       "bg_score": 1.0,
-      "shown": "speaker",
+      "card": null,
+      "card_score": 0,
+      "shown": "tags",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
+      "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "wipeout",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "other": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "st_Tm6r90hGtw0",
+                "tB": 216.0,
+                "run": [
+                  210.47,
+                  9.23
+                ],
+                "kind": "ramp",
+                "bubble_held": 5.57,
+                "out_len": 0.47,
+                "in_len": 0.0,
+                "start_vs_wait": -0.21,
+                "type": "other"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "wipein",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "other": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "st_Tm6r90hGtw0",
+                "tB": 216.0,
+                "run": [
+                  210.47,
+                  9.23
+                ],
+                "kind": "ramp",
+                "bubble_held": 5.57,
+                "out_len": 0.47,
+                "in_len": 0.0,
+                "start_vs_wait": -0.21,
+                "type": "other"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "",
+        "clear",
+        0.5574
+      ]
     }
   },
   {
@@ -2814,9 +4044,16 @@
       "server_text": "――王都の大通り・昼",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.997,
+      "card": null,
+      "card_score": 0.933,
       "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.2051
+      ]
     }
   },
   {
@@ -2829,9 +4066,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "bgm_adv_comical03_cd2_08",
     "se": "",
-    "character": "emilia01",
+    "character": "emilia_wedding01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia_wedding01_face_normal_soft_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2877,11 +4114,42 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.813,
-      "shown": "speaker",
+      "card": "emilia_wedding01",
+      "card_score": 0.842,
       "data_character": "",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia_wedding01"
+        }
+      },
       "data_bg_music": "",
       "music": "bgm_adv_comical03_cd2_08",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia_wedding01",
+        "clear",
+        0.1722
+      ],
+      "state": [
+        "first",
+        null,
+        "normal_soft",
+        "F",
+        0.046,
+        -0.225
+      ],
+      "matched_from": [
+        "emilia_wedding01",
+        ""
+      ]
     }
   },
   {
@@ -2894,9 +4162,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_odoroku2",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2942,10 +4210,41 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.984,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.762,
       "data_character": "",
+      "card_motion": "ac_subaru_butler01_act_odoroku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_odoroku",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0492
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku2",
+        "A",
+        0.263,
+        -0.179
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_odoroku"
+      ]
     }
   },
   {
@@ -2958,9 +4257,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "emilia_wedding01",
     "character_image": "",
-    "motion": "AC_emilia01_act_unazuku",
+    "motion": "AC_emilia_wedding01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3006,9 +4305,37 @@
       "server_text": "もう、何寝ぼけてるの？今日は私たちの結婚式でしょう。",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.875,
-      "shown": "speaker",
+      "card": "emilia_wedding01",
+      "card_score": 0.719,
+      "card_motion": "ac_emilia_wedding01_act_nayamu",
+      "data_motion": "AC_emilia01_act_unazuku",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia_wedding01"
+        }
+      },
+      "data_character": "emilia01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia_wedding01",
+        "clear",
+        0.1787
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "A",
+        0.313,
+        -0.196
+      ]
     }
   },
   {
@@ -3021,9 +4348,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_bikkuri",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3069,11 +4396,36 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.89,
-      "shown": "speaker",
+      "card": "subaru_butler02",
+      "card_score": 0.698,
       "data_character": "emilia01",
+      "card_idle": true,
+      "shown": "card",
       "data_motion": "AC_emilia01_act_unazuku",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "clear",
+        0.144
+      ],
+      "state": [
+        "first",
+        null,
+        "bikkuri",
+        "L",
+        0.206,
+        -0.425
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -3086,9 +4438,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "emilia_wedding01",
     "character_image": "",
-    "motion": "AC_emilia01_act_unazuku",
+    "motion": "AC_emilia_wedding01_act_bikkuri02",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3134,9 +4486,40 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.858,
-      "shown": "speaker",
+      "card": "emilia_wedding01",
+      "card_score": 0.753,
+      "data_motion": "AC_emilia01_act_unazuku",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia_wedding01"
+        }
+      },
+      "data_character": "emilia01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia_wedding01",
+        "clear",
+        0.1357
+      ],
+      "state": [
+        "first",
+        null,
+        "bikkuri02",
+        "L",
+        0.252,
+        -0.209
+      ],
+      "matched_from": [
+        "emilia_wedding01",
+        ""
+      ]
     }
   },
   {
@@ -3149,9 +4532,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru_butler01_act_punpun,AC_subaru_butler01_face_bikkuri",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3197,11 +4580,42 @@
       "server_text": "いやいやいや、覚えてる！答えてますとも、もちろん！",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.949,
-      "shown": "speaker",
-      "data_character": "emilia01\nsubaru01",
+      "card": "subaru_butler01",
+      "card_score": 0.75,
+      "card_motion": "ac_subaru_butler01_act_punpun",
       "data_motion": "\nAC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "act_punpun",
+        "confident",
+        1
+      ],
+      "motion_face": "face_kurushimu",
+      "shown": "card",
+      "data_character": "emilia01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0784
+      ],
+      "state": [
+        "tie",
+        "punpun",
+        "bikkuri",
+        "F",
+        0.003,
+        0.936
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru01_act_punpun,AC_subaru01_face_kurushimu"
+      ]
     }
   },
   {
@@ -3214,9 +4628,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru_butler01_act_kessin",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3262,11 +4676,40 @@
       "server_text": "この俺がエミリアたんとの大事な約忘れるわけないだろ？",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.947,
-      "shown": "speaker",
-      "data_character": "emilia01\nsubaru01",
+      "card": "subaru_butler01",
+      "card_score": 0.744,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "\nAC_subaru01_act_hohoemu",
+      "shown": "card",
+      "data_character": "emilia01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0933
+      ],
+      "state": [
+        "tie",
+        null,
+        "kessin",
+        "L",
+        0.008,
+        0.94
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -3279,9 +4722,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "emilia_wedding01",
     "character_image": "",
-    "motion": "AC_emilia01_act_egao",
+    "motion": "AC_emilia_wedding01_act_hohoemu04",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3327,11 +4770,37 @@
       "server_text": "そうよね、忘れるはずないわよね。びっくりしちゃった",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.869,
-      "shown": "speaker",
-      "data_character": "emilia01\nsubaru01",
+      "card": "emilia_wedding01",
+      "card_score": 0.778,
+      "card_motion": "ac_emilia_wedding01_act_hohoemu04",
       "data_motion": "AC_emilia01_act_egao\n",
+      "motion_d6": [
+        "act_hohoemu04",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "emilia01\nsubaru01",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia_wedding01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia_wedding01",
+        "clear",
+        0.1895
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu04",
+        "A",
+        0.213,
+        -0.231
+      ]
     }
   },
   {
@@ -3344,9 +4813,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "emilia_wedding01",
     "character_image": "",
-    "motion": "AC_emilia01_act_egao",
+    "motion": "AC_emilia_wedding01_act_hohoemu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3392,11 +4861,41 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.834,
-      "shown": "speaker",
-      "data_character": "emilia01\nsubaru01",
+      "card": "emilia_wedding01",
+      "card_score": 0.815,
+      "card_motion": "ac_emilia_wedding01_act_hohoemu03",
       "data_motion": "AC_emilia01_act_egao\n",
+      "motion_d6": [
+        "act_hohoemu03",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "data_character": "emilia01\nsubaru01",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia_wedding01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia_wedding01",
+        "clear",
+        0.1859
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "A",
+        0.129,
+        -0.209
+      ],
+      "matched_from": [
+        "emilia_wedding01",
+        "AC_emilia_wedding01_act_hohoemu03"
+      ]
     }
   },
   {
@@ -3409,9 +4908,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3457,8 +4956,16 @@
       "server_text": "か、かわいいよ！プリティ！いや、キュート！ーむしろ",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.878,
-      "shown": "speaker",
+      "card": "subaru_butler02",
+      "card_score": 0.742,
+      "card_idle": true,
+      "shown": "card",
       "data_character": "emilia01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -3467,7 +4974,24 @@
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0282
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "A",
+        0.194,
+        -0.302
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -3480,9 +5004,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "emilia_wedding01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia_wedding01_face_hohoemu02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3528,10 +5052,40 @@
       "server_text": "ごめん、ちょっと何言ってるのかわかんない",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.837,
-      "shown": "speaker",
+      "card": "emilia_wedding01",
+      "card_score": 0.807,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "emilia01\nsubaru01",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia_wedding01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia_wedding01",
+        "clear",
+        0.1884
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu02",
+        "F",
+        0.104,
+        -0.214
+      ],
+      "matched_from": [
+        "emilia_wedding01",
+        ""
+      ]
     }
   },
   {
@@ -3544,9 +5098,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_oioi,AC_subaru_butler01_face_hohoemu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3592,8 +5146,22 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.906,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.721,
+      "card_motion": "ac_subaru_butler01_act_oioi",
+      "data_motion": "",
+      "motion_d6": [
+        "act_oioi",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "emilia01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -3602,7 +5170,24 @@
           "。>！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.023
+      ],
+      "state": [
+        "combo",
+        "oioi",
+        "hohoemu",
+        "F",
+        0.222,
+        0.973
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_oioi"
+      ]
     }
   },
   {
@@ -3615,9 +5200,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_bikkuri",
+    "motion": "AC_subaru_butler01_face_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3663,11 +5248,40 @@
       "server_text": "（俺が今日、エミリアたんと結婚！？な、なんでいきなりそんな話に――）",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.907,
-      "shown": "speaker",
-      "data_character": "emilia01\nsubaru01",
+      "card": "subaru_butler01",
+      "card_score": 0.73,
       "data_motion": "\nAC_subaru01_act_bikkuri",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "emilia01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0452
+      ],
+      "state": [
+        "review",
+        "oioi",
+        "nayamu",
+        "F",
+        0.217,
+        0.913
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -3680,7 +5294,7 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -3728,9 +5342,16 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.997,
-      "shown": "carry",
+      "card": null,
+      "card_score": 0.933,
+      "shown": "tags",
       "data_character": "emilia01\nsubaru01",
       "data_motion": "\nAC_subaru01_act_bikkuri",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -3739,7 +5360,12 @@
           "del:。@end"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "",
+        "clear",
+        0.1991
+      ]
     }
   },
   {
@@ -3752,7 +5378,7 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "theresia01",
+    "character": "theresia_wedding01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -3800,11 +5426,37 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.997,
-      "shown": "speaker",
+      "card": "theresia_wedding01",
+      "card_score": 0.903,
       "data_character": "emilia01\nsubaru01",
-      "data_motion": "\nAC_subaru01_act_bikkuri",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_motion": "\nAC_subaru01_act_bikkuri\n",
+      "outfit_vote": {
+        "theresia": {
+          "outfit": "theresia_wedding01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "theresia_wedding01",
+        "clear",
+        0.33
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.125,
+        -0.222
+      ]
     }
   },
   {
@@ -3817,9 +5469,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "emilia_wedding01",
     "character_image": "",
-    "motion": "AC_emilia01_act_unazuku",
+    "motion": "AC_emilia_wedding01_act_hohoemu04",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3865,11 +5517,37 @@
       "server_text": "わ、そうなの？それってすビーく偶然ね",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.869,
-      "shown": "speaker",
-      "data_character": "emilia01\nsubaru01",
+      "card": "emilia_wedding01",
+      "card_score": 0.775,
+      "card_motion": "ac_emilia_wedding01_act_hohoemu04",
       "data_motion": "AC_emilia01_act_unazuku\n",
+      "motion_d6": [
+        "act_hohoemu04",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "emilia01\nsubaru01",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia_wedding01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia_wedding01",
+        "clear",
+        0.1823
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu04",
+        "A",
+        0.209,
+        -0.237
+      ]
     }
   },
   {
@@ -3882,9 +5560,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "theresia01",
+    "character": "theresia_wedding01",
     "character_image": "",
-    "motion": "AC_theresia01_act_unazuku",
+    "motion": "AC_theresia_wedding01_act_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3930,11 +5608,41 @@
       "server_text": "ええ、それに素敵なドレスーとってもよく似合ってるわ",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.997,
-      "shown": "speaker",
-      "data_character": "subaru01\ntheresia01",
+      "card": "theresia_wedding01",
+      "card_score": 0.883,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "\nAC_theresia01_act_unazuku",
+      "shown": "card",
+      "data_character": "subaru01\ntheresia01",
+      "outfit_vote": {
+        "theresia": {
+          "outfit": "theresia_wedding01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "theresia_wedding01",
+        "clear",
+        0.3288
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "L",
+        0.076,
+        -0.29
+      ],
+      "matched_from": [
+        "theresia_wedding01",
+        ""
+      ]
     }
   },
   {
@@ -3947,9 +5655,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "emilia_wedding01",
     "character_image": "",
-    "motion": "AC_emilia01_act_hohoemu",
+    "motion": "AC_emilia_wedding01_act_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3995,11 +5703,37 @@
       "server_text": "ありがとう！あなたもすごーくお似合いよ。スバルもそう思うでしょ？目へ",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.857,
-      "shown": "speaker",
-      "data_character": "theresia01\nemilia01",
+      "card": "emilia_wedding01",
+      "card_score": 0.758,
+      "card_motion": "ac_emilia_wedding01_act_egao02",
       "data_motion": "\nAC_emilia01_act_hohoemu",
+      "motion_d6": [
+        "act_egao02",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "theresia01\nemilia01",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia_wedding01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia_wedding01",
+        "clear",
+        0.1303
+      ],
+      "state": [
+        "first",
+        null,
+        "egao02",
+        "A",
+        0.298,
+        -0.235
+      ]
     }
   },
   {
@@ -4012,9 +5746,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4060,10 +5794,40 @@
       "server_text": "あ、ああ、すごく似合ってるぜ。世界で二番目に綺麗な花嫁さんかな",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.997,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.915,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "emilia01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0195
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.019,
+        -0.245
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -4076,9 +5840,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_normal_w,AC_subaru_butler01_face_doya",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4124,10 +5888,41 @@
       "server_text": "もちろん、一番目はエミリアたんだけどな",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.955,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.726,
+      "card_motion": "ac_subaru_butler01_act_syosou",
+      "data_motion": "",
+      "motion_d6": [
+        "act_syosou",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "emilia01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0204
+      ],
+      "state": [
+        "review",
+        null,
+        "doya",
+        "F",
+        0.128,
+        0.926
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_syosou"
+      ]
     }
   },
   {
@@ -4140,9 +5935,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "emilia_wedding01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_emilia_wedding01_act_ikaru,AC_emilia_wedding01_face_bikkuri02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4188,10 +5983,42 @@
       "server_text": "もう、スバルったらこんなところで、そういうこと言わコ生は日",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.853,
-      "shown": "speaker",
+      "card": "emilia_wedding01",
+      "card_score": 0.79,
+      "card_motion": "ac_emilia_wedding01_act_uru",
+      "data_motion": "",
+      "motion_d6": [
+        "act_uru",
+        "confident",
+        1
+      ],
+      "motion_face": "face_ikaru02",
+      "shown": "card",
       "data_character": "emilia01\nsubaru01",
+      "outfit_vote": {
+        "emilia": {
+          "outfit": "emilia_wedding01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "emilia_wedding01",
+        "clear",
+        0.1715
+      ],
+      "state": [
+        "combo",
+        "ikaru",
+        "bikkuri02",
+        "F",
+        0.05,
+        0.972
+      ],
+      "matched_from": [
+        "emilia_wedding01",
+        "AC_emilia01_act_uru,AC_emilia01_face_ikaru02"
+      ]
     }
   },
   {
@@ -4204,9 +6031,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "theresia01",
+    "character": "theresia_wedding01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_theresia_wedding01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4252,10 +6079,40 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.997,
-      "shown": "speaker",
+      "card": "theresia_wedding01",
+      "card_score": 0.901,
       "data_character": "emilia01\nsubaru01",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "theresia": {
+          "outfit": "theresia_wedding01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "theresia_wedding01",
+        "clear",
+        0.322
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.125,
+        -0.282
+      ],
+      "matched_from": [
+        "theresia_wedding01",
+        ""
+      ]
     }
   },
   {
@@ -4268,9 +6125,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "theresia01",
+    "character": "theresia_wedding01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_theresia_wedding01_act_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4316,10 +6173,37 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.997,
-      "shown": "speaker",
+      "card": "theresia_wedding01",
+      "card_score": 0.805,
       "data_character": "emilia01\nsubaru01",
+      "card_motion": "ac_theresia_wedding01_act_egao",
+      "data_motion": "",
+      "motion_d6": [
+        "act_egao",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "theresia": {
+          "outfit": "theresia_wedding01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "theresia_wedding01",
+        "clear",
+        0.2498
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "A",
+        0.255,
+        -0.26
+      ]
     }
   },
   {
@@ -4332,7 +6216,7 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "theresia01",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -4380,10 +6264,22 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.997,
-      "shown": "carry",
+      "card": null,
+      "card_score": 0.933,
+      "shown": "tags",
       "data_character": "emilia01\nsubaru01",
+      "outfit_vote": {
+        "theresia": {
+          "outfit": "theresia_wedding01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.1861
+      ]
     }
   },
   {
@@ -4396,9 +6292,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "elsa01",
+    "character": "elsa_wedding01",
     "character_image": "",
-    "motion": "AC_elsa01_act_bikkuri",
+    "motion": "AC_elsa_wedding01_face_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4444,11 +6340,40 @@
       "server_text": "幸せそうで、とっても一壊したくなってしまうわ",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.996,
-      "shown": "speaker",
-      "data_character": "subaru01\nelsa01",
+      "card": "elsa_wedding01",
+      "card_score": 0.784,
       "data_motion": "\nAC_elsa01_act_bikkuri",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nelsa01",
+      "outfit_vote": {
+        "elsa": {
+          "outfit": "elsa_wedding01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "elsa_wedding01",
+        "clear",
+        0.4265
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "F",
+        0.151,
+        -0.241
+      ],
+      "matched_from": [
+        "elsa_wedding01",
+        ""
+      ]
     }
   },
   {
@@ -4461,9 +6386,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "bgm_adv_kinpaku01_cd2_23",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_bikkuri",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4509,12 +6434,37 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.889,
-      "shown": "speaker",
+      "card": "subaru_butler02",
+      "card_score": 0.697,
+      "card_idle": true,
+      "shown": "card",
       "data_character": "subaru01\nelsa01",
       "data_motion": "\nAC_elsa01_act_bikkuri",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
       "music": "bgm_adv_kinpaku01_cd2_23",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "clear",
+        0.1386
+      ],
+      "state": [
+        "first",
+        null,
+        "bikkuri",
+        "A",
+        0.209,
+        -0.421
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -4527,9 +6477,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru_butler01_act_normal_w,AC_subaru_butler01_face_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4575,11 +6525,41 @@
       "server_text": "エ、エルザがなんでこんなところに！いや、それよりも、なんでそんな格好を？",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.997,
-      "shown": "speaker",
-      "data_character": "subaru01\nelsa01",
+      "card": "subaru_butler01",
+      "card_score": 0.917,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "AC_subaru01_act_egao\n",
+      "shown": "card",
+      "data_character": "subaru01\nelsa01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "bgm_adv_heartwarm01_cd1_12",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0688
+      ],
+      "state": [
+        "first",
+        null,
+        "syosou",
+        "F",
+        0.047,
+        -0.297
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -4592,7 +6572,7 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "elsa01",
+    "character": "elsa_wedding01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -4640,10 +6620,36 @@
       "server_text": "あら？私だって女の子だもの？たまにはおしゃ",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.996,
-      "shown": "speaker",
+      "card": "elsa_wedding01",
+      "card_score": 0.9,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "subaru01\nelsa01",
+      "outfit_vote": {
+        "elsa": {
+          "outfit": "elsa_wedding01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "elsa_wedding01",
+        "clear",
+        0.4312
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.038,
+        -0.201
+      ]
     }
   },
   {
@@ -4656,7 +6662,7 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "elsa01",
+    "character": "elsa_wedding01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -4704,8 +6710,21 @@
       "server_text": "それにこの格好なら、花嫁の気持ちにもなれるでしょう？",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.996,
-      "shown": "speaker",
+      "card": "elsa_wedding01",
+      "card_score": 0.912,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "subaru01\nelsa01",
+      "outfit_vote": {
+        "elsa": {
+          "outfit": "elsa_wedding01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -4714,7 +6733,20 @@
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "elsa_wedding01",
+        "clear",
+        0.4233
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.033,
+        -0.204
+      ]
     }
   },
   {
@@ -4727,9 +6759,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "elsa01",
+    "character": "elsa_wedding01",
     "character_image": "",
-    "motion": "AC_elsa01_act_bikkuri",
+    "motion": "AC_elsa_wedding01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4775,11 +6807,41 @@
       "server_text": "幸せの絶頂というものを味わってみたいの",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.988,
-      "shown": "speaker",
-      "data_character": "subaru01\nelsa01",
+      "card": "elsa_wedding01",
+      "card_score": 0.778,
       "data_motion": "\nAC_elsa01_act_bikkuri",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "data_character": "subaru01\nelsa01",
+      "outfit_vote": {
+        "elsa": {
+          "outfit": "elsa_wedding01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "elsa_wedding01",
+        "clear",
+        0.417
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.108,
+        -0.211
+      ],
+      "matched_from": [
+        "elsa_wedding01",
+        ""
+      ]
     }
   },
   {
@@ -4792,9 +6854,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "elsa01",
+    "character": "elsa_wedding01",
     "character_image": "",
-    "motion": "AC_elsa01_act_bikkuri",
+    "motion": "AC_elsa_wedding01_act_normal_w,AC_elsa_wedding01_face_shitanamezuri",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4840,11 +6902,41 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.997,
-      "shown": "speaker",
-      "data_character": "subaru01\nelsa01",
+      "card": "elsa_wedding01",
+      "card_score": 0.823,
+      "card_motion": "ac_elsa_wedding01_act_ikaru",
       "data_motion": "\nAC_elsa01_act_bikkuri",
+      "motion_d6": [
+        "act_ikaru",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\nelsa01",
+      "outfit_vote": {
+        "elsa": {
+          "outfit": "elsa_wedding01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "elsa_wedding01",
+        "clear",
+        0.4283
+      ],
+      "state": [
+        "first",
+        null,
+        "shitanamezuri",
+        "F",
+        0.088,
+        -0.319
+      ],
+      "matched_from": [
+        "elsa_wedding01",
+        "AC_elsa_wedding01_act_ikaru"
+      ]
     }
   },
   {
@@ -4857,9 +6949,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_ikaru_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4905,11 +6997,35 @@
       "server_text": null,
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.911,
+      "card": null,
+      "card_score": 0.655,
       "shown": "speaker",
       "data_character": "subaru01\nelsa01",
       "data_motion": "\nAC_elsa01_act_bikkuri",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "clear",
+        0.1004
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "L",
+        0.309,
+        -0.184
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -4922,9 +7038,9 @@
     "bg_picture": "adv_bg134a_castletown",
     "bg_music": "",
     "se": "",
-    "character": "elsa01",
+    "character": "elsa_wedding01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_elsa_wedding01_act_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -4970,8 +7086,22 @@
       "server_text": "安心して。死が二人を分かつことはすぐ同じ場所へ送って",
       "data_bg": "adv_bg003a_castletown",
       "bg_score": 0.985,
-      "shown": "speaker",
+      "card": "elsa_wedding01",
+      "card_score": 0.651,
+      "card_motion": "ac_elsa_wedding01_act_ikaru",
+      "data_motion": "",
+      "motion_d6": [
+        "act_ikaru",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
       "data_character": "subaru01\nelsa01",
+      "outfit_vote": {
+        "elsa": {
+          "outfit": "elsa_wedding01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
@@ -5014,6 +7144,23 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
+      ],
+      "tags": [
+        "elsa_wedding01",
+        "clear",
+        0.4202
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "L",
+        0.336,
+        -0.241
+      ],
+      "matched_from": [
+        "elsa_wedding01",
+        "AC_elsa_wedding01_act_ikaru"
       ]
     }
   },
@@ -5075,9 +7222,17 @@
       "server_text": "――竜車の中・夜",
       "data_bg": "adv_bg161a_carriage",
       "bg_score": 0.992,
+      "card": null,
+      "card_score": 0.981,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.2694
+      ]
     }
   },
   {
@@ -5090,9 +7245,9 @@
     "bg_picture": "adv_bg204a_carriage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_bikkuri",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -5100,7 +7255,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -5138,10 +7293,60 @@
       "server_text": null,
       "data_bg": "adv_bg161a_carriage",
       "bg_score": 0.925,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.676,
       "data_character": "",
+      "card_motion": "ac_subaru_butler01_act_bikkuri",
+      "data_motion": "",
+      "motion_d6": [
+        "act_bikkuri",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 13.1) -0.3 s from the line's text on st_Tm6r90hGtw0|386.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_Tm6r90hGtw0|385.70"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "subaru_butler01",
+        "clear",
+        0.2297
+      ],
+      "state": [
+        "first",
+        null,
+        "bikkuri",
+        "L",
+        0.366,
+        -0.253
+      ]
     }
   },
   {
@@ -5154,13 +7359,13 @@
     "bg_picture": "adv_bg204a_carriage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_normal_w,AC_subaru_butler01_face_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "はぁ、はぁ、はぁ……。\nゆ夢？",
+    "msg_text": "はぁ、はぁ、はぁ……。\nゆ、夢？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -5202,10 +7407,48 @@
       "server_text": null,
       "data_bg": "adv_bg161a_carriage",
       "bg_score": 0.992,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.854,
       "data_character": "",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "はぁ、はぁ、はぁ……。\nゆ夢？",
+        "classes": [
+          "ins:、"
+        ],
+        "evidence": "Q"
+      },
+      "tags": [
+        "subaru_butler01",
+        "clear",
+        0.2159
+      ],
+      "state": [
+        "first",
+        null,
+        "syosou",
+        "F",
+        0.03,
+        -0.383
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -5218,9 +7461,9 @@
     "bg_picture": "adv_bg204a_carriage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_face_kanashimu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -5266,10 +7509,40 @@
       "server_text": null,
       "data_bg": "adv_bg161a_carriage",
       "bg_score": 0.992,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.935,
       "data_character": "",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "clear",
+        0.2125
+      ],
+      "state": [
+        "first",
+        null,
+        "kanashimu",
+        "F",
+        0.155,
+        -0.207
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
     }
   },
   {
@@ -5282,9 +7555,9 @@
     "bg_picture": "adv_bg204a_carriage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_butler01_act_odoroku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -5330,9 +7603,37 @@
       "server_text": "エミリアたんの花嫁姿、可愛がっ。あこ",
       "data_bg": "adv_bg161a_carriage",
       "bg_score": 0.989,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.744,
+      "card_motion": "ac_subaru_butler01_act_odoroku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_odoroku",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
+      "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0567
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "A",
+        0.05,
+        -0.412
+      ]
     }
   },
   {
@@ -5345,9 +7646,9 @@
     "bg_picture": "adv_bg204a_carriage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru_butler01_act_bikkuri,AC_subaru_butler01_face_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -5355,7 +7656,7 @@
     "msg_character": "スバル",
     "command": [
       "stopse",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -5393,7 +7694,22 @@
       "server_text": "ああああーーー！エルザの印象が強すぎて、肝心のエミリアたんの花嫁姿が思い出",
       "data_bg": "adv_bg161a_carriage",
       "bg_score": 0.926,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.691,
+      "card_motion": "ac_subaru_butler01_act_bikkuri",
+      "data_motion": "AC_subaru01_act_egao",
+      "motion_d6": [
+        "act_bikkuri",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
+      "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -5403,7 +7719,47 @@
           "、>！"
         ],
         "evidence": "B"
-      }
+      },
+      "data_command": [
+        "stopse",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 11.4) -0.1 s from the line's text on st_Tm6r90hGtw0|401.167; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_Tm6r90hGtw0|401.03"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "subaru_butler01",
+        "clear",
+        0.24
+      ],
+      "state": [
+        "combo",
+        "bikkuri",
+        "syosou",
+        "F",
+        0.057,
+        0.945
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru_butler01_act_bikkuri"
+      ]
     }
   },
   {
@@ -5416,9 +7772,9 @@
     "bg_picture": "adv_bg204a_carriage",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_butler01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru_butler01_act_egao_kuzu,AC_subaru_butler01_face_kanashimu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -5464,7 +7820,23 @@
       "server_text": "俺史上最高の夢だったのに、どうしてくれるんだよおおおおおこ",
       "data_bg": "adv_bg161a_carriage",
       "bg_score": 0.928,
-      "shown": "speaker",
+      "card": "subaru_butler01",
+      "card_score": 0.763,
+      "card_motion": "ac_subaru_butler01_act_unazuku02",
+      "data_motion": "AC_subaru01_act_egao",
+      "motion_d6": [
+        "act_unazuku02",
+        "confident",
+        1
+      ],
+      "motion_face": "face_kuyashii",
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru_butler01"
+        }
+      },
+      "data_character": "subaru01",
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
       "text_fix": {
@@ -5473,7 +7845,89 @@
           "small_kana"
         ],
         "evidence": "B"
+      },
+      "tags": [
+        "subaru_butler01",
+        "clear",
+        0.2182
+      ],
+      "state": [
+        "combo",
+        "egao_kuzu",
+        "kanashimu",
+        "F",
+        0.021,
+        0.938
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        "AC_subaru01_act_unazuku02,AC_subaru01_face_kuyashii"
+      ]
+    }
+  },
+  {
+    "uniq_id": 91110500037257,
+    "scenario_id": 27257,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg204a_carriage",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――ル\n――バル",
+    "msg_character": "???",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 41,
+            "transition_id": 1,
+            "next_scenario_id": 42,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
       }
+    ],
+    "_src": {
+      "video": "st_Tm6r90hGtw0",
+      "t": 213.6,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py verified): a bubble at 213.6-215.73 s that no line held",
+        "after": 41,
+        "branch": 0
+      },
+      "tags": [
+        "petelgeuse_undead02",
+        "open",
+        0.0023
+      ]
     }
   }
 ]

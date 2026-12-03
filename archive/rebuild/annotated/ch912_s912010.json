@@ -18,7 +18,7 @@
     "msg_text": "――どこかの森・昼",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -57,9 +57,37 @@
       "server_text": "――どこかの森・昼",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.883,
+      "card": null,
+      "card_score": 0.834,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.4,
+            "sepia": 1.9,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "",
+        "clear",
+        0.3961
+      ]
     }
   },
   {
@@ -74,14 +102,14 @@
     "se": "",
     "character": "elsa01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_elsa01_act_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "あの人に見初められるなんて、\nあなたも災難ね",
     "msg_character": "エルザ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -120,11 +148,63 @@
       "server_text": "あの人に見初められるなんて、あなた",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.873,
-      "shown": "speaker",
+      "card": "elsa01",
+      "card_score": 0.696,
       "data_character": "",
+      "card_motion": "ac_elsa01_act_ikaru",
+      "data_motion": "",
+      "motion_d6": [
+        "act_ikaru",
+        "confident",
+        1
+      ],
+      "motion_face": "face_shitanamezuri",
+      "shown": "card",
+      "outfit_vote": {
+        "elsa": {
+          "outfit": "elsa01"
+        }
+      },
       "data_bg_music": "",
       "music": "bgm_adv_fuon02_cd2_14",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.5,
+            "sepia": 1.8,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "elsa01",
+        "scene",
+        0.0192
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "L",
+        0.338,
+        -0.207
+      ],
+      "matched_from": [
+        "elsa01",
+        "AC_elsa01_act_ikaru,AC_elsa01_face_shitanamezuri"
+      ]
     }
   },
   {
@@ -137,16 +217,16 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_face_kuyashigaru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "あ、ぐっ……！",
     "msg_character": "ライラ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -185,9 +265,52 @@
       "server_text": "あ、ぐつ！",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.86,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.4,
+            "sepia": 1.8,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "lilac01",
+        "clear",
+        0.2875
+      ],
+      "state": [
+        "first",
+        null,
+        "kuyashigaru",
+        "F",
+        0.032,
+        -0.44
+      ],
+      "matched_from": [
+        "lilac01",
+        ""
+      ]
     }
   },
   {
@@ -209,7 +332,7 @@
     "msg_text": "突如として襲ってきたエルザに対し、\nライラはほとんど手出しできずに敗れた。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -248,6 +371,9 @@
       "server_text": "突如として製ってきたエルザに対しライラはほとんど手出してきずに敗",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.881,
+      "card": null,
+      "card_score": 0.842,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
@@ -257,7 +383,32 @@
           "dakuten"
         ],
         "evidence": "B"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.5,
+            "sepia": 1.8,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "",
+        "clear",
+        0.4061
+      ]
     }
   },
   {
@@ -279,7 +430,7 @@
     "msg_text": "本来、搦め手を得意とする夢幻術師は、\nエルザのような刺客と直接\n相まみえることは想定していない。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -318,9 +469,37 @@
       "server_text": "本来、物め子を侍思とすお少ム術町エルザのような刺客と直接相まみえることは想定していない。",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.883,
+      "card": null,
+      "card_score": 0.836,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.5,
+            "sepia": 1.8,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "",
+        "clear",
+        0.4144
+      ]
     }
   },
   {
@@ -333,16 +512,16 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_act_ikaru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "誰の、差し金……？\n目的は、何？",
     "msg_character": "ライラ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -381,9 +560,61 @@
       "server_text": "誰の、差し金？目的は、何？",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.836,
-      "shown": "empty",
+      "card": "citizen_woman01",
+      "card_score": 0.62,
+      "data_character": "",
+      "card_motion": "ac_citizen_woman01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_woman": {
+          "outfit": "citizen_woman01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.1,
+            "sepia": 2.1,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "lilac01",
+        "clear",
+        0.2287
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "A",
+        0.417,
+        -0.255
+      ],
+      "matched_from": [
+        "citizen_woman01",
+        "AC_citizen_woman01_act_unazuku"
+      ]
     }
   },
   {
@@ -396,7 +627,7 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "lilac01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -405,7 +636,7 @@
     "msg_text": "私は、まだ死ぬわけには、いかない……！",
     "msg_character": "ライラ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -444,9 +675,60 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.841,
-      "shown": "empty",
+      "card": "citizen_woman01",
+      "card_score": 0.612,
+      "data_character": "",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_woman": {
+          "outfit": "citizen_woman01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.2,
+            "sepia": 2.1,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "lilac01",
+        "clear",
+        0.2137
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "L",
+        0.35,
+        -0.323
+      ],
+      "matched_from": [
+        "citizen_woman01",
+        ""
+      ]
     }
   },
   {
@@ -461,14 +743,14 @@
     "se": "",
     "character": "elsa01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_elsa01_act_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ふふふ、心配しないで。\n私もあなたに死なれたら困るのよ",
     "msg_character": "エルザ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -507,10 +789,62 @@
       "server_text": "ふふふ、心配しないで。私もあなたに死なれたら困るのよ",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.872,
-      "shown": "speaker",
+      "card": "elsa01",
+      "card_score": 0.691,
       "data_character": "",
+      "card_motion": "ac_elsa01_act_ikaru",
+      "data_motion": "",
+      "motion_d6": [
+        "act_ikaru",
+        "confident",
+        1
+      ],
+      "motion_face": "face_shitanamezuri",
+      "shown": "card",
+      "outfit_vote": {
+        "elsa": {
+          "outfit": "elsa01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.5,
+            "sepia": 1.8,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "elsa01",
+        "scene",
+        0.0083
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "L",
+        0.311,
+        -0.23
+      ],
+      "matched_from": [
+        "elsa01",
+        "AC_elsa01_act_ikaru,AC_elsa01_face_shitanamezuri"
+      ]
     }
   },
   {
@@ -532,7 +866,7 @@
     "msg_text": "目的は勧誘よ。あなたのことを\n欲しいと言っている人がいるの",
     "msg_character": "エルザ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -571,9 +905,54 @@
       "server_text": "目的は勧誘よ。あなたのことを欲しいと言っている人がいるの",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.874,
-      "shown": "speaker",
+      "card": "elsa01",
+      "card_score": 0.676,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "elsa": {
+          "outfit": "elsa01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.5,
+            "sepia": 1.8,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "elsa01",
+        "scene",
+        0.0134
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "L",
+        0.168,
+        -0.39
+      ]
     }
   },
   {
@@ -586,16 +965,16 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
-    "character": "elsa01",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_act_ikaru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "勧誘なら……最初から\nそう言えばいいんじゃないの？",
     "msg_character": "ライラ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -634,9 +1013,61 @@
       "server_text": "勧誘なら……最初からそう言えばいいんじゃないの？",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.814,
-      "shown": "carry",
+      "card": "citizen_woman01",
+      "card_score": 0.623,
+      "data_character": "elsa01",
+      "card_motion": "ac_citizen_woman01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_woman": {
+          "outfit": "citizen_woman01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.1,
+            "sepia": 2.1,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "lilac01",
+        "clear",
+        0.2202
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "A",
+        0.418,
+        -0.258
+      ],
+      "matched_from": [
+        "citizen_woman01",
+        "AC_citizen_woman01_act_unazuku"
+      ]
     }
   },
   {
@@ -651,14 +1082,14 @@
     "se": "",
     "character": "elsa01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_elsa01_face_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "エルフの一族に伝わる秘技を修得した\n夢幻術師なんて言われたら、\n普通試してみたくなるじゃない？",
     "msg_character": "エルザ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -697,9 +1128,60 @@
       "server_text": "エルフの一族に伝わる秘技を修得した夢幻術師なんて言われたら、普通試してみたくなるじゃない？",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.877,
-      "shown": "speaker",
+      "card": "elsa01",
+      "card_score": 0.827,
+      "card_motion": "ac_elsa01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "elsa": {
+          "outfit": "elsa01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.5,
+            "sepia": 1.8,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "elsa01",
+        "scene",
+        0.0182
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "F",
+        0.184,
+        -0.219
+      ],
+      "matched_from": [
+        "elsa01",
+        "AC_elsa01_act_nayamu"
+      ]
     }
   },
   {
@@ -712,16 +1194,16 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
-    "character": "elsa01",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_face_kuyashigaru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ならないわよ、普通……",
     "msg_character": "ライラ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -760,7 +1242,13 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.862,
-      "shown": "carry",
+      "shown": "speaker",
+      "data_character": "elsa01",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -769,7 +1257,44 @@
           "del:…@end"
         ],
         "evidence": "B"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.4,
+            "sepia": 1.8,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "lilac01",
+        "clear",
+        0.2879
+      ],
+      "state": [
+        "first",
+        null,
+        "kuyashigaru",
+        "F",
+        0.088,
+        -0.408
+      ],
+      "matched_from": [
+        "lilac01",
+        ""
+      ]
     }
   },
   {
@@ -791,7 +1316,7 @@
     "msg_text": "そうね。その点に関しては、\nあなたはまるで期待外れ",
     "msg_character": "エルザ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -830,9 +1355,55 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.878,
-      "shown": "speaker",
+      "card": "elsa01",
+      "card_score": 0.91,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "elsa": {
+          "outfit": "elsa01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.5,
+            "sepia": 1.8,
+            "negative": 24.3,
+            "samples": "3/4"
+          }
+        }
+      ],
+      "tags": [
+        "elsa01",
+        "scene",
+        0.0155
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.032,
+        -0.205
+      ]
     }
   },
   {
@@ -854,7 +1425,7 @@
     "msg_text": "面白くも何ともない。残念ね",
     "msg_character": "エルザ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -893,9 +1464,55 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.88,
-      "shown": "speaker",
+      "card": "elsa01",
+      "card_score": 0.894,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "elsa": {
+          "outfit": "elsa01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.3,
+            "sepia": 2.1,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "elsa01",
+        "scene",
+        0.0081
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.035,
+        -0.193
+      ]
     }
   },
   {
@@ -908,16 +1525,16 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
-    "character": "elsa01",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_face_kuyashigaru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ひどい、価値観ね……。\nでも、あなたの思い通りになんてならない",
     "msg_character": "ライラ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -956,9 +1573,52 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.86,
-      "shown": "carry",
+      "shown": "speaker",
+      "data_character": "elsa01",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.1,
+            "sepia": 2.2,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "lilac01",
+        "clear",
+        0.3011
+      ],
+      "state": [
+        "first",
+        null,
+        "kuyashigaru",
+        "F",
+        0.065,
+        -0.406
+      ],
+      "matched_from": [
+        "lilac01",
+        ""
+      ]
     }
   },
   {
@@ -971,7 +1631,7 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
-    "character": "elsa01",
+    "character": "lilac01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -980,7 +1640,7 @@
     "msg_text": "私はどんなにみっともなくても、\n何を利用しても、誰を犠牲にしても、",
     "msg_character": "ライラ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1019,9 +1679,61 @@
       "server_text": "私はどんなにみっともなくても、何を利用してもこ",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.859,
-      "shown": "carry",
+      "card": "lilac01",
+      "card_score": 0.779,
+      "data_character": "elsa01",
+      "card_motion": "ac_lilac01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.1,
+            "sepia": 2.2,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "lilac01",
+        "clear",
+        0.2901
+      ],
+      "state": [
+        "first",
+        null,
+        "kuyashigaru",
+        "F",
+        0.048,
+        -0.418
+      ],
+      "matched_from": [
+        "lilac01",
+        "AC_lilac01_act_unazuku"
+      ]
     }
   },
   {
@@ -1034,16 +1746,16 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "magic_iceshield01",
-    "character": "elsa01",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_face_ikaru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "生き延びたいだけ――！",
     "msg_character": "ライラ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1082,14 +1794,66 @@
       "server_text": "生き延びたいだけー！",
       "data_bg": "adv_bg101a_forest",
       "bg_score": null,
-      "shown": "carry",
+      "card": "lilac01",
+      "card_score": 0.613,
+      "data_character": "elsa01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
       "se_onset": {
         "video": "st_7wokLfcT9ks",
         "offset": 0.16
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.998,
+            "plain": 12.7,
+            "sepia": 6.0,
+            "negative": 25.5,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "lilac01",
+        "best",
+        0.0145
+      ],
+      "state": [
+        "review",
+        null,
+        "ikaru",
+        "F",
+        0.015,
+        0.838
+      ],
+      "matched_from": [
+        "lilac01",
+        ""
+      ]
     }
   },
   {
@@ -1111,7 +1875,7 @@
     "msg_text": "ライラの足元に魔法陣が浮かび上がり、\n強烈な光が明滅する。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1150,11 +1914,39 @@
       "server_text": "ライラの足元に魔法陣が浮かび上が強烈な光が明滅する。",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.881,
-      "shown": "narration",
+      "card": null,
+      "card_score": 0.841,
+      "empty_settled": true,
       "data_character": "elsa01",
+      "shown": "empty",
       "data_bg_music": "",
       "music": "bgm_adv_kinpaku02_cd2_18",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.5,
+            "sepia": 1.8,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "",
+        "clear",
+        0.3907
+      ]
     }
   },
   {
@@ -1176,7 +1968,7 @@
     "msg_text": "エルザの視界は霧に覆われたように霞み、\n周囲の木々や鳥たちがざわめきだした。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1215,15 +2007,43 @@
       "server_text": "エルザの視界は霧に覆われたように霞み、周囲の木々や鳥たちがざわめきだした。",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.883,
-      "shown": "narration",
+      "card": null,
+      "card_score": 0.837,
+      "empty_settled": true,
       "data_character": "elsa01",
+      "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
       "se_onset": {
         "video": "st_7wokLfcT9ks",
         "offset": -0.36
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.5,
+            "sepia": 1.8,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "",
+        "clear",
+        0.4325
+      ]
     }
   },
   {
@@ -1236,16 +2056,16 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_face_hohoemu02",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "知ってる？\n夢を見るのは人間だけじゃないのよ",
     "msg_character": "ライラ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1284,10 +2104,52 @@
       "server_text": "知ってる？夢を見るのは人間だけじゃないのよ",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.854,
-      "shown": "carry",
+      "shown": "speaker",
       "data_character": "elsa01",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.4,
+            "sepia": 1.8,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "lilac01",
+        "clear",
+        0.3394
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu02",
+        "F",
+        0.038,
+        -0.288
+      ],
+      "matched_from": [
+        "lilac01",
+        ""
+      ]
     }
   },
   {
@@ -1300,7 +2162,7 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "lilac01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -1309,7 +2171,7 @@
     "msg_text": "動物も、森も、そこに住む精霊も\n私の手駒……",
     "msg_character": "ライラ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1348,10 +2210,61 @@
       "server_text": "動物も、森も、そこに住む精霊も",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.856,
-      "shown": "carry",
+      "card": "lilac01",
+      "card_score": 0.78,
       "data_character": "elsa01",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "card_motion": "ac_lilac01_act_nayamu",
+      "data_motion": "",
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.2,
+            "sepia": 2.1,
+            "negative": 24.4,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "lilac01",
+        "clear",
+        0.3278
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu02",
+        "F",
+        0.046,
+        -0.283
+      ],
+      "matched_from": [
+        "lilac01",
+        "AC_lilac01_act_nayamu"
+      ]
     }
   },
   {
@@ -1364,16 +2277,16 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "magic_iceshield01",
-    "character": "",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_face_ikaru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "その幻を頭の中に流し込まれて、\n廃人になりなさい！",
     "msg_character": "ライラ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1412,8 +2325,13 @@
       "server_text": "その幻を頭の中に流し込まれて、",
       "data_bg": "adv_bg101a_forest",
       "bg_score": null,
-      "shown": "carry",
+      "shown": "speaker",
       "data_character": "elsa01",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
@@ -1427,7 +2345,44 @@
           "。>！"
         ],
         "evidence": "B"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.997,
+            "plain": 13.8,
+            "sepia": 7.2,
+            "negative": 26.6,
+            "samples": "3/4"
+          }
+        }
+      ],
+      "tags": [
+        "lilac01",
+        "clear",
+        0.2544
+      ],
+      "state": [
+        "review",
+        null,
+        "ikaru",
+        "F",
+        0.035,
+        0.903
+      ],
+      "matched_from": [
+        "lilac01",
+        ""
+      ]
     }
   },
   {
@@ -1449,7 +2404,7 @@
     "msg_text": "ライラの切り札をまともに受けて、\nエルザは一度くずおれたかに見えた。\nしかし――",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1488,10 +2443,38 @@
       "server_text": "ライラのり札をまともにマけてエルザは一度くずお",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.884,
-      "shown": "narration",
+      "card": null,
+      "card_score": 0.837,
+      "empty_settled": true,
       "data_character": "elsa01",
+      "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.5,
+            "sepia": 1.8,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "",
+        "clear",
+        0.4031
+      ]
     }
   },
   {
@@ -1513,7 +2496,7 @@
     "msg_text": "素敵……\n今のは、少しだけよかったわよ",
     "msg_character": "エルザ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1552,9 +2535,55 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.874,
-      "shown": "speaker",
+      "card": "elsa01",
+      "card_score": 0.906,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "elsa": {
+          "outfit": "elsa01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.3,
+            "sepia": 2.1,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "elsa01",
+        "scene",
+        0.0105
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.032,
+        -0.199
+      ]
     }
   },
   {
@@ -1569,14 +2598,14 @@
     "se": "",
     "character": "elsa01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_elsa01_act_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "でも、私に当てるには、\n一手遅かったわね",
     "msg_character": "エルザ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1615,9 +2644,61 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.873,
-      "shown": "speaker",
+      "card": "elsa01",
+      "card_score": 0.706,
+      "card_motion": "ac_elsa01_act_ikaru",
+      "data_motion": "",
+      "motion_d6": [
+        "act_ikaru",
+        "confident",
+        1
+      ],
+      "motion_face": "face_shitanamezuri",
+      "shown": "card",
+      "outfit_vote": {
+        "elsa": {
+          "outfit": "elsa01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.4,
+            "sepia": 1.9,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "elsa01",
+        "scene",
+        0.0122
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "L",
+        0.308,
+        -0.237
+      ],
+      "matched_from": [
+        "elsa01",
+        "AC_elsa01_act_ikaru,AC_elsa01_face_shitanamezuri"
+      ]
     }
   },
   {
@@ -1630,16 +2711,16 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "run_forest01",
-    "character": "elsa01",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_act_odoroku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "なっ――！？",
     "msg_character": "ライラ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1678,14 +2759,65 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.858,
-      "shown": "carry",
+      "card": "citizen_woman01",
+      "card_score": 0.601,
+      "data_character": "elsa01",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_woman": {
+          "outfit": "citizen_woman01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
       "se_onset": {
         "video": "st_7wokLfcT9ks",
         "offset": -0.46
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.4,
+            "sepia": 2.0,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "lilac01",
+        "clear",
+        0.2346
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "A",
+        0.449,
+        -0.224
+      ],
+      "matched_from": [
+        "citizen_woman01",
+        ""
+      ]
     }
   },
   {
@@ -1707,9 +2839,9 @@
     "msg_text": "驚愕に染まるライラの首筋に\n鋭い手刀が打ち下ろされ――、",
     "msg_character": "",
     "command": [
-      "",
-      "",
-      ""
+      "profileset,sepia",
+      "quake,cardquake",
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -1746,10 +2878,74 @@
       "server_text": "艦悟に染まるライラの首筋に鋭い手刀が打",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.882,
-      "shown": "narration",
+      "card": null,
+      "card_score": 0.84,
+      "empty_settled": true,
       "data_character": "elsa01",
+      "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 8.7) -0.1 s from the line's text on st_7wokLfcT9ks|179.000; 3 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_7wokLfcT9ks|178.87",
+              "st_7wokLfcT9ks|183.40",
+              "st_7wokLfcT9ks|183.60"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 10.6) +4.4 s from the line's text on st_7wokLfcT9ks|179.000; 3 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_7wokLfcT9ks|178.87",
+              "st_7wokLfcT9ks|183.40",
+              "st_7wokLfcT9ks|183.60"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.5,
+            "sepia": 1.8,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "",
+        "open",
+        0.3061
+      ]
     }
   },
   {
@@ -1764,14 +2960,14 @@
     "se": "",
     "character": "elsa01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_elsa01_act_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "これでも、あなたへの同情は本心よ？\nだから、恨まないでちょうだいね",
     "msg_character": "エルザ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1810,9 +3006,60 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.872,
-      "shown": "speaker",
+      "card": "elsa01",
+      "card_score": 0.676,
+      "card_motion": "ac_elsa01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "elsa": {
+          "outfit": "elsa01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.4,
+            "sepia": 1.9,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "elsa01",
+        "scene",
+        0.0076
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "L",
+        0.34,
+        -0.199
+      ],
+      "matched_from": [
+        "elsa01",
+        "AC_elsa01_act_nayamu"
+      ]
     }
   },
   {
@@ -1834,7 +3081,7 @@
     "msg_text": "別に、恨んでくれてもいいのだけれど",
     "msg_character": "エルザ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1856,7 +3103,7 @@
           {
             "uniq_id": 29,
             "transition_id": 1,
-            "next_scenario_id": 30,
+            "next_scenario_id": 51991,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -1873,9 +3120,55 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.877,
-      "shown": "speaker",
+      "card": "elsa01",
+      "card_score": 0.704,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "elsa": {
+          "outfit": "elsa01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.4,
+            "sepia": 1.9,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "elsa01",
+        "scene",
+        0.0157
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "L",
+        0.171,
+        -0.392
+      ]
     }
   },
   {
@@ -1894,10 +3187,10 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "そのまま、返答もままならず、\nライラの意識はぷつつりと途切れ一",
+    "msg_text": "そのまま、返答もままならず、\nライラの意識はぷっつりと途切れ――、",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1919,7 +3212,7 @@
           {
             "uniq_id": 30,
             "transition_id": 1,
-            "next_scenario_id": 31,
+            "next_scenario_id": 76303,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -1936,10 +3229,45 @@
       "server_text": "そのまま、返答もままならす、ライラの意識はぷつつりと途",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.883,
+      "card": null,
+      "card_score": 0.836,
       "shown": "narration",
       "data_character": "elsa01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "そのまま、返答もままならず、\nライラの意識はぷつつりと途切れ一",
+        "classes": [
+          "rep_other",
+          "つ>っ"
+        ],
+        "evidence": "Q"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 9.5,
+            "sepia": 1.8,
+            "negative": 24.3,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "",
+        "open",
+        0.1152
+      ]
     }
   },
   {
@@ -1954,7 +3282,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru01_act_odoroku_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2000,11 +3328,41 @@
       "server_text": "おい、ライラ？なんか、すげえ",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.992,
-      "shown": "speaker",
-      "data_character": "elsa01\nsubaru01",
+      "card": "subaru_petelgeuse01",
+      "card_score": 0.764,
+      "card_motion": "ac_subaru_petelgeuse01_act_bikkuri",
       "data_motion": "\nAC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "act_bikkuri",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "elsa01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2972
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "L",
+        0.256,
+        -0.18
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_bikkuri"
+      ]
     }
   },
   {
@@ -2017,9 +3375,9 @@
     "bg_picture": "adv_bg185c_memory",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_act_nayamu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2065,11 +3423,41 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.969,
-      "shown": "carry",
+      "card": "lilac01",
+      "card_score": 0.906,
       "data_character": "elsa01\nsubaru01",
+      "card_motion": "ac_lilac01_act_nayamu",
       "data_motion": "\nAC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.4436
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "L",
+        0.029,
+        -0.269
+      ],
+      "matched_from": [
+        "lilac01",
+        "AC_lilac01_act_nayamu"
+      ]
     }
   },
   {
@@ -2084,7 +3472,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2130,11 +3518,37 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.983,
-      "shown": "speaker",
-      "data_character": "elsa01\nsubaru01",
+      "card": "subaru01",
+      "card_score": 0.82,
+      "card_motion": "ac_subaru01_act_nayamu",
       "data_motion": "\nAC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "elsa01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2812
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "A",
+        0.352,
+        -0.196
+      ]
     }
   },
   {
@@ -2147,9 +3561,9 @@
     "bg_picture": "adv_bg185c_memory",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2195,9 +3609,22 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.963,
-      "shown": "carry",
+      "card": "lilac01",
+      "card_score": 0.92,
       "data_character": "elsa01\nsubaru01",
+      "card_motion": "ac_lilac01_act_unazuku",
       "data_motion": "\nAC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -2206,7 +3633,24 @@
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "lilac01",
+        "clear",
+        0.4411
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.032,
+        -0.321
+      ],
+      "matched_from": [
+        "lilac01",
+        "AC_lilac01_act_unazuku"
+      ]
     }
   },
   {
@@ -2219,9 +3663,9 @@
     "bg_picture": "adv_bg185c_memory",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_face_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2267,10 +3711,41 @@
       "server_text": "とにかく私は面倒な雇用主に従って、エミリア陣営の内情を探り、必要とあらかき回すためにあなたの夢の中に入った",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.968,
-      "shown": "carry",
+      "card": "lilac01",
+      "card_score": 0.897,
       "data_character": "elsa01\nsubaru01",
+      "card_motion": "ac_lilac01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.4452
+      ],
+      "state": [
+        "wide",
+        null,
+        "nayamu",
+        "F",
+        0.028,
+        0.965
+      ],
+      "matched_from": [
+        "lilac01",
+        "AC_lilac01_act_nayamu"
+      ]
     }
   },
   {
@@ -2285,7 +3760,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2331,10 +3806,37 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.986,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.766,
+      "card_motion": "ac_subaru01_act_punpun",
+      "data_motion": "",
+      "motion_d6": [
+        "act_punpun",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "elsa01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1887
+      ],
+      "state": [
+        "first",
+        null,
+        "punpun",
+        "A",
+        0.407,
+        -0.184
+      ]
     }
   },
   {
@@ -2347,9 +3849,9 @@
     "bg_picture": "adv_bg185c_memory",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2395,10 +3897,32 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.967,
-      "shown": "carry",
+      "shown": "speaker",
       "data_character": "elsa01\nsubaru01",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.4634
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.063,
+        -0.332
+      ],
+      "matched_from": [
+        "lilac01",
+        ""
+      ]
     }
   },
   {
@@ -2411,7 +3935,7 @@
     "bg_picture": "adv_bg185c_memory",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "lilac01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -2459,8 +3983,21 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.962,
-      "shown": "carry",
+      "card": "lilac01",
+      "card_score": 0.918,
       "data_character": "elsa01\nsubaru01",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "override": {
@@ -2474,7 +4011,20 @@
             "reason": "partly typed (detect_partial.py): the full line is 39"
           }
         ]
-      }
+      },
+      "tags": [
+        "lilac01",
+        "clear",
+        0.4596
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.096,
+        -0.236
+      ]
     }
   },
   {
@@ -2489,7 +4039,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_odoroku_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2535,11 +4085,42 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.991,
-      "shown": "speaker",
+      "card": "subaru_petelgeuse01",
+      "card_score": 0.764,
+      "card_motion": "ac_subaru_petelgeuse01_act_bikkuri",
+      "data_motion": "",
+      "motion_d6": [
+        "act_bikkuri",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "elsa01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "music": "bgm_adv_fuon04_cd2_15",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2802
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "L",
+        0.23,
+        -0.208
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_bikkuri"
+      ]
     }
   },
   {
@@ -2552,7 +4133,7 @@
     "bg_picture": "adv_bg185c_memory",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "lilac01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -2600,10 +4181,37 @@
       "server_text": "何となく、想像がついたかしら？私はその事実を外に伝えようとして、アレに、襲われた",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.962,
-      "shown": "carry",
+      "card": "lilac01",
+      "card_score": 0.92,
       "data_character": "elsa01\nsubaru01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.4591
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.127,
+        -0.23
+      ]
     }
   },
   {
@@ -2618,7 +4226,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_face_kurushimu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2664,10 +4272,40 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.939,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "elsa01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1442
+      ],
+      "state": [
+        "first",
+        null,
+        "kurushimu",
+        "F",
+        0.097,
+        -0.262
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -2741,9 +4379,9 @@
     "bg_picture": "adv_bg185c_memory",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_act_kuyashigaru",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2789,10 +4427,32 @@
       "server_text": "入えてつ。そして、アレの手が迫って",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.97,
-      "shown": "carry",
+      "shown": "speaker",
       "data_character": "elsa01\nsubaru01",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.2917
+      ],
+      "state": [
+        "first",
+        null,
+        "kuyashigaru",
+        "A",
+        0.279,
+        -0.297
+      ],
+      "matched_from": [
+        "lilac01",
+        ""
+      ]
     }
   },
   {
@@ -2802,7 +4462,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg185c_memory",
+    "bg_picture": "adv_bg001_black",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -2853,11 +4513,18 @@
       "server_text": "苦しい、こんなところで死にたくなもっと生きたいー！",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 1.0,
-      "effect": "adv_ef_black_fog:a",
+      "fog_source": "archive/detect/fog.json",
+      "card": null,
+      "card_score": 0.322,
       "shown": "narration",
       "data_character": "elsa01\nsubaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "open",
+        0.0766
+      ]
     }
   },
   {
@@ -2870,9 +4537,9 @@
     "bg_picture": "adv_bg185c_memory",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_act_nayamu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2918,10 +4585,41 @@
       "server_text": "私は、あの黒い腕から逃れるために私の再現者を作り出し、それを回とすることで何とか逃れたか口を",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.967,
-      "shown": "carry",
+      "card": "lilac01",
+      "card_score": 0.884,
       "data_character": "elsa01\nsubaru01",
+      "card_motion": "ac_lilac01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.4529
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "L",
+        0.063,
+        -0.238
+      ],
+      "matched_from": [
+        "lilac01",
+        "AC_lilac01_act_nayamu"
+      ]
     }
   },
   {
@@ -2936,7 +4634,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_face_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -2982,10 +4680,40 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.999,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.94,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "elsa01\nsubaru01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1797
+      ],
+      "state": [
+        "first",
+        null,
+        "syosou",
+        "F",
+        0.059,
+        -0.292
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -2998,9 +4726,9 @@
     "bg_picture": "adv_bg185c_memory",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "lilac01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_lilac01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -3046,10 +4774,41 @@
       "server_text": null,
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.962,
-      "shown": "carry",
+      "card": "lilac01",
+      "card_score": 0.925,
       "data_character": "elsa01\nsubaru01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.457
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.114,
+        -0.245
+      ],
+      "matched_from": [
+        "lilac01",
+        ""
+      ]
     }
   },
   {
@@ -3062,7 +4821,7 @@
     "bg_picture": "adv_bg185c_memory",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "lilac01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -3110,10 +4869,206 @@
       "server_text": "あれば、私と同じ顔をした、偽物な",
       "data_bg": "adv_bg101a_forest",
       "bg_score": 0.96,
-      "shown": "carry",
+      "card": "lilac01",
+      "card_score": 0.942,
       "data_character": "elsa01\nsubaru01",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "lilac": {
+          "outfit": "lilac01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "lilac01",
+        "clear",
+        0.4616
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.112,
+        -0.246
+      ]
+    }
+  },
+  {
+    "uniq_id": 91201000061991,
+    "scenario_id": 51991,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg103a_forest",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "あ、く……",
+    "msg_character": "ライラ",
+    "command": [
+      "profileset,off",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 29,
+            "transition_id": 1,
+            "next_scenario_id": 30,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_7wokLfcT9ks",
+      "t": 194.2,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 194.2-196.0 s that no line held",
+        "after": 29,
+        "branch": 0
+      },
+      "shown": "tags",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
+      "tags": [
+        "",
+        "best",
+        0.3027
+      ]
+    }
+  },
+  {
+    "uniq_id": 91201000086303,
+    "scenario_id": 76303,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg103a_forest",
+    "bg_music": "",
+    "se": "",
+    "character": "lilac01",
+    "character_image": "",
+    "motion": "AC_lilac01_face_kuyashigaru",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――――",
+    "msg_character": "ライラ",
+    "command": [
+      "profileset,off",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 30,
+            "transition_id": 1,
+            "next_scenario_id": 31,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_7wokLfcT9ks",
+      "t": 205.87,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 205.87-207.6 s that no line held",
+        "after": 30,
+        "branch": 0
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
+      "tags": [
+        "lilac01",
+        "clear",
+        0.3186
+      ],
+      "shown": "tags",
+      "state": [
+        "wide",
+        null,
+        "kuyashigaru",
+        "F",
+        0.149,
+        0.94
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   }
 ]

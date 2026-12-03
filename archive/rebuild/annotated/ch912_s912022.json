@@ -57,10 +57,18 @@
       "server_text": "――シオンとともにギルモア監獄を訪れるスバル。シオンの意外な過去を聞き、の交流を深める",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.999,
+      "card": null,
+      "card_score": 0.95,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "music": "bgm_sim_btl_top",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.4519
+      ]
     }
   },
   {
@@ -79,7 +87,7 @@
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "――ギルモア監獄の食堂(追憶郷)・昼",
+    "msg_text": "――ギルモア監獄の食堂（追憶郷）・昼",
     "msg_character": "",
     "command": [
       "",
@@ -121,9 +129,24 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
+      "card": null,
+      "card_score": 0.951,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "――ギルモア監獄の食堂(追憶郷)・昼",
+        "classes": [
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
+      "tags": [
+        "",
+        "clear",
+        0.4553
+      ]
     }
   },
   {
@@ -184,9 +207,17 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.999,
+      "card": null,
+      "card_score": 0.95,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.4628
+      ]
     }
   },
   {
@@ -201,7 +232,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_bikkuri,AC_subaru01_face_odoroku2",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -209,7 +240,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -247,10 +278,65 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.736,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.687,
       "data_character": "",
+      "card_motion": "ac_subaru01_act_bikkuri",
+      "data_motion": "",
+      "motion_d6": [
+        "act_bikkuri",
+        "confident",
+        1
+      ],
+      "motion_face": "face_konwaku",
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 16.9) -0.2 s from the line's text on st_Stu0v8U-qIg|18.167; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_Stu0v8U-qIg|17.97"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2895
+      ],
+      "state": [
+        "combo",
+        "bikkuri",
+        "odoroku2",
+        "F",
+        0.019,
+        0.967
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_bikkuri,AC_subaru01_face_konwaku"
+      ]
     }
   },
   {
@@ -265,7 +351,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -311,7 +397,21 @@
       "server_text": "あんなのも再現されてやがるのかまあ、刑務所にネズ三はつきものだよな",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.979,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.761,
+      "card_motion": "ac_subaru01_act_punpun",
+      "data_motion": "",
+      "motion_d6": [
+        "act_punpun",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -320,7 +420,20 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.3065
+      ],
+      "state": [
+        "first",
+        null,
+        "punpun",
+        "A",
+        0.408,
+        -0.195
+      ]
     }
   },
   {
@@ -335,7 +448,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_face_kanashimu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -381,10 +494,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.792,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.715,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_kanashimu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kanashimu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.4397
+      ],
+      "state": [
+        "first",
+        null,
+        "kanashimu",
+        "F",
+        0.102,
+        -0.387
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_kanashimu"
+      ]
     }
   },
   {
@@ -399,11 +543,11 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "（やっぱ\nまだ本調子じゃないっぽいな……）",
+    "msg_text": "（やっぱ、\n　まだ本調子じゃないっぽいな……）",
     "msg_character": "スバル",
     "command": [
       "",
@@ -445,9 +589,45 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.978,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.805,
+      "card_motion": "ac_subaru01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "(やっぱ\nまだ本調子じゃないっぽいな……」",
+        "classes": [
+          "ins:、",
+          "ins_other",
+          "sub_other"
+        ],
+        "evidence": "Q"
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2686
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "A",
+        0.341,
+        -0.202
+      ]
     }
   },
   {
@@ -462,7 +642,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "AC_subaru01_act_normal_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -508,9 +688,40 @@
       "server_text": "シオン、一休みするなら、ここいら辺りがよさそうだぜ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.999,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.861,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "data_motion": "AC_subaru01_act_unazuku",
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2454
+      ],
+      "state": [
+        "tie",
+        null,
+        "normal",
+        "L",
+        0.0,
+        0.979
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -525,7 +736,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -571,11 +782,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.71,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.737,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_nayamu",
       "data_motion": "AC_subaru01_act_unazuku",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.3703
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "A",
+        0.25,
+        -0.2
+      ]
     }
   },
   {
@@ -590,7 +827,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_normal_w,AC_shion01_face_kanashimu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -636,11 +873,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.734,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.738,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_kanashimu",
       "data_motion": "AC_subaru01_act_unazuku",
+      "motion_d6": [
+        "act_kanashimu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.4386
+      ],
+      "state": [
+        "first",
+        null,
+        "kanashimu",
+        "F",
+        0.181,
+        -0.246
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_kanashimu"
+      ]
     }
   },
   {
@@ -655,7 +922,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_hohoemu,AC_subaru01_face_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -701,10 +968,41 @@
       "server_text": "気遣いも何も、俺一人じゃまだまだ不安だからな。シオンには万全でいてほしいんだよ？",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.932,
-      "shown": "speaker",
+      "card": "subaru_petelgeuse01",
+      "card_score": 0.621,
+      "card_motion": "ac_subaru_petelgeuse01_act_bikkuri",
+      "data_motion": "",
+      "motion_d6": [
+        "act_bikkuri",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "music": "bgm_adv_every08_cd1_10",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2282
+      ],
+      "state": [
+        "combo",
+        "hohoemu",
+        "egao02",
+        "F",
+        0.021,
+        0.942
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_bikkuri"
+      ]
     }
   },
   {
@@ -719,7 +1017,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_shinken",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -765,7 +1063,21 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.759,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.747,
+      "card_motion": "ac_subaru01_act_shinken",
+      "data_motion": "",
+      "motion_d6": [
+        "act_shinken",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -774,7 +1086,20 @@
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2428
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "A",
+        0.043,
+        -0.414
+      ]
     }
   },
   {
@@ -789,7 +1114,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -835,10 +1160,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.711,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.736,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.3739
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "A",
+        0.235,
+        -0.214
+      ]
     }
   },
   {
@@ -853,7 +1205,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru01_act_suneru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -899,9 +1251,40 @@
       "server_text": "休憩がてら、飲んでみるか？つっても、シオンに俺の記憶から出してもらう？",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.933,
-      "shown": "speaker",
+      "card": "subaru_petelgeuse01",
+      "card_score": 0.64,
+      "card_motion": "ac_subaru_petelgeuse01_act_kangaeru_sanity",
+      "data_motion": "AC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "act_kangaeru_sanity",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2653
+      ],
+      "state": [
+        "wide",
+        null,
+        "suneru",
+        "A",
+        0.013,
+        0.946
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru_petelgeuse01_act_kangaeru_sanity"
+      ]
     }
   },
   {
@@ -916,7 +1299,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru01_act_normal_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -962,9 +1345,40 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.859,
+      "data_motion": "AC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2559
+      ],
+      "state": [
+        "tie",
+        null,
+        "normal",
+        "L",
+        0.001,
+        0.977
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -979,7 +1393,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_face_kanashimu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1025,9 +1439,22 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.737,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.727,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_kanashimu",
       "data_motion": "AC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "act_kanashimu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1036,7 +1463,24 @@
           "del:…@end"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "shion01",
+        "clear",
+        0.4342
+      ],
+      "state": [
+        "first",
+        null,
+        "kanashimu",
+        "F",
+        0.148,
+        -0.234
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_kanashimu"
+      ]
     }
   },
   {
@@ -1051,7 +1495,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru01_act_kessin,AC_subaru01_face_doya",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1097,9 +1541,37 @@
       "server_text": "そうだ、せっかくだから俺が入れてやるよ。たぶん、お茶よりは",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.755,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.728,
+      "card_motion": "ac_subaru01_act_kessin",
+      "data_motion": "AC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "act_kessin",
+        "confident",
+        1
+      ],
+      "motion_face": "face_doya",
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2642
+      ],
+      "state": [
+        "review",
+        "kessin",
+        "doya",
+        "F",
+        0.018,
+        0.903
+      ]
     }
   },
   {
@@ -1114,7 +1586,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1160,10 +1632,37 @@
       "server_text": "そうなんですか？ちょっと意外ですね",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.71,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.737,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.3704
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "A",
+        0.242,
+        -0.211
+      ]
     }
   },
   {
@@ -1178,7 +1677,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_egao_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1224,9 +1723,40 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.751,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.752,
+      "card_motion": "ac_subaru01_act_egao",
+      "data_motion": "",
+      "motion_d6": [
+        "act_egao",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2921
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "L",
+        0.198,
+        -0.292
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_egao"
+      ]
     }
   },
   {
@@ -1241,7 +1771,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1287,10 +1817,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.709,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.761,
       "data_character": "subaru01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.3801
+      ],
+      "state": [
+        "first",
+        null,
+        "normal02",
+        "F",
+        0.119,
+        -0.214
+      ],
+      "matched_from": [
+        "shion01",
+        ""
+      ]
     }
   },
   {
@@ -1305,7 +1866,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_face_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1351,9 +1912,40 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.961,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.784,
+      "card_motion": "ac_subaru01_act_syosou",
+      "data_motion": "",
+      "motion_d6": [
+        "act_syosou",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2309
+      ],
+      "state": [
+        "wide",
+        null,
+        "punpun",
+        "F",
+        0.032,
+        0.942
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_syosou"
+      ]
     }
   },
   {
@@ -1368,7 +1960,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_kangaeru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1414,9 +2006,40 @@
       "server_text": "コーヒーを入れるときのお湯の温度は沸戯したてからちょっと冷まして、九十度のあたりでご？",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.76,
-      "shown": "speaker",
+      "card": "subaru_petelgeuse01",
+      "card_score": 0.753,
+      "card_motion": "ac_subaru_petelgeuse01_act_kangaeru_sanity",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kangaeru_sanity",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2643
+      ],
+      "state": [
+        "first",
+        null,
+        "kangaeru",
+        "A",
+        0.388,
+        -0.203
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru_petelgeuse01_act_kangaeru_sanity"
+      ]
     }
   },
   {
@@ -1431,7 +2054,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1477,7 +2100,20 @@
       "server_text": "「の」の字を書くように真ん中部分に、絶え聞なく少量のお湯を注ぎ続ける",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.757,
-      "shown": "speaker",
+      "card": "subaru_petelgeuse01",
+      "card_score": 0.717,
+      "data_motion": "AC_subaru01_act_unazuku",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1487,7 +2123,20 @@
           "、>！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2938
+      ],
+      "state": [
+        "first",
+        null,
+        "kangaeru",
+        "L",
+        0.157,
+        -0.405
+      ]
     }
   },
   {
@@ -1502,7 +2151,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_sakebu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1548,10 +2197,41 @@
       "server_text": "おおーっ！なんだか仕草が様になってますよ、",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.71,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.754,
       "data_character": "subaru01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.3524
+      ],
+      "state": [
+        "review",
+        null,
+        "sakebu",
+        "L",
+        0.01,
+        0.924
+      ],
+      "matched_from": [
+        "shion01",
+        ""
+      ]
     }
   },
   {
@@ -1566,7 +2246,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "AC_subaru01_face_doya",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1612,9 +2292,40 @@
       "server_text": "ヘへ、だろ？戦場で死ぬたびに蘇る兵士たちの映画の原作で覚えたんだ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.933,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.666,
+      "card_motion": "ac_subaru01_act_syosou",
+      "data_motion": "AC_subaru01_act_unazuku",
+      "motion_d6": [
+        "act_syosou",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2505
+      ],
+      "state": [
+        "review",
+        null,
+        "doya",
+        "F",
+        0.154,
+        0.927
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_syosou"
+      ]
     }
   },
   {
@@ -1629,7 +2340,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1675,9 +2386,22 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.689,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.773,
       "data_character": "subaru01",
       "data_motion": "AC_subaru01_act_unazuku",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1686,7 +2410,24 @@
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "shion01",
+        "clear",
+        0.343
+      ],
+      "state": [
+        "first",
+        null,
+        "normal02",
+        "F",
+        0.028,
+        -0.415
+      ],
+      "matched_from": [
+        "shion01",
+        ""
+      ]
     }
   },
   {
@@ -1701,15 +2442,15 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "AC_subaru01_act_kessin_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "よーし、入ったぜ。\nシオンは砂糖いくつだ？\nミルクはいるか？",
     "msg_character": "スバル",
     "command": [
-      "",
-      "",
+      "wipeout,wipe_side_l",
+      "wipein,wipe_side_l",
       ""
     ],
     "branch_list": [
@@ -1747,7 +2488,21 @@
       "server_text": "よーし、入ったぜ。シオンは砂糖いくつだ？ミルクはいるか？な",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.747,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.742,
+      "card_motion": "ac_subaru01_act_shinken",
+      "data_motion": "AC_subaru01_act_unazuku",
+      "motion_d6": [
+        "act_shinken",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1756,7 +2511,97 @@
           "ins:。"
         ],
         "evidence": "B"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "wipeout,wipe_side_l",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 1
+            },
+            "prefab": "wipe_side_l",
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "wipe_side_l: the sweep matches the client built-in transition (probe_wipe W7, docs/findings.md, Wipes)",
+            "sightings": [
+              {
+                "video": "st_Stu0v8U-qIg",
+                "tB": 133.5,
+                "run": [
+                  129.8,
+                  1.47
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.27,
+                "out_len": 0.5,
+                "in_len": 0.5,
+                "start_vs_wait": -0.07,
+                "type": "sweep"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "wipein,wipe_side_l",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "sweep": 1
+            },
+            "prefab": "wipe_side_l",
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "wipe_side_l: the sweep matches the client built-in transition (probe_wipe W7, docs/findings.md, Wipes)",
+            "sightings": [
+              {
+                "video": "st_Stu0v8U-qIg",
+                "tB": 133.5,
+                "run": [
+                  129.8,
+                  1.47
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.27,
+                "out_len": 0.5,
+                "in_len": 0.5,
+                "start_vs_wait": -0.07,
+                "type": "sweep"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2596
+      ],
+      "state": [
+        "first",
+        null,
+        "kessin",
+        "L",
+        0.074,
+        -0.406
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_shinken"
+      ]
     }
   },
   {
@@ -1771,7 +2616,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1817,10 +2662,41 @@
       "server_text": "ええっと、そうですねせっかくスバルさんが入れてくれたんですから、スバルさんにお任せ？",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.788,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.731,
       "data_character": "subaru01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.3802
+      ],
+      "state": [
+        "first",
+        null,
+        "normal02",
+        "F",
+        0.125,
+        -0.262
+      ],
+      "matched_from": [
+        "shion01",
+        ""
+      ]
     }
   },
   {
@@ -1835,7 +2711,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_face_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1881,9 +2757,39 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.908,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2408
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "F",
+        0.094,
+        -0.257
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -1898,7 +2804,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_face_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1944,10 +2850,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.718,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.738,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.4445
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "F",
+        0.031,
+        -0.358
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_nayamu"
+      ]
     }
   },
   {
@@ -1962,7 +2899,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_face_doya",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2008,9 +2945,40 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.933,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.67,
+      "card_motion": "ac_subaru01_act_syosou",
+      "data_motion": "",
+      "motion_d6": [
+        "act_syosou",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2491
+      ],
+      "state": [
+        "wide",
+        null,
+        "doya",
+        "F",
+        0.167,
+        0.935
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_syosou"
+      ]
     }
   },
   {
@@ -2071,12 +3039,20 @@
       "server_text": "スバルはシオンが呼び出したコーヒーの中になぜか混ざっていたマヨネーズチューブを手に取った。",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.999,
-      "shown": "narration",
+      "card": null,
+      "card_score": 0.951,
+      "empty_settled": true,
       "data_character": "subaru01",
       "data_motion": "AC_subaru01_act_unazuku",
+      "shown": "empty",
       "data_bg_music": "",
       "music": "stop",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.4626
+      ]
     }
   },
   {
@@ -2091,7 +3067,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2137,10 +3113,37 @@
       "server_text": "あ、それなんなんですか？結局ここまで手つかずでしたが",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.71,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.737,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.3713
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "L",
+        0.24,
+        -0.206
+      ]
     }
   },
   {
@@ -2155,7 +3158,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_oioi,AC_subaru01_face_doya",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2201,10 +3204,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.764,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.866,
+      "card_motion": "ac_subaru01_act_egao_kuzu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_egao_kuzu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "music": "bgm_adv_comical03_cd2_08",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2338
+      ],
+      "state": [
+        "review",
+        "oioi",
+        "doya",
+        "F",
+        0.224,
+        0.908
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_egao_kuzu"
+      ]
     }
   },
   {
@@ -2219,7 +3253,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_sakebu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2227,7 +3261,7 @@
     "msg_character": "シオン",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -2265,8 +3299,22 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.717,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.749,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -2275,7 +3323,47 @@
           "small_kana"
         ],
         "evidence": "B"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.4) -0.2 s from the line's text on st_Stu0v8U-qIg|171.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_Stu0v8U-qIg|170.80"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "shion01",
+        "clear",
+        0.4224
+      ],
+      "state": [
+        "first",
+        null,
+        "sakebu",
+        "L",
+        0.146,
+        -0.221
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_unazuku"
+      ]
     }
   },
   {
@@ -2336,8 +3424,11 @@
       "server_text": "コーヒーの入ったカップの上に絞りマヨネーズ。その姿はコーヒーフロートの生クリームさながらにトグロを巻いている。",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.999,
-      "shown": "narration",
+      "card": null,
+      "card_score": 0.951,
+      "empty_settled": true,
       "data_character": "subaru01",
+      "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -2346,7 +3437,12 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "",
+        "clear",
+        0.466
+      ]
     }
   },
   {
@@ -2361,7 +3457,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_sakebu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2407,10 +3503,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.718,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.751,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_sakebu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_sakebu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.4164
+      ],
+      "state": [
+        "first",
+        null,
+        "sakebu",
+        "L",
+        0.144,
+        -0.229
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_sakebu"
+      ]
     }
   },
   {
@@ -2425,7 +3552,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_normal_w,AC_shion01_face_kanashimu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2471,8 +3598,22 @@
       "server_text": "コーヒーもマヨネーズも知りませんが、留盗や許欺が罪であるように、これが汰許されないものであ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.714,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.738,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_kanashimu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kanashimu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -2481,7 +3622,24 @@
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "shion01",
+        "clear",
+        0.3658
+      ],
+      "state": [
+        "first",
+        null,
+        "kanashimu",
+        "F",
+        0.114,
+        -0.43
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_kanashimu"
+      ]
     }
   },
   {
@@ -2496,7 +3654,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_hohoemu,AC_subaru01_face_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2542,9 +3700,40 @@
       "server_text": "おいおい、ちょっと大げさすぎるせ。コーヒーのマットな黒とマヨの光沢あるコントラストを見て",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.933,
-      "shown": "speaker",
+      "card": "subaru_petelgeuse01",
+      "card_score": 0.625,
+      "card_motion": "ac_subaru_petelgeuse01_act_kangaeru_sanity",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kangaeru_sanity",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2455
+      ],
+      "state": [
+        "combo",
+        "hohoemu",
+        "egao02",
+        "F",
+        0.019,
+        0.941
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru_petelgeuse01_act_kangaeru_sanity"
+      ]
     }
   },
   {
@@ -2559,7 +3748,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_sakebu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2605,8 +3794,22 @@
       "server_text": "い、いやああっ！ち、近付けないでくださ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.718,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.751,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_sakebu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_sakebu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -2615,7 +3818,24 @@
           "small_kana"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "shion01",
+        "clear",
+        0.4179
+      ],
+      "state": [
+        "first",
+        null,
+        "sakebu",
+        "L",
+        0.148,
+        -0.224
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_sakebu"
+      ]
     }
   },
   {
@@ -2630,7 +3850,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_face_suneru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2676,7 +3896,20 @@
       "server_text": "ふ。やつぱりこのマヨンナーコーヒーの大人の味は素人には早すぎるか",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.898,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "data_motion": "AC_subaru01_act_egao",
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -2685,7 +3918,24 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2821
+      ],
+      "state": [
+        "wide",
+        null,
+        "suneru",
+        "F",
+        0.372,
+        0.962
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -2700,7 +3950,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_kanashimu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2746,10 +3996,37 @@
       "server_text": "いえ、味わう以前の問題なのですか？",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.869,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.743,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_kanashimu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kanashimu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.4444
+      ],
+      "state": [
+        "first",
+        null,
+        "kanashimu",
+        "A",
+        0.067,
+        -0.297
+      ]
     }
   },
   {
@@ -2764,7 +4041,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_kangaeru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2810,7 +4087,21 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.754,
-      "shown": "speaker",
+      "card": "subaru_petelgeuse01",
+      "card_score": 0.71,
+      "card_motion": "ac_subaru_petelgeuse01_act_kangaeru_sanity",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kangaeru_sanity",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -2819,7 +4110,24 @@
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2824
+      ],
+      "state": [
+        "first",
+        null,
+        "kangaeru",
+        "A",
+        0.402,
+        -0.19
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru_petelgeuse01_act_kangaeru_sanity"
+      ]
     }
   },
   {
@@ -2834,7 +4142,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_sakebu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2880,10 +4188,37 @@
       "server_text": "あわ、あわわわわつ……！の、飲んでる飲んでます……！お腹の中で変な生き？",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.719,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.752,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_sakebu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_sakebu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.4234
+      ],
+      "state": [
+        "first",
+        null,
+        "sakebu",
+        "A",
+        0.094,
+        -0.307
+      ]
     }
   },
   {
@@ -2898,7 +4233,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_kessin",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2944,9 +4279,36 @@
       "server_text": "くはーっ！このコーヒーとマヨのそれぞれの酸味が奏でるハーモニー！胃にほとばしるオイリーでソリ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.751,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.737,
+      "card_motion": "ac_subaru01_act_kessin",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kessin",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2881
+      ],
+      "state": [
+        "first",
+        null,
+        "kessin",
+        "A",
+        0.179,
+        -0.356
+      ]
     }
   },
   {
@@ -2961,7 +4323,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_normal_w,AC_subaru01_face_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3007,7 +4369,21 @@
       "server_text": "美味い！もう一杯！んつく、んご",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.85,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -3016,7 +4392,24 @@
           "。>！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2571
+      ],
+      "state": [
+        "review",
+        null,
+        "egao02",
+        "F",
+        0.006,
+        0.913
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -3031,7 +4424,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_sakebu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3077,10 +4470,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.718,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.752,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_sakebu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_sakebu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.4225
+      ],
+      "state": [
+        "first",
+        null,
+        "sakebu",
+        "L",
+        0.151,
+        -0.222
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_sakebu"
+      ]
     }
   },
   {
@@ -3141,9 +4565,35 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.911,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2502
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.028,
+        -0.271
+      ]
     }
   },
   {
@@ -3158,7 +4608,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3204,10 +4654,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.71,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.738,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.3791
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "A",
+        0.254,
+        -0.203
+      ]
     }
   },
   {
@@ -3222,7 +4699,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_face_doya",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3268,9 +4745,40 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.933,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.668,
+      "card_motion": "ac_subaru01_act_syosou",
+      "data_motion": "",
+      "motion_d6": [
+        "act_syosou",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2404
+      ],
+      "state": [
+        "wide",
+        null,
+        "doya",
+        "F",
+        0.167,
+        0.934
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_syosou"
+      ]
     }
   },
   {
@@ -3285,7 +4793,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_kanashimu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3331,10 +4839,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.87,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.744,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_kanashimu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kanashimu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.4525
+      ],
+      "state": [
+        "first",
+        null,
+        "kanashimu",
+        "L",
+        0.23,
+        -0.207
+      ]
     }
   },
   {
@@ -3349,7 +4884,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_normal_w,AC_shion01_face_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3395,10 +4930,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.721,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.734,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.4399
+      ],
+      "state": [
+        "wide",
+        null,
+        "nayamu",
+        "F",
+        0.045,
+        0.957
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_nayamu"
+      ]
     }
   },
   {
@@ -3413,7 +4979,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_odoroku,AC_subaru01_face_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3459,9 +5025,40 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.934,
-      "shown": "speaker",
+      "card": "subaru_petelgeuse01",
+      "card_score": 0.624,
+      "card_motion": "ac_subaru_petelgeuse01_act_bikkuri",
+      "data_motion": "",
+      "motion_d6": [
+        "act_bikkuri",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2474
+      ],
+      "state": [
+        "review",
+        "odoroku",
+        "egao02",
+        "F",
+        0.005,
+        0.904
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_bikkuri"
+      ]
     }
   },
   {
@@ -3476,7 +5073,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_sakebu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3484,7 +5081,7 @@
     "msg_character": "シオン",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3522,10 +5119,64 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.718,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.751,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_sakebu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_sakebu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 11.0) -0.1 s from the line's text on st_Stu0v8U-qIg|264.667; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_Stu0v8U-qIg|264.60"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "shion01",
+        "clear",
+        0.4255
+      ],
+      "state": [
+        "first",
+        null,
+        "sakebu",
+        "L",
+        0.143,
+        -0.227
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_sakebu"
+      ]
     }
   },
   {
@@ -3548,7 +5199,7 @@
     "msg_character": "シオン",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3586,10 +5237,59 @@
       "server_text": "どこにハーモニーがあったんですか？なんですが、この、コーヒーとマヨネーズ全然一体とならない感？",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.72,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.756,
       "data_character": "subaru01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.3) -0.1 s from the line's text on st_Stu0v8U-qIg|268.167; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_Stu0v8U-qIg|268.07"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "shion01",
+        "clear",
+        0.4322
+      ],
+      "state": [
+        "first",
+        null,
+        "sakebu",
+        "A",
+        0.151,
+        -0.224
+      ]
     }
   },
   {
@@ -3604,7 +5304,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3650,9 +5350,36 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.753,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.752,
+      "card_motion": "ac_subaru01_act_egao",
+      "data_motion": "",
+      "motion_d6": [
+        "act_egao",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2848
+      ],
+      "state": [
+        "first",
+        null,
+        "egao",
+        "A",
+        0.192,
+        -0.297
+      ]
     }
   },
   {
@@ -3667,7 +5394,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_kessin,AC_subaru01_face_doya",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3713,9 +5440,39 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.761,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.73,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2844
+      ],
+      "state": [
+        "review",
+        "kessin",
+        "doya",
+        "F",
+        0.035,
+        0.908
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   },
   {
@@ -3730,7 +5487,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_face_kanashimu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3776,10 +5533,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.825,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.717,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_kanashimu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kanashimu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.4463
+      ],
+      "state": [
+        "first",
+        null,
+        "kanashimu",
+        "F",
+        0.117,
+        -0.293
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_kanashimu"
+      ]
     }
   },
   {
@@ -3794,7 +5582,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_kangaeru_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3840,9 +5628,40 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.76,
-      "shown": "speaker",
+      "card": "subaru_petelgeuse01",
+      "card_score": 0.712,
+      "card_motion": "ac_subaru_petelgeuse01_act_kangaeru_sanity",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kangaeru_sanity",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2736
+      ],
+      "state": [
+        "first",
+        null,
+        "kangaeru",
+        "L",
+        0.369,
+        -0.242
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru_petelgeuse01_act_kangaeru_sanity"
+      ]
     }
   },
   {
@@ -3857,7 +5676,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_face_kanashimu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3903,8 +5722,22 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.805,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.716,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_kanashimu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kanashimu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -3913,7 +5746,24 @@
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "shion01",
+        "clear",
+        0.4314
+      ],
+      "state": [
+        "first",
+        null,
+        "kanashimu",
+        "F",
+        0.102,
+        -0.326
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_kanashimu"
+      ]
     }
   },
   {
@@ -3928,7 +5778,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3974,8 +5824,22 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.704,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.748,
       "data_character": "subaru01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -3984,7 +5848,24 @@
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "shion01",
+        "clear",
+        0.3978
+      ],
+      "state": [
+        "first",
+        null,
+        "normal02",
+        "F",
+        0.119,
+        -0.246
+      ],
+      "matched_from": [
+        "shion01",
+        ""
+      ]
     }
   },
   {
@@ -3999,7 +5880,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_suneru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -4045,9 +5926,36 @@
       "server_text": "そっか…ちょっと残念だな。せっかく俺が無駄に培ったコーヒースキルが発揮されそうだったのに",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.984,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.86,
+      "card_motion": "ac_subaru01_act_suneru",
+      "data_motion": "AC_subaru01_act_egao",
+      "motion_d6": [
+        "act_suneru",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2763
+      ],
+      "state": [
+        "first",
+        null,
+        "suneru",
+        "A",
+        0.278,
+        -0.337
+      ]
     }
   },
   {
@@ -4062,7 +5970,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_face_kanashimu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -4108,10 +6016,41 @@
       "server_text": "そんなものあるかどうか、怪しい流れではありますが",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.71,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.739,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_kanashimu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kanashimu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.3705
+      ],
+      "state": [
+        "first",
+        null,
+        "kanashimu",
+        "F",
+        0.114,
+        -0.434
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_kanashimu"
+      ]
     }
   },
   {
@@ -4126,7 +6065,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_bikkuri,AC_subaru01_face_odoroku2",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -4134,7 +6073,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -4172,9 +6111,64 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.736,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.687,
+      "card_motion": "ac_subaru01_act_bikkuri",
+      "data_motion": "",
+      "motion_d6": [
+        "act_bikkuri",
+        "confident",
+        1
+      ],
+      "motion_face": "face_odoroku3",
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.2) -0.1 s from the line's text on st_Stu0v8U-qIg|321.167; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_Stu0v8U-qIg|321.03"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "subaru01",
+        "clear",
+        0.3077
+      ],
+      "state": [
+        "combo",
+        "bikkuri",
+        "odoroku2",
+        "F",
+        0.025,
+        0.955
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_bikkuri,AC_subaru01_face_odoroku3"
+      ]
     }
   },
   {
@@ -4189,7 +6183,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_nayamu,AC_shion01_face_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -4235,10 +6229,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.71,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.741,
       "data_character": "subaru01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.3717
+      ],
+      "state": [
+        "review",
+        "nayamu",
+        "egao",
+        "F",
+        0.049,
+        0.883
+      ],
+      "matched_from": [
+        "shion01",
+        ""
+      ]
     }
   },
   {
@@ -4253,7 +6278,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_odoroku,AC_subaru01_face_egao",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -4282,7 +6307,7 @@
           {
             "uniq_id": 66,
             "transition_id": 1,
-            "next_scenario_id": 67,
+            "next_scenario_id": 21475,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -4299,9 +6324,40 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.933,
-      "shown": "speaker",
+      "card": "subaru_petelgeuse01",
+      "card_score": 0.619,
+      "card_motion": "ac_subaru_petelgeuse01_act_bikkuri",
+      "data_motion": "",
+      "motion_d6": [
+        "act_bikkuri",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2528
+      ],
+      "state": [
+        "combo",
+        "odoroku",
+        "egao",
+        "F",
+        0.029,
+        0.931
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_bikkuri"
+      ]
     }
   },
   {
@@ -4316,7 +6372,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru01_act_kessin,AC_subaru01_face_doya",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -4362,9 +6418,37 @@
       "server_text": "約束だ。俺が目を覚ましたら、シオンも一緒に俺が入れたモーニングコーヒーを飲もうぜ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.754,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.73,
+      "card_motion": "ac_subaru01_act_kessin",
+      "data_motion": "AC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "act_kessin",
+        "confident",
+        1
+      ],
+      "motion_face": "face_doya",
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2886
+      ],
+      "state": [
+        "review",
+        null,
+        "doya",
+        "F",
+        0.105,
+        0.885
+      ]
     }
   },
   {
@@ -4379,7 +6463,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_face_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -4425,11 +6509,41 @@
       "server_text": "スバルさん！",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.737,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.723,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_nayamu",
       "data_motion": "AC_subaru01_act_hohoemu",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.4287
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "F",
+        0.039,
+        -0.236
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_nayamu"
+      ]
     }
   },
   {
@@ -4444,7 +6558,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -4490,10 +6604,119 @@
       "server_text": "そうですね……目覚めたとき、私が傍にいられたら、それは、とっても素敵かもしれませんね",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.709,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.767,
       "data_character": "subaru01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.3854
+      ],
+      "state": [
+        "first",
+        null,
+        "normal02",
+        "F",
+        0.143,
+        -0.209
+      ],
+      "matched_from": [
+        "shion01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91202200031475,
+    "scenario_id": 21475,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg159a_prison",
+    "bg_music": "",
+    "se": "",
+    "character": "shion01",
+    "character_image": "",
+    "motion": "AC_shion01_face_nayamu",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――。",
+    "msg_character": "シオン",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 66,
+            "transition_id": 1,
+            "next_scenario_id": 67,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_Stu0v8U-qIg",
+      "t": 334.4,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 334.4-336.2 s that no line held",
+        "after": 66,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "shion01",
+        "clear",
+        0.4509
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "F",
+        0.016,
+        -0.39
+      ],
+      "matched_from": [
+        "subaru01",
+        ""
+      ]
     }
   }
 ]

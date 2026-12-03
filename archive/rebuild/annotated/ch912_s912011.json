@@ -57,6 +57,9 @@
       "server_text": "――旧ロズワール邸（追憶郷）・夜",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.995,
+      "card": null,
+      "card_score": 0.959,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
@@ -66,7 +69,12 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "",
+        "clear",
+        0.4649
+      ]
     }
   },
   {
@@ -127,9 +135,17 @@
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.995,
+      "card": null,
+      "card_score": 0.959,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.4707
+      ]
     }
   },
   {
@@ -173,7 +189,7 @@
           {
             "uniq_id": 3,
             "transition_id": 1,
-            "next_scenario_id": 4,
+            "next_scenario_id": 10507,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -190,9 +206,16 @@
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.986,
+      "card": null,
+      "card_score": 0.962,
       "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.4775
+      ]
     }
   },
   {
@@ -205,9 +228,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_face_ikaru,AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -253,9 +276,41 @@
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.903,
-      "shown": "empty",
+      "card": "citizen_man01",
+      "card_score": 0.782,
+      "data_character": "",
+      "card_motion": "ac_citizen_man01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_man": {
+          "outfit": "citizen_man01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0028
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "F",
+        0.025,
+        -0.353
+      ],
+      "matched_from": [
+        "citizen_man01",
+        "AC_citizen_man01_act_unazuku"
+      ]
     }
   },
   {
@@ -316,10 +371,17 @@
       "server_text": "アルコルが追体験をした『可能性の領域』は彼の想像を絶していた。",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.909,
+      "card": null,
+      "card_score": 0.84,
       "shown": "empty",
       "data_bg_music": "",
       "music": "bgm_adv_battle02_cd2_17",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "open",
+        0.1942
+      ]
     }
   },
   {
@@ -341,8 +403,8 @@
     "msg_text": "レムを失い、復讐鬼となった\nナツキ・スバルの二十年の月日。",
     "msg_character": "",
     "command": [
-      "",
-      "",
+      "wipeout",
+      "wipein",
       ""
     ],
     "branch_list": [
@@ -380,6 +442,8 @@
       "server_text": "レムを失い、復讐鬼となったナツキ・スバルのニ十年の月日。",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 1.0,
+      "card": null,
+      "card_score": 0.003,
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
@@ -389,7 +453,85 @@
           "sub_other"
         ],
         "evidence": "B"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "wipeout",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "other": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "st_8fAXnQ0YXQM",
+                "tB": 148.167,
+                "run": [
+                  144.37,
+                  7.67
+                ],
+                "kind": "ramp",
+                "bubble_held": 7.5,
+                "out_len": 0.37,
+                "in_len": 0.0,
+                "start_vs_wait": -4.02,
+                "type": "other"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "wipein",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "other": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "st_8fAXnQ0YXQM",
+                "tB": 148.167,
+                "run": [
+                  144.37,
+                  7.67
+                ],
+                "kind": "ramp",
+                "bubble_held": 7.5,
+                "out_len": 0.37,
+                "in_len": 0.0,
+                "start_vs_wait": -4.02,
+                "type": "other"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "",
+        "clear",
+        0.5573
+      ]
     }
   },
   {
@@ -402,9 +544,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -412,7 +554,7 @@
     "msg_character": "アルコル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -450,7 +592,7 @@
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.885,
-      "shown": "empty",
+      "shown": "tags",
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -459,7 +601,47 @@
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.7) -0.2 s from the line's text on st_8fAXnQ0YXQM|152.667; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_8fAXnQ0YXQM|152.50"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0151
+      ],
+      "state": [
+        "review",
+        null,
+        "odoroku",
+        "F",
+        0.016,
+        0.585
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -520,9 +702,16 @@
       "server_text": "こみ上げる嫌悪感と吐き気を我慢でアルコルはその場で膝を折った。",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.963,
+      "card": null,
+      "card_score": 0.923,
       "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.3385
+      ]
     }
   },
   {
@@ -535,16 +724,16 @@
     "bg_picture": "adv_bg141a_roswaal",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "subaru_after20y02",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_after20y02_act_hohoemu,AC_subaru_after20y02_face_gekido",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ペテルギウス・ロマネコンティヘの\n憎悪に囚われたスバル。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -583,9 +772,46 @@
       "server_text": "ペテルギウス・ロマネコンティヘの憎悪に囚われたスバル。",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.607,
-      "shown": "empty",
+      "shown": "tags",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 11.3,
+            "sepia": 6.4,
+            "negative": 26.4,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "subaru_after20y02",
+        "scene",
+        0.0218
+      ],
+      "state": [
+        "review",
+        "hohoemu",
+        "gekido",
+        "F",
+        0.122,
+        0.789
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -598,16 +824,16 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "beatrice02",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "荒廃したロズワール邸。\nそこに、ただ一人取り残されていた\nベアトリス。",
-    "msg_character": "ペテルギウス・ロ",
+    "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -646,9 +872,44 @@
       "server_text": "荒廃したロズワール邸。そこに、ただ一人取り残されて",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": null,
-      "shown": "empty",
+      "shown": "tags",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "ペテルギウス・ロ"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_8fAXnQ0YXQM at 168.5: check_boxes.py candidate, 24 of 46 seen on a sheet, all narration (x6-event-manual.md, 6)"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.996,
+            "plain": 30.0,
+            "sepia": 23.7,
+            "negative": 40.4,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "beatrice02",
+        "scene",
+        0.0381
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -661,16 +922,16 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_act_ikaru02,AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "これは、お前が作り出した\n可能性の領域』なのか……？",
+    "msg_text": "これは、お前が作り出した\n『可能性の領域』なのか……？",
     "msg_character": "アルコル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -709,9 +970,61 @@
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.654,
-      "shown": "empty",
+      "card": "citizen_man01",
+      "card_score": 0.768,
+      "data_character": "",
+      "card_motion": "ac_citizen_man01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_man": {
+          "outfit": "citizen_man01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "これは、お前が作り出した\n可能性の領域』なのか……？",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0035
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru02",
+        "L",
+        0.243,
+        -0.325
+      ],
+      "matched_from": [
+        "citizen_man01",
+        "AC_citizen_man01_act_unazuku"
+      ]
     }
   },
   {
@@ -724,7 +1037,7 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tesera01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -772,9 +1085,37 @@
       "server_text": "アルコルの問いかけに、ティセラは小さく領いた。",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.969,
-      "shown": "empty",
+      "card": "tesera01",
+      "card_score": 0.901,
+      "data_character": "",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "tesera": {
+          "outfit": "tesera01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "tesera01",
+        "clear",
+        0.609
+      ],
+      "state": [
+        "tie",
+        null,
+        "normal",
+        "L",
+        0.006,
+        0.954
+      ]
     }
   },
   {
@@ -787,9 +1128,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tesera01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tesera01_act_hohoemu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -835,9 +1176,37 @@
       "server_text": "あたしが放出したマナによって生み出された可能性という意味では、その表現は",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.969,
-      "shown": "empty",
+      "card": "tesera01",
+      "card_score": 0.874,
+      "data_character": "",
+      "card_motion": "ac_tesera01_act_hohoemu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_hohoemu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "tesera": {
+          "outfit": "tesera01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5926
+      ],
+      "state": [
+        "tie",
+        null,
+        "unazuku",
+        "A",
+        0.006,
+        0.953
+      ]
     }
   },
   {
@@ -850,9 +1219,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_face_ikaru,AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -898,9 +1267,26 @@
       "server_text": "――一俺への、あてつけか？",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.915,
-      "shown": "empty",
+      "shown": "tags",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0029
+      ],
+      "state": [
+        "wide",
+        null,
+        "ikaru",
+        "F",
+        0.057,
+        0.976
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -913,9 +1299,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -961,9 +1347,41 @@
       "server_text": "――あの男",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.875,
-      "shown": "empty",
+      "card": "citizen_man01",
+      "card_score": 0.789,
+      "data_character": "",
+      "card_motion": "ac_citizen_man01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_man": {
+          "outfit": "citizen_man01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0031
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "F",
+        0.046,
+        -0.328
+      ],
+      "matched_from": [
+        "citizen_man01",
+        "AC_citizen_man01_act_unazuku"
+      ]
     }
   },
   {
@@ -976,9 +1394,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1024,9 +1442,41 @@
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.892,
-      "shown": "empty",
+      "card": "citizen_man01",
+      "card_score": 0.758,
+      "data_character": "",
+      "card_motion": "ac_citizen_man01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "confident",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_man": {
+          "outfit": "citizen_man01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0012
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "F",
+        0.061,
+        -0.377
+      ],
+      "matched_from": [
+        "citizen_man01",
+        "AC_citizen_man01_act_unazuku"
+      ]
     }
   },
   {
@@ -1039,9 +1489,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_face_zityou_w,AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1087,9 +1537,41 @@
       "server_text": "全てを失い、ペテルギウスの悪夢にそれ以外の",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.875,
-      "shown": "empty",
+      "card": "citizen_man01",
+      "card_score": 0.797,
+      "data_character": "",
+      "card_motion": "ac_citizen_man01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_man": {
+          "outfit": "citizen_man01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0004
+      ],
+      "state": [
+        "wide",
+        null,
+        "zityou",
+        "F",
+        0.021,
+        0.964
+      ],
+      "matched_from": [
+        "citizen_man01",
+        "AC_citizen_man01_act_unazuku"
+      ]
     }
   },
   {
@@ -1150,9 +1632,17 @@
       "server_text": "違いがあるとすれば、その怒りの矛自分自身に向けたのがアルコル。",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.962,
+      "card": null,
+      "card_score": 0.923,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "bgm_adv_kinpaku01_cd2_23",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.3652
+      ]
     }
   },
   {
@@ -1213,9 +1703,17 @@
       "server_text": "ペテルギウスに向け続けたのか、この世界の、復警者スバルだ。",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.953,
+      "card": null,
+      "card_score": 0.919,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.3499
+      ]
     }
   },
   {
@@ -1276,9 +1774,16 @@
       "server_text": "しかし、アルコルにはわかる。その違いは、大した差ではないのだ",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.964,
+      "card": null,
+      "card_score": 0.925,
       "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.4029
+      ]
     }
   },
   {
@@ -1291,16 +1796,16 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "subaru_after20y02",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_after20y02_face_gekido",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "この世界のスバルは、無鉄砲な復讐に\n身をやつすことによって、自分自身をも、\n罰しているつもりになっている。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1339,11 +1844,48 @@
       "server_text": "――の世究のスバルは、無鉄砲な優警身をやつすことによって、自分自身割しているつもりになっている。",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": null,
-      "shown": "narration",
+      "shown": "tags",
       "data_character": "subaru01",
       "data_motion": "AC_subaru01_act_odoroku",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 10.6,
+            "sepia": 4.9,
+            "negative": 26.5,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "subaru_after20y02",
+        "scene",
+        0.0023
+      ],
+      "state": [
+        "first",
+        null,
+        "gekido",
+        "F",
+        0.097,
+        -0.426
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -1356,7 +1898,7 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "subaru_after20y02",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -1365,7 +1907,7 @@
     "msg_text": "ペテルギウスを殺すことが贖いの道だと、\nナツキ・スバル自身を裁いているのだ。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1404,10 +1946,47 @@
       "server_text": "ペテルギウスを殺すことが購いの道ナツキ・スバル自身を裁いているの",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": null,
-      "shown": "narration",
+      "shown": "tags",
       "data_character": "subaru01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 10.6,
+            "sepia": 4.9,
+            "negative": 26.5,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "subaru_after20y02",
+        "scene",
+        0.0009
+      ],
+      "state": [
+        "first",
+        null,
+        "gekido",
+        "F",
+        0.096,
+        -0.427
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -1420,7 +1999,7 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "subaru_after20y02",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -1429,7 +2008,7 @@
     "msg_text": "二十年の歳月を経たあの姿が、\nあの変化が、アルコルには\n彼がかぶった仮面と同種のものに思えた。",
     "msg_character": "",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -1468,9 +2047,46 @@
       "server_text": "――干年の成月を経にめの姿があの変化が、アルコルには彼がかぶった仮面と同種のものに思",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": null,
-      "shown": "empty",
+      "shown": "tags",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 10.6,
+            "sepia": 4.9,
+            "negative": 26.5,
+            "samples": "4/4"
+          }
+        }
+      ],
+      "tags": [
+        "subaru_after20y02",
+        "scene",
+        0.0013
+      ],
+      "state": [
+        "first",
+        null,
+        "gekido",
+        "F",
+        0.095,
+        -0.428
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -1483,16 +2099,16 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_act_ikaru02,AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――趣味が、悪すぎるぜ",
     "msg_character": "アルコル",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -1531,9 +2147,54 @@
       "server_text": "――趣味が、悪すぎるぜ",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.665,
-      "shown": "empty",
+      "card": "citizen_man01",
+      "card_score": 0.775,
+      "data_character": "",
+      "card_motion": "ac_citizen_man01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_man": {
+          "outfit": "citizen_man01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0065
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru02",
+        "A",
+        0.114,
+        -0.429
+      ],
+      "matched_from": [
+        "citizen_man01",
+        "AC_citizen_man01_act_unazuku"
+      ]
     }
   },
   {
@@ -1546,9 +2207,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tesera01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tesera01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1594,9 +2255,32 @@
       "server_text": "あたしのマナを奪った忘霊が逃げ込んだ『可能性の領域』と",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.965,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
+      "outfit_vote": {
+        "tesera": {
+          "outfit": "tesera01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5835
+      ],
+      "state": [
+        "tie",
+        null,
+        "unazuku",
+        "A",
+        0.01,
+        0.955
+      ],
+      "matched_from": [
+        "tesera01",
+        ""
+      ]
     }
   },
   {
@@ -1609,7 +2293,7 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tesera01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -1657,9 +2341,28 @@
       "server_text": "今アルコルがこの可能性を追体験していることに関係はない",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.966,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
+      "outfit_vote": {
+        "tesera": {
+          "outfit": "tesera01"
+        }
+      },
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5713
+      ],
+      "state": [
+        "tie",
+        null,
+        "unazuku",
+        "A",
+        0.004,
+        0.953
+      ]
     }
   },
   {
@@ -1672,9 +2375,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_act_unazuku,AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1720,9 +2423,41 @@
       "server_text": "たまたま、か",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.847,
-      "shown": "empty",
+      "card": "citizen_man01",
+      "card_score": 0.792,
+      "data_character": "",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_man": {
+          "outfit": "citizen_man01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0179
+      ],
+      "state": [
+        "review",
+        null,
+        "unazuku",
+        "A",
+        0.0,
+        0.906
+      ],
+      "matched_from": [
+        "citizen_man01",
+        ""
+      ]
     }
   },
   {
@@ -1735,9 +2470,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_act_utsumuku,AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1783,9 +2518,26 @@
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.914,
-      "shown": "empty",
+      "shown": "tags",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0013
+      ],
+      "state": [
+        "first",
+        null,
+        "utsumuku",
+        "A",
+        0.13,
+        -0.417
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -1798,9 +2550,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tesera01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tesera01_face_shinpai",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1846,9 +2598,32 @@
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.964,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
+      "outfit_vote": {
+        "tesera": {
+          "outfit": "tesera01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5676
+      ],
+      "state": [
+        "first",
+        null,
+        "shinpai",
+        "F",
+        0.117,
+        -0.238
+      ],
+      "matched_from": [
+        "tesera01",
+        ""
+      ]
     }
   },
   {
@@ -1861,13 +2636,13 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_face_normal02_w,AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "大丈夫だ。\nこんなところでも幼女に\n気を遣われるつもりはない",
+    "msg_text": "――大丈夫だ。\nこんなところでも幼女に\n気を遣われるつもりはない",
     "msg_character": "アルコル",
     "command": [
       "",
@@ -1909,9 +2684,48 @@
       "server_text": "――大丈夫だ。こんなところでも幼女に気を遅われるつもりはない",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.903,
-      "shown": "empty",
+      "card": "citizen_man01",
+      "card_score": 0.816,
+      "data_character": "",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_man": {
+          "outfit": "citizen_man01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "大丈夫だ。\nこんなところでも幼女に\n気を遣われるつもりはない",
+        "classes": [
+          "ins_other"
+        ],
+        "evidence": "Q"
+      },
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0033
+      ],
+      "state": [
+        "first",
+        null,
+        "normal02",
+        "F",
+        0.034,
+        -0.368
+      ],
+      "matched_from": [
+        "citizen_man01",
+        ""
+      ]
     }
   },
   {
@@ -1924,9 +2738,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tesera01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tesera01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -1972,9 +2786,32 @@
       "server_text": "あたしは幼体の精霊じゃないので、幼女という表現は不適格は",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.963,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
+      "outfit_vote": {
+        "tesera": {
+          "outfit": "tesera01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5707
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.075,
+        -0.281
+      ],
+      "matched_from": [
+        "tesera01",
+        ""
+      ]
     }
   },
   {
@@ -1987,7 +2824,7 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tesera01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -2035,7 +2872,13 @@
       "server_text": "最も相応しい表現は、れでいー",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.968,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
+      "outfit_vote": {
+        "tesera": {
+          "outfit": "tesera01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -2044,7 +2887,20 @@
           "rep_other"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5744
+      ],
+      "state": [
+        "tie",
+        null,
+        "unazuku",
+        "A",
+        0.008,
+        0.954
+      ]
     }
   },
   {
@@ -2057,7 +2913,7 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tesera01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -2105,9 +2961,28 @@
       "server_text": "――きりっ",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.966,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
+      "outfit_vote": {
+        "tesera": {
+          "outfit": "tesera01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5576
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.06,
+        -0.343
+      ]
     }
   },
   {
@@ -2120,9 +2995,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2168,9 +3043,26 @@
       "server_text": "なんでもいいから、その忘霊の気配とやらを追ってくれこ",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.91,
-      "shown": "empty",
+      "shown": "tags",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0045
+      ],
+      "state": [
+        "tie",
+        null,
+        "normal",
+        "L",
+        0.005,
+        0.976
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -2183,9 +3075,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_face_zityou_w,AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2231,9 +3123,41 @@
       "server_text": "――刻も早く、ここを出たい",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.828,
-      "shown": "empty",
+      "card": "citizen_man01",
+      "card_score": 0.787,
+      "data_character": "",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_man": {
+          "outfit": "citizen_man01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0067
+      ],
+      "state": [
+        "first",
+        null,
+        "zityou",
+        "F",
+        0.024,
+        -0.4
+      ],
+      "matched_from": [
+        "citizen_man01",
+        ""
+      ]
     }
   },
   {
@@ -2246,9 +3170,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tesera01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tesera01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2294,9 +3218,32 @@
       "server_text": "――あっち",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.962,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
+      "outfit_vote": {
+        "tesera": {
+          "outfit": "tesera01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5719
+      ],
+      "state": [
+        "wide",
+        null,
+        "unazuku",
+        "A",
+        0.014,
+        0.955
+      ],
+      "matched_from": [
+        "tesera01",
+        ""
+      ]
     }
   },
   {
@@ -2318,8 +3265,8 @@
     "msg_text": "――旧アーラム村近くの森（追憶郷）",
     "msg_character": "",
     "command": [
-      "",
-      "",
+      "wipeout",
+      "wipein",
       "wait,1800<br>se,ghost_vo_cmn01"
     ],
     "branch_list": [
@@ -2340,7 +3287,7 @@
           {
             "uniq_id": 37,
             "transition_id": 1,
-            "next_scenario_id": 38,
+            "next_scenario_id": 60548,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2357,6 +3304,8 @@
       "server_text": "――旧アーラム村近くの森（追憶郷）",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.964,
+      "card": null,
+      "card_score": 0.924,
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
@@ -2377,8 +3326,73 @@
         "",
         ""
       ],
-      "data_se_field": "ghost_vo_cmn01",
       "commands": [
+        {
+          "slot": 0,
+          "command": "wipeout",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "other": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "st_8fAXnQ0YXQM",
+                "tB": 297.0,
+                "run": [
+                  293.47,
+                  1.17
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.43,
+                "out_len": 0.47,
+                "in_len": 0.43,
+                "start_vs_wait": -0.51,
+                "type": "other"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "wipein",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "other": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "st_8fAXnQ0YXQM",
+                "tB": 297.0,
+                "run": [
+                  293.47,
+                  1.17
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.43,
+                "out_len": 0.47,
+                "in_len": 0.43,
+                "start_vs_wait": -0.51,
+                "type": "other"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,1800",
@@ -2407,6 +3421,12 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
+      ],
+      "data_se_field": "ghost_vo_cmn01",
+      "tags": [
+        "",
+        "clear",
+        0.4141
       ]
     }
   },
@@ -2420,9 +3440,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_face_ikaru,AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2468,7 +3488,22 @@
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.897,
-      "shown": "empty",
+      "card": "citizen_man01",
+      "card_score": 0.779,
+      "data_character": "",
+      "card_motion": "ac_citizen_man01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_man": {
+          "outfit": "citizen_man01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -2477,7 +3512,24 @@
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0009
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "F",
+        0.051,
+        -0.365
+      ],
+      "matched_from": [
+        "citizen_man01",
+        "AC_citizen_man01_act_unazuku"
+      ]
     }
   },
   {
@@ -2490,9 +3542,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tesera01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tesera01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2538,9 +3590,32 @@
       "server_text": "――待って",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.964,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
+      "outfit_vote": {
+        "tesera": {
+          "outfit": "tesera01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5737
+      ],
+      "state": [
+        "wide",
+        null,
+        "unazuku",
+        "A",
+        0.013,
+        0.954
+      ],
+      "matched_from": [
+        "tesera01",
+        ""
+      ]
     }
   },
   {
@@ -2553,9 +3628,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_act_tameiki,AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2601,9 +3676,41 @@
       "server_text": "なぜだ？",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.902,
-      "shown": "empty",
+      "card": "citizen_man01",
+      "card_score": 0.761,
+      "data_character": "",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_man": {
+          "outfit": "citizen_man01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0058
+      ],
+      "state": [
+        "review",
+        null,
+        "tameiki",
+        "A",
+        0.0,
+        0.863
+      ],
+      "matched_from": [
+        "citizen_man01",
+        ""
+      ]
     }
   },
   {
@@ -2616,9 +3723,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tesera01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tesera01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2647,7 +3754,7 @@
           {
             "uniq_id": 41,
             "transition_id": 1,
-            "next_scenario_id": 42,
+            "next_scenario_id": 24379,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2664,7 +3771,13 @@
       "server_text": "この先、マナが大きすぎる。こんな一力所に集中してい",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.959,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
+      "outfit_vote": {
+        "tesera": {
+          "outfit": "tesera01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -2673,7 +3786,24 @@
           "sub_other"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5907
+      ],
+      "state": [
+        "wide",
+        null,
+        "tameiki",
+        "A",
+        0.013,
+        0.954
+      ],
+      "matched_from": [
+        "tesera01",
+        ""
+      ]
     }
   },
   {
@@ -2734,6 +3864,8 @@
       "server_text": "ティセラの注意に従って、アルコル！繁みの陰から、忘霊が消",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 1.0,
+      "card": null,
+      "card_score": 0.002,
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
@@ -2777,6 +3909,11 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
+      ],
+      "tags": [
+        "",
+        "clear",
+        0.5578
       ]
     }
   },
@@ -2790,17 +3927,17 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_act_ikaru02,AC_alcor01_face_odoroku,AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "あれは……！",
     "msg_character": "アルコル",
     "command": [
-      "",
-      "",
+      "wipeout",
+      "wipein",
       ""
     ],
     "branch_list": [
@@ -2838,7 +3975,21 @@
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.652,
-      "shown": "empty",
+      "card": "citizen_man01",
+      "card_score": 0.783,
+      "data_character": "",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_man": {
+          "outfit": "citizen_man01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -2847,7 +3998,97 @@
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "wipeout",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "other": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "st_8fAXnQ0YXQM",
+                "tB": 333.0,
+                "run": [
+                  330.87,
+                  1.57
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.2,
+                "out_len": 0.57,
+                "in_len": 0.43,
+                "start_vs_wait": 4.38,
+                "type": "other"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "wipein",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "other": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "st_8fAXnQ0YXQM",
+                "tB": 333.0,
+                "run": [
+                  330.87,
+                  1.57
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.2,
+                "out_len": 0.57,
+                "in_len": 0.43,
+                "start_vs_wait": 4.38,
+                "type": "other"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0205
+      ],
+      "state": [
+        "combo",
+        "ikaru02",
+        "odoroku",
+        "F",
+        0.031,
+        0.964
+      ],
+      "matched_from": [
+        "citizen_man01",
+        ""
+      ]
     }
   },
   {
@@ -2860,9 +4101,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "bgm_adv_kinpaku03_cd2_21",
     "se": "bossghost_vo_atk01",
-    "character": "",
+    "character": "bossghost01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_bossghost01_act_houkou",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -2870,7 +4111,7 @@
     "msg_character": "夢喰らい",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -2945,7 +4186,7 @@
       "choices": [],
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": null,
-      "shown": "empty",
+      "shown": "tags",
       "pre_wiki": {
         "gain_points": [
           [
@@ -2974,7 +4215,47 @@
       "se_onset": {
         "video": "st_8fAXnQ0YXQM",
         "offset": -0.03
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.2) -0.2 s from the line's text on st_8fAXnQ0YXQM|338.667; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_8fAXnQ0YXQM|338.43"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "bossghost01",
+        "clear",
+        0.1821
+      ],
+      "state": [
+        "first",
+        null,
+        "houkou",
+        "A",
+        0.075,
+        -0.419
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
     }
   },
   {
@@ -2987,17 +4268,17 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tesera01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tesera01_face_shinpai",
     "voice": "",
     "video": "",
     "talk_chara": "0",
     "msg_text": "まずい。\nあたしのマナの気配を、逆に探知された",
     "msg_character": "ティセラ",
     "command": [
-      "",
-      "",
+      "wipeout",
+      "wipein",
       ""
     ],
     "branch_list": [
@@ -3035,7 +4316,13 @@
       "server_text": "ますい。あたしのマナの気配を、逆に探知さこ",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.969,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
+      "outfit_vote": {
+        "tesera": {
+          "outfit": "tesera01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -3044,7 +4331,97 @@
           "dakuten"
         ],
         "evidence": "B"
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "wipeout",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "other": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "st_8fAXnQ0YXQM",
+                "tB": 344.0,
+                "run": [
+                  341.87,
+                  1.53
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.2,
+                "out_len": 0.6,
+                "in_len": 0.43,
+                "start_vs_wait": -0.14,
+                "type": "other"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "wipein",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "other": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "st_8fAXnQ0YXQM",
+                "tB": 344.0,
+                "run": [
+                  341.87,
+                  1.53
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.2,
+                "out_len": 0.6,
+                "in_len": 0.43,
+                "start_vs_wait": -0.14,
+                "type": "other"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5555
+      ],
+      "state": [
+        "first",
+        null,
+        "shinpai",
+        "F",
+        0.11,
+        -0.241
+      ],
+      "matched_from": [
+        "tesera01",
+        ""
+      ]
     }
   },
   {
@@ -3057,13 +4434,13 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_face_ikaru,AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "な！？\nどうすればー",
+    "msg_text": "な！？\nどうすれば――",
     "msg_character": "アルコル",
     "command": [
       "",
@@ -3105,9 +4482,48 @@
       "server_text": "な！？どうすればー",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.893,
-      "shown": "empty",
+      "card": "citizen_man01",
+      "card_score": 0.784,
+      "data_character": "",
+      "card_motion": "ac_citizen_man01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_man": {
+          "outfit": "citizen_man01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "な！？\nどうすればー",
+        "classes": [
+          "rep_other"
+        ],
+        "evidence": "Q"
+      },
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0024
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "F",
+        0.044,
+        -0.325
+      ],
+      "matched_from": [
+        "citizen_man01",
+        "AC_citizen_man01_act_unazuku"
+      ]
     }
   },
   {
@@ -3120,9 +4536,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tesera01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tesera01_face_komatta",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3168,7 +4584,13 @@
       "server_text": "今のあたしたちで、どうにかできる相手じゃない",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.965,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
+      "outfit_vote": {
+        "tesera": {
+          "outfit": "tesera01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -3177,7 +4599,24 @@
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5178
+      ],
+      "state": [
+        "wide",
+        null,
+        "komatta",
+        "F",
+        0.153,
+        0.95
+      ],
+      "matched_from": [
+        "tesera01",
+        ""
+      ]
     }
   },
   {
@@ -3190,9 +4629,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tesera01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tesera01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3238,9 +4677,32 @@
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.967,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
+      "outfit_vote": {
+        "tesera": {
+          "outfit": "tesera01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5574
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.054,
+        -0.325
+      ],
+      "matched_from": [
+        "tesera01",
+        ""
+      ]
     }
   },
   {
@@ -3253,9 +4715,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_face_ikaru,AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3301,9 +4763,41 @@
       "server_text": "至ってシンプルな作戦方針は大歓迎",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.787,
-      "shown": "empty",
+      "card": "citizen_man01",
+      "card_score": 0.782,
+      "data_character": "",
+      "card_motion": "ac_citizen_man01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_man": {
+          "outfit": "citizen_man01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0013
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "F",
+        0.051,
+        -0.363
+      ],
+      "matched_from": [
+        "citizen_man01",
+        "AC_citizen_man01_act_unazuku"
+      ]
     }
   },
   {
@@ -3325,8 +4819,8 @@
     "msg_text": "アルコルはティセラを抱え上げて、\nやってきた方向へと走り出した。",
     "msg_character": "",
     "command": [
-      "",
-      "",
+      "wipeout",
+      "wipein",
       ""
     ],
     "branch_list": [
@@ -3364,9 +4858,90 @@
       "server_text": "アルコルはティセラを抱え上げて、やってきた方向へと走り",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.961,
+      "card": null,
+      "card_score": 0.924,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "wipeout",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "other": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "st_8fAXnQ0YXQM",
+                "tB": 365.167,
+                "run": [
+                  362.47,
+                  1.17
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.43,
+                "out_len": 0.43,
+                "in_len": 0.43,
+                "start_vs_wait": -0.3,
+                "type": "other"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 1,
+          "command": "wipein",
+          "class": "wipe_mid",
+          "confidence": "medium",
+          "evidence": {
+            "note": "1 of 1 sightings show the fade",
+            "context": "mid",
+            "wipe_types": {
+              "other": 1
+            },
+            "prefab": null,
+            "wipein_slot_note": "slot 1: the picture comes back with the new card already in place (docs/notes/d4-junction-wipes.md)",
+            "prefab_note": "not assigned: black fade assumed; the recordings show sweep / patchy / fade looks, none matched to a prefab",
+            "sightings": [
+              {
+                "video": "st_8fAXnQ0YXQM",
+                "tB": 365.167,
+                "run": [
+                  362.47,
+                  1.17
+                ],
+                "kind": "ramp",
+                "bubble_held": 0.43,
+                "out_len": 0.43,
+                "in_len": 0.43,
+                "start_vs_wait": -0.3,
+                "type": "other"
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "",
+        "clear",
+        0.3848
+      ]
     }
   },
   {
@@ -3379,9 +4954,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "tesera01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_tesera01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3427,9 +5002,32 @@
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.969,
-      "shown": "empty",
+      "shown": "speaker",
+      "data_character": "",
+      "outfit_vote": {
+        "tesera": {
+          "outfit": "tesera01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "tesera01",
+        "clear",
+        0.5886
+      ],
+      "state": [
+        "tie",
+        null,
+        "tameiki",
+        "A",
+        0.008,
+        0.954
+      ],
+      "matched_from": [
+        "tesera01",
+        ""
+      ]
     }
   },
   {
@@ -3442,9 +5040,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_face_utsumuku,AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3490,9 +5088,40 @@
       "server_text": "いや、俺がお前を抱えて",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.663,
-      "shown": "empty",
+      "card": "citizen_man01",
+      "card_score": 0.791,
+      "data_character": "",
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_man": {
+          "outfit": "citizen_man01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0053
+      ],
+      "state": [
+        "review",
+        null,
+        "utsumuku",
+        "F",
+        0.001,
+        0.725
+      ],
+      "matched_from": [
+        "citizen_man01",
+        ""
+      ]
     }
   },
   {
@@ -3505,9 +5134,9 @@
     "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
-    "character": "",
+    "character": "alcor01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_alcor01_face_ikaru,AC_alcor01_option01_off",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -3516,7 +5145,7 @@
     "command": [
       "",
       "",
-      "wait,4300<br>se,magic_cmn02"
+      "quake,cardquake<br>wait,4300<br>se,magic_cmn02"
     ],
     "branch_list": [
       {
@@ -3553,7 +5182,22 @@
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 0.905,
-      "shown": "empty",
+      "card": "citizen_man01",
+      "card_score": 0.781,
+      "data_character": "",
+      "card_motion": "ac_citizen_man01_act_unazuku",
+      "data_motion": "",
+      "motion_d6": [
+        "act_unazuku",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "citizen_man": {
+          "outfit": "citizen_man01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
@@ -3566,8 +5210,23 @@
         "",
         ""
       ],
-      "data_se_field": "magic_cmn02",
       "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 10.9) +2.8 s from the line's text on st_8fAXnQ0YXQM|383.000; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_8fAXnQ0YXQM|385.77"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,4300",
@@ -3596,6 +5255,24 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
+      ],
+      "data_se_field": "magic_cmn02",
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0033
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "F",
+        0.065,
+        -0.325
+      ],
+      "matched_from": [
+        "citizen_man01",
+        "AC_citizen_man01_act_unazuku"
       ]
     }
   },
@@ -3657,6 +5334,8 @@
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 1.0,
+      "card": null,
+      "card_score": 0,
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
@@ -3667,7 +5346,12 @@
           "。>、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "",
+        "clear",
+        0.2054
+      ]
     }
   },
   {
@@ -3728,9 +5412,22 @@
       "server_text": "――一しゃらんら",
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 1.0,
-      "shown": "empty",
+      "card": null,
+      "card_score": 0,
+      "shown": "tags",
+      "data_character": "",
+      "outfit_vote": {
+        "tesera": {
+          "outfit": "tesera01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.2054
+      ]
     }
   },
   {
@@ -3791,9 +5488,250 @@
       "server_text": null,
       "data_bg": "adv_bg066a_roswaal",
       "bg_score": 1.0,
+      "card": null,
+      "card_score": 0,
       "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "",
+        "clear",
+        0.2054
+      ]
+    }
+  },
+  {
+    "uniq_id": 91201100020507,
+    "scenario_id": 10507,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg066c_roswaal_20later",
+    "bg_music": "",
+    "se": "",
+    "character": "tesera01",
+    "character_image": "",
+    "motion": "AC_tesera01_act_unazuku",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――――",
+    "msg_character": "ティセラ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 3,
+            "transition_id": 1,
+            "next_scenario_id": 4,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_8fAXnQ0YXQM",
+      "t": 136.07,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 136.07-137.8 s that no line held",
+        "after": 3,
+        "branch": 0
+      },
+      "tags": [
+        "tesera01",
+        "clear",
+        0.2477
+      ],
+      "shown": "tags",
+      "state": [
+        "tie",
+        null,
+        "unazuku",
+        "A",
+        0.009,
+        0.957
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91201100070548,
+    "scenario_id": 60548,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg103c_forest",
+    "bg_music": "",
+    "se": "",
+    "character": "ghost01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――！",
+    "msg_character": "忘黒",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 37,
+            "transition_id": 1,
+            "next_scenario_id": 38,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_8fAXnQ0YXQM",
+      "t": 300.87,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 300.87-302.53 s that no line held",
+        "after": 37,
+        "branch": 0
+      },
+      "tags": [
+        "ghost01",
+        "scene",
+        0.0448
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.217,
+        -0.341
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91201100034379,
+    "scenario_id": 24379,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg103c_forest",
+    "bg_music": "",
+    "se": "",
+    "character": "alcor01",
+    "character_image": "",
+    "motion": "AC_alcor01_act_utsumuku,AC_alcor01_option01_off",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "アルコル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 41,
+            "transition_id": 1,
+            "next_scenario_id": 42,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_8fAXnQ0YXQM",
+      "t": 317.73,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 317.73-319.47 s that no line held",
+        "after": 41,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "alcor01",
+        "scene",
+        0.0041
+      ],
+      "state": [
+        "tie",
+        null,
+        "utsumuku",
+        "A",
+        0.0,
+        0.977
+      ],
+      "matched_from": [
+        "tesera01",
+        ""
+      ]
     }
   }
 ]

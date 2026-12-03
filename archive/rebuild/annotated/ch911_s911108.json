@@ -57,6 +57,8 @@
       "server_text": "追憶郷にてー",
       "data_bg": "adv_bg001_black",
       "bg_score": 1.0,
+      "card": null,
+      "card_score": 0,
       "shown": "empty",
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
@@ -66,7 +68,12 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "",
+        "clear",
+        0.5574
+      ]
     }
   },
   {
@@ -89,7 +96,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -127,6 +134,9 @@
       "server_text": "突如目の前に広がお不々。そして、それらがなぎ倒される垂音スバルの耳に届いた。",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.985,
+      "card": null,
+      "card_score": 0.954,
+      "empty_settled": true,
       "shown": "empty",
       "data_bg_music": "",
       "music": "bgm_adv_kinpaku05_cd1_19",
@@ -135,7 +145,35 @@
       "se_onset": {
         "video": "st_U8AMljMeuaw",
         "offset": -0.43
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 14.1) -0.7 s from the line's text on st_U8AMljMeuaw|12.500; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_U8AMljMeuaw|11.80"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "",
+        "clear",
+        0.4677
+      ]
     }
   },
   {
@@ -150,7 +188,7 @@
     "se": "collapse_house01",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -196,14 +234,45 @@
       "server_text": "この音、気配、嫌な予感がビンビンしてくるな",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.985,
-      "shown": "speaker",
+      "card": "subaru01",
+      "card_score": 0.907,
+      "card_motion": "ac_subaru01_act_kandou_kuzu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kandou_kuzu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
       "se_onset": {
         "video": "st_U8AMljMeuaw",
         "offset": -0.36
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2021
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.036,
+        -0.324
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_kandou_kuzu"
+      ]
     }
   },
   {
@@ -218,7 +287,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_face_ikaru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -264,10 +333,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.777,
       "data_character": "subaru01",
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.4965
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "F",
+        0.088,
+        -0.243
+      ],
+      "matched_from": [
+        "shion01",
+        ""
+      ]
     }
   },
   {
@@ -282,7 +382,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_face_kanashimu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -328,8 +428,22 @@
       "server_text": "どうやら以前受けた干渉の影響で、またしてもスバルさんの記憶の奥底からズモモモっとおぞましいものが",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.766,
       "data_character": "subaru01",
+      "card_motion": "ac_shion01_act_kanashimu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_kanashimu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -338,7 +452,24 @@
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "shion01",
+        "clear",
+        0.4332
+      ],
+      "state": [
+        "first",
+        null,
+        "kanashimu",
+        "F",
+        0.11,
+        -0.411
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_kanashimu"
+      ]
     }
   },
   {
@@ -351,9 +482,9 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
-    "character": "petelgeuse01",
+    "character": "petelgeuse_undead01",
     "character_image": "",
-    "motion": "AC_petelgeuse01_act_egao",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -399,7 +530,7 @@
       "server_text": "アアアアアア……アイ……愛イイイワタ、ワタシを……愛イイイ！",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "subaru01\npetelgeuse01",
       "data_motion": "\nAC_petelgeuse01_act_egao",
       "data_bg_music": "",
@@ -410,6 +541,13 @@
           "src"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "character": "petelgeuse01",
+          "motion": "AC_petelgeuse01_act_egao"
+        },
+        "reason": "frame sheet of the 56 unmatched lines (umg911): petelgeuse_undead01 is on screen (the matcher's own tried card / the speaker); the build carried a neighbouring card; motion cleared. Left as published: two-person pairs (911021:33, 911067:23, 911095:49), the children trio 911153:22, the silhouette 911161:6"
       }
     }
   },
@@ -425,7 +563,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_ikaru",
+    "motion": "AC_subaru01_act_syosou",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -433,7 +571,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -471,11 +609,60 @@
       "server_text": "ペテルギウス！てめえーどんだけしつこいんだよ、クソ野郎",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.939,
-      "shown": "speaker",
-      "data_character": "subaru01\npetelgeuse01",
+      "card": "subaru01",
+      "card_score": 0.786,
+      "card_motion": "ac_subaru01_act_syosou",
       "data_motion": "AC_subaru01_act_ikaru\n",
+      "motion_d6": [
+        "act_syosou",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\npetelgeuse01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.5) -0.3 s from the line's text on st_U8AMljMeuaw|39.833; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_U8AMljMeuaw|39.53"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "subaru01",
+        "clear",
+        0.1976
+      ],
+      "state": [
+        "first",
+        null,
+        "syosou",
+        "A",
+        0.107,
+        -0.396
+      ]
     }
   },
   {
@@ -488,7 +675,7 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
-    "character": "petelgeuse01",
+    "character": "petelgeuse_undead01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -536,11 +723,17 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "subaru01\npetelgeuse01",
       "data_motion": "AC_subaru01_act_ikaru\n",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "petelgeuse01"
+        },
+        "reason": "frame sheet of the 56 unmatched lines (umg911): petelgeuse_undead01 is on screen (the matcher's own tried card / the speaker); the build carried a neighbouring card; motion cleared. Left as published: two-person pairs (911021:33, 911067:23, 911095:49), the children trio 911153:22, the silhouette 911161:6"
+      }
     }
   },
   {
@@ -555,7 +748,7 @@
     "se": "",
     "character": "shion01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_shion01_act_tutorial,AC_shion01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -601,10 +794,41 @@
       "server_text": "あの方、きっちり、ばっちり正気を失った状態で再現されています。気を付けてくださいね",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "card": "shion01",
+      "card_score": 0.793,
       "data_character": "subaru01\npetelgeuse01",
+      "card_motion": "ac_shion01_act_shinitakunai",
+      "data_motion": "",
+      "motion_d6": [
+        "act_shinitakunai",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "shion": {
+          "outfit": "shion01"
+        }
+      },
       "data_bg_music": "bgm_adv_kinpaku01_cd2_23",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "shion01",
+        "clear",
+        0.483
+      ],
+      "state": [
+        "combo",
+        "tutorial",
+        "shinken",
+        "F",
+        0.036,
+        0.979
+      ],
+      "matched_from": [
+        "shion01",
+        "AC_shion01_act_shinitakunai"
+      ]
     }
   },
   {
@@ -619,7 +843,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "AC_subaru01_face_kuyashii",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -665,9 +889,22 @@
       "server_text": "あいつが正気だったことなんかある正直、考えたくもねえし",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.986,
-      "shown": "speaker",
-      "data_character": "subaru01\npetelgeuse01",
+      "card": "subaru01",
+      "card_score": 0.935,
+      "card_motion": "ac_subaru01_act_kanashimu",
       "data_motion": "AC_subaru01_act_unazuku\n",
+      "motion_d6": [
+        "act_kanashimu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\npetelgeuse01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -676,7 +913,24 @@
           "src"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.215
+      ],
+      "state": [
+        "first",
+        null,
+        "kuyashii",
+        "F",
+        0.082,
+        -0.222
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_kanashimu"
+      ]
     }
   },
   {
@@ -691,7 +945,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -737,11 +991,36 @@
       "server_text": "考えたところで、理解できるとは思えねえよ。それにー",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.986,
-      "shown": "speaker",
-      "data_character": "subaru01\npetelgeuse01",
+      "card": "subaru01",
+      "card_score": 0.932,
       "data_motion": "AC_subaru01_act_unazuku\n",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\npetelgeuse01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2084
+      ],
+      "state": [
+        "first",
+        null,
+        "kuyashii",
+        "F",
+        0.072,
+        -0.233
+      ]
     }
   },
   {
@@ -756,7 +1035,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "AC_subaru01_act_egao",
+    "motion": "AC_subaru01_act_kessin,AC_subaru01_face_ikaru",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -802,11 +1081,41 @@
       "server_text": "お前を受け入れるのだけは死んでもお断りだ！",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.851,
-      "shown": "speaker",
-      "data_character": "subaru01\npetelgeuse01",
+      "card": "subaru01",
+      "card_score": 0.829,
+      "card_motion": "ac_subaru01_act_nayamu",
       "data_motion": "AC_subaru01_act_egao\n",
+      "motion_d6": [
+        "act_nayamu",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "data_character": "subaru01\npetelgeuse01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "subaru01",
+        "clear",
+        0.2112
+      ],
+      "state": [
+        "tie",
+        "kessin",
+        "ikaru",
+        "F",
+        0.0,
+        0.962
+      ],
+      "matched_from": [
+        "subaru01",
+        "AC_subaru01_act_nayamu"
+      ]
     }
   },
   {
@@ -819,7 +1128,7 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
-    "character": "petelgeuse01",
+    "character": "petelgeuse_undead01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -867,7 +1176,7 @@
       "server_text": "愛ニ！愛シ！愛だけガ、全テなのデス",
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "subaru01\npetelgeuse01",
       "data_bg_music": "",
       "data_se": "",
@@ -877,6 +1186,12 @@
           "sub_other"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "character": "petelgeuse01"
+        },
+        "reason": "frame sheet of the 56 unmatched lines (umg911): petelgeuse_undead01 is on screen (the matcher's own tried card / the speaker); the build carried a neighbouring card; motion cleared. Left as published: two-person pairs (911021:33, 911067:23, 911095:49), the children trio 911153:22, the silhouette 911161:6"
       }
     }
   },
@@ -890,17 +1205,17 @@
     "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
-    "character": "petelgeuse01",
+    "character": "petelgeuse_undead01",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "愛愛、愛イ、\n愛イイイイイイイイ！",
+    "msg_text": "愛、愛、愛ィ、\n愛イイイイィィィィ！",
     "msg_character": "ペテルギウス",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -938,10 +1253,48 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": null,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "subaru01\npetelgeuse01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "愛愛、愛イ、\n愛イイイイイイイイ！",
+        "classes": [
+          "del_other",
+          "rep_other",
+          "small_kana"
+        ],
+        "evidence": "Q"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 10.2) -0.2 s from the line's text on st_U8AMljMeuaw|75.167; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_U8AMljMeuaw|75.00"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "override": {
+        "was": {
+          "character": "petelgeuse01"
+        },
+        "reason": "frame sheet of the 56 unmatched lines (umg911): petelgeuse_undead01 is on screen (the matcher's own tried card / the speaker); the build carried a neighbouring card; motion cleared. Left as published: two-person pairs (911021:33, 911067:23, 911095:49), the children trio 911153:22, the silhouette 911161:6"
+      }
     }
   },
   {
@@ -956,7 +1309,7 @@
     "se": "",
     "character": "subaru01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru01_act_ikaru",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1002,8 +1355,22 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.704,
-      "shown": "speaker",
+      "card": "subaru_kenkibanka01",
+      "card_score": 0.816,
+      "card_motion": "ac_subaru_kenkibanka01_act_ikaru",
+      "data_motion": "",
+      "motion_d6": [
+        "act_ikaru",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "subaru01\npetelgeuse01",
+      "outfit_vote": {
+        "subaru": {
+          "outfit": "subaru01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1012,7 +1379,20 @@
           "」>！"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "subaru01",
+        "clear",
+        0.152
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "L",
+        0.262,
+        -0.227
+      ]
     }
   }
 ]

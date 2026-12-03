@@ -95,3 +95,30 @@ every judgement here. Each entry: what, why.
     sections of 913 (913001 / 913007) show as `wrong section` in the report: decision 3. **911 and 912 are open**: their
     main stages are running (`batch.sh status`), then the same steps (boxes, backgrounds, tint, cut-ins, quakes /
     effects, hidden lines, unmatched cards, flags) and the lock.
+22. **912's cards check** failed on five sections whose top motion is 41-54% (nods `unazuku`, sighs `tameiki`) — the same
+    kind as the flags read in decision 16. Entered in `CARDS_READ` (`check_detect.py`); the two `tameiki` sections
+    (912021, 912026) were not checked on frames.
+23. **911's cards check** failed on six short sections (15-37 lines, one or two speaking cards, so one act dominates: 911007
+    unazuku 86%, 911018 nayamu 60%, 911085 unazuku 79% with 15 of 16 cards weak under a screen effect, 911127, 911128,
+    911194 bikkuri 100% of 21 lines). Entered in `CARDS_READ`, not frame-checked beyond the three `unmatched` / `states`
+    sheets of the manual pass below.
+24. **912 manual pass (same rules):** quakes (46 sheets), 132 effect items (flash / white / sound; whites: 27 flash02, 24 battle, 10
+    title transition, rest zangeki / none), 47 fog labels all plain black screens with a card (`fog_review.json`, fog false),
+    46 narration boxes, 22 backgrounds (2 forest guesses for 912001's glowing-light lines left), 11 item cards, sepia runs in
+    912002 / 003 / 010 / 011 / 015 / 016 / 043 / 047 (flashbacks and a sepia forest, 102 lines, all real). 919001:100's card
+    flipped between runs (collage with no card): pinned empty by override; 919 relocked.
+25. **912 unmatched cards** (29 on two sheets): set 9 Petelgeuse (undead) lines of 912046, 912003:64/69/70/72 and 912020:71
+    to Alcor (`alcor01`, Subaru in his coat / the masked figure), 912043:39 ghosts, 912038:64 knights; left: the black
+    silhouette lines of 912020 (the card is a shadow), 912005:49, the Shion / Beatrice picture lines, 912028:138 (two men).
+26. **911 manual pass (same rules).** Quakes (12 sheets, 115 verdicts; thumbnails only): accepted whole-picture zigzags, rejected
+    black fade-ins, flat red / coloured screens, white band wipes and 0.2 s duplicates of an accepted one. Effects: 2 flash /
+    2 sound / 7 white (flash02 1, zangeki02 3, battle 1, title transition 1, none 4). Tint: all runs sepia on frames. Cut-ins:
+    4 item cards seen on a sheet (gift, snow rabbit, book, old book). Boxes: 40 candidates all narration (sheet), speaker
+    cleared. Backgrounds: 6 plain candidates applied (forests, street, study, night fort). Hidden lines read
+    ('short fit' applied; the 671 'unread' were not sampled for 911 and are left out under decision 19). Unmatched cards (56
+    lines on a sheet): 51 set (Typhon 911007 / 093, Echidna 911053, Pack cat 911067, undead Petelgeuse 911108 / 116, Emilia
+    queen 911145:35, Beatrice halloween 911187:75); left: two-person pairs, the children trio, the silhouette 911161:6.
+27. **Locked 911 and 912 (2026-12-04):** `LOCKED` covers 910-920, relocked; two applies give identical files;
+    `check_structure.py --chapter 911 / 912`: 0 hard errors; `chapter_report.py 911`: 0 left to review. Field diff since the
+    912 pass: bg_picture 75, character 2450, command 347, motion 3631, msg_character 86, msg_text 188 (inserted hidden
+    lines), branch transitions 301 (new sections). All event chapters 910-920 are done.

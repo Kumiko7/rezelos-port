@@ -11,7 +11,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm01_act_ikaru",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -57,11 +57,38 @@
       "server_text": null,
       "data_bg": "",
       "bg_score": 0.792,
-      "shown": "speaker",
+      "card": "wilhelm01",
+      "card_score": 0.93,
       "data_character": "",
+      "card_motion": "ac_wilhelm01_act_ikaru",
+      "data_motion": "",
+      "motion_d6": [
+        "act_ikaru",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
       "music": "bgm_adv_every02_cd2_07",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1193
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "A",
+        0.13,
+        -0.201
+      ]
     }
   },
   {
@@ -74,17 +101,17 @@
     "bg_picture": "adv_bg122a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "ferris01",
+    "character": "ferris_dress01",
     "character_image": "",
-    "motion": "AC_ferris01_act_egao",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "クルシュ様、最近のヴィル爺っては\nああやって剣を振っているとき\nなんだかゴキゲンに見えません？",
+    "msg_text": "クルシュ様、最近のヴィル爺ってば\nああやって剣を振っているとき\nなんだかゴキゲンに見えません？",
     "msg_character": "フェリス",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_zangeki02",
       ""
     ],
     "branch_list": [
@@ -122,9 +149,72 @@
       "server_text": "クルシュ様、最近のヴィル帝ってばああやって剣を振っているときなんだか",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.877,
-      "shown": "speaker",
+      "card": "ferris_dress01",
+      "card_score": 0.866,
+      "data_motion": "AC_ferris01_act_egao",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "outfit_vote": {
+        "ferris": {
+          "outfit": "ferris_dress01"
+        }
+      },
+      "data_character": "ferris01",
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "text_fix": {
+        "old": "クルシュ様、最近のヴィル爺っては\nああやって剣を振っているとき\nなんだかゴキゲンに見えません？",
+        "classes": [
+          "dakuten"
+        ],
+        "evidence": "Q"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_zangeki02",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki02 on the sweep sheet (review_lines (blue slash arc with sparks on black)); white run -1.6 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "st_oF1R89BEn7Q|9.333",
+                "t": 7.733,
+                "start": -1.6,
+                "run": 1,
+                "base": 140.1,
+                "peak": 221.0
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "ferris_dress01",
+        "clear",
+        0.3302
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.104,
+        -0.198
+      ]
     }
   },
   {
@@ -139,7 +229,7 @@
     "se": "",
     "character": "crusch01",
     "character_image": "",
-    "motion": "AC_crusch01_act_unazuku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -185,11 +275,37 @@
       "server_text": "ああ。どうやら近日中に旧友が訪ねてくるとのことでな。その際に手合わせをするのだそうだ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.932,
-      "shown": "speaker",
-      "data_character": "ferris01\ncrusch01",
+      "card": "crusch01",
+      "card_score": 0.908,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
       "data_motion": "\nAC_crusch01_act_unazuku",
+      "shown": "card",
+      "data_character": "ferris01\ncrusch01",
+      "outfit_vote": {
+        "crusch": {
+          "outfit": "crusch01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "crusch01",
+        "clear",
+        0.5192
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.027,
+        -0.297
+      ]
     }
   },
   {
@@ -202,7 +318,7 @@
     "bg_picture": "adv_bg122a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "ferris01",
+    "character": "ferris_dress01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -250,11 +366,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.877,
-      "shown": "speaker",
-      "data_character": "ferris01\ncrusch01",
+      "card": "ferris_dress01",
+      "card_score": 0.865,
       "data_motion": "\nAC_crusch01_act_unazuku",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
+      "data_character": "ferris01\ncrusch01",
+      "outfit_vote": {
+        "ferris": {
+          "outfit": "ferris_dress01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "ferris_dress01",
+        "clear",
+        0.3275
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.094,
+        -0.241
+      ]
     }
   },
   {
@@ -269,7 +411,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm01_act_nayamu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -315,10 +457,41 @@
       "server_text": "お恥ずかしい。友人との再会に年甲斐もなく胸が踊っ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.809,
-      "shown": "speaker",
+      "card": "wilhelm01",
+      "card_score": 0.843,
+      "card_motion": "ac_wilhelm01_act_nayamu",
+      "data_motion": "",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "crusch01\nwilhelm01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1465
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "L",
+        0.121,
+        -0.318
+      ],
+      "matched_from": [
+        "wilhelm01",
+        "AC_wilhelm01_act_nayamu"
+      ]
     }
   },
   {
@@ -333,7 +506,7 @@
     "se": "",
     "character": "crusch01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_crusch01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -379,10 +552,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.933,
-      "shown": "speaker",
+      "card": "crusch01",
+      "card_score": 0.877,
+      "card_motion": "ac_crusch01_act_shinken",
+      "data_motion": "",
+      "motion_d6": [
+        "act_shinken",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
       "data_character": "crusch01\nwilhelm01",
+      "outfit_vote": {
+        "crusch": {
+          "outfit": "crusch01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "crusch01",
+        "clear",
+        0.549
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.076,
+        -0.302
+      ],
+      "matched_from": [
+        "crusch01",
+        "AC_crusch01_act_shinken"
+      ]
     }
   },
   {
@@ -397,7 +601,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -443,10 +647,41 @@
       "server_text": "ええ、少々のめり込み過ぎました。いやはや、肝心の友人がくる前に疲れ果ててしまう",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.812,
-      "shown": "speaker",
+      "card": "wilhelm01",
+      "card_score": 0.818,
+      "card_motion": "ac_wilhelm01_act_tameiki",
+      "data_motion": "",
+      "motion_d6": [
+        "act_tameiki",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
       "data_character": "crusch01\nwilhelm01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1085
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.095,
+        -0.245
+      ],
+      "matched_from": [
+        "wilhelm01",
+        "AC_wilhelm01_act_tameiki"
+      ]
     }
   },
   {
@@ -459,9 +694,9 @@
     "bg_picture": "adv_bg122a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "ferris01",
+    "character": "ferris_dress01",
     "character_image": "",
-    "motion": "AC_ferris01_act_ikaru",
+    "motion": "AC_ferris_dress01_act_nayamu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -507,9 +742,22 @@
       "server_text": "ヴィル帝ってば、ホント真面目っていうか剣術馬鹿っていうか",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.873,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nferris01",
+      "card": "ferris_dress01",
+      "card_score": 0.852,
+      "card_motion": "ac_ferris_dress01_act_nayamu",
       "data_motion": "\nAC_ferris01_act_ikaru",
+      "motion_d6": [
+        "act_nayamu",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "wilhelm01\nferris01",
+      "outfit_vote": {
+        "ferris": {
+          "outfit": "ferris_dress01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -518,7 +766,24 @@
           "ins:、"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "ferris_dress01",
+        "clear",
+        0.3657
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "L",
+        0.218,
+        -0.194
+      ],
+      "matched_from": [
+        "ferris_dress01",
+        "AC_ferris_dress01_act_nayamu"
+      ]
     }
   },
   {
@@ -533,7 +798,7 @@
     "se": "",
     "character": "crusch01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_crusch01_face_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -579,10 +844,41 @@
       "server_text": "ふつ。そう言うなフェリス。剣は振らねば袞え",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.933,
-      "shown": "speaker",
+      "card": "crusch01",
+      "card_score": 0.876,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
       "data_character": "ferris01\ncrusch01",
+      "outfit_vote": {
+        "crusch": {
+          "outfit": "crusch01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "crusch01",
+        "clear",
+        0.4808
+      ],
+      "state": [
+        "first",
+        null,
+        "hohoemu",
+        "F",
+        0.099,
+        -0.264
+      ],
+      "matched_from": [
+        "crusch01",
+        ""
+      ]
     }
   },
   {
@@ -595,9 +891,9 @@
     "bg_picture": "adv_bg122a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "ferris01",
+    "character": "ferris_dress01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_ferris_dress01_face_nayamu02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -643,10 +939,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.872,
-      "shown": "speaker",
+      "card": "ferris_dress01",
+      "card_score": 0.858,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
       "data_character": "ferris01\ncrusch01",
+      "outfit_vote": {
+        "ferris": {
+          "outfit": "ferris_dress01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "ferris_dress01",
+        "clear",
+        0.3063
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu02",
+        "F",
+        0.127,
+        -0.266
+      ],
+      "matched_from": [
+        "ferris_dress01",
+        ""
+      ]
     }
   },
   {
@@ -659,7 +986,7 @@
     "bg_picture": "adv_bg122a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "ferris01",
+    "character": "ferris_dress01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -707,10 +1034,37 @@
       "server_text": "ところでヴィル爺、お友達がくるとフェリちゃんもついていっていーい",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.876,
-      "shown": "speaker",
+      "card": "ferris_dress01",
+      "card_score": 0.863,
+      "data_motion": "",
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
       "data_character": "ferris01\ncrusch01",
+      "outfit_vote": {
+        "ferris": {
+          "outfit": "ferris_dress01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "ferris_dress01",
+        "clear",
+        0.2985
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu02",
+        "F",
+        0.125,
+        -0.266
+      ]
     }
   },
   {
@@ -723,7 +1077,7 @@
     "bg_picture": "adv_bg122a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "ferris01",
+    "character": "ferris_dress01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -771,10 +1125,36 @@
       "server_text": "あれから急激に年を取ったって言っ体がどうなってるのか確認したくっ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.876,
-      "shown": "speaker",
+      "card": "ferris_dress01",
+      "card_score": 0.861,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "card_idle": true,
+      "shown": "card",
       "data_character": "ferris01\ncrusch01",
+      "outfit_vote": {
+        "ferris": {
+          "outfit": "ferris_dress01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "ferris_dress01",
+        "clear",
+        0.3189
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu02",
+        "F",
+        0.118,
+        -0.264
+      ]
     }
   },
   {
@@ -789,7 +1169,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm01_act_tameiki",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -835,10 +1215,37 @@
       "server_text": "ええ、構わないでしょう。きっとタルコもメリオ殿も",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.809,
-      "shown": "speaker",
+      "card": "wilhelm01",
+      "card_score": 0.844,
+      "motion_d6": [
+        "act_tameiki",
+        "low: below lead",
+        1
+      ],
+      "card_motion": "ac_wilhelm01_act_tameiki",
+      "data_motion": "",
+      "shown": "card",
       "data_character": "crusch01\nwilhelm01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1069
+      ],
+      "state": [
+        "tie",
+        null,
+        "normal",
+        "L",
+        0.002,
+        0.981
+      ]
     }
   },
   {
@@ -853,7 +1260,7 @@
     "se": "",
     "character": "crusch01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_crusch01_face_egao02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -899,10 +1306,40 @@
       "server_text": "ふむ。では、私も同行しよう。ヴィルヘルムの友人には、興味があ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.932,
-      "shown": "speaker",
+      "card": "crusch01",
+      "card_score": 0.913,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "shown": "card",
       "data_character": "crusch01\nwilhelm01",
+      "outfit_vote": {
+        "crusch": {
+          "outfit": "crusch01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "crusch01",
+        "clear",
+        0.4701
+      ],
+      "state": [
+        "first",
+        null,
+        "egao02",
+        "F",
+        0.019,
+        -0.289
+      ],
+      "matched_from": [
+        "crusch01",
+        ""
+      ]
     }
   },
   {
@@ -917,7 +1354,7 @@
     "se": "",
     "character": "crusch01",
     "character_image": "",
-    "motion": "AC_crusch01_act_unazuku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -963,11 +1400,37 @@
       "server_text": "場所はメイザース辺境伯の屋敷だっならば、私からエミリアに一報入れシ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.931,
-      "shown": "speaker",
-      "data_character": "crusch01\nwilhelm01",
+      "card": "crusch01",
+      "card_score": 0.922,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
       "data_motion": "AC_crusch01_act_unazuku\n",
+      "shown": "card",
+      "data_character": "crusch01\nwilhelm01",
+      "outfit_vote": {
+        "crusch": {
+          "outfit": "crusch01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "crusch01",
+        "clear",
+        0.4604
+      ],
+      "state": [
+        "tie",
+        null,
+        "unazuku",
+        "A",
+        0.002,
+        0.973
+      ]
     }
   },
   {
@@ -982,7 +1445,7 @@
     "se": "",
     "character": "crusch01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_crusch01_act_ikaru",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1028,10 +1491,37 @@
       "server_text": "剣での手合わせとあらば、フェリスヴィルヘルムを応援しようではない",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.877,
-      "shown": "speaker",
+      "card": "crusch01",
+      "card_score": 0.759,
+      "card_motion": "ac_crusch01_act_ikaru",
+      "data_motion": "",
+      "motion_d6": [
+        "act_ikaru",
+        "confident",
+        1
+      ],
+      "shown": "card",
       "data_character": "crusch01\nwilhelm01",
+      "outfit_vote": {
+        "crusch": {
+          "outfit": "crusch01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "crusch01",
+        "clear",
+        0.4657
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "A",
+        0.106,
+        -0.436
+      ]
     }
   },
   {
@@ -1044,9 +1534,9 @@
     "bg_picture": "adv_bg122a_crusch",
     "bg_music": "",
     "se": "",
-    "character": "ferris01",
+    "character": "ferris_dress01",
     "character_image": "",
-    "motion": "AC_ferris01_act_egao",
+    "motion": "AC_ferris_dress01_face_itazura02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1092,9 +1582,22 @@
       "server_text": "クルシュ様が応援するんだから、ヴィル益は絶対勝たないとネ！ケガならいくらでも沿してあげるから",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.874,
-      "shown": "speaker",
-      "data_character": "wilhelm01\nferris01",
+      "card": "ferris_dress01",
+      "card_score": 0.838,
+      "card_motion": "ac_ferris_dress01_act_itazura02",
       "data_motion": "\nAC_ferris01_act_egao",
+      "motion_d6": [
+        "act_itazura02",
+        "confident",
+        1
+      ],
+      "shown": "card",
+      "data_character": "wilhelm01\nferris01",
+      "outfit_vote": {
+        "ferris": {
+          "outfit": "ferris_dress01"
+        }
+      },
       "data_bg_music": "",
       "data_se": "",
       "text_fix": {
@@ -1103,7 +1606,24 @@
           "sub_other"
         ],
         "evidence": "B"
-      }
+      },
+      "tags": [
+        "ferris_dress01",
+        "clear",
+        0.3745
+      ],
+      "state": [
+        "first",
+        null,
+        "itazura02",
+        "F",
+        0.062,
+        -0.34
+      ],
+      "matched_from": [
+        "ferris_dress01",
+        "AC_ferris_dress01_act_itazura02"
+      ]
     }
   },
   {
@@ -1118,7 +1638,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm01_face_hohoemu_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1164,10 +1684,41 @@
       "server_text": "これはこれは。負けられない理由が一つ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.806,
-      "shown": "speaker",
+      "card": "wilhelm01",
+      "card_score": 0.865,
+      "motion_d6": [
+        "act_bikkuri",
+        "confident",
+        1
+      ],
+      "card_motion": "ac_wilhelm01_act_bikkuri",
+      "data_motion": "",
+      "shown": "card",
       "data_character": "wilhelm01\nferris01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1051
+      ],
+      "state": [
+        "wide",
+        null,
+        "hohoemu",
+        "F",
+        0.026,
+        0.976
+      ],
+      "matched_from": [
+        "wilhelm01",
+        "AC_wilhelm01_act_bikkuri"
+      ]
     }
   },
   {
@@ -1182,7 +1733,7 @@
     "se": "",
     "character": "wilhelm01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_wilhelm01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -1228,10 +1779,41 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.813,
-      "shown": "speaker",
+      "card": "wilhelm01",
+      "card_score": 0.794,
+      "motion_d6": [
+        "act_bikkuri",
+        "confident",
+        1
+      ],
+      "card_motion": "ac_wilhelm01_act_bikkuri",
+      "data_motion": "",
+      "shown": "card",
       "data_character": "wilhelm01\nferris01",
+      "outfit_vote": {
+        "wilhelm": {
+          "outfit": "wilhelm01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "wilhelm01",
+        "clear",
+        0.1112
+      ],
+      "state": [
+        "first",
+        null,
+        "unazuku",
+        "A",
+        0.12,
+        -0.298
+      ],
+      "matched_from": [
+        "wilhelm01",
+        "AC_wilhelm01_act_bikkuri"
+      ]
     }
   }
 ]

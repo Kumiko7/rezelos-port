@@ -9,7 +9,7 @@
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "bgm_adv_every02_cd2_07",
     "se": "",
-    "character": "ram01",
+    "character": "ram_amusementpark01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -57,10 +57,40 @@
       "server_text": "ラムが仕事を忘れて、すっかり遊図地を満喫していると",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.996,
-      "shown": "speaker",
+      "card": "ram_amusementpark01",
+      "card_score": 0.89,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "ram": {
+          "outfit": "ram01"
+        }
+      },
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "music": "bgm_adv_every02_cd2_07",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "ram_amusementpark01",
+        "clear",
+        0.3613
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.019,
+        -0.221
+      ],
+      "matched_from": [
+        "ram01",
+        ""
+      ]
     }
   },
   {
@@ -73,9 +103,9 @@
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "",
     "se": "",
-    "character": "ram01",
+    "character": "ram_amusementpark01",
     "character_image": "",
-    "motion": "AC_ram01_act_tameiki",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -84,7 +114,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_cutin_item091"
     ],
     "branch_list": [
       {
@@ -121,9 +151,69 @@
       "server_text": "これはあくまで下見。あとで視察にいらっしゃるロズワール様のための露払いにすぎない",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.995,
-      "shown": "speaker",
+      "card": "ram_amusementpark01",
+      "card_score": 0.902,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "data_motion": "AC_ram01_act_tameiki",
+      "shown": "tags",
+      "outfit_vote": {
+        "ram": {
+          "outfit": "ram01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_cutin_item091",
+          "class": "playfx_cutin",
+          "confidence": "medium",
+          "evidence": {
+            "note": "item picture adv_cutin_item091 matched in 1 of 1 measured sightings (best 0.88, runner-up 0.47)",
+            "sightings": [
+              {
+                "key": "st__pzSOv2DIlU|10.000",
+                "score": 0.883,
+                "second": 0.467,
+                "start": -0.133,
+                "dur": 4.867
+              }
+            ],
+            "measured": 1,
+            "prefab": "adv_cutin_item (item picture drawn on its Quad; ADV_cutin_in 0.5 s slide from x=-4)",
+            "slot_note": "starts about 1.1 s after the typing ends at x1 (a preceding wait would explain it; not written); the recordings cut the picture off at the window end, so its length is not measured"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "ram_amusementpark01",
+        "clear",
+        0.358
+      ],
+      "state": [
+        "tie",
+        null,
+        "unazuku",
+        "A",
+        0.0,
+        0.968
+      ],
+      "matched_from": [
+        "ram01",
+        ""
+      ]
     }
   },
   {
@@ -136,9 +226,9 @@
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "",
     "se": "",
-    "character": "ram01",
+    "character": "ram_amusementpark01",
     "character_image": "",
-    "motion": "AC_ram01_act_egao",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -184,9 +274,40 @@
       "server_text": "とても重要な仕事で、ラム以外には務まらないのだから",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.995,
-      "shown": "speaker",
+      "card": "ram_amusementpark01",
+      "card_score": 0.813,
+      "data_motion": "AC_ram01_act_egao",
+      "motion_d6": [
+        "none",
+        "low: below lead",
+        1
+      ],
+      "card_idle": true,
+      "shown": "tags",
+      "outfit_vote": {
+        "ram": {
+          "outfit": "ram01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "ram_amusementpark01",
+        "clear",
+        0.3634
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.019,
+        -0.264
+      ],
+      "matched_from": [
+        "ram01",
+        ""
+      ]
     }
   },
   {
@@ -199,9 +320,9 @@
     "bg_picture": "adv_bg251a_ferriswheel",
     "bg_music": "",
     "se": "",
-    "character": "ram01",
+    "character": "ram_amusementpark01",
     "character_image": "",
-    "motion": "AC_ram01_act_unazuku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -247,9 +368,40 @@
       "server_text": "誤解しないでちょうだい",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.998,
-      "shown": "speaker",
+      "card": "ram_amusementpark01",
+      "card_score": 0.924,
+      "card_motion": "ac_ram_amusementpark01_act_bikkuri",
+      "data_motion": "AC_ram01_act_unazuku",
+      "motion_d6": [
+        "act_bikkuri",
+        "low: below lead",
+        1
+      ],
+      "shown": "tags",
+      "outfit_vote": {
+        "ram": {
+          "outfit": "ram01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "ram_amusementpark01",
+        "clear",
+        0.4858
+      ],
+      "state": [
+        "tie",
+        null,
+        "tameiki",
+        "A",
+        0.006,
+        0.974
+      ],
+      "matched_from": [
+        "ram01",
+        "AC_ram01_act_bikkuri"
+      ]
     }
   },
   {
@@ -262,9 +414,9 @@
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "",
     "se": "",
-    "character": "ram01",
+    "character": "ram_amusementpark01",
     "character_image": "",
-    "motion": "AC_ram01_act_unazuku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -310,9 +462,40 @@
       "server_text": "それがわかったらさっさと残りの施設を案内しな",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.996,
-      "shown": "speaker",
+      "card": "ram_amusementpark01",
+      "card_score": 0.885,
+      "card_idle": true,
+      "motion_d6": [
+        "none",
+        "confident",
+        1
+      ],
+      "data_motion": "AC_ram01_act_unazuku",
+      "shown": "tags",
+      "outfit_vote": {
+        "ram": {
+          "outfit": "ram01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "ram_amusementpark01",
+        "clear",
+        0.364
+      ],
+      "state": [
+        "tie",
+        null,
+        "unazuku",
+        "A",
+        0.005,
+        0.968
+      ],
+      "matched_from": [
+        "ram01",
+        ""
+      ]
     }
   },
   {
@@ -325,9 +508,9 @@
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "",
     "se": "",
-    "character": "ram01",
+    "character": "ram_amusementpark01",
     "character_image": "",
-    "motion": "AC_ram01_act_nayamu",
+    "motion": "AC_ram_amusementpark01_face_shinken_w",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -373,9 +556,41 @@
       "server_text": "まずは「ギルモアの大迷宮」よ。モタモタしている場合ではないわ",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.977,
-      "shown": "speaker",
+      "card": "ram_amusementpark01",
+      "card_score": 0.816,
+      "card_motion": "ac_ram_amusementpark01_act_ikaru",
+      "data_motion": "AC_ram01_act_nayamu",
+      "motion_d6": [
+        "act_ikaru",
+        "confident",
+        1
+      ],
+      "motion_face": "face_senrigan",
+      "shown": "tags",
+      "outfit_vote": {
+        "ram": {
+          "outfit": "ram01"
+        }
+      },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "tags": [
+        "ram_amusementpark01",
+        "clear",
+        0.3631
+      ],
+      "state": [
+        "tie",
+        null,
+        "shinken",
+        "F",
+        0.009,
+        0.97
+      ],
+      "matched_from": [
+        "ram01",
+        "AC_ram01_act_ikaru,AC_ram01_face_senrigan"
+      ]
     }
   }
 ]
