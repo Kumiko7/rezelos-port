@@ -6,16 +6,16 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg208a_island",
-    "bg_music": "bgm_adv_every01_cd2_04",
-    "se": "",
+    "bg_picture": "adv_bg212c_island",
+    "bg_music": "",
+    "se": "amb_night_out01_loop",
     "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "――眠れないスバルは、夜の浜辺にを運ぶが。",
+    "msg_text": "――眠れないスバルは、夜の浜辺に一人で足\nを運ぶが……",
     "msg_character": "",
     "command": [
       "",
@@ -38,11 +38,11 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 91001900010002,
+            "uniq_id": 1,
             "transition_id": 1,
             "next_scenario_id": 2,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
+            "next_section_id": 0,
+            "next_scene_id": 0,
             "next_scenario_label": ""
           }
         ]
@@ -56,7 +56,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg208a_island",
+    "bg_picture": "adv_bg212c_island",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -88,11 +88,11 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 91001900010003,
+            "uniq_id": 2,
             "transition_id": 1,
             "next_scenario_id": 3,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
+            "next_section_id": 0,
+            "next_scene_id": 0,
             "next_scenario_label": ""
           }
         ]
@@ -106,16 +106,16 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg208a_island",
+    "bg_picture": "adv_bg212c_island",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_swimsuit01",
     "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu",
+    "motion": "AC_subaru_swimsuit01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "仕方ない。浜辺あたり、ちょっと散歩してくるこ",
+    "msg_text": "――クソ、眠れねぇ。\n昼間に色々とあったからか……？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -138,11 +138,11 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 91001900010004,
+            "uniq_id": 3,
             "transition_id": 1,
             "next_scenario_id": 4,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
+            "next_section_id": 0,
+            "next_scene_id": 0,
             "next_scenario_label": ""
           }
         ]
@@ -156,21 +156,21 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg208a_island",
+    "bg_picture": "adv_bg212c_island",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_swimsuit01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_swimsuit01_face_egao02",
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "昼間はひどい目にあったな。今回の夏、幽暴な生き物とのエンカウント率やばいだろ！",
+    "msg_text": "仕方ない。\n浜辺あたり、ちょっと散歩してくるか",
     "msg_character": "スバル",
     "command": [
       "",
       "",
-      ""
+      "wait,2600<br>se,walk_forest01"
     ],
     "branch_list": [
       {
@@ -188,11 +188,11 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 91001900010005,
+            "uniq_id": 4,
             "transition_id": 1,
             "next_scenario_id": 5,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
+            "next_section_id": 0,
+            "next_scene_id": 0,
             "next_scenario_label": ""
           }
         ]
@@ -206,16 +206,66 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg208a_island",
+    "bg_picture": "adv_bg208c_island",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_swimsuit01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_swimsuit01_act_normal_w,AC_subaru_swimsuit01_face_punpun",
     "voice": "",
     "video": "",
     "talk_chara": "0",
-    "msg_text": "もう少しで一週間か。なんだか、文明社会が懐かし",
+    "msg_text": "昼間はひどい目にあったな。今回の夏\n凶暴な生き物とのエンカウント率やばいだろ、",
+    "msg_character": "スバル",
+    "command": [
+      "wipeout,wipe_side_l",
+      "wipein,wipe_side_l",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 5,
+            "transition_id": 1,
+            "next_scenario_id": 6,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010006,
+    "scenario_id": 6,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "AC_subaru_swimsuit01_act_shinken,AC_subaru_swimsuit01_face_nayamu",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "もう少しで一週間か……。\nなんだか、文明社会が懐かしいぜ……",
     "msg_character": "スバル",
     "command": [
       "",
@@ -238,11 +288,11 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 91001900010006,
+            "uniq_id": 6,
             "transition_id": 1,
-            "next_scenario_id": 6,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
+            "next_scenario_id": 7,
+            "next_section_id": 0,
+            "next_scene_id": 0,
             "next_scenario_label": ""
           }
         ]
@@ -250,18 +300,18 @@
     ]
   },
   {
-    "uniq_id": 91001900010006,
-    "scenario_id": 6,
+    "uniq_id": 91001900010007,
+    "scenario_id": 7,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg208a_island",
+    "bg_picture": "adv_bg208c_island",
     "bg_music": "",
     "se": "",
-    "character": "subaru01\nemilia01",
+    "character": "emilia_mizugi01",
     "character_image": "",
-    "motion": "\nAC_emilia01_act_hohoemu",
+    "motion": "AC_emilia_mizugi01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -288,61 +338,11 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 91001900010007,
-            "transition_id": 1,
-            "next_scenario_id": 7,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "uniq_id": 91001900010007,
-    "scenario_id": 7,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg208a_island",
-    "bg_music": "",
-    "se": "",
-    "character": "subaru01\nemilia01",
-    "character_image": "",
-    "motion": "AC_subaru01_act_nayamu\n",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "あれ？ エミリアたん？どうしたの？エミリア",
-    "msg_character": "スバル",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 91001900010008,
+            "uniq_id": 7,
             "transition_id": 1,
             "next_scenario_id": 8,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
+            "next_section_id": 0,
+            "next_scene_id": 0,
             "next_scenario_label": ""
           }
         ]
@@ -356,17 +356,17 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg208a_island",
+    "bg_picture": "adv_bg208c_island",
     "bg_music": "",
     "se": "",
-    "character": "subaru01\nemilia01",
+    "character": "subaru_swimsuit01",
     "character_image": "",
-    "motion": "\nAC_emilia01_act_egao",
+    "motion": "AC_subaru_swimsuit01_act_odoroku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "なんだか、眠れなくて。何となく、散歩したい気分だったのこ",
-    "msg_character": "エミリア",
+    "msg_text": "あれ？　エミリアたん？\nどうしたの？　エミリアたんも夜更かし？",
+    "msg_character": "スバル",
     "command": [
       "",
       "",
@@ -388,11 +388,11 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 91001900010009,
+            "uniq_id": 8,
             "transition_id": 1,
             "next_scenario_id": 9,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
+            "next_section_id": 0,
+            "next_scene_id": 0,
             "next_scenario_label": ""
           }
         ]
@@ -406,17 +406,17 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg208a_island",
+    "bg_picture": "adv_bg208c_island",
     "bg_music": "",
     "se": "",
-    "character": "subaru01\nemilia01",
+    "character": "emilia_mizugi01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku\n",
+    "motion": "AC_emilia_mizugi01_act_hohoemu02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "そつ",
-    "msg_character": "スバル",
+    "msg_text": "なんだか、眠れなくて。\n何となく、散歩したい気分だったの",
+    "msg_character": "エミリア",
     "command": [
       "",
       "",
@@ -438,11 +438,11 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 91001900010010,
+            "uniq_id": 9,
             "transition_id": 1,
             "next_scenario_id": 10,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
+            "next_section_id": 0,
+            "next_scene_id": 0,
             "next_scenario_label": ""
           }
         ]
@@ -456,116 +456,16 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg208a_island",
+    "bg_picture": "adv_bg208c_island",
     "bg_music": "",
     "se": "",
-    "character": "subaru01\nemilia01",
+    "character": "subaru_swimsuit01",
     "character_image": "",
-    "motion": "\nAC_emilia01_act_odoroku",
+    "motion": "AC_subaru_swimsuit01_act_unazuku",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "最近はすっかり慣れてきたけど、ホント、大変なことになっち",
-    "msg_character": "エミリア",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 91001900010011,
-            "transition_id": 1,
-            "next_scenario_id": 11,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "uniq_id": 91001900010011,
-    "scenario_id": 11,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg208a_island",
-    "bg_music": "",
-    "se": "",
-    "character": "subaru01\nemilia01",
-    "character_image": "",
-    "motion": "\nAC_emilia01_act_hohoemu",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "そうね。涙布の家の人たち、今頃どうしてるかな。渦に巻き込まれてないといいけど",
-    "msg_character": "エミリア",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 91001900010012,
-            "transition_id": 1,
-            "next_scenario_id": 12,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "uniq_id": 91001900010012,
-    "scenario_id": 12,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg208a_island",
-    "bg_music": "",
-    "se": "",
-    "character": "subaru01\nemilia01",
-    "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu\n",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "きっと大丈夫だよ。オクタゴンも退治できたし、店も繁盛してる頃だと思う",
+    "msg_text": "そっか。隣、歩いてもいい？",
     "msg_character": "スバル",
     "command": [
       "",
@@ -588,11 +488,11 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 91001900010013,
+            "uniq_id": 10,
             "transition_id": 1,
-            "next_scenario_id": 13,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
+            "next_scenario_id": 11,
+            "next_section_id": 0,
+            "next_scene_id": 0,
             "next_scenario_label": ""
           }
         ]
@@ -600,22 +500,22 @@
     ]
   },
   {
-    "uniq_id": 91001900010013,
-    "scenario_id": 13,
+    "uniq_id": 91001900010011,
+    "scenario_id": 11,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg208a_island",
+    "bg_picture": "adv_bg208c_island",
     "bg_music": "",
     "se": "",
-    "character": "subaru01\nemilia01",
+    "character": "emilia_mizugi01",
     "character_image": "",
-    "motion": "\nAC_emilia01_act_unazuku",
+    "motion": "AC_emilia_mizugi01_face_hohoemu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "そうだといいわね",
+    "msg_text": "うん",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -638,11 +538,111 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 91001900010014,
+            "uniq_id": 11,
+            "transition_id": 1,
+            "next_scenario_id": 12,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010012,
+    "scenario_id": 12,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_mizugi01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "最近はすっかり慣れてきたけど、\nホント、大変なことになっちゃったわね",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 12,
+            "transition_id": 1,
+            "next_scenario_id": 13,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010013,
+    "scenario_id": 13,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "AC_subaru_swimsuit01_face_oioi",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "だな。オクタヤキ食べてたのが、\nもう昔のことみたいだ",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 13,
             "transition_id": 1,
             "next_scenario_id": 14,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
+            "next_section_id": 0,
+            "next_scene_id": 0,
             "next_scenario_label": ""
           }
         ]
@@ -656,12 +656,212 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg208a_island",
+    "bg_picture": "adv_bg208c_island",
     "bg_music": "",
     "se": "",
-    "character": "subaru01\nemilia01",
+    "character": "emilia_mizugi01",
     "character_image": "",
-    "motion": "\nAC_emilia01_act_nayamu",
+    "motion": "AC_emilia_mizugi01_act_nayamu",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "そうね。瀑布の家の人たち。\n今頃どうしてるかな。\n渦に巻き込まれてないといいけど",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 14,
+            "transition_id": 1,
+            "next_scenario_id": 15,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010015,
+    "scenario_id": 15,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "きっと大丈夫だよ。\nオクタゴンも退治できたし、\n店も繁盛してる頃だと思う",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 15,
+            "transition_id": 1,
+            "next_scenario_id": 16,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010016,
+    "scenario_id": 16,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_mizugi01",
+    "character_image": "",
+    "motion": "AC_emilia_mizugi01_face_hohoemu",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "そうだといいわね",
+    "msg_character": "エミリア",
+    "command": [
+      "stopse",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 16,
+            "transition_id": 1,
+            "next_scenario_id": 17,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010017,
+    "scenario_id": 17,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "AC_subaru_swimsuit01_face_nayamu",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "……ごめんな、エミリアたん",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 17,
+            "transition_id": 1,
+            "next_scenario_id": 18,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010018,
+    "scenario_id": 18,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_mizugi01",
+    "character_image": "",
+    "motion": "AC_emilia_mizugi01_face_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -688,211 +888,11 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 91001900010015,
-            "transition_id": 1,
-            "next_scenario_id": 15,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "uniq_id": 91001900010015,
-    "scenario_id": 15,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg208a_island",
-    "bg_music": "",
-    "se": "",
-    "character": "subaru01\nemilia01",
-    "character_image": "",
-    "motion": "AC_subaru01_act_odoroku\n",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "何となく感傷的になってるってのもあるけど。俺が海にいきたいって言ったからこんなことになっちまこ",
-    "msg_character": "スバル",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 91001900010016,
-            "transition_id": 1,
-            "next_scenario_id": 16,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "uniq_id": 91001900010016,
-    "scenario_id": 16,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg208a_island",
-    "bg_music": "",
-    "se": "",
-    "character": "subaru01\nemilia01",
-    "character_image": "",
-    "motion": "\nAC_emilia01_act_egao",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "スバルがずっと張り切ってたのって、もしかして、それが理由？こ",
-    "msg_character": "エミリア",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 91001900010017,
-            "transition_id": 1,
-            "next_scenario_id": 17,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "uniq_id": 91001900010017,
-    "scenario_id": 17,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg208a_island",
-    "bg_music": "",
-    "se": "",
-    "character": "subaru01\nemilia01",
-    "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu\n",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "そんな感じ、かな。純粋にテンションが上がってたのも理由の一つだけどね",
-    "msg_character": "スバル",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 91001900010018,
-            "transition_id": 1,
-            "next_scenario_id": 18,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "uniq_id": 91001900010018,
-    "scenario_id": 18,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg208a_island",
-    "bg_music": "",
-    "se": "",
-    "character": "subaru01\nemilia01",
-    "character_image": "",
-    "motion": "",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "提案したのは確かにスバルだけど、いくって決めたのは私たちよ",
-    "msg_character": "エミリア",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 91001900010019,
+            "uniq_id": 18,
             "transition_id": 1,
             "next_scenario_id": 19,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
+            "next_section_id": 0,
+            "next_scene_id": 0,
             "next_scenario_label": ""
           }
         ]
@@ -906,16 +906,66 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg208a_island",
-    "bg_music": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "bgm_adv_every03_cd2_11",
     "se": "",
-    "character": "subaru01\nemilia01",
+    "character": "subaru_swimsuit01",
     "character_image": "",
-    "motion": "",
+    "motion": "AC_subaru_swimsuit01_act_nayamu",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "それを自分のせいって考えるのは、ちよっと自分勝手こ",
+    "msg_text": "何となく感傷的になってるってのもある\nけど。俺が海にいきたいって言ったから、\nこんなことになっちまったからさ",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 19,
+            "transition_id": 1,
+            "next_scenario_id": 20,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010020,
+    "scenario_id": 20,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_mizugi01",
+    "character_image": "",
+    "motion": "AC_emilia_mizugi01_act_normal03",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "スバルがずっと張り切ってたのって、\nもしかして、それが理由？",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -938,11 +988,11 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 91001900010020,
+            "uniq_id": 20,
             "transition_id": 1,
-            "next_scenario_id": 20,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
+            "next_scenario_id": 21,
+            "next_section_id": 0,
+            "next_scene_id": 0,
             "next_scenario_label": ""
           }
         ]
@@ -950,18 +1000,218 @@
     ]
   },
   {
-    "uniq_id": 91001900010020,
-    "scenario_id": 20,
+    "uniq_id": 91001900010021,
+    "scenario_id": 21,
     "scenario_type": 1,
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg208a_island",
+    "bg_picture": "adv_bg208c_island",
     "bg_music": "",
     "se": "",
-    "character": "subaru01\nemilia01",
+    "character": "subaru_swimsuit01",
     "character_image": "",
-    "motion": "AC_subaru01_act_unazuku\n",
+    "motion": "AC_subaru_swimsuit01_face_egao02",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "そんな感じ、かな。\n純粋にテンションが上がってたのも\n理由の一つだけどね",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 21,
+            "transition_id": 1,
+            "next_scenario_id": 22,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010022,
+    "scenario_id": 22,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_mizugi01",
+    "character_image": "",
+    "motion": "AC_emilia_mizugi01_face_punpun02",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "……もう、バカね",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 22,
+            "transition_id": 1,
+            "next_scenario_id": 23,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010023,
+    "scenario_id": 23,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_mizugi01",
+    "character_image": "",
+    "motion": "AC_emilia_mizugi01_face_normal_soft_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "提案したのは確かにスバルだけど、\nいくって決めたのは私たちよ",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 23,
+            "transition_id": 1,
+            "next_scenario_id": 24,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010024,
+    "scenario_id": 24,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_mizugi01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "それを自分のせいって考えるのは、\nちょっと自分勝手な考え方だと思うの",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 24,
+            "transition_id": 1,
+            "next_scenario_id": 25,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010025,
+    "scenario_id": 25,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "AC_subaru_swimsuit01_face_normal02_w",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -988,261 +1238,11 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 91001900010021,
-            "transition_id": 1,
-            "next_scenario_id": 21,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "uniq_id": 91001900010021,
-    "scenario_id": 21,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg208a_island",
-    "bg_music": "",
-    "se": "",
-    "character": "subaru01\nemilia01",
-    "character_image": "",
-    "motion": "\nAC_emilia01_act_egao",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "そう。それに、みんなでしたスイゴ割りすごーく楽しかったわ。この島での生活実は私、新鮮で毎日ワクワクしてるし",
-    "msg_character": "エミリア",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 91001900010022,
-            "transition_id": 1,
-            "next_scenario_id": 22,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "uniq_id": 91001900010022,
-    "scenario_id": 22,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg208a_island",
-    "bg_music": "",
-    "se": "",
-    "character": "subaru01\nemilia01",
-    "character_image": "",
-    "motion": "\nAC_emilia01_act_hohoemu",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "みんなも同じように考えてると思うの。だから、スバルが気にする必要なんて、なんにもないんだから",
-    "msg_character": "エミリア",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 91001900010023,
-            "transition_id": 1,
-            "next_scenario_id": 23,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "uniq_id": 91001900010023,
-    "scenario_id": 23,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg208a_island",
-    "bg_music": "",
-    "se": "",
-    "character": "subaru01\nemilia01",
-    "character_image": "",
-    "motion": "\nAC_emilia01_act_nayamu",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "ど、どうしたの？自分のほつペ叩いたりして…",
-    "msg_character": "エミリア",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 91001900010024,
-            "transition_id": 1,
-            "next_scenario_id": 24,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "uniq_id": 91001900010024,
-    "scenario_id": 24,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg208a_island",
-    "bg_music": "",
-    "se": "",
-    "character": "subaru01\nemilia01",
-    "character_image": "",
-    "motion": "AC_subaru01_act_egao\n",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "いんや。Ｅ・Ｍ・Tすぎてクラっときた自分が憎けな過ぎて気合入れ直したり、そんな感じで一発入れこ",
-    "msg_character": "スバル",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 91001900010025,
-            "transition_id": 1,
-            "next_scenario_id": 25,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "uniq_id": 91001900010025,
-    "scenario_id": 25,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg208a_island",
-    "bg_music": "",
-    "se": "",
-    "character": "subaru01\nemilia01",
-    "character_image": "",
-    "motion": "AC_subaru01_act_hohoemu\n",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "ありがとう、エミリアたん",
-    "msg_character": "スバル",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 91001900010026,
+            "uniq_id": 25,
             "transition_id": 1,
             "next_scenario_id": 26,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
+            "next_section_id": 0,
+            "next_scene_id": 0,
             "next_scenario_label": ""
           }
         ]
@@ -1256,16 +1256,16 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg208a_island",
+    "bg_picture": "adv_bg208c_island",
     "bg_music": "",
     "se": "",
-    "character": "subaru01\nemilia01",
+    "character": "emilia_mizugi01",
     "character_image": "",
-    "motion": "\nAC_emilia01_act_hohoemu",
+    "motion": "AC_emilia_mizugi01_face_hohoemu02",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "よかった。明日もやることは山積みそろそろ帰りましよこ",
+    "msg_text": "そう。それに、みんなでしたスイゴ割り\nすごーく楽しかったわ。この島での生活も、\n実は私、新鮮で毎日ワクワクしてるし",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -1288,11 +1288,11 @@
         "msg_quote_subject": "",
         "transition_list": [
           {
-            "uniq_id": 91001900010027,
+            "uniq_id": 26,
             "transition_id": 1,
             "next_scenario_id": 27,
-            "next_section_id": 910019,
-            "next_scene_id": 9100190001,
+            "next_section_id": 0,
+            "next_scene_id": 0,
             "next_scenario_label": ""
           }
         ]
@@ -1306,16 +1306,16 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg208a_island",
+    "bg_picture": "adv_bg208c_island",
     "bg_music": "",
     "se": "",
-    "character": "subaru01\nemilia01",
+    "character": "emilia_mizugi01",
     "character_image": "",
-    "motion": "\nAC_emilia01_act_unazuku",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
-    "msg_text": "ダーメ。ただでさえ夜更かししてるんだから、ちゃんと休まないと体壊しちゃ",
+    "msg_text": "みんなも同じように考えてると思うの。\nだから、スバルが気にする必要なんて、\nなんにもないんだから",
     "msg_character": "エミリア",
     "command": [
       "",
@@ -1340,7 +1340,657 @@
           {
             "uniq_id": 27,
             "transition_id": 1,
-            "next_scenario_id": 27,
+            "next_scenario_id": 28,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010028,
+    "scenario_id": 28,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_mizugi01",
+    "character_image": "",
+    "motion": "AC_emilia_mizugi01_act_odoroku",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "ど、どうしたの？\n自分のほっペ叩いたりして……",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 28,
+            "transition_id": 1,
+            "next_scenario_id": 29,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010029,
+    "scenario_id": 29,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "AC_subaru_swimsuit01_face_shinken_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "いんや。E・M・Tすぎてクラっときたり、\n自分が情けな過ぎて気合入れ直したり、\nそんな感じで一発入れただけ",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 29,
+            "transition_id": 1,
+            "next_scenario_id": 30,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010030,
+    "scenario_id": 30,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "AC_subaru_swimsuit01_act_normal_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "……ありがとう、エミリアたん",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 30,
+            "transition_id": 1,
+            "next_scenario_id": 31,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010031,
+    "scenario_id": 31,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_mizugi01",
+    "character_image": "",
+    "motion": "AC_emilia_mizugi01_face_hohoemu02",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "どういたしまして。\n……もう、眠れそう？",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 31,
+            "transition_id": 1,
+            "next_scenario_id": 32,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010032,
+    "scenario_id": 32,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "AC_subaru_swimsuit01_act_kessin",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "ああ。今日はいい夢見れそうだ",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 32,
+            "transition_id": 1,
+            "next_scenario_id": 33,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010033,
+    "scenario_id": 33,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_mizugi01",
+    "character_image": "",
+    "motion": "AC_emilia_mizugi01_face_egao02",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "よかった。明日もやることは山精みだし、\nそろそろ帰りましょうか",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 33,
+            "transition_id": 1,
+            "next_scenario_id": 34,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010034,
+    "scenario_id": 34,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "AC_subaru_swimsuit01_act_suneru",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "本当はもう少しエミリアたんと二人で、\n夜の浜辺をランデブーしたいとこだけどね",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 34,
+            "transition_id": 1,
+            "next_scenario_id": 35,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010035,
+    "scenario_id": 35,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_mizugi01",
+    "character_image": "",
+    "motion": "AC_emilia_mizugi01_face_ikaru03",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "ダーメ。\nただでさえ夜更かししてるんだから、\nちゃんと休まないと体壊しちゃうわ",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 35,
+            "transition_id": 1,
+            "next_scenario_id": 36,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010036,
+    "scenario_id": 36,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "AC_subaru_swimsuit01_act_odoroku",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "それは残念――。\nエミリアたん、あれ……",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 36,
+            "transition_id": 1,
+            "next_scenario_id": 37,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010037,
+    "scenario_id": 37,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_mizugi01",
+    "character_image": "",
+    "motion": "AC_emilia_mizugi01_act_normal03",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "スバル？　どうしたの？",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 37,
+            "transition_id": 1,
+            "next_scenario_id": 38,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010038,
+    "scenario_id": 38,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_mizugi01",
+    "character_image": "",
+    "motion": "AC_emilia_mizugi01_act_normal_w,AC_emilia_mizugi01_face_odoroku02",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "あれって……灯り？",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 38,
+            "transition_id": 1,
+            "next_scenario_id": 39,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010039,
+    "scenario_id": 39,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "AC_subaru_swimsuit01_act_egao",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "もしかしたら、助けがきたのかもしれない！\nいってみようぜ！",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 39,
+            "transition_id": 1,
+            "next_scenario_id": 40,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uniq_id": 91001900010040,
+    "scenario_id": 40,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_mizugi01",
+    "character_image": "",
+    "motion": "AC_emilia_mizugi01_face_hohoemu",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "ええ！",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 40,
+            "transition_id": 1,
+            "next_scenario_id": 40,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": "FINISH"

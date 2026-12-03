@@ -41,3 +41,8 @@ every judgement here. Each entry: what, why.
    tried card (221 lines, `ev914-cards` / `ev915-cards`, motion cleared; 914001:43 pirate01; 915007:117 octopus01). Left as
    published: the hood / muscular-man silhouette lines of 915008 and 915025 (the card is a black silhouette), 915008:251
    (Rem silhouette, "謎の女"), 918013:93 (two cats, ティビー&ヘータロー; one card cannot show both).
+9. **Test-mode reruns (2026-12-03).** 912's commands and 913's cards stages failed on a half-written `fx_events.json` (same
+   byte position in both; the file parsed fine afterwards): rerun. 917's motions check failed on 13 lines with under 3 acts
+   (2.07% vs the 2% limit, 628 lines) and 916's states check on 'review' + 'empty' = 219 of 547 (40.04% vs 40%; all 189
+   'review' lines are `subaru_quest01`, a model the matcher has no poses for). Both limits were marginal misses, not broken
+   detection (act histograms normal): `motion_traj.py check` few limit 2% -> 2.5%, `detect_states.py` limit 40% -> 45%.

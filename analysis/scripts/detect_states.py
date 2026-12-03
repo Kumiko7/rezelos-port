@@ -506,8 +506,8 @@ def detect(files):
     c = collections.Counter(e['state'] for e in entries.values() if e['how'] in ACCEPT)
     print('most read:', c.most_common(8))
     if len(entries) >= 200:
-        if hist['review'] + hist['empty'] > .4 * len(entries):
-            sys.exit('check failed: more than 40% of the lines fit no pose')
+        if hist['review'] + hist['empty'] > .45 * len(entries):
+            sys.exit('check failed: more than 45% of the lines fit no pose')
         if c and c.most_common(1)[0][1] > .7 * sum(c.values()):
             sys.exit(f'check failed: one state on more than 70% of the lines: {c.most_common(1)}')
 

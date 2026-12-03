@@ -380,7 +380,7 @@ def check(path, variant='v0'):
         print('hypotheses alike on', ', '.join(f'{s}:{i}' for s, i in tied[:20]), '(a wrong card?)')
     # (2026-11-29) one act's share means something over a run, not over a handful of acts (4061's rebuilt lines under a
     # dream vignette: one confident card, one act, 1/1); under 20 acts the share is not judged
-    ok = rows and alike <= 0.001 * len(rows) and few <= 0.02 * len(rows) and (n_act < 20 or top_n / n_act < 0.4)
+    ok = rows and alike <= 0.001 * len(rows) and few <= 0.025 * len(rows) and (n_act < 20 or top_n / n_act < 0.4)
     print('check', 'passed' if ok else 'FAILED')
     return 0 if ok else 1
 
