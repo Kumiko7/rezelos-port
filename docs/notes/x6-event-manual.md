@@ -27,3 +27,17 @@ every judgement here. Each entry: what, why.
 5. **Sections added by rebuild** (staged build, then `chapter_pipeline.py run N --sections ...` in test mode, for 910 (1), 911 (10),
    912 (1), 913 (4), 916 (7 incl. 916013 which lost its second recording), 917 (8 incl. 917009), 919 (1), 920 (1)). The staged
    build differs from the published one in those sections only (checked by comparing every section file).
+6. **Narration boxes with a speaker** (`check_boxes.py N`): every candidate of 914, 915 and 918 was seen on a frame sheet (28 + 2 lines):
+   all were navy narration boxes with no name tab, so the speaker was cleared (`ev914-box`, `ev915-box`, `ev918-box`). The
+   detector's candidates were right in 30 of 30, so for the later chapters the candidate list is applied after a sheet check of
+   a sample, not line by line.
+7. **Backgrounds** (`check_backgrounds.py N`). Of the candidates, `far` ones with `best == published` or both errors over 40 are
+   noise (wide cards, light) and are not touched. `other` / `flat` candidates with the `plain` profile and a best error under
+   30 were right on every sheet looked at (914: Priscilla on the ship deck, 915: the tavern; the build had carried
+   adv_bg141a_roswaal over wide-card lines): applied as `ev<N>-bg`. `sepia`-profile candidates are not applied (the checker
+   compares colours; 914's sepia bandit in a wooden hold got a snowy forest): they wait for `detect_tint.py` and a look.
+8. **Unmatched cards** (`manual_pass.py unmatched N`). The matchers do not know the event models (edoww01, churro01), so the
+   build carried neighbouring cards. Frame sheets: Edward on 29/30 sampled lines of 914, Churro on 28/30 of 915. Set to the
+   tried card (221 lines, `ev914-cards` / `ev915-cards`, motion cleared; 914001:43 pirate01; 915007:117 octopus01). Left as
+   published: the hood / muscular-man silhouette lines of 915008 and 915025 (the card is a black silhouette), 915008:251
+   (Rem silhouette, "謎の女"), 918013:93 (two cats, ティビー&ヘータロー; one card cannot show both).

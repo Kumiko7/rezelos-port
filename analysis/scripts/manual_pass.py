@@ -203,7 +203,7 @@ def cmd_verdicts(path):
         f = row.split(None, 3)
         if len(f) < 3 or row.lstrip().startswith('//'):
             continue
-        sec, item, verdict, note = f[0], '#' + f[1].lstrip('#'), f[2], (f[3].strip() if len(f) > 3 else '')
+        sec, item, verdict, note = f[0], '#' + f[1].lstrip('#'), f[2].replace('title_transition', 'title transition'), (f[3].strip() if len(f) > 3 else '')
         r = subprocess.run(PY + [os.path.join(ROOT, 'analysis', 'scripts', 'review_lines.py'), 'verdict', sec, item,
                                  verdict, note], capture_output=True, text=True, encoding='utf-8')
         print(sec, (r.stdout.strip().splitlines() or [r.stderr.strip()[-200:]])[-1])
