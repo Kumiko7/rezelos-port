@@ -391,7 +391,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -451,6 +451,29 @@
         "video": "st_pAbUk-WvzuY",
         "offset": 0.23
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 17.3) +4.2 s from the line's text on st_pAbUk-WvzuY|24.167; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_pAbUk-WvzuY|28.37"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "beatrice01",
         "scene",
@@ -1984,7 +2007,7 @@
     "command": [
       "",
       "",
-      ""
+      "se,cutin_item01<br>playfx,adv_cutin_item090"
     ],
     "branch_list": [
       {
@@ -2027,6 +2050,16 @@
       "data_character": "rem01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "item card 090 on frames (st_pAbUk-WvzuY at 120.0 s, 5.17 s into the line, typing 4.54 s) with the line's bubble still up (sheet of all 31 cards of 910, 913, 916, 917); scan_cutins.py picture 0.929, cue 0.939"
+      },
       "tags": [
         "",
         "clear",
@@ -3020,7 +3053,7 @@
           {
             "uniq_id": 34,
             "transition_id": 1,
-            "next_scenario_id": 35,
+            "next_scenario_id": 69549,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -3173,6 +3206,84 @@
       "matched_from": [
         "subaru_butler01",
         "AC_subaru_butler01_act_bikkuri"
+      ]
+    }
+  },
+  {
+    "uniq_id": 91303000079549,
+    "scenario_id": 69549,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg086a_roswaal",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_butler01",
+    "character_image": "",
+    "motion": "AC_subaru_butler01_act_normal_w,AC_subaru_butler01_face_odoroku",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "い……",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 34,
+            "transition_id": 1,
+            "next_scenario_id": 35,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_pAbUk-WvzuY",
+      "t": 185.93,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 185.93-187.6 s that no line held",
+        "after": 34,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0342
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "F",
+        0.095,
+        -0.203
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
       ]
     }
   }

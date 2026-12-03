@@ -17,7 +17,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 TINT = os.path.join(ROOT, 'archive', 'detect', 'tint.json')
 # tinted by the detector, rejected on frames: only the memory CARD is sepia (the father and the child in 915's dream scenes
 # are drawn in sepia over a plain room), not the screen, so a scene-wide profileset would tint the room
-NOT_TINT = {'ch915_s915009.json': {85}, 'ch915_s915026.json': {36, 42, 43}}
+NOT_TINT = {'ch915_s915009.json': {85}, 'ch915_s915026.json': {36, 42, 43}, 'ch913_s913026.json': {63}, 'ch916_s916006.json': {149, 150}}
 MAX_HOLE = 14
 SHARE = 0.6
 

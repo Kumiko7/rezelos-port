@@ -1795,7 +1795,7 @@
     "command": [
       "",
       "",
-      "wait,3300<br>se,explosion_l01"
+      "quake,cardquake<br>wait,3300<br>se,explosion_l01"
     ],
     "branch_list": [
       {
@@ -1860,8 +1860,23 @@
         "",
         ""
       ],
-      "data_se_field": "explosion_l01",
       "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 16.5) +2.8 s from the line's text on st_iy7BE2ALZyk|91.333; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_iy7BE2ALZyk|94.10"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,3300",
@@ -1891,6 +1906,7 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "data_se_field": "explosion_l01",
       "tags": [
         "crusch_armor01",
         "clear",
@@ -1927,7 +1943,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -1972,7 +1988,30 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 7.9) +4.4 s from the line's text on st_iy7BE2ALZyk|96.333; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_iy7BE2ALZyk|100.77"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -2718,7 +2757,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -2773,6 +2812,30 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 11 frames, peak-to-peak 15.6) +2.5 s from the line's text on st_iy7BE2ALZyk|136.167; 2 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_iy7BE2ALZyk|138.63",
+              "st_iy7BE2ALZyk|138.97"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "rem_quest01",
         "clear",
@@ -3793,7 +3856,7 @@
     "msg_character": "猫の魔獣",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3839,7 +3902,30 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 8.5) -1.0 s from the line's text on st_iy7BE2ALZyk|188.167; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_iy7BE2ALZyk|187.17"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -4314,8 +4400,8 @@
     "msg_character": "猫の魔獣",
     "command": [
       "",
-      "",
-      ""
+      "quake,cardquake",
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -4361,6 +4447,47 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 6 frames, peak-to-peak 10.1) -0.8 s from the line's text on st_iy7BE2ALZyk|214.000; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_iy7BE2ALZyk|213.20",
+              "st_iy7BE2ALZyk|218.60"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 21.4) +4.6 s from the line's text on st_iy7BE2ALZyk|214.000; 2 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_iy7BE2ALZyk|213.20",
+              "st_iy7BE2ALZyk|218.60"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -4883,7 +5010,7 @@
           {
             "uniq_id": 53,
             "transition_id": 1,
-            "next_scenario_id": 54,
+            "next_scenario_id": 17645,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5143,8 +5270,8 @@
     "msg_character": "猫の魔獣",
     "command": [
       "",
-      "",
-      ""
+      "quake,cardquake",
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -5190,6 +5317,49 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 9.8) -0.9 s from the line's text on st_iy7BE2ALZyk|257.667; 3 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_iy7BE2ALZyk|256.77",
+              "st_iy7BE2ALZyk|256.97",
+              "st_iy7BE2ALZyk|262.37"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 20.2) +4.7 s from the line's text on st_iy7BE2ALZyk|257.667; 3 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_iy7BE2ALZyk|256.77",
+              "st_iy7BE2ALZyk|256.97",
+              "st_iy7BE2ALZyk|262.37"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -8169,6 +8339,84 @@
       ],
       "matched_from": [
         "pack01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91702100027645,
+    "scenario_id": 17645,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg145a_forest_beforecollapse",
+    "bg_music": "",
+    "se": "",
+    "character": "rem_quest01",
+    "character_image": "",
+    "motion": "AC_rem_quest01_face_odoroku",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "レム",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 53,
+            "transition_id": 1,
+            "next_scenario_id": 54,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_iy7BE2ALZyk",
+      "t": 247.87,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 247.87-249.6 s that no line held",
+        "after": 53,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "rem_quest01",
+        "clear",
+        0.4683
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "F",
+        0.023,
+        -0.235
+      ],
+      "matched_from": [
+        "rem_quest01",
         ""
       ]
     }

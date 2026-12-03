@@ -2931,7 +2931,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg199a_forest",
+    "bg_picture": "adv_bg103a_forest",
     "bg_music": "",
     "se": "",
     "character": "emilia_quest01",
@@ -2965,7 +2965,7 @@
           {
             "uniq_id": 32,
             "transition_id": 1,
-            "next_scenario_id": 33,
+            "next_scenario_id": 81042,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -3041,6 +3041,12 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg199a_forest"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_ZKzEE27Rt84 at 142.5 s fit adv_bg103a_forest (error 8.0) and not the published adv_bg199a_forest (error 17.9); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
+      },
       "tags": [
         "emilia_quest01",
         "clear",
@@ -5615,7 +5621,7 @@
           {
             "uniq_id": 59,
             "transition_id": 1,
-            "next_scenario_id": 60,
+            "next_scenario_id": 27444,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5803,7 +5809,7 @@
           {
             "uniq_id": 61,
             "transition_id": 1,
-            "next_scenario_id": 62,
+            "next_scenario_id": 45494,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -7028,6 +7034,244 @@
       "matched_from": [
         "subaru_butler01",
         "AC_subaru_butler01_act_odoroku"
+      ]
+    }
+  },
+  {
+    "uniq_id": 91701600091042,
+    "scenario_id": 81042,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg199a_forest",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_quest01",
+    "character_image": "",
+    "motion": "AC_emilia_quest01_face_nayamu",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 32,
+            "transition_id": 1,
+            "next_scenario_id": 33,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_ZKzEE27Rt84",
+      "t": 148.87,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 148.87-150.6 s that no line held",
+        "after": 32,
+        "branch": 0,
+        "was": {
+          "bg_picture": "adv_bg103a_forest"
+        },
+        "reason": "inserted (hidden) line took its neighbour's picture adv_bg103a_forest; the frame of st_ZKzEE27Rt84 at 148.87 shows adv_bg199a_forest (check_backgrounds.py --inserted, sheet of 24 looked at)"
+      },
+      "shown": "override",
+      "tags": [
+        "emilia_quest01",
+        "clear",
+        0.3972
+      ],
+      "state": [
+        "first",
+        null,
+        "nayamu",
+        "F",
+        0.179,
+        -0.24
+      ],
+      "matched_from": [
+        "emilia_quest01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91701600037444,
+    "scenario_id": 27444,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg102a_forest",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_quest01",
+    "character_image": "",
+    "motion": "AC_subaru_quest01_act_kyodatsu",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "おう、話がわかるじゃねぇか",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 59,
+            "transition_id": 1,
+            "next_scenario_id": 60,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_ZKzEE27Rt84",
+      "t": 271.33,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py corrected): a bubble at 271.33-275.2 s that no line held",
+        "after": 59,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.5052
+      ],
+      "state": [
+        "review",
+        null,
+        "kyodatsu",
+        "A",
+        0.002,
+        0.884
+      ],
+      "matched_from": [
+        "subaru_quest01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91701600055494,
+    "scenario_id": 45494,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg102a_forest",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_quest01",
+    "character_image": "",
+    "motion": "AC_emilia_quest01_act_bikkuri",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "うそ、スバルが二人！？",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 61,
+            "transition_id": 1,
+            "next_scenario_id": 62,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_ZKzEE27Rt84",
+      "t": 285.73,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py verified): a bubble at 285.73-289.07 s that no line held",
+        "after": 61,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "emilia_quest01",
+        "clear",
+        0.448
+      ],
+      "state": [
+        "first",
+        null,
+        "bikkuri",
+        "A",
+        0.275,
+        -0.283
+      ],
+      "matched_from": [
+        "subaru_quest01",
+        ""
       ]
     }
   }

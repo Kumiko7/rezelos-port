@@ -979,7 +979,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg209c_island",
+    "bg_picture": "adv_bg024c_slum",
     "bg_music": "",
     "se": "",
     "character": "pirate02",
@@ -1034,6 +1034,12 @@
       "data_character": "beatrice01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg209c_island"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_AxT2CPpf6-U at 61.5 s fit adv_bg024c_slum (error 14.3) and not the published adv_bg209c_island (error 23.6); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
+      },
       "tags": [
         "pirate02",
         "clear",
@@ -1060,7 +1066,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg209c_island",
+    "bg_picture": "adv_bg071c_roswaal_20later",
     "bg_music": "",
     "se": "",
     "character": "pirateboss01",
@@ -1115,6 +1121,12 @@
       "data_character": "beatrice01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg209c_island"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_AxT2CPpf6-U at 67.0 s fit adv_bg071c_roswaal_20later (error 15.4) and not the published adv_bg209c_island (error 23.8); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
+      },
       "tags": [
         "pirateboss01",
         "clear",
@@ -1728,7 +1740,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "長きにわたる眠りから目覚めたソレは、\n体を覆っていた島の破片を\n少しずつ払い落していく。",
-    "msg_character": "???",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -1775,6 +1787,12 @@
       "data_character": "beatrice01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "???"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_AxT2CPpf6-U at 104.0: check_boxes.py candidate, a 12-frame sample across 910/913/916/917 all narration (x6-event-manual.md, 6); the speaker is a neighbouring bubble's or a misread"
+      },
       "tags": [
         "",
         "clear",
@@ -1894,7 +1912,7 @@
           {
             "uniq_id": 22,
             "transition_id": 1,
-            "next_scenario_id": 23,
+            "next_scenario_id": 11460,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2059,7 +2077,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg209c_island",
+    "bg_picture": "adv_bg024c_slum",
     "bg_music": "",
     "se": "",
     "character": "pirateboss01",
@@ -2114,6 +2132,12 @@
       "data_character": "beatrice01\nsubaru01",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg209c_island"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_AxT2CPpf6-U at 136.2 s fit adv_bg024c_slum (error 15.1) and not the published adv_bg209c_island (error 23.8); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
+      },
       "tags": [
         "pirateboss01",
         "clear",
@@ -2538,7 +2562,7 @@
           {
             "uniq_id": 29,
             "transition_id": 1,
-            "next_scenario_id": 30,
+            "next_scenario_id": 33014,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -3448,7 +3472,7 @@
           {
             "uniq_id": 38,
             "transition_id": 1,
-            "next_scenario_id": 39,
+            "next_scenario_id": 85963,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -3834,7 +3858,7 @@
           {
             "uniq_id": 42,
             "transition_id": 1,
-            "next_scenario_id": 43,
+            "next_scenario_id": 69223,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -3950,7 +3974,7 @@
     "command": [
       "",
       "",
-      ""
+      "playfx,adv_ef_flash02<br>se,cutin_item01<br>playfx,adv_cutin_item059"
     ],
     "branch_list": [
       {
@@ -4008,6 +4032,44 @@
       "se_onset": {
         "video": "st_AxT2CPpf6-U",
         "offset": 4.61
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "flash02 on the sweep sheet (review_lines (whole-panel white that returns to the same scene (lightning))); white run +8.9 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "st_AxT2CPpf6-U|230.333",
+                "t": 239.267,
+                "start": 8.93,
+                "run": 3,
+                "base": 79.5,
+                "peak": 220.9
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            "playfx,adv_ef_flash02"
+          ]
+        },
+        "reason": "item card 059 on frames (st_AxT2CPpf6-U at 235.0 s, 4.67 s into the line, typing 4.24 s) with the line's bubble still up (sheet of all 31 cards of 910, 913, 916, 917); scan_cutins.py picture 0.973, cue 0.845"
       },
       "tags": [
         "subaru_swimsuit01",
@@ -4594,7 +4656,7 @@
           {
             "uniq_id": 50,
             "transition_id": 1,
-            "next_scenario_id": 51,
+            "next_scenario_id": 69430,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -4965,6 +5027,660 @@
         "pack01",
         ""
       ]
+    }
+  },
+  {
+    "uniq_id": 91000400079223,
+    "scenario_id": 69223,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg209c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――！",
+    "msg_character": "トルガロドン",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 42,
+            "transition_id": 1,
+            "next_scenario_id": 31643,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_AxT2CPpf6-U",
+      "t": 228.27,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 228.27-228.6 s that no line held",
+        "after": 42,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "",
+        "best",
+        0.0205
+      ]
+    }
+  },
+  {
+    "uniq_id": 91000400041643,
+    "scenario_id": 31643,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg209c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――！",
+    "msg_character": "トルガロドン",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 42,
+            "transition_id": 1,
+            "next_scenario_id": 28864,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_AxT2CPpf6-U",
+      "t": 228.73,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 228.73-229.0 s that no line held",
+        "after": 69223,
+        "branch": 0
+      },
+      "shown": "override"
+    }
+  },
+  {
+    "uniq_id": 91000400038864,
+    "scenario_id": 28864,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg209c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――！",
+    "msg_character": "トルガロドン",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 42,
+            "transition_id": 1,
+            "next_scenario_id": 43,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_AxT2CPpf6-U",
+      "t": 229.07,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 229.07-229.27 s that no line held",
+        "after": 31643,
+        "branch": 0
+      },
+      "shown": "override"
+    }
+  },
+  {
+    "uniq_id": 91000400043014,
+    "scenario_id": 33014,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg209c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "pirate02",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――！",
+    "msg_character": "トルガロドン",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 29,
+            "transition_id": 1,
+            "next_scenario_id": 19807,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_AxT2CPpf6-U",
+      "t": 163.53,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 163.53-164.0 s that no line held",
+        "after": 29,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "petelgeuse_undead02",
+        "open",
+        0.0294
+      ],
+      "state": [
+        "empty",
+        null,
+        "ikaru",
+        "A",
+        0.0,
+        0.118
+      ]
+    }
+  },
+  {
+    "uniq_id": 91000400029807,
+    "scenario_id": 19807,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg209c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "pirate02",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――！",
+    "msg_character": "トルガロドン",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 29,
+            "transition_id": 1,
+            "next_scenario_id": 30,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_AxT2CPpf6-U",
+      "t": 165.6,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 165.6-165.87 s that no line held",
+        "after": 33014,
+        "branch": 0
+      },
+      "shown": "override"
+    }
+  },
+  {
+    "uniq_id": 91000400095963,
+    "scenario_id": 85963,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg209c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "pirate01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――！！",
+    "msg_character": "トルガロドン",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 38,
+            "transition_id": 1,
+            "next_scenario_id": 32676,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_AxT2CPpf6-U",
+      "t": 212.33,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 212.33-212.73 s that no line held",
+        "after": 38,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "shark01",
+        "open",
+        0.0018
+      ],
+      "state": [
+        "empty",
+        null,
+        "ikaru",
+        "L",
+        0.007,
+        0.132
+      ]
+    }
+  },
+  {
+    "uniq_id": 91000400042676,
+    "scenario_id": 32676,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg209c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "pirate01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――！！",
+    "msg_character": "トルガロドン",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 38,
+            "transition_id": 1,
+            "next_scenario_id": 39,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_AxT2CPpf6-U",
+      "t": 213.6,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 213.6-213.8 s that no line held",
+        "after": 85963,
+        "branch": 0
+      },
+      "shown": "override"
+    }
+  },
+  {
+    "uniq_id": 91000400079430,
+    "scenario_id": 69430,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg209c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――！",
+    "msg_character": "トルガロドン",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 50,
+            "transition_id": 1,
+            "next_scenario_id": 63839,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_AxT2CPpf6-U",
+      "t": 273.27,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 273.27-273.53 s that no line held",
+        "after": 50,
+        "branch": 0
+      },
+      "shown": "override"
+    }
+  },
+  {
+    "uniq_id": 91000400073839,
+    "scenario_id": 63839,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg209c_island",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――！",
+    "msg_character": "トルガロドン",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 50,
+            "transition_id": 1,
+            "next_scenario_id": 51,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_AxT2CPpf6-U",
+      "t": 273.8,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 273.8-274.73 s that no line held",
+        "after": 69430,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "shark01",
+        "open",
+        0.0004
+      ],
+      "state": [
+        "empty",
+        null,
+        "tameiki02",
+        "A",
+        0.043,
+        0.296
+      ]
+    }
+  },
+  {
+    "uniq_id": 91000400021460,
+    "scenario_id": 11460,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg001_black",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 22,
+            "transition_id": 1,
+            "next_scenario_id": 23,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_AxT2CPpf6-U",
+      "t": 125.4,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 125.4-125.67 s that no line held",
+        "after": 22,
+        "branch": 0
+      },
+      "shown": "override"
     }
   }
 ]

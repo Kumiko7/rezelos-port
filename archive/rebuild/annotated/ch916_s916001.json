@@ -8012,7 +8012,7 @@
     "msg_character": "カジノ客",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -8067,6 +8067,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 14.0) -0.2 s from the line's text on st_0BAWOUuT-y4|421.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_0BAWOUuT-y4|420.80"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "nobility01",
         "clear",

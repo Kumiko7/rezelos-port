@@ -3058,7 +3058,7 @@
     "bg_picture": "adv_bg050a_highroad",
     "bg_music": "",
     "se": "",
-    "character": "emilia_quest01",
+    "character": "ram_quest01\nrem_quest01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -3106,7 +3106,7 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.601,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "ram01\nemilia01",
       "outfit_vote": {
         "emilia": {
@@ -3114,7 +3114,13 @@
         }
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "emilia_quest01"
+        },
+        "reason": "frame sheet (umg916): Ram and Rem in their quest outfits side by side (ラム&レム); the build carried one card"
+      }
     }
   },
   {
@@ -4752,7 +4758,7 @@
           {
             "uniq_id": 52,
             "transition_id": 1,
-            "next_scenario_id": 53,
+            "next_scenario_id": 32260,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5085,6 +5091,84 @@
       ],
       "matched_from": [
         "subaru_quest01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91600400042260,
+    "scenario_id": 32260,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg050a_highroad",
+    "bg_music": "",
+    "se": "",
+    "character": "otto01",
+    "character_image": "",
+    "motion": "AC_otto01_act_normal03_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "オットー",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 52,
+            "transition_id": 1,
+            "next_scenario_id": 53,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_9m5bVTvO9Yw",
+      "t": 353.73,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 353.73-355.47 s that no line held",
+        "after": 52,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "otto01",
+        "clear",
+        0.6775
+      ],
+      "state": [
+        "first",
+        null,
+        "normal03",
+        "L",
+        0.152,
+        -0.189
+      ],
+      "matched_from": [
+        "otto01",
         ""
       ]
     }

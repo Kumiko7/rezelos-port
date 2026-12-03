@@ -16,7 +16,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "――ホロゥ屋敷の中で再び暴走してしまった\nクラーラ。離れ離れになってしまった二人を\nベアトリスとスバルが追う。",
-    "msg_character": "ホロゥ屋",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -63,6 +63,12 @@
       "shown": "empty",
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "ホロゥ屋"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_ONXAoCUz-vc at 4.667: check_boxes.py candidate, a 12-frame sample across 910/913/916/917 all narration (x6-event-manual.md, 6); the speaker is a neighbouring bubble's or a misread"
+      },
       "tags": [
         "",
         "clear",
@@ -1866,7 +1872,7 @@
     "msg_character": "キャスト",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -1928,6 +1934,29 @@
         ],
         "evidence": "B"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.2) -0.2 s from the line's text on st_ONXAoCUz-vc|108.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_ONXAoCUz-vc|107.80"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "best",
@@ -5292,7 +5321,7 @@
           {
             "uniq_id": 59,
             "transition_id": 1,
-            "next_scenario_id": 60,
+            "next_scenario_id": 84231,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5785,7 +5814,7 @@
           {
             "uniq_id": 65,
             "transition_id": 1,
-            "next_scenario_id": 66,
+            "next_scenario_id": 23319,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -6601,7 +6630,7 @@
           {
             "uniq_id": 74,
             "transition_id": 1,
-            "next_scenario_id": 75,
+            "next_scenario_id": 83300,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -6763,7 +6792,7 @@
           {
             "uniq_id": 76,
             "transition_id": 1,
-            "next_scenario_id": 77,
+            "next_scenario_id": 59580,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -7048,7 +7077,7 @@
           {
             "uniq_id": 79,
             "transition_id": 1,
-            "next_scenario_id": 80,
+            "next_scenario_id": 11920,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8393,7 +8422,7 @@
           {
             "uniq_id": 93,
             "transition_id": 1,
-            "next_scenario_id": 94,
+            "next_scenario_id": 34117,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -9660,6 +9689,470 @@
         "shinken02",
         "F",
         0.074,
+        -0.234
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91301300094231,
+    "scenario_id": 84231,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg192c_revark_mansion_corrider",
+    "bg_music": "",
+    "se": "",
+    "character": "beatrice_amusementpark01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "ベアトリス",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 59,
+            "transition_id": 1,
+            "next_scenario_id": 60,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_ONXAoCUz-vc",
+      "t": 300.13,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 300.13-301.87 s that no line held",
+        "after": 59,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "beatrice_amusementpark01",
+        "clear",
+        0.4255
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.103,
+        -0.263
+      ],
+      "matched_from": [
+        "kurara01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91301300033319,
+    "scenario_id": 23319,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg192c_revark_mansion_corrider",
+    "bg_music": "",
+    "se": "",
+    "character": "beatrice_amusementpark01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "ベアトリス",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 65,
+            "transition_id": 1,
+            "next_scenario_id": 66,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_ONXAoCUz-vc",
+      "t": 338.8,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 338.8-340.53 s that no line held",
+        "after": 65,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "beatrice_amusementpark01",
+        "clear",
+        0.4272
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.112,
+        -0.255
+      ]
+    }
+  },
+  {
+    "uniq_id": 91301300093300,
+    "scenario_id": 83300,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg192c_revark_mansion_corrider",
+    "bg_music": "",
+    "se": "",
+    "character": "beatrice_amusementpark01",
+    "character_image": "",
+    "motion": "AC_beatrice_amusementpark01_face_shinken_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――。",
+    "msg_character": "ベアトリス",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 74,
+            "transition_id": 1,
+            "next_scenario_id": 75,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_ONXAoCUz-vc",
+      "t": 385.87,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 385.87-387.67 s that no line held",
+        "after": 74,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "beatrice_amusementpark01",
+        "clear",
+        0.3923
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.223,
+        -0.251
+      ],
+      "matched_from": [
+        "kurara01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91301300069580,
+    "scenario_id": 59580,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg192c_revark_mansion_corrider",
+    "bg_music": "",
+    "se": "",
+    "character": "kurara01",
+    "character_image": "",
+    "motion": "AC_kurara01_face_odoroku",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "え……",
+    "msg_character": "クラーラ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 76,
+            "transition_id": 1,
+            "next_scenario_id": 77,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_ONXAoCUz-vc",
+      "t": 401.73,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 401.73-403.4 s that no line held",
+        "after": 76,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "kurara01",
+        "clear",
+        0.4936
+      ],
+      "state": [
+        "wide",
+        null,
+        "odoroku",
+        "F",
+        0.031,
+        0.964
+      ],
+      "matched_from": [
+        "beatrice_amusementpark01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91301300021920,
+    "scenario_id": 11920,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg192c_revark_mansion_corrider",
+    "bg_music": "",
+    "se": "",
+    "character": "beatrice_amusementpark01",
+    "character_image": "",
+    "motion": "AC_beatrice_amusementpark01_face_kangaeru",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――？",
+    "msg_character": "ベアトリス",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 79,
+            "transition_id": 1,
+            "next_scenario_id": 80,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_ONXAoCUz-vc",
+      "t": 419.4,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 419.4-421.07 s that no line held",
+        "after": 79,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "beatrice_amusementpark01",
+        "clear",
+        0.4158
+      ],
+      "state": [
+        "first",
+        null,
+        "kangaeru",
+        "F",
+        0.165,
+        -0.379
+      ],
+      "matched_from": [
+        "kurara01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91301300044117,
+    "scenario_id": 34117,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg071c_roswaal_20later",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_butler01",
+    "character_image": "",
+    "motion": "AC_subaru_butler01_face_shinken_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 93,
+            "transition_id": 1,
+            "next_scenario_id": 94,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_ONXAoCUz-vc",
+      "t": 487.2,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 487.2-488.93 s that no line held",
+        "after": 93,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0241
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.049,
         -0.234
       ],
       "matched_from": [

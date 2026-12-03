@@ -16,7 +16,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "三度、四度、幾度も――立ち上がる。\n勇者エミリアは、膝を屈さず立ち上がる。",
-    "msg_character": "エミリア",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -64,6 +64,12 @@
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "music": "bgm_adv_kinpaku05_cd1_19",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "エミリア"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_VGdLklDec-w at 7.0: check_boxes.py candidate, a 12-frame sample across 910/913/916/917 all narration (x6-event-manual.md, 6); the speaker is a neighbouring bubble's or a misread"
+      },
       "tags": [
         "",
         "open",
@@ -305,7 +311,7 @@
           {
             "uniq_id": 4,
             "transition_id": 1,
-            "next_scenario_id": 5,
+            "next_scenario_id": 28051,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -418,7 +424,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "いつしかエミリアは動かなくなった。",
-    "msg_character": "エミリア",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -465,6 +471,12 @@
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "エミリア"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_VGdLklDec-w at 30.0: check_boxes.py candidate, a 12-frame sample across 910/913/916/917 all narration (x6-event-manual.md, 6); the speaker is a neighbouring bubble's or a misread"
+      },
       "tags": [
         "",
         "open",
@@ -702,7 +714,7 @@
           {
             "uniq_id": 8,
             "transition_id": 1,
-            "next_scenario_id": 9,
+            "next_scenario_id": 18619,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -955,7 +967,7 @@
           {
             "uniq_id": 11,
             "transition_id": 1,
-            "next_scenario_id": 12,
+            "next_scenario_id": 12209,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -1572,7 +1584,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -1614,6 +1626,29 @@
       "data_character": "subaru01",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 16 frames, peak-to-peak 18.0) -0.4 s from the line's text on st_VGdLklDec-w|96.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_VGdLklDec-w|95.57"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "subaru_quest01",
         "clear",
@@ -3034,7 +3069,7 @@
           {
             "uniq_id": 34,
             "transition_id": 1,
-            "next_scenario_id": 35,
+            "next_scenario_id": 81598,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -3248,6 +3283,293 @@
         "",
         "open",
         0.3802
+      ]
+    }
+  },
+  {
+    "uniq_id": 91601500038051,
+    "scenario_id": 28051,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg242d_demoncastle",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――――",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 4,
+            "transition_id": 1,
+            "next_scenario_id": 5,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_VGdLklDec-w",
+      "t": 28.07,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 28.07-29.8 s that no line held",
+        "after": 4,
+        "branch": 0
+      },
+      "tags": [
+        "",
+        "open",
+        0.3782
+      ]
+    }
+  },
+  {
+    "uniq_id": 91601500028619,
+    "scenario_id": 18619,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg242d_demoncastle",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_quest01",
+    "character_image": "",
+    "motion": "AC_subaru_quest01_face_syosou",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――ッ！",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 8,
+            "transition_id": 1,
+            "next_scenario_id": 9,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_VGdLklDec-w",
+      "t": 48.87,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 48.87-50.6 s that no line held",
+        "after": 8,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.3777
+      ],
+      "state": [
+        "review",
+        null,
+        "syosou",
+        "F",
+        0.053,
+        0.93
+      ],
+      "matched_from": [
+        "subaru_quest01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91601500022209,
+    "scenario_id": 12209,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg242d_demoncastle",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_quest01",
+    "character_image": "",
+    "motion": "AC_subaru_quest01_act_bikkuri",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "ガッ――",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 11,
+            "transition_id": 1,
+            "next_scenario_id": 12,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_VGdLklDec-w",
+      "t": 64.33,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 64.33-66.0 s that no line held",
+        "after": 11,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.3782
+      ],
+      "state": [
+        "review",
+        null,
+        "bikkuri",
+        "A",
+        0.158,
+        0.862
+      ],
+      "matched_from": [
+        "roswaal_quest01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91601500091598,
+    "scenario_id": 81598,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg242d_demoncastle",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 34,
+            "transition_id": 1,
+            "next_scenario_id": 35,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_VGdLklDec-w",
+      "t": 164.73,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 164.73-166.47 s that no line held",
+        "after": 34,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "",
+        "best",
+        0.3765
       ]
     }
   }

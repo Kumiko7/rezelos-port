@@ -16,7 +16,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "木の魔獣たちの襲撃を抜け、迷いの森の\n最深部に到達する。そこに鎮座する四天王の\n正体とは……",
-    "msg_character": "――木の",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -64,6 +64,12 @@
       "data_bg_music": "",
       "music": "bgm_adv_fuon02_cd2_14",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "――木の"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_QsOcXc6X60Y at 4.333: check_boxes.py candidate, a 12-frame sample across 910/913/916/917 all narration (x6-event-manual.md, 6); the speaker is a neighbouring bubble's or a misread"
+      },
       "tags": [
         "",
         "clear",
@@ -539,7 +545,7 @@
     "command": [
       "",
       "",
-      ""
+      "se,cutin_item01<br>playfx,adv_cutin_item035"
     ],
     "branch_list": [
       {
@@ -581,6 +587,16 @@
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "item card 035 on frames (st_QsOcXc6X60Y at 38.0 s, 2.5 s into the line, typing 1.62 s) with the line's bubble still up (sheet of all 31 cards of 910, 913, 916, 917); scan_cutins.py picture 0.977, cue None"
+      },
       "tags": [
         "",
         "clear",
@@ -795,7 +811,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,1200<br>se,cutin_item01<br>playfx,adv_cutin_item035"
     ],
     "branch_list": [
       {
@@ -837,6 +853,16 @@
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "item card 035 on frames (st_QsOcXc6X60Y at 53.5 s, 3.67 s into the line, typing 2.42 s) with the line's bubble still up (sheet of all 31 cards of 910, 913, 916, 917); scan_cutins.py picture 0.977, cue None"
+      },
       "tags": [
         "",
         "clear",
@@ -1520,7 +1546,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_still_089",
+    "bg_picture": "adv_bg178b_cave",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -1575,7 +1601,13 @@
       "data_character": "subaru01\nbeatrice01",
       "data_motion": "\nAC_beatrice01_act_unazuku",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_still_089"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_QsOcXc6X60Y at 98.7 s fit adv_bg178b_cave (error 17.7) and not the published adv_still_089 (error 64.7); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
+      }
     }
   },
   {

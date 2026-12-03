@@ -395,7 +395,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -450,6 +450,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 16.9) +3.9 s from the line's text on st_7RemncLJRog|24.167; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_7RemncLJRog|28.07"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "ram01",
         "scene",
@@ -2963,7 +2986,7 @@
     "command": [
       "",
       "",
-      ""
+      "se,cutin_item01<br>playfx,adv_cutin_item090"
     ],
     "branch_list": [
       {
@@ -3007,6 +3030,16 @@
       "data_bg_music": "",
       "data_se": "",
       "data_speaker": "！",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "item card 090 on frames (st_7RemncLJRog at 157.5 s, 5.17 s into the line, typing 4.54 s) with the line's bubble still up (sheet of all 31 cards of 910, 913, 916, 917); scan_cutins.py picture 0.928, cue 0.958"
+      },
       "tags": [
         "",
         "clear",

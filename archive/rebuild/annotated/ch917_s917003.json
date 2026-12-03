@@ -119,7 +119,7 @@
           {
             "uniq_id": 2,
             "transition_id": 1,
-            "next_scenario_id": 3,
+            "next_scenario_id": 25669,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -1329,7 +1329,7 @@
           {
             "uniq_id": 15,
             "transition_id": 1,
-            "next_scenario_id": 16,
+            "next_scenario_id": 68304,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -1491,7 +1491,7 @@
     "command": [
       "",
       "",
-      "quake,cardquake<br>wait,2900<br>se,urugarumu_vo_howl01"
+      "playfx,adv_ef_zangeki02<br>quake,cardquake<br>wait,2900<br>se,urugarumu_vo_howl01"
     ],
     "branch_list": [
       {
@@ -1557,6 +1557,27 @@
         ""
       ],
       "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_zangeki02",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki02 on the sweep sheet (review_lines (blue slash arc with sparks on black)); white run +2.4 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "st_3HxMsNDpfVg|82.667",
+                "t": 85.067,
+                "start": 2.4,
+                "run": 1,
+                "base": 143.2,
+                "peak": 221.1
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "quake,cardquake",
@@ -1990,6 +2011,145 @@
         "subaru_quest01",
         "AC_subaru_quest01_act_zuboshi"
       ]
+    }
+  },
+  {
+    "uniq_id": 91700300035669,
+    "scenario_id": 25669,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg050a_highroad",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_quest01",
+    "character_image": "",
+    "motion": "AC_subaru_quest01_act_nayamu",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――――",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 2,
+            "transition_id": 1,
+            "next_scenario_id": 3,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_3HxMsNDpfVg",
+      "t": 14.07,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 14.07-15.8 s that no line held",
+        "after": 2,
+        "branch": 0
+      },
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.3765
+      ],
+      "shown": "tags",
+      "state": [
+        "review",
+        null,
+        "nayamu",
+        "A",
+        0.233,
+        0.925
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91700300078304,
+    "scenario_id": 68304,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg050a_highroad",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_quest01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "ウルガルム",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 15,
+            "transition_id": 1,
+            "next_scenario_id": 16,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_3HxMsNDpfVg",
+      "t": 76.73,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 76.73-78.47 s that no line held",
+        "after": 15,
+        "branch": 0
+      },
+      "shown": "override"
     }
   }
 ]

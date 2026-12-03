@@ -2942,7 +2942,7 @@
           {
             "uniq_id": 30,
             "transition_id": 1,
-            "next_scenario_id": 31,
+            "next_scenario_id": 25361,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -4841,7 +4841,7 @@
           {
             "uniq_id": 50,
             "transition_id": 1,
-            "next_scenario_id": 51,
+            "next_scenario_id": 66820,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -7772,7 +7772,7 @@
     "msg_character": "少女",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -7835,6 +7835,29 @@
         ],
         "evidence": "B"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 14.6) -0.3 s from the line's text on st_WZJKafWRD2E|355.500; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_WZJKafWRD2E|355.23"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "citizen_girl01",
         "clear",
@@ -9394,7 +9417,7 @@
     "command": [
       "",
       "",
-      ""
+      "se,cutin_item01<br>playfx,adv_cutin_item076"
     ],
     "branch_list": [
       {
@@ -9449,6 +9472,16 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "item card 076 on frames (st_WZJKafWRD2E at 426.0 s, 2.5 s into the line, typing 1.92 s) with the line's bubble still up (sheet of all 31 cards of 910, 913, 916, 917); scan_cutins.py picture 0.957, cue 0.982"
+      },
       "tags": [
         "subaru_quest01",
         "clear",
@@ -10816,7 +10849,7 @@
     "command": [
       "",
       "",
-      ""
+      "se,cutin_item01<br>playfx,adv_cutin_item076"
     ],
     "branch_list": [
       {
@@ -10871,6 +10904,16 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "item card 076 on frames (st_WZJKafWRD2E at 487.5 s, 3.5 s into the line, typing 3.23 s) with the line's bubble still up (sheet of all 31 cards of 910, 913, 916, 917); scan_cutins.py picture 0.957, cue 0.792"
+      },
       "tags": [
         "subaru_quest01",
         "clear",
@@ -11438,6 +11481,162 @@
       "matched_from": [
         "rem_quest01",
         "AC_rem_quest01_act_egao"
+      ]
+    }
+  },
+  {
+    "uniq_id": 91601800035361,
+    "scenario_id": 25361,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg023a_slum",
+    "bg_music": "",
+    "se": "",
+    "character": "ram_quest01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "ラム",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 30,
+            "transition_id": 1,
+            "next_scenario_id": 31,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_WZJKafWRD2E",
+      "t": 138.53,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 138.53-140.27 s that no line held",
+        "after": 30,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "ram_quest01",
+        "clear",
+        0.3919
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.049,
+        -0.199
+      ],
+      "matched_from": [
+        "subaru_quest01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91601800076820,
+    "scenario_id": 66820,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg023a_slum",
+    "bg_music": "",
+    "se": "",
+    "character": "ram_quest01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "ラム",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 50,
+            "transition_id": 1,
+            "next_scenario_id": 51,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_WZJKafWRD2E",
+      "t": 226.47,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 226.47-228.2 s that no line held",
+        "after": 50,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "ram_quest01",
+        "clear",
+        0.391
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.051,
+        -0.202
+      ],
+      "matched_from": [
+        "subaru_quest01",
+        ""
       ]
     }
   }

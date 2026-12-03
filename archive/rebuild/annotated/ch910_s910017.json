@@ -91,7 +91,7 @@
     "command": [
       "",
       "",
-      "wait,1800<br>se,shark01_boss_vo_atk01"
+      "quake,cardquake<br>wait,1800<br>se,shark01_boss_vo_atk01"
     ],
     "branch_list": [
       {
@@ -150,8 +150,23 @@
         "",
         ""
       ],
-      "data_se_field": "shark01_boss_vo_atk01",
       "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 18.0) +2.7 s from the line's text on st_UtHvprX05kc|11.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_UtHvprX05kc|13.73"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,1800",
@@ -181,6 +196,7 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "data_se_field": "shark01_boss_vo_atk01",
       "tags": [
         "",
         "best",
@@ -205,7 +221,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "島を崩壊させたトルガプリオンが、\n嵐に乗って空高く浮かび上がる。",
-    "msg_character": "鳥",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -252,6 +268,12 @@
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "鳥"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_UtHvprX05kc at 16.5: check_boxes.py candidate, a 12-frame sample across 910/913/916/917 all narration (x6-event-manual.md, 6); the speaker is a neighbouring bubble's or a misread"
+      },
       "tags": [
         "",
         "clear",
@@ -612,7 +634,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg215c_ship_typhoon",
+    "bg_picture": "adv_bg179c_forest",
     "bg_music": "",
     "se": "",
     "character": "subaru_swimsuit01",
@@ -681,6 +703,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg215c_ship_typhoon"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_UtHvprX05kc at 44.8 s fit adv_bg179c_forest (error 19.3) and not the published adv_bg215c_ship_typhoon (error 31.8); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
+      },
       "tags": [
         "subaru_swimsuit01",
         "clear",
@@ -1235,7 +1263,7 @@
     "bg_picture": "adv_bg215c_ship_typhoon",
     "bg_music": "",
     "se": "",
-    "character": "beatrice02",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -1287,7 +1315,7 @@
       "card_score": 0.658,
       "data_character": "ram01\nsubaru01",
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "beatrice": {
           "outfit": "beatrice02"
@@ -1295,6 +1323,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "character": "beatrice02"
+        },
+        "reason": "frame sheet (umg910): the waterfall night shows no card at all (narration / the pirate boss off screen); beatrice02 was a carried-over card"
+      },
       "tags": [
         "",
         "open",
@@ -1398,7 +1432,7 @@
     "bg_picture": "adv_bg215c_ship_typhoon",
     "bg_music": "",
     "se": "",
-    "character": "beatrice02",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -1450,7 +1484,7 @@
       "card_score": 0.68,
       "data_character": "ram01\nsubaru01",
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "beatrice": {
           "outfit": "beatrice02"
@@ -1458,6 +1492,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "character": "beatrice02"
+        },
+        "reason": "frame sheet (umg910): the waterfall night shows no card at all (narration / the pirate boss off screen); beatrice02 was a carried-over card"
+      },
       "tags": [
         "",
         "open",
@@ -1561,7 +1601,7 @@
     "bg_picture": "adv_bg215c_ship_typhoon",
     "bg_music": "",
     "se": "",
-    "character": "beatrice02",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -1613,7 +1653,7 @@
       "card_score": 0.721,
       "data_character": "ram01\nsubaru01",
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "beatrice": {
           "outfit": "beatrice02"
@@ -1621,6 +1661,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "character": "beatrice02"
+        },
+        "reason": "frame sheet (umg910): the waterfall night shows no card at all (narration / the pirate boss off screen); beatrice02 was a carried-over card"
+      },
       "tags": [
         "",
         "open",
@@ -1638,7 +1684,7 @@
     "bg_picture": "adv_bg215c_ship_typhoon",
     "bg_music": "",
     "se": "",
-    "character": "beatrice02",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -1690,7 +1736,7 @@
       "card_score": 0.706,
       "data_character": "ram01\nsubaru01",
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "beatrice": {
           "outfit": "beatrice02"
@@ -1739,6 +1785,12 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "override": {
+        "was": {
+          "character": "beatrice02"
+        },
+        "reason": "frame sheet (umg910): the waterfall night shows no card at all (narration / the pirate boss off screen); beatrice02 was a carried-over card"
+      },
       "tags": [
         "",
         "open",
@@ -1824,7 +1876,7 @@
     "bg_picture": "adv_bg215c_ship_typhoon",
     "bg_music": "",
     "se": "",
-    "character": "beatrice02",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -1876,7 +1928,7 @@
       "card_score": 0.68,
       "data_character": "",
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "beatrice": {
           "outfit": "beatrice02"
@@ -1925,6 +1977,12 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "override": {
+        "was": {
+          "character": "beatrice02"
+        },
+        "reason": "frame sheet (umg910): the waterfall night shows no card at all (narration / the pirate boss off screen); beatrice02 was a carried-over card"
+      },
       "tags": [
         "",
         "open",
@@ -2041,7 +2099,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg155a_prison",
+    "bg_picture": "adv_bg215c_ship_typhoon",
     "bg_music": "",
     "se": "",
     "character": "",
@@ -2095,6 +2153,12 @@
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg155a_prison"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_UtHvprX05kc at 121.0 s fit adv_bg215c_ship_typhoon (error 18.5) and not the published adv_bg155a_prison (error 46.5); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
+      },
       "tags": [
         "shark01",
         "open",
@@ -2935,7 +2999,7 @@
     "bg_picture": "adv_bg215c_ship_typhoon",
     "bg_music": "",
     "se": "water_drop01",
-    "character": "beatrice02",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -2987,7 +3051,7 @@
       "card_score": 0.626,
       "data_character": "subaru01",
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "beatrice": {
           "outfit": "beatrice02"
@@ -2999,6 +3063,12 @@
       "se_onset": {
         "video": "st_UtHvprX05kc",
         "offset": -0.29
+      },
+      "override": {
+        "was": {
+          "character": "beatrice02"
+        },
+        "reason": "frame sheet (umg910): the waterfall night shows no card at all (narration / the pirate boss off screen); beatrice02 was a carried-over card"
       },
       "tags": [
         "",
@@ -3017,7 +3087,7 @@
     "bg_picture": "adv_bg215c_ship_typhoon",
     "bg_music": "",
     "se": "",
-    "character": "beatrice02",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -3027,7 +3097,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_flash02",
       ""
     ],
     "branch_list": [
@@ -3069,7 +3139,7 @@
       "card_score": 0.717,
       "data_character": "subaru01",
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "beatrice": {
           "outfit": "beatrice02"
@@ -3077,6 +3147,40 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "flash02 on the sweep sheet (review_lines (whole-panel white that returns to the same scene (lightning))); white run -0.2 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "st_UtHvprX05kc|172.667",
+                "t": 172.467,
+                "start": -0.2,
+                "run": 1,
+                "base": 65.3,
+                "peak": 220.8
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "override": {
+        "was": {
+          "character": "beatrice02"
+        },
+        "reason": "frame sheet (umg910): the waterfall night shows no card at all (narration / the pirate boss off screen); beatrice02 was a carried-over card"
+      },
       "tags": [
         "",
         "open",
@@ -3552,7 +3656,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg132a_castletown",
+    "bg_picture": "adv_bg089c_roswaal_20later",
     "bg_music": "",
     "se": "",
     "character": "pirateboss01",
@@ -3688,6 +3792,12 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg132a_castletown"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_UtHvprX05kc at 210.0 s fit adv_bg089c_roswaal_20later (error 13.9) and not the published adv_bg132a_castletown (error 66.4); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
+      },
       "tags": [
         "pirateboss01",
         "clear",
@@ -3714,7 +3824,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg132a_castletown",
+    "bg_picture": "adv_bg089c_roswaal_20later",
     "bg_music": "",
     "se": "",
     "character": "pirateboss01",
@@ -3776,6 +3886,12 @@
         ],
         "evidence": "B"
       },
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg132a_castletown"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_UtHvprX05kc at 214.5 s fit adv_bg089c_roswaal_20later (error 16.4) and not the published adv_bg132a_castletown (error 65.2); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
+      },
       "tags": [
         "pirateboss01",
         "clear",
@@ -3802,7 +3918,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg132a_castletown",
+    "bg_picture": "adv_bg140a_roswaal",
     "bg_music": "",
     "se": "",
     "character": "pirateboss01",
@@ -3816,7 +3932,7 @@
     "command": [
       "",
       "",
-      "wait,3100<br>se,shark01_boss_vo_atk01"
+      "quake,cardquake<br>wait,3100<br>se,shark01_boss_vo_atk01"
     ],
     "branch_list": [
       {
@@ -3874,8 +3990,23 @@
         "",
         ""
       ],
-      "data_se_field": "shark01_boss_vo_atk01",
       "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 16.8) +3.8 s from the line's text on st_UtHvprX05kc|219.333; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_UtHvprX05kc|223.17"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,3100",
@@ -3904,7 +4035,14 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "data_se_field": "shark01_boss_vo_atk01",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg132a_castletown"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_UtHvprX05kc at 219.3 s fit adv_bg140a_roswaal (error 22.8) and not the published adv_bg132a_castletown (error 75.3); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
+      }
     }
   }
 ]

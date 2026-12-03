@@ -494,8 +494,8 @@
     "msg_character": "",
     "command": [
       "",
-      "",
-      ""
+      "quake,cardquake",
+      "wait,1600<br>se,cutin_item01<br>playfx,adv_cutin_item035"
     ],
     "branch_list": [
       {
@@ -543,6 +543,39 @@
           "ins_other"
         ],
         "evidence": "Q"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.2) -0.5 s from the line's text on st_k_tiwEUGJ7M|27.833; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_k_tiwEUGJ7M|27.33"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "quake,cardquake",
+            ""
+          ]
+        },
+        "reason": "item card 035 on frames (st_k_tiwEUGJ7M at 32.0 s, 4.17 s into the line, typing 2.53 s) with the line's bubble still up (sheet of all 31 cards of 910, 913, 916, 917); scan_cutins.py picture 0.977, cue None"
       },
       "tags": [
         "",
@@ -1739,7 +1772,7 @@
           {
             "uniq_id": 18,
             "transition_id": 1,
-            "next_scenario_id": 19,
+            "next_scenario_id": 46585,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -3346,7 +3379,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg175a_ground",
+    "bg_picture": "adv_bg031c_stealshop",
     "bg_music": "",
     "se": "julius01_special01",
     "character": "emilia_quest01",
@@ -3410,6 +3443,12 @@
       "se_onset": {
         "video": "st_k_tiwEUGJ7M",
         "offset": -0.34
+      },
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg175a_ground"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_k_tiwEUGJ7M at 210.5 s fit adv_bg031c_stealshop (error 8.3) and not the published adv_bg175a_ground (error 74.7); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
       }
     }
   },
@@ -3553,7 +3592,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_flash02",
       ""
     ],
     "branch_list": [
@@ -3597,6 +3636,34 @@
       "shown": "empty",
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "flash02 on the sweep sheet (review_lines (whole-panel white that returns to the same scene)); white run -0.2 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "st_k_tiwEUGJ7M|221.500",
+                "t": 221.267,
+                "start": -0.23,
+                "run": 1,
+                "base": 58.1,
+                "peak": 220.9
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -3624,7 +3691,7 @@
     "msg_character": "ベアトリス",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3687,6 +3754,29 @@
         ],
         "evidence": "B"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 2.1) -0.7 s from the line's text on st_k_tiwEUGJ7M|226.833; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_k_tiwEUGJ7M|226.17"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "beatrice_quest01",
         "clear",
@@ -5739,7 +5829,7 @@
           {
             "uniq_id": 62,
             "transition_id": 1,
-            "next_scenario_id": 63,
+            "next_scenario_id": 72671,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8296,7 +8386,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "膨大な魔力を挙んだ渦の引力により、\nベアトリスの身体が浮かび上がる",
-    "msg_character": "庸",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -8344,6 +8434,12 @@
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "庸"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_k_tiwEUGJ7M at 527.333: check_boxes.py candidate, a 12-frame sample across 910/913/916/917 all narration (x6-event-manual.md, 6); the speaker is a neighbouring bubble's or a misread"
+      },
       "tags": [
         "",
         "clear",
@@ -10818,7 +10914,7 @@
           {
             "uniq_id": 118,
             "transition_id": 1,
-            "next_scenario_id": 119,
+            "next_scenario_id": 72875,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -11286,6 +11382,318 @@
         "",
         "clear",
         0.8
+      ]
+    }
+  },
+  {
+    "uniq_id": 91702200082875,
+    "scenario_id": 72875,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg199b_forest",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_quest01",
+    "character_image": "",
+    "motion": "AC_subaru_quest01_face_hohoemu",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 118,
+            "transition_id": 1,
+            "next_scenario_id": 10755,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_k_tiwEUGJ7M",
+      "t": 658.2,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 658.2-659.93 s that no line held",
+        "after": 118,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.2401
+      ],
+      "state": [
+        "review",
+        null,
+        "hohoemu",
+        "F",
+        0.154,
+        0.854
+      ],
+      "matched_from": [
+        "emilia_quest01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91702200020755,
+    "scenario_id": 10755,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg199b_forest",
+    "bg_music": "",
+    "se": "",
+    "character": "ram_quest01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "ラム",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 118,
+            "transition_id": 1,
+            "next_scenario_id": 119,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_k_tiwEUGJ7M",
+      "t": 660.73,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 660.73-662.47 s that no line held",
+        "after": 72875,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "ram_quest01",
+        "clear",
+        0.4269
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.032,
+        -0.239
+      ],
+      "matched_from": [
+        "emilia_quest01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91702200056585,
+    "scenario_id": 46585,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg178b_cave",
+    "bg_music": "",
+    "se": "",
+    "character": "beatrice_quest01",
+    "character_image": "",
+    "motion": "AC_beatrice_quest01_face_bikkuri",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "ベアトリス",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 18,
+            "transition_id": 1,
+            "next_scenario_id": 19,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_k_tiwEUGJ7M",
+      "t": 115.73,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 115.73-117.87 s that no line held",
+        "after": 18,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "beatrice_quest01",
+        "clear",
+        0.393
+      ],
+      "state": [
+        "first",
+        null,
+        "bikkuri",
+        "F",
+        0.151,
+        -0.301
+      ],
+      "matched_from": [
+        "beatrice_quest01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91702200082671,
+    "scenario_id": 72671,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg178b_cave",
+    "bg_music": "",
+    "se": "",
+    "character": "beatrice_quest01",
+    "character_image": "",
+    "motion": "AC_beatrice_quest01_face_shinken_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "ベアトリス",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 62,
+            "transition_id": 1,
+            "next_scenario_id": 63,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_k_tiwEUGJ7M",
+      "t": 347.87,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 347.87-350.2 s that no line held",
+        "after": 62,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "beatrice_quest01",
+        "clear",
+        0.4505
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.197,
+        -0.336
+      ],
+      "matched_from": [
+        "beatrice_quest01",
+        ""
       ]
     }
   }

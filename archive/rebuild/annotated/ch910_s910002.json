@@ -2371,7 +2371,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,2100<br>se,cutin_item01<br>playfx,adv_cutin_item026"
     ],
     "branch_list": [
       {
@@ -2417,6 +2417,16 @@
       "data_character": "subaru01",
       "data_bg_music": "bgm_adv_fuon01_cd2_03",
       "data_se": "",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "item card 026 on frames (st_6xRQha08Hdc at 148.5 s, 5.17 s into the line, typing 3.03 s) with the line's bubble still up (sheet of all 31 cards of 910, 913, 916, 917); scan_cutins.py picture 0.983, cue None"
+      },
       "tags": [
         "pirate02",
         "clear",
@@ -2925,7 +2935,7 @@
     "msg_character": "別の瀑布賊",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -2988,6 +2998,29 @@
         ],
         "evidence": "B"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 13.2) -0.6 s from the line's text on st_6xRQha08Hdc|178.167; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_6xRQha08Hdc|177.57"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "pirate02",
         "clear",
@@ -3311,7 +3344,7 @@
     "command": [
       "",
       "",
-      ""
+      "se,cutin_item01<br>playfx,adv_cutin_item026"
     ],
     "branch_list": [
       {
@@ -3357,6 +3390,16 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "item card 026 on frames (st_6xRQha08Hdc at 197.0 s, 3.17 s into the line, typing 2.42 s) with the line's bubble still up (sheet of all 31 cards of 910, 913, 916, 917); scan_cutins.py picture 0.983, cue None"
+      },
       "tags": [
         "pirate01",
         "clear",
@@ -3397,7 +3440,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -3452,6 +3495,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 9.4) +3.3 s from the line's text on st_6xRQha08Hdc|200.500; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_6xRQha08Hdc|203.83"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "pirate01",
         "clear",
@@ -3491,7 +3557,7 @@
     "msg_character": "瀑布賊",
     "command": [
       "",
-      "quake,cardquake",
+      "",
       ""
     ],
     "branch_list": [
@@ -3552,9 +3618,7 @@
             "msg_text": "――ぎゃああああ！\nすげえ痛えぇぇぇ",
             "video": "st_6xRQha08Hdc",
             "t": 204.333,
-            "moved": {
-              "command[1]": "quake,cardquake"
-            },
+            "moved": {},
             "reason": "partly typed (detect_partial.py): the full line is 40"
           }
         ]
@@ -4808,7 +4872,7 @@
           {
             "uniq_id": 54,
             "transition_id": 1,
-            "next_scenario_id": 55,
+            "next_scenario_id": 18420,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -4870,7 +4934,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "瀑布賊の弱々しい拳がスバルを捉える、\nその直前。\nアジトの扉が激しい音を立てて吹き飛んだ。",
-    "msg_character": "スバル",
+    "msg_character": "",
     "command": [
       "",
       "quake,cardquake",
@@ -4946,6 +5010,12 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "msg_character": "スバル"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_6xRQha08Hdc at 284.5: check_boxes.py candidate, a 12-frame sample across 910/913/916/917 all narration (x6-event-manual.md, 6); the speaker is a neighbouring bubble's or a misread"
+      },
       "tags": [
         "",
         "clear",
@@ -5080,7 +5150,7 @@
           {
             "uniq_id": 57,
             "transition_id": 1,
-            "next_scenario_id": 58,
+            "next_scenario_id": 46228,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -6925,6 +6995,162 @@
       ],
       "matched_from": [
         "pirateboss01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91000200028420,
+    "scenario_id": 18420,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg183a_slum",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "AC_subaru_swimsuit01_act_odoroku2",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――――っ",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 54,
+            "transition_id": 1,
+            "next_scenario_id": 55,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_6xRQha08Hdc",
+      "t": 282.0,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 282.0-283.8 s that no line held",
+        "after": 54,
+        "branch": 0
+      },
+      "tags": [
+        "subaru_swimsuit01",
+        "clear",
+        0.5436
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "odoroku2",
+        "A",
+        0.037,
+        -0.449
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91000200056228,
+    "scenario_id": 46228,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg183a_slum",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 57,
+            "transition_id": 1,
+            "next_scenario_id": 58,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_6xRQha08Hdc",
+      "t": 297.47,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 297.47-299.2 s that no line held",
+        "after": 57,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "subaru_swimsuit01",
+        "clear",
+        0.5416
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "F",
+        0.049,
+        -0.247
+      ],
+      "matched_from": [
+        "emilia_mizugi01",
         ""
       ]
     }

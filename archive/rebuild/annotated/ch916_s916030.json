@@ -1866,7 +1866,7 @@
           {
             "uniq_id": 20,
             "transition_id": 1,
-            "next_scenario_id": 21,
+            "next_scenario_id": 82565,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2007,7 +2007,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -2052,6 +2052,29 @@
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 2.0) -0.2 s from the line's text on st_rP5wUVMzqGQ|107.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_rP5wUVMzqGQ|106.77"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "open",
@@ -2509,7 +2532,7 @@
           {
             "uniq_id": 28,
             "transition_id": 1,
-            "next_scenario_id": 29,
+            "next_scenario_id": 11870,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2544,9 +2567,10 @@
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 8 frames, peak-to-peak 10.9) -0.1 s from the line's text on st_rP5wUVMzqGQ|131.500; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 1.9) -0.3 s from the line's text on st_rP5wUVMzqGQ|131.500; 2 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
             "overlay": "archive/detect/quake_review.json",
             "events": [
+              "st_rP5wUVMzqGQ|131.17",
               "st_rP5wUVMzqGQ|131.37"
             ],
             "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
@@ -3009,7 +3033,7 @@
     "command": [
       "",
       "",
-      "quake,cardquake"
+      "playfx,adv_ef_zangeki02<br>quake,cardquake"
     ],
     "branch_list": [
       {
@@ -3077,6 +3101,27 @@
         ""
       ],
       "commands": [
+        {
+          "slot": 2,
+          "command": "playfx,adv_ef_zangeki02",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki02 on the sweep sheet (review_lines (blue slash arc with sparks on black)); white run +2.8 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "st_rP5wUVMzqGQ|157.833",
+                "t": 160.6,
+                "start": 2.77,
+                "run": 1,
+                "base": 48.7,
+                "peak": 221.4
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "quake,cardquake",
@@ -3303,6 +3348,162 @@
       "matched_from": [
         "roswaal_quest01",
         "AC_roswaal_quest01_act_ikaru"
+      ]
+    }
+  },
+  {
+    "uniq_id": 91603000092565,
+    "scenario_id": 82565,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg242d_demoncastle",
+    "bg_music": "",
+    "se": "",
+    "character": "ram_quest01",
+    "character_image": "",
+    "motion": "AC_ram_quest01_act_doya,AC_ram_quest01_face_kanashimu_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――ッ",
+    "msg_character": "ラム",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 20,
+            "transition_id": 1,
+            "next_scenario_id": 21,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_rP5wUVMzqGQ",
+      "t": 98.27,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 98.27-100.07 s that no line held",
+        "after": 20,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "ram_quest01",
+        "clear",
+        0.3771
+      ],
+      "state": [
+        "combo",
+        "doya",
+        "kanashimu",
+        "F",
+        0.026,
+        0.935
+      ],
+      "matched_from": [
+        "emilia_quest01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91603000021870,
+    "scenario_id": 11870,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg242d_demoncastle",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_quest01",
+    "character_image": "",
+    "motion": "AC_emilia_quest01_face_odoroku",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――ッ！",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 28,
+            "transition_id": 1,
+            "next_scenario_id": 29,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_rP5wUVMzqGQ",
+      "t": 136.07,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 136.07-137.8 s that no line held",
+        "after": 28,
+        "branch": 0
+      },
+      "tags": [
+        "emilia_quest01",
+        "clear",
+        0.3703
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "F",
+        0.131,
+        -0.247
+      ],
+      "matched_from": [
+        "",
+        ""
       ]
     }
   }

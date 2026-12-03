@@ -972,7 +972,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "白鯨が霧の中から巨体を現し、\n大口を開け、勇者たちを香まんとする。",
-    "msg_character": "百",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -996,7 +996,7 @@
           {
             "uniq_id": 11,
             "transition_id": 1,
-            "next_scenario_id": 12,
+            "next_scenario_id": 33431,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -1024,6 +1024,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "百"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_QW8wIccWA-o at 56.0: check_boxes.py candidate, a 12-frame sample across 910/913/916/917 all narration (x6-event-manual.md, 6); the speaker is a neighbouring bubble's or a misread"
+      },
       "tags": [
         "",
         "clear",
@@ -1605,7 +1611,7 @@
           {
             "uniq_id": 18,
             "transition_id": 1,
-            "next_scenario_id": 19,
+            "next_scenario_id": 30508,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2330,7 +2336,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_zangeki02",
       ""
     ],
     "branch_list": [
@@ -2376,7 +2382,35 @@
       "se_onset": {
         "video": "st_QW8wIccWA-o",
         "offset": 0.17
-      }
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_zangeki02",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki02 on the sweep sheet (review_lines (blue slash arc with sparks on black)); white run -0.1 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "st_QW8wIccWA-o|133.667",
+                "t": 133.533,
+                "start": -0.13,
+                "run": 1,
+                "base": 93.9,
+                "peak": 221.2
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -3741,7 +3775,7 @@
           {
             "uniq_id": 41,
             "transition_id": 1,
-            "next_scenario_id": 42,
+            "next_scenario_id": 65321,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -4893,7 +4927,7 @@
           {
             "uniq_id": 52,
             "transition_id": 1,
-            "next_scenario_id": 53,
+            "next_scenario_id": 24985,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5005,7 +5039,7 @@
           {
             "uniq_id": 53,
             "transition_id": 1,
-            "next_scenario_id": 54,
+            "next_scenario_id": 23498,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5530,6 +5564,365 @@
       "matched_from": [
         "emilia_quest01",
         "AC_emilia_quest01_act_unazuku"
+      ]
+    }
+  },
+  {
+    "uniq_id": 91601400043431,
+    "scenario_id": 33431,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg058c_wasteland",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_quest01",
+    "character_image": "",
+    "motion": "AC_subaru_quest01_act_bikkuri",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――――ッ！",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 11,
+            "transition_id": 1,
+            "next_scenario_id": 12,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_QW8wIccWA-o",
+      "t": 61.67,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 61.67-63.53 s that no line held",
+        "after": 11,
+        "branch": 0
+      },
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.4866
+      ],
+      "shown": "tags",
+      "state": [
+        "review",
+        null,
+        "bikkuri",
+        "L",
+        0.153,
+        0.882
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91601400040508,
+    "scenario_id": 30508,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg058c_wasteland",
+    "bg_music": "",
+    "se": "",
+    "character": "wilhelm_weapon02",
+    "character_image": "",
+    "motion": "AC_wilhelm_weapon02_face_shinken_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "ヴィルヘルム",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 18,
+            "transition_id": 1,
+            "next_scenario_id": 19,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_QW8wIccWA-o",
+      "t": 102.0,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 102.0-103.73 s that no line held",
+        "after": 18,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "wilhelm_weapon02",
+        "scene",
+        0.0357
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.025,
+        -0.386
+      ],
+      "matched_from": [
+        "wilhelm_weapon02",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91601400075321,
+    "scenario_id": 65321,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg058c_wasteland",
+    "bg_music": "",
+    "se": "",
+    "character": "crusch_armor01",
+    "character_image": "",
+    "motion": "AC_crusch_armor01_act_shinken_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "クルシュ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 41,
+            "transition_id": 1,
+            "next_scenario_id": 42,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_QW8wIccWA-o",
+      "t": 212.87,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 212.87-214.67 s that no line held",
+        "after": 41,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "crusch_armor01",
+        "clear",
+        0.4837
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "L",
+        0.047,
+        -0.261
+      ],
+      "matched_from": [
+        "crusch_armor01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91601400034985,
+    "scenario_id": 24985,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg239d_demoncastle_barrier",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――――！",
+    "msg_character": "ウルガルム",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 52,
+            "transition_id": 1,
+            "next_scenario_id": 53,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_QW8wIccWA-o",
+      "t": 262.87,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 262.87-264.67 s that no line held",
+        "after": 52,
+        "branch": 0
+      }
+    }
+  },
+  {
+    "uniq_id": 91601400033498,
+    "scenario_id": 23498,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg239d_demoncastle_barrier",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――――ッ！",
+    "msg_character": "猫の魔獣",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 53,
+            "transition_id": 1,
+            "next_scenario_id": 54,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_QW8wIccWA-o",
+      "t": 270.07,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 270.07-274.4 s that no line held",
+        "after": 53,
+        "branch": 0
+      },
+      "tags": [
+        "octopus01",
+        "open",
+        0.0433
       ]
     }
   }

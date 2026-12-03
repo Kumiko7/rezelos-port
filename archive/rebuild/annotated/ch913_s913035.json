@@ -430,7 +430,7 @@
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "",
     "se": "",
-    "character": "pack01",
+    "character": "pack_big01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -478,7 +478,7 @@
       "server_text": "リアと初めてデートしたときのスバ同じようなもんだったけどね",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.995,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "reinhard01\npack01",
       "outfit_vote": {
         "pack": {
@@ -486,7 +486,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "pack01"
+        },
+        "reason": "frame sheets (umg913, all 65 lines seen): pack_big01 is the card on screen (Pack standing / close-up in the amusement park); the build carried pack01"
+      }
     }
   },
   {
@@ -749,11 +755,11 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "tags",
       "data_motion": "\nAC_subaru01_act_egao\n",
       "outfit_vote": {
         "ram": {
-          "outfit": "ram_amusementpark01"
+          "outfit": "ram01"
         }
       },
       "data_bg_music": "",
@@ -770,6 +776,10 @@
         "L",
         0.02,
         -0.213
+      ],
+      "matched_from": [
+        "ram01",
+        ""
       ]
     }
   },
@@ -1264,7 +1274,7 @@
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "",
     "se": "",
-    "character": "pack01",
+    "character": "pack_big01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -1321,7 +1331,7 @@
         1
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "data_character": "beatrice01\npack01",
       "outfit_vote": {
         "pack": {
@@ -1336,6 +1346,12 @@
           "src"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "character": "pack01"
+        },
+        "reason": "frame sheets (umg913, all 65 lines seen): pack_big01 is the card on screen (Pack standing / close-up in the amusement park); the build carried pack01"
       }
     }
   },
@@ -1969,11 +1985,11 @@
         1
       ],
       "data_motion": "\nAC_ram01_act_egao",
-      "shown": "card",
+      "shown": "tags",
       "data_character": "subaru01\nram01",
       "outfit_vote": {
         "ram": {
-          "outfit": "ram_amusementpark01"
+          "outfit": "ram01"
         }
       },
       "data_bg_music": "",
@@ -1999,7 +2015,7 @@
         0.975
       ],
       "matched_from": [
-        "ram_amusementpark01",
+        "ram01",
         ""
       ]
     }
@@ -2446,7 +2462,7 @@
           {
             "uniq_id": 27,
             "transition_id": 1,
-            "next_scenario_id": 28,
+            "next_scenario_id": 18405,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2696,7 +2712,7 @@
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "",
     "se": "",
-    "character": "pack01",
+    "character": "pack_big01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -2753,7 +2769,7 @@
         1
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "data_character": "emilia01\npack01",
       "outfit_vote": {
         "pack": {
@@ -2761,7 +2777,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "pack01"
+        },
+        "reason": "frame sheets (umg913, all 65 lines seen): pack_big01 is the card on screen (Pack standing / close-up in the amusement park); the build carried pack01"
+      }
     }
   },
   {
@@ -2921,11 +2943,11 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "tags",
       "data_character": "subaru01\nram01",
       "outfit_vote": {
         "ram": {
-          "outfit": "ram_amusementpark01"
+          "outfit": "ram01"
         }
       },
       "data_bg_music": "",
@@ -2944,7 +2966,7 @@
         -0.237
       ],
       "matched_from": [
-        "ram_amusementpark01",
+        "ram01",
         ""
       ]
     }
@@ -3374,11 +3396,11 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "tags",
       "data_character": "subaru01\nram01",
       "outfit_vote": {
         "ram": {
-          "outfit": "ram_amusementpark01"
+          "outfit": "ram01"
         }
       },
       "data_bg_music": "",
@@ -3397,7 +3419,7 @@
         0.967
       ],
       "matched_from": [
-        "ram_amusementpark01",
+        "ram01",
         ""
       ]
     }
@@ -6571,7 +6593,7 @@
     "msg_character": "クラーラ",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -6623,6 +6645,29 @@
         "video": "st_uzj1Oqlvu4I",
         "offset": -0.24
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 12.5) -0.5 s from the line's text on st_uzj1Oqlvu4I|378.167; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_uzj1Oqlvu4I|377.70"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "kurara01",
         "clear",
@@ -7520,7 +7565,7 @@
           {
             "uniq_id": 81,
             "transition_id": 1,
-            "next_scenario_id": 82,
+            "next_scenario_id": 62221,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8208,6 +8253,240 @@
         "",
         "clear",
         0.1702
+      ]
+    }
+  },
+  {
+    "uniq_id": 91303500028405,
+    "scenario_id": 18405,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg250a_amusementpark",
+    "bg_music": "",
+    "se": "",
+    "character": "reinhard01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "ラインハルト",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 27,
+            "transition_id": 1,
+            "next_scenario_id": 30236,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_uzj1Oqlvu4I",
+      "t": 141.33,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 141.33-143.07 s that no line held",
+        "after": 27,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "reinhard01",
+        "best",
+        0.0149
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.041,
+        -0.192
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91303500040236,
+    "scenario_id": 30236,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg250a_amusementpark",
+    "bg_music": "",
+    "se": "",
+    "character": "kurara01",
+    "character_image": "",
+    "motion": "AC_kurara01_face_tereru",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "クラーラ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 27,
+            "transition_id": 1,
+            "next_scenario_id": 28,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_uzj1Oqlvu4I",
+      "t": 143.87,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 143.87-145.6 s that no line held",
+        "after": 18405,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "kurara01",
+        "clear",
+        0.4779
+      ],
+      "state": [
+        "first",
+        null,
+        "tereru",
+        "F",
+        0.048,
+        -0.292
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91303500072221,
+    "scenario_id": 62221,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg122a_crusch",
+    "bg_music": "",
+    "se": "",
+    "character": "kurara01",
+    "character_image": "",
+    "motion": "AC_kurara01_act_odoroku",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "クラーラ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 81,
+            "transition_id": 1,
+            "next_scenario_id": 82,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_uzj1Oqlvu4I",
+      "t": 426.13,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 426.13-427.87 s that no line held",
+        "after": 81,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "kurara01",
+        "clear",
+        0.6321
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "A",
+        0.347,
+        -0.2
+      ],
+      "matched_from": [
+        "kurara01",
+        ""
       ]
     }
   }

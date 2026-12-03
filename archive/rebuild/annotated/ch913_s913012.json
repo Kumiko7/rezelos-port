@@ -712,7 +712,7 @@
           {
             "uniq_id": 9,
             "transition_id": 1,
-            "next_scenario_id": 10,
+            "next_scenario_id": 66924,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2851,7 +2851,7 @@
           {
             "uniq_id": 33,
             "transition_id": 1,
-            "next_scenario_id": 34,
+            "next_scenario_id": 29851,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -3463,7 +3463,7 @@
           {
             "uniq_id": 40,
             "transition_id": 1,
-            "next_scenario_id": 41,
+            "next_scenario_id": 27239,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -4275,7 +4275,7 @@
           {
             "uniq_id": 49,
             "transition_id": 1,
-            "next_scenario_id": 50,
+            "next_scenario_id": 63389,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5637,7 +5637,7 @@
       "shown": "tags",
       "outfit_vote": {
         "ram": {
-          "outfit": "ram_amusementpark01"
+          "outfit": "ram01"
         }
       },
       "data_bg_music": "",
@@ -5656,7 +5656,7 @@
         -0.319
       ],
       "matched_from": [
-        "ram_amusementpark01",
+        "ram01",
         ""
       ]
     }
@@ -5927,9 +5927,9 @@
     "bg_picture": "adv_bg192c_revark_mansion_corrider",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "pack_costume01",
     "character_image": "",
-    "motion": "AC_emilia01_act_punpun",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0",
@@ -5985,14 +5985,21 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "emilia": {
           "outfit": "emilia01"
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "emilia01",
+          "motion": "AC_emilia01_act_punpun"
+        },
+        "reason": "frame sheets (umg913, all 65 lines seen): pack_costume01 is the card on screen (Pack standing / close-up in the amusement park); the build carried emilia01"
+      }
     }
   },
   {
@@ -6582,10 +6589,10 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "tags",
       "outfit_vote": {
         "ram": {
-          "outfit": "ram_amusementpark01"
+          "outfit": "ram01"
         }
       },
       "data_bg_music": "",
@@ -6604,7 +6611,7 @@
         0.972
       ],
       "matched_from": [
-        "ram_amusementpark01",
+        "ram01",
         ""
       ]
     }
@@ -6770,11 +6777,11 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "tags",
       "data_character": "subaru01\nram01",
       "outfit_vote": {
         "ram": {
-          "outfit": "ram_amusementpark01"
+          "outfit": "ram01"
         }
       },
       "data_bg_music": "",
@@ -6793,7 +6800,7 @@
         0.974
       ],
       "matched_from": [
-        "ram_amusementpark01",
+        "ram01",
         ""
       ]
     }
@@ -7831,7 +7838,7 @@
       "data_character": "ram01\nrem01",
       "outfit_vote": {
         "ram": {
-          "outfit": "ram_amusementpark01"
+          "outfit": "ram01"
         }
       },
       "data_bg_music": "",
@@ -7857,8 +7864,8 @@
         -0.264
       ],
       "matched_from": [
-        "ram_amusementpark01",
-        "AC_ram_amusementpark01_act_punpun"
+        "ram01",
+        "AC_ram01_act_punpun"
       ]
     }
   },
@@ -8214,7 +8221,7 @@
       "shown": "tags",
       "outfit_vote": {
         "ram": {
-          "outfit": "ram_amusementpark01"
+          "outfit": "ram01"
         }
       },
       "data_bg_music": "",
@@ -8233,8 +8240,8 @@
         -0.274
       ],
       "matched_from": [
-        "ram_amusementpark01",
-        "AC_ram_amusementpark01_act_punpun"
+        "ram01",
+        "AC_ram01_act_punpun"
       ]
     }
   },
@@ -9417,7 +9424,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -9472,6 +9479,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 16.5) +3.5 s from the line's text on st_LdEosCMrNuk|514.167; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_LdEosCMrNuk|517.67"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "beatrice_amusementpark01",
         "clear",
@@ -9587,6 +9617,318 @@
         "",
         "best",
         0.0422
+      ]
+    }
+  },
+  {
+    "uniq_id": 91301200076924,
+    "scenario_id": 66924,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg192c_revark_mansion_corrider",
+    "bg_music": "",
+    "se": "",
+    "character": "beatrice_amusementpark01",
+    "character_image": "",
+    "motion": "AC_beatrice_amusementpark01_face_shinken_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "ベアトリス",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 9,
+            "transition_id": 1,
+            "next_scenario_id": 10,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_LdEosCMrNuk",
+      "t": 47.6,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 47.6-49.33 s that no line held",
+        "after": 9,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "beatrice_amusementpark01",
+        "clear",
+        0.396
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.224,
+        -0.25
+      ],
+      "matched_from": [
+        "kurara01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91301200039851,
+    "scenario_id": 29851,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg192c_revark_mansion_corrider",
+    "bg_music": "",
+    "se": "",
+    "character": "beatrice_amusementpark01",
+    "character_image": "",
+    "motion": "AC_beatrice_amusementpark01_face_kanashimu_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "ベアトリス",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 33,
+            "transition_id": 1,
+            "next_scenario_id": 34,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_LdEosCMrNuk",
+      "t": 167.73,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 167.73-169.47 s that no line held",
+        "after": 33,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "beatrice_amusementpark01",
+        "clear",
+        0.3821
+      ],
+      "state": [
+        "first",
+        null,
+        "kanashimu",
+        "F",
+        0.189,
+        -0.266
+      ],
+      "matched_from": [
+        "beatrice_amusementpark01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91301200037239,
+    "scenario_id": 27239,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg192c_revark_mansion_corrider",
+    "bg_music": "",
+    "se": "",
+    "character": "kurara01",
+    "character_image": "",
+    "motion": "AC_kurara01_face_odoroku",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "クラーラ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 40,
+            "transition_id": 1,
+            "next_scenario_id": 41,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_LdEosCMrNuk",
+      "t": 208.33,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 208.33-210.07 s that no line held",
+        "after": 40,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "kurara01",
+        "clear",
+        0.5001
+      ],
+      "state": [
+        "wide",
+        null,
+        "odoroku",
+        "F",
+        0.029,
+        0.962
+      ],
+      "matched_from": [
+        "beatrice_amusementpark01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91301200073389,
+    "scenario_id": 63389,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg192c_revark_mansion_corrider",
+    "bg_music": "",
+    "se": "",
+    "character": "beatrice_amusementpark01",
+    "character_image": "",
+    "motion": "AC_beatrice_amusementpark01_face_shinken_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "ベアトリス",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 49,
+            "transition_id": 1,
+            "next_scenario_id": 50,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_LdEosCMrNuk",
+      "t": 257.4,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 257.4-259.13 s that no line held",
+        "after": 49,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "beatrice_amusementpark01",
+        "clear",
+        0.3873
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.224,
+        -0.252
+      ],
+      "matched_from": [
+        "kurara01",
+        ""
       ]
     }
   }

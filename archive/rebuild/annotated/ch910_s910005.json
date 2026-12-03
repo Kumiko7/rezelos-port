@@ -16,7 +16,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "――巨大オクタゴンと戦っていたラムとベア\nトリスを助けるため、つかまれる物を探すべ\nく駆け出したスバルだが……",
-    "msg_character": "巨大オクタゴ",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -64,6 +64,12 @@
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "music": "bgm_adv_kinpaku04_cd1_13",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "巨大オクタゴ"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_B1GMA1JUbD4 at 5.0: check_boxes.py candidate, a 12-frame sample across 910/913/916/917 all narration (x6-event-manual.md, 6); the speaker is a neighbouring bubble's or a misread"
+      },
       "tags": [
         "",
         "clear",
@@ -88,7 +94,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "――桟橋近くの浜辺・昼",
-    "msg_character": "巨大オクタゴ",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -135,6 +141,12 @@
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "巨大オクタゴ"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_B1GMA1JUbD4 at 12.333: check_boxes.py candidate, a 12-frame sample across 910/913/916/917 all narration (x6-event-manual.md, 6); the speaker is a neighbouring bubble's or a misread"
+      },
       "tags": [
         "",
         "open",
@@ -462,7 +474,7 @@
           {
             "uniq_id": 6,
             "transition_id": 1,
-            "next_scenario_id": 7,
+            "next_scenario_id": 62785,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -756,7 +768,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -806,6 +818,29 @@
         "video": "st_B1GMA1JUbD4",
         "offset": 0.1
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 16.9) -0.2 s from the line's text on st_B1GMA1JUbD4|47.500; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_B1GMA1JUbD4|47.30"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -1198,7 +1233,7 @@
           {
             "uniq_id": 14,
             "transition_id": 1,
-            "next_scenario_id": 15,
+            "next_scenario_id": 75727,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -1343,7 +1378,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -1399,6 +1434,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.6) -0.6 s from the line's text on st_B1GMA1JUbD4|79.167; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_B1GMA1JUbD4|78.53"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "subaru_swimsuit01",
         "clear",
@@ -4191,12 +4249,13 @@
         2
       ],
       "card_idle": true,
-      "shown": "tags",
+      "shown": "card",
       "outfit_vote": {
         "emilia": {
-          "outfit": "emilia01"
+          "outfit": "emilia_mizugi01"
         }
       },
+      "data_character": "emilia01",
       "pre_wiki": {
         "gain_points": [
           [
@@ -4234,7 +4293,7 @@
         -0.229
       ],
       "matched_from": [
-        "emilia01",
+        "emilia_mizugi01",
         ""
       ]
     }
@@ -4396,11 +4455,11 @@
         1
       ],
       "card_idle": true,
-      "shown": "tags",
+      "shown": "card",
       "data_character": "emilia01\nsubaru01",
       "outfit_vote": {
         "emilia": {
-          "outfit": "emilia01"
+          "outfit": "emilia_mizugi01"
         }
       },
       "data_bg_music": "",
@@ -4419,7 +4478,7 @@
         0.954
       ],
       "matched_from": [
-        "emilia01",
+        "emilia_mizugi01",
         ""
       ]
     }
@@ -4586,11 +4645,11 @@
         "low: below lead",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "data_character": "beatrice01\nemilia01",
       "outfit_vote": {
         "emilia": {
-          "outfit": "emilia01"
+          "outfit": "emilia_mizugi01"
         }
       },
       "data_bg_music": "",
@@ -4650,8 +4709,8 @@
         -0.29
       ],
       "matched_from": [
-        "emilia01",
-        "AC_emilia01_act_hohoemu03"
+        "emilia_mizugi01",
+        "AC_emilia_mizugi01_act_hohoemu03"
       ]
     }
   },
@@ -5193,11 +5252,11 @@
         "low: below lead",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "data_character": "subaru01\nemilia01",
       "outfit_vote": {
         "emilia": {
-          "outfit": "emilia01"
+          "outfit": "emilia_mizugi01"
         }
       },
       "data_bg_music": "",
@@ -5216,8 +5275,8 @@
         -0.361
       ],
       "matched_from": [
-        "emilia01",
-        "AC_emilia01_act_hohoemu03"
+        "emilia_mizugi01",
+        "AC_emilia_mizugi01_act_hohoemu03"
       ]
     }
   },
@@ -5406,7 +5465,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "――かくして全員が再び集合し、\n夏の物語は、大瀑布の入り江から\n無人島へとその舞台を移したのだった。",
-    "msg_character": "かくして",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -5454,11 +5513,161 @@
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "かくして"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_B1GMA1JUbD4 at 289.667: check_boxes.py candidate, a 12-frame sample across 910/913/916/917 all narration (x6-event-manual.md, 6); the speaker is a neighbouring bubble's or a misread"
+      },
       "tags": [
         "",
         "clear",
         0.3123
       ]
+    }
+  },
+  {
+    "uniq_id": 91000500072785,
+    "scenario_id": 62785,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg207a_pier",
+    "bg_music": "",
+    "se": "",
+    "character": "beatrice_mizugi01",
+    "character_image": "",
+    "motion": "AC_beatrice_mizugi01_face_kanashimu_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――――",
+    "msg_character": "ベアトリス",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 6,
+            "transition_id": 1,
+            "next_scenario_id": 7,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_B1GMA1JUbD4",
+      "t": 34.53,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 34.53-36.2 s that no line held",
+        "after": 6,
+        "branch": 0
+      },
+      "tags": [
+        "beatrice_mizugi01",
+        "clear",
+        0.4987
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "kanashimu",
+        "F",
+        0.092,
+        -0.382
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91000500085727,
+    "scenario_id": 75727,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208b_island",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――――",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 14,
+            "transition_id": 1,
+            "next_scenario_id": 15,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_B1GMA1JUbD4",
+      "t": 72.6,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 72.6-74.27 s that no line held",
+        "after": 14,
+        "branch": 0
+      },
+      "tags": [
+        "",
+        "clear",
+        0.3205
+      ],
+      "shown": "tags"
     }
   }
 ]

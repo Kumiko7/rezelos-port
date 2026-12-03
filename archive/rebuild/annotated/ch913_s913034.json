@@ -112,7 +112,7 @@
           {
             "uniq_id": 2,
             "transition_id": 1,
-            "next_scenario_id": 3,
+            "next_scenario_id": 44779,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -615,7 +615,7 @@
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "pack_costume01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -663,11 +663,17 @@
       "server_text": "モフモフ……！",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.854,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "subaru01\nbeatrice01",
       "data_motion": "\nAC_beatrice01_act_unazuku",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "emilia01"
+        },
+        "reason": "frame sheets (umg913, all 65 lines seen): pack_costume01 is the card on screen (Pack standing / close-up in the amusement park); the build carried emilia01"
+      }
     }
   },
   {
@@ -1325,7 +1331,7 @@
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "pack_costume01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -1373,11 +1379,17 @@
       "server_text": "モフモフ……！",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.687,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "subaru01\nbeatrice01",
       "data_motion": "\nAC_beatrice01_act_unazuku",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "emilia01"
+        },
+        "reason": "frame sheets (umg913, all 65 lines seen): pack_costume01 is the card on screen (Pack standing / close-up in the amusement park); the build carried emilia01"
+      }
     }
   },
   {
@@ -1584,7 +1596,7 @@
           {
             "uniq_id": 19,
             "transition_id": 1,
-            "next_scenario_id": 20,
+            "next_scenario_id": 53614,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -1719,7 +1731,7 @@
           {
             "uniq_id": 20,
             "transition_id": 1,
-            "next_scenario_id": 21,
+            "next_scenario_id": 30772,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -1805,7 +1817,7 @@
           {
             "uniq_id": 21,
             "transition_id": 1,
-            "next_scenario_id": 22,
+            "next_scenario_id": 75155,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2319,7 +2331,7 @@
     "bg_picture": "adv_bg174a_sky",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "pack01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -2329,7 +2341,7 @@
     "msg_character": "パックーニャンコ",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -2367,11 +2379,40 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.771,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "subaru01\nbeatrice01",
       "data_motion": "\nAC_beatrice01_act_tameiki",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 12.9) -0.1 s from the line's text on st_tzEOPmIPkyY|158.667; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_tzEOPmIPkyY|158.53"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "override": {
+        "was": {
+          "character": "emilia01"
+        },
+        "reason": "frame sheets (umg913, all 65 lines seen): pack01 is the card on screen (Pack standing / close-up in the amusement park); the build carried emilia01"
+      }
     }
   },
   {
@@ -2581,7 +2622,7 @@
     "bg_picture": "adv_bg174a_sky",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "pack01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -2629,7 +2670,7 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.771,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "subaru01\nbeatrice01",
       "data_motion": "\nAC_beatrice01_act_tameiki",
       "data_bg_music": "",
@@ -2663,7 +2704,13 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "override": {
+        "was": {
+          "character": "emilia01"
+        },
+        "reason": "frame sheets (umg913, all 65 lines seen): pack01 is the card on screen (Pack standing / close-up in the amusement park); the build carried emilia01"
+      }
     }
   },
   {
@@ -2898,7 +2945,7 @@
           {
             "uniq_id": 32,
             "transition_id": 1,
-            "next_scenario_id": 33,
+            "next_scenario_id": 60301,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2987,7 +3034,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ゴロゴロゴロゴロゴローーーーッ！！",
-    "msg_character": "パックーニャンコ",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -3035,6 +3082,12 @@
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "パックーニャンコ"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_tzEOPmIPkyY at 192.333: check_boxes.py candidate, a 12-frame sample across 910/913/916/917 all narration (x6-event-manual.md, 6); the speaker is a neighbouring bubble's or a misread"
+      },
       "tags": [
         "",
         "clear",
@@ -3158,7 +3211,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3208,6 +3261,29 @@
         "video": "st_tzEOPmIPkyY",
         "offset": -0.31
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 12.7) -0.2 s from the line's text on st_tzEOPmIPkyY|199.333; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_tzEOPmIPkyY|199.17"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "best",
@@ -4150,7 +4226,7 @@
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "bgm_adv_every03_cd2_11",
     "se": "",
-    "character": "emilia01",
+    "character": "pack_costume01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -4159,7 +4235,7 @@
     "msg_text": "モフー！",
     "msg_character": "パックーニャンコ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -4198,11 +4274,37 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.727,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "subaru01\nbeatrice01",
       "data_bg_music": "",
       "music": "bgm_adv_every03_cd2_11",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "emilia01"
+        },
+        "reason": "frame sheets (umg913, all 65 lines seen): pack_costume01 is the card on screen (Pack standing / close-up in the amusement park); the build carried emilia01"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.992,
+            "plain": 30.2,
+            "sepia": 11.1,
+            "negative": 35.2,
+            "samples": "4/4"
+          }
+        }
+      ]
     }
   },
   {
@@ -4224,7 +4326,7 @@
     "msg_text": "うふふふふふ、なのよ",
     "msg_character": "ベアトリス",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -4281,6 +4383,26 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.991,
+            "plain": 31.0,
+            "sepia": 12.8,
+            "negative": 35.7,
+            "samples": "4/4"
+          }
+        }
+      ],
       "tags": [
         "beatrice_amusementpark01",
         "clear",
@@ -4319,7 +4441,7 @@
     "msg_text": "夕日が綺麗かしら……！",
     "msg_character": "ベアトリス",
     "command": [
-      "wipeout,wipe_side_l",
+      "wipeout,wipe_side_l<br>profileset,sepia",
       "wipein,wipe_side_l",
       ""
     ],
@@ -4447,6 +4569,19 @@
             ]
           },
           "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 0.999,
+            "plain": 30.2,
+            "sepia": 10.5,
+            "negative": 40.2,
+            "samples": "4/4"
+          }
         }
       ],
       "tags": [
@@ -4478,7 +4613,7 @@
     "bg_picture": "adv_bg250b_amusementpark",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "pack_costume01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -4487,7 +4622,7 @@
     "msg_text": "モフモフ",
     "msg_character": "パックーニャンコ",
     "command": [
-      "",
+      "profileset,sepia",
       "",
       ""
     ],
@@ -4526,10 +4661,36 @@
       "server_text": "モフモフ……！",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.851,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "subaru01\nbeatrice01",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "emilia01"
+        },
+        "reason": "frame sheets (umg913, all 65 lines seen): pack_costume01 is the card on screen (Pack standing / close-up in the amusement park); the build carried emilia01"
+      },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,sepia",
+          "class": "profileset",
+          "source": "archive/detect/tint.json",
+          "evidence": {
+            "share": 1.0,
+            "plain": 29.7,
+            "sepia": 8.5,
+            "negative": 41.2,
+            "samples": "3/4"
+          }
+        }
+      ]
     }
   },
   {
@@ -4551,7 +4712,7 @@
     "msg_text": "夢から覚めても、ベティーの中には、\nパックーニャンコとの思い出が\nたくさんあるのよ……！",
     "msg_character": "ベアトリス",
     "command": [
-      "",
+      "profileset,off",
       "",
       ""
     ],
@@ -4608,6 +4769,19 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 0,
+          "command": "profileset,off",
+          "class": "profileset_off",
+          "source": "archive/detect/tint.json"
+        }
+      ],
       "tags": [
         "beatrice_amusementpark01",
         "clear",
@@ -5021,7 +5195,7 @@
           {
             "uniq_id": 55,
             "transition_id": 1,
-            "next_scenario_id": 56,
+            "next_scenario_id": 39693,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5292,7 +5466,7 @@
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "pack_costume01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -5340,11 +5514,17 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.855,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "subaru01\nbeatrice01",
       "data_motion": "\nAC_beatrice01_act_egao",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "emilia01"
+        },
+        "reason": "frame sheets (umg913, all 65 lines seen): pack_costume01 is the card on screen (Pack standing / close-up in the amusement park); the build carried emilia01"
+      }
     }
   },
   {
@@ -5460,7 +5640,7 @@
           {
             "uniq_id": 60,
             "transition_id": 1,
-            "next_scenario_id": 61,
+            "next_scenario_id": 43155,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5638,6 +5818,540 @@
       "matched_from": [
         "subaru_butler01",
         "AC_subaru_butler01_act_hohoemu"
+      ]
+    }
+  },
+  {
+    "uniq_id": 91303400054779,
+    "scenario_id": 44779,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg250a_amusementpark",
+    "bg_music": "",
+    "se": "",
+    "character": "beatrice_amusementpark01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――――",
+    "msg_character": "ベアトリス",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 2,
+            "transition_id": 1,
+            "next_scenario_id": 3,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_tzEOPmIPkyY",
+      "t": 15.27,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 15.27-17.0 s that no line held",
+        "after": 2,
+        "branch": 0
+      },
+      "tags": [
+        "beatrice_amusementpark01",
+        "clear",
+        0.3516
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.137,
+        -0.186
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91303400063614,
+    "scenario_id": 53614,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg250a_amusementpark",
+    "bg_music": "",
+    "se": "",
+    "character": "patrasche01",
+    "character_image": "",
+    "motion": "AC_patrasche01_act_unazuku",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "パトラッシュ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 19,
+            "transition_id": 1,
+            "next_scenario_id": 20,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_tzEOPmIPkyY",
+      "t": 116.07,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 116.07-117.8 s that no line held",
+        "after": 19,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "patrasche01",
+        "clear",
+        0.2975
+      ],
+      "state": [
+        "tie",
+        null,
+        "unazuku",
+        "L",
+        0.001,
+        0.982
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91303400040772,
+    "scenario_id": 30772,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg250a_amusementpark",
+    "bg_music": "",
+    "se": "",
+    "character": "patrasche01",
+    "character_image": "",
+    "motion": "AC_patrasche01_act_ikaru_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――！",
+    "msg_character": "パトラッシュ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 20,
+            "transition_id": 1,
+            "next_scenario_id": 21,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_tzEOPmIPkyY",
+      "t": 122.2,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 122.2-124.07 s that no line held",
+        "after": 20,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "patrasche01",
+        "clear",
+        0.3153
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "L",
+        0.194,
+        -0.36
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91303400085155,
+    "scenario_id": 75155,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg250a_amusementpark",
+    "bg_music": "",
+    "se": "",
+    "character": "patrasche01",
+    "character_image": "",
+    "motion": "AC_patrasche01_act_hoeru",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――！！",
+    "msg_character": "パトラッシュ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 21,
+            "transition_id": 1,
+            "next_scenario_id": 22,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_tzEOPmIPkyY",
+      "t": 131.47,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 131.47-133.4 s that no line held",
+        "after": 21,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "patrasche01",
+        "clear",
+        0.225
+      ],
+      "state": [
+        "first",
+        null,
+        "hoeru",
+        "L",
+        0.251,
+        -0.375
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91303400070301,
+    "scenario_id": 60301,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg174a_sky",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "モフーーーーーー――っ！",
+    "msg_character": "パックーニャンコ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 32,
+            "transition_id": 1,
+            "next_scenario_id": 33,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_tzEOPmIPkyY",
+      "t": 189.47,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py corrected): a bubble at 189.47-192.0 s that no line held",
+        "after": 32,
+        "branch": 0
+      },
+      "tags": [
+        "",
+        "clear",
+        0.4455
+      ],
+      "shown": "tags"
+    }
+  },
+  {
+    "uniq_id": 91303400049693,
+    "scenario_id": 39693,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg250a_amusementpark",
+    "bg_music": "",
+    "se": "",
+    "character": "beatrice_amusementpark01",
+    "character_image": "",
+    "motion": "AC_beatrice_amusementpark01_face_shinken_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "ベアトリス",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 55,
+            "transition_id": 1,
+            "next_scenario_id": 56,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_tzEOPmIPkyY",
+      "t": 304.2,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 304.2-305.93 s that no line held",
+        "after": 55,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "beatrice_amusementpark01",
+        "clear",
+        0.3308
+      ],
+      "state": [
+        "first",
+        null,
+        "shinken",
+        "F",
+        0.32,
+        -0.173
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91303400053155,
+    "scenario_id": 43155,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg250a_amusementpark",
+    "bg_music": "",
+    "se": "",
+    "character": "patrasche01",
+    "character_image": "",
+    "motion": "AC_patrasche01_act_hoeru",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――！",
+    "msg_character": "パトラッシュ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 60,
+            "transition_id": 1,
+            "next_scenario_id": 61,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_tzEOPmIPkyY",
+      "t": 326.67,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 326.67-328.47 s that no line held",
+        "after": 60,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "patrasche01",
+        "clear",
+        0.2296
+      ],
+      "state": [
+        "first",
+        null,
+        "hoeru",
+        "A",
+        0.237,
+        -0.39
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
       ]
     }
   }

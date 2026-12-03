@@ -3130,7 +3130,7 @@
           {
             "uniq_id": 35,
             "transition_id": 1,
-            "next_scenario_id": 36,
+            "next_scenario_id": 83183,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5123,7 +5123,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg178b_cave_highlands",
+    "bg_picture": "adv_bg102b_forest",
     "bg_music": "",
     "se": "",
     "character": "emilia_quest01",
@@ -5137,7 +5137,7 @@
     "command": [
       "",
       "",
-      "wait,2400<br>se,explosion_s01"
+      "quake,cardquake<br>wait,2400<br>se,explosion_s01"
     ],
     "branch_list": [
       {
@@ -5193,8 +5193,23 @@
         "",
         ""
       ],
-      "data_se_field": "explosion_s01",
       "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 16.9) +3.5 s from the line's text on st_t5HLOZUcQds|249.500; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_t5HLOZUcQds|253.00"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
         {
           "slot": 2,
           "command": "wait,2400",
@@ -5224,6 +5239,13 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "data_se_field": "explosion_s01",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg178b_cave_highlands"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_t5HLOZUcQds at 249.5 s fit adv_bg102b_forest (error 11.5) and not the published adv_bg178b_cave_highlands (error 33.4); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
+      },
       "tags": [
         "emilia_quest01",
         "clear",
@@ -7335,7 +7357,7 @@
     "msg_character": "プロン伯爵",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -7391,6 +7413,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.3) -0.2 s from the line's text on st_t5HLOZUcQds|350.500; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_t5HLOZUcQds|350.30"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "buron01",
         "clear",
@@ -7521,7 +7566,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -7566,6 +7611,29 @@
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 9.2) -0.1 s from the line's text on st_t5HLOZUcQds|357.833; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_t5HLOZUcQds|357.73"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -8068,7 +8136,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,2100<br>se,cutin_item01<br>playfx,adv_cutin_item060"
     ],
     "branch_list": [
       {
@@ -8123,6 +8191,16 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "item card 060 on frames (st_t5HLOZUcQds at 392.0 s, 5.5 s into the line, typing 3.43 s) with the line's bubble still up (sheet of all 31 cards of 910, 913, 916, 917); scan_cutins.py picture 0.974, cue 0.878"
+      },
       "tags": [
         "felt01",
         "clear",
@@ -10483,6 +10561,84 @@
       ],
       "matched_from": [
         "citizen_oldman01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91603100093183,
+    "scenario_id": 83183,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg058b_wasteland",
+    "bg_music": "",
+    "se": "",
+    "character": "reinhard01",
+    "character_image": "",
+    "motion": "AC_reinhard01_face_shinken_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "ラインハルト",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 35,
+            "transition_id": 1,
+            "next_scenario_id": 36,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_t5HLOZUcQds",
+      "t": 150.13,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 150.13-151.87 s that no line held",
+        "after": 35,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "reinhard01",
+        "clear",
+        0.643
+      ],
+      "state": [
+        "tie",
+        null,
+        "shinken",
+        "F",
+        0.002,
+        0.964
+      ],
+      "matched_from": [
+        "subaru_quest01",
         ""
       ]
     }

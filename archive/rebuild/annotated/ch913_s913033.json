@@ -6411,7 +6411,7 @@
     "msg_character": "キャスト",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -6459,6 +6459,29 @@
         "video": "st_tVfrxrfxHFY",
         "offset": 0.08
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 13.3) -0.2 s from the line's text on st_tVfrxrfxHFY|344.833; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_tVfrxrfxHFY|344.67"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "open",
@@ -8439,9 +8462,9 @@
     "bg_picture": "adv_bg071c_roswaal_20later",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "pack_costume01",
     "character_image": "",
-    "motion": "AC_emilia01_act_kangaeru",
+    "motion": "",
     "voice": "",
     "video": "",
     "talk_chara": "0\n0",
@@ -8497,14 +8520,21 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "emilia": {
           "outfit": "emilia01"
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "emilia01",
+          "motion": "AC_emilia01_act_kangaeru"
+        },
+        "reason": "frame sheets (umg913, all 65 lines seen): pack_costume01 is the card on screen (Pack standing / close-up in the amusement park); the build carried emilia01"
+      }
     }
   },
   {

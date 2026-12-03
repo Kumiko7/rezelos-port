@@ -4444,7 +4444,7 @@
           {
             "uniq_id": 47,
             "transition_id": 1,
-            "next_scenario_id": 48,
+            "next_scenario_id": 38573,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5671,7 +5671,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -5731,6 +5731,29 @@
         "video": "st_z1uXznKlqSk",
         "offset": 0.15
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.2) +3.5 s from the line's text on st_z1uXznKlqSk|265.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_z1uXznKlqSk|268.53"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "ram_quest01",
         "clear",
@@ -6531,7 +6554,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg141a_roswaal",
+    "bg_picture": "adv_bg031b_stealshop",
     "bg_music": "",
     "se": "",
     "character": "emilia_quest01",
@@ -6600,6 +6623,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg141a_roswaal"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_z1uXznKlqSk at 305.8 s fit adv_bg031b_stealshop (error 9.3) and not the published adv_bg141a_roswaal (error 76.7); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
+      },
       "tags": [
         "emilia_quest01",
         "clear",
@@ -6885,7 +6914,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg058b_wasteland",
+    "bg_picture": "adv_bg031b_stealshop",
     "bg_music": "",
     "se": "",
     "character": "subaru_quest01",
@@ -6946,6 +6975,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg058b_wasteland"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_z1uXznKlqSk at 323.3 s fit adv_bg031b_stealshop (error 5.2) and not the published adv_bg058b_wasteland (error 70.6); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
+      },
       "tags": [
         "subaru_quest01",
         "clear",
@@ -8194,7 +8229,7 @@
     "bg_picture": "adv_bg058b_wasteland",
     "bg_music": "",
     "se": "",
-    "character": "subaru_butler01",
+    "character": "ram_quest01\nrem_quest01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -8225,7 +8260,7 @@
           {
             "uniq_id": 88,
             "transition_id": 1,
-            "next_scenario_id": 89,
+            "next_scenario_id": 21167,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8242,7 +8277,7 @@
       "server_text": null,
       "data_bg": "adv_bg001_black",
       "bg_score": 0.66,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "subaru01\nemilia01",
       "outfit_vote": {
         "subaru": {
@@ -8291,7 +8326,13 @@
           },
           "source": "archive/detect/sfx_hits.json"
         }
-      ]
+      ],
+      "override": {
+        "was": {
+          "character": "subaru_butler01"
+        },
+        "reason": "frame sheet (umg916): Ram and Rem in their quest outfits side by side (ラム&レム); the build carried one card"
+      }
     }
   },
   {
@@ -8673,7 +8714,7 @@
     "command": [
       "",
       "",
-      "quake,cardquake"
+      "playfx,adv_ef_zangeki02"
     ],
     "branch_list": [
       {
@@ -8693,7 +8734,7 @@
           {
             "uniq_id": 92,
             "transition_id": 1,
-            "next_scenario_id": 93,
+            "next_scenario_id": 61039,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -8736,17 +8777,22 @@
       "commands": [
         {
           "slot": 2,
-          "command": "quake,cardquake",
-          "class": "quake",
-          "confidence": "medium",
+          "command": "playfx,adv_ef_zangeki02",
+          "class": "playfx_effect",
+          "confidence": "low",
           "evidence": {
-            "note": "card quake (horizontal, 7 frames, peak-to-peak 9.0) +6.3 s from the line's text on st_z1uXznKlqSk|405.667; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
-            "overlay": "archive/detect/quake_review.json",
-            "events": [
-              "st_z1uXznKlqSk|411.93"
-            ],
-            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
-            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+            "note": "fx_zangeki02 on the sweep sheet (review_lines (blue slash arc with sparks on black)); white run +2.3 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "st_z1uXznKlqSk|405.667",
+                "t": 408.0,
+                "start": 2.33,
+                "run": 1,
+                "base": 147.2,
+                "peak": 221.4
+              }
+            ]
           },
           "source": "archive/detect/commands.json"
         }
@@ -8983,7 +9029,7 @@
           {
             "uniq_id": 95,
             "transition_id": 1,
-            "next_scenario_id": 96,
+            "next_scenario_id": 86119,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -9192,6 +9238,290 @@
         ],
         "evidence": "Q"
       }
+    }
+  },
+  {
+    "uniq_id": 91603400048573,
+    "scenario_id": 38573,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg031b_stealshop",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_quest01",
+    "character_image": "",
+    "motion": "AC_subaru_quest01_act_bikkuri,AC_subaru_quest01_face_syosou",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――ッ！",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 47,
+            "transition_id": 1,
+            "next_scenario_id": 48,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_z1uXznKlqSk",
+      "t": 211.93,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 211.93-213.6 s that no line held",
+        "after": 47,
+        "branch": 0
+      },
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.3585
+      ],
+      "shown": "tags",
+      "state": [
+        "review",
+        "bikkuri",
+        "syosou",
+        "F",
+        0.057,
+        0.836
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91603400031167,
+    "scenario_id": 21167,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg058b_wasteland",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_butler01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "魔獣",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 88,
+            "transition_id": 1,
+            "next_scenario_id": 89,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_z1uXznKlqSk",
+      "t": 392.13,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 392.13-393.87 s that no line held",
+        "after": 88,
+        "branch": 0
+      },
+      "shown": "override"
+    }
+  },
+  {
+    "uniq_id": 91603400071039,
+    "scenario_id": 61039,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg058b_wasteland",
+    "bg_music": "",
+    "se": "",
+    "character": "rem_quest01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――ッ！",
+    "msg_character": "魔獣",
+    "command": [
+      "",
+      "",
+      "quake,cardquake"
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 92,
+            "transition_id": 1,
+            "next_scenario_id": 93,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_z1uXznKlqSk",
+      "t": 409.93,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 409.93-411.93 s that no line held",
+        "after": 92,
+        "branch": 0
+      },
+      "shown": "override",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 9.0) +2.0 s from the line's text on st_z1uXznKlqSk|409.930; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_z1uXznKlqSk|411.93"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
+    }
+  },
+  {
+    "uniq_id": 91603400096119,
+    "scenario_id": 86119,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg058b_wasteland",
+    "bg_music": "",
+    "se": "",
+    "character": "pirate01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "魔獣",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 95,
+            "transition_id": 1,
+            "next_scenario_id": 96,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_z1uXznKlqSk",
+      "t": 425.07,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 425.07-426.8 s that no line held",
+        "after": 95,
+        "branch": 0
+      },
+      "shown": "override"
     }
   }
 ]

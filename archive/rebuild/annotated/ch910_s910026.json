@@ -982,7 +982,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -1032,6 +1032,29 @@
         "video": "st_vuz819UFU9g",
         "offset": -0.22
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 12.8) -0.2 s from the line's text on st_vuz819UFU9g|55.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_vuz819UFU9g|54.83"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "open",
@@ -2048,7 +2071,7 @@
           {
             "uniq_id": 23,
             "transition_id": 1,
-            "next_scenario_id": 24,
+            "next_scenario_id": 59749,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2333,7 +2356,7 @@
           {
             "uniq_id": 26,
             "transition_id": 1,
-            "next_scenario_id": 27,
+            "next_scenario_id": 83973,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5123,11 +5146,11 @@
         "low: below lead",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "data_character": "subaru01\nemilia01",
       "outfit_vote": {
         "emilia": {
-          "outfit": "emilia01"
+          "outfit": "emilia_mizugi01"
         }
       },
       "data_bg_music": "",
@@ -5154,8 +5177,8 @@
         -0.275
       ],
       "matched_from": [
-        "emilia01",
-        "AC_emilia01_act_hohoemu03"
+        "emilia_mizugi01",
+        "AC_emilia_mizugi01_act_hohoemu03"
       ]
     }
   },
@@ -5787,11 +5810,11 @@
         1
       ],
       "card_idle": true,
-      "shown": "tags",
+      "shown": "card",
       "data_character": "ram01\nemilia01",
       "outfit_vote": {
         "emilia": {
-          "outfit": "emilia01"
+          "outfit": "emilia_mizugi01"
         }
       },
       "data_bg_music": "",
@@ -5810,7 +5833,7 @@
         0.94
       ],
       "matched_from": [
-        "emilia01",
+        "emilia_mizugi01",
         ""
       ]
     }
@@ -5960,6 +5983,162 @@
         "",
         "clear",
         0.3117
+      ]
+    }
+  },
+  {
+    "uniq_id": 91002600069749,
+    "scenario_id": 59749,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208b_island",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "AC_subaru_swimsuit01_face_syosou",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "……ッ",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 23,
+            "transition_id": 1,
+            "next_scenario_id": 24,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_vuz819UFU9g",
+      "t": 113.4,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 113.4-115.0 s that no line held",
+        "after": 23,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "subaru_swimsuit01",
+        "clear",
+        0.3818
+      ],
+      "state": [
+        "first",
+        null,
+        "syosou",
+        "F",
+        0.076,
+        -0.324
+      ],
+      "matched_from": [
+        "rem_mizugi01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91002600093973,
+    "scenario_id": 83973,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208b_island",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "AC_subaru_swimsuit01_face_odoroku",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "……島？",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 26,
+            "transition_id": 1,
+            "next_scenario_id": 27,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_vuz819UFU9g",
+      "t": 133.8,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 133.8-135.53 s that no line held",
+        "after": 26,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "subaru_swimsuit01",
+        "clear",
+        0.4322
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "F",
+        0.062,
+        -0.298
+      ],
+      "matched_from": [
+        "rem_mizugi01",
+        ""
       ]
     }
   }

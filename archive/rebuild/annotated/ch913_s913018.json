@@ -1353,7 +1353,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -1409,6 +1409,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 16.9) -0.3 s from the line's text on st_UT5ngexfFuI|71.500; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_UT5ngexfFuI|71.17"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "subaru_butler01",
         "clear",
@@ -5151,7 +5174,7 @@
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "",
     "se": "",
-    "character": "pack01",
+    "character": "pack_big01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -5208,7 +5231,7 @@
         1
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "data_character": "ram01\npack01",
       "outfit_vote": {
         "pack": {
@@ -5216,7 +5239,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "pack01"
+        },
+        "reason": "frame sheets (umg913, all 65 lines seen): pack_big01 is the card on screen (Pack standing / close-up in the amusement park); the build carried pack01"
+      }
     }
   },
   {

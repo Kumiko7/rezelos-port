@@ -980,7 +980,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -1027,6 +1027,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 14.1) -0.2 s from the line's text on st_Y7E-Et7Y5HY|59.667; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_Y7E-Et7Y5HY|59.50"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "subaru_butler01",
         "scene",
@@ -1638,7 +1661,7 @@
           {
             "uniq_id": 19,
             "transition_id": 1,
-            "next_scenario_id": 20,
+            "next_scenario_id": 81243,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2157,7 +2180,7 @@
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "",
     "se": "",
-    "character": "pack01",
+    "character": "pack_big01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -2214,7 +2237,7 @@
         1
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "data_character": "emilia01\npack01",
       "outfit_vote": {
         "pack": {
@@ -2222,7 +2245,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "pack01"
+        },
+        "reason": "frame sheets (umg913, all 65 lines seen): pack_big01 is the card on screen (Pack standing / close-up in the amusement park); the build carried pack01"
+      }
     }
   },
   {
@@ -3177,7 +3206,7 @@
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "",
     "se": "",
-    "character": "pack01",
+    "character": "pack_big01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -3234,7 +3263,7 @@
         1
       ],
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "data_character": "ram01\npack01",
       "outfit_vote": {
         "pack": {
@@ -3242,7 +3271,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "pack01"
+        },
+        "reason": "frame sheets (umg913, all 65 lines seen): pack_big01 is the card on screen (Pack standing / close-up in the amusement park); the build carried pack01"
+      }
     }
   },
   {
@@ -4565,7 +4600,7 @@
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "",
     "se": "",
-    "character": "pack01",
+    "character": "pack_big01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -4613,7 +4648,7 @@
       "server_text": "リアにはちょっと早かったかな？",
       "data_bg": "adv_bg001_black",
       "bg_score": 0.995,
-      "shown": "speaker",
+      "shown": "override",
       "data_character": "subaru01\npack01",
       "outfit_vote": {
         "pack": {
@@ -4621,7 +4656,13 @@
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "pack01"
+        },
+        "reason": "frame sheets (umg913, all 65 lines seen): pack_big01 is the card on screen (Pack standing / close-up in the amusement park); the build carried pack01"
+      }
     }
   },
   {
@@ -6282,7 +6323,7 @@
           {
             "uniq_id": 69,
             "transition_id": 1,
-            "next_scenario_id": 70,
+            "next_scenario_id": 74603,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -7361,7 +7402,7 @@
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "",
     "se": "",
-    "character": "pack01",
+    "character": "pack_big01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -7418,14 +7459,20 @@
         "confident",
         1
       ],
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "pack": {
           "outfit": "pack01"
         }
       },
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "override": {
+        "was": {
+          "character": "pack01"
+        },
+        "reason": "frame sheets (umg913, all 65 lines seen): pack_big01 is the card on screen (Pack standing / close-up in the amusement park); the build carried pack01"
+      }
     }
   },
   {
@@ -7702,6 +7749,162 @@
       "matched_from": [
         "subaru_butler01",
         "AC_subaru_butler01_act_unazuku"
+      ]
+    }
+  },
+  {
+    "uniq_id": 91301900091243,
+    "scenario_id": 81243,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg250a_amusementpark",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_butler01",
+    "character_image": "",
+    "motion": "AC_subaru_butler01_act_normal_w,AC_subaru_butler01_face_odoroku2",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――。",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 19,
+            "transition_id": 1,
+            "next_scenario_id": 20,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_Y7E-Et7Y5HY",
+      "t": 95.07,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 95.07-96.87 s that no line held",
+        "after": 19,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "subaru_butler01",
+        "scene",
+        0.0679
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku2",
+        "F",
+        0.115,
+        -0.192
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91301900084603,
+    "scenario_id": 74603,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg250a_amusementpark",
+    "bg_music": "",
+    "se": "",
+    "character": "ram_winter02",
+    "character_image": "",
+    "motion": "AC_ram_winter02_act_ikaru",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "ハッ――",
+    "msg_character": "ラム",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 69,
+            "transition_id": 1,
+            "next_scenario_id": 70,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_Y7E-Et7Y5HY",
+      "t": 333.8,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 333.8-335.53 s that no line held",
+        "after": 69,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "ram_winter02",
+        "scene",
+        0.0544
+      ],
+      "state": [
+        "first",
+        null,
+        "ikaru",
+        "A",
+        0.181,
+        -0.375
+      ],
+      "matched_from": [
+        "subaru_butler01",
+        ""
       ]
     }
   }

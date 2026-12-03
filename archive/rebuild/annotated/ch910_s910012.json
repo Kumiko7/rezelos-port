@@ -199,12 +199,13 @@
       "server_text": "やああああ！",
       "data_bg": "adv_bg160a_waterfall",
       "bg_score": 0.744,
-      "shown": "tags",
+      "shown": "speaker",
       "outfit_vote": {
         "emilia": {
-          "outfit": "emilia01"
+          "outfit": "emilia_mizugi01"
         }
       },
+      "data_character": "emilia01",
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
@@ -226,7 +227,7 @@
         0.886
       ],
       "matched_from": [
-        "emilia01",
+        "emilia_mizugi01",
         ""
       ]
     }
@@ -373,7 +374,7 @@
     "bg_picture": "adv_bg160a_waterfall",
     "bg_music": "",
     "se": "",
-    "character": "rem_mizugi01",
+    "character": "octopus01",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -404,7 +405,7 @@
           {
             "uniq_id": 5,
             "transition_id": 1,
-            "next_scenario_id": 6,
+            "next_scenario_id": 28836,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -421,7 +422,7 @@
       "server_text": null,
       "data_bg": "adv_bg160a_waterfall",
       "bg_score": null,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "emilia01\nrem01",
       "data_motion": "\nAC_rem01_act_hohoemu",
       "outfit_vote": {
@@ -459,7 +460,13 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "override": {
+        "was": {
+          "character": "rem_mizugi01"
+        },
+        "reason": "frame sheet: the framed octopus picture (オクタゴン) is on screen; the matcher read octopus01, the build carried rem_mizugi01"
+      }
     }
   },
   {
@@ -529,11 +536,11 @@
         "confident",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "data_character": "emilia01\nrem01",
       "outfit_vote": {
         "emilia": {
-          "outfit": "emilia01"
+          "outfit": "emilia_mizugi01"
         }
       },
       "data_bg_music": "",
@@ -550,10 +557,6 @@
         "L",
         0.088,
         -0.385
-      ],
-      "matched_from": [
-        "emilia01",
-        "AC_emilia01_act_hohoemu04"
       ]
     }
   },
@@ -1034,10 +1037,10 @@
         "confident",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "outfit_vote": {
         "emilia": {
-          "outfit": "emilia01"
+          "outfit": "emilia_mizugi01"
         }
       },
       "data_bg_music": "",
@@ -1054,10 +1057,6 @@
         "A",
         0.244,
         -0.221
-      ],
-      "matched_from": [
-        "emilia01",
-        "AC_emilia01_act_bikkuri02"
       ]
     }
   },
@@ -1832,10 +1831,10 @@
         "confident",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "outfit_vote": {
         "emilia": {
-          "outfit": "emilia01"
+          "outfit": "emilia_mizugi01"
         }
       },
       "data_bg_music": "",
@@ -1854,8 +1853,8 @@
         -0.368
       ],
       "matched_from": [
-        "emilia01",
-        "AC_emilia01_act_uru"
+        "emilia_mizugi01",
+        "AC_emilia_mizugi01_act_uru"
       ]
     }
   },
@@ -2397,11 +2396,11 @@
         "confident",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "data_character": "subaru01\nemilia01",
       "outfit_vote": {
         "emilia": {
-          "outfit": "emilia01"
+          "outfit": "emilia_mizugi01"
         }
       },
       "data_bg_music": "",
@@ -2420,8 +2419,8 @@
         -0.288
       ],
       "matched_from": [
-        "emilia01",
-        "AC_emilia01_act_normal03"
+        "emilia_mizugi01",
+        "AC_emilia_mizugi01_act_normal03"
       ]
     }
   },
@@ -2773,11 +2772,11 @@
       ],
       "card_idle": true,
       "data_motion": "AC_emilia01_act_unazuku\n",
-      "shown": "tags",
+      "shown": "card",
       "data_character": "emilia01\nrem01",
       "outfit_vote": {
         "emilia": {
-          "outfit": "emilia01"
+          "outfit": "emilia_mizugi01"
         }
       },
       "data_bg_music": "",
@@ -2796,7 +2795,7 @@
         -0.301
       ],
       "matched_from": [
-        "emilia01",
+        "emilia_mizugi01",
         ""
       ]
     }
@@ -3381,7 +3380,7 @@
     "msg_character": "???",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3433,6 +3432,29 @@
         ],
         "evidence": "B"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.2) -0.6 s from the line's text on st_PQ8B0JcmCoc|161.667; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_PQ8B0JcmCoc|161.03"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -4141,10 +4163,10 @@
         "confident",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "outfit_vote": {
         "emilia": {
-          "outfit": "emilia01"
+          "outfit": "emilia_mizugi01"
         }
       },
       "data_bg_music": "",
@@ -4166,10 +4188,6 @@
         "A",
         0.243,
         -0.217
-      ],
-      "matched_from": [
-        "emilia01",
-        "AC_emilia01_act_bikkuri02"
       ]
     }
   },
@@ -4193,7 +4211,7 @@
     "msg_character": "屋台のおやじ",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -4252,6 +4270,29 @@
         "video": "st_PQ8B0JcmCoc",
         "offset": -0.46
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.3) -0.3 s from the line's text on st_PQ8B0JcmCoc|202.500; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_PQ8B0JcmCoc|202.17"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "poorman01",
         "clear",
@@ -4524,10 +4565,10 @@
         "confident",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "outfit_vote": {
         "emilia": {
-          "outfit": "emilia01"
+          "outfit": "emilia_mizugi01"
         }
       },
       "data_bg_music": "",
@@ -4553,7 +4594,7 @@
         -0.227
       ],
       "matched_from": [
-        "emilia01",
+        "emilia_mizugi01",
         ""
       ]
     }
@@ -4864,7 +4905,7 @@
     "command": [
       "",
       "",
-      "wait,1200<br>se,cutin_item01"
+      "wait,1200<br>se,cutin_item01<br>playfx,adv_cutin_item044"
     ],
     "branch_list": [
       {
@@ -4959,6 +5000,16 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            "wait,1200<br>se,cutin_item01"
+          ]
+        },
+        "reason": "item card 044 on frames (st_PQ8B0JcmCoc at 239.0 s, 2.0 s into the line, typing 0.91 s) with the line's bubble still up (sheet of all 31 cards of 910, 913, 916, 917); scan_cutins.py picture 0.984, cue 0.857"
+      },
       "tags": [
         "citizen_boy01",
         "clear",
@@ -5587,10 +5638,10 @@
         "confident",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "outfit_vote": {
         "emilia": {
-          "outfit": "emilia01"
+          "outfit": "emilia_mizugi01"
         }
       },
       "data_bg_music": "",
@@ -5607,10 +5658,6 @@
         "L",
         0.306,
         -0.209
-      ],
-      "matched_from": [
-        "emilia01",
-        "AC_emilia01_act_nayamu"
       ]
     }
   },
@@ -6584,7 +6631,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -6641,6 +6688,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 2 frames, peak-to-peak 3.1) +0.0 s from the line's text on st_PQ8B0JcmCoc|321.833; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_PQ8B0JcmCoc|321.87"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "subaru_swimsuit01",
         "clear",
@@ -7278,7 +7348,7 @@
     "command": [
       "",
       "",
-      ""
+      "se,cutin_item01<br>playfx,adv_cutin_item044"
     ],
     "branch_list": [
       {
@@ -7298,7 +7368,7 @@
           {
             "uniq_id": 75,
             "transition_id": 1,
-            "next_scenario_id": 76,
+            "next_scenario_id": 80798,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -7325,6 +7395,16 @@
       "se_onset": {
         "video": "st_PQ8B0JcmCoc",
         "offset": 1.88
+      },
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "item card 044 on frames (st_PQ8B0JcmCoc at 353.5 s, 2.0 s into the line, typing 1.82 s) with the line's bubble still up (sheet of all 31 cards of 910, 913, 916, 917); scan_cutins.py picture 0.981, cue 0.869"
       },
       "tags": [
         "",
@@ -7401,10 +7481,10 @@
         "confident",
         1
       ],
-      "shown": "tags",
+      "shown": "card",
       "outfit_vote": {
         "emilia": {
-          "outfit": "emilia01"
+          "outfit": "emilia_mizugi01"
         }
       },
       "data_bg_music": "",
@@ -7421,10 +7501,6 @@
         "L",
         0.243,
         -0.256
-      ],
-      "matched_from": [
-        "emilia01",
-        "AC_emilia01_act_normal03"
       ]
     }
   },
@@ -7617,6 +7693,150 @@
       "matched_from": [
         "subaru_swimsuit01",
         "AC_subaru_swimsuit01_act_syosou"
+      ]
+    }
+  },
+  {
+    "uniq_id": 91001200038836,
+    "scenario_id": 28836,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg160a_waterfall",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "―――ッ！？",
+    "msg_character": "オクタゴン",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 5,
+            "transition_id": 1,
+            "next_scenario_id": 6,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_PQ8B0JcmCoc",
+      "t": 25.2,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 25.2-26.73 s that no line held",
+        "after": 5,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "",
+        "clear",
+        0.4381
+      ]
+    }
+  },
+  {
+    "uniq_id": 91001200090798,
+    "scenario_id": 80798,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg206a_seahouse",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "AC_subaru_swimsuit01_face_odoroku",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――――",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 75,
+            "transition_id": 1,
+            "next_scenario_id": 76,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_PQ8B0JcmCoc",
+      "t": 357.87,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 357.87-359.6 s that no line held",
+        "after": 75,
+        "branch": 0
+      },
+      "tags": [
+        "subaru_swimsuit01",
+        "clear",
+        0.4002
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "F",
+        0.099,
+        -0.207
+      ],
+      "matched_from": [
+        "",
+        ""
       ]
     }
   }

@@ -320,7 +320,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -364,6 +364,29 @@
       "shown": "empty",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 16.8) -0.8 s from the line's text on st_A7oCiClLp80|22.167; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_A7oCiClLp80|21.37"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "best",
@@ -1140,7 +1163,7 @@
           {
             "uniq_id": 16,
             "transition_id": 1,
-            "next_scenario_id": 17,
+            "next_scenario_id": 62648,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -1555,7 +1578,7 @@
           {
             "uniq_id": 20,
             "transition_id": 1,
-            "next_scenario_id": 21,
+            "next_scenario_id": 23279,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2376,6 +2399,150 @@
         "subaru_butler01",
         ""
       ]
+    }
+  },
+  {
+    "uniq_id": 91700500072648,
+    "scenario_id": 62648,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg102a_forest",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_quest01",
+    "character_image": "",
+    "motion": "AC_subaru_quest01_act_suneru",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "〜〜♪（高音）",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 16,
+            "transition_id": 1,
+            "next_scenario_id": 17,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_A7oCiClLp80",
+      "t": 67.53,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py verified): a bubble at 67.53-74.4 s that no line held",
+        "after": 16,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.4658
+      ],
+      "state": [
+        "review",
+        null,
+        "suneru",
+        "A",
+        0.255,
+        0.833
+      ],
+      "matched_from": [
+        "subaru_quest01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91700500033279,
+    "scenario_id": 23279,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg102a_forest",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "〜〜♪",
+    "msg_character": "スバルたち",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 20,
+            "transition_id": 1,
+            "next_scenario_id": 21,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_A7oCiClLp80",
+      "t": 93.4,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 93.4-95.0 s that no line held",
+        "after": 20,
+        "branch": 0
+      },
+      "tags": [
+        "",
+        "best",
+        0.1259
+      ],
+      "shown": "tags"
     }
   }
 ]

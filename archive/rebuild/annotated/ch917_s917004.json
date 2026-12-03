@@ -1079,7 +1079,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_zangeki02",
       ""
     ],
     "branch_list": [
@@ -1129,6 +1129,34 @@
         "video": "st_6dzs0u3riCk",
         "offset": 0.15
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_zangeki02",
+          "class": "playfx_effect",
+          "confidence": "low",
+          "evidence": {
+            "note": "fx_zangeki02 on the sweep sheet (review_lines (blue slash arc with sparks on black)); white run -0.1 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "st_6dzs0u3riCk|61.500",
+                "t": 61.4,
+                "start": -0.1,
+                "run": 1,
+                "base": 73.6,
+                "peak": 220.9
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -1157,7 +1185,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -1203,6 +1231,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.3) +2.5 s from the line's text on st_6dzs0u3riCk|65.667; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_6dzs0u3riCk|68.13"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "subaru_quest01",
         "clear",
@@ -1525,7 +1576,7 @@
           {
             "uniq_id": 18,
             "transition_id": 1,
-            "next_scenario_id": 19,
+            "next_scenario_id": 23303,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -1637,7 +1688,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "こだいじゅ、が、あらわれた。",
-    "msg_character": "魔獣",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -1687,6 +1738,12 @@
       "data_bg_music": "",
       "music": "bgm_adv_kinpaku02_cd2_18",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "魔獣"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_6dzs0u3riCk at 89.833: check_boxes.py candidate, a 12-frame sample across 910/913/916/917 all narration (x6-event-manual.md, 6); the speaker is a neighbouring bubble's or a misread"
+      },
       "tags": [
         "",
         "clear",
@@ -1830,7 +1887,7 @@
           {
             "uniq_id": 21,
             "transition_id": 1,
-            "next_scenario_id": 22,
+            "next_scenario_id": 62154,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -1966,7 +2023,7 @@
           {
             "uniq_id": 22,
             "transition_id": 1,
-            "next_scenario_id": 23,
+            "next_scenario_id": 38812,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2889,7 +2946,7 @@
     "command": [
       "",
       "",
-      "quake,cardquake"
+      ""
     ],
     "branch_list": [
       {
@@ -2909,7 +2966,7 @@
           {
             "uniq_id": 31,
             "transition_id": 1,
-            "next_scenario_id": 32,
+            "next_scenario_id": 78210,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2943,29 +3000,6 @@
       },
       "data_bg_music": "bgm_adv_battle01_cd2_12",
       "data_se": "",
-      "data_command": [
-        "",
-        "",
-        ""
-      ],
-      "commands": [
-        {
-          "slot": 2,
-          "command": "quake,cardquake",
-          "class": "quake",
-          "confidence": "medium",
-          "evidence": {
-            "note": "card quake (horizontal, 7 frames, peak-to-peak 9.4) +2.2 s from the line's text on st_6dzs0u3riCk|151.000; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
-            "overlay": "archive/detect/quake_review.json",
-            "events": [
-              "st_6dzs0u3riCk|153.20"
-            ],
-            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
-            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
-          },
-          "source": "archive/detect/commands.json"
-        }
-      ],
       "tags": [
         "rem_quest01",
         "clear",
@@ -3553,7 +3587,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "泥に足を取られながらも、\nレムが幹を弾き飛ばす。",
-    "msg_character": "混",
+    "msg_character": "",
     "command": [
       "",
       "quake,cardquake",
@@ -3577,7 +3611,7 @@
           {
             "uniq_id": 38,
             "transition_id": 1,
-            "next_scenario_id": 39,
+            "next_scenario_id": 50564,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -3628,6 +3662,12 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "msg_character": "混"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_6dzs0u3riCk at 181.833: check_boxes.py candidate, a 12-frame sample across 910/913/916/917 all narration (x6-event-manual.md, 6); the speaker is a neighbouring bubble's or a misread"
+      },
       "tags": [
         "",
         "clear",
@@ -3821,7 +3861,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -3871,6 +3911,29 @@
         "video": "st_6dzs0u3riCk",
         "offset": 0.11
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.3) -0.2 s from the line's text on st_6dzs0u3riCk|197.333; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_6dzs0u3riCk|197.10"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -3919,7 +3982,7 @@
           {
             "uniq_id": 42,
             "transition_id": 1,
-            "next_scenario_id": 43,
+            "next_scenario_id": 77958,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5437,8 +5500,8 @@
     "msg_character": "偽ラム",
     "command": [
       "",
-      "",
-      ""
+      "playfx,adv_ef_flash02",
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -5493,6 +5556,50 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfx,adv_ef_flash02",
+          "class": "playfx_flash",
+          "confidence": "medium",
+          "evidence": {
+            "note": "flash02 on the sweep sheet (review_lines (whole-panel white that returns to the same scene)); white run -0.2 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/fx_white_review.json",
+            "runs": [
+              {
+                "sighting": "st_6dzs0u3riCk|283.500",
+                "t": 283.333,
+                "start": -0.17,
+                "run": 3,
+                "base": 35.9,
+                "peak": 220.9
+              }
+            ]
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.2) +3.4 s from the line's text on st_6dzs0u3riCk|283.500; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_6dzs0u3riCk|286.87"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "ram_quest01",
         "clear",
@@ -5549,7 +5656,7 @@
           {
             "uniq_id": 59,
             "transition_id": 1,
-            "next_scenario_id": 60,
+            "next_scenario_id": 20453,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5686,7 +5793,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -5736,6 +5843,29 @@
         "video": "st_6dzs0u3riCk",
         "offset": -0.22
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 1 frames, peak-to-peak 7.3) -0.4 s from the line's text on st_6dzs0u3riCk|298.500; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_6dzs0u3riCk|298.07"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -6696,6 +6826,526 @@
       "matched_from": [
         "emilia_quest01",
         "AC_emilia_quest01_act_unazuku"
+      ]
+    }
+  },
+  {
+    "uniq_id": 91700400033303,
+    "scenario_id": 23303,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg210a_island",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――――",
+    "msg_character": "魔獣",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 18,
+            "transition_id": 1,
+            "next_scenario_id": 19,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_6dzs0u3riCk",
+      "t": 85.27,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 85.27-89.6 s that no line held",
+        "after": 18,
+        "branch": 0
+      },
+      "tags": [
+        "octopus01",
+        "open",
+        0.037
+      ]
+    }
+  },
+  {
+    "uniq_id": 91700400072154,
+    "scenario_id": 62154,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg210a_island",
+    "bg_music": "",
+    "se": "",
+    "character": "rem_quest01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――！",
+    "msg_character": "魔獣",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 21,
+            "transition_id": 1,
+            "next_scenario_id": 22,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_6dzs0u3riCk",
+      "t": 100.07,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 100.07-104.27 s that no line held",
+        "after": 21,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "octopus01",
+        "open",
+        0.044
+      ],
+      "state": [
+        "empty",
+        null,
+        "shinken02",
+        "F",
+        0.009,
+        0.141
+      ]
+    }
+  },
+  {
+    "uniq_id": 91700400048812,
+    "scenario_id": 38812,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg210a_island",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――ッ！",
+    "msg_character": "魔獣の群れ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 22,
+            "transition_id": 1,
+            "next_scenario_id": 23,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_6dzs0u3riCk",
+      "t": 110.67,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 110.67-112.6 s that no line held",
+        "after": 22,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "",
+        "clear",
+        0.3432
+      ]
+    }
+  },
+  {
+    "uniq_id": 91700400088210,
+    "scenario_id": 78210,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg210a_island",
+    "bg_music": "",
+    "se": "",
+    "character": "rem_quest01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――ッ！",
+    "msg_character": "魔獣",
+    "command": [
+      "",
+      "quake,cardquake",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 31,
+            "transition_id": 1,
+            "next_scenario_id": 32,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_6dzs0u3riCk",
+      "t": 154.2,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 154.2-158.53 s that no line held",
+        "after": 31,
+        "branch": 0
+      },
+      "shown": "override",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 9.4) -1.0 s from the line's text on st_6dzs0u3riCk|154.200; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_6dzs0u3riCk|153.20"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
+      "tags": [
+        "octopus01",
+        "open",
+        0.0404
+      ],
+      "state": [
+        "empty",
+        null,
+        "shinken02",
+        "F",
+        0.008,
+        0.142
+      ]
+    }
+  },
+  {
+    "uniq_id": 91700400060564,
+    "scenario_id": 50564,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg210a_island",
+    "bg_music": "",
+    "se": "",
+    "character": "rem_quest01",
+    "character_image": "",
+    "motion": "AC_rem_quest01_act_odoroku",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――――ッ！",
+    "msg_character": "レム",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 38,
+            "transition_id": 1,
+            "next_scenario_id": 39,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_6dzs0u3riCk",
+      "t": 186.4,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 186.4-188.33 s that no line held",
+        "after": 38,
+        "branch": 0
+      },
+      "tags": [
+        "rem_quest01",
+        "clear",
+        0.4396
+      ],
+      "shown": "tags",
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "L",
+        0.128,
+        -0.267
+      ],
+      "matched_from": [
+        "",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91700400087958,
+    "scenario_id": 77958,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg210a_island",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――――",
+    "msg_character": "魔獣",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 42,
+            "transition_id": 1,
+            "next_scenario_id": 43,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_6dzs0u3riCk",
+      "t": 205.93,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 205.93-207.6 s that no line held",
+        "after": 42,
+        "branch": 0
+      },
+      "tags": [
+        "",
+        "clear",
+        0.3045
+      ],
+      "shown": "tags"
+    }
+  },
+  {
+    "uniq_id": 91700400030453,
+    "scenario_id": 20453,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg103a_forest",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_quest01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――！",
+    "msg_character": "魔獣",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 59,
+            "transition_id": 1,
+            "next_scenario_id": 60,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_6dzs0u3riCk",
+      "t": 293.73,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 293.73-298.13 s that no line held",
+        "after": 59,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "octopus01",
+        "open",
+        0.0195
+      ],
+      "state": [
+        "empty",
+        null,
+        "punpun",
+        "A",
+        0.004,
+        0.158
       ]
     }
   }

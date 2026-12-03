@@ -135,7 +135,7 @@
           {
             "uniq_id": 2,
             "transition_id": 1,
-            "next_scenario_id": 3,
+            "next_scenario_id": 53817,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -209,7 +209,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -260,6 +260,29 @@
         ],
         "evidence": "B"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 13.0) -0.8 s from the line's text on st_K-NU9GNuBWA|21.833; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_K-NU9GNuBWA|21.00"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -2137,7 +2160,7 @@
           {
             "uniq_id": 27,
             "transition_id": 1,
-            "next_scenario_id": 28,
+            "next_scenario_id": 73213,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -2915,7 +2938,7 @@
     "msg_character": "偽スバル二人目",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       "quake,cardquake"
     ],
     "branch_list": [
@@ -2978,14 +3001,32 @@
       ],
       "commands": [
         {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.1) -0.7 s from the line's text on st_K-NU9GNuBWA|176.333; 2 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_K-NU9GNuBWA|175.67",
+              "st_K-NU9GNuBWA|178.73"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        },
+        {
           "slot": 2,
           "command": "quake,cardquake",
           "class": "quake",
           "confidence": "medium",
           "evidence": {
-            "note": "card quake (horizontal, 7 frames, peak-to-peak 9.4) +2.4 s from the line's text on st_K-NU9GNuBWA|176.333; 1 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 9.4) +2.4 s from the line's text on st_K-NU9GNuBWA|176.333; 2 accepted event(s) on 1 sighting(s); reviewed: rule: band fitted on chapter 1 straightbet verdicts (detect_quake.py review --band)",
             "overlay": "archive/detect/quake_review.json",
             "events": [
+              "st_K-NU9GNuBWA|175.67",
               "st_K-NU9GNuBWA|178.73"
             ],
             "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
@@ -3512,6 +3553,162 @@
         "F",
         0.018,
         0.859
+      ],
+      "matched_from": [
+        "subaru_quest01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91701100063817,
+    "scenario_id": 53817,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg102a_forest",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_quest01",
+    "character_image": "",
+    "motion": "AC_subaru_quest01_act_bikkuri,AC_subaru_quest01_face_syosou",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "うわ、お前ら何しやがる！",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 2,
+            "transition_id": 1,
+            "next_scenario_id": 3,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_K-NU9GNuBWA",
+      "t": 16.6,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py verified): a bubble at 16.6-20.47 s that no line held",
+        "after": 2,
+        "branch": 0
+      },
+      "shown": "override",
+      "tags": [
+        "subaru_quest01",
+        "clear",
+        0.4072
+      ],
+      "state": [
+        "review",
+        "bikkuri",
+        "syosou",
+        "F",
+        0.038,
+        0.77
+      ],
+      "matched_from": [
+        "subaru_quest01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91701100083213,
+    "scenario_id": 73213,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg102a_forest",
+    "bg_music": "",
+    "se": "",
+    "character": "rem_quest01",
+    "character_image": "",
+    "motion": "AC_rem_quest01_face_shinken_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――――",
+    "msg_character": "レム",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 27,
+            "transition_id": 1,
+            "next_scenario_id": 28,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_K-NU9GNuBWA",
+      "t": 143.27,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 143.27-146.2 s that no line held",
+        "after": 27,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "rem_quest01",
+        "clear",
+        0.4284
+      ],
+      "state": [
+        "tie",
+        null,
+        "shinken",
+        "F",
+        0.004,
+        0.98
       ],
       "matched_from": [
         "subaru_quest01",

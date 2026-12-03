@@ -162,7 +162,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -203,6 +203,29 @@
       "data_character": "",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 16.7) +2.9 s from the line's text on st_raqo7TxtUtY|14.333; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_raqo7TxtUtY|17.23"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "pirate01",
         "clear",
@@ -2731,7 +2754,7 @@
           {
             "uniq_id": 30,
             "transition_id": 1,
-            "next_scenario_id": 31,
+            "next_scenario_id": 77254,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -3170,7 +3193,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg208c_island",
+    "bg_picture": "adv_bg232a_highlands_ceiling",
     "bg_music": "",
     "se": "",
     "character": "pirateboss01",
@@ -3230,6 +3253,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg208c_island"
+        },
+        "reason": "check_backgrounds.py: the side strips of st_raqo7TxtUtY at 170.0 s fit adv_bg232a_highlands_ceiling (error 9.8) and not the published adv_bg208c_island (error 16.2); plain-profile candidates of the chapter were looked at on frame / picture sheets and were right (wide cards cover the strips, so the published picture was a carried-over one)"
+      },
       "tags": [
         "pirateboss01",
         "clear",
@@ -4161,7 +4190,7 @@
     "bg_picture": "adv_bg209c_island",
     "bg_music": "",
     "se": "",
-    "character": "beatrice02",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -4213,7 +4242,7 @@
       "card_score": 0.719,
       "data_character": "emilia01",
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "beatrice": {
           "outfit": "beatrice02"
@@ -4221,6 +4250,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "character": "beatrice02"
+        },
+        "reason": "frame sheet (umg910): the waterfall night shows no card at all (narration / the pirate boss off screen); beatrice02 was a carried-over card"
+      },
       "tags": [
         "",
         "open",
@@ -4238,7 +4273,7 @@
     "bg_picture": "adv_bg209c_island",
     "bg_music": "",
     "se": "",
-    "character": "beatrice02",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
@@ -4290,7 +4325,7 @@
       "card_score": 0.713,
       "data_character": "emilia01",
       "card_idle": true,
-      "shown": "card",
+      "shown": "override",
       "outfit_vote": {
         "beatrice": {
           "outfit": "beatrice02"
@@ -4298,6 +4333,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "character": "beatrice02"
+        },
+        "reason": "frame sheet (umg910): the waterfall night shows no card at all (narration / the pirate boss off screen); beatrice02 was a carried-over card"
+      },
       "tags": [
         "",
         "open",
@@ -4618,7 +4659,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -4638,7 +4679,7 @@
           {
             "uniq_id": 50,
             "transition_id": 1,
-            "next_scenario_id": 51,
+            "next_scenario_id": 34745,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -4661,7 +4702,30 @@
       "data_character": "emilia01",
       "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 8 frames, peak-to-peak 11.3) +2.3 s from the line's text on st_raqo7TxtUtY|235.167; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_raqo7TxtUtY|237.47"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -4685,7 +4749,7 @@
     "command": [
       "",
       "",
-      ""
+      "quake,cardquake"
     ],
     "branch_list": [
       {
@@ -4705,7 +4769,7 @@
           {
             "uniq_id": 51,
             "transition_id": 1,
-            "next_scenario_id": 52,
+            "next_scenario_id": 53236,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -4728,7 +4792,30 @@
       "data_character": "emilia01",
       "shown": "empty",
       "data_bg_music": "",
-      "data_se": ""
+      "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 2,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 7 frames, peak-to-peak 11.3) +3.2 s from the line's text on st_raqo7TxtUtY|239.667; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_raqo7TxtUtY|242.87"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ]
     }
   },
   {
@@ -5004,6 +5091,204 @@
         "ram_mizugi01",
         "AC_ram_mizugi01_act_bikkuri"
       ]
+    }
+  },
+  {
+    "uniq_id": 91002500087254,
+    "scenario_id": 77254,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg183a_slum",
+    "bg_music": "",
+    "se": "",
+    "character": "ram_mizugi01",
+    "character_image": "",
+    "motion": "AC_ram_mizugi01_act_odoroku",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "――？",
+    "msg_character": "ラム",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 30,
+            "transition_id": 1,
+            "next_scenario_id": 31,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_raqo7TxtUtY",
+      "t": 154.0,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 154.0-155.67 s that no line held",
+        "after": 30,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "ram_mizugi01",
+        "clear",
+        0.4249
+      ],
+      "state": [
+        "first",
+        null,
+        "odoroku",
+        "A",
+        0.229,
+        -0.228
+      ],
+      "matched_from": [
+        "subaru_swimsuit01",
+        ""
+      ]
+    }
+  },
+  {
+    "uniq_id": 91002500044745,
+    "scenario_id": 34745,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_still_072",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――――",
+    "msg_character": "トルガロドン",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 50,
+            "transition_id": 1,
+            "next_scenario_id": 51,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_raqo7TxtUtY",
+      "t": 237.87,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 237.87-239.47 s that no line held",
+        "after": 50,
+        "branch": 0
+      }
+    }
+  },
+  {
+    "uniq_id": 91002500063236,
+    "scenario_id": 53236,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_still_072",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――――！",
+    "msg_character": "トルガロドン",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 51,
+            "transition_id": 1,
+            "next_scenario_id": 52,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_raqo7TxtUtY",
+      "t": 243.27,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 243.27-245.0 s that no line held",
+        "after": 51,
+        "branch": 0
+      }
     }
   }
 ]

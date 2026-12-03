@@ -16,7 +16,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "――カジノの街を後にし、次の街へと歩みを\n進める勇者エミリアー行。その途中で意外な\n人物と出会い……",
-    "msg_character": "カジノの",
+    "msg_character": "",
     "command": [
       "",
       "",
@@ -64,6 +64,12 @@
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "music": "bgm_adv_every02_cd2_07",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "カジノの"
+        },
+        "reason": "narration box (navy, no name tab) on the frames of st_19DZhXzlgZM at 3.833: check_boxes.py candidate, a 12-frame sample across 910/913/916/917 all narration (x6-event-manual.md, 6); the speaker is a neighbouring bubble's or a misread"
+      },
       "tags": [
         "",
         "best",
@@ -1962,7 +1968,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -2010,6 +2016,29 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 9 frames, peak-to-peak 12.9) -0.1 s from the line's text on st_19DZhXzlgZM|105.333; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_19DZhXzlgZM|105.20"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "subaru_quest01",
         "clear",

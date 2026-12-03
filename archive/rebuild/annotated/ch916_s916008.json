@@ -300,7 +300,7 @@
           {
             "uniq_id": 4,
             "transition_id": 1,
-            "next_scenario_id": 5,
+            "next_scenario_id": 46459,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -920,7 +920,7 @@
     "msg_character": "レム",
     "command": [
       "",
-      "",
+      "quake,cardquake",
       ""
     ],
     "branch_list": [
@@ -975,6 +975,29 @@
       "data_character": "rem01",
       "data_bg_music": "",
       "data_se": "",
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "quake,cardquake",
+          "class": "quake",
+          "confidence": "medium",
+          "evidence": {
+            "note": "card quake (horizontal, 10 frames, peak-to-peak 17.4) -0.2 s from the line's text on st_Grw10UgmME0|47.000; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
+            "overlay": "archive/detect/quake_review.json",
+            "events": [
+              "st_Grw10UgmME0|46.77"
+            ],
+            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
+            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
+          },
+          "source": "archive/detect/commands.json"
+        }
+      ],
       "tags": [
         "rem_quest01",
         "clear",
@@ -2858,6 +2881,84 @@
       "matched_from": [
         "citizen_beast01",
         "AC_citizen_beast01_act_unazuku"
+      ]
+    }
+  },
+  {
+    "uniq_id": 91600800056459,
+    "scenario_id": 46459,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg153a_fromevillage",
+    "bg_music": "",
+    "se": "",
+    "character": "citizen_beast01",
+    "character_image": "",
+    "motion": "AC_citizen_beast01_act_normal_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "新規の求職者か、いいだろう。\nじゃあまず、君の戦闘技能を見せてもらう。\nついてきてくれ",
+    "msg_character": "就職担当官",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 4,
+            "transition_id": 1,
+            "next_scenario_id": 5,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_Grw10UgmME0",
+      "t": 21.0,
+      "scene": 1,
+      "override": {
+        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py verified): a reading unit at 21.0-26.833 s that no line held",
+        "after": 4,
+        "branch": 0
+      },
+      "shown": "tags",
+      "tags": [
+        "citizen_beast01",
+        "clear",
+        0.5101
+      ],
+      "state": [
+        "first",
+        null,
+        "normal",
+        "L",
+        0.031,
+        -0.297
+      ],
+      "matched_from": [
+        "rem_quest01",
+        ""
       ]
     }
   }

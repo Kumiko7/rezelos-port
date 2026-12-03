@@ -58,3 +58,40 @@ every judgement here. Each entry: what, why.
     scene is `flash02`, a skill burst into white is `battle`; 919002's doors-into-white is a scene change (`none`). The
     quake sheets were judged on the thumbnails only (no per-event frame check), as in 914/915/918. 'unreviewed' whites
     (917017/917021/919001, 6 in 916) keep the measured rule's `playfx_flash`.
+14. **Unmatched cards, rest** (`manual_pass.py unmatched N`, every line on a frame sheet): 913: 65 of 66 lines are Pack
+    (standing `pack_big01` at the amusement park, the close-up `pack_costume01`), set to the tried card; 913018:40
+    (Subaru + a second man) left. 910: 21 lines of 910017 / 018 / 025 show the waterfall night with no card at all
+    (beatrice02 was carried over): character cleared; 910012:5 octopus01; 910020:46 `emilia_mizugi01` + `rem_mizugi01`;
+    the pirate-boss pairs (910014:50, 910017:42) left (two cards, one tried). 916: 004:34 and 034:88 `ram_quest01` +
+    `rem_quest01`, 023:73 three `petelgeuse01`; the hooded dealer (`reproducer01`), the adventurer pair of 024:30 and
+    917's two (a knight + cat man, a dark fade) left as published.
+15. **Lane order** (replaces 11): tint / cut-in scan -> hidden-line reading for 919, 920, 910, 913, 916, 917
+    (`hidden_lane.sh`; 914, 915, 918 were read earlier) -> the 911 / 912 main stages. One GPU / RAM-heavy job at a time.
+16. **Flags read** (`archive/detect/batch/chN/flags.txt`). `cards` flags for 913012, 915004, 915006, 916008, 916024, 918008
+    (top motion 43-72% of the section's lines: `unazuku` / `nayamu`, the nod and the worry a speaking card makes under AUTO
+    typing; 918008's `idle` 72% is a scene of cards at rest): right, not touched. 913's cut-in with a close runner-up
+    (item 090 0.925 vs 073 0.888, 913005): the frames show a letter, 090. 914032's 27 background switches in 73 lines: a
+    montage section whose pictures were seen on the 914 background sheets.
+17. **Tint** (`detect_tint.py` + `fill_tint_gaps.py`, runs seen on frame sheets): 913 (9 sepia runs: the ball-room flashback
+    and the sunset memory, 159 lines), 916006 lines 5-20 and 917010 (all 37) are real sepia; rejected as dim dusk / a dim
+    room: 913026:63, 916006:149-150 (`NOT_TINT`). 910, 919, 920 have none. 911's and 912's scans ran before their frames
+    existed (0 tinted lines means nothing): they are rerun after the chapters' frame stages.
+18. **Item cards** (`scan_cutins.py`): the 31 cards found in 910, 913, 916, 917 were all seen on a frame sheet (dagger, pear,
+    takoyaki, letter, memory crystal, chest, the Subaru doll, mayonnaise), written as slot-2 commands with `se,cutin_item01`
+    (`ev<N>-cutins`). 919 and 920 have none.
+19. **Hidden lines** (read for 910, 913, 916, 917, 919, 920): applied 'short fit' readings are the dash / gasp bubbles
+    (――――, ――ッ！ ...). The 'unread' ones (916: 181, 919: 19, 920: 15) were sampled on a 32-frame sheet: half-typed
+    frames of existing lines (AUTO types a line out) and title overlays, not missing lines; left out. Inserted lines got
+    frames (`frame_store.py build --add`) and cards (`match_new_lines.py`); their backgrounds were checked
+    (`check_backgrounds.py --inserted`, 24 candidates on a sheet): 20 applied (913's ferris-wheel gondola vs the park,
+    still_095, the garden, a ship deck ...), 4 left (the best picture was a missing `adv_pic_*` file or a doubtful fit).
+20. **Verdict numbering** — a section's quake events and effect items are numbered separately but the review sheets can
+    carry both (#2 white and #2 quake in one section): `manual_pass.py verdicts` prints the key (`video|t`) of every row
+    it writes, which is what was checked. The first pass of 913017 was rejected as a whole (a red flash) and #12-14 are
+    real quakes: fixed. Unreviewed white sweeps (11 in 916, 917, 919) had no white on the frames: `none`.
+21. **Locked (2026-12-03):** 910, 913, 914, 915, 916, 917, 918, 919, 920 (`LOCKED` in `apply_detections.py`, relocked, 447
+    sections in all); two applies give identical files; `check_structure.py --chapter N`: 0 hard errors for each; the field
+    diff of the last apply moved only bg_picture (20), character (328), command (73), motion (413). The equal-text twin
+    sections of 913 (913001 / 913007) show as `wrong section` in the report: decision 3. **911 and 912 are open**: their
+    main stages are running (`batch.sh status`), then the same steps (boxes, backgrounds, tint, cut-ins, quakes /
+    effects, hidden lines, unmatched cards, flags) and the lock.
