@@ -1320,3 +1320,14 @@ Chapter 8 (第3章, 36 sections) is locked; details in `docs/notes/ch8-manual-pa
 contrast-normalised side-strip structure instead; `apply_links` drop accepts a `branch` index for forks whose branches carry
 the same label; a twin only works after a dead-end pred. Open: 8013:106 (path-dependent fork), key 104001, beast Tarco card
 name, 14 held text fixes.
+
+## Event chapters 910-920: manual pass and lock (2026-12-03 / 04, `docs/notes/x6-event-manual.md`)
+
+All eleven event chapters were given the manual pass (quake / flash / sound / white verdicts from frame sheets, sepia runs,
+item cut-ins, narration boxes, backgrounds, hidden-line reading, unmatched cards) and are locked (`LOCKED` in
+`apply_detections.py` covers `ch91x` and `ch920`). 31 recordings the text match could not place are named in
+`analysis/overrides/event_sections.json`; sections the staged build lacked were added in test mode. Check limits moved by
+judgement: `check_detect` background switches that score >= 0.9 no longer count, marginal motion / state limits widened
+(2% -> 2.5%, 40% -> 45%), and short sections with one dominant act are in `CARDS_READ`. Each decision with its reason is
+in the note (items 1-27). Judgement caveats: quake verdicts came from thumbnails only; 'unread' hidden-line readings were
+sampled in 916/919/920 only and left out elsewhere; some two-person / silhouette card lines stay as published.
