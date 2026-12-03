@@ -101,6 +101,7 @@ OPEN_SET_MIN = 0.8       # apply_detections.OPEN_SET_MIN: an open-set pick (outs
 MIN_CONFIDENT = 0.3      # share of lines with a confident card: below it the renders don't match
                          # the recordings at all (2026-11-04: cards run before the backgrounds
                          # were applied, so characters were lit for the wrong scene: 0-20%)
+SURE_SWITCH = 0.9
 MAX_SWITCH_RATE = 0.25   # background changes per line
 
 
@@ -156,7 +157,10 @@ def check_bg(bg):
         none = sum(1 for r in seen if r.get('score') is None)
         # a switch to an event picture (adv_pic_*) is not counted: the client shows CG sequences one picture per line
         # (2026-11-20: section 2063, 28 real switches in 110 lines, 15% without its pictures; chapter 1-2 sections 10-17%)
-        switches = sum(1 for a, b in zip(seen, seen[1:]) if a['best'] != b['best'] and not b['best'].startswith('adv_pic_'))
+        # a switch the matcher is sure of (score >= SURE_SWITCH on the new picture) is a scene change, not noise: the event
+        # chapters' short sections change place every few lines (2026-12-03: 911's six 'failing' sections, scores 0.93-1.0)
+        switches = sum(1 for a, b in zip(seen, seen[1:]) if a['best'] != b['best'] and not b['best'].startswith('adv_pic_')
+                       and (b.get('score') or 0) < SURE_SWITCH)
         rate = switches / max(1, len(seen))
         bad = rate > MAX_SWITCH_RATE
         if bad:

@@ -43,7 +43,9 @@ def is_event(n):
 
 def server_lines(n):
     out = {}
-    for p in sorted(glob.glob(os.path.join(ARCHIVE, 'scenario', f'ch{n:03d}_s*.json'))):
+    # the raw server files: archive/scenario holds the rebuilt lines once a chapter is published, and matching a
+    # recording against its own rebuilt text decides differently from the build that made it (2026-12-03)
+    for p in sorted(glob.glob(os.path.join(bs.SERVER, f'ch{n:03d}_s*.json'))):
         sec = int(re.findall(r'_s(\d+)', p)[0])
         out[sec] = [k for k in (bs.key(x['msg_text']) for x in json.load(open(p, encoding='utf-8')) if x.get('msg_text'))
                     if len(k) >= MIN_LEN]
@@ -98,6 +100,16 @@ def plays(units):
     return out
 
 
+OVERRIDES = os.path.join(ARCHIVE, '..', 'analysis', 'overrides', 'event_sections.json')
+
+
+def overrides():
+    """{video: (section, reason)}: recordings placed by hand (2026-12-03), used where the text match decides nothing."""
+    if not os.path.exists(OVERRIDES):
+        return {}
+    return {v: tuple(x) for v, x in json.load(open(OVERRIDES, encoding='utf-8'))['videos'].items()}
+
+
 REPLAY_MAX = 8           # story units: a play this short after the first is a reload of a choice, not a section of its own
 
 
@@ -128,12 +140,23 @@ def main():
         ep = re.search(r'第\d+話[AB]?', title)
         ep = ep[0] if ep else '?'
         ev, prev = [], None
-        for a, b in plays(units):
+        by_hand = overrides().get(v)
+        pl = plays(units)
+        if by_hand and not pl:        # the episode menu stays on screen under the text: every unit looks like a menu
+            good = [i for i, u in enumerate(units) if bs.good_unit(u) and u.get('text')]
+            pl = [(good[0], good[-1])] if good else []
+        if by_hand and len(by_hand) > 2 and by_hand[2] == 'merge' and pl:     # one story told between menus (920's card stories)
+            pl = [(pl[0][0], pl[-1][1])]
+        for a, b in pl:
             keys = [k for k in keys_of[a:b + 1] if k]
             if prev is not None and len(keys) <= REPLAY_MAX:
                 sec, note = prev, f'replay of a choice ({len(keys)} lines)'
+            elif by_hand and prev is None:
+                sec, note = by_hand[0], 'by hand: ' + by_hand[1]
             else:
                 sec, note = decide(srv, keys)
+                if sec is None and by_hand:
+                    sec, note = by_hand[0], 'by hand: ' + by_hand[1]
                 if sec is None and prev is not None:
                     sec, note = prev, 'replay (' + note + ')'
             if sec is None:
