@@ -1479,3 +1479,19 @@ A zero-re-decode, existing-data-first audit (`analysis/scripts/audit_gaps.py`, `
 - **Verification:** `apply_detections.py --relock` + lock-check pass identical across all 19 affected chapters (`rc=0`, 0
   warnings); `build_data.py` clean (`0` unresolved conditions, `0` unreachable route ENDs); `check_structure.py` 0 hard errors
   across all 19 non-ch1 chapters (ch1 still only the 2 known `1002` `c3a_replay` false positives).
+- **Stage 2b peak-ink recovery, targeted GPU motion re-matching & residual cleanup (2026-12-05):**
+  - **Stage 2b (`58` peak-ink / side-by-side sheets for the `656` previously `uncertain` items):** auto-selecting the
+    max-text-ink dialogue-box frame inside `[t0+0.25 .. t_next-0.15]` dropped `uncertain` from `656 -> 95` (85.5% resolved)
+    and recovered **543** more visually verified fixes (`500` OCR text, `34` speaker, `6` BG, `3` duplicate removals).
+  - **Targeted GPU motion matching & matcher split (`detect_states.py --use-character`, `matcher_rules.py`,
+    `apply_detections.py`):** split `strong` into `strong` (card overrides) vs `strong_motion` (explicit non-empty motion
+    overrides) so `states.json` populates expressions on character-overridden lines, and ran `detect_states.py --use-character
+    --keys` on 185 blank-motion overridden lines across 42 Live2D models (RTX 4070 SUPER, 1.9 min -> `184/185` matched, e.g.
+    `regulus01` `19/20` lines now have real expressions; overall `motion set` +116 across overridden lines).
+  - **Residual cross-field fixes:** fixed all **35** multi-character `talk_chara` slot-count mismatches (`tc_mismatch -> 0`),
+    fixed all **9** case-sensitive motion filenames (`_face_option01_r -> _face_option01_R` in `4062`/`5012`/`5022` and
+    `states.json`; `bad_mot_file -> 0`), and verified/restored **10** combat `playfx` animations (`8` `adv_ef_attack_01`
+    starbursts on `rem_arm_hit_body01` + `2` `adv_ef_zangeki01/02` slashes on `weapon_stab01`).
+  - **Final cross-archive sanity check (all 718 locked sections / 72,686 lines):** `bad_bg=0`, `bad_model=0`,
+    `bad_mot_pref=0`, `bad_mot_file=0`, `tc_mismatch=0`; `apply_detections.py --relock` + lock-check identical (`rc=0`, 0
+    warnings); `build_data.py` clean; `check_structure.py` 0 hard errors across all 19 non-ch1 chapters.

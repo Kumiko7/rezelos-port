@@ -34,8 +34,10 @@ def without_options(motion):
     return ','.join(p.strip() for p in (motion or '').split(',') if p.strip() and 'option' not in p.lower())
 
 
-def apply_matchers(lines, tags, states, strong, motion_for, family, stats):
-    """strong: keys (video|t) with a strong override. motion_for: apply_detections' rename of an act to another outfit."""
+def apply_matchers(lines, tags, states, strong, motion_for, family, stats, strong_motion=None):
+    """strong: keys (video|t) with a strong character override. strong_motion: keys with a strong explicit motion override."""
+    if strong_motion is None:
+        strong_motion = strong
     used = {}                     # (scene, card) -> option clips on somewhere in the scene
     for e in states.values():
         for o in e['options']:
@@ -85,7 +87,8 @@ def apply_matchers(lines, tags, states, strong, motion_for, family, stats):
         new = now != card
         if new:
             state = body = None
-        ok = free and e and e['card'] == now and '\n' not in (x.get('motion') or '')
+        free_motion = key not in strong_motion and len(cast) < 2
+        ok = free_motion and e and e['card'] == now and '\n' not in (x.get('motion') or '')
         if ok:
             s['state'] = [e['how'], e.get('body'), e['state'], e['kind'], round(e['lead'], 3), round(e['fit'], 3)]
             alike = set(e['alike']) | {e['state']}

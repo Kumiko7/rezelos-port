@@ -418,7 +418,7 @@ def detect(files):
         if keys is not None and l['key'] not in keys:
             continue
         g = tags.get(l['key'])
-        l['card'] = g['card'] if g and g['how'] != 'open' else l['character']
+        l['card'] = l['character'] if '--use-character' in sys.argv else (g['card'] if g and g['how'] != 'open' else l['character'])
         if l['card'] in ml.models() and pose_list(l['card'], 'S'):
             by[l['card']].append(l)
     n = sum(map(len, by.values()))

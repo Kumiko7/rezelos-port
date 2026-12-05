@@ -2141,10 +2141,12 @@ def main():
         apply_thought_style(lines, thought, text_stats)
         # the card and face matchers (2026-11-25, matcher_rules.py): they win over the older detectors and the weak overrides
         strong = {f"{e['video']}|{e['t']}" for e in line_ovr.get(name, []) if not e.get('weak') and ('character' in e['set'] or 'motion' in e['set'])}
+        strong_motion = {f"{e['video']}|{e['t']}" for e in line_ovr.get(name, []) if not e.get('weak') and e['set'].get('motion')}
         # a hand insert's card was read on its frame like a line override's (2026-11-29: match_new_lines.py runs the
         # matchers on inserted lines; an insert left without a card is theirs)
         strong |= {f"{e['line']['video']}|{e['line']['t']}" for e in insert_ovr.get(name, []) if e['line'].get('character')}
-        apply_matchers(lines, tags_by.get(name, {}), states_by.get(name, {}), strong, motion_for, family, match_stats)
+        strong_motion |= {f"{e['line']['video']}|{e['line']['t']}" for e in insert_ovr.get(name, []) if e['line'].get('motion')}
+        apply_matchers(lines, tags_by.get(name, {}), states_by.get(name, {}), strong, motion_for, family, match_stats, strong_motion=strong_motion)
         match_motions(lines, ovr_stats)
         ann_text = json.dumps(lines, ensure_ascii=False, indent=2)
         for x in lines:
