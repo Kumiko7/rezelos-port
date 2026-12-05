@@ -1409,3 +1409,32 @@ A zero-re-decode, existing-data-first audit (`analysis/scripts/audit_gaps.py`, `
   `viewer/public/bgfx/` (27/27 published `adv_ef_*` prefabs now present, 0 missing).
 - **Verification:** two `apply_detections.py` runs identical (0 warnings, rc=0), `build_data.py` clean, `check_structure.py`
   0 hard errors on all 19 non-ch1 locked chapters (only ch1's 2 known `1002` `c3a_replay` false positives).
+
+### Follow-up: low-confidence card clusters, `talk_chara` mismatches, remaining anime movies, `explosion_l01` FX & OCR junk (2026-12-05)
+
+- **7 more unused anime movies recovered (`150/153` placed):** pixel-matched 7 of the 10 remaining unused clips in `sb_*`
+  recordings (`adv_movie_10301` in `1042:120`, `10303` in `1043:25`, `11001` & `11005` in `2062:89/162`, `11701` in `4061:4`,
+  `11801` in `4071:2`, `11901` in `4081:29`). Only `01004a/b` (unrebuilt ch0 tutorial) and `11705` (unused alternate AssetBundle
+  clip before `4062:203` `11706`) remain unplaced.
+- **`talk_chara='1'` mismatches & hidden-line card fixes (35 lines):** audited all 37 single-character `talk_chara='1'`
+  speaker/model mismatches on batched contact sheets and fixed 35 confirmed bugs (plus 2 bonus neighbor multi-character lines):
+  wrong single characters (`2041:60149` Rem, `2061:37284` Subaru, `3043:100` Otto, `3046:30715` guard, `3051:78208/83167` Zelga,
+  `6022:18` Ram as `rem_pokerface01`, `6051:59861/63688` Elsa as 3 monkeys, `7511:14331` Wilhelm as `pack01`, `8024:75595` Tarco,
+  `913020:10192` Kurara, `ch915` 4 Churro lines as `anastasia01`, `915025` burly man silhouette as `citizen_man01`), missing
+  2-/3-character groups (`911151:26020` Alcor+Tesera, `913010` Ram+Rem/Beatrice, `914023:18079` Subaru+Al, `915002:62335/87609`,
+  `915009:89469`), and 6 blank/fade/flash frames.
+- **Low-confidence `open` card clusters (106 lines across 8 clusters):** clustering all 1,308 `tags='open'` lines surfaced major
+  systematic misclassifications: **Regulus (`regulus01`) restored on all 20 lines** (`911075` 11 lines + `911082` 9 lines; was 0 in
+  the entire archive); **21 RPG event lines of shirtless `subaru_prison02`** fixed (`916010/018/022` 18 lines -> `subaru_quest01`,
+  `917017` 3 lines -> empty); `8034` 23 white-fog `subaru01` -> `subaru_kenkibanka01` (+ `8034:60894` -> `madara_summon01`);
+  `916007/009` 18 Demon Lord (`魔王`) lines `citizen_hood01` -> `roswaal_quest01`; `7511` 16 empty blizzard narration lines
+  `pack01` -> empty; `1006` 4 hooded Felt lines -> `citizen_hood01`; `912029` 4 Kan/Chin/Ton lines -> `kan01\nchin01\nton01`;
+  `915025` remaining 5 father silhouette lines -> `citizen_man01`. Spot-checking all 23 `bg_score < 0.65` runs (>= 4 lines)
+  confirmed 23/23 already have the right background asset.
+- **`explosion_l01` animations (+36 `playfx`), stray-Latin OCR (9 lines), ghost speaker typos (10 lines) & ch8 fog (4 lines):**
+  visually verified and restored 35 `adv_ef_explosion01` blasts and 1 `adv_ef_snow_attack` (`5023:34`) across 46 unchecked
+  `explosion_l01` lines (`7 -> 43` with `playfx`); fixed all 9 garbled/truncated stray-Latin OCR lines (`5213:195` `'CI'`,
+  `7011:138` `'TEU'`, `8061:27` `'0000000D00700D0'`, `911079:8`, `911112:1`, `911144:10`, `913013:26`, `914030:42`, `915009:58`),
+  10 `ch912` `忘黒`/`忘需 -> 忘霊` speaker typos, and 4 `ch8` `adv_ef_black_fog` lines (`8045:172-174`, `8052:53`).
+- **Verification:** `apply_detections.py --relock` + lock-check identical (`rc=0`, 0 warnings); `build_data.py` clean;
+  `check_structure.py` 0 hard errors on all 19 non-ch1 chapters (ch1 has only the 2 known `1002` `c3a_replay` false positives).
