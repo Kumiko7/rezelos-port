@@ -16,17 +16,15 @@ import collections, json, os, sys
 import UnityPy
 
 
-def graph(path):
-    env = UnityPy.load(path)
-    o = next((o for o in env.objects if o.type.name == 'AnimatorController'), None)
-    if o is None:
+def layer_graph(ctl, tos, idx):
+    if idx >= len(ctl['m_LayerArray']):
         return None
-    t = o.read_typetree()
-    tos = dict(t['m_TOS'])
-    ctl = t['m_Controller']
-    layer = ctl['m_LayerArray'][0]
+    layer = ctl['m_LayerArray'][idx]
     layer = layer.get('data', layer)
-    sm = ctl['m_StateMachineArray'][layer['m_StateMachineIndex']]
+    sm_idx = layer['m_StateMachineIndex']
+    if sm_idx < 0 or sm_idx >= len(ctl['m_StateMachineArray']):
+        return None
+    sm = ctl['m_StateMachineArray'][sm_idx]
     sm = sm.get('data', sm)
     states = [s.get('data', s) for s in sm['m_StateConstantArray']]
     names = [tos.get(s['m_NameID'], str(s['m_NameID'])) for s in states]
@@ -39,8 +37,26 @@ def graph(path):
                 nxt[n] = [names[d], round(tr['m_ExitTime'], 3), round(tr['m_TransitionDuration'], 3)]
     fades = collections.Counter(round((tr.get('data', tr))['m_TransitionDuration'], 3)
                                 for tr in sm['m_AnyStateTransitionConstantArray'])
-    return {'controller': t['m_Name'], 'default': names[sm['m_DefaultState']] if names else None,
-            'any_fade': fades.most_common(1)[0][0] if fades else 0.25, 'next': nxt}
+    return names[sm['m_DefaultState']] if names else None, fades.most_common(1)[0][0] if fades else 0.25, nxt
+
+
+def graph(path):
+    env = UnityPy.load(path)
+    o = next((o for o in env.objects if o.type.name == 'AnimatorController'), None)
+    if o is None:
+        return None
+    t = o.read_typetree()
+    tos = dict(t['m_TOS'])
+    ctl = t['m_Controller']
+    base = layer_graph(ctl, tos, 0)
+    if not base:
+        return None
+    default, any_fade, nxt = base
+    face = layer_graph(ctl, tos, 1)
+    res = {'controller': t['m_Name'], 'default': default, 'any_fade': any_fade, 'next': nxt}
+    if face:
+        res['face_next'] = face[2]
+    return res
 
 
 def main():

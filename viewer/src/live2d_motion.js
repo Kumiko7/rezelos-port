@@ -23,7 +23,16 @@ const loadGraph = () => (GRAPH ??= fetch('/live2d/motion_graph.json').then(r => 
 export async function nextState(id, name) {
   const g = (await loadGraph())[id];
   const state = name.replace(new RegExp(`^AC_${id}_`, 'i'), '').toLowerCase();
-  return g?.next?.[state] ?? (state.endsWith('_w') ? null : [state + '_w', ACT_EXIT, LOOP_FADE]);
+  if (g?.next) return g.next[state] ?? null;
+  return state.endsWith('_w') ? null : [state + '_w', ACT_EXIT, LOOP_FADE];
+}
+
+// layer 1 (face): e.g. face_ikaru02 / face_ikaru03 -> face_ikaru_w; states without an exit (face_tameiki) hold their end
+export async function nextFaceState(id, name) {
+  const g = (await loadGraph())[id];
+  const state = name.replace(new RegExp(`^AC_${id}_`, 'i'), '').toLowerCase();
+  if (g?.face_next) return g.face_next[state] ?? null;
+  return state.endsWith('_w') ? null : [state + '_w', ACT_EXIT, LOOP_FADE];
 }
 
 // null: no such motion (a 404, or the dev server's index.html for a missing file);
@@ -35,7 +44,7 @@ async function fetchMotion(url) {
       if (r.status === 404) return null;
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const text = await r.text();
-      try { return new Motion(JSON.parse(text)); } catch { return null; }
+      try { return new Motion(JSON.parse(text), /(_w|_face_talk_[^/]+)\.motion3\.json$/i.test(url)); } catch { return null; }
     } catch {
       await new Promise(res => setTimeout(res, 250 * (i + 1)));
     }
@@ -60,9 +69,11 @@ export async function loadMotion(url) {
 
 // motion3.json evaluation. Segments: 0 linear, 1 bezier, 2 stepped, 3 inverse stepped.
 class Motion {
-  constructor(j) {
+  constructor(j, isLoop = null) {
     this.duration = j.Meta.Duration;
-    this.loop = j.Meta.Loop;
+    // extracted motion3.json sets Meta.Loop=true on every clip, including one-shot entries (face_ikaru02, face_tameiki);
+    // only _w loops and face_talk_* actually loop in Unity (non-looping states with no exit hold their last frame)
+    this.loop = isLoop ?? j.Meta.Loop;
     this.curves = j.Curves.map(c => ({ target: c.Target, id: c.Id, segs: parse(c.Segments) }));
   }
 
@@ -180,7 +191,7 @@ export class Animator {
     this.act = null; this.actT = 0; this.fade = null; this.seq = 0;
     this.instant = false;            // detection renders: no transitions (the act, then its loop at the act's end)
     this.talk = null; this.talkT = 0; this.talkUntil = 0;
-    this.face = null; this.faceSeq = 0;
+    this.face = null; this.faceFade = null; this.faceName = null; this.faceSeq = 0;
     this.lip = new LipSync();
     this.blink = new EyeBlink();
     this.voiceLevel = null;          // () => rms, while a voice plays
@@ -251,6 +262,7 @@ export class Animator {
   async idle() {
     const seq = ++this.seq;
     this.act = null; this.actNext = null; this.fade = null;      // what it played when last shown is gone
+    this.clearFace();
     this.busy = (this.busy || 0) + 1;
     let m;
     try { m = await this.motion(`AC_${this.id}_act_normal_w`); } finally { this.busy--; }
@@ -258,17 +270,34 @@ export class Animator {
     return !!m;
   }
 
-  // the face layer (see the header): a face_* clip at weight 1 over the act, then its _w loop
+  // the face layer (see the header): a face_* clip at weight 1 over the act, then its layer-1 exit loop (motion_graph.json:
+  // face_ikaru02/03 -> face_ikaru_w, etc.). Crossfades smoothly from any already-active face instead of snapping to neutral.
   async playFace(name, fade = ACT_FADE) {
     if (this.ownPrefix && name.startsWith(this.ownPrefix)) name = `AC_${this.id}_` + name.slice(this.ownPrefix.length);
+    const low = name.toLowerCase();
+    // already holding the same face or its _w loop: keep steady instead of restarting from t=0
+    if (this.face && (this.faceName === low || this.faceName === low + '_w' || (low.endsWith('_w') && this.face.nextName === low && !this.face.next))) return;
     const seq = ++this.faceSeq;
-    const [m, w] = await Promise.all([this.motion(name), name.endsWith('_w') ? null : this.motion(`${name}_w`)]);
+    const exit = await nextFaceState(this.id, name);
+    const nextName = exit ? `AC_${this.id}_${exit[0]}` : null;
+    const [m, w] = await Promise.all([this.motion(name), nextName ? this.motion(nextName) : null]);
     if (seq !== this.faceSeq || !m) return;
-    this.face = { m, next: w, t: 0, el: this.instant ? fade : 0, fade };
+    const prev = this.face;
+    if (prev && fade > 0 && !this.instant) {
+      this.faceFade = { m: prev.m, t: prev.t, el: 0, dur: fade };
+    } else {
+      this.faceFade = null;
+    }
+    this.faceName = low;
+    this.face = {
+      m, next: w, nextName: nextName ? nextName.toLowerCase() : null,
+      exit: exit ? exit[1] : ACT_EXIT, blend: exit ? exit[2] : LOOP_FADE,
+      t: 0, el: (this.instant || prev) ? fade : 0, fade,
+    };
   }
 
   // Motion.PlayMotion's ClearLayerWeight: the face layer back to weight 0 (the option layer is not cleared)
-  clearFace() { this.faceSeq++; this.face = null; }
+  clearFace() { this.faceSeq++; this.face = null; this.faceFade = null; this.faceName = null; }
 
   // the option layer (2026-11-24): a name containing "option" (AC_<id>_option01_off, AC_subaru_prison01_face_option05_off)
   // goes to the controller's 'option' layer, which ClearLayerWeight never resets, so it holds across lines until the
@@ -347,16 +376,40 @@ export class Animator {
     if (this.face) {
       const f = this.face;
       f.t += dt; f.el += dt;
-      if (f.next && f.t >= f.m.duration * ACT_EXIT) { f.t -= f.m.duration * ACT_EXIT; f.m = f.next; f.next = null; }
-      const w = Math.min(1, f.el / f.fade);
-      for (const c of f.m.sample(f.t)) {
-        if (c.target === 'Parameter') {
-          const i = this.pIndex.get(c.id);
-          if (i != null) this.P.values[i] += (c.value - this.P.values[i]) * w;
-        } else if (c.target === 'PartOpacity') {
-          const i = this.partIndex.get(c.id);
-          if (i != null) this.parts.opacities[i] += (c.value - this.parts.opacities[i]) * w;
+      const exit = this.instant ? 1 : (f.exit ?? ACT_EXIT);
+      if (f.next && f.t >= f.m.duration * exit) {
+        this.faceFade = this.instant ? null : { m: f.m, t: f.t, el: 0, dur: f.blend ?? LOOP_FADE };
+        f.t -= f.m.duration * exit;
+        f.m = f.next;
+        f.next = null;
+        if (f.nextName) this.faceName = f.nextName;
+      }
+      const w = f.fade > 0 ? Math.min(1, f.el / f.fade) : 1;
+      const blendOver = (vals, weight) => {
+        for (const c of vals) {
+          if (c.target === 'Parameter') {
+            const i = this.pIndex.get(c.id);
+            if (i != null) this.P.values[i] += (c.value - this.P.values[i]) * weight;
+          } else if (c.target === 'PartOpacity') {
+            const i = this.partIndex.get(c.id);
+            if (i != null) this.parts.opacities[i] += (c.value - this.parts.opacities[i]) * weight;
+          }
         }
+      };
+      if (this.faceFade) {
+        const ff = this.faceFade;
+        ff.t += dt; ff.el += dt;
+        const bw = ff.dur > 0 ? Math.min(1, ff.el / ff.dur) : 1;
+        const pv = this.P.values.slice(), po = this.parts.opacities.slice();
+        blendOver(ff.m.sample(ff.t), w);
+        const av = this.P.values.slice(), ao = this.parts.opacities.slice();
+        this.P.values.set(pv); this.parts.opacities.set(po);
+        blendOver(f.m.sample(f.t), w);
+        for (let i = 0; i < av.length; i++) this.P.values[i] = av[i] + (this.P.values[i] - av[i]) * bw;
+        for (let i = 0; i < ao.length; i++) this.parts.opacities[i] = ao[i] + (this.parts.opacities[i] - ao[i]) * bw;
+        if (bw >= 1) this.faceFade = null;
+      } else {
+        blendOver(f.m.sample(f.t), w);
       }
     }
     for (const o of this.options?.values() ?? []) {

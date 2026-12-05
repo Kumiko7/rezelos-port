@@ -174,7 +174,8 @@ def junction_slot_evidence(lines, by_video, jn):
 # ---------------------------------------------------------------------------------------------
 def black_runs(v):
     tr = track(v)
-    full = (tr[:, CI['cov_black']] >= FULL) & (tr[:, CI['ustd']] < 6)
+    # phone captures (st_*) keep bottom UI buttons drawn over black wipes (ustd ~ 72), so only require ustd < 6 on desktop captures
+    full = (tr[:, CI['cov_black']] >= FULL) if is_phone(v) else ((tr[:, CI['cov_black']] >= FULL) & (tr[:, CI['ustd']] < 6))
     return [(a / FPS, (b - a + 1) / FPS) for a, b, n in runs_of(full, WIPE_GAP)]
 
 

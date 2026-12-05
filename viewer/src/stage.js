@@ -151,6 +151,7 @@ export class Stage {
     this.app = app;
     this.root = new PIXI.Container();
     this.bgLayer = new PIXI.Container();
+    this.bgEffectLayer = new PIXI.Container();    // persistent effects behind cards (e.g. adv_ef_invisible_big_dark_smoke)
     this.cardLayer = new PIXI.Container();
     this.movieLayer = new PIXI.Container();
     this.effectLayer = new PIXI.Container();      // screen effects over the scene, under the UI
@@ -161,7 +162,7 @@ export class Stage {
       fetch(`/ui/anims/CardQuake_${c}.json`).then(r => r.json()).then(a => { this.quakeClips[c] = a; }).catch(() => {});
     }
     this.effectUnits = EFFECT_UNITS;
-    this.root.addChild(this.bgLayer, this.cardLayer, this.effectLayer, this.movieLayer);
+    this.root.addChild(this.bgLayer, this.bgEffectLayer, this.cardLayer, this.effectLayer, this.movieLayer);
     // every uniform must exist before the first render: Pixi binds the sampler set it sees then
     // (neutral until the lighting table loads: identity LUT, white light)
     const neutral = () => ({
@@ -242,7 +243,8 @@ export class Stage {
     const def = await this.effectDef;
     if (!def || name !== this.effectName) return;
     this.effect = new BackgroundFx(def, H / this.effectUnits, [0, 0, W, H]);
-    this.effectLayer.addChild(this.effect.view);
+    const targetLayer = /^adv_ef_invisible_(big_)?dark_smoke$/.test(prefab) ? this.bgEffectLayer : this.effectLayer;
+    targetLayer.addChild(this.effect.view);
   }
 
   // playfx,<prefab>: a one-shot effect (fx.js), centred on the card view; it runs until its systems are done. All of them,
@@ -306,7 +308,7 @@ export class Stage {
   setQuakeOffset(dx, dy) {
     this.quakeOffset = [dx, dy];
     const f = this.frame || {};
-    for (const [layer, ox, oy] of [[this.bgLayer, f.bgx, f.bgy], [this.effectLayer, f.bgx, f.bgy], [this.cardLayer, f.cardx, f.cardy]]) {
+    for (const [layer, ox, oy] of [[this.bgLayer, f.bgx, f.bgy], [this.bgEffectLayer, f.bgx, f.bgy], [this.effectLayer, f.bgx, f.bgy], [this.cardLayer, f.cardx, f.cardy]]) {
       layer.position.set(W / 2 + dx + (ox || 0), H / 2 - dy + (oy || 0));
     }
   }
@@ -408,7 +410,7 @@ export class Stage {
   // its effects zoom with frame.bg, the characters with frame.card, both about the panel centre.
   setFraming(frame) {
     this.frame = frame;
-    for (const [layer, z] of [[this.bgLayer, frame.bg], [this.effectLayer, frame.bg], [this.cardLayer, frame.card]]) {
+    for (const [layer, z] of [[this.bgLayer, frame.bg], [this.bgEffectLayer, frame.bg], [this.effectLayer, frame.bg], [this.cardLayer, frame.card]]) {
       layer.pivot.set(W / 2, H / 2);
       layer.scale.set(z);
     }
@@ -642,7 +644,9 @@ export class Stage {
     const names = name.split(',').map(s => s.trim()).filter(Boolean);
     const anim = this.cardFor(names[0])?.model?.animator;
     if (!anim) return;
-    anim.clearFace?.();
+    const hasFace = names.some(n => /_face_/i.test(n) && !/option/i.test(n));
+    const hasAct = names.some(n => !/_face_/i.test(n) && !/option/i.test(n));
+    if (!hasFace && hasAct) anim.clearFace?.();
     for (const n of names) {
       if (/option/i.test(n)) anim.playOption(n);          // the option layer (live2d_motion.js), never cleared
       else if (/_face_/i.test(n)) anim.playFace(n);

@@ -1495,3 +1495,50 @@ A zero-re-decode, existing-data-first audit (`analysis/scripts/audit_gaps.py`, `
   - **Final cross-archive sanity check (all 718 locked sections / 72,686 lines):** `bad_bg=0`, `bad_model=0`,
     `bad_mot_pref=0`, `bad_mot_file=0`, `tc_mismatch=0`; `apply_detections.py --relock` + lock-check identical (`rc=0`, 0
     warnings); `build_data.py` clean; `check_structure.py` 0 hard errors across all 19 non-ch1 chapters.
+
+### Chapter 6 manual playthrough QA + archive-wide viewer & detector fixes (2026-12-06)
+
+- **Viewer Live2D face-layer bugs fixed (applies to all 20 chapters):**
+  - `viewer/tools/extract_motion_graph.py` previously extracted only Unity AnimatorController Layer 0 (`motion`), omitting
+    Layer 1 (`face`). Because extracted `.motion3.json` clips all carry `Meta.Loop: true`, one-shot face clips without a
+    same-name `*_w` file (`face_ikaru02 -> face_ikaru_w` on 79 models, `face_ikaru03 -> face_ikaru_w` on 79 models,
+    `face_ikaru2/3 -> face_ikaru_w` on 2 models, plus terminal clips like `face_tameiki`, `face_unazuku`, `face_kangaeru02`
+    — 383 lines archive-wide) looped forever back to `t=0` (high neutral brows / pinched mouth). Regenerated
+    `viewer/public/live2d/motion_graph.json` with Layer 1 `face_next` for all 304 models, wired `nextFaceState()` in
+    `viewer/src/live2d_motion.js`, and restricted looping to `_w` and `_face_talk_*` clips.
+  - `stage.playMotion()` previously called `anim.clearFace()` unconditionally before `playFace()`, snapping darkened-eyes
+    faces back to default bright eyes (`act_normal_w`) on consecutive `face_*` transitions and wiping faces on `option`-only
+    lines. Updated `stage.js` to clear face only on act-without-face calls, added `faceFade` crossfading and duplicate
+    face/loop guards in `live2d_motion.js`, and ensured `idle()` clears stale face state on re-entry.
+  - Added `bgEffectLayer` (behind `cardLayer`) in `viewer/src/stage.js` and persistent effect handling in `commands.js` and
+    `player.js` so `adv_ef_invisible_big_dark_smoke` / `adv_ef_invisible_dark_smoke` render behind Live2D cards and persist
+    across consecutive lines.
+- **Archive-wide systematic data fixes (applied via `analysis/overrides/lines.json`):**
+  - **Character cards over CGs (15 lines archive-wide -> 0 remaining):** visually verified all 15 lines with
+    `adv_still_*`/`adv_pic_*` and non-empty `character`; cleared 6 false cards over real CGs (including `ch006_s6021:45120`
+    `adv_still_069`) and corrected 9 false CG BGs over real Live2D cards (`s2023`, `s2025`, `s3033`, `s910014`, `s912002`).
+  - **Consecutive hidden dash duplicates (39 pairs removed archive-wide):** verified continuous-bubble dash duplicates
+    (`dt <= 3 s`), including `ch006_s6022:47129` and `ch006_s6262:54527`.
+  - **Missed `st_*` black curtain wipes (267 transitions recovered across 14 `st_*` chapters, 66 in Ch6):**
+    `detect_commands.py:black_runs()` required `ustd < 6`, rejecting every wipe on `st_*` phone captures where bottom UI
+    buttons remain drawn over the wipe (`ustd ≈ 72`). Fixed `black_runs()` for `is_phone(v)` and verified 267 vertical
+    curtain wipes (`wipeout,wipe_side_l` + `wipein,wipe_side_l`, including `ch006_s6042:9` `――ビシトーの酒場・昼`).
+- **Chapter 6 targeted audio, outfit & combat VFX fixes:**
+  - **Rem `"い、きて"` voice (`ch006_s6011:53`):** replaced false-positive bark `vo_adv_rem,advg_rem_doui` (accepted despite
+    `null = 0.862 > corr = 0.837`) with `advs_rem_006els_060707` (`corr = 0.985`).
+  - **20-years-later bark banks (`subaru_after20y`, `ferris_after20y`, `beatrice_after20y`):** `detect_barks.py` mapped
+    speaker names globally (`スバル -> subaru`, etc.) and ignored the 3 `*_after20y` banks (135 cues already cached),
+    causing young-voice damage/death grunts (`advk_subaru_death`, `advk_subaru_kirare`) to match old-Subaru lines.
+    Re-detecting all 46 Ch6 videos without bark subtraction and with a `null` guard upgraded 86 wrong young-voice barks
+    (`0.80–0.998`, e.g. `6022:6` -> `advk_subaru_after20y_syazai` 0.968, `6021:70` -> `advg_subaru_after20y_patrasche`
+    0.940), added 92 missing `after20y` barks, and cleared bad-null false positives.
+  - **`subaru_after20y01/02/03` outfit flickering (22 lines across 10 Ch6 sections):** visually verified and locked all 22
+    single-line outfit flickers (including `ch006_s6041:75`) and set `ch006_s6032:74` to held `face_ikaru2_w`.
+  - **Black-BG fight VFX + SFX (`s6024`, `s6063`, `s6162`, `s6262`) & missing Ch6 SEs:** restored 56 visually verified
+    `playfx` entries (`adv_ef_protect01`, `adv_ef_attack_01`, `adv_ef_zangeki01/02`, `adv_ef_invisible_big_dark_smoke`) and
+    55 audio-verified missing SEs across the black-BG fights (`weapon_clash01`, `wilhelm_attack01`, `weapon_stab01`,
+    `tumble01`, `slapping01`, `elsa_attack01`, `invisible_hand02`), library book-close/door (`6022:97` `bump01`, `6022:100`
+    `door_lib_open01`), and Ch6 narration/walk lines.
+- **Verification:** `apply_detections.py --relock` + lock-check identical (`rc=0`), `build_data.py` clean (`rc=0`),
+  `vite build` clean (`rc=0`), `check_structure.py` 0 failures across all 18 non-ch1 chapters, and cross-archive sanity
+  check 0 errors (`bad_bg=0, cg_cards=0, bad_model=0, bad_mot_pref=0, bad_mot_file=0, bad_voice=0, bad_se=0, bad_fx=0`).
