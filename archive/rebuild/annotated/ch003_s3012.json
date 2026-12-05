@@ -1153,7 +1153,7 @@
     "command": [
       "",
       "",
-      "wait,2000<br>se,cutin_item01"
+      "wait,2000<br>se,cutin_item01<br>playfx,adv_cutin_item021"
     ],
     "branch_list": [
       {
@@ -1217,7 +1217,15 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "command": [
+            "",
+            "",
+            "wait,2000<br>se,cutin_item01"
+          ]
+        },
+        "reason": "ch14_cutins sheet verified (scan_cutins ch1-4): adv_cutin_item021 on sb_kfYW5yl4rZA@73.0s"
       },
       "data_bg_music": "",
       "data_se": "",
@@ -6101,8 +6109,8 @@
       "data_character": "otto01\nricardo01",
       "data_motion": "\nAC_ricardo01_act_egao",
       "outfit_vote": {
-        "tibby": {
-          "outfit": "tibby01"
+        "ricardo": {
+          "outfit": "ricardo_prison01"
         }
       },
       "data_bg_music": "",
@@ -6128,7 +6136,7 @@
         -0.294
       ],
       "matched_from": [
-        "tibby01",
+        "ricardo_prison01",
         ""
       ]
     }
@@ -6795,20 +6803,12 @@
       "server_text": "逆らったらここからビリビリが出て、動けなくさせられちゃうんです",
       "data_bg": "adv_bg154a_prison",
       "bg_score": 0.981,
-      "card": "tibby_prison01",
-      "card_score": 0.681,
-      "motion_d6": [
-        "none",
-        "confident",
-        1
-      ],
-      "card_idle": true,
       "shown": "tags",
       "data_character": "tibby01\nhetaro01",
       "data_motion": "\nAC_hetaro01_act_unazuku",
       "outfit_vote": {
-        "tibby": {
-          "outfit": "tibby01"
+        "ricardo": {
+          "outfit": "ricardo_prison01"
         }
       },
       "voice_pre": "",
@@ -6841,7 +6841,7 @@
         -0.299
       ],
       "matched_from": [
-        "tibby01",
+        "ricardo_prison01",
         ""
       ]
     }
@@ -9188,7 +9188,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "quake,cardquake",
+      "quake,cardquake<br>playfx,adv_ef_electric_shock01_s",
       ""
     ],
     "branch_list": [
@@ -9262,6 +9262,16 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "quake,cardquake",
+            ""
+          ]
+        },
+        "reason": "se_nofx_sheet.png #4 verified (elec_hit02): playfx,adv_ef_electric_shock01_s"
+      },
       "tags": [
         "subaru_prison01",
         "clear",
@@ -11861,7 +11871,7 @@
     "msg_character": "スバル",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_electric_shock01_s",
       ""
     ],
     "branch_list": [
@@ -11920,6 +11930,16 @@
           "sub_other"
         ],
         "evidence": "Q"
+      },
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "fx_review_ch34_1.png ch3-fl #0 verified: shock collar lightning"
       },
       "tags": [
         "subaru_prison01",
@@ -12871,7 +12891,7 @@
     "command": [
       "",
       "",
-      ""
+      "se,cutin_item01<br>playfx,adv_cutin_item022"
     ],
     "branch_list": [
       {
@@ -12908,9 +12928,14 @@
         "after": 118,
         "branch": 0,
         "was": {
-          "voice": ""
+          "voice": "",
+          "command": [
+            "",
+            "",
+            ""
+          ]
         },
-        "reason": "slot, the one same-speaker line: advs_subaru_101hon_010609 (reading 'うぅぅぅぅぅぅ', 0.7 s) between advs_subaru_101hon_010608 and advs_subaru_101hon_010610; line '――あ', text 0.00"
+        "reason": "slot, the one same-speaker line: advs_subaru_101hon_010609 (reading 'うぅぅぅぅぅぅ', 0.7 s) between advs_subaru_101hon_010608 and advs_subaru_101hon_010610; line '――あ', text 0.00; ch14_cutins sheet verified (scan_cutins ch1-4): adv_cutin_item022 on sb_kfYW5yl4rZA@524.0s"
       },
       "shown": "override",
       "tags": [

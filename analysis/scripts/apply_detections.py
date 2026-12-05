@@ -635,6 +635,27 @@ def apply_tint(lines, overlay, stats):
             stats['profileset,off'] += 1
 
 
+def apply_white_fog(lines, overlay, stats):
+    """archive/detect/white_fog.json: frame-verified white fog vignette runs (adv_ef_white_fog02/03, 2026-12-05).
+    Writes playfxstate,<effect>,<state> in slot 1 on every line of a run (matching black_fog's grammar so the viewer
+    keeps the fog active across consecutive lines and clears it automatically on the first line without playfxstate)."""
+    for x in lines:
+        if x.get('video'):
+            continue
+        src = x.get('_src') or {}
+        e = overlay.get(f"{src.get('video')}|{src.get('t')}")
+        if not e:
+            continue
+        if any(t.startswith('playfxstate,') for c in (x.get('command') or []) for t in cell_tokens(c)):
+            continue
+        cmd = f"playfxstate,{e['effect']},{e.get('state', 0)}"
+        src.setdefault('data_command', list(x['command']))
+        join_command(x['command'], 1, cmd)
+        src.setdefault('commands', []).append({'slot': 1, 'command': cmd, 'class': 'white_fog',
+                                              'source': 'archive/detect/white_fog.json'})
+        stats[cmd] += 1
+
+
 def apply_se_slot2(lines, stats):
     """An effect heard after the typing is a slot-2 command, not the line's `se` field: the client plays the field
     at line setup (SetupSE in InitScenario) and command[2] when the typing ends. In the くりあ recordings (x1) the
@@ -1551,8 +1572,8 @@ def apply_inserts(lines, entries, sec_id, stats):
             nid = max(used) + 1
         L = e['line']
         new.update(scenario_id=nid, uniq_id=sec_id * 100000000 + 10000 + nid, msg_character=L.get('msg_character', ''),
-                   msg_text=L['msg_text'], character=L.get('character', ''), motion=L.get('motion', ''),
-                   voice=L.get('voice', ''), bg_music='', se='', command=['', '', ''],
+                   msg_text=L.get('msg_text', ''), character=L.get('character', ''), motion=L.get('motion', ''),
+                   voice=L.get('voice', ''), video=L.get('clip', ''), bg_music='', se='', command=['', '', ''],
                    talk_chara=L.get('talk_chara', '1' if L.get('character') and L.get('msg_character') else '0'))
         if 'bg_picture' in L:
             new['bg_picture'] = L['bg_picture']
@@ -1568,6 +1589,10 @@ def apply_inserts(lines, entries, sec_id, stats):
                 continue
             for t in br.get('transition_list') or []:
                 t.update(next_scenario_id=y['scenario_id'], next_section_id=0, next_scene_id=0, next_scenario_label='')
+        else:
+            for t in br.get('transition_list') or []:
+                if t.get('next_scenario_label') == 'FINISH':
+                    t['next_scenario_id'] = nid
         new['branch_list'] = [br]
         for t in x['branch_list'][b].get('transition_list') or []:
             t.update(next_scenario_id=nid, next_section_id=0, next_scene_id=0, next_scenario_label='')
@@ -1576,6 +1601,8 @@ def apply_inserts(lines, entries, sec_id, stats):
             ch['next'][b] = nid
         new['_src'] = {'video': L['video'], 't': L['t'], 'scene': (x.get('_src') or {}).get('scene'),
                        'override': {'inserted': e['reason'], 'after': x['scenario_id'], 'branch': b}}
+        if L.get('clip'):
+            new['_src']['kind'] = 'movie'
         if L.get('character'):
             new['_src']['shown'] = 'override'
         lines.append(new)
@@ -1821,6 +1848,7 @@ def main():
     thought = (load('thought_brackets.json') or {}).get('lines', {})
     cmd_overlay = (load('commands.json') or {}).get('lines', {})
     tint_overlay = (load('tint.json') or {}).get('lines', {})
+    white_fog_overlay = (load('white_fog.json') or {}).get('lines', {})
     waits_overlay = (load('slot2_waits.json') or {}).get('lines', {})
     fog = (load('fog.json') or {}).get('lines', {})
     cmd_stats = collections.Counter()
@@ -2082,18 +2110,22 @@ def main():
         clean_speakers(lines, text_stats)
         # lines the inserts below add do not exist yet: their own line overrides (a voice place_slot_clips.py gave one) and
         # their commands (a quake during the hidden bubble) are applied right after the inserts (2026-11-29)
-        late = {f"{e['line']['video']}|{e['line']['t']}" for e in insert_ovr.get(name, [])} | \
-               {f"{e['after']['video']}|{e['start']}" for e in hidden_by.get(name, []) if e.get('apply')}
+        hidden_keys = {f"{e['after']['video']}|{e['start']}" for e in hidden_by.get(name, []) if e.get('apply')}
+        late = {f"{e['line']['video']}|{e['line']['t']}" for e in insert_ovr.get(name, [])} | hidden_keys
         is_late = lambda e: e.get('video') is not None and f"{e['video']}|{e['t']}" in late
+        is_hidden_after = lambda e: e.get('after') is not None and f"{e['after'].get('video')}|{e['after'].get('t')}" in hidden_keys
         apply_line_overrides(lines, [e for e in line_ovr.get(name, []) if not is_late(e)], ovr_stats)
         apply_choices(lines, [e for e in choice_ovr.get(name, []) if not is_late(e)], ovr_stats)
         apply_gains(lines, [e for e in gain_ovr.get(name, []) if not is_late(e)], ovr_stats)
         before = {id(x) for x in lines}
+        sec_num = int(re.search(r'_s(\d+)\.json$', name)[1])
         if insert_ovr.get(name):
-            apply_inserts(lines, insert_ovr[name], int(re.search(r'_s(\d+)\.json$', name)[1]), ovr_stats)
+            apply_inserts(lines, [e for e in insert_ovr[name] if not is_hidden_after(e)], sec_num, ovr_stats)
         if hidden_by.get(name):
             apply_inserts(lines, hidden_inserts(lines, hidden_by[name], ovr_stats,
-                                               {e['scenario_id'] for e in remove_ovr.get(name, []) if e.get('partial')}), int(re.search(r'_s(\d+)\.json$', name)[1]), ovr_stats)
+                                               {e['scenario_id'] for e in remove_ovr.get(name, []) if e.get('partial')}), sec_num, ovr_stats)
+        if insert_ovr.get(name):
+            apply_inserts(lines, [e for e in insert_ovr[name] if is_hidden_after(e)], sec_num, ovr_stats)
         added = [x for x in lines if id(x) not in before]
         if added:
             apply_commands(added, cmd_overlay, cmd_stats)
@@ -2105,6 +2137,7 @@ def main():
         if remove_ovr.get(name):
             lines[:] = apply_removals(lines, remove_ovr[name], ovr_stats)
         apply_tint(lines, tint_overlay, cmd_stats)
+        apply_white_fog(lines, white_fog_overlay, cmd_stats)
         apply_thought_style(lines, thought, text_stats)
         # the card and face matchers (2026-11-25, matcher_rules.py): they win over the older detectors and the weak overrides
         strong = {f"{e['video']}|{e['t']}" for e in line_ovr.get(name, []) if not e.get('weak') and ('character' in e['set'] or 'motion' in e['set'])}

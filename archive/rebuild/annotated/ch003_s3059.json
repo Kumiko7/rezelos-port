@@ -4688,7 +4688,7 @@
     "command": [
       "",
       "",
-      ""
+      "se,cutin_item01<br>playfx,adv_cutin_item023"
     ],
     "branch_list": [
       {
@@ -4732,6 +4732,16 @@
       "shown": "tags",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "ch14_cutins sheet verified (scan_cutins ch1-4): adv_cutin_item023 on sb_ECd8ieYJB4Q@128.5s"
+      },
       "tags": [
         "prisoner01",
         "clear",
@@ -7111,7 +7121,7 @@
     "command": [
       "",
       "",
-      "wait,2000<br>se,cutin_item01"
+      "wait,2000<br>se,cutin_item01<br>playfx,adv_cutin_item023"
     ],
     "branch_list": [
       {
@@ -7165,7 +7175,15 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "command": [
+            "",
+            "",
+            "wait,2000<br>se,cutin_item01"
+          ]
+        },
+        "reason": "ch14_cutins sheet verified (scan_cutins ch1-4): adv_cutin_item023 on sb_ECd8ieYJB4Q@181.5s"
       },
       "data_bg_music": "",
       "data_se": "",
@@ -14648,7 +14666,7 @@
     "msg_character": "ゴドロフ",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_attack_01",
       "playfx,adv_ef_flash01"
     ],
     "branch_list": [
@@ -14699,10 +14717,10 @@
           "command": [
             "",
             "",
-            ""
+            "playfx,adv_ef_flash01"
           ]
         },
-        "reason": "2026-11-24 chapter 3 review, lead: a burst on Godorov 0.7 s into the text (the flash review verdict fx_flash01, sb_ECd8ieYJB4Q 472.0)"
+        "reason": "2026-11-24 chapter 3 review, lead: a burst on Godorov 0.7 s into the text (the flash review verdict fx_flash01, sb_ECd8ieYJB4Q 472.0); fx_review_ch34_1.png ch3-fl #3 verified: red/blue hit impact burst on warden"
       },
       "tags": [
         "governor01",
@@ -19818,7 +19836,7 @@
     "msg_character": "ティビーとヘータロー",
     "command": [
       "",
-      "quake,cardquake",
+      "quake,cardquake<br>playfx,adv_ef_mimimagic01",
       ""
     ],
     "branch_list": [
@@ -19898,6 +19916,16 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "quake,cardquake",
+            ""
+          ]
+        },
+        "reason": "se_nofx_sheet.png #9 verified (mimi_attack01): playfx,adv_ef_mimimagic01"
+      },
       "tags": [
         "",
         "best",
@@ -26780,7 +26808,7 @@
                 {
                   "uniq_id": 130,
                   "transition_id": 1,
-                  "next_scenario_id": 130,
+                  "next_scenario_id": 274,
                   "next_section_id": 0,
                   "next_scene_id": 0,
                   "next_scenario_label": "FINISH"
@@ -26887,7 +26915,7 @@
                 {
                   "uniq_id": 182,
                   "transition_id": 1,
-                  "next_scenario_id": 182,
+                  "next_scenario_id": 275,
                   "next_section_id": 0,
                   "next_scene_id": 0,
                   "next_scenario_label": "FINISH"
@@ -26994,7 +27022,7 @@
                 {
                   "uniq_id": 196,
                   "transition_id": 1,
-                  "next_scenario_id": 196,
+                  "next_scenario_id": 276,
                   "next_section_id": 0,
                   "next_scene_id": 0,
                   "next_scenario_label": "FINISH"

@@ -117,7 +117,7 @@ export class CommandRunner {
   // The x, y, z offsets are not applied (no line uses them).
   async playfx(args) {
     const name = (args[1] || '').trim();
-    if (/^adv_ef_black_fog$/.test(name)) { this.player.stage.setEffect(name); return; }
+    if (/^adv_ef_(black_fog|white_fog0[1-3])$/.test(name)) { this.player.stage.setEffect(name); return; }
     if (!/^adv_cutin_item\d+$/.test(name)) { this.player.stage.playFx(name); return; }
     const epoch = this.epoch;
     const [anim, tex] = await Promise.all([
@@ -154,7 +154,7 @@ export class CommandRunner {
       // the fog: a line that repeats playfxstate keeps it; the player clears it on the first line without (probe_fog, probe_keep)
       playfxstate: args => {
         const name = (args[1] || '').trim(), n = parseInt(args[2], 10);
-        if (/^adv_ef_black_fog$/.test(name) && Number.isFinite(n)) this.player.stage.setEffect(`${name}:${fxState(n)}`);
+        if (/^adv_ef_(black_fog|white_fog0[1-3])$/.test(name) && Number.isFinite(n)) this.player.stage.setEffect(`${name}:${fxState(n)}`);
       },
       quake: args => { this.player.stage.quake(args[1], args[2], args[3]); },
       // wait,<ms> (library lines: wait,1500 is 1.5 s); the client skips it in speed mode (docs/findings.md, client behaviour)

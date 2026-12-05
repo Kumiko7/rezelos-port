@@ -4988,20 +4988,11 @@
       ],
       "data_bg": "adv_bg154a_prison",
       "bg_score": 0.985,
-      "card": "tibby_prison01",
-      "card_score": 0.661,
-      "data_character": "subaru01\nhetaro01",
-      "motion_d6": [
-        "act_ikaru",
-        "confident",
-        1
-      ],
-      "card_motion": "ac_tibby_prison01_act_ikaru",
-      "data_motion": "",
       "shown": "tags",
+      "data_character": "subaru01\nhetaro01",
       "outfit_vote": {
-        "tibby": {
-          "outfit": "tibby01"
+        "kan": {
+          "outfit": "kan01"
         }
       },
       "data_bg_music": "",
@@ -5027,8 +5018,8 @@
         -0.311
       ],
       "matched_from": [
-        "tibby01",
-        "AC_tibby01_act_ikaru"
+        "kan01",
+        ""
       ]
     }
   },
@@ -11028,7 +11019,7 @@
     "command": [
       "",
       "",
-      "wait,2000<br>se,cutin_item01"
+      "wait,2000<br>se,cutin_item01<br>playfx,adv_cutin_item023"
     ],
     "branch_list": [
       {
@@ -11132,9 +11123,14 @@
       ],
       "override": {
         "was": {
-          "msg_character": "痩せた看守―"
+          "msg_character": "痩せた看守―",
+          "command": [
+            "",
+            "",
+            "wait,2000<br>se,cutin_item01"
+          ]
         },
-        "reason": "review (recording's bubble names the speaker 痩せた看守 (no dash) and draws the thin guard (prisonguard02); the data had 痩せた看守― and villager_man01); checked on archive\\review\\3212\\shots\\line_102_fix1.png"
+        "reason": "review (recording's bubble names the speaker 痩せた看守 (no dash) and draws the thin guard (prisonguard02); the data had 痩せた看守― and villager_man01); checked on archive\\review\\3212\\shots\\line_102_fix1.png; ch14_cutins sheet verified (scan_cutins ch1-4): adv_cutin_item023 on sb_JdcMi21KhIk@435.0s"
       },
       "tags": [
         "prisonguard02",
@@ -11281,12 +11277,6 @@
       "data_bg": "adv_bg154a_prison",
       "bg_score": null,
       "shown": "tags",
-      "data_character": "",
-      "outfit_vote": {
-        "tibby": {
-          "outfit": "tibby01"
-        }
-      },
       "pre_wiki": {
         "gain_points": [
           [
@@ -11422,7 +11412,7 @@
         0.437
       ],
       "matched_from": [
-        "tibby01",
+        "",
         ""
       ]
     }
@@ -11563,7 +11553,7 @@
     "msg_character": "痩せた囚人",
     "command": [
       "",
-      "quake,cardquake",
+      "quake,cardquake<br>playfx,adv_ef_electric_shock01_s",
       "quake,cardquake"
     ],
     "branch_list": [
@@ -11624,7 +11614,15 @@
         }
       },
       "override": {
-        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison)."
+        "outfit_swap": "Chapter 3 (ギルモア監獄): a frame of every scene that published subaru_gown01 (113 frames, 57 scenes, 2026-11-22) shows Subaru in the prison stripes (subaru_prison01), never the grey robe. The two share head and collar, so the card and outfit scores tie and the scene votes went either way (1,261 gown lines against 435 prison).",
+        "was": {
+          "command": [
+            "",
+            "quake,cardquake",
+            "quake,cardquake"
+          ]
+        },
+        "reason": "se_nofx_sheet.png #11 verified (elec_hit02): playfx,adv_ef_electric_shock01_s"
       },
       "data_bg_music": "",
       "data_se": "",

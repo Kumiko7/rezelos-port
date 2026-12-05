@@ -1379,3 +1379,33 @@ A zero-re-decode, existing-data-first audit (`analysis/scripts/audit_gaps.py`, `
 - **Remaining known/deferred items:** `8012@2010` (`key 104001`, no recording); Ch5 missing anime movie placements (cut from
   source recordings); small `left_to_review` effect queues (`ch3`: 9, `ch7`: 1, `ch8`: 13); `scan_cutins.py` not yet run on
   ch1–ch4; minor OCR text polish (Tier 4).
+
+### Follow-up: white fog, Ch5/Ch7 anime movies, Ch1–Ch4 cut-ins, SE-to-FX & `8012@2010` (2026-12-05)
+
+- **`ch008_s8012@2010` (`剣聖讃歌[♪]`, `key 104001`) confirmed unreleased in the live game:** master data tags it
+  `IFルート：Coming soon...` with `unlock_condition: "???"` (matching unreleased ch9 stubs `9011@2010`, `9022@3010`), `8012`
+  has no follow-up IF sections in `AdventureSection`, no `1040` branch in server `branch_work_list`, 0 voice files, and no
+  `adv_sc_80122010.png` thumbnail in the final 1.19.7 AssetBundle. Nothing is lost or missing from recordings.
+- **White fog extracted & restored (`774` lines across ch4 & ch8):** extracted `adv_ef_white_fog01/02/03.prefab` (plus
+  `eff_adv_fogsteam01.png` and `eff_adv_fog_line01.png`) into `viewer/public/bgfx/` and enabled `adv_ef_white_fog0[1-3]` on
+  `playfx` / `playfxstate` in `viewer/src/commands.js` (same `ADV_ef_black_fog_a/b/c` states as `black_fog`). A full-archive
+  `frame_store` white-border vignette scan + visual verification found white fog in both ch8 (`8032–8034`, `8313`: 555 lines)
+  and ch4 (`4023` Rom's smoke bomb, `4061/4092/4101/4102` White Whale mist, using `adv_ef_white_fog02` radial streaks on
+  `4102` falling-sky lines: 219 lines). Stored in `archive/detect/white_fog.json` and applied via `apply_white_fog` in
+  `apply_detections.py`.
+- **Recovered all 62 unused `adv_movie_12*` anime clips (`72/72` placed, 0 unused):** the ch5 `アニメシーンなし` recordings
+  left 0.4–0.6 s pure-black edit splices at every removed clip. Fast `ffmpeg` black-cut detection across `ch005_s5011–5044`
+  and `ch007_s7011–7016`, aligned against 3-frame contact sheets + Whisper transcripts, placed all 55 ch5 clips (`12105` +
+  `12201–12518`), all 4 ch7 Memory Snow clips (`12601–12604`), and 3 missed ch4 Episode 20 clips (`12002, 12004, 12008`).
+  Extended `apply_inserts` in `apply_detections.py` to support `clip` inserts, `FINISH` anchors, and late inserts after hidden
+  lines.
+- **Ch1–Ch4 item cut-ins (`scan_cutins.py 1 2 3 4`):** found and visually verified 26 new unpublished item cut-ins (`ch1` +3,
+  `ch2` +8, `ch3` +12, `ch4` +3; ch1–ch4 total `84 -> 110`). `detect_tint.py 1 910 918 919 920` confirmed 0 missed sepia
+  flashback runs.
+- **Effect detector blind spots & missing viewer prefabs:** audited `fx_scan_ch4.json` (which had 0 entries in
+  `fx_flash_review.json`), ch3's unreviewed queues, and `se_no_fx` lines whose short/localized effects fell below `fx_scan`'s
+  lead threshold (`magic_iceshield01`, `magic_heal01`, `elec_hit02`, `wilhelm_attack01`, `magic_fire02/03`, `mimi_attack01`,
+  `magic_wind01`). Visually verified and restored 97 `playfx` animations, and extracted all missing `adv_ef_*` prefabs to
+  `viewer/public/bgfx/` (27/27 published `adv_ef_*` prefabs now present, 0 missing).
+- **Verification:** two `apply_detections.py` runs identical (0 warnings, rc=0), `build_data.py` clean, `check_structure.py`
+  0 hard errors on all 19 non-ch1 locked chapters (only ch1's 2 known `1002` `c3a_replay` false positives).

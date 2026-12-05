@@ -8669,7 +8669,7 @@
     "msg_character": "ロズワール",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_premagic_normal_s",
       ""
     ],
     "branch_list": [
@@ -8736,6 +8736,16 @@
           "src"
         ],
         "evidence": "B"
+      },
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "se_nofx_sheet.png #31 verified (magic_iceshield01): playfx,adv_ef_premagic_normal_s"
       },
       "tags": [
         "roswaal01",
@@ -9455,7 +9465,7 @@
     "command": [
       "",
       "",
-      "wait,2000<br>se,cutin_item01"
+      "wait,2000<br>se,cutin_item01<br>playfx,adv_cutin_item005"
     ],
     "branch_list": [
       {
@@ -9558,6 +9568,16 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "override": {
+        "was": {
+          "command": [
+            "",
+            "",
+            "wait,2000<br>se,cutin_item01"
+          ]
+        },
+        "reason": "ch14_cutins sheet verified (scan_cutins ch1-4): adv_cutin_item005 on sb_ac-AmT-pg5w@340.0s"
+      },
       "tags": [
         "subaru_butler01",
         "scene",

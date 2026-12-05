@@ -6432,7 +6432,7 @@
     "msg_character": "",
     "command": [
       "",
-      "",
+      "playfxstate,adv_ef_white_fog03,0",
       ""
     ],
     "branch_list": [
@@ -6491,6 +6491,19 @@
         },
         "reason": "Narration box on the frames (t+0.5 to 1.5 s of the sighting), published with the speaker 「スバル」"
       },
+      "data_command": [
+        "",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_white_fog03,0",
+          "class": "white_fog",
+          "source": "archive/detect/white_fog.json"
+        }
+      ],
       "tags": [
         "",
         "clear",
@@ -6518,7 +6531,7 @@
     "msg_character": "",
     "command": [
       "stopbgm",
-      "",
+      "playfxstate,adv_ef_white_fog03,0",
       ""
     ],
     "branch_list": [
@@ -6561,6 +6574,19 @@
       "data_bg_music": "",
       "music": "stop",
       "data_se": "",
+      "data_command": [
+        "stopbgm",
+        "",
+        ""
+      ],
+      "commands": [
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_white_fog03,0",
+          "class": "white_fog",
+          "source": "archive/detect/white_fog.json"
+        }
+      ],
       "tags": [
         "mimi01",
         "scene",
@@ -6600,7 +6626,7 @@
     "msg_character": "ヘータロー",
     "command": [
       "",
-      "",
+      "playfxstate,adv_ef_white_fog03,0",
       "quake,cardquake<br>wait,2000<br>se,explosion_l01"
     ],
     "branch_list": [
@@ -6640,11 +6666,6 @@
       "bg_score": null,
       "shown": "tags",
       "data_character": "crusch01\nsubaru01",
-      "outfit_vote": {
-        "tibby": {
-          "outfit": "tibby01"
-        }
-      },
       "data_bg_music": "",
       "data_se": "",
       "se_heard": true,
@@ -6702,6 +6723,12 @@
             "typing": 0.3
           },
           "source": "archive/detect/sfx_hits.json"
+        },
+        {
+          "slot": 1,
+          "command": "playfxstate,adv_ef_white_fog03,0",
+          "class": "white_fog",
+          "source": "archive/detect/white_fog.json"
         }
       ],
       "data_se_field": "explosion_l01",
@@ -6719,7 +6746,7 @@
         0.807
       ],
       "matched_from": [
-        "tibby01",
+        "",
         ""
       ]
     }
@@ -7824,11 +7851,6 @@
       "shown": "tags",
       "data_character": "subaru01\nhetaro01",
       "data_motion": "\nAC_hetaro01_act_unazuku",
-      "outfit_vote": {
-        "tibby": {
-          "outfit": "tibby01"
-        }
-      },
       "pre_wiki": {
         "gain_points": [
           [
@@ -7870,7 +7892,7 @@
         0.907
       ],
       "matched_from": [
-        "tibby01",
+        "",
         ""
       ]
     }
@@ -9735,20 +9757,11 @@
       "server_text": null,
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": null,
-      "card": "tibby01",
-      "card_score": 0.618,
-      "data_character": "hetaro01",
-      "card_motion": "ac_tibby01_act_nayamu",
-      "data_motion": "",
-      "motion_d6": [
-        "act_nayamu",
-        "low: below lead",
-        1
-      ],
       "shown": "tags",
+      "data_character": "hetaro01",
       "outfit_vote": {
-        "tibby": {
-          "outfit": "tibby01"
+        "subaru": {
+          "outfit": "subaru01"
         }
       },
       "data_bg_music": "",
@@ -9767,8 +9780,8 @@
         -0.375
       ],
       "matched_from": [
-        "tibby01",
-        "AC_tibby01_act_nayamu"
+        "subaru01",
+        ""
       ]
     }
   },
