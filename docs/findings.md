@@ -1460,3 +1460,22 @@ A zero-re-decode, existing-data-first audit (`analysis/scripts/audit_gaps.py`, `
     text/BG fixes.
 - **Verification:** two `apply_detections.py` runs identical (`rc=0`, 0 warnings), `build_data.py` clean, `check_structure.py`
   0 hard errors on all 19 non-ch1 chapters (ch1 still only the 2 known `1002` `c3a_replay` false positives).
+
+### Full-archive two-stage `flash` script audit + visual verification (2026-12-05)
+
+- **Pipeline (`analysis/scripts/audit_playback_prep.py` + `run_workflow` with `flash` workers):**
+  - Dumped all 718 locked sections (72,686 lines) in true `branch_list` playback order (`#CHOICE`/`#BRANCH` markers) into 152
+    compact chunks on disk.
+  - **Stage 1 (`flash` script audit):** 152/152 chunks succeeded (0 failures), flagging 2,309 candidates (`1,866` OCR typos,
+    `80` partial duplicates, `301` BG/flow, `62` character/outfit).
+  - **Stage 2 (`flash` vision verification):** Rendered 192 high-res 12-tile contact sheets (`1,939` text crops + `356` full
+    visual frames; `t_read` tuned to `+3.4 s` for `st_*` auto-speed and `+1.15 s` for `sb_*` fast-tap). 192/192 sheets
+    verified (0 failures): `1,108` `fix_text`, `257` `confirm_bg`, `85` `fix_speaker`, `77` `remove_dup`, `40` `confirm_chara`,
+    `72` `keep_as_is` (original SEGA in-game typos / false positives preserved), `656` `uncertain` (withheld for safety).
+  - **Stage 3 QA & apply:** Automated guards confirmed 0 invalid BG IDs, 0 invalid Live2D IDs, 0 slash-corrupted strings, and
+    spot-checks (`sheet_text_060`, `sheet_vis_015` — 24/24 exact) matched frames cleanly. Applied **1,556 visually verified
+    overrides** to `analysis/overrides/lines.json` (`1,102` text fixes, `257` background fixes, `85` speaker nameplate fixes,
+    `40` character/outfit fixes, `72` mid-typing duplicate removals with voice preservation).
+- **Verification:** `apply_detections.py --relock` + lock-check pass identical across all 19 affected chapters (`rc=0`, 0
+  warnings); `build_data.py` clean (`0` unresolved conditions, `0` unreachable route ENDs); `check_structure.py` 0 hard errors
+  across all 19 non-ch1 chapters (ch1 still only the 2 known `1002` `c3a_replay` false positives).
