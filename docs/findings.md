@@ -1438,3 +1438,25 @@ A zero-re-decode, existing-data-first audit (`analysis/scripts/audit_gaps.py`, `
   10 `ch912` `忘黒`/`忘需 -> 忘霊` speaker typos, and 4 `ch8` `adv_ef_black_fog` lines (`8045:172-174`, `8052:53`).
 - **Verification:** `apply_detections.py --relock` + lock-check identical (`rc=0`, 0 warnings); `build_data.py` clean;
   `check_structure.py` 0 hard errors on all 19 non-ch1 chapters (ch1 has only the 2 known `1002` `c3a_replay` false positives).
+
+### Pilot benchmark (`flash_lite` vs `flash`) & deterministic OCR/duplicate cleanup (2026-12-05)
+
+- **Pilot test on 3 diverse sections (`ch002_s2514`, `ch004_s4061`, `ch008_s8013` — 491 lines):** ran `flash_lite` and `flash`
+  side-by-side via `run_workflow` on compact script dumps and checked every unique flag on video frames:
+  - **`flash_lite`** caught only **4 / 17** real bugs (24% recall; missed all 7 real bugs in `ch008_s8013`).
+  - **`flash`** caught **17 / 17** real bugs (100% recall, ~100% real-bug precision once playback-order branch/hidden-ID layout
+    is respected): subtle kanji/kana OCR typos (`MP関理 -> MP関連`, `うのが -> 今のが`, `香み込む -> 呑み込む`, `――――日目 -> ――一日目`,
+    `災跋 -> 災厄`, `間の中で -> 闇の中で`, `レムリ、白崎 -> レム！　白鯨`), mismatched brackets (`「…』`, `〈…》`), trailing `く`
+    UI-arrow artifacts (`けどく`, `ようですなく`), a mid-typing duplicate (`8013:99`), and wrong backgrounds (`2514:95`,
+    `2514:173`, `4061:148-151`).
+  - Visual verification also proved essential: `flash` caught the right buggy lines, while frame checks corrected 3 LLM guesses
+    (`関連` not `管理`, `今のが` not `こういうのが`, `レム！` not `レム、`) and kept SEGA's own in-game typo (`4061:12` `暴荷台`).
+- **Deterministic zero-token cleanup applied across all 20 chapters (inspired by pilot findings):**
+  - Removed **37 visually verified mid-typing partial-typed duplicates** (preserving `7011:77`'s voice onto `7011:78`; 7 of 44
+    candidates were real separate lines with continue-triangles/voices and kept).
+  - Fixed **3 verified single-line outfit flips** (`6022:21` `subaru_after20y01`, `911053:10/25` `echidna_valentine01`).
+  - Stripped **38 spurious trailing-`く` UI continue-arrow OCR artifacts** (`のよく`, `かなく`, `だよく`, `ぞく`, `けどく`, etc.)
+    and fixed **200 unambiguous paired bracket mismatches** (`「…』`, `『…」`, `〈…》`, `《…〉`), plus all 13 pilot-verified
+    text/BG fixes.
+- **Verification:** two `apply_detections.py` runs identical (`rc=0`, 0 warnings), `build_data.py` clean, `check_structure.py`
+  0 hard errors on all 19 non-ch1 chapters (ch1 still only the 2 known `1002` `c3a_replay` false positives).
