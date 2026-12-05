@@ -1906,7 +1906,7 @@
     "character": "emilia01",
     "character_image": "",
     "motion": "",
-    "voice": "vo_adv_emilia,advg_emilia_aiduchi02",
+    "voice": "vo_adv_emilia,advg_emilia_warai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "そ、そう？\nでも、静かに待っててくれてよかった\n話してる間にうるさくしてたら大変だもの",
@@ -3538,7 +3538,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,2000<br>se,door_open01"
     ],
     "branch_list": [
       {
@@ -3830,7 +3830,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_face_odoroku",
-    "voice": "",
+    "voice": "vo_adv_subaru,advg_subaru_gimon",
     "video": "",
     "talk_chara": "1",
     "msg_text": "なんだ、これ？　液体？\n妙に粘っこいし、なんか臭い……\nのは、部屋の臭い……か？",
@@ -4030,7 +4030,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "",
-    "voice": "vo_adv_subaru,advk_subaru_ikigire",
+    "voice": "",
     "video": "",
     "talk_chara": "1",
     "msg_text": "（う、腕だ。腕だけ……なんで？\n　作り物じゃないのか？）",
@@ -4238,7 +4238,7 @@
     "command": [
       "",
       "",
-      "playfx,adv_ef_zangeki01"
+      "playfx,adv_ef_zangeki01<br>wait,2700<br>se,elsa_attack02"
     ],
     "branch_list": [
       {
@@ -4562,7 +4562,7 @@
     "command": [
       "",
       "playfxstate,adv_ef_black_fog,1",
-      "playfx,adv_ef_zangeki01<br>quake,cardquake"
+      "playfx,adv_ef_zangeki01<br>quake,cardquake<br>wait,2600<br>se,elsa_attack02"
     ],
     "branch_list": [
       {
@@ -4600,7 +4600,7 @@
     "position": "",
     "bg_picture": "adv_bg031c_stealshop",
     "bg_music": "",
-    "se": "",
+    "se": "elsa_attack02",
     "character": "emilia01",
     "character_image": "",
     "motion": "AC_emilia01_act_bikkuri",
@@ -4611,7 +4611,7 @@
     "msg_character": "サテラ",
     "command": [
       "",
-      "playfxstate,adv_ef_black_fog,1",
+      "playfxstate,adv_ef_black_fog,1<br>playfx,adv_ef_zangeki01",
       "quake,cardquake"
     ],
     "branch_list": [
@@ -4936,7 +4936,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,2000<br>se,crowd01"
     ],
     "branch_list": [
       {
@@ -5136,7 +5136,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,2000<br>se,crowd01_loop"
     ],
     "branch_list": [
       {
@@ -5184,7 +5184,7 @@
     "msg_text": "いや……、だから俺、\n天魔不滅の一文無しだって",
     "msg_character": "スバル",
     "command": [
-      "",
+      "stopse",
       "",
       ""
     ],
@@ -5224,7 +5224,7 @@
     "position": "",
     "bg_picture": "adv_bg008a_fruitshop",
     "bg_music": "",
-    "se": "",
+    "se": "crowd01",
     "character": "kadomon01",
     "character_image": "",
     "motion": "AC_kadomon01_act_ikaru_w",
@@ -5234,7 +5234,7 @@
     "msg_text": "っだよ！　ただの冷やかしなら\nいったいった！　こっちゃ商売してんだ。\n冷やかしにゃ付き合ってられん",
     "msg_character": "果物屋の店主",
     "command": [
-      "stopse",
+      "",
       "",
       ""
     ],
@@ -5278,13 +5278,13 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_face_odoroku",
-    "voice": "vo_adv_subaru,advg_subaru_kiduki",
+    "voice": "vo_adv_subaru,advk_subaru_katasukasi",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "……え？　え？　どゆこと？",
     "msg_character": "スバル",
     "command": [
-      "",
+      "stopse",
       "",
       ""
     ],
@@ -6028,7 +6028,7 @@
     "character": "emilia01",
     "character_image": "",
     "motion": "AC_emilia01_face_hohoemu",
-    "voice": "vo_adv_emilia,advg_emilia_aiduchi02",
+    "voice": "vo_adv_emilia,advg_emilia_warai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "少し時間も過ぎてたから不安だったけど、\n目的地が近いみたい。朗報ね",

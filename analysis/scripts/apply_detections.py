@@ -522,65 +522,71 @@ def speaker_families(cards, source=None):
 
 STOP, UNKNOWN = 'stop', None
 # sounds of the game's own UI (the points bar, choices, cards, battles), not the scenario's
-SYSTEM_SE = {'point_get', 'point_get2', 'card_draw', 'card_discard', 'branch_in01', 'challenge_clear',
-             'battle_start'}
+SYSTEM_SE = {'point_get', 'point_get1', 'point_get2', 'point_get3', 'card_draw', 'card_discard',
+             'branch_in01', 'challenge_clear', 'battle_start', 'gage_burst', 'gage_move', 'panel_open',
+             'zone_title', 'zone_result'}
 SE_REACH = 15.0             # s: an effect this long after its line's start belongs to it
 LOOP_GAP = 45.0             # s: hearings of a loop this close are one run
 
 
-def apply_sfx(lines, sfx):
-    """Sound effects heard in the recordings (detect_sfx.py, confirmed hits only). An effect
-    goes to the line on screen when it starts; a *_loop effect's run of hearings starts on
-    one line and gets stopse on the line where it was last heard. The original recordings
-    decide for the lines they show (straightbet's agree with them on 79% of shared lines,
-    ±1), straightbet fills in the rest. Returns the number of effects placed."""
-    if not sfx:
+def apply_sfx(lines, sfx, res_sfx=None):
+    """Sound effects heard in the recordings (detect_sfx.py confirmed hits + detect_sfx_residual.py
+    fdiff residual hits). An effect goes to the line on screen when it starts; a *_loop effect's run
+    of hearings starts on one line and gets stopse on the line where it was last heard. Existing
+    sfx_hits.json detections take priority; sfx_residual_hits.json fills lines without an effect."""
+    if not sfx and not res_sfx:
         return 0
     sights = collections.defaultdict(list)
     for x in lines:
         s = x.get('_src') or {}
         for c in s.get('copies') or ([{'video': s['video'], 't': s['t']}] if s.get('t') is not None else []):
-            if c['video'] in sfx:
+            if (sfx and c['video'] in sfx) or (res_sfx and c['video'] in res_sfx):
                 sights[c['video']].append((c['t'], x['scenario_id']))
     by_id = {x['scenario_id']: x for x in lines}
     decided = set()                                   # lines an original recording shows
     for v in sights:
-        if not v.startswith(('sb_', 'st_')):
+        if not v.startswith(('sb_', 'st_')) and sfx and v in sfx:
             decided.update(sid for _, sid in sights[v])
     starts, stops, onset = {}, {}, {}
-    for v in sorted(sights, key=lambda v: (v.startswith(('sb_', 'st_')), v)):
-        tl = sorted(sights[v])
 
-        def line_at(t):
-            c = [(lt, sid) for lt, sid in tl if lt <= t + 0.5]
-            return c[-1] if c and t - c[-1][0] <= SE_REACH else (None, None)
-        after = {sid: tl[k + 1][1] for k, (_, sid) in enumerate(tl[:-1])}     # the next line this recording shows
-        runs = {}
-        for h in sfx[v]:
-            if not h.get('ok') or h['effect'] in SYSTEM_SE or ';' in h['effect']:
+    def _run_pass(src_map, src_name, respect_decided):
+        if not src_map:
+            return
+        for v in sorted(sights, key=lambda v: (v.startswith(('sb_', 'st_')), v)):
+            if v not in src_map:
                 continue
-            lt, sid = line_at(h['t'])
-            if sid is None or (v.startswith(('sb_', 'st_')) and sid in decided):
-                continue
-            if h['effect'].endswith('_loop'):
-                r = runs.get(h['effect'])
-                if r and h['t'] - r['last'] <= LOOP_GAP:
-                    r['last'], r['end'] = h['t'], sid
+            tl = sorted(sights[v])
+
+            def line_at(t):
+                c = [(lt, sid) for lt, sid in tl if lt <= t + 0.5]
+                return c[-1] if c and t - c[-1][0] <= SE_REACH else (None, None)
+            after = {sid: tl[k + 1][1] for k, (_, sid) in enumerate(tl[:-1])}
+            runs = {}
+            for h in src_map[v]:
+                if not h.get('ok') or h['effect'] in SYSTEM_SE or ';' in h['effect']:
                     continue
-                if r:
-                    stops.setdefault(r['end'], set()).add(h['effect'])
-                runs[h['effect']] = {'last': h['t'], 'end': sid}
-            if sid not in starts:
-                starts[sid] = h['effect']
-                onset[sid] = {'video': v, 'offset': round(h['t'] - lt, 2)}
-        for e, r in runs.items():
-            stops.setdefault(r['end'], set()).add(e)
-        # a loop last heard on a line that also starts an effect (the loop restarted there, 1002/12): the
-        # stopse would be dropped and the loop never stop (07 crowd01_loop ran from 210 s to the section's
-        # end in the mix, the recording loses it at 231 s). It goes on the next line this recording shows
-        for sid in list(stops):
-            if sid in starts and sid in after and after[sid] not in starts:
-                stops.setdefault(after[sid], set()).update(stops.pop(sid))
+                lt, sid = line_at(h['t'])
+                if sid is None or (respect_decided and v.startswith(('sb_', 'st_')) and sid in decided):
+                    continue
+                if h['effect'].endswith('_loop'):
+                    r = runs.get(h['effect'])
+                    if r and h['t'] - r['last'] <= LOOP_GAP:
+                        r['last'], r['end'] = h['t'], sid
+                        continue
+                    if r:
+                        stops.setdefault(r['end'], set()).add(h['effect'])
+                    runs[h['effect']] = {'last': h['t'], 'end': sid}
+                if sid not in starts:
+                    starts[sid] = h['effect']
+                    onset[sid] = {'video': v, 'offset': round(h['t'] - lt, 2), 'source': src_name}
+            for e, r in runs.items():
+                stops.setdefault(r['end'], set()).add(e)
+            for sid in list(stops):
+                if sid in starts and sid in after and after[sid] not in starts:
+                    stops.setdefault(after[sid], set()).update(stops.pop(sid))
+
+    _run_pass(sfx, 'archive/detect/sfx_hits.json', respect_decided=True)
+    _run_pass(res_sfx, 'archive/detect/sfx_residual_hits.json', respect_decided=False)
     for x in lines:
         src = x.setdefault('_src', {})
         src.setdefault('data_se', x['se'])
@@ -656,6 +662,35 @@ def apply_white_fog(lines, overlay, stats):
         stats[cmd] += 1
 
 
+def apply_vfx_se_linked(lines, overlay, stats):
+    """archive/detect/vfx_se_linked.json: frame-verified SE-linked playfx recovered across all 20 chapters
+    (Pass 3). Writes playfx,<fx> into slot 0 (dark smoke bg layer), slot 2 (when delayed or alongside slot-2 se),
+    or slot 1 (line start), skipping lines that already carry a playfx command."""
+    for x in lines:
+        if x.get('video'):
+            continue
+        src = x.get('_src') or {}
+        e = overlay.get(f"{src.get('video')}|{src.get('t')}")
+        if not e:
+            continue
+        if e.get('scenario_id') != x['scenario_id']:
+            stats['vfx_se_linked: stale'] += 1
+            continue
+        if any(t.startswith('playfx,') for c in (x.get('command') or []) for t in cell_tokens(c)):
+            continue
+        fx = e['fx']
+        slot = e.get('slot', 1)
+        # If the line's SE was moved to slot 2 and this isn't a bg-layer dark smoke, sync VFX into slot 2
+        if slot == 1 and any(t.startswith('se,') for t in cell_tokens(x['command'][2])):
+            slot = 2
+        cmd = f"playfx,{fx}"
+        src.setdefault('data_command', list(x['command']))
+        join_command(x['command'], slot, cmd)
+        src.setdefault('commands', []).append({'slot': slot, 'command': cmd, 'class': 'vfx_se_linked',
+                                              'source': 'archive/detect/vfx_se_linked.json'})
+        stats[cmd] += 1
+
+
 def apply_se_slot2(lines, stats):
     """An effect heard after the typing is a slot-2 command, not the line's `se` field: the client plays the field
     at line setup (SetupSE in InitScenario) and command[2] when the typing ends. In the くりあ recordings (x1) the
@@ -682,6 +717,9 @@ def apply_se_slot2(lines, stats):
         before = round(before, 1)
         se = f"se,{x['se']}"
         toks = cell_tokens(x['command'][2])
+        if se in toks:
+            x['se'] = ''
+            continue
         lead = int(toks[0].split(',')[1]) / 1000 if toks and toks[0].startswith('wait,') else 0.0
         if lead and before <= lead + 0.5:                     # with the slot's visual effects (after its lead wait)
             add, toks = [se], toks[:1] + [se] + toks[1:]
@@ -695,7 +733,7 @@ def apply_se_slot2(lines, stats):
         for cmd in add:
             src.setdefault('commands', []).append({'slot': 2, 'command': cmd, 'class': 'se_slot2', 'confidence': 'medium',
                                                   'evidence': {'onset': on, 'typing': round(typing, 1)},
-                                                  'source': 'archive/detect/sfx_hits.json'})
+                                                  'source': on.get('source', 'archive/detect/sfx_hits.json')})
         stats['se_slot2'] += 1
 
 
@@ -1837,6 +1875,7 @@ def main():
         wiki_by_section['ch%03d_s%d.json' % (e['section'] // 1000, e['section'])][k] = e     # 1001 -> ch001, 2011 -> ch002
     wiki_stats = collections.Counter()
     sfx = load('sfx_hits.json')
+    res_sfx = load('sfx_residual_hits.json')
     voice_cues = load('voice_cues.json') or {}
     voice_grunts = (load('voice_grunts.json') or {}).get('placed', [])
     voice_gaps = (load('voice_gaps.json') or {}).get('placed', [])
@@ -1849,6 +1888,7 @@ def main():
     cmd_overlay = (load('commands.json') or {}).get('lines', {})
     tint_overlay = (load('tint.json') or {}).get('lines', {})
     white_fog_overlay = (load('white_fog.json') or {}).get('lines', {})
+    vfx_se_overlay = (load('vfx_se_linked.json') or {}).get('lines', {})
     waits_overlay = (load('slot2_waits.json') or {}).get('lines', {})
     fog = (load('fog.json') or {}).get('lines', {})
     cmd_stats = collections.Counter()
@@ -2100,13 +2140,14 @@ def main():
         apply_faces(lines)
         apply_voice_overlays(lines, voice_cues, voice_grunts, voice_stats, voice_gaps)
         n_bgm = apply_bgm(lines, music)
-        n_se = apply_sfx(lines, sfx)
+        n_se = apply_sfx(lines, sfx, res_sfx)
         apply_text(lines, text_fix, text_stats)
         apply_text(lines, text_qwen, text_stats)
         apply_choice_text(lines, choice_text, text_stats)
         apply_commands(lines, cmd_overlay, cmd_stats)
         apply_slot2_waits(lines, waits_overlay, cmd_stats)
         apply_se_slot2(lines, cmd_stats)
+        apply_vfx_se_linked(lines, vfx_se_overlay, cmd_stats)
         clean_speakers(lines, text_stats)
         # lines the inserts below add do not exist yet: their own line overrides (a voice place_slot_clips.py gave one) and
         # their commands (a quake during the hidden bubble) are applied right after the inserts (2026-11-29)

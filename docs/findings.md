@@ -1542,3 +1542,48 @@ A zero-re-decode, existing-data-first audit (`analysis/scripts/audit_gaps.py`, `
 - **Verification:** `apply_detections.py --relock` + lock-check identical (`rc=0`), `build_data.py` clean (`rc=0`),
   `vite build` clean (`rc=0`), `check_structure.py` 0 failures across all 18 non-ch1 chapters, and cross-archive sanity
   check 0 errors (`bad_bg=0, cg_cards=0, bad_model=0, bad_mot_pref=0, bad_mot_file=0, bad_voice=0, bad_se=0, bad_fx=0`).
+
+### Full-archive 3-pass audio (barks + residual SFX) & linked VFX rework (2026-12-06)
+
+- **Pass 1 — Full-archive bark re-detection across all 809 recordings and all 87 `vo_adv` banks (`audio_mix.py`, `detect_barks.py`):**
+  - Fixed `audio_mix.py:load_data()` glob (`ch00*_s*[0-9].json` -> `ch*_s*[0-9].json`), which had excluded all 11 event
+    chapters (`ch910–ch920`, 476 recordings) from audio mixing, bark detection, and residual SFX detection.
+  - Updated `detect_barks.py` with explicit speaker-to-bank mappings and `banks_for_line()` routing all 87 cached
+    `vo_adv` banks (`meleo`, `alcor`/`alcor_off`, `lilac`, `tesera`, `rem_pokerface`, `rem_ogre`, `rem_y`, `ram_y`,
+    `wilhelm_y`, `subaru_after20y`, `ferris_after20y`, `beatrice_after20y`, `echidna`, `frederica`, `garfiel`, `theresia`,
+    `mary`, `minerva`, `carmilla`, `sekhmet`, `typhon`, `milde`, `mild`, `russell`, `conwood`, `green`, generic NPC banks),
+    excluded existing barks from subtraction on re-runs (`classes=('bgm', 'se', 'voice', 'movie')`), and added a `null`
+    guard (`nl >= c - 0.10 or (nl >= 0.75 and c - nl < 0.15)`).
+  - Scanned all 809 recordings (60,134 spoken line sightings): multi-recording pair agreement at `>= 0.80` reached **95.8%**
+    (2,013/2,101; `meleo` 96%, `rem_pokerface` 100%, `subaru_after20y` 95%, `ferris_after20y` 100%, `beatrice_after20y` 100%).
+    Published `archive/detect/voice_cues.json` lifted applied voice cues from **8,097 -> 13,264 (+5,167)**, including
+    **4,327 new cues across `ch910–ch920`**, and allowed pruning 171 now-redundant Ch6 bark-only overrides from `lines.json`.
+- **Pass 2 — Reworked full-archive residual SFX scanner (`detect_sfx_residual.py` -> `archive/detect/sfx_residual_hits.json`):**
+  - Diagnosed why raw clamped log-mel residual correlation previously failed (D7 negative result above): 395 SE pairs had
+    raw correlation `>= 0.80` due to shared attack-decay envelopes and 1/f spectral tilt, and `scan_one` lacked cross-effect
+    winner-takes-all (WTA) suppression.
+  - Replaced `scan_one` with **frequency-differenced (`np.diff(Rdb, axis=1)`) overlap-save block-FFT correlation**
+    (`NFFT = 4096`) on active-envelope-trimmed SE templates + cross-effect WTA ranked by robust `z`-score (keeping UI SEs
+    inside WTA so they absorb themselves before filtering). Mutual SE pairs `>= 0.50` dropped from 395 to 3 (`walk01` vs
+    `walk01_loop`, `exp_sky_l01/m01`, `whitewhale_vo_damage01/roar01`), lifting true SE peaks from `z = 1.9–5.1` to
+    `z = 10.1–58.4` across all 235 SEs (including loops like `crowd01_loop` and alias cues like `beat01`).
+  - Scanned all 809 recordings (subtracting BGM + story voices + Pass-1 barks + movies -> 78,752 WTA events). Calibrated
+    length-normalized thresholds (`act_s >= 0.35s`: `z >= 10.0, corr >= 0.19, z_margin >= 3.8, raw_corr >= 0.35`;
+    `act_s < 0.35s`: `z >= 12.0, corr >= 0.40, z_margin >= 5.0, raw_corr >= 0.75`; plus multi-recording corroboration and
+    relaxed VFX-paired lookup for lines already carrying a matching `playfx`, rejecting 340 post-scene-card / battle-gap
+    hits) achieved **88–89% ±2-line multi-recording agreement** (vs `detect_sfx.py`'s 79%) and ~98–100% spot-check accuracy.
+  - `sfx_residual_hits.json` (6,481 hits across 601 recordings: 6,159 global + 148 multi-rec + 174 VFX-paired) merged into
+    `apply_detections.py:apply_sfx()` without overwriting confirmed `sfx_hits.json` hits, lifting total published SE
+    placements from **2,876 -> 4,634 (+1,758)** (line-start `se`: 2,328; delayed slot-2 `se,`: 2,306).
+- **Pass 3 — Frame-verified SE-linked VFX recovery (`archive/detect/vfx_se_linked.json`):**
+  - Probed all 799 lines across all 20 chapters carrying a VFX-linked SE (old or Pass-2 recovered) with no `playfx`,
+    extracting transient peak frames across centered 814×1080 panels (`681` visual spikes -> 35 contact sheets) and visually
+    reviewing every panel across 5 parallel review shards.
+  - Verified and restored **299 missing `playfx` commands** across 18 chapters (`adv_ef_iceshield01` ×79, `adv_ef_zangeki02`
+    ×34, `adv_ef_explosion01` ×30, `adv_ef_protect01` ×30, `adv_ef_attack_01` ×22, `adv_ef_flash02` ×20, `adv_ef_flash01`
+    ×16, `adv_ef_zangeki01` ×15, `adv_ef_premagic_enemy_s` ×12, `adv_ef_magic_light` ×10, `adv_ef_invisible_big_dark_smoke`
+    ×5, `adv_ef_juliusspecial01` ×5, etc.), applied via `apply_vfx_se_linked()` in `apply_detections.py` (total archive
+    `playfx` now 1,235).
+- **Verification:** `apply_detections.py --relock` + lock-check identical (`rc=0`), `viewer/tools/build_data.py` clean (`rc=0`),
+  cross-archive sanity check across all 718 sections / 72,904 lines: 0 errors (`bad_bg=0, bad_model=0, bad_mot_pref=0,
+  bad_mot_file=0, bad_voice=0, bad_se=0, bad_fx=0`).

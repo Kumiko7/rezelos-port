@@ -51,7 +51,7 @@ def load_data():
     if _DATA:
         return _DATA
     secs, seen = {}, collections.defaultdict(list)
-    for p in sorted(glob.glob(os.path.join(ANN, 'ch00*_s*[0-9].json'))):
+    for p in sorted(glob.glob(os.path.join(ANN, 'ch*_s*[0-9].json'))):
         sec = int(re.findall(r'_s(\d+)\.json$', p)[0])
         lines = json.load(open(p, encoding='utf-8'))
         secs[sec] = lines

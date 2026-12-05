@@ -70,12 +70,100 @@ def bank_map():
                         break
     out = {}
     for sp in set(tok) | set(fam):
-        t = [b for b, _ in tok[sp].most_common() if b in banks]
-        if t:
-            out[sp] = t[0]
-        elif fam[sp] and fam[sp].most_common(1)[0][1] >= 2:
-            out[sp] = fam[sp].most_common(1)[0][0]
+        # Prefer card family when advs token is mismatched or noisy (e.g. メリオ has advs_merio + 2 stray advs_subaru, card meleo01)
+        f_top = fam[sp].most_common(1)[0] if fam[sp] else (None, 0)
+        t_top = [(b, n) for b, n in tok[sp].most_common() if b in banks]
+        if f_top[0] and f_top[1] >= 10 and (not t_top or t_top[0][1] < 5):
+            out[sp] = f_top[0]
+        elif t_top:
+            out[sp] = t_top[0][0]
+        elif f_top[0] and f_top[1] >= 2:
+            out[sp] = f_top[0]
+    # Explicit overrides for speakers whose advs token / card family diverges from their vo_adv bank name
+    explicit = {
+        'メリオ': 'meleo', 'ライラ': 'lilac', 'アルコル': 'alcor', 'ティセラ': 'tesera',
+        'エキドナ': 'echidna', 'フレデリカ': 'frederica', 'ガーフィール': 'garfiel',
+        'メィリィ': 'mary', 'ミネルヴァ': 'minerva', 'カーミラ': 'carmilla',
+        'セクメト': 'sekhmet', 'テュフォン': 'typhon', 'テレシア': 'theresia',
+        'ミルデ': 'milde', 'ミルド': 'mild', 'リュカ': 'lucas', 'ダイン': 'dine',
+        'マイナ': 'maina', '村長': 'muraosa', 'コンウッド': 'conwood', 'ラッセル': 'russell',
+        'カイン': 'cain', '名無しの少女': 'shion', '若かりしヴィルヘルム': 'wilhelm_y',
+        '衛兵': 'soldier', 'ラヴンキル': 'nobility', 'レーン子爵': 'nobility', 'クレアム': 'nobility',
+    }
+    for sp, b in explicit.items():
+        if b in banks:
+            out[sp] = b
     return out
+
+
+# Generic NPC card prefix -> candidate vo_adv banks
+_GENERIC_CARD_BANKS = {
+    'citizen_boy': ['boy'], 'villager_boy': ['boy'],
+    'citizen_girl': ['girl'], 'villager_girl': ['girl'],
+    'citizen_man': ['man', 'man_y'], 'villager_man': ['man', 'man_y'],
+    'citizen_woman': ['woman_y'], 'villager_woman': ['woman_y'],
+    'citizen_oldman': ['oldman'], 'villager_oldman': ['oldman'],
+    'citizen_oldwoman': ['oldwoman'], 'villager_oldwoman': ['oldwoman'],
+    'rowdy': ['bandit_high', 'bandit_low'], 'pirate': ['bandit_high', 'bandit_low'],
+    'prisonguard': ['soldier', 'bandit_low'], 'soldier': ['soldier'],
+    'nobility': ['nobility', 'nobility_marquis'], 'citizen_beast': ['beastmen'],
+}
+
+
+def banks_for_line(x, sec, bmap, all_banks=None):
+    """Ordered list of vo_adv banks to search for one spoken line (handling age/mood variants + generic NPCs)."""
+    sp = x.get('msg_character') or ''
+    if not sp:
+        return []
+    ch = (x.get('character') or '').split('\n')[0].split(':')[0].strip().lower()
+    cmds = ' '.join(x.get('command') or []).lower()
+    is_sepia = 'sepia' in cmds
+    # Variant-specific routing for main cast with multiple voice banks
+    if sp == 'スバル':
+        if 'subaru_after20y' in ch or (sec // 1000 == 6 and sec >= 6021 and sec != 6071 and 'subaru01' not in ch and not is_sepia):
+            return ['subaru_after20y']
+        if sec // 1000 == 912 and 'subaru_after20y' in ch:
+            return ['subaru_after20y']
+        return ['subaru']
+    if sp == 'フェリス':
+        if 'ferris_after20y' in ch or (sec // 1000 == 6 and sec >= 6021 and 'ferris01' not in ch and not is_sepia):
+            return ['ferris_after20y']
+        return ['ferris']
+    if sp == 'ベアトリス':
+        if 'beatrice_after20y' in ch:
+            return ['beatrice_after20y']
+        if sec // 1000 == 6 and sec >= 6021:
+            return ['beatrice', 'beatrice_after20y']
+        return ['beatrice']
+    if sp == 'レム':
+        if 'rem_pokerface' in ch:
+            return ['rem_pokerface', 'rem']
+        if 'rem_ogre' in ch:
+            return ['rem_ogre', 'rem']
+        if 'rem_childhood' in ch:
+            return ['rem_y', 'rem']
+        return ['rem']
+    if sp == 'ラム':
+        if 'ram_childhood' in ch:
+            return ['ram_y', 'ram']
+        return ['ram']
+    if sp in ('ヴィルヘルム', '若かりしヴィルヘルム'):
+        if 'wilhelm_young' in ch or sp == '若かりしヴィルヘルム':
+            return ['wilhelm_y', 'wilhelm']
+        return ['wilhelm']
+    if sp == 'アルコル':
+        return ['alcor', 'alcor_off']
+    if sp in bmap:
+        return [bmap[sp]]
+    # Fall back to card family (exact bank or generic NPC bank)
+    if ch:
+        base = re.sub(r'\d+$', '', ch)
+        if all_banks and base in all_banks:
+            return [base]
+        for pref, cands in _GENERIC_CARD_BANKS.items():
+            if base.startswith(pref):
+                return [c for c in cands if not all_banks or c in all_banks]
+    return []
 
 
 _BANKS = {}
@@ -133,35 +221,54 @@ def residual_db(mx):
     return np.maximum(10 * np.log10(np.maximum(mx.X - mx.M, 0) + 1e-6), FLOOR).astype(np.float32)
 
 
-def detect(video, bmap=None, mx=None):
+def detect(video, bmap=None, mx=None, all_banks=None):
     D = am.load_data()
     bmap = bmap or bank_map()
-    mx = mx or am.Mix(video)
+    if all_banks is None:
+        all_banks = {os.path.basename(p) for p in glob.glob(os.path.join(ARCHIVE, 'voice', 'vo_adv', '*'))}
+    # Never subtract existing barks when detecting barks (avoids self-cancellation on re-runs)
+    mx = mx or am.Mix(video, classes=('bgm', 'se', 'voice', 'movie'))
     Rdb = residual_db(mx)
     out = []
     for s in mx.tl['spans']:
         x = D['secs'][s['sec']][s['i']]
         sp = x['msg_character']
-        if not sp or sp not in bmap:
+        if not sp:
             continue
         if video.startswith(('sb_', 'st_')) and 'advs_' in x['voice']:
             continue                                  # a story voice plays instead (IsFullVoice)
-        f0 = int(round(s['t0'] * FPS))
-        r = search(Rdb, f0, bmap[sp])
-        if not r:
+        bs = banks_for_line(x, s['sec'], bmap, all_banks)
+        if not bs:
             continue
+        f0 = int(round(s['t0'] * FPS))
+        all_r = []
+        for b in bs:
+            for sc, cue, lag in search(Rdb, f0, b, top=5):
+                all_r.append((sc, cue, lag, b))
+        if not all_r:
+            continue
+        all_r.sort(reverse=True)
+        best_sc, best_cue, best_lag, best_b = all_r[0]
         nl = None
         if s['t1'] - s['t0'] >= NULL_AT + 1.2:
-            n = search(Rdb, f0 + int(NULL_AT * FPS), bmap[sp], top=3)
-            nl = n[0][0] if n else None
-        sec = next((y for y in r[1:] if y[1] != r[0][1]), (None, None, None))
-        out.append({'t': s['t0'], 'sec': s['sec'], 'sid': s['sid'], 'speaker': sp, 'bank': bmap[sp],
-                    'cue': r[0][1], 'corr': r[0][0], 'lag': r[0][2], 'second': sec[1], 'second_corr': sec[0],
-                    'null': nl, 'top': [[c, n, l] for c, n, l in r]})
+            n_all = [sc for b in bs for sc, _, _ in search(Rdb, f0 + int(NULL_AT * FPS), b, top=2)]
+            nl = max(n_all) if n_all else None
+        sec = next((y for y in all_r[1:] if y[1] != best_cue), (None, None, None, None))
+        out.append({'t': s['t0'], 'sec': s['sec'], 'sid': s['sid'], 'speaker': sp, 'bank': best_b,
+                    'cue': best_cue, 'corr': best_sc, 'lag': best_lag, 'second': sec[1], 'second_corr': sec[0],
+                    'null': nl, 'top': [[c, n, l] for c, n, l, _ in all_r[:5]]})
     return out
 
 
 ACCEPT, AGREE = 0.8, 0.7
+
+
+def _null_bad(r):
+    nl = r.get('null')
+    if nl is None:
+        return False
+    c = r.get('corr') or 0.0
+    return nl >= c - 0.10 or (nl >= 0.75 and c - nl < 0.15)
 
 
 def decide(chapter=None):
@@ -179,16 +286,26 @@ def decide(chapter=None):
     if chapter is not None:
         old = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
         out = {k: v for k, v in old.items() if v['sec'] // 1000 != chapter}
+    rejected_null = 0
     for (sec, sid), sights in by.items():
         if chapter is not None and sec // 1000 != chapter:
             continue
         sights.sort(key=lambda r: -r['corr'])
         b = sights[0]
-        agree = [r for r in sights[1:] if r['cue'] == b['cue'] and r['corr'] >= AGREE]
+        if _null_bad(b):
+            # check if another sighting passes cleanly
+            clean = [r for r in sights if not _null_bad(r)]
+            if not clean:
+                rejected_null += 1
+                continue
+            b = clean[0]
+        agree = [r for r in sights if r is not b and r['cue'] == b['cue'] and r['corr'] >= AGREE and not _null_bad(r)]
         ok = b['corr'] >= ACCEPT or (b['corr'] >= AGREE and agree)
         if not ok:
             continue
-        lines = D['secs'][sec]
+        lines = D['secs'].get(sec)
+        if not lines:
+            continue
         x = next((y for y in lines if y['scenario_id'] == sid), None)
         if x is None:          # the line is gone since the search (an override's 'remove'; 2026-11-20)
             continue
@@ -200,12 +317,29 @@ def decide(chapter=None):
             'sec': sec, 'sid': sid, 'speaker': x['msg_character'], 'cue': b['cue'], 'bank': b['bank'],
             'corr': b['corr'], 'lag': b['lag'], 'video': b['video'], 't': b['t'],
             'sightings': len(sights), 'agree': len(agree),
-            'disagree': sum(1 for r in sights[1:] if r['cue'] != b['cue'] and r['corr'] >= ACCEPT),
+            'disagree': sum(1 for r in sights[1:] if r['cue'] != b['cue'] and r['corr'] >= ACCEPT and not _null_bad(r)),
             'applied': not story, **({'older_client': True} if story else {})}
     json.dump(out, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f"voice cues: {sum(v['applied'] for v in out.values())} lines get a cue, "
-          f"{sum(not v['applied'] for v in out.values())} heard on story-voiced lines (older client, not applied); "
-          f"{len(by)} spoken lines searched -> {p}")
+          f"{sum(not v['applied'] for v in out.values())} heard on story-voiced lines (older client, not applied), "
+          f"{rejected_null} rejected by null guard; {len(by)} spoken lines searched -> {p}")
+
+
+_W_BMAP = None
+_W_BANKS = None
+
+
+def _worker_init():
+    global _W_BMAP, _W_BANKS
+    os.environ['AUDIO_PRE_OVERLAY'] = 'all'
+    _W_BMAP = bank_map()
+    _W_BANKS = {os.path.basename(p) for p in glob.glob(os.path.join(ARCHIVE, 'voice', 'vo_adv', '*'))}
+
+
+def _worker_one(v):
+    if not os.path.exists(os.path.join(CACHE, 'rec', v + '.npy')):
+        return v, []
+    return v, detect(v, _W_BMAP, all_banks=_W_BANKS)
 
 
 def main():
@@ -216,11 +350,25 @@ def main():
     if '--out' in a:
         out = a[a.index('--out') + 1]
         a = a[:a.index('--out')] + a[a.index('--out') + 2:]
+    workers = 1
+    if '--workers' in a:
+        workers = int(a[a.index('--workers') + 1])
+        a = a[:a.index('--workers')] + a[a.index('--workers') + 2:]
     res = json.load(open(out, encoding='utf-8')) if os.path.exists(out) else {}
-    bmap = bank_map()
     vids = a or sorted(am.load_data()['seen'])
-    for v in vids:
-        res[v] = detect(v, bmap)
+    if workers > 1:
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(workers, initializer=_worker_init) as ex:
+            for i, (v, rows) in enumerate(ex.map(_worker_one, vids), 1):
+                res[v] = rows
+                if i % 50 == 0 or i == len(vids):
+                    print(f'  barks {i}/{len(vids)} ({v}: {len(rows)} rows)', flush=True)
+    else:
+        bmap = bank_map()
+        all_banks = {os.path.basename(p) for p in glob.glob(os.path.join(ARCHIVE, 'voice', 'vo_adv', '*'))}
+        for v in vids:
+            if os.path.exists(os.path.join(CACHE, 'rec', v + '.npy')):
+                res[v] = detect(v, bmap, all_banks=all_banks)
     json.dump(res, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     n = sum(len(r) for r in res.values())
     print(f'barks: {n} spoken line sightings searched in {len(res)} recordings -> {out}', flush=True)

@@ -162,7 +162,7 @@
     "character": "alcor01",
     "character_image": "",
     "motion": "AC_alcor01_option01_off",
-    "voice": "",
+    "voice": "vo_adv_alcor_off,advg_alcor_off_yobikake",
     "video": "",
     "talk_chara": "0",
     "msg_text": "『夢喰らい』も精霊なら、\nこいつを使うことはできるのか？",
@@ -212,7 +212,7 @@
     "character": "tesera01",
     "character_image": "",
     "motion": "AC_tesera01_act_tameiki",
-    "voice": "",
+    "voice": "vo_adv_tesera,advk_tesera_hitei",
     "video": "",
     "talk_chara": "0",
     "msg_text": "追憶郷にある現実世界のものは、\n単なるハリボテ",
@@ -462,7 +462,7 @@
     "character": "tesera01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_tesera,advg_tesera_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "この「可能性の領域」内でなら、\n限定的に『精霊殺し』の力を\n発揮させる方法がある",
@@ -612,7 +612,7 @@
     "character": "tesera01",
     "character_image": "",
     "motion": "AC_tesera01_act_nayamu",
-    "voice": "",
+    "voice": "vo_adv_tesera,advg_tesera_kangaeru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "聞いたら、後悔するとは思う",
@@ -862,7 +862,7 @@
     "character": "tesera01",
     "character_image": "",
     "motion": "AC_tesera01_face_komatta",
-    "voice": "",
+    "voice": "vo_adv_tesera,advg_tesera_kuyasii",
     "video": "",
     "talk_chara": "0",
     "msg_text": "きっと、今のアルコルではいられなくなる",
@@ -1512,7 +1512,7 @@
     "character": "alcor01",
     "character_image": "",
     "motion": "AC_alcor01_option01_off",
-    "voice": "",
+    "voice": "vo_adv_alcor_off,advg_alcor_off_yobikake02",
     "video": "",
     "talk_chara": "0",
     "msg_text": "……お前は、ここまで分かってて、\n俺の可能性を広げようとしたのか？",
@@ -2012,7 +2012,7 @@
     "character": "tesera01",
     "character_image": "",
     "motion": "AC_tesera01_act_hohoemu",
-    "voice": "",
+    "voice": "vo_adv_tesera,advg_tesera_aiduchi02",
     "video": "",
     "talk_chara": "0",
     "msg_text": "一人では逝かせないから、\n心置きなくいくといい",
@@ -2120,7 +2120,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,4300<br>se,magic_iceshield01"
     ],
     "branch_list": [
       {
@@ -2320,7 +2320,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,1800<br>se,elsa_attack02"
     ],
     "branch_list": [
       {
@@ -2358,11 +2358,11 @@
     "position": "",
     "bg_picture": "adv_bg193a_revark_mansion_treasure",
     "bg_music": "",
-    "se": "",
+    "se": "dodge01",
     "character": "alcor01",
     "character_image": "",
     "motion": "AC_alcor01_face_ikaru,AC_alcor01_option01_off",
-    "voice": "",
+    "voice": "vo_adv_alcor_off,advg_alcor_off_damage",
     "video": "",
     "talk_chara": "0",
     "msg_text": "――くっ！？",
@@ -2670,7 +2670,7 @@
     "command": [
       "",
       "",
-      "wait,1100<br>se,explosion_l01"
+      "wait,1100<br>se,explosion_l01<br>playfx,adv_ef_explosion01"
     ],
     "branch_list": [
       {
@@ -3070,7 +3070,7 @@
     "command": [
       "",
       "",
-      "playfx,adv_ef_flash02"
+      "playfx,adv_ef_flash02<br>wait,3100<br>se,wilhelm_attack01"
     ],
     "branch_list": [
       {
@@ -3170,7 +3170,7 @@
     "command": [
       "",
       "",
-      "playfx,adv_ef_zangeki02"
+      "playfx,adv_ef_zangeki02<br>wait,8600<br>se,wilhelm_attack01"
     ],
     "branch_list": [
       {
@@ -3258,7 +3258,7 @@
     "position": "",
     "bg_picture": "adv_bg001_black",
     "bg_music": "",
-    "se": "",
+    "se": "wilhelm_attack01",
     "character": "",
     "character_image": "",
     "motion": "",
@@ -3620,7 +3620,7 @@
     "command": [
       "",
       "",
-      "playfx,adv_ef_zangeki02<br>quake,cardquake"
+      "playfx,adv_ef_zangeki02<br>quake,cardquake<br>wait,4800<br>se,wilhelm_attack01"
     ],
     "branch_list": [
       {
@@ -4662,7 +4662,7 @@
     "character": "tesera01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_tesera,advg_tesera_alcor",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ここにいるのは、アルコル",
@@ -4858,7 +4858,7 @@
     "position": "",
     "bg_picture": "adv_bg001_black",
     "bg_music": "",
-    "se": "",
+    "se": "door_jail_open01",
     "character": "",
     "character_image": "",
     "motion": "",
@@ -4958,7 +4958,7 @@
     "position": "",
     "bg_picture": "adv_bg185c_memory",
     "bg_music": "",
-    "se": "",
+    "se": "door_jail_open01",
     "character": "shion01",
     "character_image": "",
     "motion": "AC_shion01_act_tutorial",
@@ -5112,7 +5112,7 @@
     "character": "alcor01",
     "character_image": "",
     "motion": "AC_alcor01_face_normal02_w,AC_alcor01_option01_off",
-    "voice": "",
+    "voice": "vo_adv_alcor_off,advk_alcor_off_nayamu",
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "俺は、アルコルだ",

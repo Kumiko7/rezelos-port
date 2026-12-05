@@ -8,7 +8,7 @@
     "position": "",
     "bg_picture": "adv_bg027b_stealshop",
     "bg_music": "",
-    "se": "",
+    "se": "amb_eve_out01_loop",
     "character": "",
     "character_image": "",
     "motion": "",
@@ -68,7 +68,7 @@
     "msg_text": "――盗品蔵の前・夕刻",
     "msg_character": "",
     "command": [
-      "",
+      "stopse",
       "",
       ""
     ],
@@ -368,7 +368,7 @@
     "msg_text": "って言うか、お前ってばひょっとして、\n俺のこと覚えてないか？",
     "msg_character": "スバル",
     "command": [
-      "",
+      "stopse",
       "",
       ""
     ],
@@ -520,7 +520,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,2100<br>se,knock_door01"
     ],
     "branch_list": [
       {
@@ -970,7 +970,7 @@
     "command": [
       "",
       "",
-      "playfx,adv_cutin_item002"
+      "playfx,adv_cutin_item002<br>wait,2000<br>se,cutin_item01"
     ],
     "branch_list": [
       {
@@ -1144,7 +1144,7 @@
     "command": [
       "",
       "",
-      "wait,1900<br>playfx,adv_cutin_item006"
+      "wait,1900<br>se,cutin_item01<br>playfx,adv_cutin_item006"
     ],
     "branch_list": [
       {
@@ -1244,7 +1244,7 @@
     "command": [
       "",
       "",
-      "playfx,adv_ef_flash02"
+      "playfx,adv_ef_flash02<br>wait,2000<br>se,shutter02"
     ],
     "branch_list": [
       {
@@ -1684,7 +1684,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_face_shinken_w",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_rom_normal",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ロム爺、『ミーティア』って、あの？",
@@ -1734,7 +1734,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "AC_rom01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "うむ、魔法使いではない――\nゲートが開いていない者でも、\n魔法を使えるようにできる道具じゃ",
@@ -1884,7 +1884,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "AC_rom01_face_shinken_w",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_kangaeru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "さすがの儂も、『ミーティア』なんぞを\n扱うのは初めてじゃが……",
@@ -2332,7 +2332,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_normal_w",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "そういうこと。アタシとしては。\n交渉相手が一人増えたってことになるな",
@@ -2382,7 +2382,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_punpun",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_akireru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "要は、より儲けになるほうに\n売るってんだろ？　たくましいこった。\n……で、ロム爺、俺の勝ち目ってどうよ？",
@@ -2656,7 +2656,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_hikitomeru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "いや、聖金貨は素材が希少な\n聖金を使っておるから。\n聖金十枚の価値は金貨二十枚近くある",
@@ -2756,7 +2756,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_doui",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ま、ざっと相場の四倍強\nというところじゃな",
@@ -2856,7 +2856,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "AC_rom01_act_tameiki",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_aiduchi",
     "video": "",
     "talk_chara": "0",
     "msg_text": "何を驚いとる。お前さんの『ミーティア』\nなら、最低でも聖金貨で二十枚。いや\nもっと出す好事家もおるじゃろう",
@@ -2906,7 +2906,7 @@
     "character": "subaru01",
     "character_image": "",
     "motion": "AC_subaru01_act_odoroku",
-    "voice": "",
+    "voice": "vo_adv_subaru,advk_subaru_kirare",
     "video": "",
     "talk_chara": "0",
     "msg_text": "そ、そうなのか？",
@@ -2956,7 +2956,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_face_egao",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_warai",
     "video": "",
     "talk_chara": "0",
     "msg_text": "まぁ、そんなに心配すんな、兄ちゃん",
@@ -3114,7 +3114,7 @@
     "command": [
       "",
       "",
-      ""
+      "wait,1900<br>se,knock_door01"
     ],
     "branch_list": [
       {
@@ -4028,7 +4028,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_face_shinken_w",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_akireru",
     "video": "",
     "talk_chara": "0",
     "msg_text": "通す筋ってもんがあんだろーが。\nアタシとしてはその『ミーティア』が\nこの徽章より高く売れるなら万々歳だけどな",
@@ -4128,7 +4128,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "AC_rom01_act_unazuku",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_kansin",
     "video": "",
     "talk_chara": "0",
     "msg_text": "儂も詳しくは知らんが\nおいそれとは拝めぬ貴重な品じゃ",
@@ -4178,7 +4178,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_face_shinken_w",
-    "voice": "",
+    "voice": "vo_adv_felt,advk_felt_rom_normal",
     "video": "",
     "talk_chara": "0",
     "msg_text": "ロム爺、『ミーティア』って、あの？",
@@ -4228,7 +4228,7 @@
     "character": "rom01",
     "character_image": "",
     "motion": "AC_rom01_act_bikkuri_w",
-    "voice": "",
+    "voice": "vo_adv_rom,advg_rom_kyoufu",
     "video": "",
     "talk_chara": "0",
     "msg_text": "お、おおう！？",
@@ -4278,7 +4278,7 @@
     "character": "felt01",
     "character_image": "",
     "motion": "AC_felt01_act_bikkuri_w",
-    "voice": "",
+    "voice": "vo_adv_felt,advg_felt_kyoufu",
     "video": "",
     "talk_chara": "0",
     "msg_text": "うわああっ！\n何の音だよ、眩しいっつの！",
