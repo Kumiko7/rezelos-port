@@ -4047,7 +4047,7 @@
     "branch_list": [
       {
         "uniq_id": 0,
-        "branch_id": 261103,
+        "branch_id": 0,
         "gain_points": [
           0,
           0,
@@ -4057,7 +4057,7 @@
         "quote_voice": "",
         "type": 0,
         "msg_quote": "",
-        "msg_quote_subject": "思ってなくて、それもこれも",
+        "msg_quote_subject": "誤解だ！",
         "transition_list": [
           {
             "uniq_id": 37,
@@ -4071,7 +4071,7 @@
       },
       {
         "uniq_id": 0,
-        "branch_id": 261104,
+        "branch_id": 0,
         "gain_points": [
           0,
           0,
@@ -4081,7 +4081,7 @@
         "quote_voice": "",
         "type": 0,
         "msg_quote": "",
-        "msg_quote_subject": "ラインハルトの足が速いからラインハルトがSWIPE",
+        "msg_quote_subject": "ラインハルトが",
         "transition_list": [
           {
             "uniq_id": 37,
@@ -4167,6 +4167,82 @@
           "ins:、"
         ],
         "evidence": "A"
+      },
+      "choice": {
+        "labels": [
+          "誤解だ！",
+          "ラインハルトが"
+        ],
+        "taken": 0,
+        "replies": [
+          "",
+          ""
+        ],
+        "shown": null,
+        "route": false,
+        "next": [
+          38,
+          102
+        ],
+        "faces": [
+          "int_down",
+          "int_down"
+        ]
+      },
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 261103,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "思ってなくて、それもこれも",
+              "transition_list": [
+                {
+                  "uniq_id": 37,
+                  "transition_id": 1,
+                  "next_scenario_id": 38,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 261104,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "ラインハルトの足が速いからラインハルトがSWIPE",
+              "transition_list": [
+                {
+                  "uniq_id": 37,
+                  "transition_id": 1,
+                  "next_scenario_id": 102,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "sb_54J6MmBTP44 212-217s frames: fix garbled choice labels (SWIPE UI junk)"
       },
       "tags": [
         "rem_pokerface01",

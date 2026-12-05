@@ -8009,31 +8009,7 @@
         "quote_voice": "",
         "type": 0,
         "msg_quote": "",
-        "msg_quote_subject": "コノコノT",
-        "transition_list": [
-          {
-            "uniq_id": 79,
-            "transition_id": 1,
-            "next_scenario_id": 80,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "イ1ミヒ7コ",
+        "msg_quote_subject": "",
         "transition_list": [
           {
             "uniq_id": 79,
@@ -8053,22 +8029,6 @@
       "scene": 2,
       "server_match": null,
       "server_text": null,
-      "choice": {
-        "labels": [
-          "コノコノT",
-          "イ1ミヒ7コ"
-        ],
-        "taken": 0,
-        "replies": [
-          null,
-          null
-        ],
-        "shown": 3.83,
-        "faces": [
-          "int_down",
-          "int_down"
-        ]
-      },
       "data_bg": "",
       "bg_score": 0.844,
       "card": "reinhard_formal01",
@@ -8181,6 +8141,61 @@
         }
       ],
       "data_se_field": "cutin_item01",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "コノコノT",
+              "transition_list": [
+                {
+                  "uniq_id": 79,
+                  "transition_id": 1,
+                  "next_scenario_id": 80,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "イ1ミヒ7コ",
+              "transition_list": [
+                {
+                  "uniq_id": 79,
+                  "transition_id": 1,
+                  "next_scenario_id": 80,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "sb_yeVhNXSE5Fo 259.5-262.5s frames: not a choice; Reinhard goes straight to Felt (80). Clears bogus コノコノT/イ1ミヒ7コ"
+      },
       "tags": [
         "reinhard_formal01",
         "clear",
@@ -14459,7 +14474,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "――貴様！",
-    "msg_character": "衛兵に",
+    "msg_character": "衛兵",
     "command": [
       "",
       "quake,cardquake",
@@ -14548,6 +14563,12 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "msg_character": "衛兵に"
+        },
+        "reason": "OCR speaker typo '衛兵に' -> '衛兵'"
+      },
       "tags": [
         "soldier01",
         "clear",

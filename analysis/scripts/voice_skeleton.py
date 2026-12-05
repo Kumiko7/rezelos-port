@@ -24,7 +24,7 @@ from audio_cache import ARCHIVE, ROOT  # noqa: E402
 import voice_packs  # noqa: E402
 
 ANN = os.environ.get('AUDIO_ANN') or os.path.join(ARCHIVE, 'rebuild', 'annotated')
-NAME = re.compile(r'advs_(.+?)_(\d{3})([a-z]+)_(\d+)(?:_(\d+))?$')
+NAME = re.compile(r'advs_(.+?)_(\d{2,3})([a-z]+)_(\d+)(?:_(\d+))?$')
 
 
 def parse(c):

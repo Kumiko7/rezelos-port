@@ -721,7 +721,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg141a_roswaal",
+    "bg_picture": "adv_bg103c_forest",
     "bg_music": "",
     "se": "",
     "character": "subaru_after20y02",
@@ -775,6 +775,12 @@
       "shown": "tags",
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg141a_roswaal"
+        },
+        "reason": "t3_bg_2.png #16 verified: single-line wrong BG adv_bg141a_roswaal -> adv_bg103c_forest"
+      },
       "data_command": [
         "",
         "",
@@ -4138,30 +4144,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 91201102,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 44,
-            "transition_id": 1,
-            "next_scenario_id": 53,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -4239,6 +4221,61 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 91201101,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 44,
+                  "transition_id": 1,
+                  "next_scenario_id": 45,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 91201102,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 44,
+                  "transition_id": 1,
+                  "next_scenario_id": 53,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Unmerged repeat after 52 now leads to 53"
+      },
       "tags": [
         "bossghost01",
         "clear",
@@ -5071,10 +5108,10 @@
           {
             "uniq_id": 52,
             "transition_id": 1,
-            "next_scenario_id": 52,
+            "next_scenario_id": 57,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -5498,6 +5535,67 @@
         "clear",
         0.2054
       ]
+    }
+  },
+  {
+    "uniq_id": 91201100010057,
+    "scenario_id": 57,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg103c_forest",
+    "bg_music": "",
+    "se": "",
+    "character": "bossghost01",
+    "character_image": "",
+    "motion": "AC_bossghost01_act_houkou",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "オオオオオオオオオオッ！",
+    "msg_character": "夢喰らい",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 52,
+            "transition_id": 1,
+            "next_scenario_id": 53,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_8fAXnQ0YXQM",
+      "t": 378.0,
+      "scene": 1,
+      "override": {
+        "inserted": "Repeat of 912011:44 at st_8fAXnQ0YXQM 378.0s merged onto first showing, leaving 52 a FINISH and hiding branch -> 53",
+        "after": 52,
+        "branch": 0
+      },
+      "shown": "override"
     }
   },
   {

@@ -4502,7 +4502,7 @@
           {
             "uniq_id": 47,
             "transition_id": 1,
-            "next_scenario_id": 48,
+            "next_scenario_id": 185,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -4662,30 +4662,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 431206,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 48,
-            "transition_id": 1,
-            "next_scenario_id": 177,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -4748,6 +4724,61 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 431205,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 48,
+                  "transition_id": 1,
+                  "next_scenario_id": 49,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 431206,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 48,
+                  "transition_id": 1,
+                  "next_scenario_id": 177,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "知らない now goes directly to Anastasia's intro -> 177"
+      },
       "tags": [
         "subaru_butler01",
         "scene",
@@ -17980,6 +18011,67 @@
           "voice": ""
         },
         "reason": "slot, the one same-speaker line: advs_mimi_004mim_010114 (reading 'はぁー、どんとっとっと、どんとっとっと', 3.5 s) between advs_subaru_004mim_010113 and advs_subaru_004mim_010115; line 'は〜、どんとっとっと、どんとっとっと♪', text 0.96"
+      },
+      "shown": "override"
+    }
+  },
+  {
+    "uniq_id": 431200010185,
+    "scenario_id": 185,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg013b_street",
+    "bg_music": "",
+    "se": "",
+    "character": "anastasia_private01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "アナスタシア・ホーシン。\n王選の候補者の一人や",
+    "msg_character": "アナスタシア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 47,
+            "transition_id": 1,
+            "next_scenario_id": 177,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "sb_mxDacv0J6BI",
+      "t": 273.667,
+      "scene": 3030,
+      "override": {
+        "inserted": "sb_mxDacv0J6BI 273.7s: 知らない reply (Anastasia introducing herself) was fuzzy-merged into Subaru's 知ってる reply (48)",
+        "after": 47,
+        "branch": 1
       },
       "shown": "override"
     }

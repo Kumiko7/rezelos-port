@@ -1182,30 +1182,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 91002002,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 14,
-            "transition_id": 1,
-            "next_scenario_id": 47,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -1309,6 +1285,61 @@
           "source": "archive/detect/sfx_hits.json"
         }
       ],
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 91002001,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 14,
+                  "transition_id": 1,
+                  "next_scenario_id": 15,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 91002002,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 14,
+                  "transition_id": 1,
+                  "next_scenario_id": 47,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Unmerged repeat after 46 now leads to 47"
+      },
       "tags": [
         "subaru_swimsuit01",
         "clear",
@@ -4380,10 +4411,10 @@
           {
             "uniq_id": 46,
             "transition_id": 1,
-            "next_scenario_id": 46,
+            "next_scenario_id": 61,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -5818,6 +5849,67 @@
         "rem_mizugi01",
         "AC_rem_mizugi01_act_punpun,AC_rem_mizugi01_face_kurushimu"
       ]
+    }
+  },
+  {
+    "uniq_id": 91002000010061,
+    "scenario_id": 61,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg160a_waterfall",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru_swimsuit01",
+    "character_image": "",
+    "motion": "AC_subaru_swimsuit01_act_kessin",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "二人とも、もっと大きな声でいくぞ！\nバーカ！　アホ！　オクタゴン！",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 46,
+            "transition_id": 1,
+            "next_scenario_id": 47,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_grN8bsh4Y2U",
+      "t": 226.833,
+      "scene": 1,
+      "override": {
+        "inserted": "Repeat of 910020:14 at st_grN8bsh4Y2U 226.8s merged onto first showing, leaving 46 a FINISH and hiding branch -> 47",
+        "after": 46,
+        "branch": 0
+      },
+      "shown": "override"
     }
   },
   {

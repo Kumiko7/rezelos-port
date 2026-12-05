@@ -1956,30 +1956,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 91110902,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 22,
-            "transition_id": 1,
-            "next_scenario_id": 26,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -2054,6 +2030,61 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 91110901,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 22,
+                  "transition_id": 1,
+                  "next_scenario_id": 23,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 91110902,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 22,
+                  "transition_id": 1,
+                  "next_scenario_id": 26,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Unmerged repeat after 25 now leads to 26"
+      },
       "tags": [
         "",
         "clear",
@@ -2292,10 +2323,10 @@
           {
             "uniq_id": 25,
             "transition_id": 1,
-            "next_scenario_id": 25,
+            "next_scenario_id": 9001,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -4703,6 +4734,127 @@
         "subaru01",
         "AC_subaru01_act_zetsubou"
       ]
+    }
+  },
+  {
+    "uniq_id": 91110900019001,
+    "scenario_id": 9001,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg138a_fromevillage",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_spa01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "1",
+    "msg_text": "ええーいっ！",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 25,
+            "transition_id": 1,
+            "next_scenario_id": 9002,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_UiAU0fUEEGE",
+      "t": 117.667,
+      "scene": 1,
+      "override": {
+        "inserted": "st_UiAU0fUEEGE 117.7s (frame verified): Emilia's ping-pong serve merged into 21",
+        "after": 25,
+        "branch": 0
+      },
+      "shown": "override"
+    }
+  },
+  {
+    "uniq_id": 91110900019002,
+    "scenario_id": 9002,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg167d_hotspring",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "スパーンッ！",
+    "msg_character": "",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 25,
+            "transition_id": 1,
+            "next_scenario_id": 26,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_UiAU0fUEEGE",
+      "t": 120.5,
+      "scene": 1,
+      "override": {
+        "inserted": "st_UiAU0fUEEGE 120.5s: repeated スパーンッ！ unmerged from 22 -> 26",
+        "after": 9001,
+        "branch": 0
+      }
     }
   },
   {

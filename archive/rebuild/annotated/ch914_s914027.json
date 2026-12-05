@@ -4416,30 +4416,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 91402702,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 47,
-            "transition_id": 1,
-            "next_scenario_id": 49,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -4521,6 +4497,61 @@
           "source": "archive/detect/commands.json"
         }
       ],
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 91402701,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 47,
+                  "transition_id": 1,
+                  "next_scenario_id": 48,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 91402702,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 47,
+                  "transition_id": 1,
+                  "next_scenario_id": 49,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Unmerged repeat after 48 now leads to 49"
+      },
       "tags": [
         "",
         "clear",
@@ -4569,10 +4600,10 @@
           {
             "uniq_id": 48,
             "transition_id": 1,
-            "next_scenario_id": 48,
+            "next_scenario_id": 54,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -5099,6 +5130,66 @@
         "felt_2022swimsuit01",
         "AC_felt_2022swimsuit01_act_nayamu"
       ]
+    }
+  },
+  {
+    "uniq_id": 91402700010054,
+    "scenario_id": 54,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg214c_ship",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "おおおおーっ！\n旦那様決まったー！",
+    "msg_character": "バルバロスの部下たち",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 48,
+            "transition_id": 1,
+            "next_scenario_id": 49,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_mxWCZG1bf0A",
+      "t": 236.0,
+      "scene": 1,
+      "override": {
+        "inserted": "Repeat of 914027:47 at st_mxWCZG1bf0A 236.0s merged onto first showing, leaving 48 a FINISH and hiding branch -> 49",
+        "after": 48,
+        "branch": 0
+      }
     }
   },
   {

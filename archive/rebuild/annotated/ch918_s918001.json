@@ -15605,30 +15605,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 91800102,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 160,
-            "transition_id": 1,
-            "next_scenario_id": 188,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -15691,6 +15667,61 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 91800101,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 160,
+                  "transition_id": 1,
+                  "next_scenario_id": 161,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 91800102,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 160,
+                  "transition_id": 1,
+                  "next_scenario_id": 188,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Unmerged repeat after 187 now leads to 188"
+      },
       "tags": [
         "beatrice01",
         "scene",
@@ -17900,7 +17931,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "一球目。\n外角低",
-    "msg_character": "ロスワール",
+    "msg_character": "ロズワール",
     "command": [
       "",
       "",
@@ -17952,6 +17983,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "ロスワール"
+        },
+        "reason": "OCR speaker typo 'ロスワール' -> 'ロズワール'"
+      },
       "tags": [
         "",
         "best",
@@ -18238,10 +18275,10 @@
           {
             "uniq_id": 187,
             "transition_id": 1,
-            "next_scenario_id": 187,
+            "next_scenario_id": 217,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -20977,6 +21014,67 @@
         "roswaal01",
         ""
       ]
+    }
+  },
+  {
+    "uniq_id": 91800100010217,
+    "scenario_id": 217,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg248a_baseball",
+    "bg_music": "",
+    "se": "",
+    "character": "beatrice01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "……でも、参加したからには、\nせめて勝って気分良く終わりたいかしら",
+    "msg_character": "ベアトリス",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 187,
+            "transition_id": 1,
+            "next_scenario_id": 188,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_1JgBysenfTE",
+      "t": 930.667,
+      "scene": 1,
+      "override": {
+        "inserted": "Repeat of 918001:160 at st_1JgBysenfTE 930.7s merged onto first showing, leaving 187 a FINISH and hiding branch -> 188",
+        "after": 187,
+        "branch": 0
+      },
+      "shown": "override"
     }
   },
   {

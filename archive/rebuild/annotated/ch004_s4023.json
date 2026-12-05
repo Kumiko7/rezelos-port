@@ -171,7 +171,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "ふうむ、\n『騎士』ですか……",
-    "msg_character": "腎人マイクロトフ",
+    "msg_character": "賢人マイクロトフ",
     "command": [
       "",
       "",
@@ -236,6 +236,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "腎人マイクロトフ"
+        },
+        "reason": "OCR speaker typo '腎人マイクロトフ' -> '賢人マイクロトフ'"
+      },
       "tags": [
         "miklotov01",
         "clear",
@@ -2997,7 +3003,7 @@
         "branch_id": 0,
         "gain_points": [
           0,
-          0,
+          -10,
           0,
           0
         ],
@@ -3009,7 +3015,7 @@
           {
             "uniq_id": 31,
             "transition_id": 1,
-            "next_scenario_id": 32,
+            "next_scenario_id": 38,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -3037,7 +3043,7 @@
         "shown": 7.33,
         "faces": [
           "int_down",
-          "int_down"
+          "courage_down"
         ]
       },
       "points": [
@@ -3078,6 +3084,69 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "gain_points": {
+            "1": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "振り向く",
+              "transition_list": [
+                {
+                  "uniq_id": 31,
+                  "transition_id": 1,
+                  "next_scenario_id": 32,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                -10,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "振り向かない",
+              "transition_list": [
+                {
+                  "uniq_id": 31,
+                  "transition_id": 1,
+                  "next_scenario_id": 32,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "sb_XN_UNbBlblc 156.8s reload copy 37 recorded -10 勇気 on 振り向かない; sb_XN_UNbBlblc 156.8-168s: option 1 (振り向かない) leads to 38; 37 was reload duplicate of 31"
+      },
       "tags": [
         "subaru_butler01",
         "clear",
@@ -3490,30 +3559,6 @@
     "branch_list": [
       {
         "uniq_id": 0,
-        "branch_id": 402301,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 36,
-            "transition_id": 1,
-            "next_scenario_id": 37,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      },
-      {
-        "uniq_id": 0,
         "branch_id": 402302,
         "gain_points": [
           0,
@@ -3593,6 +3638,61 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 402301,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 36,
+                  "transition_id": 1,
+                  "next_scenario_id": 37,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 402302,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 36,
+                  "transition_id": 1,
+                  "next_scenario_id": 43,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "37 was reload copy of choice 31; 36 continues straight to 43"
+      },
       "tags": [
         "subaru_butler01",
         "clear",
@@ -3609,158 +3709,6 @@
       "matched_from": [
         "subaru_butler01",
         "AC_subaru_butler01_act_egao"
-      ]
-    }
-  },
-  {
-    "uniq_id": 402300010037,
-    "scenario_id": 37,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg171a_castle",
-    "bg_music": "",
-    "se": "",
-    "character": "subaru_butler01",
-    "character_image": "",
-    "motion": "",
-    "voice": "",
-    "video": "",
-    "talk_chara": "0\n0",
-    "msg_text": "後ろ？",
-    "msg_character": "スバル",
-    "command": [
-      "",
-      "",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "振り向く",
-        "transition_list": [
-          {
-            "uniq_id": 37,
-            "transition_id": 1,
-            "next_scenario_id": 38,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          -10,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "振り向かない",
-        "transition_list": [
-          {
-            "uniq_id": 37,
-            "transition_id": 1,
-            "next_scenario_id": 38,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ],
-    "_src": {
-      "video": "sb_XN_UNbBlblc",
-      "t": 156.833,
-      "ocr": "後ろ？",
-      "scene": 40,
-      "server_match": 100.0,
-      "server_text": "後ろ？",
-      "choice": {
-        "labels": [
-          "振り向く",
-          "振り向かない"
-        ],
-        "taken": 1,
-        "replies": [
-          null,
-          null
-        ],
-        "shown": 6.5,
-        "faces": [
-          "int_down",
-          "courage_down"
-        ]
-      },
-      "points": [
-        0,
-        100,
-        0,
-        300
-      ],
-      "data_bg": "adv_bg128a_castle",
-      "bg_score": 0.833,
-      "shown": "speaker",
-      "data_character": "julius01\nsubaru01",
-      "outfit_vote": {
-        "subaru": {
-          "outfit": "subaru_butler01"
-        }
-      },
-      "reward_from": {
-        "1": "sb_XN_UNbBlblc"
-      },
-      "pre_wiki": {
-        "gain_points": [
-          [
-            0,
-            0,
-            0,
-            0
-          ],
-          [
-            0,
-            -10,
-            0,
-            0
-          ]
-        ],
-        "labels": [
-          "振り向く",
-          "振り向かない"
-        ],
-        "faces": []
-      },
-      "data_bg_music": "",
-      "data_se": "",
-      "tags": [
-        "subaru_butler01",
-        "best",
-        0.0559
-      ],
-      "state": [
-        "review",
-        null,
-        "punpun",
-        "F",
-        0.003,
-        0.481
       ]
     }
   },
@@ -3846,6 +3794,18 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "removed": [
+          {
+            "scenario_id": 37,
+            "msg_text": "後ろ？",
+            "video": "sb_XN_UNbBlblc",
+            "t": 156.833,
+            "moved": {},
+            "reason": "sb_XN_UNbBlblc 156.8s: reload duplicate of choice 31 (振り向く/振り向かない)"
+          }
+        ]
+      },
       "tags": [
         "julius01",
         "clear",
@@ -4220,10 +4180,10 @@
           {
             "uniq_id": 42,
             "transition_id": 1,
-            "next_scenario_id": 42,
+            "next_scenario_id": 36,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -4268,6 +4228,37 @@
           "sub_other"
         ],
         "evidence": "Q"
+      },
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 42,
+                  "transition_id": 1,
+                  "next_scenario_id": 42,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": "FINISH"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "sb_XN_UNbBlblc 182.8-187.5s: 振り向かない branch (42) rejoins main line at 36"
       },
       "tags": [
         "subaru_butler01",
@@ -5018,7 +5009,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "エミリア様",
-    "msg_character": "腎人マイクロトフ",
+    "msg_character": "賢人マイクロトフ",
     "command": [
       "",
       "",
@@ -5083,6 +5074,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "腎人マイクロトフ"
+        },
+        "reason": "OCR speaker typo '腎人マイクロトフ' -> '賢人マイクロトフ'"
+      },
       "tags": [
         "miklotov01",
         "clear",
@@ -5119,7 +5116,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "少なくとも彼は、あなたが\n世に恐れられるような存在ではないと\n皆に示した",
-    "msg_character": "腎人マイクロトフ",
+    "msg_character": "賢人マイクロトフ",
     "command": [
       "",
       "",
@@ -5184,6 +5181,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "腎人マイクロトフ"
+        },
+        "reason": "OCR speaker typo '腎人マイクロトフ' -> '賢人マイクロトフ'"
+      },
       "tags": [
         "miklotov01",
         "clear",
@@ -11747,7 +11750,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "それではフェルト様、騎士ラインハルト。\nお二人にも王選への参加の意思ありと\n判断してよろしいのですかな？",
-    "msg_character": "腎人マイクロトフ",
+    "msg_character": "賢人マイクロトフ",
     "command": [
       "",
       "",
@@ -11816,6 +11819,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "腎人マイクロトフ"
+        },
+        "reason": "OCR speaker typo '腎人マイクロトフ' -> '賢人マイクロトフ'"
+      },
       "tags": [
         "miklotov01",
         "clear",
@@ -12954,7 +12963,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "騎士ラインハルト\n御身の主は苛烈なお方ですな",
-    "msg_character": "腎人マイクロトフ",
+    "msg_character": "賢人マイクロトフ",
     "command": [
       "",
       "",
@@ -13023,6 +13032,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "腎人マイクロトフ"
+        },
+        "reason": "OCR speaker typo '腎人マイクロトフ' -> '賢人マイクロトフ'"
+      },
       "tags": [
         "miklotov01",
         "clear",
@@ -13164,7 +13179,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "ともあれ、今度こそ\n全ての候補者が出そろった",
-    "msg_character": "腎人マイクロトフ",
+    "msg_character": "賢人マイクロトフ",
     "command": [
       "",
       "",
@@ -13233,6 +13248,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "腎人マイクロトフ"
+        },
+        "reason": "OCR speaker typo '腎人マイクロトフ' -> '賢人マイクロトフ'"
+      },
       "tags": [
         "miklotov01",
         "clear",
@@ -13269,7 +13290,7 @@
     "video": "",
     "talk_chara": "0\n0",
     "msg_text": "これより、王選を開始する！",
-    "msg_character": "腎人マイクロトフ",
+    "msg_character": "賢人マイクロトフ",
     "command": [
       "",
       "",
@@ -13338,6 +13359,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "腎人マイクロトフ"
+        },
+        "reason": "OCR speaker typo '腎人マイクロトフ' -> '賢人マイクロトフ'"
+      },
       "tags": [
         "miklotov01",
         "clear",
@@ -14392,7 +14419,7 @@
     "video": "",
     "talk_chara": "1",
     "msg_text": "ほう……",
-    "msg_character": "腎人マイクロトフ",
+    "msg_character": "賢人マイクロトフ",
     "command": [
       "",
       "",
@@ -14433,9 +14460,10 @@
         "after": 128,
         "branch": 0,
         "was": {
-          "voice": ""
+          "voice": "",
+          "msg_character": "腎人マイクロトフ"
         },
-        "reason": "slot, the one same-speaker line: advs_miklotov_004hon_020454 (reading 'ほぉー', 1.5 s) between advs_felt_004hon_020453 and advs_miklotov_004hon_020455; line 'ほう……', text 0.50"
+        "reason": "slot, the one same-speaker line: advs_miklotov_004hon_020454 (reading 'ほぉー', 1.5 s) between advs_felt_004hon_020453 and advs_miklotov_004hon_020455; line 'ほう……', text 0.50; OCR speaker typo '腎人マイクロトフ' -> '賢人マイクロトフ'"
       },
       "shown": "override",
       "tags": [

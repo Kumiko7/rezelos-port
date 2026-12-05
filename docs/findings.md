@@ -1331,3 +1331,51 @@ judgement: `check_detect` background switches that score >= 0.9 no longer count,
 (2% -> 2.5%, 40% -> 45%), and short sections with one dominant act are in `CARDS_READ`. Each decision with its reason is
 in the note (items 1-27). Judgement caveats: quake verdicts came from thumbnails only; 'unread' hidden-line readings were
 sampled in 916/919/920 only and left out elsewhere; some two-person / silhouette card lines stay as published.
+
+## Cross-chapter gap audit and fixes (2026-12-05)
+
+A zero-re-decode, existing-data-first audit (`analysis/scripts/audit_gaps.py`, `analysis/scripts/audit_tier3.py`) across all
+718 locked sections (`ch000_s1`, `ch001–ch008`, `ch910–ch920`) found and fixed remaining Tier 1–3 gaps:
+
+- **Tier 1 — Missing scenes & voice clusters:**
+  - Restored `ch001_s1026` scene 24 (`交渉`, `本編：ヴィルヘルムVer.`, 23 lines + 3 choices) from `sb_byZulHjXgp4` 3.3–105.3 s
+    (previously listed in `KNOWN_MISSING`); stage-rebuilt `ch001_s1026.json` (`136 -> 159` lines), scoped-rekeyed `1026`
+    overlays, ran BG/points/cards/states on the 23 new lines, and verified gains/text on frames.
+  - Restored `ch002_s2517` scene 5100 (`村へ`, `IFルート：姉妹`, `is_end=1`, 37 lines): lines were already present but tagged
+    `5090` due to OCR misreading `IFルート` as `ドルート` on `sb_ilp3zN26koc` 234.7 s (`scene_tags` override). Empty master
+    scenes dropped `3 -> 1` (only unrecorded/unreleased `8012@2010` remains).
+  - Fixed `NAME` regex in `apply_voices.py` and `voice_skeleton.py` (`\d{2,3}` + optional `_\d+` suffix): previously dropped
+    all 282 `_02hon_` clips in ch2 and 31 suffixed clips across ch1–ch6. Added 286 verified voice overrides + 58 slot-placed
+    clips (`+45` ch2, `+13` ch1); ch2 unplaced clips dropped `297 (205 long, 11 clusters) -> 24 (8 long, 0 clusters)`.
+  - **Ch5 source gap (verified, unfixable from current recordings):** ~58 `adv_movie_122xx..126xx` anime clips in
+    `archive/movies/` are absent from the `リゼロス ストーリーなど` ch5 recordings (the uploader cut out anime movies, leaving
+    only static `adv_pic_*` stills).
+- **Tier 2 — Structure, forks & choices:**
+  - Fixed `ch001_s1002` Wilhelm Ver. (`261`) and Mimi Ver. (`278`, scene 34) route choices (`key 103302` now locks properly;
+    progression issues `2 -> 1`, only `104001` for `8012@2010` left) and dropped `1002:162 -> 163` skip so Julius Ver. plays
+    all of scene 49 (`229..243`, Julius tracksuit disguise).
+  - Unmerged 40 repeated-line / choice-collision unlabelled forks (`t2-fork-unmerge` + `t2-wave2`) and chained 4 `ch911`
+    multi-skit compilations (`911003, 911073, 911169, 911174`), restoring ~1,500+ hidden/skipped lines (unlabelled forks
+    `71 -> 22`). Removed `6261` unreachable duplicate hidden lines (`ch6` hard errors `2 -> 0`).
+  - Enabled late `apply_choices`/`apply_gains` on inserted/hidden lines in `apply_detections.py` (restoring `2058:46735`
+    choice) and single-option choice clearing (`1007:79` bogus `コノコノT/イ1ミヒ7コ` choice). Fixed garbled choice labels
+    (`2514:18`, `2611:37`, `4072:41`), `1010:120` empty 3rd branch, `4023:31/37` reload duplicate, and removed `919002:137`
+    (Skip confirmation dialog popup).
+  - Updated `apply_rewards` for ch4 (`MAX_GAIN_PHONE = 500` + 3-line lookback): ch4 all-zero-gain choices `93 -> 75`.
+- **Tier 3 — Visual, background, cut-in & speaker fixes (all visual overrides frame-verified on batched contact sheets):**
+  - Fixed 4 wrong-character groups (20 lines): `ch911_s911053` Echidna (`echidna01`, was `julius_mantleoff01`), `6062`/`6161`
+    witch cultists (`witchcult01` ×3, was `mimi01`), `920001` Hetaro (`hetaro01`, was `mimi01`), `915005`/`915007` Bitter
+    (`bitter01`, was `ram01`).
+  - Fixed 16 wrong-outfit / stray-character lines (`3053:43`, `8041:17424`, `919002:138` `emilia_magical01`, `7016:7`,
+    `1045:168`, `913018:40`, 4 `adv_cutin_item061` cat-mabeast lines, and 6 empty/CG frames).
+  - Fixed 87 single-line wrong backgrounds (`bg_score < 0.70` or `None` flanked by `p_score >= 0.90`, `102 -> 17` remaining).
+  - Restored missing item cut-in `adv_cutin_item091` on `913002:75` (+3 `adv_cutin_item061` cut-ins in `916`/`917`), removed
+    `1001:20` (`チュートリアルガチャ` UI screen; carried dropped-branch tracking through `apply_removals` -> `check_structure`),
+    and fixed 128 unambiguous OCR speaker typos (`腎人/習人マイクロトフ -> 賢人マイクロトフ`, `習人/腎人ボルドー -> 賢人ボルドー`,
+    `サテラ(？ -> サテラ(？)`, `タフネ -> ダフネ`, `レムからの手細 -> レムからの手紙`, etc.).
+- **Verification:** Two `apply_detections.py` runs identical (`--relock` then lock-checking pass rc=0); `build_data.py` clean
+  (0 unresolved conditions, 0 unreachable route ENDs); `check_structure.py` gives 0 hard errors on all 19 non-ch1 locked
+  chapters and only the 2 known `1002` parallel-scene `c3a_replay` false positives on ch1.
+- **Remaining known/deferred items:** `8012@2010` (`key 104001`, no recording); Ch5 missing anime movie placements (cut from
+  source recordings); small `left_to_review` effect queues (`ch3`: 9, `ch7`: 1, `ch8`: 13); `scan_cutins.py` not yet run on
+  ch1–ch4; minor OCR text polish (Tier 4).

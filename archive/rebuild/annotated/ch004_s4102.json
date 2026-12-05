@@ -367,7 +367,7 @@
         "uniq_id": 0,
         "branch_id": 0,
         "gain_points": [
-          0,
+          150,
           0,
           0,
           0
@@ -451,7 +451,7 @@
           186
         ],
         "faces": [
-          "int_down",
+          "int_up",
           "int_down"
         ]
       },
@@ -466,10 +466,13 @@
       "shown": "picture",
       "data_character": "subaru01\ncrusch01",
       "data_motion": "\nAC_crusch01_act_unazuku",
+      "reward_from": {
+        "0": "sb_q1vgJ6i6reQ"
+      },
       "pre_wiki": {
         "gain_points": [
           [
-            0,
+            150,
             0,
             0,
             0
@@ -12833,30 +12836,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 410204,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 144,
-            "transition_id": 1,
-            "next_scenario_id": 152,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -12915,6 +12894,61 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 410203,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 144,
+                  "transition_id": 1,
+                  "next_scenario_id": 145,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 410204,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 144,
+                  "transition_id": 1,
+                  "next_scenario_id": 152,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Unmerged repeat after 151 now leads to 152"
+      },
       "tags": [
         "",
         "clear",
@@ -13583,10 +13617,10 @@
           {
             "uniq_id": 151,
             "transition_id": 1,
-            "next_scenario_id": 151,
+            "next_scenario_id": 189,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -16957,6 +16991,66 @@
         "subaru01",
         ""
       ]
+    }
+  },
+  {
+    "uniq_id": 410200010189,
+    "scenario_id": 189,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg050d_highroad",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "誠実、その二文字を体現したかのような\n人物だけに、彼女の語る言葉、感謝の念に\n嘘偽りは欠片もないだろう。",
+    "msg_character": "",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 151,
+            "transition_id": 1,
+            "next_scenario_id": 152,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "sb_q1vgJ6i6reQ",
+      "t": 821.333,
+      "scene": 30,
+      "override": {
+        "inserted": "Repeat of 4102:144 at sb_q1vgJ6i6reQ 821.3s merged onto first showing, leaving 151 a FINISH and hiding branch -> 152",
+        "after": 151,
+        "branch": 0
+      }
     }
   },
   {

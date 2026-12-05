@@ -5101,7 +5101,7 @@
           {
             "uniq_id": 51,
             "transition_id": 1,
-            "next_scenario_id": 52,
+            "next_scenario_id": 201,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -5309,30 +5309,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 202502,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 52,
-            "transition_id": 1,
-            "next_scenario_id": 198,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -5403,6 +5379,61 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 202501,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 52,
+                  "transition_id": 1,
+                  "next_scenario_id": 53,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 202502,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 52,
+                  "transition_id": 1,
+                  "next_scenario_id": 198,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "電圧で評価 now goes directly to its own ぼると？ reply -> 198"
+      },
       "tags": [
         "rem_pokerface01",
         "scene",
@@ -20397,6 +20428,67 @@
         "subaru_butler01",
         "AC_subaru01_act_hohoemu,AC_subaru01_face_kanrui_kuzu"
       ]
+    }
+  },
+  {
+    "uniq_id": 202500010201,
+    "scenario_id": 201,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg118b_arlamvillage",
+    "bg_music": "",
+    "se": "",
+    "character": "rem_pokerface01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "ぼると？　どういう意味ですか？",
+    "msg_character": "レム",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 51,
+            "transition_id": 1,
+            "next_scenario_id": 198,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "sb_WkwSa3YWUgY",
+      "t": 175.667,
+      "scene": 9060,
+      "override": {
+        "inserted": "sb_WkwSa3YWUgY 175.7s: 電圧で評価 reply (ぼると？) was fuzzy-merged into ドルで評価 reply (52 どる？)",
+        "after": 51,
+        "branch": 1
+      },
+      "shown": "override"
     }
   },
   {

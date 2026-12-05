@@ -847,7 +847,7 @@ CRYSTAL = {5: (90, (0, 1, 3))}
 MAX_GAIN_PHONE = 500        # 5044:8 and 5313:7 give ノリ 500 (popups)
 
 
-def apply_rewards(lines, reads, crystal=None):
+def apply_rewards(lines, reads, crystal=None, chapter=None):
     by_vt = {(r.get('video'), round(r['t'], 2)): r['points'] for r in reads}
     timeline = collections.defaultdict(list)          # video -> [(t, scenario_id)]
     for x in lines:
@@ -864,22 +864,32 @@ def apply_rewards(lines, reads, crystal=None):
             continue
         nexts = [b['transition_list'][0]['next_scenario_id'] for b in x['branch_list']]
         for cp in s.get('copies') or [{'video': s['video'], 't': s['t'], 'next': None}]:
+            tl = timeline[cp['video']]
+            i = next((j for j, (t, sid) in enumerate(tl) if abs(t - cp['t']) < 0.01), None)
             before = by_vt.get((cp['video'], round(cp['t'], 2)))
+            if before is None and chapter == 4 and i is not None:
+                # ch4 straightbet choices often occlude the bar on the choice line itself; look back up to 3 lines
+                for j in range(i - 1, max(-1, i - 4), -1):
+                    if (by_id[tl[j][1]].get('_src') or {}).get('choice'):
+                        break
+                    b = by_vt.get((cp['video'], round(tl[j][0], 2)))
+                    if b is not None:
+                        before = b
+                        break
             if before is None:
                 continue
             # the option this recording took: the one leading where it went next
-            k = nexts.index(cp['next']) if cp.get('next') in nexts and nexts.count(cp['next']) == 1 else                 (c['taken'] if cp['video'] == s.get('video') and abs(cp['t'] - s.get('t', -1)) < 0.01 else None)
+            k = nexts.index(cp['next']) if cp.get('next') in nexts and nexts.count(cp['next']) == 1 else \
+                (c['taken'] if cp['video'] == s.get('video') and abs(cp['t'] - s.get('t', -1)) < 0.01 else None)
             if k is None:
                 continue
-            tl = timeline[cp['video']]
-            i = next((j for j, (t, sid) in enumerate(tl) if abs(t - cp['t']) < 0.01), None)
             for t, sid in tl[i + 1:i + 1 + REWARD_LINES] if i is not None else []:
                 after = by_vt.get((cp['video'], round(t, 2)))
                 if (by_id[sid].get('_src') or {}).get('choice'):
                     break
                 if after and after != before:
                     gain = [b - a for a, b in zip(before, after)]
-                    limit = MAX_GAIN
+                    limit = MAX_GAIN_PHONE if chapter == 4 else MAX_GAIN
                     if crystal and cp['video'].startswith('st_'):
                         bonus, boosted = crystal
                         if any(0 < gain[j] <= bonus for j in boosted):
@@ -1382,16 +1392,19 @@ def apply_choices(lines, entries, stats):
         old_cmd = list(x['command'])
         if e.get('route') and not x['command'][2]:
             x['command'][2] = 'setjunction'
-        # 'shown' (when the options came up, read by minor_choices.py) stays when the build already made the line a choice
-        src['choice'] = {'labels': [o['label'] for o in e['options']], 'taken': e.get('taken', 0),
-                         'replies': [o['reply'] for o in e['options']],
-                         'shown': (src.get('choice') or {}).get('shown'), 'route': bool(e.get('route')),
-                         'next': [y['scenario_id'] for y in targets],
-                         'faces': [face_from_gain(b['gain_points']) for b in x['branch_list'][:2]]}
-        if any('key' in o for o in e['options']):
-            # an option the recording shows locked (ic_lock, 開放条件が未達成です): its AdventureScenarioBranchCondition id,
-            # read by the viewer's progression (build_data.py progression: locks)
-            src['choice']['keys'] = [o.get('key') for o in e['options']]
+        if len(e['options']) == 1 and not e['options'][0].get('label'):
+            src.pop('choice', None)
+        else:
+            # 'shown' (when the options came up, read by minor_choices.py) stays when the build already made the line a choice
+            src['choice'] = {'labels': [o['label'] for o in e['options']], 'taken': e.get('taken', 0),
+                             'replies': [o['reply'] for o in e['options']],
+                             'shown': (src.get('choice') or {}).get('shown'), 'route': bool(e.get('route')),
+                             'next': [y['scenario_id'] for y in targets],
+                             'faces': [face_from_gain(b['gain_points']) for b in x['branch_list'][:2]]}
+            if any('key' in o for o in e['options']):
+                # an option the recording shows locked (ic_lock, 開放条件が未達成です): its AdventureScenarioBranchCondition id,
+                # read by the viewer's progression (build_data.py progression: locks)
+                src['choice']['keys'] = [o.get('key') for o in e['options']]
         ov = src.setdefault('override', {})
         ov.setdefault('was', {}).update({'branch_list': was, **({'command': old_cmd} if old_cmd != x['command'] else {})})
         ov['reason'] = '; '.join(r for r in (ov.get('reason'), e['reason']) if r)
@@ -1720,8 +1733,12 @@ def apply_removals(lines, entries, stats):
             if ch and ch.get('next'):
                 ch['next'] = [y['scenario_id'] if n == i else n for n in ch['next']]
         ov = y.setdefault('_src', {}).setdefault('override', {})
-        ov.setdefault('removed', []).append({'scenario_id': i, 'msg_text': x['msg_text'], 'video': x['_src'].get('video'),
-                                            't': x['_src'].get('t'), 'moved': moved, 'reason': reason})
+        rem_entry = {'scenario_id': i, 'msg_text': x['msg_text'], 'video': x['_src'].get('video'),
+                     't': x['_src'].get('t'), 'moved': moved, 'reason': reason}
+        was_br = ((x['_src'].get('override') or {}).get('was') or {}).get('branch_list')
+        if was_br:
+            rem_entry['was_branch_list'] = was_br
+        ov.setdefault('removed', []).append(rem_entry)
         stats['line removed'] += 1
     return [x for x in lines if x['scenario_id'] not in gone]
 
@@ -2050,7 +2067,7 @@ def main():
         # a choice's reward: what the points bar gained across it, in each recording that took
         # an option (straightbet took both). The bar counts up during the following line, so
         # the reward is the first change in the next few lines that recording showed.
-        apply_rewards(lines, all_reads, CRYSTAL.get(int(name[2:5])))
+        apply_rewards(lines, all_reads, CRYSTAL.get(int(name[2:5])), int(name[2:5]))
         apply_wiki(lines, wiki_by_section.get(name, {}), wiki_stats)
         apply_faces(lines)
         apply_voice_overlays(lines, voice_cues, voice_grunts, voice_stats, voice_gaps)
@@ -2069,8 +2086,8 @@ def main():
                {f"{e['after']['video']}|{e['start']}" for e in hidden_by.get(name, []) if e.get('apply')}
         is_late = lambda e: e.get('video') is not None and f"{e['video']}|{e['t']}" in late
         apply_line_overrides(lines, [e for e in line_ovr.get(name, []) if not is_late(e)], ovr_stats)
-        apply_choices(lines, choice_ovr.get(name, []), ovr_stats)
-        apply_gains(lines, gain_ovr.get(name, []), ovr_stats)
+        apply_choices(lines, [e for e in choice_ovr.get(name, []) if not is_late(e)], ovr_stats)
+        apply_gains(lines, [e for e in gain_ovr.get(name, []) if not is_late(e)], ovr_stats)
         before = {id(x) for x in lines}
         if insert_ovr.get(name):
             apply_inserts(lines, insert_ovr[name], int(re.search(r'_s(\d+)\.json$', name)[1]), ovr_stats)
@@ -2081,6 +2098,8 @@ def main():
         if added:
             apply_commands(added, cmd_overlay, cmd_stats)
             apply_line_overrides(added, [e for e in line_ovr.get(name, []) if is_late(e)], ovr_stats)
+            apply_choices(lines, [e for e in choice_ovr.get(name, []) if is_late(e)], ovr_stats)
+            apply_gains(lines, [e for e in gain_ovr.get(name, []) if is_late(e)], ovr_stats)
         apply_links(lines, link_ovr.get(name, []), ovr_stats)
         apply_scene_tags(lines, scene_tag_ovr.get(name, []), ovr_stats)
         if remove_ovr.get(name):

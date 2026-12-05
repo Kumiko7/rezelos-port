@@ -3923,30 +3923,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 91400902,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 41,
-            "transition_id": 1,
-            "next_scenario_id": 43,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -4010,6 +3986,61 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 91400901,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 41,
+                  "transition_id": 1,
+                  "next_scenario_id": 42,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 91400902,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 41,
+                  "transition_id": 1,
+                  "next_scenario_id": 43,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Unmerged repeat after 42 now leads to 43"
+      },
       "tags": [
         "al01",
         "clear",
@@ -4070,10 +4101,10 @@
           {
             "uniq_id": 42,
             "transition_id": 1,
-            "next_scenario_id": 42,
+            "next_scenario_id": 124,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -12109,6 +12140,67 @@
         0.248,
         -0.374
       ]
+    }
+  },
+  {
+    "uniq_id": 91400900010124,
+    "scenario_id": 124,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg141a_roswaal",
+    "bg_music": "",
+    "se": "",
+    "character": "al01",
+    "character_image": "",
+    "motion": "AC_al01_act_hohoemu_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "もう、全部あいつ一人で\nいいんじゃないかな",
+    "msg_character": "アル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 42,
+            "transition_id": 1,
+            "next_scenario_id": 43,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_GbjRfw45Pcg",
+      "t": 215.0,
+      "scene": 1,
+      "override": {
+        "inserted": "Repeat of 914009:41 at st_GbjRfw45Pcg 215.0s merged onto first showing, leaving 42 a FINISH and hiding branch -> 43",
+        "after": 42,
+        "branch": 0
+      },
+      "shown": "override"
     }
   },
   {

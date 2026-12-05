@@ -448,7 +448,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "な、なんだあれは……！\n湖に、氷の橋だとぉ！？",
-    "msg_character": "痩せた看守―",
+    "msg_character": "痩せた看守",
     "command": [
       "",
       "",
@@ -502,6 +502,12 @@
       "data_bg_music": "",
       "music": "bgm_adv_battle02_cd2_17",
       "data_se": "",
+      "override": {
+        "was": {
+          "msg_character": "痩せた看守―"
+        },
+        "reason": "OCR speaker typo '痩せた看守―' -> '痩せた看守'"
+      },
       "tags": [
         "",
         "clear",
@@ -2144,11 +2150,6 @@
       "shown": "tags",
       "data_character": "otto01",
       "data_motion": "AC_otto01_act_bikkuri",
-      "outfit_vote": {
-        "tibby": {
-          "outfit": "tibby01"
-        }
-      },
       "voice_pre": "",
       "voice_overlay": {
         "how": "cue",
@@ -2186,7 +2187,7 @@
         -0.264
       ],
       "matched_from": [
-        "tibby01",
+        "prisonguard01",
         ""
       ]
     }
@@ -3873,7 +3874,7 @@
     "bg_picture": "adv_bg154a_prison",
     "bg_music": "",
     "se": "",
-    "character": "subaru01",
+    "character": "subaru_prison01",
     "character_image": "",
     "motion": "",
     "voice": "vo_adv_subaru,advg_subaru_yorokobi",
@@ -3979,7 +3980,7 @@
       ],
       "data_bg": "adv_bg154a_prison",
       "bg_score": null,
-      "shown": "speaker",
+      "shown": "override",
       "outfit_vote": {
         "subaru": {
           "outfit": "subaru01"
@@ -4065,18 +4066,16 @@
         "0 reply": "気合いを入れていくぞおぉっ!",
         "1 reply": "大・脱・走……だぁ――ッッ!"
       },
+      "override": {
+        "was": {
+          "character": "subaru01"
+        },
+        "reason": "t3_flips_0.png #13 verified: Subaru wears striped subaru_prison01, not subaru01"
+      },
       "tags": [
         "petelgeuse_undead02",
         "open",
         0.0408
-      ],
-      "state": [
-        "review",
-        "oioi",
-        "shinken03",
-        "F",
-        0.01,
-        0.468
       ]
     }
   },

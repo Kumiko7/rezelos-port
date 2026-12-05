@@ -40,7 +40,7 @@ MISSING = 30        # a heard clip whose words match no candidate line this well
 REPLY_AFTER = 1.2   # s: a Subaru clip this long into a choice line is a reply
 STRONG = 12         # votes: a hearing that places a clip on its own; weaker ones (short
                     # grunts) only between their neighbours in the sequence
-NAME = re.compile(r'advs_(.+?)_(\d{3})([a-z]+)_(\d{4})(\d*)$')
+NAME = re.compile(r'advs_(.+?)_(\d{2,3})([a-z]+)_(\d{4})(\d*)(?:_(\d+))?$')
 
 
 def kana(s):
@@ -50,7 +50,8 @@ def kana(s):
 
 def parse(clip):
     m = NAME.match(clip)
-    return m and {'speaker': m.group(1), 'group': m.group(3) + m.group(4), 'n': int(m.group(5) or 0)}
+    return m and {'speaker': m.group(1), 'group': m.group(3) + m.group(4),
+                  'n': int(m.group(5) or 0) + int(m.group(6) or 0) / 10}
 
 
 def main():

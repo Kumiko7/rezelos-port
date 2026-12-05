@@ -9402,7 +9402,7 @@
     "video": "",
     "talk_chara": "0",
     "msg_text": "――レムの捜索にタルコとメリオの協力を取ぎ\nりつけたスバルたち。スバルは二人の過去に\n迫る……",
-    "msg_character": "レムの",
+    "msg_character": "",
     "command": [
       "stopbgm",
       "",
@@ -9461,9 +9461,10 @@
       "data_se": "",
       "override": {
         "was": {
-          "bg_picture": "adv_bg107a_forest"
+          "bg_picture": "adv_bg107a_forest",
+          "msg_character": "レムの"
         },
-        "reason": "scenes 8032-8034 play under a white fog vignette that washes out the side strips; the published adv_bg107a_forest is not the picture on the frames (bg_vignette.py, structure match 0.42 against 0.14 for the runner-up): st_z9e11gSdk7o at 625.5 s shows adv_bg221a_highlands"
+        "reason": "scenes 8032-8034 play under a white fog vignette that washes out the side strips; the published adv_bg107a_forest is not the picture on the frames (bg_vignette.py, structure match 0.42 against 0.14 for the runner-up): st_z9e11gSdk7o at 625.5 s shows adv_bg221a_highlands; OCR speaker typo 'レムの' -> ''"
       },
       "tags": [
         "petelgeuse_undead02",
@@ -17896,12 +17897,12 @@
     "bg_picture": "adv_bg221a_highlands",
     "bg_music": "",
     "se": "",
-    "character": "emilia01",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "0",
     "msg_text": "エミリアがかける言葉に、\nタルコとメリオは目を見張った。",
     "msg_character": "",
     "command": [
@@ -17956,29 +17957,23 @@
       ],
       "data_bg": "adv_bg058a_wasteland",
       "bg_score": 0.289,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "subaru01\nemilia01",
       "data_bg_music": "",
       "data_se": "",
       "data_speaker": "T",
       "override": {
         "was": {
-          "bg_picture": "adv_bg119a_crusch"
+          "bg_picture": "adv_bg119a_crusch",
+          "character": "emilia01",
+          "talk_chara": "0\n0"
         },
-        "reason": "scenes 8032-8034 play under a white fog vignette that washes out the side strips; the published adv_bg119a_crusch is not the picture on the frames (bg_vignette.py, structure match 0.41 against 0.14 for the runner-up): st_z9e11gSdk7o at 1226.167 s shows adv_bg221a_highlands"
+        "reason": "scenes 8032-8034 play under a white fog vignette that washes out the side strips; the published adv_bg119a_crusch is not the picture on the frames (bg_vignette.py, structure match 0.41 against 0.14 for the runner-up): st_z9e11gSdk7o at 1226.167 s shows adv_bg221a_highlands; t3_flips_1.png #22 verified: empty crater narration, no Emilia sprite"
       },
       "tags": [
         "bossghost01",
         "open",
         0.0181
-      ],
-      "state": [
-        "empty",
-        null,
-        "kangaeru",
-        "F",
-        0.006,
-        0.156
       ]
     }
   },

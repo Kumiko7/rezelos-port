@@ -3846,18 +3846,18 @@
     "bg_picture": "adv_bg145a_forest_beforecollapse",
     "bg_music": "",
     "se": "",
-    "character": "subaru_prison02",
+    "character": "",
     "character_image": "",
     "motion": "",
     "voice": "",
     "video": "",
-    "talk_chara": "0\n0",
+    "talk_chara": "0",
     "msg_text": "も、もふぅ",
     "msg_character": "猫の魔獣",
     "command": [
       "",
       "quake,cardquake",
-      ""
+      "playfx,adv_cutin_item061"
     ],
     "branch_list": [
       {
@@ -3894,7 +3894,7 @@
       "server_text": null,
       "data_bg": "adv_bg178b_cave",
       "bg_score": 0.744,
-      "shown": "carry",
+      "shown": "override",
       "data_character": "subaru01\nrem01",
       "outfit_vote": {
         "subaru": {
@@ -3925,7 +3925,19 @@
           },
           "source": "archive/detect/commands.json"
         }
-      ]
+      ],
+      "override": {
+        "was": {
+          "character": "subaru_prison02",
+          "talk_chara": "0\n0",
+          "command": [
+            "",
+            "quake,cardquake",
+            ""
+          ]
+        },
+        "reason": "t3_flips_0/1.png verified: cat mabeast item cut-in (adv_cutin_item061) with no Subaru sprite on screen"
+      }
     }
   },
   {

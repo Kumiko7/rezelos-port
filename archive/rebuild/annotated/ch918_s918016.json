@@ -4342,30 +4342,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 91801602,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 43,
-            "transition_id": 1,
-            "next_scenario_id": 47,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -4428,6 +4404,61 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 91801601,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 43,
+                  "transition_id": 1,
+                  "next_scenario_id": 44,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 91801602,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 43,
+                  "transition_id": 1,
+                  "next_scenario_id": 47,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Unmerged repeat after 46 now leads to 47"
+      },
       "tags": [
         "subaru01",
         "clear",
@@ -4787,10 +4818,10 @@
           {
             "uniq_id": 46,
             "transition_id": 1,
-            "next_scenario_id": 46,
+            "next_scenario_id": 175,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -17385,6 +17416,67 @@
         "reinhard01",
         "AC_reinhard01_act_unazuku"
       ]
+    }
+  },
+  {
+    "uniq_id": 91801600010175,
+    "scenario_id": 175,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg248a_baseball",
+    "bg_music": "",
+    "se": "",
+    "character": "subaru01",
+    "character_image": "",
+    "motion": "AC_subaru01_act_egao,AC_subaru01_face_normal03_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "ストライク、バッターアウト！\nこれで1アウトだ",
+    "msg_character": "スバル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 46,
+            "transition_id": 1,
+            "next_scenario_id": 47,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_bmE2_Vnbfi8",
+      "t": 248.0,
+      "scene": 1,
+      "override": {
+        "inserted": "Repeat of 918016:43 at st_bmE2_Vnbfi8 248.0s merged onto first showing, leaving 46 a FINISH and hiding branch -> 47",
+        "after": 46,
+        "branch": 0
+      },
+      "shown": "override"
     }
   },
   {

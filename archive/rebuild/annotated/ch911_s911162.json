@@ -153,30 +153,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 91116202,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 2,
-            "transition_id": 1,
-            "next_scenario_id": 15,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -225,6 +201,61 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 91116201,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 2,
+                  "transition_id": 1,
+                  "next_scenario_id": 3,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 91116202,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 2,
+                  "transition_id": 1,
+                  "next_scenario_id": 15,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Unmerged repeat after 14 now leads to 15"
+      },
       "tags": [
         "alcor03",
         "clear",
@@ -1326,10 +1357,10 @@
           {
             "uniq_id": 14,
             "transition_id": 1,
-            "next_scenario_id": 14,
+            "next_scenario_id": 9002,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -3613,6 +3644,128 @@
         0.031,
         0.973
       ]
+    }
+  },
+  {
+    "uniq_id": 91116200019002,
+    "scenario_id": 9002,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg169a_memory",
+    "bg_music": "",
+    "se": "",
+    "character": "tesera01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "――はっ",
+    "msg_character": "ティセラ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 14,
+            "transition_id": 1,
+            "next_scenario_id": 9003,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_h4BkNETa2NA",
+      "t": 75.5,
+      "scene": 1,
+      "override": {
+        "inserted": "st_h4BkNETa2NA 75.5s (frame verified): repeated ティセラ ――はっ unmerged from 1",
+        "after": 14,
+        "branch": 0
+      },
+      "shown": "override"
+    }
+  },
+  {
+    "uniq_id": 91116200019003,
+    "scenario_id": 9003,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg169a_memory",
+    "bg_music": "",
+    "se": "",
+    "character": "alcor03",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "どうした、ティセラ",
+    "msg_character": "アルコル",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 14,
+            "transition_id": 1,
+            "next_scenario_id": 15,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_h4BkNETa2NA",
+      "t": 77.667,
+      "scene": 1,
+      "override": {
+        "inserted": "st_h4BkNETa2NA 77.7s: repeated アルコル どうした、ティセラ unmerged from 2 -> 15",
+        "after": 9002,
+        "branch": 0
+      },
+      "shown": "override"
     }
   }
 ]

@@ -11670,7 +11670,7 @@
     "msg_character": "ミミ",
     "command": [
       "",
-      "",
+      "playfx,adv_ef_zangeki01",
       ""
     ],
     "branch_list": [
@@ -11754,6 +11754,28 @@
           "つ>っ"
         ],
         "evidence": "A"
+      },
+      "override": {
+        "removed": [
+          {
+            "scenario_id": 58730,
+            "msg_text": "――ッ！？",
+            "video": "st_JZyzKmmIQX0",
+            "t": 572.67,
+            "moved": {
+              "command[1]": "playfx,adv_ef_zangeki01"
+            },
+            "reason": "Duplicate hidden bubble from st_JZyzKmmIQX0 (159 and 46072 hold the same two 魔女教徒 lines from st_KZJtkZ20pT4; stranded unreachable when 105 linked to 159)"
+          },
+          {
+            "scenario_id": 13903,
+            "msg_text": "――！！",
+            "video": "st_JZyzKmmIQX0",
+            "t": 575.33,
+            "moved": {},
+            "reason": "Duplicate hidden bubble from st_JZyzKmmIQX0 (159 and 46072 hold the same two 魔女教徒 lines from st_KZJtkZ20pT4; stranded unreachable when 105 linked to 159)"
+          }
+        ]
       },
       "tags": [
         "mimi01",
@@ -18178,201 +18200,6 @@
       "matched_from": [
         "beatrice01",
         ""
-      ]
-    }
-  },
-  {
-    "uniq_id": 626100068730,
-    "scenario_id": 58730,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg103a_forest",
-    "bg_music": "",
-    "se": "",
-    "character": "witchcult01",
-    "character_image": "",
-    "motion": "",
-    "voice": "",
-    "video": "",
-    "talk_chara": "1",
-    "msg_text": "――ッ！？",
-    "msg_character": "魔女教徒",
-    "command": [
-      "",
-      "playfx,adv_ef_zangeki01",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 105,
-            "transition_id": 1,
-            "next_scenario_id": 13903,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ],
-    "_src": {
-      "video": "st_JZyzKmmIQX0",
-      "t": 572.67,
-      "scene": 2060,
-      "override": {
-        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py by hand): a bubble at 572.67-574.47 s that no line held",
-        "after": 105,
-        "branch": 0
-      },
-      "shown": "tags",
-      "data_command": [
-        "",
-        "",
-        ""
-      ],
-      "commands": [
-        {
-          "slot": 1,
-          "command": "playfx,adv_ef_zangeki01",
-          "class": "playfx_effect",
-          "confidence": "low",
-          "evidence": {
-            "note": "fx_zangeki01 on the sweep sheet (the same flash as reviewed on its strip); white run -0.3 s from the line's text; reviewed: model review of the contact sheet (a candidate until a human confirms)",
-            "overlay": "archive/detect/fx_white_review.json",
-            "runs": [
-              {
-                "sighting": "st_JZyzKmmIQX0|572.670",
-                "t": 572.4,
-                "start": -0.27,
-                "run": 1,
-                "base": 42.9,
-                "peak": 209.5
-              }
-            ]
-          },
-          "source": "archive/detect/commands.json"
-        }
-      ],
-      "tags": [
-        "witchcult01",
-        "clear",
-        0.4165
-      ],
-      "state": [
-        "first",
-        null,
-        "normal",
-        "L",
-        0.12,
-        -0.235
-      ],
-      "matched_from": [
-        "elsa01",
-        ""
-      ]
-    }
-  },
-  {
-    "uniq_id": 626100023903,
-    "scenario_id": 13903,
-    "scenario_type": 1,
-    "battle_stage_id": 0,
-    "is_root": 0,
-    "position": "",
-    "bg_picture": "adv_bg103a_forest",
-    "bg_music": "",
-    "se": "",
-    "character": "",
-    "character_image": "",
-    "motion": "",
-    "voice": "",
-    "video": "",
-    "talk_chara": "1",
-    "msg_text": "――！！",
-    "msg_character": "魔女教徒",
-    "command": [
-      "",
-      "quake,cardquake",
-      ""
-    ],
-    "branch_list": [
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 105,
-            "transition_id": 1,
-            "next_scenario_id": 106,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      }
-    ],
-    "_src": {
-      "video": "st_JZyzKmmIQX0",
-      "t": 575.33,
-      "scene": 2060,
-      "override": {
-        "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a bubble at 575.33-577.0 s that no line held",
-        "after": 58730,
-        "branch": 0
-      },
-      "shown": "tags",
-      "data_command": [
-        "",
-        "",
-        ""
-      ],
-      "commands": [
-        {
-          "slot": 1,
-          "command": "quake,cardquake",
-          "class": "quake",
-          "confidence": "medium",
-          "evidence": {
-            "note": "card quake (horizontal, 9 frames, peak-to-peak 13.1) -0.4 s from the line's text on st_JZyzKmmIQX0|575.330; 1 accepted event(s) on 1 sighting(s); reviewed: model review of the kymograph sheet (a candidate until a human confirms)",
-            "overlay": "archive/detect/quake_review.json",
-            "events": [
-              "st_JZyzKmmIQX0|574.97"
-            ],
-            "size": "defaults (M,H): the library peak-to-peak of S/M/L overlaps within one sighting",
-            "calibration": "library 39/40 events on quake lines; client without quakes: {'cl_s1002_r1': 0, 'cl_cal_cards': 0}"
-          },
-          "source": "archive/detect/commands.json"
-        }
-      ],
-      "tags": [
-        "",
-        "clear",
-        0.4968
       ]
     }
   },

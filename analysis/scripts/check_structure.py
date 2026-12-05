@@ -19,8 +19,7 @@ import glob, json, os, re, sys
 from collections import Counter, deque
 from difflib import SequenceMatcher
 
-KNOWN_MISSING = {(1026, 24),                      # in no recording (findings.md; 1001 scene 20, the prologue clip, inserted 2026-12-02)
-                 (8012, 2010)}                     # 剣聖讃歌, behind key 104001: no recording takes that option (ch8-manual-pass.md)
+KNOWN_MISSING = {(8012, 2010)}                     # 剣聖讃歌, behind key 104001: no recording takes that option (ch8-manual-pass.md; 1026 scene 24 restored 2026-12-05 from sb_byZulHjXgp4)
 UI_WORDS = ('チュートリアル', '閉じる', 'SWIPE', 'LOG', 'AUTO', 'SKIP')
 CHECKS = ['c1_ids', 'c1_trans', 'c2_unreach', 'c2_dropped', 'c2_cycle', 'c3a_replay', 'c3b_routes', 'c3c_same_path',
           'c4_empty_label', 'c4_same_label', 'c4_no_reply', 'c4_garbage', 'c4_halfwidth', 'c4_mismatch',
@@ -258,6 +257,9 @@ def main():
             if was:
                 now = {(b.get('transition_list') or [{}])[0].get('next_scenario_id') for b in l['branch_list']}
                 dropped |= {(b.get('transition_list') or [{}])[0].get('next_scenario_id') for b in was} - now
+            for rem in (src(l).get('override') or {}).get('removed') or []:
+                for b in rem.get('was_branch_list') or []:
+                    dropped.add((b.get('transition_list') or [{}])[0].get('next_scenario_id'))
         todo, cut = [i for i in dropped if i in unreach], set()
         while todo:
             i = todo.pop()

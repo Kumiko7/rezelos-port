@@ -5938,30 +5938,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 91701902,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 66,
-            "transition_id": 1,
-            "next_scenario_id": 69,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -6025,6 +6001,61 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 91701901,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 66,
+                  "transition_id": 1,
+                  "next_scenario_id": 67,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 91701902,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 66,
+                  "transition_id": 1,
+                  "next_scenario_id": 69,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Unmerged repeat after 68 now leads to 69"
+      },
       "tags": [
         "roswaal01",
         "scene",
@@ -6179,10 +6210,10 @@
           {
             "uniq_id": 68,
             "transition_id": 1,
-            "next_scenario_id": 68,
+            "next_scenario_id": 100,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -9124,6 +9155,67 @@
         "subaru_quest01",
         ""
       ]
+    }
+  },
+  {
+    "uniq_id": 91701900010100,
+    "scenario_id": 100,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg171a_castle",
+    "bg_music": "",
+    "se": "",
+    "character": "roswaal01",
+    "character_image": "",
+    "motion": "AC_roswaal01_face_shinken_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "詳細はスバルくんの目で確かみてくれ",
+    "msg_character": "ロズワール",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 68,
+            "transition_id": 1,
+            "next_scenario_id": 69,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_e_KUFrZsOx0",
+      "t": 339.667,
+      "scene": 1,
+      "override": {
+        "inserted": "Repeat of 917019:66 at st_e_KUFrZsOx0 339.7s merged onto first showing, leaving 68 a FINISH and hiding branch -> 69",
+        "after": 68,
+        "branch": 0
+      },
+      "shown": "override"
     }
   },
   {

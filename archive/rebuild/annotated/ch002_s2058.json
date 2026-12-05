@@ -1589,30 +1589,6 @@
     "branch_list": [
       {
         "uniq_id": 0,
-        "branch_id": 205801,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 17,
-            "transition_id": 1,
-            "next_scenario_id": 18,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      },
-      {
-        "uniq_id": 0,
         "branch_id": 205802,
         "gain_points": [
           0,
@@ -1717,6 +1693,61 @@
         ],
         "evidence": "A"
       },
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 205801,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 17,
+                  "transition_id": 1,
+                  "next_scenario_id": 18,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 205802,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 17,
+                  "transition_id": 1,
+                  "next_scenario_id": 19,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "17's false branch to 18 came from merging the second showing at 80.2s; 17 now continues directly to 19"
+      },
       "tags": [
         "emilia01",
         "scene",
@@ -1777,10 +1808,10 @@
           {
             "uniq_id": 18,
             "transition_id": 1,
-            "next_scenario_id": 18,
+            "next_scenario_id": 138,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -14036,6 +14067,67 @@
     }
   },
   {
+    "uniq_id": 205800010138,
+    "scenario_id": 138,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg117c_arlamvillage",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia01",
+    "character_image": "",
+    "motion": "AC_emilia01_act_bikkuri",
+    "voice": "vo_adv_emilia,advg_emilia_kiduki",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "そ、そうだ！　結界！\n森の結界を見てこないと！",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 18,
+            "transition_id": 1,
+            "next_scenario_id": 19,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "sb_RG9qFZmP0LI",
+      "t": 80.167,
+      "scene": 9130,
+      "override": {
+        "inserted": "Emilia's 「そ、そうだ！結界！」 repeats at sb_RG9qFZmP0LI 80.2s after option 1's line 18 and leads to 19 (unhides 125 lines)",
+        "after": 18,
+        "branch": 0
+      },
+      "shown": "override"
+    }
+  },
+  {
     "uniq_id": 205800031469,
     "scenario_id": 21469,
     "scenario_type": 1,
@@ -14047,7 +14139,7 @@
     "se": "",
     "character": "emilia01",
     "character_image": "",
-    "motion": "AC_emilia01_face_normal_soft_w",
+    "motion": "AC_emilia01_act_normal_w,AC_emilia01_face_normal_soft_w",
     "voice": "",
     "video": "",
     "talk_chara": "1",
@@ -14226,13 +14318,37 @@
         ],
         "quote_voice": "",
         "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
+        "msg_quote": "あれあれ？\nひょっとして皆さん、緊張しちゃってる？",
+        "msg_quote_subject": "口調で和ませる",
         "transition_list": [
           {
-            "uniq_id": 15,
+            "uniq_id": 46735,
             "transition_id": 1,
             "next_scenario_id": 16,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      },
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "あー、これだけの美少女を前にしたら、\n緊張して当然だよな。うんうん",
+        "msg_quote_subject": "ボケで和ませる",
+        "transition_list": [
+          {
+            "uniq_id": 46735,
+            "transition_id": 1,
+            "next_scenario_id": 18,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -14247,9 +14363,67 @@
       "override": {
         "inserted": "hidden line (find_line_gaps.py, read_hidden_lines.py short fit): a reading unit at 57.5-58.667 s that no line held",
         "after": 12149,
-        "branch": 0
+        "branch": 0,
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 15,
+                  "transition_id": 1,
+                  "next_scenario_id": 16,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ],
+          "gain_points": {
+            "1": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "reason": "sb_RG9qFZmP0LI 70.5-76s frames: choice on hidden dash bubble 46735 (若者: ――――), right option popup +100 ノリ +100 魅力; sb_RG9qFZmP0LI 75.5s popup shows +100 ノリ, +100 魅力 on ボケで和ませる"
       },
       "shown": "override",
+      "choice": {
+        "labels": [
+          "口調で和ませる",
+          "ボケで和ませる"
+        ],
+        "taken": 0,
+        "replies": [
+          "あれあれ？\nひょっとして皆さん、緊張しちゃってる？",
+          "あー、これだけの美少女を前にしたら、\n緊張して当然だよな。うんうん"
+        ],
+        "shown": null,
+        "route": false,
+        "next": [
+          16,
+          18
+        ],
+        "faces": [
+          "int_down",
+          "nori_up"
+        ]
+      },
       "tags": [
         "subaru01",
         "open",

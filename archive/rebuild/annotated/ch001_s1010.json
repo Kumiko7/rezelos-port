@@ -13840,7 +13840,7 @@
           {
             "uniq_id": 120,
             "transition_id": 1,
-            "next_scenario_id": 121,
+            "next_scenario_id": 224,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -13865,30 +13865,6 @@
             "uniq_id": 120,
             "transition_id": 1,
             "next_scenario_id": 225,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 0,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 120,
-            "transition_id": 1,
-            "next_scenario_id": 224,
             "next_section_id": 0,
             "next_scene_id": 0,
             "next_scenario_label": ""
@@ -14035,6 +14011,85 @@
       "data_se": "",
       "choice_text": {
         "1 reply": "確かに、これで『迷子の女の子を見捨てて\nきたけど、徽章は無事に取り戻して万事\nめでたしだぜ!』って言わずに済むもんな!"
+      },
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                10
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "まいったな、考えを改めねぇと。\n君はとんでもなく欲張りだったんだな",
+              "msg_quote_subject": "理解する",
+              "transition_list": [
+                {
+                  "uniq_id": 120,
+                  "transition_id": 1,
+                  "next_scenario_id": 224,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                10,
+                -2
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "確かに、これで『迷子の女の子を見捨てて\nきたけど、徽章は無事に取り戻して万事\nめでたしだぜ！』って言わずに済むもんな！",
+              "msg_quote_subject": "自虐する",
+              "transition_list": [
+                {
+                  "uniq_id": 120,
+                  "transition_id": 1,
+                  "next_scenario_id": 225,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 0,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 120,
+                  "transition_id": 1,
+                  "next_scenario_id": 224,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "sb_2t1DbGJ84E4 708.8s: 224 (それって、褒めてくれてるの？) is Satella's reply to option 0 (理解する) before 121; Remove duplicate empty-label branch 2 now that option 0 leads to 224"
       },
       "tags": [
         "emilia01",
@@ -15616,7 +15671,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg003a_castletown",
+    "bg_picture": "adv_bg018a_bridge",
     "bg_music": "",
     "se": "",
     "character": "emilia01",
@@ -15687,6 +15742,12 @@
       },
       "data_bg_music": "bgm_adv_every01_cd2_04",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg003a_castletown"
+        },
+        "reason": "t3_bg_0.png #15 verified: single-line wrong BG adv_bg003a_castletown -> adv_bg018a_bridge"
+      },
       "tags": [
         "emilia01",
         "scene",
@@ -22357,7 +22418,7 @@
     "battle_stage_id": 0,
     "is_root": 0,
     "position": "",
-    "bg_picture": "adv_bg005a_fruitshop",
+    "bg_picture": "adv_bg008a_fruitshop",
     "bg_music": "",
     "se": "",
     "character": "green01",
@@ -22427,6 +22488,12 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "bg_picture": "adv_bg005a_fruitshop"
+        },
+        "reason": "t3_bg_0.png #16 verified: single-line wrong BG adv_bg005a_fruitshop -> adv_bg008a_fruitshop"
+      },
       "tags": [
         "green01",
         "clear",

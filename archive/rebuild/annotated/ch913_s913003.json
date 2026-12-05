@@ -7173,30 +7173,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 91300302,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 76,
-            "transition_id": 1,
-            "next_scenario_id": 115,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -7268,6 +7244,61 @@
       "se_onset": {
         "video": "st_4RkYnCiFtIU",
         "offset": -0.4
+      },
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 91300301,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 76,
+                  "transition_id": 1,
+                  "next_scenario_id": 77,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 91300302,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 76,
+                  "transition_id": 1,
+                  "next_scenario_id": 115,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Unmerged repeats after 114 now lead to 115"
       },
       "tags": [
         "crusch01",
@@ -10678,10 +10709,10 @@
           {
             "uniq_id": 114,
             "transition_id": 1,
-            "next_scenario_id": 114,
+            "next_scenario_id": 9004,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -14081,6 +14112,188 @@
         "ram01",
         ""
       ]
+    }
+  },
+  {
+    "uniq_id": 91300300019004,
+    "scenario_id": 9004,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg156a_prison",
+    "bg_music": "",
+    "se": "",
+    "character": "crusch01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "――クラーラ・マロンタール？",
+    "msg_character": "クルシュ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 114,
+            "transition_id": 1,
+            "next_scenario_id": 9005,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_4RkYnCiFtIU",
+      "t": 560.833,
+      "scene": 1,
+      "override": {
+        "inserted": "st_4RkYnCiFtIU 560.8s: Crusch calling for Clara after 114",
+        "after": 114,
+        "branch": 0
+      },
+      "shown": "override"
+    }
+  },
+  {
+    "uniq_id": 91300300019005,
+    "scenario_id": 9005,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg156a_prison",
+    "bg_music": "",
+    "se": "",
+    "character": "crusch01",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "クラーラ・マロンタール！！",
+    "msg_character": "クルシュ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 114,
+            "transition_id": 1,
+            "next_scenario_id": 9006,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_4RkYnCiFtIU",
+      "t": 564.167,
+      "scene": 1,
+      "override": {
+        "inserted": "st_4RkYnCiFtIU 564.2s (frame verified): Crusch shouting Clara's name (was merged into 76)",
+        "after": 9004,
+        "branch": 0
+      },
+      "shown": "override"
+    }
+  },
+  {
+    "uniq_id": 91300300019006,
+    "scenario_id": 9006,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg156a_prison",
+    "bg_music": "",
+    "se": "",
+    "character": "",
+    "character_image": "",
+    "motion": "",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "クラーラ・マロンタール！！",
+    "msg_character": "クルシュの声",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 114,
+            "transition_id": 1,
+            "next_scenario_id": 115,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_4RkYnCiFtIU",
+      "t": 570.333,
+      "scene": 1,
+      "override": {
+        "inserted": "st_4RkYnCiFtIU 570.3s (frame verified): echoing Crusch voice (was merged into 76) -> 115",
+        "after": 9005,
+        "branch": 0
+      }
     }
   },
   {

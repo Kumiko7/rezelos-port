@@ -3258,30 +3258,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 91400602,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 35,
-            "transition_id": 1,
-            "next_scenario_id": 37,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -3345,6 +3321,61 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 91400601,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 35,
+                  "transition_id": 1,
+                  "next_scenario_id": 36,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 91400602,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 35,
+                  "transition_id": 1,
+                  "next_scenario_id": 37,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Unmerged repeat after 36 now leads to 37"
+      },
       "tags": [
         "mimi01",
         "scene",
@@ -3405,10 +3436,10 @@
           {
             "uniq_id": 36,
             "transition_id": 1,
-            "next_scenario_id": 36,
+            "next_scenario_id": 116,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -11022,6 +11053,67 @@
         "subaru_swimsuit01",
         "AC_subaru_swimsuit01_act_kandou_kuzu"
       ]
+    }
+  },
+  {
+    "uniq_id": 91400600010116,
+    "scenario_id": 116,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg214a_ship",
+    "bg_music": "",
+    "se": "",
+    "character": "mimi01",
+    "character_image": "",
+    "motion": "AC_mimi01_act_hohoemu_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "じゃあじゃあ、\n『ミミがサイキョー号』で！",
+    "msg_character": "ミミ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 36,
+            "transition_id": 1,
+            "next_scenario_id": 37,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_AbL1QQTozHw",
+      "t": 180.833,
+      "scene": 1,
+      "override": {
+        "inserted": "Repeat of 914006:35 at st_AbL1QQTozHw 180.8s merged onto first showing, leaving 36 a FINISH and hiding branch -> 37",
+        "after": 36,
+        "branch": 0
+      },
+      "shown": "override"
     }
   },
   {

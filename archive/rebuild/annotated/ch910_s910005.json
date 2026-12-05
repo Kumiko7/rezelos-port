@@ -4192,30 +4192,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 91000502,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 44,
-            "transition_id": 1,
-            "next_scenario_id": 50,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -4279,6 +4255,61 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 91000501,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 44,
+                  "transition_id": 1,
+                  "next_scenario_id": 45,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 91000502,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 44,
+                  "transition_id": 1,
+                  "next_scenario_id": 50,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Unmerged repeat after 49 now leads to 50"
+      },
       "tags": [
         "emilia_mizugi01",
         "clear",
@@ -4755,10 +4786,10 @@
           {
             "uniq_id": 49,
             "transition_id": 1,
-            "next_scenario_id": 49,
+            "next_scenario_id": 58,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -5524,6 +5555,67 @@
         "clear",
         0.3123
       ]
+    }
+  },
+  {
+    "uniq_id": 91000500010058,
+    "scenario_id": 58,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg208b_island",
+    "bg_music": "",
+    "se": "",
+    "character": "emilia_mizugi01",
+    "character_image": "",
+    "motion": "AC_emilia_mizugi01_face_normal02_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0",
+    "msg_text": "スバル！　それにベアトリスも！",
+    "msg_character": "エミリア",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 49,
+            "transition_id": 1,
+            "next_scenario_id": 50,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_B1GMA1JUbD4",
+      "t": 253.333,
+      "scene": 1,
+      "override": {
+        "inserted": "Repeat of 910005:44 at st_B1GMA1JUbD4 253.3s merged onto first showing, leaving 49 a FINISH and hiding branch -> 50",
+        "after": 49,
+        "branch": 0
+      },
+      "shown": "override"
     }
   },
   {

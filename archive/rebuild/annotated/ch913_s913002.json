@@ -3957,30 +3957,6 @@
             "next_scenario_label": ""
           }
         ]
-      },
-      {
-        "uniq_id": 0,
-        "branch_id": 91300202,
-        "gain_points": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "quote_voice": "",
-        "type": 0,
-        "msg_quote": "",
-        "msg_quote_subject": "",
-        "transition_list": [
-          {
-            "uniq_id": 42,
-            "transition_id": 1,
-            "next_scenario_id": 114,
-            "next_section_id": 0,
-            "next_scene_id": 0,
-            "next_scenario_label": ""
-          }
-        ]
       }
     ],
     "_src": {
@@ -4044,6 +4020,61 @@
       },
       "data_bg_music": "",
       "data_se": "",
+      "override": {
+        "was": {
+          "branch_list": [
+            {
+              "uniq_id": 0,
+              "branch_id": 91300201,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 42,
+                  "transition_id": 1,
+                  "next_scenario_id": 43,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            },
+            {
+              "uniq_id": 0,
+              "branch_id": 91300202,
+              "gain_points": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "quote_voice": "",
+              "type": 0,
+              "msg_quote": "",
+              "msg_quote_subject": "",
+              "transition_list": [
+                {
+                  "uniq_id": 42,
+                  "transition_id": 1,
+                  "next_scenario_id": 114,
+                  "next_section_id": 0,
+                  "next_scene_id": 0,
+                  "next_scenario_label": ""
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "Unmerged repeat after 113 now leads to 114"
+      },
       "tags": [
         "crusch01",
         "clear",
@@ -7183,7 +7214,7 @@
     "position": "",
     "bg_picture": "adv_bg250a_amusementpark",
     "bg_music": "",
-    "se": "cutin_item01",
+    "se": "",
     "character": "",
     "character_image": "",
     "motion": "",
@@ -7195,7 +7226,7 @@
     "command": [
       "",
       "",
-      ""
+      "se,cutin_item01<br>playfx,adv_cutin_item091"
     ],
     "branch_list": [
       {
@@ -7242,6 +7273,17 @@
       "se_onset": {
         "video": "st_3NtMvFsnmHA",
         "offset": 2.23
+      },
+      "override": {
+        "was": {
+          "se": "cutin_item01",
+          "command": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "reason": "t3_sheet_a.png + cutin_grid.png verified: ground-dragon carousel cut-in (adv_cutin_item091) on se=cutin_item01"
       },
       "tags": [
         "",
@@ -10551,10 +10593,10 @@
           {
             "uniq_id": 113,
             "transition_id": 1,
-            "next_scenario_id": 113,
+            "next_scenario_id": 116,
             "next_section_id": 0,
             "next_scene_id": 0,
-            "next_scenario_label": "FINISH"
+            "next_scenario_label": ""
           }
         ]
       }
@@ -10799,6 +10841,67 @@
         0.267,
         -0.191
       ]
+    }
+  },
+  {
+    "uniq_id": 91300200010116,
+    "scenario_id": 116,
+    "scenario_type": 1,
+    "battle_stage_id": 0,
+    "is_root": 0,
+    "position": "",
+    "bg_picture": "adv_bg122a_crusch",
+    "bg_music": "",
+    "se": "",
+    "character": "crusch01",
+    "character_image": "",
+    "motion": "AC_crusch01_act_normal_w,AC_crusch01_face_odoroku_w",
+    "voice": "",
+    "video": "",
+    "talk_chara": "0\n0",
+    "msg_text": "クラーラ・マロンタール？",
+    "msg_character": "クルシュ",
+    "command": [
+      "",
+      "",
+      ""
+    ],
+    "branch_list": [
+      {
+        "uniq_id": 0,
+        "branch_id": 0,
+        "gain_points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quote_voice": "",
+        "type": 0,
+        "msg_quote": "",
+        "msg_quote_subject": "",
+        "transition_list": [
+          {
+            "uniq_id": 113,
+            "transition_id": 1,
+            "next_scenario_id": 114,
+            "next_section_id": 0,
+            "next_scene_id": 0,
+            "next_scenario_label": ""
+          }
+        ]
+      }
+    ],
+    "_src": {
+      "video": "st_3NtMvFsnmHA",
+      "t": 591.167,
+      "scene": 1,
+      "override": {
+        "inserted": "Repeat of 913002:42 at st_3NtMvFsnmHA 591.2s merged onto first showing, leaving 113 a FINISH and hiding branch -> 114",
+        "after": 113,
+        "branch": 0
+      },
+      "shown": "override"
     }
   },
   {
