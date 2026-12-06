@@ -2,7 +2,7 @@
 // Stella.Scenes.ADV2.ADVPlayer does, with timings from ui/behaviour.json.
 import * as PIXI from 'pixi.js';
 import { after, sleep, everyTick, skipping, setSkipping } from './clock.js';
-import { instantiate, TMPText, animate } from './unityui.js';
+import { instantiate, TMPText, animate, loadClip } from './unityui.js';
 import { W, H, REC, family } from './stage.js';
 import { CommandRunner, hasCommand, parseCommand, profileOf } from './commands.js';
 
@@ -954,8 +954,15 @@ export class Player extends EventTarget {
   async titleCard(section, sceneNum) {
     const meta = section.scenes?.find(s => s.num === sceneNum);
     if (!meta) return;
-    // 1080x1920 like the GUI and scaled with it: img_bg (1440x1920) then exactly fills the 3:4 screen
-    const card = await instantiate('adv_scene_start_ui', 1080, 1920, null, true);
+    // 1080x1920 like the GUI and scaled with it: img_bg (1440x1920) then exactly fills the 3:4 screen.
+    // Preload both the route's start background texture and the clip before adding the card to the stage, and
+    // apply frame 0's black cover / hidden effects up front so img_bg never flashes uncovered for a frame.
+    const bgUrl = `/ui/adv_start_bg_${/IF/.test(section.route) ? 'if' : 'normal'}_01.png`;
+    const [card, bgTex] = await Promise.all([
+      instantiate('adv_scene_start_ui', 1080, 1920, null, true),
+      PIXI.Texture.fromURL(bgUrl).catch(() => null),
+      loadClip('adv_scene_start_ui_entry_01'),
+    ]);
     card.find('root_txt_scene')?.show(false);
     // first character in pink (sampled from the recordings, 05 16:35)
     const title = meta.name.replace(/\[♪\]/g, '');
@@ -963,11 +970,16 @@ export class Player extends EventTarget {
     card.find('txt_sub')?.text?.set(section.route || '本編');
     // the prefab's texture is the IF one; the main route uses adv_start_bg_normal_01
     const bg = card.find('img_bg');
-    if (bg?.image) bg.image.texture = PIXI.Texture.from(`/ui/adv_start_bg_${/IF/.test(section.route) ? 'if' : 'normal'}_01.png`);
+    if (bg?.image) bg.image.texture = bgTex || PIXI.Texture.from(bgUrl);
+    const black = card.find('img_black');
+    if (black?.image) black.image.alpha = 1;
+    for (const k of ['txt_title', 'txt_sub']) { const n = card.find(k); if (n?.text) n.text.view.alpha = 0; }
+    for (let i = 1; i <= 5; i++) { const ef = card.find(`anim_eff_0${i}`); if (ef?.image) ef.image.alpha = 0; }
     for (const p of Object.values(this.panels)) p.show(false);
     this.gui.view.addChild(card.view);
     await animate(card.find('anim_root'), 'adv_scene_start_ui_entry_01');
     this.gui.view.removeChild(card.view);
+    card.view.destroy({ children: true });
   }
 
   // Load what the coming lines need while this one plays, so that the next line does not wait for it: backgrounds (Pixi's

@@ -297,20 +297,24 @@ class Model:
         d = self.first(t, r, off)
         h = d.pop('h')
         e = dict(d, how='first', body=None, gm=d['fit'])
-        if d['lead'] > LEAD1 and d['fit'] > FIT1:
+        first_ok = d['lead'] > LEAD1 and d['fit'] > FIT1
+        if first_ok and d['fit'] > -0.30:
             return e
         q = [k for k in range(len(r)) if r[k] >= .8] or [len(r) - 1]
         q = [q[k] for k in sorted({int(round(x * (len(q) - 1))) for x in (.1, .35, .65, .9)})]
         s = self.by(face_search(self.G, self.M, t0[q], self.fm).cpu().numpy(), self.sn)
+        win_fc = s.get(d['state'], -1.)
+        if first_ok and win_fc >= FIT2:
+            return e
         o = sorted(s.items(), key=lambda x: -x[1])
         top, fit = o[0]
         lead = fit - next((v for n, v in o[1:] if not self.same(top, n)), fit - 1)
         # the clip that shows this state, as the trajectories read it
         kinds = sorted(((v, k, n) for (k, n), v in h.items() if st(n) == top), reverse=True)
-        e.update(state=top, fit=fit, lead=lead, alike=sorted(n for n in s if n != top and self.same(top, n)),
-                 alts=[[n, round(v, 3)] for n, v in o[:4]], kind=kinds[0][1], motion=kinds[0][2])
-        if fit < EMPTY_FIT:
-            return {**e, 'how': 'empty'}
+        e2 = dict(e, state=top, fit=fit, lead=lead, alike=sorted(n for n in s if n != top and self.same(top, n)),
+                  alts=[[n, round(v, 3)] for n, v in o[:4]], kind=kinds[0][1], motion=kinds[0][2])
+        if not first_ok and fit < EMPTY_FIT:
+            return {**e2, 'how': 'empty'}
         GX, MX = self.combos()
         if GX is not None:
             f = self.by(face_search(GX, MX, t0[q], self.fm).cpu().numpy(), self.cf)
@@ -323,11 +327,16 @@ class Model:
                      for a in {self.ca[k] for k in self.cf[c]}}
                 ob = sorted(b.items(), key=lambda x: -x[1])
                 how = ('combo' if l2 > LEAD2 else 'tie') if cfit > FIT2 else 'review'
-                return {**e, 'how': how, 'state': c, 'kind': 'F', 'body': ob[0][0], 'fit': cfit, 'lead': l2,
-                        'motion': next(p[3] for p in self.PX if p[3][5:].replace('_w', '') == c),
-                        'blead': ob[0][1] - (ob[1][1] if len(ob) > 1 else 0), 'alts': [[n, round(v, 3)] for n, v in oc[:4]],
-                        'alike': sorted(n for n in self.sn if n != c and self.same(c, n))}
-        return {**e, 'how': ('wide' if lead > LEAD2 else 'tie') if fit > FIT2 else 'review'}
+                if not first_ok or (how == 'combo' and cfit > win_fc + .04):
+                    return {**e2, 'how': how, 'state': c, 'kind': 'F', 'body': ob[0][0], 'fit': cfit, 'lead': l2,
+                            'motion': next(p[3] for p in self.PX if p[3][5:].replace('_w', '') == c),
+                            'blead': ob[0][1] - (ob[1][1] if len(ob) > 1 else 0), 'alts': [[n, round(v, 3)] for n, v in oc[:4]],
+                            'alike': sorted(n for n in self.sn if n != c and self.same(c, n))}
+        if first_ok:
+            if not self.same(top, d['state']) and lead > LEAD2 and fit > win_fc + .06 and (fit > FIT2 or (win_fc < .78 and fit > .85)):
+                return {**e2, 'how': 'wide'}
+            return e
+        return {**e2, 'how': ('wide' if lead > LEAD2 else 'tie') if fit > FIT2 else 'review'}
 
 
 def frame_fit(m, t):
@@ -414,7 +423,8 @@ def viterbi(x):                   # per line evidence for "on" -> bool per line
 @torch.no_grad()
 def detect(files):
     t0 = time.time()
-    redo = '--redo' in sys.argv          # only the lines without an accepted state, with another card now, or other options
+    redo = '--redo' in sys.argv or '--recheck-first' in sys.argv
+    recheck_first = '--recheck-first' in sys.argv
     old = ml.jload(os.path.join(ml.DETECT, 'states.json'))['lines'] if redo else {}
     tp = os.path.join(ml.DETECT, 'card_tags.json')
     tags = ml.jload(tp)['lines'] if os.path.exists(tp) else {}
@@ -433,7 +443,8 @@ def detect(files):
     done, hist, optn = 0, collections.Counter(), collections.Counter()
     for cid, L in sorted(by.items()):
         keep = {l['key']: old[l['key']] for l in L if old.get(l['key'], {}).get('card') == cid and old[l['key']]['sid'] == l['sid']
-                and (old[l['key']]['how'] in ACCEPT or '--changed' in sys.argv)}
+                and (old[l['key']]['how'] in ACCEPT or '--changed' in sys.argv)
+                and not (recheck_first and old[l['key']]['how'] == 'first' and old[l['key']].get('fit', 0) <= -0.30)}
         op = Options(cid)
         if len(keep) == len(L) and not op.v and all(list(e['options']) == [x for x in [tags.get(k, {}).get('opt')] if x] for k, e in keep.items()):
             entries.update(keep)

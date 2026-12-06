@@ -89,17 +89,23 @@ def main():
             seen[v].sort()
 
         def text_score(c, i, quote=None):
+            names = tok2name.get(parse(c)['speaker'])
+            sp = lines[i]['msg_character']
+            sp_bonus = 0
+            if quote is None and names:
+                if sp in names:
+                    sp_bonus = 15
+                elif sp == '':
+                    sp_bonus = -30
+                elif sp != '???':
+                    sp_bonus = -25
             ck, target = kana(asr[c]['text']), kana(quote) if quote is not None else lk[i]
             if not ck or not target:
-                return 0
+                return sp_bonus
             s = fuzz.ratio(ck, target)
-            names = tok2name.get(parse(c)['speaker'])
-            if quote is None and names:
-                agrees = lines[i]['msg_character'] in names
-                s += 10 if agrees else (-25 if lines[i]['msg_character'] not in ('', '???') else 0)
-                if min(len(ck), len(target)) < 8 and not (agrees and s >= 80):
-                    return 0
-            return s
+            if quote is None and names and min(len(ck), len(target)) < 8 and not (sp in names and s >= 80):
+                return sp_bonus
+            return s + sp_bonus
 
         # 1. heard clips: the line on screen when the clip starts. Voices start 0.14-0.31 s
         # after OCR first sees their line (5-95%), but 5% start earlier (a late OCR start), so
