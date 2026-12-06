@@ -1,10 +1,11 @@
+import os
 """Matcher experiment: wd-eva02-large-tagger-v3 tag probabilities for frames and renders (venv python, onnxruntime).
 match_wd.py speed | cards | frames | motions. Writes E:/.../match_test/wd_*.npz (logits, float16, every tag)."""
 import json, os, sys, time, numpy as np, cv2
 import onnxruntime as ort
 try: ort.preload_dlls()
 except Exception as e: print('preload', e)
-OUT = 'E:/Projects/rezelos/match_test/'
+OUT = os.environ.get('MATCH_TEST', 'archive/match_test').rstrip('/\\') + '/'
 J = lambda p: json.load(open(p, encoding='utf8'))
 H, W = 416, 328
 so = ort.SessionOptions()

@@ -181,7 +181,7 @@ ricardo_prison01 4, and eight others. Not tried: combinations in motion, droppin
 model in the first 5 of 303 on every test line); the first 8 and the published one are then rendered on the line's own background. Decided:
 lead >= 0.10 and score >= 0.5; a tie between outfits of one family by the scene's mean (within 0.03 the published outfit stays, else the
 base model); nobody on screen at score >= 0.85, lead >= 0.15. Everything else is `open` and keeps the older detectors' answer. Renders are
-cached per background (`E:/Projects/rezelos/match_cache/tags`).
+cached per background (`archive/match_cache/tags`).
 
 **States.** As tested above, with the shift by FFT. The atlas is cached per model (about 100 KB a pose, 250,000 poses if every story model is
 rendered). Options are generic: every option clip that changes the picture is compared with the plain card where the two differ, and
@@ -241,5 +241,5 @@ Changed cards by eye: outfits 40 / 40, emptied 40 / 40, another character 39 / 4
 `viewer/src/match_dump.js` (`run.mjs detect matchdump=<job>.json`) renders cards on transparent. `match_frames.py`,
 `match_cards.py`, `match_cards2.py`, `match_motions.py`, `match_wide.py` (global python, torch); `match_wd.py`,
 `match_cards_fresh.py` (venv, onnxruntime); `match_cards_eval2.py`, `match_motions_eval.py`. Model and caches:
-`E:/Projects/rezelos/match_test`. Job builders, the sheets and the blind key: `archive/review/match_test`. The render dumps
+`archive/match_test`. Job builders, the sheets and the blind key: `archive/review/match_test`. The render dumps
 (about 25 GB) were deleted; making them takes about 4 minutes each.

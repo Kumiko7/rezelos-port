@@ -34,8 +34,8 @@ mkdir -p "$B"
 READABLE="sb st"
 EVENTS="919 920 918 917 915 910 916 914 913 912 911"   # the event chapters, smallest first (2026-11-29)
 READ_ST="5 6 7 8 $EVENTS"  # the story-channel chapters that are read (every event chapter builds from it since 2026-11-29)
-SB_DIR=/e/Projects/rezelos/recordings_sb
-ST_DIR=/e/Projects/rezelos/recordings_st
+SB_DIR="${REZELOS_REC_SB:-archive/recordings_sb}"
+ST_DIR="${REZELOS_REC_ST:-archive/recordings_st}"
 SB_ORDER="2 3 4 910 912 915 916 917"                                # then any other playlist_sb_ch*.txt
 ST_ORDER="5 6 7 8 911 913 914 918 919 920 912 1 2 3 4 910 915 916 917"  # chapters with no straightbet video first
 GPU_JOBS='text_qwen|read_hidden_lines|asr_voices|extract_home_voices|ocr_video|detect_tags|detect_states|run\.mjs detect'
@@ -56,7 +56,8 @@ lists_of() {          # a source's playlists in download / reading order
 ids_of() { cat $(lists_of "$1") | cut -d'|' -f1 | tr -d '\r' | awk 'NF && !seen[$0]++'; }
 read_ids() {          # the videos of a source that are read
   local n
-  if [ "$1" = sb ]; then ids_of sb; else for n in $READ_ST; do cut -d'|' -f1 "archive/playlist_st_ch$n.txt"; done | tr -d '' | awk 'NF && !seen[$0]++'; fi
+  if [ "$1" = sb ]; then ids_of sb; else for n in $READ_ST; do cut -d'|' -f1 "archive/playlist_st_ch$n.txt"; done | tr -d '
+' | awk 'NF && !seen[$0]++'; fi
 }
 src_of_chapter() {      # as rec_source.py: an event chapter from the story channel when it has a playlist there
   if [ "$1" -ge 900 ] && [ -f "archive/playlist_st_ch$1.txt" ]; then echo st; return; fi

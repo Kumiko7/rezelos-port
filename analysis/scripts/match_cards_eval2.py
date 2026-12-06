@@ -1,6 +1,7 @@
+import os
 """Evaluation of match_cards2.py (in-line frames, light calibrated, shift search) and wd-eva02 (match_wd.py)."""
 import json, re, os, numpy as np
-OUT = 'E:/Projects/rezelos/match_test/'
+OUT = os.environ.get('MATCH_TEST', 'archive/match_test').rstrip('/\\') + '/'
 J = lambda p: json.load(open(p, encoding='utf8'))
 lines = J(OUT + 'lines.json'); ids = [j['id'] for j in J(OUT + 'md_A.json') if j['id']] + ['']
 Z = np.load(OUT + 'cards2.npz'); METR = ['ncc_rect', 'ncc_fg', 'gmsd_rect', 'gms_fg', 'ssim_fg', 'grad_fg', 'rob_fg', 'gradb_fg', 'ncc+gradb']

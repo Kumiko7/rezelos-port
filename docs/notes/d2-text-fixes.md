@@ -1,6 +1,6 @@
 # D2 text fixes: diagnosis of the verifier's edit classes, guards, overlay, apply
 
-Status (2026-11-12): `analysis/scripts/verify_text.py` fixed and re-run over all chapter 0-1 lines (`--native`, 10 workers, 2,713 s: 4,449 verified, 1,116 corrected, 846 unresolved, 25 skipped; was 4,442 / 1,135 / 834 / 25). `analysis/scripts/text_fix.py` builds `archive/detect/text_fix.json`; `apply_detections.py` applies it. **1,045 lines changed `msg_text`**; 71 corrected lines wait for review (`archive/detect/text_review/`). Nothing committed. Scratch (samples, evidence, contact sheets): `C:\Users\edwin\AppData\Local\Temp\claude\f65cd2a248c9944a\3da6aa0e-849f-4170-95ca-2a7cc4320fe3\scratchpad\d2b\` (`sheets_old\` = diagnosis, `sheets_new\`, `sheets_all\` = after the fixes).
+Status (2026-11-12): `analysis/scripts/verify_text.py` fixed and re-run over all chapter 0-1 lines (`--native`, 10 workers, 2,713 s: 4,449 verified, 1,116 corrected, 846 unresolved, 25 skipped; was 4,442 / 1,135 / 834 / 25). `analysis/scripts/text_fix.py` builds `archive/detect/text_fix.json`; `apply_detections.py` applies it. **1,045 lines changed `msg_text`**; 71 corrected lines wait for review (`archive/detect/text_review/`). Nothing committed.
 
 ## 1. Diagnosis: what is wrong with the doubtful classes
 

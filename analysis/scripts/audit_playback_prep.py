@@ -11,7 +11,7 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(r"c:\Projects\rezelos")
+ROOT = Path(__file__).resolve().parents[2]
 SCEN = ROOT / "archive" / "scenario"
 ANNOT = ROOT / "archive" / "rebuild" / "annotated"
 DEFAULT_WORK = ROOT / "archive" / "work" / "flash_audit"

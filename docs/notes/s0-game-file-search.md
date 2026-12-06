@@ -50,4 +50,4 @@ Skit/BattleScenarioRead caches: no non-empty command. So the server donated char
 
 ## Verification status
 
-Verified by running: APK raw scans, the full 31,466-bundle sweep, the server field histogram, the grep of archive/server. Assumed: that metadata encryption explains the empty il2cpp hits; that skipped object types cannot carry scenario text. Scripts and output: `C:\Users\edwin\AppData\Local\Temp\claude\f65cd2a248c9944a\3da6aa0e-849f-4170-95ca-2a7cc4320fe3\scratchpad\s0_local\` (`scripts/`, `sweep_full.jsonl`).
+Verified by running: APK raw scans, the full 31,466-bundle sweep, the server field histogram, the grep of archive/server. Assumed: that metadata encryption explains the empty il2cpp hits; that skipped object types cannot carry scenario text.

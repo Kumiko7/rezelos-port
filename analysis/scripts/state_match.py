@@ -1,8 +1,9 @@
+import os
 """State matcher test: every pose of the card against the line's frames, inside the card's own mask, on log-luminance gradients
 (a background's light is a slow gain, which a log gradient does not see), so one render per model serves every background.
 Writes E:/.../match_test/st_scores.pkl: entry -> {'S': [metric][pose][frame], 'shift'}."""
 import json, os, pickle, sys, time, numpy as np, torch, torch.nn.functional as F
-OUT = 'E:/Projects/rezelos/match_test/'; SUF = os.environ.get('SUF', ''); D = 'cuda'; H, W = 208, 164; Y0, Y1 = 30, 192
+OUT = os.environ.get('MATCH_TEST', 'archive/match_test').rstrip('/\\') + '/'; SUF = os.environ.get('SUF', ''); D = 'cuda'; H, W = 208, 164; Y0, Y1 = 30, 192
 J = lambda p: json.load(open(p, encoding='utf8')); E = J(OUT + f'st_entries{SUF}.json'); frames = np.load(OUT + 'st_frames.npy', mmap_mode='r')
 jobs = {j['id']: j for j in J(OUT + f'md_S{SUF}.json')}
 OFF = float(os.environ.get('LOGOFF', 20))

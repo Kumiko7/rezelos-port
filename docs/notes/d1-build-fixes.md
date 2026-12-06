@@ -1,6 +1,6 @@
 # D1 build fixes (scratch-verified, not applied)
 
-The three structural defects from `d1-structure-triage.md` are fixed in the build scripts. Everything below was built and checked in a scratch tree (`C:\Users\edwin\AppData\Local\Temp\claude\f65cd2a248c9944a\3da6aa0e-849f-4170-95ca-2a7cc4320fe3\scratchpad\d1b\`). `archive/scenario`, `archive/rebuild/annotated` and `archive/detect` were not touched, nothing was refetched, no GPU run was made.
+The three structural defects from `d1-structure-triage.md` are fixed in the build scripts. Everything below was built and checked in a scratch tree. `archive/scenario`, `archive/rebuild/annotated` and `archive/detect` were not touched, nothing was refetched, no GPU run was made.
 
 ## Check totals, published vs scratch
 
@@ -247,14 +247,13 @@ So the roll-out needs `faces.json` re-keyed first; nothing else needs a detectio
 - c5 (brackets, `一`, Latin), `!?` width, c6 no-sighting lines, 1001 scene 20 and 1026 scene 24: untouched.
 - OCR-variant duplicates of one line (`どめこと？`/`どゆこと？`) are not merged; `same()` demands ratio 92 for lines under 10 characters.
 - Metadata carry in depth-first order (above).
-- `apply_voices.py` needs `pykakasi`, which the project's `.venv` lacks; it ran with the system Python 3.10 (`C:\Users\edwin\AppData\Local\Programs\Python\Python310\python.exe`, which also has `rapidfuzz`).
+- `apply_voices.py` needs `pykakasi`, which the project's `.venv` lacks; it ran with the system Python 3.10 (a Python 3.10 environment with `pykakasi` and `rapidfuzz`).
 
 ## Applying to `archive/` (once approved)
 
 Nothing below has been run. Decide first about the second roll-out finding (metadata of about 470 lines changes); the commands apply the build as the pipeline defines it.
 
 ```bash
-cd /c/Projects/rezelos
 # 0. keep what will be replaced (annotated is needed for the re-key; a commit is the better backup)
 cp -r archive/rebuild/annotated archive/backup/annotated_before_d1b
 cp -r archive/scenario archive/backup/scenario_before_d1b
@@ -263,7 +262,7 @@ cp archive/detect/faces.json archive/detect/faces_before_d1b.json
 # 1. rebuild into archive/scenario_build (overwritten), choices, voices
 .venv/Scripts/python.exe -I -X utf8 analysis/scripts/build_sections.py archive/scenario_build archive/build_report.json
 .venv/Scripts/python.exe -I -X utf8 analysis/scripts/minor_choices.py archive/scenario_build
-"C:/Users/edwin/AppData/Local/Programs/Python/Python310/python.exe" -I -X utf8 analysis/scripts/apply_voices.py archive/scenario_build archive/voice/asr_ch01.json archive/voice_report.json
+python -I -X utf8 analysis/scripts/apply_voices.py archive/scenario_build archive/voice/asr_ch01.json archive/voice_report.json
 
 # 2. publish (writes archive/scenario and archive/rebuild/annotated, backs up the OCR run)
 .venv/Scripts/python.exe -I -X utf8 analysis/scripts/finalize_rebuild.py archive/scenario_build

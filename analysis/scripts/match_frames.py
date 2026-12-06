@@ -1,8 +1,9 @@
+import os
 """Matcher experiment (docs/notes/match-algorithms.md): recording crops for the test lines, at the dump's scale.
-Writes E:/Projects/rezelos/match_test/{frames.npy,lines.json}: one row per line, frames at t+1.0 (the card detector's)
+Writes archive/match_test/{frames.npy,lines.json}: one row per line, frames at t+1.0 (the card detector's)
 and at t + g - offset for the motion grid g."""
 import json, subprocess, sys, collections, numpy as np, cv2
-OUT = 'E:/Projects/rezelos/match_test/'
+OUT = os.environ.get('MATCH_TEST', 'archive/match_test').rstrip('/\\') + '/'
 G = [0.2, 0.4, 0.6, 0.8, 1.0, 1.3, 1.6, 2.0, 2.5, 3.2, 4.0, 5.0]
 J = lambda p: json.load(open(p, encoding='utf8'))
 models = J('viewer/public/live2d/index.json')

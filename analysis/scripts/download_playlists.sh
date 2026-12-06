@@ -3,8 +3,8 @@
 # no normalising, no OCR (fetch_sb.sh does those for a chapter that is being processed). Re-runnable: files already
 # there are skipped. A video that fails is listed at the end and the rest go on.
 # usage: [MAXH=1920] analysis/scripts/download_playlists.sh <dir> <playlist>...
-#   straightbet8095: /e/Projects/rezelos/recordings_sb   (1080x1440 game screen, 60 fps)
-#   リゼロス　ストーリーなど: /e/Projects/rezelos/recordings_st   (phone screen, 60 fps; needs its own geometry)
+#   straightbet8095: archive/recordings_sb   (1080x1440 game screen, 60 fps)
+#   リゼロス　ストーリーなど: archive/recordings_st   (phone screen, 60 fps; needs its own geometry)
 # Throttled (sleeps between requests and videos). After ~200 unthrottled downloads on 2026-11-19 YouTube answered
 # "Sign in to confirm you're not a bot" for a few hours: on that answer the script waits 30 min and retries, and stops
 # after 3 such blocks in a row. MAXH caps the height (story channel 1920: ~0.7 GB/h instead of ~1.1 GB/h at 2400).

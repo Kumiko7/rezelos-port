@@ -1287,8 +1287,7 @@ The project is a git repository: code, docs, the scenario archive, the rebuild a
 
 ## Where everything lives
 
-All paths are under `C:\Projects
-ezelos`.
+All paths are relative to the repository root.
 
 | Path | Contents |
 | --- | --- |

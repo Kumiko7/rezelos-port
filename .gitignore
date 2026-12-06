@@ -2,8 +2,10 @@
 # detection results). Not tracked: the game's files and anything extracted or
 # regenerated from them, the recordings, raw caches, tools and build output.
 
-# environments, dependencies, build output
+# environments, dependencies, build output, local IDE / agent configs
 .venv/
+.claude/
+CLAUDE.md
 node_modules/
 viewer/dist*/
 __pycache__/
@@ -78,6 +80,9 @@ archive/detect/mtraj_*.json
 
 # D7 audio: decode-once log-mel cache of recordings and sources (audio_cache.py), regenerable
 archive/audio_cache/
+archive/match_cache/
+archive/match_test/
+archive/recordings_st/
 archive/work/
 archive/review_local/
 archive/review_test/

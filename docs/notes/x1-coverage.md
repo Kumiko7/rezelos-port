@@ -71,7 +71,7 @@ episode number).
 
 - **Playlists** (`map_sources.py --write-playlists`): `archive/playlist_sb_ch<N>.txt` for straightbet (chapter 2's
   kept as fetched), `archive/playlist_st_ch<N>.txt` for the story channel. 27 files, about 200 h in all.
-- **Downloads** (`analysis/scripts/download_playlists.sh`): originals only, to `E:\Projects\rezelos\recordings_sb`
+- **Downloads** (`analysis/scripts/download_playlists.sh`): originals only, to `archive/recordings_sb`
   and `recordings_st`. Nothing normalised or read. Order:
   1. straightbet's new chapters (about 23 h);
   2. the story channel's chapters with no straightbet video;

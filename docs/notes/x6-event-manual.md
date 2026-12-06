@@ -12,7 +12,7 @@ every judgement here. Each entry: what, why.
    (0.9) no longer counts. The check still catches broken detection (low scores). Judged on the bg.json rows of 911048 and
    911132: casino -> black -> village -> barrier -> sky; castle town -> street -> comedy room.
 2. **Frame store moved from E: to F:** (153 GB; E: had 55 GB, 911 needs about 110 GB). `archive/frames` is now a junction to
-   `F:\Projects\rezelos\c_moved\archive\frames`. E: has about 200 GB free again.
+   external archive storage.
 3. **Unplaced recordings (31 sections, found from `archive/event_report_st_chN.json`).** `event_cards.py` matched recordings
    against `archive/scenario`, which holds the rebuilt lines once a chapter is published (the match became circular and
    differed from the build that made the cards). It reads the raw server files (`build_sections.SERVER`) now. Recordings it

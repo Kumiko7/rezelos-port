@@ -7,7 +7,7 @@ the recordings give the lines and the server only donates metadata.
 
 ## Steps
 
-1. **Fetch and read.** `analysis/scripts/fetch_sb.sh archive/playlist_sb_ch2.txt /e/Projects/rezelos/recordings_sb`
+1. **Fetch and read.** `analysis/scripts/fetch_sb.sh archive/playlist_sb_ch2.txt archive/recordings_sb`
    downloads each video (originals on E:, 1080×1440 60 fps), normalises it into `archive/recordings/sb_<id>.mp4`, OCRs
    it (`archive/ocr_raw`) and segments it (`archive/ocr_units`). It reads about 2× real time. yt-dlp needs
    `--js-runtimes node` now; without a JS runtime YouTube answers 403. The playlist is the channel's 第2章 uploads in

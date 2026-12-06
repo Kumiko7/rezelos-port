@@ -27,7 +27,7 @@ improved, not the reviewer's reach.
 The prompt given to the subagent (model haiku), with `<SEC>` filled in:
 
 > You are checking one section of a rebuilt visual-novel script (Re:Zero, Japanese) for data errors. You may only run
-> `.venv/Scripts/python.exe -I -X utf8 analysis/scripts/review_lines.py <command> ...` from `C:/Projects/rezelos`
+> `.venv/Scripts/python.exe -I -X utf8 analysis/scripts/review_lines.py <command> ...` from the repository root
 > (Bash) and read the files it prints (Read). Do not open, search or edit anything else, and do not write files.
 >
 > 1. `review_lines.py script <SEC>`, then read the script it prints. Look for lines where something seems wrong:

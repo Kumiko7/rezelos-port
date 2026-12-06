@@ -1,6 +1,6 @@
 # D2 text verification: prototype (`analysis/scripts/verify_text.py`)
 
-Status: prototype, not applied. Nothing in `archive/scenario` or `archive/rebuild` was touched. Results for the evaluation sample are in `archive/detect/text_verify_sample.json` (keys `"<video>|<t>"`). Scratch files, frames and contact sheets are under `C:\Users\edwin\AppData\Local\Temp\claude\f65cd2a248c9944a\3da6aa0e-849f-4170-95ca-2a7cc4320fe3\scratchpad\d2\`.
+Status: prototype, not applied. Nothing in `archive/scenario` or `archive/rebuild` was touched. Results for the evaluation sample are in `archive/detect/text_verify_sample.json` (keys `"<video>|<t>"`).
 
 ## How it works
 

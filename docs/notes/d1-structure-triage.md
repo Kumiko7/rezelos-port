@@ -2,7 +2,6 @@
 
 Run on `archive/scenario` (ch000_s1 + ch001_s*, 35 sections, 6,474 lines) with the annotated copies in `archive/rebuild/annotated`.
 Checker: `analysis/scripts/check_structure.py` (`--sections`, `--json`, `-v` lists every offender). Nothing else was changed.
-Scratch material (frames, experiments): `C:\Users\edwin\AppData\Local\Temp\claude\f65cd2a248c9944a\3da6aa0e-849f-4170-95ca-2a7cc4320fe3\scratchpad\` (`d1\*.jpg` are 2x2 contact sheets of the choice while it is open, `exp\` the patched build).
 
 ## How the files encode structure (found by looking at data + master data)
 

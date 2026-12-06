@@ -1,7 +1,8 @@
+import os
 """Decisions from state_match.py's scores: trajectories (act from its start, held loop, face on the idle body), state and act labels,
 real-client truth, cross-recording agreement (くりあ / straightbet) against D6's own sightings."""
 import json, os, pickle, re, sys, collections, numpy as np
-OUT = 'E:/Projects/rezelos/match_test/'; SUF = os.environ.get('SUF', '')
+OUT = os.environ.get('MATCH_TEST', 'archive/match_test').rstrip('/\\') + '/'; SUF = os.environ.get('SUF', '')
 J = lambda p: json.load(open(p, encoding='utf8')); E = J(OUT + f'st_entries{SUF}.json'); R = pickle.load(open(OUT + os.environ.get('ST', f'st_scores{SUF}.pkl'), 'rb'))
 PO = {j['id']: j['poses'] for j in J(OUT + f'md_S{SUF}.json')}; IX = {}
 for c, P in PO.items():

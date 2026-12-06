@@ -15,7 +15,7 @@ DETECT = os.path.join(ROOT, 'archive', 'detect')
 FRAMES = os.path.join(ROOT, 'archive', 'frames')
 REF = os.path.join(ROOT, 'viewer', 'public', 'data', 'reference')
 DATA = os.path.join(ROOT, 'viewer', 'public', 'data')
-CACHE = os.environ.get('MATCH_CACHE', 'E:/Projects/rezelos/match_cache')
+CACHE = os.environ.get('MATCH_CACHE', os.path.join(ROOT, 'archive', 'match_cache'))
 PW, PH, CX, CY, CW, CH = 407, 540, 40, 80, 328, 416          # match_dump.js
 MOMENTS = (0.3, 0.5, 0.55, 0.8, 1.0, 1.1, 1.4, 1.5, 1.8, 2.0, 2.3, 3.0, 3.8, 4.8, 6.0, 7.5)    # frame_store.py's, s into the line
 

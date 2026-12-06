@@ -1,9 +1,10 @@
+import os
 """Matcher experiment, cards: every model x (default pose + held acts) against the test lines' frames, several metrics
 (docs/notes/match-algorithms.md). Global python (torch). Output E:/.../match_test/cards_<metric>.npy [line][frame k][model]
 is reduced to cards_scores.npz."""
 import json, glob, os, sys, numpy as np, torch, torch.nn.functional as F
 STAGE2 = True
-OUT = 'E:/Projects/rezelos/match_test/'
+OUT = os.environ.get('MATCH_TEST', 'archive/match_test').rstrip('/\\') + '/'
 J = lambda p: json.load(open(p, encoding='utf8'))
 lines = J(OUT + 'lines.json'); jobs = [j for j in J('viewer/public/data/md_A.json')]
 D = 'cuda'; H, W = 416, 328

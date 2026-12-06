@@ -24,7 +24,7 @@ import client_frames  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 CAPS = os.path.join(ROOT, 'archive', 'client_caps')
-ADB = [r'C:\Program Files\BlueStacks_nxt\HD-Adb.exe', '-s', 'emulator-5554']
+ADB = [os.environ.get('ADB', 'adb'), '-s', os.environ.get('ADB_SERIAL', 'emulator-5554')]
 LOG = os.path.join(CAPS, 'server_log.jsonl')
 CHUNK = 175                                          # seconds per screenrecord file (limit 180)
 OVERLAP = 30                                         # seconds the next chunk starts before this one ends (the loop can block ~15 s)

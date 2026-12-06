@@ -4,7 +4,7 @@
 # Only the per-video steps; the whole-set steps of process_sb.sh (movie matches, clip subtitles,
 # scene cards) are run by hand per chapter, since they rewrite files the published chapters read.
 # usage: analysis/scripts/fetch_sb.sh <playlist> <download dir>   (from the project root)
-# e.g.   analysis/scripts/fetch_sb.sh archive/playlist_sb_ch2.txt /e/Projects/rezelos/recordings_sb
+# e.g.   analysis/scripts/fetch_sb.sh archive/playlist_sb_ch2.txt archive/recordings_sb
 set -e
 export PYTHONIOENCODING=utf-8
 list=$1; dir=$2

@@ -1,6 +1,7 @@
+import os
 """Decisions of the motion matchers (match_motions.py, wd-eva02) against the calibration truth, the manual data and D6."""
 import json, pickle, re, os, numpy as np, collections
-OUT = 'E:/Projects/rezelos/match_test/'
+OUT = os.environ.get('MATCH_TEST', 'archive/match_test').rstrip('/\\') + '/'
 J = lambda p: json.load(open(p, encoding='utf8')); lines = J(OUT + 'lines.json'); M = pickle.load(open(OUT + '' + os.environ.get('MS', 'motion_scores3.pkl') + '', 'rb'))
 METR = ['ncc', 'ncc_fg', 'ncc_disc', 'gmsd_rect', 'gmsd_fg', 'gms_fg', 'gms_disc', 'grad_fg', 'grad_disc', 'rob_fg', 'rob_disc', 'gms_disc_nui', 'rob_disc_nui', 'gradface', 'comb', 'gmsd_face', 'gmsd_face_nui', 'gmsd_blur', 'ssim_face', 'gmsd_disc']
 WF = np.load(OUT + 'wd_frames.npy', mmap_mode='r'); JC = {(j['bgs'][0], j['id']): j for j in J('viewer/public/data/md_C.json')}; WC = {}

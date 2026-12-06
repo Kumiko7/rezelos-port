@@ -105,7 +105,7 @@ Other contradictions of the wiki:
 
 ## 4. Samples looked at (my reading is a candidate; the arrows and the bar are the evidence)
 
-Sheets, panel at 0.5x, offsets 0.5 s to 10 s from the line: all in `C:\Projects\rezelos\archive\detect\choices_wiki_sheets\`.
+Sheets, panel at 0.5x, offsets 0.5 s to 10 s from the line: all in `archive/detect/choices_wiki_sheets/`.
 - points missing: `missing_1014_3_yobitomeru.png` (viewed: 勇気 0 to 10 after 呼び止める; arrows ノリ up and 魅力 down while 期待する is selected).
 - ours part of the wiki's value (−2): `partial_minus2_1014_21.png`, `_1009_12.png`, `_1042_8.png` (generated, arrow detector agrees; not viewed).
 - conflict: `conflict_1021_41.png` (viewed, above), `conflict_1003_16.png`, `_1004_49.png`, `_1002_206.png`, `_1024_11.png` (not viewed).

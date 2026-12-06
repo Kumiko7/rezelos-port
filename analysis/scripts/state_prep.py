@@ -1,7 +1,8 @@
+import os
 """State matcher test (docs/notes/match-algorithms.md): the entries, the render job and the recording frames.
 state_prep.py  -> E:/.../match_test/st_entries.json, st_frames.npy, viewer/public/data/md_S.json (run.mjs detect matchdump=md_S.json)"""
 import json, re, collections, numpy as np, cv2
-OUT = 'E:/Projects/rezelos/match_test/'
+OUT = os.environ.get('MATCH_TEST', 'archive/match_test').rstrip('/\\') + '/'
 J = lambda p: json.load(open(p, encoding='utf8')); models = J('viewer/public/live2d/index.json')
 RT = [0.1, 0.3, 0.5, 0.8, 1.1, 1.5, 2.0, 2.6, 3.4, 4.5]
 E = []

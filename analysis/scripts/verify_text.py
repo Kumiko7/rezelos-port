@@ -85,7 +85,7 @@ G_SB = Geom(814 / 1080, 0.75, 0.0, 0.0, 'crop=814:1080:552:0')  # sb_* normalise
 G_KURIA = Geom(0.75, 0.75, 3.0, 0.0, 'crop=814:1080:552:0')
 
 
-REC_ST = 'E:/Projects/rezelos/recordings_st'
+REC_ST = os.environ.get('REZELOS_REC_ST', os.path.join(ROOT, 'archive', 'recordings_st'))
 _ST = {}
 
 
@@ -111,7 +111,7 @@ def geometry(video, native):
     return G_KURIA
 
 
-REC_SB_LATER = 'E:/Projects/rezelos/recordings_sb'     # chapters 2 on: the originals stay on E: (batch.sh SB_DIR)
+REC_SB_LATER = os.environ.get('REZELOS_REC_SB', os.path.join(ROOT, 'archive', 'recordings_sb'))
 
 
 def video_path(video, native):

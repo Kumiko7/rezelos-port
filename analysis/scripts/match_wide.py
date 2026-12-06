@@ -1,8 +1,9 @@
+import os
 """Matcher experiment, motions/faces: every act of the line's card (poses at the frame's own game time), the idle loop and
 the held poses, under several metrics (docs/notes/match-algorithms.md). Global python (torch).
 Writes E:/.../match_test/motion_scores3.pkl: line -> {acts, g, S [metric][act][frame], L [metric][phase][frame], H [metric][act][frame]}"""
 import json, os, pickle, numpy as np, torch, torch.nn.functional as F
-OUT = 'E:/Projects/rezelos/match_test/'
+OUT = os.environ.get('MATCH_TEST', 'archive/match_test').rstrip('/\\') + '/'
 J = lambda p: json.load(open(p, encoding='utf8'))
 lines = J(OUT + 'lines.json'); jobs = {(j['bgs'][0], j['id']): j for j in J('viewer/public/data/md_C.json')}
 D = 'cuda'; H, W = 416, 328

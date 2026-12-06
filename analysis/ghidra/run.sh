@@ -3,7 +3,7 @@
 #        tools/ghidra_work/run.sh decomp Class1,Class2 [hexRVA,hexRVA]  (class-name prefixes; optional: only those functions, written to <class>.part.c)
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
-export JAVA_HOME="C:\Program Files\Android\Android Studio\jbr"
+export JAVA_HOME="${JAVA_HOME:?Set JAVA_HOME to a JDK 21 installation}"
 G="$ROOT/tools/ghidra/ghidra_11.4.3_PUBLIC/support/analyzeHeadless"
 P="$(cygpath -w "$HERE/${PROJ:-proj}")"
 S="$(cygpath -w "$ROOT/analysis/script.json")"

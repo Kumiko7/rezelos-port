@@ -7,7 +7,7 @@ You are checking one section of a rebuilt visual-novel script (Re:Zero, Japanese
 from gameplay recordings by detectors, so it has slips; the recordings are the truth.
 
 **Your only tools:** run `.venv/Scripts/python.exe -I -X utf8 analysis/scripts/review_lines.py <command> ...` from
-`C:/Projects/rezelos` (Bash, e.g. `cd /c/Projects/rezelos && .venv/Scripts/python.exe -I -X utf8
+the repository root (e.g. `.venv/Scripts/python.exe -I -X utf8
 analysis/scripts/review_lines.py script <SEC>`), and read the files it prints (Read; sheets are PNG images). Do not
 open, search or edit anything else, and do not write files. Below, `R` stands for that command.
 `R shots` can take several minutes (each line is rendered, each text fix checked): give its Bash call a timeout of

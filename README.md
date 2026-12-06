@@ -100,4 +100,4 @@ Requirements (only for modifying source code or re-running pipeline scripts, not
   .venv/Scripts/python.exe -I -X utf8 analysis/scripts/apply_detections.py
   .venv/Scripts/python.exe -I -X utf8 viewer/tools/build_data.py
   ```
-- Raw gameplay videos, extracted frame packs, video proxies, and detection caches are excluded from Git and stored on external archive storage (`F:\Projects\rezelos\`, linked via NTFS junctions in `archive/`).
+- Raw gameplay videos, extracted frame packs, video proxies, and detection caches are excluded from Git and stored outside the repository (or linked into `archive/` via symlinks/junctions).
