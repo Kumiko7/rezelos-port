@@ -43,8 +43,13 @@ export class Progression {
   }
 
   condMet(c) {
-    // 「…の鍵を所持する」: a section key (event or exchange). None of the choice keys is one, so it stays locked
-    if (c.key) return Object.entries(this.data.keys).some(([kid, k]) => this.p.keys[kid] && k.name && c.key.includes(k.name));
+    // 「…の鍵を所持する」: a section key (event or medal exchange). If a choice key has that name, require it;
+    // otherwise it came from the medal shop / event exchange which the viewer has none of, so count it as met
+    // (the section's other story-route condition still gates it: s4411, s5111, s5211, s5311, s5312).
+    if (c.key) {
+      const match = Object.entries(this.data.keys).filter(([, k]) => k.name && c.key.includes(k.name));
+      return !match.length || match.some(([kid]) => this.p.keys[kid]);
+    }
     if (!c.any) return true;
     if (!c.any.length) return true;
     return c.any.some(r => this.refMet(r));
@@ -165,9 +170,20 @@ export class Progression {
     const route = this.endRoute(section, lastLine, played);
     const routes = this.p.routes[sid] ||= [];
     if (route && !routes.includes(route)) routes.push(route);
+    const seen = new Set([...played, lastLine?._src?.scene].filter(x => x != null));
     const got = [];
     for (const [kid, k] of Object.entries(this.data.keys)) {
-      const mine = k.challenge ? k.challenge.section === sid : k.section === sid && k.type >= 7;
+      let mine = false;
+      if (k.challenge) {
+        const ch = k.challenge;
+        mine = ch.section === sid
+          && (ch.scene == null || seen.has(ch.scene))
+          && (ch.notScene == null || !seen.has(ch.notScene));
+      } else if (k.section === sid && k.type >= 7 && !k.unplaced) {
+        // Medal-exchange keys have no shop in the viewer: grant when clearing a run that visited the locked choice's scene.
+        const srcScene = k.source ? k.source % 10000 : null;
+        mine = srcScene == null || !seen.size || seen.has(srcScene);
+      }
       if (mine && !this.p.keys[kid]) { this.p.keys[kid] = true; got.push(k); }
     }
     this.save();

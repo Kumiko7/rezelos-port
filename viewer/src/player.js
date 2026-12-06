@@ -358,15 +358,21 @@ export class Player extends EventTarget {
       this.swapping = null;
       const id = ids[0], m = motions[0]?.trim();
       await withMotions(f => st.swapCharacter(ids, f), () => {
-        if (id && line._src.state) {
+        if (ids.length > 1) {
+          // Multi-card cast: play each slot's own motion (works for duplicate IDs like 3x majyu_monkey01)
+          ids.forEach((cid, i) => {
+            const mi = motions[i]?.trim();
+            if (mi) st.playMotion(mi, i);
+          });
+        } else if (id && line._src.state) {
           // the face / motion matcher decided the line (matcher_rules.py): `motion` is what starts here, empty while the
           // picture stays; a new card with nothing named takes its idle pose
-          if (m) st.playMotion(m);
-          else if (id !== before) st.playMotion(`AC_${id}__default`);
+          if (m) st.playMotion(m, 0);
+          else if (id !== before) st.playMotion(`AC_${id}__default`, 0);
         } else if (id && seen && line._src.card) {
-          if (line._src.card_motion && m) st.playMotion(m);
-          else if (line._src.card_idle || id !== before) st.playMotion(`AC_${id}__default`);
-        } else if (id && m) st.playMotion(m);
+          if ((line._src.card_motion || line._src.shown === 'override') && m) st.playMotion(m, 0);
+          else if (line._src.card_idle || id !== before) st.playMotion(`AC_${id}__default`, 0);
+        } else if (id && m) st.playMotion(m, 0);
       });
     } else if (seen) {
       // detected from the recording (detect.js): who is on screen, and the motion it starts
@@ -385,7 +391,7 @@ export class Player extends EventTarget {
       await this.swapping;
       this.swapping = null;
       await withMotions(f => st.swapCharacter(ids, f),
-        () => ids.forEach((id, i) => { if (motions[i]?.trim()) st.playMotion(motions[i]); }));
+        () => ids.forEach((id, i) => { if (motions[i]?.trim()) st.playMotion(motions[i], i); }));
     } else {
       // the card shows the speaking character; narration and unknown speakers keep the current one
       const to = speaker || (!st.current && chars.length && line.msg_character && line.msg_character !== '???' ? chars[0] : null);
@@ -397,7 +403,7 @@ export class Player extends EventTarget {
     }
     // the option layer (a collar off, 2026-11-24): every option name in the line's motion entries, whatever the branch
     // above played of the act (a rebuilt line with no detected act plays the idle pose and would drop it)
-    motions.forEach(m => st.playOptions(m));
+    motions.forEach((m, i) => st.playOptions(m, i));
 
     if (st.pendingBg) await st.swapCharacter(st.cast.map(c => c.id));     // no branch above swapped: the dissolve for the background
     await sleep(CARD_IN * 1000 / this.timeScale);
@@ -439,7 +445,13 @@ export class Player extends EventTarget {
     if (!rebuilt) {
       // talk_chara: a 1 in entry i makes card i mouth the line (ADVUtil.PlayLipMotion)
       const talk = (line.talk_chara || '').split('\n');
-      if (!voiced) st.cast.forEach((c, i) => { if (talk[i]?.trim() === '1') st.talkText(body.text.length, c.id); });
+      if (!voiced) st.cast.forEach((c, i) => { if (talk[i]?.trim() === '1') st.talkText(body.text.length, c.id, i); });
+    } else if (!voiced && st.cast.length > 1 && line.msg_character) {
+      // Multi-card rebuilt lines: all cast slots matching the speaker's family (or all identical-model copies) mouth
+      const allSame = st.cast.every(c => c.id === st.cast[0].id);
+      st.cast.forEach((c, i) => {
+        if ((speaker && family(speaker) === family(c.id)) || allSame) st.talkText(body.text.length, c.id, i);
+      });
     } else if (!voiced && speaker && st.current && family(speaker) === family(st.current.id)) st.talkText(body.text.length);
 
     // typewriter: TextSpeed*10 chars/s (full voice: middle*7), scaled by the speed mode

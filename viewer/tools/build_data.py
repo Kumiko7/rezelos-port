@@ -123,6 +123,24 @@ def progression(base, rebuilt):
     for x in base['AdventureChallenge']:
         sections.setdefault(x['section_id'], {'all': []}).setdefault('challenges', []).append(
             {'id': x['id'], 'text': x['text'], 'key': x['prize']['prize_id'] if x['prize']['type'] == 7 else None})
+    # Multi-route AdventureChallenges (the server evaluated these; the client master data only carries the section id
+    # and Japanese text). Each entry names the scene num played in that section that satisfies the challenge, plus an
+    # optional scene that must NOT have been entered (20121: 「ある人」= Emilia at sid=129 opt 0 stays in 52 -> 51,
+    # whereas opt 1 enters 7010 IFルート：ロズワール). Single-route challenges need no entry: any clear satisfies them.
+    challenge_scenes = {
+        10012: {'scene': 16},                      # 1001: ラムと出会う (本編：ラムVer.)
+        10192: {'scene': 19},                      # 1010: ユリウスと出会う (本編：ユリウスVer.)
+        10194: {'scene': 18},                      # 1010: ミミと出会う (本編：ミミVer.)
+        10193: {'scene': 17},                      # 1019: フェリスと出会う (本編：ヴィルヘルムVer.)
+        20121: {'scene': 52, 'notScene': 7010},    # 2012: 褒美に「ある人」を選ぶ (欲を優先 -> エミリアたん)
+        30211: {'scene': 6030},                    # 3021: オットーに頼る (本編：オットーver.)
+        30212: {'scene': 8030},                    # 3021: リカードたちに頼る (本編：リカードver.)
+        60422: {'scene': 1030},                    # 6042: エルザの仕事を手伝うことを申し出る (本編：エルザ)
+        60424: {'scene': 1030},                    # 6042: エルザと屋敷に向かう (本編：エルザ)
+        60423: {'scene': 2040},                    # 6042: フェリスを追いかける (本編：フェリス)
+        60425: {'scene': 2040},                    # 6042: フェリスとレムについて話す (本編：フェリス)
+        60426: {'scene': 40},                      # 6042: ベアトリスと同じ部屋で休む (本編：ベアトリス)
+    }
     keys = {}
     for k in base['AdventureScenarioBranchCondition']:
         src_sec = k['scene_id'] // 10000
@@ -138,7 +156,8 @@ def progression(base, rebuilt):
         ch = challenge.get(k['id'])
         keys[k['id']] = {'name': k.get('key_name', ''), 'how': k['unlock_condition'], 'type': k['unlock_type'],
                          'source': k['scene_id'], 'section': src_sec, 'target': target,
-                         'challenge': {'id': ch['id'], 'section': ch['section_id'], 'text': ch['text']} if ch else None}
+                         'challenge': ({'id': ch['id'], 'section': ch['section_id'], 'text': ch['text'],
+                                        **challenge_scenes.get(ch['id'], {})} if ch else None)}
         # a stat condition (「ノリ 75以上で選択可能」, unlock_type 2): [memory point index, value], met from the player's points
         ms = re.match(r'\s*(知力|知識|勇気|ノリ|魅力)\s*(\d+)以上', k['unlock_condition'] or '')
         if ms:
@@ -237,6 +256,8 @@ def progression(base, rebuilt):
     unplaced = sorted(kid for kid, k in keys.items() if k['type'] >= 7 and k['section'] in end_routes
                       and not any(kid in (v if isinstance(v, list) else [v])
                                   for o in locks.get(k['section'], {}).values() for v in o.values()))
+    for kid in unplaced:
+        keys[kid]['unplaced'] = True
     print(f"progression: {len(sections)} sections ({len(unresolved)} conditions unresolved), {len(keys)} keys, "
           f"{sum(len(v) for v in locks.values())} locked choices, {sum(len(v) for v in key_lines.values())} key lines, "
           f"{len(no_end)} route conditions no END reaches, {len(unplaced)} keys locking nothing")

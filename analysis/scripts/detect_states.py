@@ -137,11 +137,11 @@ def corr(G, M, t):                # the whole card's gradient correlation, t [2]
     return (G.reshape(n, -1) @ T) / ((G ** 2).sum((1, 2, 3)) * (M.reshape(n, -1) @ (t ** 2).sum(0).reshape(-1))).sqrt().clamp(min=1e-9)
 
 
-def gmsd(G, M, mr, t, C=0.0004):  # -(gradient-magnitude similarity deviation) of card plus face
+def gmsd(G, M, mr, t, fm=face, C=0.0004):  # -(gradient-magnitude similarity deviation) of card plus face
     mt = (t ** 2).sum(0, keepdim=True)[None].sqrt()
     q = (2 * mr * mt + C) / (mr * mr + mt * mt + C)
     out = 0
-    for w in (M, M * face[:, :, Y0:Y1]):
+    for w in (M, M * fm[:, :, Y0:Y1]):
         s = w.sum((2, 3)).clamp(min=1)
         mu = (q * w).sum((2, 3)) / s
         out = out - (((q * q * w).sum((2, 3)) / s - mu ** 2).clamp(min=0).sqrt())[:, 0]
@@ -167,8 +167,8 @@ def search(G, M, t, RY, RX, w=1):
     return torch.cat(out)
 
 
-def face_search(G, M, t):
-    return search(G, M, t, 12, 14, face[:, :, Y0:Y1]).amax((2, 3))
+def face_search(G, M, t, fm=face):
+    return search(G, M, t, 12, 14, fm[:, :, Y0:Y1]).amax((2, 3))
 
 
 def shift_of(G, M, t):            # the card's shift on one frame
@@ -205,6 +205,12 @@ class Model:
         render([js, jx])
         self.P, self.PX, self.jx = js['poses'], jx['poses'], jx
         self.G, self.M = load(js)
+        m_avg = self.M.mean(0, keepdim=True)
+        if (m_avg * face[:, :, Y0:Y1]).sum() < 0.25 * m_avg.sum():
+            self.fm = torch.zeros(1, 1, H, W, device=D)
+            self.fm[:, :, Y0:Y1, 16:148] = 1
+        else:
+            self.fm = face
         self.mr = (self.G ** 2).sum(1, keepdim=True).sqrt()
         d = collections.defaultdict(dict)
         for k, p in enumerate(self.P):
@@ -216,7 +222,7 @@ class Model:
         for (k, n), (g, ix) in self.ix.items():
             rep.setdefault(st(n), int(ix[-1] if k == 'A' else ix[len(ix) // 4]))
         ns = list(rep)
-        g = (self.G[[rep[n] for n in ns]] * face[:, :, Y0:Y1]).reshape(len(ns), -1)
+        g = (self.G[[rep[n] for n in ns]] * self.fm[:, :, Y0:Y1]).reshape(len(ns), -1)
         g = g / g.norm(dim=1, keepdim=True).clamp(min=1e-9)
         c = (g @ g.T).cpu().numpy()
         self.eq = {(a, b) for i, a in enumerate(ns) for j, b in enumerate(ns) if i == j or c[i, j] > ALIKE}
@@ -241,7 +247,7 @@ class Model:
 
     def first(self, t, r, off):
         """t [k][2][H][W] shifted; r seconds into the line"""
-        S = torch.stack([gmsd(self.G, self.M, self.mr, q[:, Y0:Y1]) for q in t], 1).cpu().numpy()
+        S = torch.stack([gmsd(self.G, self.M, self.mr, q[:, Y0:Y1], self.fm) for q in t], 1).cpu().numpy()
         h, k = {}, np.arange(len(r))
         for (kind, n), (g, ix) in self.ix.items():
             if kind == 'A':
@@ -295,7 +301,7 @@ class Model:
             return e
         q = [k for k in range(len(r)) if r[k] >= .8] or [len(r) - 1]
         q = [q[k] for k in sorted({int(round(x * (len(q) - 1))) for x in (.1, .35, .65, .9)})]
-        s = self.by(face_search(self.G, self.M, t0[q]).cpu().numpy(), self.sn)
+        s = self.by(face_search(self.G, self.M, t0[q], self.fm).cpu().numpy(), self.sn)
         o = sorted(s.items(), key=lambda x: -x[1])
         top, fit = o[0]
         lead = fit - next((v for n, v in o[1:] if not self.same(top, n)), fit - 1)
@@ -307,7 +313,7 @@ class Model:
             return {**e, 'how': 'empty'}
         GX, MX = self.combos()
         if GX is not None:
-            f = self.by(face_search(GX, MX, t0[q]).cpu().numpy(), self.cf)
+            f = self.by(face_search(GX, MX, t0[q], self.fm).cpu().numpy(), self.cf)
             oc = sorted(f.items(), key=lambda x: -x[1])
             if oc[0][1] > fit + COMBO_GAIN:
                 c, cfit = oc[0]

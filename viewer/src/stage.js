@@ -614,35 +614,43 @@ export class Stage {
   }
 
   // a model in slot `slot` of an n-card cast: its single-card placement, scaled by the slot's scale about
-  // (panel centre, pivotY) and moved by the slot's x offset
+  // (panel centre, pivotY) and moved by the slot's x offset (with optional per-n multi-card overrides)
   place(m = this.current?.model, id = this.current?.id, slot = 0, n = 1) {
     if (!m) return;
     const c = this.placementClient[id] || this.placement[family(id)] || this.card;
     const [x, s] = SLOTS[Math.min(Math.max(n, 1), 3)][slot] || [16, 1];
     const f = this.frame;
-    m.scale.set(c.height / m.internalModel.originalHeight * s);
+    const ov = n > 1 && c.multi?.[n];
+    const height = ov ? ov.height : c.height * s;
+    const top = ov ? ov.top : f.pivotY + (c.top - f.pivotY) * s;
+    const cx = ov ? W / 2 + x * f.ppu : W / 2 + (c.centerX - W / 2) * s + x * f.ppu;
+    m.scale.set(height / m.internalModel.originalHeight);
     m.anchor.set(0.5, 0);
-    m.position.set(W / 2 + (c.centerX - W / 2) * s + x * f.ppu, f.pivotY + (c.top - f.pivotY) * s);
+    m.position.set(cx, top);
   }
 
-  // the card a motion belongs to (AC_<id>_...), else the first one
-  cardFor(name) {
+  // the card a motion belongs to (slot when given and matching, else AC_<id>_..., else the first one)
+  cardFor(name, slot = null) {
     const low = (name || '').trim().toLowerCase();
+    if (slot != null && this.cast[slot]) {
+      const c = this.cast[slot];
+      if (!low || low.startsWith(`ac_${c.id.toLowerCase()}_`)) return c;
+    }
     return this.cast.find(c => low.startsWith(`ac_${c.id.toLowerCase()}_`)) || this.current;
   }
 
   // one character's motion entry: names separated by commas, each to its layer (Motion.PlayMotion; the face layer is
   // cleared first and set again only by a face_* name in the entry)
   // the option names of a motion entry alone (player.js plays them on every line, beside whatever act it chose)
-  playOptions(entry) {
+  playOptions(entry, slot = null) {
     for (const n of (entry || '').split(',').map(s => s.trim()).filter(s => /option/i.test(s)))
-      this.cardFor(n)?.model?.animator?.playOption(n);
+      this.cardFor(n, slot)?.model?.animator?.playOption(n);
   }
 
-  playMotion(name) {
+  playMotion(name, slot = null) {
     if (!name) return;
     const names = name.split(',').map(s => s.trim()).filter(Boolean);
-    const anim = this.cardFor(names[0])?.model?.animator;
+    const anim = this.cardFor(names[0], slot)?.model?.animator;
     if (!anim) return;
     const hasFace = names.some(n => /_face_/i.test(n) && !/option/i.test(n));
     const hasAct = names.some(n => !/_face_/i.test(n) && !/option/i.test(n));
@@ -656,8 +664,9 @@ export class Stage {
 
   // unvoiced speech: LipMotion.PlayForText talks for CalcTalkTime = max(chars*0.1, 0.5) / ADVPlayer.GetTimeScale seconds
   // of game time (WaitForSeconds): the speed mode's time scale divides it, so at x5 the mouth moves a fifth as long
-  talkText(chars, id = null) {
-    const c = id ? this.cast.find(x => x.id === id) : this.current;
+  talkText(chars, id = null, slot = null) {
+    const c = (slot != null && this.cast[slot]) ? this.cast[slot]
+      : (id ? this.cast.find(x => x.id === id) : this.current);
     c?.model?.animator?.startTalk(talkTime(chars, this.timeScale || 1));
   }
 

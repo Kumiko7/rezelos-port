@@ -30,6 +30,38 @@ def canvas(moc):
     return dict(ppu=ppu, ox=ox, oy=oy, w=w, h=h)
 
 
+# Perspective camera distance to z=0 (Unity default main camera at z = -10). Models with non-zero CH_top.z
+# (daphne01 z=-5.30, petelgeuse_undead01/02 z=-3.75, majyu_monkey_boss01 z=-1.73, tarco_beast01 z=+3.91,
+# octopus01/shark01/torgaprios01/whitewhale02 z=+4.07) project onto the screen at scale D_CAM / (D_CAM + z).
+D_CAM = 10.0
+
+# Real-gameplay placement overrides (2026-12-06): 15 models whose live ADV framing differs from raw ac_base
+# (either perspective CH_top.z fine-tuning or Sega scenario-level :pos:offset:scale parameters), plus multi-card
+# overrides where Sega used non-default vertical framing / scale (majyu_monkey01 x2/x3, witchcult01 x3).
+# Fitted by multi-pose masked gradient correlation against frame_store recordings (cc 0.24..0.81 vs ~0.00 before).
+OVERRIDES = {
+    'majyu_monkey01': {
+        'height': 1750.0, 'top': 11.2, 'centerX': 551.6,
+        'multi': {'2': {'height': 1500.0, 'top': 124.0}, '3': {'height': 1250.0, 'top': 332.6}},
+    },
+    'majyu_monkey_boss01':   {'height': 2400.0, 'top': 85.1,   'centerX': 539.0},
+    'edoww01':               {'height': 2500.0, 'top': 219.1,  'centerX': 556.0},
+    'echidna_valentine01':   {'height': 3655.0, 'top': 97.1,   'centerX': 568.3},
+    'typhon01':              {'height': 2284.0, 'top': 311.7,  'centerX': 539.9},
+    'pack_costume01':        {'height': 1141.0, 'top': 459.6,  'centerX': 551.2},
+    'daphne01':              {'height': 3666.0, 'top': 107.2,  'centerX': 538.8},
+    'petelgeuse_undead01':   {'height': 2000.0, 'top': -187.3, 'centerX': 495.4},
+    'petelgeuse_undead02':   {'height': 2000.0, 'top': -187.3, 'centerX': 495.4},
+    'tarco_beast01':         {'height': 1960.0, 'top': 361.1,  'centerX': 542.3},
+    'octopus01':             {'height': 1000.0, 'top': 138.4,  'centerX': 535.0},
+    'churro01':              {'height': 2250.0, 'top': 283.5,  'centerX': 478.7},
+    'madara01':              {'height': 2240.0, 'top': 302.2,  'centerX': 537.1},
+    'madara_summon01':       {'height': 2240.0, 'top': 302.2,  'centerX': 542.4},
+    'priscilla_halloween01': {'height': 2992.0, 'top': 363.5,  'centerX': 595.2},
+    'witchcult01':           {'multi': {'3': {'height': 2040.0, 'top': 345.0}}},
+}
+
+
 def ch_top(prefab):
     env = UnityPy.load(prefab)
     objs = {o.path_id: o for o in env.objects}
@@ -40,14 +72,15 @@ def ch_top(prefab):
         g = objs.get(d['m_GameObject']['m_PathID'])
         if g and g.read_typetree()['m_Name'] == 'CH_top':
             p, s = d['m_LocalPosition'], d['m_LocalScale']
-            return dict(x=p['x'], y=p['y'], scale=s['y'], scale_x=s['x'])
+            return dict(x=p['x'], y=p['y'], z=p['z'], scale=s['y'], scale_x=s['x'])
     return None
 
 
 def card_units(c, t):
-    return (t['scale'] * c['h'] / c['ppu'],
-            t['y'] + t['scale'] * c['oy'] / c['ppu'],
-            t['x'] + t['scale'] * (c['w'] / 2 - c['ox']) / c['ppu'])
+    zs = D_CAM / (D_CAM + t.get('z', 0.0))
+    return (zs * t['scale'] * c['h'] / c['ppu'],
+            zs * (t['y'] + t['scale'] * c['oy'] / c['ppu']),
+            zs * (t['x'] + t['scale'] * (c['w'] / 2 - c['ox']) / c['ppu']))
 
 
 def main():
@@ -82,10 +115,16 @@ def main():
     for f, p, m in sorted(rows, key=lambda r: -r[1]['score']):
         print(f"{f:12s} {p['score']:5.3f} {p['height']:8.0f} {K * m['height_u']:8.0f} {p['top']:7.1f} {Y0 - K * m['top_u']:7.1f} "
               f"{p['centerX']:8.1f} {X0 + K * m['centre_u']:8.1f}")
-    json.dump({'K': K, 'X0': X0, 'Y0': Y0, 'fitted_on': [f for f, _, _ in rows],
-               'models': {cid: {'height': round(K * m['height_u'], 1), 'top': round(Y0 - K * m['top_u'], 1),
-                                'centerX': round(X0 + K * m['centre_u'], 1), 'ch_top': [m['x'], m['y'], m['scale']]}
-                          for cid, m in out.items()}},
+    models_out = {}
+    for cid, m in out.items():
+        entry = {'height': round(K * m['height_u'], 1), 'top': round(Y0 - K * m['top_u'], 1),
+                 'centerX': round(X0 + K * m['centre_u'], 1), 'ch_top': [m['x'], m['y'], m['scale']]}
+        if abs(m.get('z', 0.0)) > 1e-4:
+            entry['ch_top'].append(m['z'])
+        if cid in OVERRIDES:
+            entry.update(OVERRIDES[cid])
+        models_out[cid] = entry
+    json.dump({'K': K, 'X0': X0, 'Y0': Y0, 'fitted_on': [f for f, _, _ in rows], 'models': models_out},
               open(os.path.join(l2d, 'placement_client.json'), 'w', encoding='utf-8'), indent=1)
 
 
