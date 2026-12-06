@@ -555,11 +555,21 @@ export class Player extends EventTarget {
       this.pendingGain = null;
       const routeToast = this.pendingRoute;
       this.pendingRoute = null;
+      const holdCancel = { stop: false };
+      let wakeHold = null;
+      const onHoldTap = () => { holdCancel.stop = true; wakeHold?.(); };
+      this.wake = onHoldTap;
+      const holdWait = new Promise(r => {
+        wakeHold = r;
+        sleep(CHOICE_HOLD * 1000 / this.timeScale).then(r);
+      });
       await Promise.all([
-        sleep(CHOICE_HOLD * 1000 / this.timeScale),
-        this.gainPoints(gain),
-        routeToast ? this.showRouteChange(routeToast, token) : null,
+        holdWait,
+        this.gainPoints(gain, holdCancel),
+        routeToast ? this.showRouteChange(routeToast, token, holdCancel) : null,
       ]);
+      if (this.wake === onHoldTap) this.wake = null;
+      if (token !== this.token) return null;
       this.cardBefore = st.current?.id;
       this.swapping = st.cardReturn(card);
       return this.nextOf(line, pick);
@@ -1039,7 +1049,7 @@ export class Player extends EventTarget {
   // A choice's reward on the points bar (02 10:02.0-10:03.6, during the blurred hold): each
   // changed value pops an adv_get_point_cell (+N with its arrow and sparkles), rolls its number
   // smoothly from old -> new, plays point_get SE, and pulses the stat box's up/down arrow.
-  async gainPoints(gain) {
+  async gainPoints(gain, cancel = null) {
     if (!gain?.some(Boolean)) return;
     const oldPts = [...this.points];
     const newPts = oldPts.map((v, i) => Math.max(0, v + (gain[i] || 0)));
@@ -1047,11 +1057,11 @@ export class Player extends EventTarget {
     const total = gain.reduce((s, g) => s + Math.abs(g || 0), 0);
     const changed = gain.filter(Boolean).length;
     this.stage.playSe(total >= 50 || changed > 1 ? 'point_get2' : 'point_get1', 0.55);
-    // Smooth real-time number roll-up / roll-down over 550 ms
+    // Smooth real-time number roll-up / roll-down over 550 ms (click/tap snaps immediately)
     const roll = new Promise(resolve => {
       const t0 = performance.now(), dur = 550;
       everyTick(() => {
-        const p = Math.min(1, (performance.now() - t0) / dur);
+        const p = cancel?.stop ? 1 : Math.min(1, (performance.now() - t0) / dur);
         const e = 1 - (1 - p) ** 3;
         this.pointNodes.forEach((n, i) => {
           if (!gain[i]) return;
@@ -1067,33 +1077,44 @@ export class Player extends EventTarget {
       const holder = node?.find('root_point_get');
       if (!holder) return;
       const cell = await instantiate('adv_get_point_cell', holder.rect.w, holder.rect.h, null, true);
+      if (cancel?.stop) {
+        cell.view.destroy({ children: true });
+        node.find(`ic_arrow_${dir}`)?.show(false);
+        return;
+      }
       for (const k of ['root_point_up', 'root_point_down', 'root_point_up_memory_card']) cell.find(k)?.show(k === `root_point_${dir}`);
       cell.find(`root_point_${dir}`)?.find('txt_value')?.text?.set(`${g > 0 ? '+' : ''}${g}`);
       holder.view.addChild(cell.view);
       const arrowLoop = async () => {
-        await animate(node.find('anim_root'), `adv_point_ui_entry_arrow_${dir}`, null, { realtime: true, noSkip: true });
-        await animate(node.find('anim_root'), `adv_point_ui_entry_arrow_${dir}`, null, { realtime: true, noSkip: true });
+        await animate(node.find('anim_root'), `adv_point_ui_entry_arrow_${dir}`, cancel, { realtime: true, noSkip: true });
+        if (!cancel?.stop) await animate(node.find('anim_root'), `adv_point_ui_entry_arrow_${dir}`, cancel, { realtime: true, noSkip: true });
         node.find(`ic_arrow_${dir}`)?.show(false);
       };
       await Promise.all([
-        animate(cell.find('anim_root'), `adv_get_point_cell_entry_${dir}`, null, { realtime: true, noSkip: true }),
+        animate(cell.find('anim_root'), `adv_get_point_cell_entry_${dir}`, cancel, { realtime: true, noSkip: true }),
         arrowLoop(),
       ]);
-      holder.view.removeChild(cell.view);
-      cell.view.destroy({ children: true });
+      if (!cell.view.destroyed) {
+        holder.view.removeChild(cell.view);
+        cell.view.destroy({ children: true });
+      }
     }));
     await Promise.all([roll, pops]);
   }
 
   // "ルートが変化した" / "{route}へ移行" banner (adv_get_new_root_cell inside root_reward/root_01)
-  async showRouteChange(destLabel, token) {
+  async showRouteChange(destLabel, token, cancel = null) {
     const rw = this.gui?.find('root_reward');
     const slot = rw?.find('root_01');
     if (!rw || !slot) return;
     this.stage.playSe('step_on_branch01', 0.6);
     rw.show(true);
     const cell = await instantiate('adv_get_new_root_cell', 0, 0, null, true);
-    if (token !== this.token) { cell.view.destroy({ children: true }); return; }
+    if (token !== this.token || cancel?.stop) {
+      cell.view.destroy({ children: true });
+      if (!slot.view.children.length) rw.show(false);
+      return;
+    }
     // Hide unmasked Unity fill strips so the clean reward bar + glow + titles render faithfully
     cell.find('root_eff')?.show(false);
     const base1 = cell.find('img_base_01');
@@ -1109,9 +1130,10 @@ export class Player extends EventTarget {
     cell.view.alpha = 0;
     slot.view.addChild(cell.view);
     const rtTween = (ms, fn) => new Promise(resolve => {
+      if (cancel?.stop || token !== this.token || cell.view.destroyed) { resolve(); return; }
       const t0 = performance.now();
       everyTick(() => {
-        if (token !== this.token || cell.view.destroyed) { resolve(); return false; }
+        if (cancel?.stop || token !== this.token || cell.view.destroyed) { resolve(); return false; }
         const p = Math.min(1, (performance.now() - t0) / ms);
         fn(p);
         if (p >= 1) { resolve(); return false; }
