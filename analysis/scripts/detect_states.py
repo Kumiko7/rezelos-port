@@ -336,6 +336,26 @@ class Model:
             if not self.same(top, d['state']) and lead > LEAD2 and fit > win_fc + .06 and (fit > FIT2 or (win_fc < .78 and fit > .85)):
                 return {**e2, 'how': 'wide'}
             return e
+        if fit > FIT2 and lead <= LEAD2 and len(r) >= 2:
+            # Break settled-frame face ties using early+mid+late frames and whole-card (body + face) correlation
+            cands = [n for n, v in o if v >= fit - .015 and n in self.sn]
+            if any(not self.same(cands[0], c) for c in cands[1:]):
+                q_all = sorted({int(round(x * (len(r) - 1))) for x in (0., .25, .5, .75, 1.)})
+                g_sub = {c: self.sn[c] for c in cands}
+                C_body = torch.stack([corr(self.G, self.M, t[qi][:, Y0:Y1]) for qi in q_all], 1).cpu().numpy()
+                body_sc = self.by(C_body, g_sub)
+                face_sc = self.by(face_search(self.G, self.M, t0[q_all], self.fm).cpu().numpy(), g_sub)
+                comb = {c: .5 * face_sc[c] + .5 * body_sc[c] for c in cands}
+                oc2 = sorted(comb.items(), key=lambda x: -x[1])
+                win = oc2[0][0]
+                lead_c = oc2[0][1] - next((v for n, v in oc2[1:] if not self.same(win, n)), oc2[0][1] - 1)
+                lead_b = body_sc[win] - max((body_sc[n] for n in cands if not self.same(win, n)), default=body_sc[win] - 1)
+                if lead_c >= .012 or lead_b >= .025:
+                    kw = sorted(((v, k, n) for (k, n), v in h.items() if st(n) == win), reverse=True)
+                    return {**e2, 'how': 'wide', 'state': win, 'fit': s[win], 'lead': max(lead_c, lead_b),
+                            'kind': kw[0][1], 'motion': kw[0][2],
+                            'alike': sorted(n for n in s if n != win and self.same(win, n)),
+                            'alts': [[n, round(comb[n], 3)] for n, _ in oc2[:4]]}
         return {**e2, 'how': ('wide' if lead > LEAD2 else 'tie') if fit > FIT2 else 'review'}
 
 
@@ -425,8 +445,10 @@ def viterbi(x):                   # per line evidence for "on" -> bool per line
 @torch.no_grad()
 def detect(files):
     t0 = time.time()
-    redo = '--redo' in sys.argv or '--recheck-first' in sys.argv
+    redo = '--redo' in sys.argv or '--recheck-first' in sys.argv or '--recheck-ties' in sys.argv
     recheck_first = '--recheck-first' in sys.argv
+    recheck_ties = '--recheck-ties' in sys.argv
+    fast_recheck = recheck_first or recheck_ties
     old = ml.jload(os.path.join(ml.DETECT, 'states.json'))['lines'] if redo else {}
     tp = os.path.join(ml.DETECT, 'card_tags.json')
     tags = ml.jload(tp)['lines'] if os.path.exists(tp) else {}
@@ -447,22 +469,23 @@ def detect(files):
     done, hist, optn = 0, collections.Counter(), collections.Counter()
     for cid, L in sorted(by.items()):
         keep = {l['key']: old[l['key']] for l in L if old.get(l['key'], {}).get('card') == cid and old[l['key']]['sid'] == l['sid']
-                and (old[l['key']]['how'] in ACCEPT or '--changed' in sys.argv or recheck_first)
-                and not (recheck_first and old[l['key']]['how'] == 'first' and old[l['key']].get('fit', 0) <= -0.30)}
-        if recheck_first and len(keep) == len(L):
+                and (old[l['key']]['how'] in ACCEPT or '--changed' in sys.argv or fast_recheck)
+                and not (recheck_first and old[l['key']]['how'] == 'first' and old[l['key']].get('fit', 0) <= -0.30)
+                and not (recheck_ties and old[l['key']]['how'] == 'tie')}
+        if fast_recheck and len(keep) == len(L):
             entries.update(keep)
             continue
-        op = Options(cid) if not recheck_first else None
-        if not recheck_first and len(keep) == len(L) and not op.v and all(list(e['options']) == [x for x in [tags.get(k, {}).get('opt')] if x] for k, e in keep.items()):
+        op = Options(cid) if not fast_recheck else None
+        if not fast_recheck and len(keep) == len(L) and not op.v and all(list(e['options']) == [x for x in [tags.get(k, {}).get('opt')] if x] for k, e in keep.items()):
             entries.update(keep)
             continue
         m = Model(cid)
         for l in L:
-            if l['key'] in keep or (recheck_first and old.get(l['key'], {}).get('card') == cid and 'shift' in old[l['key']]):
+            if l['key'] in keep or (fast_recheck and old.get(l['key'], {}).get('card') == cid and 'shift' in old[l['key']]):
                 e = old[l['key']]
                 l['sight'] = tuple(e.get('sight') or l['sights'][0])
                 l['shift'], l['ev'] = e['shift'], e.get('opt_ev', {})
-                if recheck_first:
+                if fast_recheck:
                     l['on'] = tuple(e.get('options') or ())
                 continue                                   # shift and option evidence, from the first sighting with frames
             for s in l['sights']:
@@ -477,7 +500,7 @@ def detect(files):
                         l['ev'] = op.evidence(torch.roll(fr[1], (-l['shift'][0], -l['shift'][1]), (2, 3)))
                     break
         got = [l for l in L if 'sight' in l]
-        if recheck_first:
+        if fast_recheck:
             for l in got:
                 l.setdefault('on', ())
         else:

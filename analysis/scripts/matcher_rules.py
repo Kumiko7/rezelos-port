@@ -59,8 +59,8 @@ def apply_matchers(lines, tags, states, strong, motion_for, family, stats, stron
             stats['card refused: no face there'] += 1
         cast = [c.strip() for c in x['character'].split('\n') if c.strip()]
         free = key not in strong and len(cast) < 2
-        if g and g['how'] == 'open' and g['top'][0][0] == '' and g['top'][0][1] >= .5 and e and e['how'] == 'empty' and [e['card']] == cast:
-            g = {**g, 'card': '', 'how': 'best'}        # likeliest nobody, and the kept card's face is not there either
+        if g and g['how'] == 'open' and g['top'][0][0] == '' and g['top'][0][1] >= .5 and ((e and e['how'] == 'empty' and [e['card']] == cast) or (e is None and len(cast) == 1)):
+            g = {**g, 'card': '', 'how': 'best'}        # likeliest nobody, and states has no face there (empty or absent)
             stats['card emptied by both matchers'] += 1
         was = [x['character'], x.get('motion') or '']
         if g:
