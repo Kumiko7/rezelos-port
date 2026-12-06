@@ -251,14 +251,26 @@ export class Stage {
   // flash02 included, are drawn under the UI: in cl_lib_b01 the buttons and the next bubble stay drawn over flash02's white
   // (the bubble is translucent, which is why a flash also brightens it in the recordings)
   async playFx(name) {
+    const epoch = this.fxEpoch = this.fxEpoch || 0;
     const fx = await loadFx(name);
     if (!fx) return;
     const e = new FxEffect(fx.def, H / this.effectUnits, [W / 2, H / 2], fx.meshes);
+    if (e.looping && this.fxEpoch !== epoch) { e.destroy(); return; }
     this.effectLayer.addChild(e.view);
     this.oneShots.add(e);
   }
 
+  // Clear looping playfx effects (e.g. adv_ef_minya_preparation, adv_ef_premagic_*, adv_ef_on_fire) on line advance,
+  // matching Unity's CardOutDestroy so they never bleed onto subsequent lines.
+  clearLoopingFx() {
+    this.fxEpoch = (this.fxEpoch || 0) + 1;
+    for (const e of [...this.oneShots]) {
+      if (e.looping) { e.destroy(); this.oneShots.delete(e); }
+    }
+  }
+
   clearFx() {
+    this.fxEpoch = (this.fxEpoch || 0) + 1;
     for (const e of this.oneShots) e.destroy();
     this.oneShots.clear();
   }

@@ -321,6 +321,7 @@ export class Player extends EventTarget {
     const keepEffect = hasCommand(line, 'playfxstate')
       || (line.command || []).some(c => parseCommand(c).some(a => a[0] === 'playfx' && /^adv_ef_(black_fog|white_fog0[1-3]|invisible_(big_)?dark_smoke)$/.test((a[1] || '').trim())));
     if (!keepEffect) st.setEffect(null);
+    st.clearLoopingFx();
     await this.cmds.run(line, 0, token);
     if (token !== this.token) return null;
     this.heldPanel?.show(false);                  // the previous line's bubble stayed up while the picture wiped out

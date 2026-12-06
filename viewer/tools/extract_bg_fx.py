@@ -302,6 +302,17 @@ def main():
                 s_['renderer']['sortingFudgeAsset'] = s_['renderer'].get('sortingFudge')
                 s_['renderer']['sortingFudge'] = fix['sortingFudge']
         fx = {'quad': root_scale, 'systems': systems, 'quads': quads}
+        for o in env.objects:
+            if o.type.name != 'MonoBehaviour':
+                continue
+            try:
+                d = o.read_typetree()
+                scr = objs.get(d['m_Script']['m_PathID'])
+                if scr and scr.read_typetree().get('m_Name') == 'ParticleAutoDestroy' and d.get('m_keepTime', 0) > 0:
+                    fx['keepTime'] = round(float(d['m_keepTime']), 3)
+                    break
+            except Exception:
+                pass
         states = animator_states(env, objs, systems, paths)
         if states:
             fx['states'] = states

@@ -309,10 +309,18 @@ export class FxEffect {
       || b.pos[2] - a.pos[2] || i - j);
     this.systems = live.map(([s]) => new FxSystem(s, px, origin, s.renderer.renderMode === 4 ? meshes[s.renderer.mesh] : null));
     for (const s of this.systems) this.view.addChild(s.container);
+    this.looping = this.systems.some(s => s.def.looping);
+    this.keepTime = def.keepTime || 0;                   // ParticleAutoDestroy.m_keepTime (seconds; 0 = none)
+    this.elapsed = 0;
   }
 
   update(dt) {
+    this.elapsed += dt;
+    if (this.keepTime > 0 && this.elapsed >= this.keepTime) return false;
     for (const s of this.systems) s.update(dt);
+    if (this.looping && this.keepTime > 0 && this.elapsed > this.keepTime - 0.25) {
+      this.view.alpha = Math.max(0, (this.keepTime - this.elapsed) / 0.25);
+    }
     return !this.systems.every(s => s.finished);
   }
 
