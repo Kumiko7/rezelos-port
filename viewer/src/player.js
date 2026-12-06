@@ -93,6 +93,9 @@ export class Player extends EventTarget {
       // a speaker's line over a story still (adv_still_*): the client's text panel 2 (View.ShowTextPanel, IsStill),
       // adv_tell_illiustration, animated by the adv_tell_chara controller
       illust: this.gui.find('adv_tell_illiustration'),
+      // monster / possessed / beast speech bubble (View.ShowTextPanel panels 3 & 4)
+      monster: this.gui.find('adv_tell_monster'),
+      monsterIllust: this.gui.find('adv_tell_monster_illiustration'),
     };
     // story scenes show only LOG / AUTO / SPEED (as in the recordings)
     for (const name of ['adv_tell_illiustration', 'adv_tell_monster', 'adv_tell_monster_illiustration',
@@ -421,7 +424,10 @@ export class Player extends EventTarget {
     await this.cmds.run(line, 1, token);          // command[1]: the card is in, the text is not (wipein)
     if (token !== this.token) return null;
     const still = (st.pendingBg || st.bgName || '').startsWith('adv_still_');
-    const panel = !line.msg_character ? this.panels.system : still && this.panels.illust ? this.panels.illust : this.panels.chara;
+    const monster = line._src?.panel === 'monster';
+    const panel = !line.msg_character ? this.panels.system
+      : monster ? (still && this.panels.monsterIllust ? this.panels.monsterIllust : this.panels.monster || this.panels.chara)
+      : still && this.panels.illust ? this.panels.illust : this.panels.chara;
     for (const p of Object.values(this.panels)) if (p && p !== panel) p.show(false);
     panel.show(true);
     const kind = panel === this.panels.system ? 'adv_tell_system' : 'adv_tell_chara';

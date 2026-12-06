@@ -228,7 +228,7 @@ export class TMPText {
     const f = this.data();
     const ls = this.c.m_characterSpacing || 0;
     const lineW = (l, sz) => this.measure(l, sz) + ls * Math.max(0, [...l].length - 1);
-    const fitW = (this.c.m_ellipsis || auto) && !this.c.m_enableWordWrapping && this.w > 0;
+    const fitW = (this.c.m_ellipsis || auto) && this.w > 0;
     let lines;
     for (;;) {
       lines = this.wrap(text, size);

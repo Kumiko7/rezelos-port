@@ -1663,7 +1663,7 @@ def apply_inserts(lines, entries, sec_id, stats):
                        'override': {'inserted': e['reason'], 'after': x['scenario_id'], 'branch': b}}
         if L.get('clip'):
             new['_src']['kind'] = 'movie'
-        if L.get('character'):
+        if L.get('character') or (L.get('character') == '' and str(new.get('bg_picture') or '').startswith('adv_still_')):
             new['_src']['shown'] = 'override'
         lines.append(new)
         stats['line inserted'] += 1
@@ -1873,6 +1873,22 @@ def apply_text_polish(lines, stats):
             stats['text polish'] += 1
 
 
+def apply_monster_panels(lines, overlay, name, stats):
+    """Dark jagged monster speech bubble (adv_tell_monster / adv_tell_monster_illiustration) from monster_panels.json."""
+    if not overlay:
+        return
+    entries = [e for e in overlay.values() if e.get('section') == name]
+    if not entries:
+        return
+    by_key = line_keys(lines)
+    by_id = {x['scenario_id']: x for x in lines}
+    for e in entries:
+        x = find_line(by_key, e, stats, 'monster panel') or by_id.get(e.get('scenario_id'))
+        if x and x.get('msg_character'):
+            x.setdefault('_src', {})['panel'] = e.get('panel', 'monster')
+            stats['monster panel'] += 1
+
+
 def apply_line_overrides(lines, entries, stats):
     """Hand corrections (analysis/overrides/lines.json 'lines'), applied last. Each names a line by its sighting (video, t)
     and checks its scenario_id; 'set' gives published fields. The value it replaced is kept in _src.override. A character
@@ -1955,6 +1971,7 @@ def main():
     tint_overlay = (load('tint.json') or {}).get('lines', {})
     white_fog_overlay = (load('white_fog.json') or {}).get('lines', {})
     vfx_se_overlay = (load('vfx_se_linked.json') or {}).get('lines', {})
+    monster_panels = (load('monster_panels.json') or {}).get('lines', {})
     waits_overlay = (load('slot2_waits.json') or {}).get('lines', {})
     fog = (load('fog.json') or {}).get('lines', {})
     cmd_stats = collections.Counter()
@@ -2248,6 +2265,7 @@ def main():
         apply_white_fog(lines, white_fog_overlay, cmd_stats)
         apply_thought_style(lines, thought, text_stats)
         apply_text_polish(lines, text_stats)
+        apply_monster_panels(lines, monster_panels, name, cmd_stats)
         # the card and face matchers (2026-11-25, matcher_rules.py): they win over the older detectors and the weak overrides
         strong = {f"{e['video']}|{e['t']}" for e in line_ovr.get(name, []) if not e.get('weak') and ('character' in e['set'] or 'motion' in e['set'])}
         strong_motion = {f"{e['video']}|{e['t']}" for e in line_ovr.get(name, []) if not e.get('weak') and e['set'].get('motion')}
