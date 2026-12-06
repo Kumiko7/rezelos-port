@@ -453,8 +453,11 @@ async function main() {
         [...cands.map(x => [label(x), () => onward(x), 'primary']), again, ...chart, menu]);
     } else {
       const ifEnd = /IF/.test(s.route);
-      notice({ kicker, title: 'Section clear', text: ifEnd ? 'End of this IF route.' : 'No later section on this route has been rebuilt.',
-               jpTitle: 'セクションクリア', jpText: ifEnd ? 'このIFルートはここで終わりです。' : 'このルートの続きはまだ復元されていません。' },
+      const routeEnd = !ifEnd && s.route && s.route !== '本編' && s.route !== '本編ルート';
+      notice({ kicker, title: 'Section clear',
+               text: ifEnd ? 'End of this IF route.' : routeEnd ? 'End of this route.' : 'End of this chapter.',
+               jpTitle: 'セクションクリア',
+               jpText: ifEnd ? 'このIFルートはここで終わりです。' : routeEnd ? 'このルートはここで終わりです。' : 'この章はここで終わりです。' },
         [[L('Menu', 'ホームへ'), menu[1], 'primary'], again, ...chart]);
     }
   }
