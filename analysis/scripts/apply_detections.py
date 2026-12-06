@@ -624,7 +624,7 @@ def apply_tint(lines, overlay, stats):
     profileset,<name> in slot 0, every one of them (the viewer holds a profile for its line only), and the first line after
     them profileset,off, which is how the client's grammar ends one (ADVPlayer.SetPPSProfile keeps a profile until the
     next profileset). Runs once the links and removals are in, so "after" is the published graph."""
-    tinted = set()
+    tinted = {}
     for x in lines:
         src = x.get('_src') or {}
         e = overlay.get(f"{src.get('video')}|{src.get('t')}")
@@ -638,12 +638,62 @@ def apply_tint(lines, overlay, stats):
         join_command(x['command'], 0, cmd)
         src.setdefault('commands', []).append({'slot': 0, 'command': cmd, 'class': 'profileset', 'source': 'archive/detect/tint.json',
                                               'evidence': {k: e.get(k) for k in ('share', 'plain', 'sepia', 'negative', 'samples')}})
-        tinted.add(x['scenario_id'])
+        tinted[x['scenario_id']] = e['profile']
         stats[cmd] += 1
+    # Hidden/inserted lines were never measured by tint.json: when a hidden line sits inside a tinted run
+    # (predecessor and successor share the same profile with no wipeout), inherit that profile instead of
+    # flashing profileset,off in the middle of a sepia flashback.
+    preds = collections.defaultdict(list)
+    succs = collections.defaultdict(list)
+    by_id = {x['scenario_id']: x for x in lines}
+    for x in lines:
+        for b in x.get('branch_list') or []:
+            for t in (b.get('transition_list') or [])[:1]:
+                if not t.get('next_scenario_label') and t.get('next_scenario_id') in by_id:
+                    nid = t['next_scenario_id']
+                    preds[nid].append(x['scenario_id'])
+                    succs[x['scenario_id']].append(nid)
+    has_wipe = lambda x: any(tok.startswith('wipeout') for tok in cell_tokens((x.get('command') or [''])[0]))
+    changed = True
+    while changed:
+        changed = False
+        for x in lines:
+            sid = x['scenario_id']
+            if sid in tinted or has_wipe(x):
+                continue
+            src = x.get('_src') or {}
+            if not (src.get('override') or {}).get('inserted'):
+                continue
+            p_profs = {tinted[p] for p in preds[sid] if p in tinted}
+            # walk through consecutive unmeasured inserted lines to check the next measured/tinted successor
+            s_profs = set()
+            seen = {sid}
+            stack = list(succs[sid])
+            while stack:
+                nxt = stack.pop()
+                if nxt in seen:
+                    continue
+                seen.add(nxt)
+                if nxt in tinted:
+                    if not has_wipe(by_id[nxt]):
+                        s_profs.add(tinted[nxt])
+                elif (by_id[nxt].get('_src') or {}).get('override', {}).get('inserted') and not has_wipe(by_id[nxt]):
+                    stack.extend(succs[nxt])
+            common = p_profs & s_profs
+            if len(common) == 1:
+                prof = next(iter(common))
+                cmd = f'profileset,{prof}'
+                src.setdefault('data_command', list(x['command']))
+                join_command(x['command'], 0, cmd)
+                src.setdefault('commands', []).append({'slot': 0, 'command': cmd, 'class': 'profileset',
+                                                      'source': 'apply_tint: hidden-bridge'})
+                tinted[sid] = prof
+                stats[f'{cmd} (hidden)'] += 1
+                changed = True
     after = {t.get('next_scenario_id') for x in lines if x['scenario_id'] in tinted for b in x['branch_list']
              for t in (b.get('transition_list') or [])[:1] if not t.get('next_scenario_label')}
     for x in lines:
-        if x['scenario_id'] in after - tinted:
+        if x['scenario_id'] in after - set(tinted):
             if any(t.startswith('profileset,') and t != 'profileset,off' for t in cell_tokens(x['command'][0])):
                 continue                    # an override already gives this line its own profile (8041:24)
             src = x.setdefault('_src', {})
