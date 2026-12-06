@@ -343,7 +343,7 @@ def frame_fit(m, t):
     return np.array([float(corr(m.G[::4], m.M[::4], x[:, Y0:Y1]).max()) for x in t])
 
 
-def read(sight):
+def read(sight, invert=False):
     video, t = sight
     ms = [g for g in ml.moments(t, ml.line_end(video, t)) if g <= 5] or [.3]
     if len(ms) > 11:
@@ -353,6 +353,8 @@ def read(sight):
         im = ml.frames(video).frame(t + g)
         if im is not None:
             y = im.astype(np.float32) @ np.array([.299, .587, .114], np.float32)
+            if invert:
+                y = np.clip(255.0 - y, 0.0, 255.0)
             out.append((g, (y[::2, ::2] + y[1::2, ::2] + y[::2, 1::2] + y[1::2, 1::2]) / 4))
     if not out:
         return None
@@ -428,6 +430,8 @@ def detect(files):
     old = ml.jload(os.path.join(ml.DETECT, 'states.json'))['lines'] if redo else {}
     tp = os.path.join(ml.DETECT, 'card_tags.json')
     tags = ml.jload(tp)['lines'] if os.path.exists(tp) else {}
+    tint_p = os.path.join(ml.DETECT, 'tint.json')
+    neg_keys = {k for k, v in ml.jload(tint_p).get('lines', {}).items() if v.get('profile') == 'negative'} if os.path.exists(tint_p) else set()
     by, entries = collections.defaultdict(list), {}
     keys = ml.only_keys()              # --keys: only these lines (the others keep their entries)
     for l in ml.lines(files):
@@ -462,7 +466,7 @@ def detect(files):
                     l['on'] = tuple(e.get('options') or ())
                 continue                                   # shift and option evidence, from the first sighting with frames
             for s in l['sights']:
-                fr = read(s)
+                fr = read(s, invert=(l['key'] in neg_keys))
                 if fr:
                     l['sight'] = s
                     q = frame_fit(m, fr[1])
@@ -501,7 +505,7 @@ def detect(files):
             for l in todo:
                 best = None
                 for s in [l['sight']] + [s for s in l['sights'] if s != l['sight']]:
-                    fr = read(s)
+                    fr = read(s, invert=(l['key'] in neg_keys))
                     if not fr:
                         continue
                     if s == l['sight'] and not v:

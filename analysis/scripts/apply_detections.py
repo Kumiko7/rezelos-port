@@ -1759,10 +1759,12 @@ def apply_removals(lines, entries, stats):
         y = next((z for z in lines if z['scenario_id'] == nxt[0]), None) if len(set(nxt)) == 1 else None
         if e.get('into'):          # a partly typed line whose own path does not go on to the full one (detect_partial.py)
             y = find_line(by_key, e['into'], stats, 'full line')
-        if not y or y is x or x.get('is_root'):
+        if not y or y is x or (x.get('is_root') and not e.get('allow_root')):
             stats['remove: not one successor'] += 1
             print('override: cannot remove', e['section'], x['scenario_id'], '(a root, or not exactly one successor)')
             continue
+        if x.get('is_root') and e.get('allow_root'):
+            y['is_root'] = 1
         gone[x['scenario_id']] = (x, y, e['reason'])
         if e.get('partial'):
             fold.add(x['scenario_id'])
@@ -1806,6 +1808,47 @@ def apply_removals(lines, entries, stats):
         ov.setdefault('removed', []).append(rem_entry)
         stats['line removed'] += 1
     return [x for x in lines if x['scenario_id'] not in gone]
+
+
+def apply_voice_offsets(lines, entries, stats):
+    """Apply deterministic advs_ voice realignments & adjacent-dup clears from archive/detect/voice_offsets.json."""
+    if not entries:
+        return
+    by_sid = {x['scenario_id']: x for x in lines}
+    by_key = line_keys(lines)
+    for e in entries:
+        x = by_sid.get(e.get('scenario_id'))
+        if x is None and e.get('video') is not None:
+            x = by_key.get(f"{e['video']}|{e['t']}")
+        if x is None:
+            stats['voice_offset: not found'] += 1
+            continue
+        old = x.get('voice') or ''
+        new = e.get('voice') or ''
+        if old != new:
+            x['voice'] = new
+            stats[f"voice_offset: {e.get('reason', 'set')}"] += 1
+
+
+TEXT_WATERMARK_RE = re.compile(r'\n2020年I[ト八][「！][^\n]*$')
+
+
+def apply_text_polish(lines, stats):
+    """High-confidence OCR punctuation & watermark cleanup across msg_text."""
+    for x in lines:
+        t = x.get('msg_text') or ''
+        if not t:
+            continue
+        t2 = t
+        if '2020年I' in t2:
+            t2 = TEXT_WATERMARK_RE.sub('', t2)
+        if '~' in t2:
+            t2 = t2.replace('~', '〜')
+        if '!' in t2 or '?' in t2:
+            t2 = t2.replace('!', '！').replace('?', '？')
+        if t2 != t:
+            x['msg_text'] = t2
+            stats['text polish'] += 1
 
 
 def apply_line_overrides(lines, entries, stats):
@@ -1879,6 +1922,7 @@ def main():
     voice_cues = load('voice_cues.json') or {}
     voice_grunts = (load('voice_grunts.json') or {}).get('placed', [])
     voice_gaps = (load('voice_gaps.json') or {}).get('placed', [])
+    voice_offsets = (load('voice_offsets.json') or {}).get('sections', {})
     voice_stats = collections.Counter()
     text_fix =(load('text_fix.json') or {}).get('lines', {})
     text_qwen = (load('text_qwen.json') or {}).get('lines', {})          # the flagged lines a model read and the comparator passed
@@ -2177,9 +2221,11 @@ def main():
         apply_scene_tags(lines, scene_tag_ovr.get(name, []), ovr_stats)
         if remove_ovr.get(name):
             lines[:] = apply_removals(lines, remove_ovr[name], ovr_stats)
+        apply_voice_offsets(lines, voice_offsets.get(name, []), voice_stats)
         apply_tint(lines, tint_overlay, cmd_stats)
         apply_white_fog(lines, white_fog_overlay, cmd_stats)
         apply_thought_style(lines, thought, text_stats)
+        apply_text_polish(lines, text_stats)
         # the card and face matchers (2026-11-25, matcher_rules.py): they win over the older detectors and the weak overrides
         strong = {f"{e['video']}|{e['t']}" for e in line_ovr.get(name, []) if not e.get('weak') and ('character' in e['set'] or 'motion' in e['set'])}
         strong_motion = {f"{e['video']}|{e['t']}" for e in line_ovr.get(name, []) if not e.get('weak') and e['set'].get('motion')}
