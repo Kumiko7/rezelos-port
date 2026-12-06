@@ -782,9 +782,9 @@ export class Stage {
 
   // ADV sound effects (se on a line, detect_sfx.py): one-shots play over each other; a
   // *_loop effect (ambience, a carriage) loops until the stopse command
-  playSe(name) {
+  playSe(name, volume = 0.6) {
     const a = this.takeAudio(`/se/${name}.ogg`);
-    a.volume = 0.6;
+    a.volume = volume;
     a.loop = name.endsWith('_loop');
     if (a.loop) (this.seLoops ||= []).push(a);
     a.play().catch(() => {});

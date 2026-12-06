@@ -2609,14 +2609,18 @@ export class Shell {
   // announced (prize_name_adv_branch_key)
   markCleared(section, last = null, played = []) {
     const got = this.prog.onClear(section, last, played);
-    got.forEach((k, i) => setTimeout(() => this.toast(`${k.name}を入手しました`), 300 + i * 1900));
+    got.forEach((k, i) => setTimeout(() => {
+      this.stage.playSe('key_open01');
+      this.toast(`${k.name}を入手しました`);
+    }, 300 + i * 1900));
     return got;
   }
 
   // a line announcing a key (「…」の鍵を入手): the key is earned there
   // and the scene it is in is marked seen (the flowchart's Complete marks and NEXT)
   lineShown(section, line) {
-    this.prog.onLine(section, line);
+    const got = this.prog.onLine(section, line);
+    if (got?.length) this.stage.playSe('key_open01');
     const num = line?._src?.scene;
     if (num == null || !section) return;
     const seen = (this.progress.scenes ||= {})[section.id] ||= [];

@@ -226,19 +226,21 @@ export class TMPText {
     let size = (auto ? this.c.m_fontSizeMax : this.c.m_fontSize) || this.c.m_fontSizeBase || 36;
     const min = auto ? this.c.m_fontSizeMin : size;
     const f = this.data();
-    const fitW = this.c.m_ellipsis && !this.c.m_enableWordWrapping && this.w > 0;
+    const ls = this.c.m_characterSpacing || 0;
+    const lineW = (l, sz) => this.measure(l, sz) + ls * Math.max(0, [...l].length - 1);
+    const fitW = (this.c.m_ellipsis || auto) && !this.c.m_enableWordWrapping && this.w > 0;
     let lines;
     for (;;) {
       lines = this.wrap(text, size);
       const lh = (f.lineHeight + (this.c.m_lineSpacing || 0)) * (size / f.size);
       const hOk = (lines.length - 1) * lh + size <= this.h + 0.5;
-      const wOk = !fitW || lines.every(l => this.measure(l, size) <= this.w + 0.5);
+      const wOk = !fitW || lines.every(l => lineW(l, size) <= this.w + 0.5);
       if ((hOk && wOk) || size <= min) {
-        if (fitW && !wOk) {
+        if (this.c.m_ellipsis && !wOk) {
           lines = lines.map(l => {
-            if (this.measure(l, size) <= this.w + 0.5) return l;
+            if (lineW(l, size) <= this.w + 0.5) return l;
             const chars = [...l];
-            while (chars.length > 1 && this.measure(chars.join('') + '…', size) > this.w + 0.5) chars.pop();
+            while (chars.length > 1 && lineW(chars.join('') + '…', size) > this.w + 0.5) chars.pop();
             return chars.join('') + '…';
           });
         }
@@ -284,7 +286,8 @@ export class TMPText {
         if (runs.length && runs.at(-1).c === c) runs.at(-1).t += ch; else runs.push({ c, t: ch });
       });
       ci += [...l].length;
-      const w = this.measure(l, size);          // align by the full line so typing doesn't slide
+      const ls = this.c.m_characterSpacing || 0;
+      const w = this.measure(l, size) + ls * Math.max(0, [...l].length - 1);   // align by the full line so typing doesn't slide
       let x = hz === 2 ? (this.w - w) / 2 : hz === 4 ? this.w - w : 0;
       runs.forEach((r, k) => {
         const bt = this.run(row, k);
@@ -361,7 +364,8 @@ function applyCurve(node, attr, v) {
 // Play a clip on a node; resolves when it ends. The shared ticker's dt already
 // carries the speed-mode scale (Stage.setTimeScale sets Ticker.shared.speed).
 // `cancel` ({ stop: true }) ends a looping clip at the next tick.
-export async function animate(node, clipName, cancel = null) {
+// `opts.realtime` runs at 1x wall-clock speed regardless of speed mode; `opts.noSkip` ignores fast-forward.
+export async function animate(node, clipName, cancel = null, opts = null) {
   const clip = await loadClip(clipName);
   if (!clip || !node) return;
   const targets = clip.curves.map(c => ({ c, n: node.at(c.path) })).filter(x => x.n);
@@ -369,8 +373,9 @@ export async function animate(node, clipName, cancel = null) {
   return new Promise(resolve => {
     let t = 0;
     const step = (dt, first = false) => {
-      t += dt / 60;
-      if (!first && skipping()) t = clip.duration;          // fast-forward: the clip's last frame, ending at this tick
+      const scale = opts?.realtime ? Math.max(1, PIXI.Ticker.shared.speed || 1) : 1;
+      t += dt / (60 * scale);
+      if (!first && !opts?.noSkip && skipping()) t = clip.duration;          // fast-forward: the clip's last frame, ending at this tick
       const f = Math.min(frames - 1, Math.floor(t * clip.fps));
       for (const { c, n } of targets) applyCurve(n, c.attr, c.values[Math.min(f, c.values.length - 1)]);
       if (t >= clip.duration || cancel?.stop) { PIXI.Ticker.shared.remove(step); resolve(); }

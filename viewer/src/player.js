@@ -71,6 +71,8 @@ export class Player extends EventTarget {
     this.token = 0;
     this.cmds = new CommandRunner(this);     // command[0..2] of each line (commands.js)
     this.heldPanel = null;                   // the bubble kept up through the next line's wipe-out
+    this.arrowStop = null;                   // stops the bouncing next-page arrow loop
+    this.pendingRoute = null;                // route-change toast text after a route choice
   }
 
   async init() {
@@ -223,8 +225,15 @@ export class Player extends EventTarget {
     // a choice waiting for the player: release it (its coroutine sees the new token) and take the slider down
     this.pendingChoice?.(0);
     this.pendingChoice = null;
+    this.stopArrowBounce();
     this.choose?.show(false);
     this.gui?.find('root_appearance_branch')?.show(false);
+    const rw = this.gui?.find('root_reward');
+    if (rw) {
+      rw.show(false);
+      rw.find('root_01')?.view.removeChildren().forEach(c => c.destroy({ children: true }));
+    }
+    this.pendingRoute = null;
     this.stage.playVoice(null);
     this.stage.stopMovie();
     this.stage.setEffect(null);
@@ -422,6 +431,7 @@ export class Player extends EventTarget {
     const body = panel.find('txt_tell');
     body.text.set(line.msg_text);
     const arrow = panel.find('root_page_arrow');
+    this.stopArrowBounce();
     arrow?.show(false);
 
     const voices = line.voice.split('\n').map(v => v.trim()).filter(Boolean);
@@ -429,6 +439,7 @@ export class Player extends EventTarget {
     // A cue (`vo_adv_<bank>,<cue>`, ADVUtil.PlayVoiceFromScript) plays like any sound and the card
     // mouths the text, as on an unvoiced line (PlayNormalVoice -> PlayLipMotion -> PlayForText; D7)
     const voiced = voices.some(v => v.includes('advs_'));
+    panel.find('root_full_voice')?.show(voiced);
     // A line's voice plays alongside its text and is cut when the line advances: the
     // recordings time voiced lines like any other (typing at 10 chars/s, auto wait from
     // the text length). Waiting for the voice at 7 chars/s is the separate full-voice
@@ -483,7 +494,7 @@ export class Player extends EventTarget {
     // command[2]: once the text has typed (or was tapped through), before the wait for the player (commands.js)
     await this.cmds.run(line, 2, token);
     if (token !== this.token) return null;
-    arrow?.show(true);
+    this.startArrowBounce(arrow);
 
     // a choice (Subaru's reply or a route, minor_choices.py) takes the place of the auto wait
     let pick = 0;
@@ -518,6 +529,7 @@ export class Player extends EventTarget {
     }
     this.lineUp = this.skipLine = false;
     st.playVoice(null);
+    this.stopArrowBounce();
     arrow?.show(false);
     const following = this.byId.get(this.nextOf(line, pick));
     const card = following?._src?.shown && following._src.kind !== 'client'
@@ -535,7 +547,13 @@ export class Player extends EventTarget {
       big?.show(false);
       const gain = this.pendingGain;
       this.pendingGain = null;
-      await Promise.all([sleep(CHOICE_HOLD * 1000 / this.timeScale), this.gainPoints(gain)]);
+      const routeToast = this.pendingRoute;
+      this.pendingRoute = null;
+      await Promise.all([
+        sleep(CHOICE_HOLD * 1000 / this.timeScale),
+        this.gainPoints(gain),
+        routeToast ? this.showRouteChange(routeToast, token) : null,
+      ]);
       this.cardBefore = st.current?.id;
       this.swapping = st.cardReturn(card);
       return this.nextOf(line, pick);
@@ -704,11 +722,32 @@ export class Player extends EventTarget {
     moveHandle(0);
     this.choose.show(true);
     // a route choice announces itself with the 分岐発生 banner (adv_appearance_branch)
-    // entry, then the pulse (loop_entry once, loop repeating) until the handle is pressed; again after a press let go of
-    const startBanner = () => {
+    // entry, then the pulse (loop_entry once, loop repeating) until the handle is pressed; again after a press let go of.
+    // While waiting, the slider's <<< / >>> arrows shimmer continuously (adv_slider_base_loop), and locked choices pulse.
+    let bannerPlayed = false;
+    let sliderLoop = { stop: false };
+    let lockLoops = [];
+    const startSliderLoop = () => {
+      sliderLoop.stop = true;
+      const sl = sliderLoop = { stop: false };
+      (async () => { while (!sl.stop && token === this.token) await animate(slider, 'adv_slider_base_loop', sl, { realtime: true, noSkip: true }); })();
+    };
+    const startBanner = (delaySlider = false) => {
+      if (!delaySlider) startSliderLoop();
+      for (const ll of lockLoops) ll.stop = true;
+      lockLoops = [];
+      sides.forEach((side, i) => {
+        if (!isLocked(i)) return;
+        const rl = side?.find('root_locked');
+        if (!rl) return;
+        const ll = { stop: false };
+        lockLoops.push(ll);
+        (async () => { while (!ll.stop && token === this.token) await animate(rl, 'adv_locked_locked', ll, { realtime: true, noSkip: true }); })();
+      });
       if (!banner) return;
       const p = pulse = { stop: false };
       banner.show(true);
+      if (!bannerPlayed) { bannerPlayed = true; this.stage.playSe('branch_in01', 0.55); }
       const root = banner.find('anim_root');
       (async () => {
         await animate(root, 'adv_appearance_branch_entry', p);
@@ -717,15 +756,19 @@ export class Player extends EventTarget {
       })();
     };
     const stopBanner = () => {
+      sliderLoop.stop = true;
+      for (const ll of lockLoops) ll.stop = true;
+      lockLoops = [];
       if (!banner) return;
       const p = pulse;
       p.stop = true;
       animate(banner.find('anim_root'), 'adv_appearance_branch_out').then(() => { if (pulse === p) banner.show(false); });
     };
-    startBanner();
-    animate(slider, 'adv_slider_base_entry');
+    startBanner(true);
+    const sliderEntry = animate(slider, 'adv_slider_base_entry');
     animate(handle.find('anim_root'), 'adv_choose_handle_entry');
-    await Promise.all([anim(0, 'entry'), anim(1, 'entry')]);
+    await Promise.all([anim(0, 'entry'), anim(1, 'entry'), sliderEntry]);
+    if (token === this.token) startSliderLoop();
     const st = this.stage;
     // press: the scene becomes a card, the slider switches to its pressed states
     const press = () => {
@@ -748,6 +791,7 @@ export class Player extends EventTarget {
         if (replies[old] || isLocked(old)) animL(old, `adv_tell_large_back_${lr[old]}`).then(() => { if (selected !== old) large[old].show(false); });
       }
       if (s >= 0) {
+        this.stage.playSe('gage_move', 0.3);
         anim(s, 'selected_entry');
         if (replies[s] || isLocked(s)) { large[s].show(true); animL(s, `adv_tell_large_entry_${lr[s]}`); }
       }
@@ -798,8 +842,37 @@ export class Player extends EventTarget {
     this.largeShown = replies[pick] ? large[pick] : null;
     this.largeSide = lr[pick];
     this.pendingGain = line.branch_list[pick]?.gain_points;   // shown during the hold after the choice
+    // Route change feedback (adv_get_new_root_cell): shown when a setjunction choice moves into a new route
+    this.pendingRoute = route ? this.routeChangeFor(line, pick) : null;
     this.dispatchEvent(new CustomEvent('choice', { detail: { line, options, pick } }));
     return pick;
+  }
+
+  // Follow the chosen branch (without crossing another setjunction) to find if it enters a different route.
+  routeChangeFor(line, pick) {
+    const scenes = this.section?.scenes;
+    if (!scenes?.length) return null;
+    const scRoute = new Map(scenes.map(s => [s.num, s.route]));
+    const curRoute = scRoute.get(line._src?.scene ?? this.scene) || null;
+    const startId = this.nextOf(line, pick);
+    if (!startId) return null;
+    const seen = new Set([line.scenario_id]);
+    const queue = [startId];
+    while (queue.length && seen.size < 200) {
+      const id = queue.shift();
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const node = this.byId.get(id);
+      if (!node) continue;
+      const r = scRoute.get(node._src?.scene);
+      if (r && r !== curRoute) return `${r}に移行`;
+      if (node.branch_list?.length > 1 && (node.command || []).some(c => /setjunction/i.test(c))) continue;
+      for (let i = 0; i < (node.branch_list?.length || 0); i++) {
+        const nxt = this.nextOf(node, i);
+        if (nxt && !seen.has(nxt)) queue.push(nxt);
+      }
+    }
+    return null;
   }
 
   // Play mode: the player holds the choice and drags, as on the phone (ADVSliderManager OnPointerDown / OnBeginDrag): a press
@@ -824,7 +897,7 @@ export class Player extends EventTarget {
       this.pendingChoice = side => {
         if (token !== this.token) { stopGlow?.(); this.stage.cardUnpress(); done(side, null); return; }
         if (hold || busy) return;
-        if (isLocked(side)) { this.stage.playSe?.('sel_locked'); return; }      // a key: a locked option is not picked
+        if (isLocked(side)) { this.stage.playSe?.('key_try01'); return; }      // a key: a locked option is not picked
         done(side, null);
       };
       const down = e => {
@@ -853,8 +926,8 @@ export class Player extends EventTarget {
         const s = getSelected();
         const h = hold;
         hold = null;
-        // released on a locked option: its lock sounds (cue sheet locked, sel_locked) and the choice waits again
-        if (s >= 0 && !h.cancel && isLocked(s)) this.stage.playSe?.('sel_locked');
+        // released on a locked option: its lock sounds (key_try01) and the choice waits again
+        if (s >= 0 && !h.cancel && isLocked(s)) this.stage.playSe?.('key_try01');
         if (s >= 0 && !h.cancel && !isLocked(s)) {
           this.swallowTap = true;                     // the pointertap that follows this release
           setTimeout(() => { this.swallowTap = false; }, 300);
@@ -927,14 +1000,62 @@ export class Player extends EventTarget {
     return () => { on = false; };
   }
 
+  // Smooth vertical bounce on the dialogue bubble's next-page arrow (root_page_arrow -> ic_arrow)
+  startArrowBounce(arrow) {
+    this.stopArrowBounce();
+    if (!arrow) return;
+    arrow.show(true);
+    const ic = arrow.find('ic_arrow') || arrow;
+    if (ic.baseY == null) ic.baseY = ic.view.y;
+    ic.view.y = ic.baseY;
+    let on = true;
+    const t0 = performance.now();
+    everyTick(() => {
+      if (!on || !arrow.view.visible || ic.view.destroyed) {
+        if (!ic.view.destroyed) ic.view.y = ic.baseY;
+        return false;
+      }
+      const phase = ((performance.now() - t0) % 850) / 850;
+      // crisp downward dip and bounce back (0 -> +7 -> 0 GUI units)
+      ic.view.y = ic.baseY + Math.sin(phase * Math.PI) * 7;
+    });
+    this.arrowStop = () => {
+      on = false;
+      if (!ic.view.destroyed && ic.baseY != null) ic.view.y = ic.baseY;
+    };
+  }
+
+  stopArrowBounce() {
+    this.arrowStop?.();
+    this.arrowStop = null;
+  }
+
   // A choice's reward on the points bar (02 10:02.0-10:03.6, during the blurred hold): each
-  // changed value pops an adv_get_point_cell (+N with its arrow and sparkles) and the box
-  // shows its arrow (adv_point_ui_entry_arrow_up/down)
+  // changed value pops an adv_get_point_cell (+N with its arrow and sparkles), rolls its number
+  // smoothly from old -> new, plays point_get SE, and pulses the stat box's up/down arrow.
   async gainPoints(gain) {
     if (!gain?.some(Boolean)) return;
-    // the bar floors at 0 (findings, "Rewards": a -2 on a stat at 0 leaves it at 0)
-    this.setPoints(this.points.map((v, i) => Math.max(0, v + (gain[i] || 0))));
-    await Promise.all(gain.map(async (g, i) => {
+    const oldPts = [...this.points];
+    const newPts = oldPts.map((v, i) => Math.max(0, v + (gain[i] || 0)));
+    this.points = [...newPts];
+    const total = gain.reduce((s, g) => s + Math.abs(g || 0), 0);
+    const changed = gain.filter(Boolean).length;
+    this.stage.playSe(total >= 50 || changed > 1 ? 'point_get2' : 'point_get1', 0.55);
+    // Smooth real-time number roll-up / roll-down over 550 ms
+    const roll = new Promise(resolve => {
+      const t0 = performance.now(), dur = 550;
+      everyTick(() => {
+        const p = Math.min(1, (performance.now() - t0) / dur);
+        const e = 1 - (1 - p) ** 3;
+        this.pointNodes.forEach((n, i) => {
+          if (!gain[i]) return;
+          const v = Math.round(oldPts[i] + (newPts[i] - oldPts[i]) * e);
+          n.find('txt_value')?.text?.set(String(v));
+        });
+        if (p >= 1) { resolve(); return false; }
+      });
+    });
+    const pops = Promise.all(gain.map(async (g, i) => {
       if (!g) return;
       const node = this.pointNodes[i], dir = g > 0 ? 'up' : 'down';
       const holder = node?.find('root_point_get');
@@ -943,13 +1064,79 @@ export class Player extends EventTarget {
       for (const k of ['root_point_up', 'root_point_down', 'root_point_up_memory_card']) cell.find(k)?.show(k === `root_point_${dir}`);
       cell.find(`root_point_${dir}`)?.find('txt_value')?.text?.set(`${g > 0 ? '+' : ''}${g}`);
       holder.view.addChild(cell.view);
+      const arrowLoop = async () => {
+        await animate(node.find('anim_root'), `adv_point_ui_entry_arrow_${dir}`, null, { realtime: true, noSkip: true });
+        await animate(node.find('anim_root'), `adv_point_ui_entry_arrow_${dir}`, null, { realtime: true, noSkip: true });
+        node.find(`ic_arrow_${dir}`)?.show(false);
+      };
       await Promise.all([
-        animate(cell.find('anim_root'), `adv_get_point_cell_entry_${dir}`),
-        animate(node.find('anim_root'), `adv_point_ui_entry_arrow_${dir}`),
+        animate(cell.find('anim_root'), `adv_get_point_cell_entry_${dir}`, null, { realtime: true, noSkip: true }),
+        arrowLoop(),
       ]);
       holder.view.removeChild(cell.view);
       cell.view.destroy({ children: true });
     }));
+    await Promise.all([roll, pops]);
+  }
+
+  // "ルートが変化した" / "{route}へ移行" banner (adv_get_new_root_cell inside root_reward/root_01)
+  async showRouteChange(destLabel, token) {
+    const rw = this.gui?.find('root_reward');
+    const slot = rw?.find('root_01');
+    if (!rw || !slot) return;
+    this.stage.playSe('step_on_branch01', 0.6);
+    rw.show(true);
+    const cell = await instantiate('adv_get_new_root_cell', 0, 0, null, true);
+    if (token !== this.token) { cell.view.destroy({ children: true }); return; }
+    // Hide unmasked Unity fill strips so the clean reward bar + glow + titles render faithfully
+    cell.find('root_eff')?.show(false);
+    const base1 = cell.find('img_base_01');
+    const base2 = cell.find('img_base_02');
+    const light = cell.find('eff_light_01');
+    const eff = cell.find('txt_eff');
+    const title = cell.find('txt_title');
+    eff?.text?.set('ルートが変化した');
+    title?.text?.set(destLabel);
+    if (title?.text) title.text.view.alpha = 0;
+    if (eff?.text) eff.text.view.alpha = 0;
+    if (light?.image) { light.image.blendMode = PIXI.BLEND_MODES.ADD; light.image.alpha = 0; }
+    cell.view.alpha = 0;
+    slot.view.addChild(cell.view);
+    const rtTween = (ms, fn) => new Promise(resolve => {
+      const t0 = performance.now();
+      everyTick(() => {
+        if (token !== this.token || cell.view.destroyed) { resolve(); return false; }
+        const p = Math.min(1, (performance.now() - t0) / ms);
+        fn(p);
+        if (p >= 1) { resolve(); return false; }
+      });
+    });
+    // Phase 1: bar sweeps in + crest glow bursts + "ルートが変化した" appears
+    await rtTween(320, p => {
+      const e = 1 - (1 - p) ** 3;
+      cell.view.alpha = e;
+      if (base1) base1.view.scale.set(0.3 + 0.7 * e, 1);
+      if (base2) base2.view.scale.set(0.6 + 0.4 * e);
+      if (eff?.text) eff.text.view.alpha = e;
+      if (light?.image) { light.image.alpha = Math.sin(p * Math.PI) * 0.9; light.view.scale.set(0.9 + 0.35 * p); }
+    });
+    await rtTween(520, () => {});
+    // Phase 2: crossfade "ルートが変化した" -> "{dest}へ移行"
+    await rtTween(260, p => {
+      if (eff?.text) eff.text.view.alpha = 1 - p;
+      if (title?.text) title.text.view.alpha = p;
+      if (light?.image) light.image.alpha = Math.sin(p * Math.PI) * 0.45;
+    });
+    await rtTween(950, () => {});
+    // Phase 3: smooth fade out
+    await rtTween(280, p => {
+      cell.view.alpha = 1 - p;
+    });
+    if (!cell.view.destroyed) {
+      slot.view.removeChild(cell.view);
+      cell.view.destroy({ children: true });
+    }
+    if (!slot.view.children.length) rw.show(false);
   }
 
   async titleCard(section, sceneNum) {
@@ -978,6 +1165,7 @@ export class Player extends EventTarget {
     for (let i = 1; i <= 5; i++) { const ef = card.find(`anim_eff_0${i}`); if (ef?.image) ef.image.alpha = 0; }
     for (const p of Object.values(this.panels)) p.show(false);
     this.gui.view.addChild(card.view);
+    this.stage.playSe('scene_title', 0.55);
     await animate(card.find('anim_root'), 'adv_scene_start_ui_entry_01');
     this.gui.view.removeChild(card.view);
     card.view.destroy({ children: true });
@@ -1018,6 +1206,7 @@ export class Player extends EventTarget {
     const v = (x.voice || '').split('\n').map(s => s.trim()).find(Boolean);
     if (v) st.preloadAudio(`/voice/${v.includes('advs_') ? v : v.includes(',') ? v.split(',')[1].trim() : v}.ogg`);
     if (x.se) st.preloadAudio(`/se/${x.se}.ogg`);
+    for (const cell of x.command || []) for (const a of parseCommand(cell)) if (a[0] === 'se' && a[1]) st.preloadAudio(`/se/${a[1].trim()}.ogg`);
     if (x.bg_music) st.preloadAudio(`/bgm/${x.bg_music}.ogg`);
   }
 
