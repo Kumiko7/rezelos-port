@@ -378,8 +378,11 @@ export class Shell {
   // the event chapters (910-): no chapter picture, no scene thumbnails, no scenes or grid in the master data; they keep
   // the screens they had before the redesign (their own background, a column of sections, the section dialog)
   isEvent(ch) { return ch.id >= 900; }
-  // a section's screen: its flowchart, else (no scenes in the index) the section dialog
-  openSectionView(s) { return s.scenes?.length ? this.show('chart', s) : this.openSection(s); }
+  // a section's screen: event chapters start straight away (no synopsis/chart data); others open their flowchart or dialog
+  openSectionView(s) {
+    if (this.isEvent(s.chapter)) return this.startStory(s, null, { titleCard: true });
+    return s.scenes?.length ? this.show('chart', s) : this.openSection(s);
+  }
   // the scenes of a section seen in play (progress.scenes[sid]: scene numbers)
   seenScenes(s) { return new Set(this.progress.scenes?.[s.id] || []); }
 
@@ -1280,9 +1283,14 @@ export class Shell {
       labelAt(tag, '前回', 0, -1, { size: 24, color: '#ffffff', w: 110 });
       face.addChild(tag);
     }
-    const route = s.route === '本編' ? '本編ルート' : s.route;
-    labelAt(face, route, 0, -114, { size: 24, color: s.if ? '#beae86' : '#b8afbe', w: 370 });
-    labelAt(face, s.chapter.id === 0 ? 'プロローグ' : clean(s.name), 0, -79, { size: 32, color: '#ffffff', w: last ? 340 : 460, min: 22, ellipsis: true });
+    if (this.isEvent(s.chapter)) {
+      // event chapters have no IF routes: use the full dark header bar so long titles wrap and stay readable on the card
+      labelAt(face, clean(s.name), 0, -91, { size: 30, color: '#ffffff', w: last ? 340 : 480, h: 74, min: 18, wrap: true });
+    } else {
+      const route = s.route === '本編' ? '本編ルート' : s.route;
+      labelAt(face, route, 0, -114, { size: 24, color: s.if ? '#beae86' : '#b8afbe', w: 370 });
+      labelAt(face, s.chapter.id === 0 ? 'プロローグ' : clean(s.name), 0, -79, { size: 32, color: '#ffffff', w: last ? 340 : 460, min: 22, ellipsis: true });
+    }
     // img_thumbnail_mask (324 x 136 at -74, 30) and its cover
     const th = new PIXI.Container();
     th.position.set(-74, 30);
@@ -1320,8 +1328,15 @@ export class Shell {
     btn.addChild(imgAt('btn_common_sub_01', 3, 10, 130, 130, { tint: 0x000000, alpha: 0.31 }));
     const bf = new PIXI.Container();
     bf.addChild(imgAt('btn_common_sub_01', 0, 0, 130, 130));
-    bf.addChild(imgAt('ic_chart', 0, -25, 74, 36, { tint: 0xa89dbf }));
-    labelAt(bf, t('adv_section_detail_btn_root_txt_title'), 0, 20, { size: 31.2, color: '#4a4953', w: 156 });
+    if (this.isEvent(s.chapter)) {
+      const tri = new PIXI.Graphics().beginFill(0xa89dbf).drawPolygon([-14, -22, 22, 0, -14, 22]).endFill();
+      tri.position.set(0, -23);
+      bf.addChild(tri);
+      labelAt(bf, '開始', 0, 22, { size: 31.2, color: '#4a4953', w: 156 });
+    } else {
+      bf.addChild(imgAt('ic_chart', 0, -25, 74, 36, { tint: 0xa89dbf }));
+      labelAt(bf, t('adv_section_detail_btn_root_txt_title'), 0, 20, { size: 31.2, color: '#4a4953', w: 156 });
+    }
     btn.addChild(bf);
     if (covered) btn.alpha = 0.5;
     face.addChild(btn);
@@ -1428,7 +1443,9 @@ export class Shell {
   async openSection(s) {
     const { lines } = await this.sectionFile(s);
     const starts = sceneStarts(lines);
-    const scenes = s.scenes.filter(sc => starts.has(sc.num));
+    const matched = s.scenes.filter(sc => starts.has(sc.num));
+    const unsplit = !matched.length;
+    const scenes = unsplit ? s.scenes : matched;
     const d = this.dialog(this.isEvent(s.chapter) ? clean(s.name) : this.sectionLabel(s), { width: 907, height: 1180 });
     labelAt(d.body, t('adv_section_detail_synopsis'), 0, 30, { size: 36, color: '#51505a', w: 760 });
     d.body.addChild(imgAt('img_line_01', 0, 62, 790, 4));
@@ -1486,7 +1503,9 @@ export class Shell {
     const edges = sceneEdges(lines);
     const seen = this.seenScenes(s);
     const pos = this.chart?.sections?.[s.id] || {};
-    const scenes = s.scenes.filter(sc => starts.has(sc.num));
+    const matched = s.scenes.filter(sc => starts.has(sc.num));
+    const unsplit = !matched.length;
+    const scenes = unsplit ? s.scenes : matched;
     // scenes with no grid position (sections the master data does not list) go down one column in story order
     const nodes = scenes.map((sc, i) => {
       const p = pos[sc.id];
@@ -1509,7 +1528,7 @@ export class Shell {
     // 1001's プロローグ, the anime opening)
     for (const n of nodes) n.entry = n.root || !links.some(([, b]) => b === n);
     const P = this.prog;
-    const open = n => !P.storyLocks || n.entry || seen.has(n.sc.num) || !!this.progress.cleared[s.id]
+    const open = n => unsplit || !P.storyLocks || n.entry || seen.has(n.sc.num) || !!this.progress.cleared[s.id]
       || links.some(([a, b]) => b === n && seen.has(a.sc.num));
 
     // the title bar and the section under it
@@ -1577,7 +1596,7 @@ export class Shell {
     const go = n => {
       if (!n || !open(n)) { this.toast(t('adv_section_chart_txt_lock')); return; }
       const id = starts.get(n.sc.num);
-      this.startStory(s, id === lines[0]?.scenario_id ? null : id, { titleCard: true });
+      this.startStory(s, !id || id === lines[0]?.scenario_id ? null : id, { titleCard: true });
     };
 
     for (const n of nodes) {
