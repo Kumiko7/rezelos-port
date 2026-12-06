@@ -547,7 +547,7 @@ def apply_sfx(lines, sfx, res_sfx=None):
     for v in sights:
         if not v.startswith(('sb_', 'st_')) and sfx and v in sfx:
             decided.update(sid for _, sid in sights[v])
-    starts, stops, onset = {}, {}, {}
+    starts, stops, onset, extra = {}, {}, {}, {}
 
     def _run_pass(src_map, src_name, respect_decided):
         if not src_map:
@@ -576,9 +576,19 @@ def apply_sfx(lines, sfx, res_sfx=None):
                     if r:
                         stops.setdefault(r['end'], set()).add(h['effect'])
                     runs[h['effect']] = {'last': h['t'], 'end': sid}
+                off = round(h['t'] - lt, 2)
                 if sid not in starts:
                     starts[sid] = h['effect']
-                    onset[sid] = {'video': v, 'offset': round(h['t'] - lt, 2), 'source': src_name}
+                    onset[sid] = {'video': v, 'offset': off, 'source': src_name}
+                elif sid not in extra and not h['effect'].endswith('_loop'):
+                    cur_off = onset[sid]['offset']
+                    # Keep both a line-start SFX (<0.7s) and a later slot-2 SFX (>=1.0s) when both are confirmed
+                    if cur_off >= 1.0 and off < 0.7 and h['effect'] != starts[sid]:
+                        extra[sid] = {'effect': starts[sid], **onset[sid]}
+                        starts[sid] = h['effect']
+                        onset[sid] = {'video': v, 'offset': off, 'source': src_name}
+                    elif cur_off < 0.7 and off >= 1.0 and (h['effect'] != starts[sid] or off - cur_off >= 1.5):
+                        extra[sid] = {'effect': h['effect'], 'video': v, 'offset': off, 'source': src_name}
             for e, r in runs.items():
                 stops.setdefault(r['end'], set()).add(e)
             for sid in list(stops):
@@ -595,9 +605,12 @@ def apply_sfx(lines, sfx, res_sfx=None):
         if x['scenario_id'] in stops and x['scenario_id'] not in starts and '' in x['command']:
             x['command'][x['command'].index('')] = 'stopse'
         src.pop('se_onset', None)
+        src.pop('se_extra', None)
         if x['se']:
             src['se_heard'] = True
             src['se_onset'] = onset[x['scenario_id']]
+        if x['scenario_id'] in extra:
+            src['se_extra'] = extra[x['scenario_id']]
     return len(starts)
 
 
@@ -700,41 +713,50 @@ def apply_se_slot2(lines, stats):
     wait,<onset - typing><br>se,<cue>, merged with the slot-2 waits already there (apply_slot2_waits): one that
     comes with the slot's visual effects goes after their lead wait, a later one after what the slot holds. The
     onset is the detector's hit (apply_sfx, _src.se_onset)."""
-    for x in lines:
-        src = x.get('_src') or {}
-        on = src.get('se_onset')
-        if not x['se'] or not on:
-            continue
+    def _place_slot2(x, src, eff, on, clear_field):
         typing = 0.1 * len(re.sub(r'\s', '', x.get('msg_text') or ''))
         if on['video'].startswith('sb_'):
             if on['offset'] < SE_SLOT2_SB:
-                continue
+                return
             before = SE_WAIT
         else:
             before = on['offset'] - typing
             if before < SE_SLOT2_X1:
-                continue
-        before = round(before, 1)
-        se = f"se,{x['se']}"
+                if clear_field:
+                    return
+                before = max(0.5, on['offset'] - typing)
+        before = round(max(0.1, before), 1)
+        se = f'se,{eff}'
         toks = cell_tokens(x['command'][2])
         if se in toks:
-            x['se'] = ''
-            continue
+            if clear_field:
+                x['se'] = ''
+            return
         lead = int(toks[0].split(',')[1]) / 1000 if toks and toks[0].startswith('wait,') else 0.0
         if lead and before <= lead + 0.5:                     # with the slot's visual effects (after its lead wait)
             add, toks = [se], toks[:1] + [se] + toks[1:]
         else:                                                 # after what the slot holds
-            w = f'wait,{round((before - lead) * 1000)}'
+            w = f'wait,{round(max(0.1, before - lead) * 1000)}'
             add, toks = [w, se], toks + [w, se]
         src.setdefault('data_command', list(x['command']))
-        src['data_se_field'] = x['se']
+        if clear_field:
+            src['data_se_field'] = x['se']
+            x['se'] = ''
         x['command'][2] = '<br>'.join(toks)
-        x['se'] = ''
         for cmd in add:
             src.setdefault('commands', []).append({'slot': 2, 'command': cmd, 'class': 'se_slot2', 'confidence': 'medium',
                                                   'evidence': {'onset': on, 'typing': round(typing, 1)},
                                                   'source': on.get('source', 'archive/detect/sfx_hits.json')})
-        stats['se_slot2'] += 1
+        stats['se_slot2' if clear_field else 'se_slot2_extra'] += 1
+
+    for x in lines:
+        src = x.get('_src') or {}
+        on = src.get('se_onset')
+        if x['se'] and on:
+            _place_slot2(x, src, x['se'], on, clear_field=True)
+        ex = src.get('se_extra')
+        if ex:
+            _place_slot2(x, src, ex['effect'], ex, clear_field=False)
 
 
 def apply_voice_overlays(lines, cues, grunts, stats, gaps=()):

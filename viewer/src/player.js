@@ -541,8 +541,9 @@ export class Player extends EventTarget {
       return this.nextOf(line, pick);
     }
     // a wipe-out in the next line's command[0] takes over: the recordings keep the bubble and the old card up until the
-    // picture has wiped out
+    // picture has wiped out. Clear instant-text fast-forward so the wipe animation plays visibly unless Ctrl skip is held.
     if (following && hasCommand(following, 'wipeout', 0)) {
+      if (!this.holdSkip) setSkipping(false);
       this.heldPanel = panel;
       arrow?.show(false);
       return this.nextOf(line, pick);

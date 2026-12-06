@@ -147,6 +147,7 @@ export class CommandRunner {
   get handlers() {
     return {
       stopbgm: () => { this.player.stage.stopBgm(); },
+      se: args => { const n = (args[1] || '').trim(); if (n) this.player.stage.playSe(n); },
       stopse: () => { this.player.stage.stopSe(); },
       // the telop's entry clip (adv_appearance_branch_entry, 0.267 s) holds the slot: cal_flow F12 ran typing + 1.72 s
       setjunction: () => { this.junction = true; return sleep(267 / this.player.timeScale); },
@@ -178,14 +179,16 @@ export class CommandRunner {
     if (a[1]) this.wipe.prefab = a[1];
     if (a[2]) this.wipe.texture = a[2];
     const wipes = await loadWipes();
-    const rule = wipes[this.wipe.prefab];
-    if (!rule) return;
+    const rule = this.wipe.prefab ? wipes[this.wipe.prefab] : null;
+    if (this.wipe.prefab && !rule) return;
     this.rule = rule;
     this.color = FADE_COLORS[(this.wipe.texture || 'fade_color_black').replace(/\.png$/, '')] ?? 0x000000;
     const layer = this.ensureLayer();
     layer.visible = true;
-    const P = wipes.p, dur = P[P.length - 1][0];
+    const P = wipes.p;
+    const dur = rule ? P[P.length - 1][0] : 0.45;
     const pAt = s => {                                // the capture's p curve, linear between its frames
+      if (!rule) return Math.max(0, Math.min(1, s / dur));
       let i = 1;
       while (i < P.length - 1 && P[i][0] < s) i++;
       const [s0, p0] = P[i - 1], [s1, p1] = P[i];
@@ -208,7 +211,8 @@ export class CommandRunner {
     g.clear();
     if (p <= 0) return;
     const color = this.color ?? 0;
-    if (p >= 1 || !this.rule) { g.beginFill(color).drawRect(0, 0, W, H).endFill(); return; }
+    if (!this.rule) { g.beginFill(color, Math.min(1, p)).drawRect(0, 0, W, H).endFill(); return; }
+    if (p >= 1) { g.beginFill(color).drawRect(0, 0, W, H).endFill(); return; }
     const { rule, scale } = this.rule, n = rule.length, w = W / STRIPS;
     for (let i = 0; i < STRIPS; i++) {
       const r = rule[Math.min(n - 1, Math.floor((i + 0.5) / STRIPS * n))];
