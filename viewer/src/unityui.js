@@ -226,11 +226,24 @@ export class TMPText {
     let size = (auto ? this.c.m_fontSizeMax : this.c.m_fontSize) || this.c.m_fontSizeBase || 36;
     const min = auto ? this.c.m_fontSizeMin : size;
     const f = this.data();
+    const fitW = this.c.m_ellipsis && !this.c.m_enableWordWrapping && this.w > 0;
     let lines;
     for (;;) {
       lines = this.wrap(text, size);
       const lh = (f.lineHeight + (this.c.m_lineSpacing || 0)) * (size / f.size);
-      if ((lines.length - 1) * lh + size <= this.h + 0.5 || size <= min) return { size, lines, lh };
+      const hOk = (lines.length - 1) * lh + size <= this.h + 0.5;
+      const wOk = !fitW || lines.every(l => this.measure(l, size) <= this.w + 0.5);
+      if ((hOk && wOk) || size <= min) {
+        if (fitW && !wOk) {
+          lines = lines.map(l => {
+            if (this.measure(l, size) <= this.w + 0.5) return l;
+            const chars = [...l];
+            while (chars.length > 1 && this.measure(chars.join('') + '…', size) > this.w + 0.5) chars.pop();
+            return chars.join('') + '…';
+          });
+        }
+        return { size, lines, lh };
+      }
       size -= 0.25;
     }
   }

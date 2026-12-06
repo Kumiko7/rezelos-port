@@ -61,12 +61,12 @@ const H_ALIGN = { left: 1, center: 2, right: 4 }, V_ALIGN = { top: 256, middle: 
 
 // TextMeshPro text in a w x h box (the client's fonts and colours). Returns { view, set(text), color(c) }.
 export function label(text, { size = 40, color = '#51505a', w = 800, h = null, align = 'center', valign = 'middle',
-  font = 'M', wrap = false, auto = true, min = null, spacing = 0, alpha = 1, lineSpacing = 0 } = {}) {
+  font = 'M', wrap = false, auto = true, min = null, spacing = 0, alpha = 1, lineSpacing = 0, ellipsis = false } = {}) {
   h ??= Math.ceil(size * 1.35);
   const c = {
     m_fontAsset: { ref: FONTS[font] || font }, m_fontSize: size, m_fontSizeMax: size, m_fontSizeMin: min ?? size * 0.6,
     m_enableAutoSizing: auto, m_textAlignment: (H_ALIGN[align] || 2) | (V_ALIGN[valign] || 512),
-    m_enableWordWrapping: wrap, m_characterSpacing: spacing, m_lineSpacing: lineSpacing,
+    m_enableWordWrapping: wrap, m_characterSpacing: spacing, m_lineSpacing: lineSpacing, m_ellipsis: ellipsis,
     m_fontColor: { r: 1, g: 1, b: 1, a: 1 },
   };
   const tt = new TMPText(c, w, h);

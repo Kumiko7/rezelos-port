@@ -282,6 +282,64 @@ def main():
     # sections hold the notice and the synopsis the game data kept, on a black screen. `rebuilt` stays false (the
     # detection tools read only rebuilt sections); `playable` puts them in the menu
     server_playable = {9}
+    # reference timelines: what each recording showed, line by line (loaded before index so event chapters get full titles)
+    titles = {}
+    for line in open(os.path.join(A, 'playlist.txt'), encoding='utf-8'):
+        parts = line.strip().split('|')
+        if len(parts) == 4 and parts[0].isdigit():
+            titles[f'{int(parts[0]):02d}_{parts[1]}'] = {'youtube': parts[1], 'title': parts[3], 'duration': parts[2]}
+    # straightbet8095 recordings (sb_<id>, analysis/scripts/normalize_recording.py): chapter 1's playlist_sb.txt and
+    # every later chapter's playlist_sb_ch<N>.txt (2026-11-19: chapter 2 on), those read so far; recordings of
+    # chapters not yet published only add timelines, which nothing reads until their sections are rebuilt
+    # the story channel's (st_<id>, playlist_st_ch<N>.txt) are those of the chapters straightbet has no video of (2026-11-24)
+    for pl in [os.path.join(A, 'playlist_sb.txt')] + sorted(glob.glob(os.path.join(A, 'playlist_s[bt]_ch*.txt'))):
+        pre = 'st' if os.path.basename(pl).startswith('playlist_st_') else 'sb'
+        for line in open(pl, encoding='utf-8'):
+            parts = line.strip().split('|')
+            if len(parts) == 3 and os.path.exists(os.path.join(A, 'ocr_units', f'{pre}_{parts[0]}.json')):
+                titles.setdefault(f'{pre}_{parts[0]}', {'youtube': parts[0], 'title': parts[2], 'duration': parts[1]})
+
+    event_prefix_res = [
+        re.compile(r'^リゼロス[\s　]+'),
+        re.compile(r'^イベントストーリー[\s　]+'),
+        re.compile(r'^(?:リゼロスサマーパーティ！|ショートストーリー|追憶郷クエスト|ドキドキ遊園地デート!!|'
+                   r'ドキドキ☆ホロゥパニック！|リゼロス[・\s　]*ショコラパラダイス！|'
+                   r'勇者エミリア[\s　]*空と夢と希望の大地|勇者エミリア[\s　]*集いし仲間たち|'
+                   r'剣聖と決戦！？リゼロス大球宴！|チュートリアル|超越再現)[\s　]+'),
+        re.compile(r'^(?:勇者エミリア|ストーリー)[\s　]+'),
+    ]
+
+    def clean_event_title(raw):
+        s = (raw or '').strip()
+        for rx in event_prefix_res:
+            s = rx.sub('', s)
+        return re.sub(r'　[\s　]*|[\s　]*　', '　', s).strip()
+
+    def event_sort_key(ch_id, title, sid):
+        lr = 1 if '選択肢左' in title else (2 if '選択肢右' in title else 0)
+        dot_m = re.search(r'[・〈\(](\d+)[〉\)]?(?:$|　|\s)', title)
+        dot_part = int(dot_m[1]) if dot_m else 0
+        if ch_id == 911:
+            dm = re.search(r'(\d{4})年(\d{1,2})月', title)
+            if dm:
+                part = 1 if '前編' in title else (2 if '後編' in title else dot_part)
+                cat = title.split('　')[1] if '　' in title else ''
+                return (0, int(dm[1]), int(dm[2]), cat, part, lr, title, sid)
+            return (1, 0, 0, '', 0, lr, title, sid)
+        if ch_id == 912:
+            sm = re.search(r'(\d+)-(\d+)', title)
+            if sm:
+                return (0, int(sm[1]), int(sm[2]), dot_part, lr, title, sid)
+            return (1, 0, 0, 0, lr, title, sid)
+        if ch_id == 919:
+            return (0, lr, title, sid)
+        em = re.match(r'^第(\d+)話([A-Za-z])?(?:-(\d+))?', title)
+        if em:
+            return (0, int(em[1]), (em[2] or '').upper(), int(em[3]) if em[3] else 0, dot_part, lr, title, sid)
+        if title.startswith('幕間'):
+            return (1, 0, '', 0, dot_part, lr, title, sid)
+        return (2, 0, '', 0, dot_part, lr, title, sid)
+
     index = []
     for ch in chapters:
         lst = json.load(open(os.path.join(A, 'server', 'AdventureSectionListView', f"chapter_id={ch['id']}.json"),
@@ -298,9 +356,19 @@ def main():
             if os.path.exists(vid):
                 shutil.copy2(vid, os.path.join(OUT, 'scenario', os.path.basename(vid)))
             m = master.get(sid, {})
+            name = m.get('name', '')
+            summary = m.get('summary', '')
+            if ch['id'] >= 900:
+                lines = json.load(open(src, encoding='utf-8'))
+                rec_vid = next((ln.get('_src', {}).get('video') for ln in lines if ln.get('_src', {}).get('video')), '')
+                full_title = clean_event_title(titles.get(rec_vid, {}).get('title') or name)
+                if full_title:
+                    name = full_title
+                    if not summary:
+                        summary = full_title
             # the chart (ScrollViewSections): grid cell sec_pos_x / sec_pos_y, root, chapter END, IF route (cell prefab 02)
-            secs.append({'id': sid, 'file': fname, 'name': m.get('name', ''), 'route': m.get('route_name', ''),
-                         'summary': m.get('summary', ''), 'next': m.get('next_section_id', []),
+            secs.append({'id': sid, 'file': fname, 'name': name, 'route': m.get('route_name', ''),
+                         'summary': summary, 'next': m.get('next_section_id', []),
                          'rebuilt': fname in rebuilt, 'playable': fname in rebuilt or ch['id'] in server_playable,
                          'videos': os.path.exists(vid),
                          'pos': [m.get('sec_pos_x', 0), m.get('sec_pos_y', 0)], 'root': bool(m.get('is_root')),
@@ -308,6 +376,14 @@ def main():
                          'scenes': [{'num': x['scene_num'], 'name': x['name'], 'anime': bool(x.get('is_anime')),
                                      'id': x['id'], 'route': x.get('route_name', ''), 'end': bool(x.get('is_end'))}
                                     for x in scenes.get(sid, [])]})
+        if ch['id'] >= 900 and secs:
+            # Event sections were originally ingested in alphabetical YouTube-ID order; sort them in true story /
+            # stage / chronological order and update root, end, and next links to match.
+            secs.sort(key=lambda sec: event_sort_key(ch['id'], sec['name'], sec['id']))
+            for i, sec in enumerate(secs):
+                sec['root'] = (i == 0)
+                sec['end'] = (i == len(secs) - 1)
+                sec['next'] = [secs[i + 1]['id']] if i + 1 < len(secs) else []
         index.append({'id': ch['id'], 'name': ch['name'], 'title': ch['title'], 'sections': secs})
     # calibration sections (make_calibration.py), with _src pointing at real-client captures where one has been
     # converted (client_reference.py): chapter 99, compared like any rebuilt section (compare=9901)
@@ -356,22 +432,7 @@ def main():
             speakers.setdefault(name, v['id'])
     write_json(os.path.join(OUT, 'speakers.json'), speakers, indent=1)
 
-    # reference timelines: what each recording showed, line by line
-    titles = {}
-    for line in open(os.path.join(A, 'playlist.txt'), encoding='utf-8'):
-        parts = line.strip().split('|')
-        if len(parts) == 4 and parts[0].isdigit():
-            titles[f'{int(parts[0]):02d}_{parts[1]}'] = {'youtube': parts[1], 'title': parts[3], 'duration': parts[2]}
-    # straightbet8095 recordings (sb_<id>, analysis/scripts/normalize_recording.py): chapter 1's playlist_sb.txt and
-    # every later chapter's playlist_sb_ch<N>.txt (2026-11-19: chapter 2 on), those read so far; recordings of
-    # chapters not yet published only add timelines, which nothing reads until their sections are rebuilt
-    # the story channel's (st_<id>, playlist_st_ch<N>.txt) are those of the chapters straightbet has no video of (2026-11-24)
-    for pl in [os.path.join(A, 'playlist_sb.txt')] + sorted(glob.glob(os.path.join(A, 'playlist_s[bt]_ch*.txt'))):
-        pre = 'st' if os.path.basename(pl).startswith('playlist_st_') else 'sb'
-        for line in open(pl, encoding='utf-8'):
-            parts = line.strip().split('|')
-            if len(parts) == 3 and os.path.exists(os.path.join(A, 'ocr_units', f'{pre}_{parts[0]}.json')):
-                titles.setdefault(f'{pre}_{parts[0]}', {'youtube': parts[0], 'title': parts[2], 'duration': parts[1]})
+    # reference timelines: what each recording showed, line by line (titles loaded above)
     cards = {}
     for f in ['scene_cards.json', 'scene_cards_sb.json'] + sorted(os.path.basename(p) for p in glob.glob(os.path.join(A, 'scene_cards_s[bt]_ch*.json'))):
         if os.path.exists(os.path.join(A, f)):

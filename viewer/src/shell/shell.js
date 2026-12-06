@@ -816,7 +816,7 @@ export class Shell {
     labelAt(v, 'CONTINUE', -70, -74, { size: 30, color: '#eee2ff', w: 456, align: 'left', spacing: 2 });
     if (auto) {
       const s = this.story.find(x => x.id === auto.section);
-      labelAt(v, s ? this.sectionLabel(s) : `#${auto.section}`, -76, -35, { size: 40, color: '#ffffff', w: 456, align: 'left' });
+      labelAt(v, s ? this.sectionLabel(s) : `#${auto.section}`, -76, -35, { size: 40, color: '#ffffff', w: 456, align: 'left', min: 22, ellipsis: true });
       labelAt(v, `${stamp(auto.time)}　${clean(auto.text).slice(0, 40)}`, -69, 40, { size: 28, color: '#efdfff', w: 467, h: 76, align: 'left', valign: 'top', font: 'DB', wrap: true });
     } else {
       labelAt(v, 'つづきはありません', -76, -35, { size: 40, color: '#ffffff', w: 456, align: 'left' });
@@ -831,7 +831,11 @@ export class Shell {
 
   // ======================================================================================================================
   // STORY: chapter select (adv_select_ui, adv_select_cell)
-  chapterLabel(ch) { return ch.id === 0 ? '序章' : t('adv_select_cell_title', ch.id) || ch.title; }
+  chapterLabel(ch) {
+    if (ch.id === 0) return '序章';
+    if (this.isEvent(ch)) return ch.name.replace(/\s*\([^)]*\)$/, '');
+    return t('adv_select_cell_title', ch.id) || ch.title;
+  }
   // the chapter's full title: 第N章 and its name, or the name as it is for chapters that are not numbered (新章4 名探偵スバル)
   chapterTitle(ch) {
     if (ch.id === 0) return 'プロローグ';
@@ -1278,7 +1282,7 @@ export class Shell {
     }
     const route = s.route === '本編' ? '本編ルート' : s.route;
     labelAt(face, route, 0, -114, { size: 24, color: s.if ? '#beae86' : '#b8afbe', w: 370 });
-    labelAt(face, s.chapter.id === 0 ? 'プロローグ' : clean(s.name), 0, -79, { size: 32, color: '#ffffff', w: 370 });
+    labelAt(face, s.chapter.id === 0 ? 'プロローグ' : clean(s.name), 0, -79, { size: 32, color: '#ffffff', w: last ? 340 : 460, min: 22, ellipsis: true });
     // img_thumbnail_mask (324 x 136 at -74, 30) and its cover
     const th = new PIXI.Container();
     th.position.set(-74, 30);
@@ -1389,7 +1393,7 @@ export class Shell {
     }
     const route = s.route === '本編' ? '本編ルート' : s.route.replace(/^本編：/, '');
     labelAt(face, route, 0, -114, { size: 24, color: /IF/.test(route) ? '#ffb3d1' : '#b8afbe', w: 470 });
-    labelAt(face, s.chapter.id === 0 ? 'プロローグ' : clean(s.name), 0, -79, { size: 32, color: '#ffffff', w: 470 });
+    labelAt(face, s.chapter.id === 0 ? 'プロローグ' : clean(s.name), 0, -79, { size: 32, color: '#ffffff', w: last ? 340 : 470, min: 22, ellipsis: true });
     // the thumbnail (324 x 136 at -74, 30) and its frame
     const th = new PIXI.Container();
     th.position.set(-74, 30);
@@ -1425,10 +1429,11 @@ export class Shell {
     const { lines } = await this.sectionFile(s);
     const starts = sceneStarts(lines);
     const scenes = s.scenes.filter(sc => starts.has(sc.num));
-    const d = this.dialog(this.sectionLabel(s), { width: 907, height: 1180 });
+    const d = this.dialog(this.isEvent(s.chapter) ? clean(s.name) : this.sectionLabel(s), { width: 907, height: 1180 });
     labelAt(d.body, t('adv_section_detail_synopsis'), 0, 30, { size: 36, color: '#51505a', w: 760 });
     d.body.addChild(imgAt('img_line_01', 0, 62, 790, 4));
-    labelAt(d.body, clean(s.summary).replace(/\n/g, ''), 0, 160, { size: 34, color: '#51505a', w: 760, h: 170, font: 'DB', wrap: true, valign: 'top', align: 'left' });
+    const syn = clean(s.summary).replace(/\n/g, '') || (this.isEvent(s.chapter) ? clean(s.name) : '');
+    labelAt(d.body, syn, 0, 160, { size: 34, color: '#51505a', w: 760, h: 170, font: 'DB', wrap: true, valign: 'top', align: 'left' });
     labelAt(d.body, 'シーンから始める', 0, 290, { size: 36, color: '#51505a', w: 760 });
     d.body.addChild(imgAt('img_line_01', 0, 322, 790, 4));
     const list = new ScrollList({
@@ -1517,10 +1522,11 @@ export class Shell {
     const head = fill(VIS_W - 80, 340, 0xffffff, 0.55);
     head.position.set(VIS_X0 + 40, 172);
     f.addChild(head);
-    labelAt(f, this.sectionLabel(s), FW / 2, 210, { size: 36, color: '#51505a', w: 900, font: 'B' });
+    labelAt(f, this.isEvent(s.chapter) ? clean(s.name) : this.sectionLabel(s), FW / 2, 210, { size: 36, color: '#51505a', w: 900, font: 'B', min: 22, ellipsis: true });
     labelAt(f, t('adv_section_detail_synopsis'), FW / 2, 262, { size: 30, color: '#6c6878', w: 760, font: 'DB' });
     f.addChild(imgAt('img_line_01', FW / 2, 290, 860, 4));
-    labelAt(f, clean(s.summary).replace(/\n/g, ''), FW / 2, 375, { size: 32, color: '#51505a', w: 860, h: 150, font: 'DB', wrap: true, valign: 'top', align: 'left' });
+    const syn = clean(s.summary).replace(/\n/g, '') || (this.isEvent(s.chapter) ? clean(s.name) : '');
+    labelAt(f, syn, FW / 2, 375, { size: 32, color: '#51505a', w: 860, h: 150, font: 'DB', wrap: true, valign: 'top', align: 'left' });
     labelAt(f, `${t('adv_section_chart_txt_scene_clear')}　${done}/${nodes.length}`, FW / 2, 482, { size: 28, color: '#6c6878', w: 600, font: 'DB' });
 
     const TOP = 520, PANEL = 380, VIEW_H = FH - TOP - PANEL;
@@ -2197,7 +2203,7 @@ export class Shell {
     box.addChild(imgAt('img_base_dialog_01', 0, height / 2, width, height));
     // img_line: the glowing frame, 20 outside the window all round (anchors 0-1, sizeDelta 40)
     box.addChild(imgAt('img_dialog_deco_02', 0, height / 2, width + 40, height + 40));
-    labelAt(box, title, 0, 100, { size: 52, color: '#51505a', w: 716 });
+    labelAt(box, title, 0, 100, { size: 52, color: '#51505a', w: 716, min: 28, ellipsis: true });
     box.addChild(imgAt('img_dialog_deco_03', 0, 160, 734, 57));
     d.body = new PIXI.Container();
     d.body.position.set(0, 190);
@@ -2654,7 +2660,7 @@ export class Shell {
     if (s) {
       const sec = this.story.find(x => x.id === s.section);
       labelAt(face, stamp(s.time), 600, 40, { size: 28, color: '#8a8794', w: 360, align: 'right', font: 'DB' });
-      labelAt(face, sec ? this.sectionLabel(sec) : `#${s.section}`, 470, 88, { size: 32, color: '#51505a', w: 620, align: 'left', font: 'B' });
+      labelAt(face, sec ? this.sectionLabel(sec) : `#${s.section}`, 470, 88, { size: 32, color: '#51505a', w: 620, align: 'left', font: 'B', min: 20, ellipsis: true });
       labelAt(face, clean(s.text).slice(0, 34) || '—', 470, 134, { size: 26, color: '#6c6878', w: 620, align: 'left', font: 'DB' });
     } else {
       labelAt(face, 'NO DATA', 470, 100, { size: 36, color: '#b0acbb', w: 620, align: 'left' });
