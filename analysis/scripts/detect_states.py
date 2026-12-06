@@ -443,18 +443,23 @@ def detect(files):
     done, hist, optn = 0, collections.Counter(), collections.Counter()
     for cid, L in sorted(by.items()):
         keep = {l['key']: old[l['key']] for l in L if old.get(l['key'], {}).get('card') == cid and old[l['key']]['sid'] == l['sid']
-                and (old[l['key']]['how'] in ACCEPT or '--changed' in sys.argv)
+                and (old[l['key']]['how'] in ACCEPT or '--changed' in sys.argv or recheck_first)
                 and not (recheck_first and old[l['key']]['how'] == 'first' and old[l['key']].get('fit', 0) <= -0.30)}
-        op = Options(cid)
-        if len(keep) == len(L) and not op.v and all(list(e['options']) == [x for x in [tags.get(k, {}).get('opt')] if x] for k, e in keep.items()):
+        if recheck_first and len(keep) == len(L):
+            entries.update(keep)
+            continue
+        op = Options(cid) if not recheck_first else None
+        if not recheck_first and len(keep) == len(L) and not op.v and all(list(e['options']) == [x for x in [tags.get(k, {}).get('opt')] if x] for k, e in keep.items()):
             entries.update(keep)
             continue
         m = Model(cid)
         for l in L:
-            if l['key'] in keep:
-                e = keep[l['key']]
+            if l['key'] in keep or (recheck_first and old.get(l['key'], {}).get('card') == cid and 'shift' in old[l['key']]):
+                e = old[l['key']]
                 l['sight'] = tuple(e.get('sight') or l['sights'][0])
                 l['shift'], l['ev'] = e['shift'], e.get('opt_ev', {})
+                if recheck_first:
+                    l['on'] = tuple(e.get('options') or ())
                 continue                                   # shift and option evidence, from the first sighting with frames
             for s in l['sights']:
                 fr = read(s)
@@ -464,23 +469,27 @@ def detect(files):
                     k = len(q) // 2 if q[len(q) // 2] >= q.max() - .15 else int(q.argmax())
                     l['shift'] = shift_of(m.G, m.M, fr[1][k])
                     fr = (fr[0], fr[1][torch.from_numpy(np.where(q >= q.max() - .15)[0]).to(D)])
-                    if op.v:
+                    if op and op.v:
                         l['ev'] = op.evidence(torch.roll(fr[1], (-l['shift'][0], -l['shift'][1]), (2, 3)))
                     break
         got = [l for l in L if 'sight' in l]
-        for l in got:
-            l['on'] = ()
-        for o in (x[0] for x in op.v):
-            for f in dict.fromkeys(l['file'] for l in got):
-                R = [l for l in got if l['file'] == f]
-                for l, on in zip(R, viterbi([l['ev'].get(o, 0.) for l in R])):
-                    if on and not any(op.overlap(o, x) and l['ev'].get(x, 0.) >= l['ev'].get(o, 0.) for x in l['on']):
-                        l['on'] = tuple(x for x in l['on'] if not op.overlap(o, x))
-                        l['on'] += (o,)
-        for l in got:
-            o = tags.get(l['key'], {}).get('opt')
-            if o and tags[l['key']]['card'] == cid:
-                l['on'] += (o,)
+        if recheck_first:
+            for l in got:
+                l.setdefault('on', ())
+        else:
+            for l in got:
+                l['on'] = ()
+            for o in (x[0] for x in op.v):
+                for f in dict.fromkeys(l['file'] for l in got):
+                    R = [l for l in got if l['file'] == f]
+                    for l, on in zip(R, viterbi([l['ev'].get(o, 0.) for l in R])):
+                        if on and not any(op.overlap(o, x) and l['ev'].get(x, 0.) >= l['ev'].get(o, 0.) for x in l['on']):
+                            l['on'] = tuple(x for x in l['on'] if not op.overlap(o, x))
+                            l['on'] += (o,)
+            for l in got:
+                o = tags.get(l['key'], {}).get('opt')
+                if o and tags[l['key']]['card'] == cid:
+                    l['on'] += (o,)
         for v in sorted({l['on'] for l in got}, key=len):
             todo = [x for x in got if x['on'] == v and not (x['key'] in keep and tuple(keep[x['key']]['options']) == v)]
             for x in got:
