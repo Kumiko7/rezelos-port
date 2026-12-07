@@ -1978,6 +1978,41 @@ def apply_visual_audit(lines, entries, stats):
                 stats[f"visual_audit:{fx_cmd}"] += 1
 
 
+def apply_sfx_audit(lines, entries, stats):
+    """Apply verified missing transient SFX from archive/detect/sfx_audit_fixes.json."""
+    if not entries:
+        return
+    by_sid = {x['scenario_id']: x for x in lines}
+    by_key = line_keys(lines)
+    for e in entries:
+        x = by_sid.get(e.get('scenario_id'))
+        if x is None and e.get('video') is not None:
+            x = by_key.get(f"{e['video']}|{e['t']}")
+        if x is None:
+            stats['sfx_audit: not found'] += 1
+            continue
+        eff = e['se']
+        cmds = x.setdefault('command', ['', '', ''])
+        if (x.get('se') or '').strip() == eff or f'se,{eff}' in (cmds[2] or ''):
+            continue
+        if e.get('slot') == 'se' and not (x.get('se') or '').strip():
+            x.setdefault('_src', {}).setdefault('data_se', x.get('se') or '')
+            x['se'] = eff
+            stats['sfx_audit:se'] += 1
+        else:
+            wait_ms = int(e.get('wait_ms', 500))
+            toks = cell_tokens(cmds[2])
+            lead = int(toks[0].split(',')[1]) if toks and toks[0].startswith('wait,') else 0
+            if lead and wait_ms <= lead + 500:
+                toks = toks[:1] + [f'se,{eff}'] + toks[1:]
+            else:
+                rem = max(200, wait_ms - lead)
+                toks = toks + [f'wait,{rem}', f'se,{eff}']
+            x.setdefault('_src', {}).setdefault('data_command', list(cmds))
+            cmds[2] = '<br>'.join(toks)
+            stats['sfx_audit:slot2'] += 1
+
+
 TEXT_WATERMARK_RE = re.compile(r'\n2020年I[ト八][「！][^\n]*$')
 
 
@@ -2090,6 +2125,7 @@ def main():
     voice_audit_fixes = (load('voice_audit_fixes.json') or {}).get('sections', {})
     missing_wipes = (load('missing_wipes.json') or {}).get('sections', {})
     visual_audit_fixes = (load('visual_audit_fixes.json') or {}).get('sections', {})
+    sfx_audit_fixes = (load('sfx_audit_fixes.json') or {}).get('sections', {})
     voice_stats = collections.Counter()
     text_fix =(load('text_fix.json') or {}).get('lines', {})
     text_qwen = (load('text_qwen.json') or {}).get('lines', {})          # the flagged lines a model read and the comparator passed
@@ -2406,6 +2442,7 @@ def main():
         strong_motion |= {f"{e['line']['video']}|{e['line']['t']}" for e in insert_ovr.get(name, []) if e['line'].get('motion')}
         apply_matchers(lines, tags_by.get(name, {}), states_by.get(name, {}), strong, motion_for, family, match_stats, strong_motion=strong_motion)
         apply_visual_audit(lines, visual_audit_fixes.get(name, []), cmd_stats)
+        apply_sfx_audit(lines, sfx_audit_fixes.get(name, []), cmd_stats)
         match_motions(lines, ovr_stats)
         ann_text = json.dumps(lines, ensure_ascii=False, indent=2)
         for x in lines:
