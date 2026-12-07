@@ -1967,6 +1967,15 @@ def apply_visual_audit(lines, entries, stats):
                 toks = [t for t in cell_tokens(cmds[0]) if not t.startswith('profileset,')]
                 cmds[0] = '<br>'.join([prof_cmd] + toks)
                 stats[f"visual_audit:{prof_cmd}"] += 1
+        if e.get('playfx'):
+            cmds = x.setdefault('command', ['', '', ''])
+            fx_slot = int(e.get('slot', 1))
+            fx_cmd = f"playfx,{e['playfx']}"
+            if fx_cmd not in (cmds[fx_slot] or ''):
+                src = x.setdefault('_src', {})
+                src.setdefault('data_command', list(cmds))
+                join_command(cmds, fx_slot, fx_cmd)
+                stats[f"visual_audit:{fx_cmd}"] += 1
 
 
 TEXT_WATERMARK_RE = re.compile(r'\n2020年I[ト八][「！][^\n]*$')
