@@ -1902,6 +1902,37 @@ def apply_voice_offsets(lines, entries, stats):
             stats[f"voice_offset: {e.get('reason', 'set')}"] += 1
 
 
+def apply_missing_wipes(lines, entries, stats):
+    """Apply verified missing black wipeout/wipein transitions from archive/detect/missing_wipes.json."""
+    if not entries:
+        return
+    by_sid = {x['scenario_id']: x for x in lines}
+    by_key = line_keys(lines)
+    for e in entries:
+        x = by_sid.get(e.get('scenario_id'))
+        if x is None and e.get('video') is not None:
+            x = by_key.get(f"{e['video']}|{e['t']}")
+        if x is None:
+            stats['missing_wipe: not found'] += 1
+            continue
+        cmds = x.setdefault('command', ['', '', ''])
+        if any('wipe' in (c or '') for c in cmds[:2]):
+            continue
+        src = x.setdefault('_src', {})
+        src.setdefault('data_command', list(cmds))
+        join_command(cmds, 0, e['wipeout'])
+        join_command(cmds, 1, e['wipein'])
+        src.setdefault('commands', []).append({
+            'slot': 0, 'command': e['wipeout'], 'class': 'wipe_audit',
+            'source': 'archive/detect/missing_wipes.json',
+        })
+        src['commands'].append({
+            'slot': 1, 'command': e['wipein'], 'class': 'wipe_audit',
+            'source': 'archive/detect/missing_wipes.json',
+        })
+        stats[f"missing_wipe:{e['wipeout']}"] += 1
+
+
 TEXT_WATERMARK_RE = re.compile(r'\n2020年I[ト八][「！][^\n]*$')
 
 
@@ -2011,6 +2042,8 @@ def main():
     voice_grunts = (load('voice_grunts.json') or {}).get('placed', [])
     voice_gaps = (load('voice_gaps.json') or {}).get('placed', [])
     voice_offsets = (load('voice_offsets.json') or {}).get('sections', {})
+    voice_audit_fixes = (load('voice_audit_fixes.json') or {}).get('sections', {})
+    missing_wipes = (load('missing_wipes.json') or {}).get('sections', {})
     voice_stats = collections.Counter()
     text_fix =(load('text_fix.json') or {}).get('lines', {})
     text_qwen = (load('text_qwen.json') or {}).get('lines', {})          # the flagged lines a model read and the comparator passed
@@ -2311,6 +2344,8 @@ def main():
         if remove_ovr.get(name):
             lines[:] = apply_removals(lines, remove_ovr[name], ovr_stats)
         apply_voice_offsets(lines, voice_offsets.get(name, []), voice_stats)
+        apply_voice_offsets(lines, voice_audit_fixes.get(name, []), voice_stats)
+        apply_missing_wipes(lines, missing_wipes.get(name, []), cmd_stats)
         apply_tint(lines, tint_overlay, cmd_stats)
         apply_white_fog(lines, white_fog_overlay, cmd_stats)
         apply_thought_style(lines, thought, text_stats)
