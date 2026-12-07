@@ -237,7 +237,8 @@ async function runWorker(browser, workerId, secList) {
           }
         }
         stage.setProfile?.(prof);
-        stage.setEffect(eff);
+        await stage.setEffect(eff);
+        if (stage.effect?.update) for (let k = 0; k < 6; k++) stage.effect.update(0.5);
 
         if (line.bg_picture) await stage.setBackground(line.bg_picture);
 
@@ -259,6 +260,11 @@ async function runWorker(browser, workerId, secList) {
           if (m) stage.playMotion(m, i);
           if (m) stage.playOptions(m, i);
         });
+        // Wait for async motion/option fetches to settle before advancing Cubism
+        for (let w = 0; w < 25; w++) {
+          if (!stage.cast.some(c => (c.model?.animator?.busy || 0) > 0)) break;
+          await new Promise(r => setTimeout(r, 10));
+        }
         if (stage.cardLayer) stage.cardLayer.alpha = 1;
         if (stage.bgLayer) stage.bgLayer.filters = [];
         // Advance Live2D slightly (~0.4 s) so expression/pose settles

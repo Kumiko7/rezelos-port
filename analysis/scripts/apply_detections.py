@@ -1976,6 +1976,15 @@ def apply_visual_audit(lines, entries, stats):
                 src.setdefault('data_command', list(cmds))
                 join_command(cmds, fx_slot, fx_cmd)
                 stats[f"visual_audit:{fx_cmd}"] += 1
+        if e.get('playfxstate'):
+            cmds = x.setdefault('command', ['', '', ''])
+            fx_slot = int(e.get('slot', 1))
+            fx_cmd = f"playfxstate,{e['playfxstate']}"
+            if fx_cmd not in (cmds[fx_slot] or ''):
+                src = x.setdefault('_src', {})
+                src.setdefault('data_command', list(cmds))
+                join_command(cmds, fx_slot, fx_cmd)
+                stats[f"visual_audit:{fx_cmd}"] += 1
 
 
 def apply_sfx_audit(lines, entries, stats):

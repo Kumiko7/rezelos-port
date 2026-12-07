@@ -383,19 +383,29 @@ export class Stage {
     Object.assign(this.cardFilter.uniforms, u);
   }
 
+  // Models whose .moc3 defaults an option parameter to 1.0 while the client AnimatorController's option layer
+  // defaults to *_off (subaru_quest01 wings, subaru_robe01 hood during non-idle acts, elsa_magical01 wings).
+  static DEFAULT_OPTIONS = {
+    subaru_quest01: ['AC_subaru_quest01_face_option06_off'],
+    subaru_robe01:  ['AC_subaru_robe01_face_option05_off'],
+    elsa_magical01: ['AC_elsa_magical01_option02_off'],
+  };
+
   // ---- characters ----------------------------------------------------------
   // copy: the nth extra instance of the same model, for a cast that names it more than once (three dog beasts side by side)
   async model(id, copy = 0) {
     const key = copy ? `${id}#${copy}` : id;
     if (!this.models.has(key)) {
       this.models.set(key, Live2DModel.from(`/live2d/${id}/${id}.model3.json`, { autoInteract: false, autoUpdate: true })
-        .then(m => {
+        .then(async m => {
           m.animator = new Animator(m, id);
           m.animator.timeScale = this.timeScale;     // the speed mode's Time.timeScale, also for a model loaded after it was set
           // clipping masks (eyes, irises, mouth are drawn through them): pixi-live2d-display renders them into a
           // 256 x 256 buffer, which blurs those edges (?masksize= overrides, for fitting)
           m.internalModel.renderer?.setClippingMaskBufferSize?.(MASK_SIZE);
           this.rebindHeap(m);
+          const defOpts = Stage.DEFAULT_OPTIONS[id];
+          if (defOpts) await Promise.all(defOpts.map(o => m.animator.playOption(o, 0)));
           return m;
         })
         .catch(e => { console.warn('live2d', id, e); return null; }));
