@@ -1987,6 +1987,29 @@ def apply_visual_audit(lines, entries, stats):
                 stats[f"visual_audit:{fx_cmd}"] += 1
 
 
+def apply_visual_audit_post(lines, entries, stats):
+    """Apply post-motion visual audit additions (e.g. append_motion for option clips) after match_motions()."""
+    if not entries:
+        return
+    by_sid = {x['scenario_id']: x for x in lines}
+    by_key = line_keys(lines)
+    for e in entries:
+        am = e.get('append_motion')
+        if not am:
+            continue
+        x = by_sid.get(e.get('scenario_id'))
+        if x is None and e.get('video') is not None:
+            x = by_key.get(f"{e['video']}|{e['t']}")
+        if x is None:
+            continue
+        cur = (x.get('motion') or '').strip()
+        parts = [p.strip() for p in cur.split(',') if p.strip()]
+        if am not in parts:
+            parts.append(am)
+            x['motion'] = ','.join(parts)
+            stats[f'visual_audit:append_motion:{am}'] += 1
+
+
 def apply_sfx_audit(lines, entries, stats):
     """Apply verified missing transient SFX from archive/detect/sfx_audit_fixes.json."""
     if not entries:
@@ -2453,6 +2476,7 @@ def main():
         apply_visual_audit(lines, visual_audit_fixes.get(name, []), cmd_stats)
         apply_sfx_audit(lines, sfx_audit_fixes.get(name, []), cmd_stats)
         match_motions(lines, ovr_stats)
+        apply_visual_audit_post(lines, visual_audit_fixes.get(name, []), cmd_stats)
         ann_text = json.dumps(lines, ensure_ascii=False, indent=2)
         for x in lines:
             x.pop('_src', None)

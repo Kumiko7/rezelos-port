@@ -240,7 +240,10 @@ async function runWorker(browser, workerId, secList) {
         await stage.setEffect(eff);
         if (stage.effect?.update) for (let k = 0; k < 6; k++) stage.effect.update(0.5);
 
-        if (line.bg_picture) await stage.setBackground(line.bg_picture);
+        if (line.bg_picture) {
+          await stage.setBackground(line.bg_picture);
+          if (stage.fx?.update) for (let k = 0; k < 10; k++) stage.fx.update(0.3);
+        }
 
         // Set character + motion (instant snap!)
         const chars = (line.character || '').split('\n').map(s => s.trim()).filter(Boolean);
