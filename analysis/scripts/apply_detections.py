@@ -1976,6 +1976,16 @@ def apply_visual_audit(lines, entries, stats):
                 src.setdefault('data_command', list(cmds))
                 join_command(cmds, fx_slot, fx_cmd)
                 stats[f"visual_audit:{fx_cmd}"] += 1
+        if e.get('branch'):
+            bl = x.get('branch_list') or []
+            for bi_str, fields in e['branch'].items():
+                bi = int(bi_str)
+                if 0 <= bi < len(bl):
+                    for bk, bv in fields.items():
+                        if bl[bi].get(bk) != bv:
+                            x.setdefault('_src', {}).setdefault('data_branch', {})[f'{bi}.{bk}'] = bl[bi].get(bk)
+                            bl[bi][bk] = bv
+                            stats[f'visual_audit:branch.{bk}'] += 1
         if e.get('playfxstate'):
             cmds = x.setdefault('command', ['', '', ''])
             fx_slot = int(e.get('slot', 1))
