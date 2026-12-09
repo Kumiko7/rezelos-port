@@ -2147,6 +2147,7 @@ def main():
                 scenario = args[i + 1]
             scratch = True
     os.makedirs(scenario, exist_ok=True)
+    os.makedirs(ANN, exist_ok=True)
     bg, cards, points, music = load('bg.json'), load('cards.json'), load('points.json'), load('bgm_music.json')
     d6_all = load('motions_d6.json') or {}
     D6_GROUPS.update(load('motion_groups.json') or {})
@@ -2234,9 +2235,24 @@ def main():
             to[e['section']][k] = e
     ovr_stats = collections.Counter()
     if load('placement.json') and not scratch:
+        os.makedirs(LIVE2D, exist_ok=True)
         shutil.copy2(os.path.join(ARCHIVE, 'detect', 'placement.json'), os.path.join(LIVE2D, 'placement.json'))
     pending = []        # (annotated path, text, published path, text), written after the lock check
-    for p in sorted(glob.glob(os.path.join(ANN, 'ch*_s*.json'))):
+    if source and os.path.isdir(source):
+        for vp in sorted(glob.glob(os.path.join(source, 'ch*_s*.videos.json'))):
+            vname = os.path.basename(vp)
+            with open(vp, 'rb') as vf:
+                vdata = vf.read()
+            for dst_dir in (ANN, scenario):
+                dst = os.path.join(dst_dir, vname)
+                if not os.path.exists(dst) or open(dst, 'rb').read() != vdata:
+                    shutil.copy2(vp, dst)
+    ann_files = [f for f in sorted(glob.glob(os.path.join(ANN, 'ch*_s*.json'))) if not f.endswith('.videos.json')]
+    if not ann_files and source:
+        ann_files = [os.path.join(ANN, os.path.basename(b))
+                     for b in sorted(glob.glob(os.path.join(source, 'ch*_s*.json')))
+                     if not b.endswith('.videos.json')]
+    for p in ann_files:
         name = os.path.basename(p)
         if name.endswith('.videos.json'):
             continue
