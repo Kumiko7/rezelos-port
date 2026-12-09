@@ -1,9 +1,9 @@
 # Re:Zero Lost in Memories — Story Archive & Offline Viewer
 
-An offline preservation archive and browser-based re-implementation of the ADV story viewer for **Re:Zero − Starting Life in Another World: Lost in Memories (リゼロス)**, reconstructed from the final game client assets, server master data, and 809 gameplay recordings across all 20 released story and event chapters.
+An offline preservation archive and browser-based re-implementation of the ADV story viewer for **Re:Zero − Starting Life in Another World: Lost in Memories (リゼロス)**, reconstructed from the final game client assets, server master data, and 807 gameplay recordings across all 20 released story and event chapters.
 
-- **746 playable sections** (718 recording-rebuilt + 28 server-preserved Ch 9 synopses) · **72,904 lines**
-- **22,692 voiced lines** (story full-voice + 13,264 matched character voice cues across 87 banks) · **4,634 SFX** · **2,099 VFX** · **158 anime clips** · **304 Live2D story models**
+- **724 playable sections** (696 recording-rebuilt + 28 server-preserved Ch 9 synopses; 718 source sections with split event branches merged) · **71,231 lines**
+- **10,741 fully voiced story lines** (`advs_*`) · **12,734 character voice cues** (`advg_*` / `advk_*` grunts & barks across 69 banks) · **4,553 SFX** · **2,476 VFX** · **158 anime clips** · **302 Live2D story models**
 
 <p align="center">
   <img src="docs/screenshot.jpg" alt="Re:Zero Lost in Memories offline ADV viewer" width="420">
@@ -13,32 +13,33 @@ An offline preservation archive and browser-based re-implementation of the ADV s
 
 ## Chapters & Archive Coverage
 
-| ID | Chapter | Sections (Playable) | Lines | Voiced | SFX | VFX | Anime Clips | Source | Status |
-|---:|---|---:|---:|---:|---:|---:|---:|:---:|---|
-| 0 | プロローグ (Prologue) | 1 / 42 | 242 | 10 | 7 | 1 | 0 | `kr` | Rebuilt (`s1`; remaining 41 are tutorial/stub IDs) |
-| 1 | 第1章 王都の一日編 | 34 / 34 | 6,716 | 3,583 | 513 | 298 | 28 | `sb` + `kr` | Complete · Locked |
-| 2 | 第2章 屋敷の一週間編 | 46 / 46 | 7,848 | 3,629 | 583 | 80 | 20 | `sb` | Complete · Locked |
-| 3 | 新章1 囚人番号459 ナツキ・スバル | 24 / 24 | 4,981 | 2,523 | 229 | 64 | 0 | `sb` | Complete · Locked |
-| 4 | 第3章前編 失墜と迷走の王都 | 38 / 38 | 7,458 | 2,690 | 407 | 266 | 50 | `sb` | Complete · Locked |
-| 5 | 第3章後編 激闘と再会の曠野 | 25 / 25 | 5,239 | 1,821 | 270 | 62 | 55 | `st` | Complete · Locked |
-| 6 | 新章2 ゼロカラアガナウイセカイセイカツ | 24 / 24 | 5,136 | 1,391 | 537 | 227 | 0 | `st` | Complete · Locked (manually audited) |
-| 7 | OVA第1弾 Memory Snow | 12 / 12 | 1,996 | 869 | 124 | 24 | 4 | `st` | Complete · Locked |
-| 8 | 新章3 犬鬼挽歌 | 36 / 36 | 6,829 | 1,898 | 543 | 770 | 0 | `st` | Complete · Locked (`s8012@2010` unreleased before EoS) |
-| 9 | 新章4 名探偵スバル | 28 / 28 | 179 | 0 | 0 | 0 | 0 | `server` | Unreleased before EoS (server notice & synopses only) |
-| 910 | リゼロスサマーパーティ！ (Event) | 28 / 28 | 1,756 | 286 | 228 | 38 | 0 | `st` | Complete · Locked |
-| 911 | ショートストーリー (Short Stories) | 224 / 224 | 4,757 | 1,147 | 158 | 22 | 0 | `st` | Complete · Locked |
-| 912 | 追憶郷クエスト (Quest Mode) | 47 / 47 | 3,977 | 778 | 315 | 91 | 1 | `st` | Complete · Locked |
-| 913 | ドキドキ遊園地デート!! (Event) | 37 / 37 | 3,397 | 362 | 121 | 11 | 0 | `st` | Complete · Locked |
-| 914 | ドキドキ☆ホロゥパニック！ (Event) | 34 / 34 | 2,432 | 318 | 156 | 45 | 0 | `st` | Complete · Locked |
-| 915 | リゼロス・ショコラパラダイス！ (Event) | 26 / 26 | 2,702 | 346 | 84 | 7 | 0 | `st` | Complete · Locked |
-| 916 | 勇者エミリア 空と夢と希望の大地 (Event) | 34 / 34 | 2,828 | 400 | 143 | 48 | 0 | `st` | Complete · Locked |
-| 917 | 勇者エミリア 集いし仲間たち (Event) | 23 / 23 | 1,819 | 249 | 100 | 29 | 0 | `st` | Complete · Locked |
-| 918 | 剣聖と決戦！？リゼロス大球宴！ (Event) | 21 / 21 | 2,206 | 298 | 91 | 16 | 0 | `st` | Complete · Locked |
-| 919 | チュートリアル (Tutorial) | 2 / 2 | 257 | 68 | 19 | 0 | 0 | `st` | Complete · Locked |
-| 920 | 超越再現 (Transcendent Re-enactment) | 2 / 2 | 149 | 26 | 6 | 0 | 0 | `st` | Complete · Locked |
-| **Total** | **21 chapters (20 story/event + Ch 9)** | **746 / 787** | **72,904** | **22,692** | **4,634** | **2,099** | **158** | **809 videos** | **718 rebuilt & locked sections** |
+| ID | Chapter | Sections (Playable) | Lines | Full Voice | Voice Cues | SFX | VFX | Anime Clips | Source | Status |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|:---:|---|
+| 0 | プロローグ (Prologue) | 1 / 42 | 88 | 0 | 10 | 7 | 1 | 0 | `kr` | Rebuilt (`s1`; remaining 41 are tutorial/stub IDs) |
+| 1 | 第1章 王都の一日編 | 34 / 34 | 6,711 | 1,163 | 2,434 | 514 | 282 | 28 | `sb` + `kr` | Complete · Locked |
+| 2 | 第2章 屋敷の一週間編 | 46 / 46 | 7,845 | 1,439 | 2,205 | 586 | 81 | 20 | `sb` | Complete · Locked |
+| 3 | 新章1 囚人番号459 ナツキ・スバル | 24 / 24 | 4,981 | 1,046 | 1,502 | 229 | 67 | 0 | `sb` | Complete · Locked |
+| 4 | 第3章前編 失墜と迷走の王都 | 38 / 38 | 7,451 | 1,574 | 1,143 | 410 | 309 | 50 | `sb` | Complete · Locked |
+| 5 | 第3章後編 激闘と再会の曠野 | 25 / 25 | 5,237 | 1,392 | 424 | 271 | 80 | 55 | `st` | Complete · Locked |
+| 6 | 新章2 ゼロカラアガナウイセカイセイカツ | 24 / 24 | 5,137 | 1,110 | 323 | 537 | 283 | 0 | `st` | Complete · Locked (manually audited) |
+| 7 | OVA第1弾 Memory Snow | 12 / 12 | 1,994 | 540 | 331 | 122 | 24 | 4 | `st` | Complete · Locked |
+| 8 | 新章3 犬鬼挽歌 | 36 / 36 | 6,819 | 1,511 | 409 | 539 | 1,007 | 0 | `st` | Complete · Locked (`s8012@2010` unreleased before EoS) |
+| 9 | 新章4 名探偵スバル | 28 / 28 | 179 | 0 | 0 | 0 | 0 | 0 | `server` | Unreleased before EoS (server notice & synopses only) |
+| 910 | リゼロスサマーパーティ！ (Event) | 24 / 24 | 1,713 | 0 | 280 | 215 | 47 | 0 | `st` | Complete · Locked |
+| 911 | ショートストーリー (Short Stories) | 224 / 224 | 4,749 | 0 | 1,145 | 157 | 22 | 0 | `st` | Complete · Locked |
+| 912 | 追憶郷クエスト (Quest Mode) | 47 / 47 | 3,973 | 0 | 776 | 315 | 89 | 1 | `st` | Complete · Locked |
+| 913 | ドキドキ遊園地デート!! (Event) | 35 / 35 | 3,292 | 0 | 349 | 118 | 12 | 0 | `st` | Complete · Locked |
+| 914 | ドキドキ☆ホロゥパニック！ (Event) | 33 / 33 | 2,349 | 0 | 312 | 145 | 48 | 0 | `st` | Complete · Locked |
+| 915 | リゼロス・ショコラパラダイス！ (Event) | 26 / 26 | 2,701 | 0 | 346 | 84 | 8 | 0 | `st` | Complete · Locked |
+| 916 | 勇者エミリア 空と夢と希望の大地 (Event) | 28 / 28 | 2,260 | 516 | 257 | 125 | 63 | 0 | `st` | Complete · Locked |
+| 917 | 勇者エミリア 集いし仲間たち (Event) | 16 / 16 | 1,268 | 449 | 124 | 72 | 36 | 0 | `st` | Complete · Locked |
+| 918 | 剣聖と決戦！？リゼロス大球宴！ (Event) | 20 / 20 | 2,183 | 0 | 295 | 91 | 17 | 0 | `st` | Complete · Locked |
+| 919 | チュートリアル (Tutorial) | 1 / 1 | 152 | 1 | 43 | 10 | 0 | 0 | `st` | Complete · Locked |
+| 920 | 超越再現 (Transcendent Re-enactment) | 2 / 2 | 149 | 0 | 26 | 6 | 0 | 0 | `st` | Complete · Locked |
+| **Total** | **21 chapters (20 story/event + Ch 9)** | **724 / 765** | **71,231** | **10,741** | **12,734** | **4,553** | **2,476** | **158** | **807 videos** | **718 rebuilt & locked sections** |
 
 *Sources: `kr` = くりあ recordings, `sb` = straightbet8095 recordings, `st` = story channel recordings, `server` = preserved server master data.*
+*Audio columns: **Full Voice** = dedicated story dialogue clips (`advs_*`); **Voice Cues** = generic character reactions/grunts/barks (`advg_*` / `advk_*`).*
 
 ---
 
