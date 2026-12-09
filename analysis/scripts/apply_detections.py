@@ -1933,6 +1933,45 @@ def apply_missing_wipes(lines, entries, stats):
         stats[f"missing_wipe:{e['wipeout']}"] += 1
 
 
+def apply_visual_audit_chars(lines, entries, strong, strong_motion, stats):
+    """Apply visually verified character overrides before apply_matchers so states.json scores their motions."""
+    if not entries:
+        return
+    by_sid = {x['scenario_id']: x for x in lines}
+    by_key = line_keys(lines)
+    for e in entries:
+        s = e.get('set') or {}
+        if 'character' not in s and 'motion' not in s:
+            continue
+        x = by_sid.get(e.get('scenario_id'))
+        if x is None and e.get('video') is not None:
+            x = by_key.get(f"{e['video']}|{e['t']}")
+        if x is None:
+            continue
+        src = x.setdefault('_src', {})
+        key = f"{src.get('video')}|{src.get('t')}"
+        if 'character' in s:
+            v = s['character']
+            if x.get('character') != v:
+                src.setdefault('data_character', x.get('character'))
+                x['character'] = v
+                stats['visual_audit:character'] += 1
+            strong.add(key)
+            if not v:
+                x['motion'] = ''
+                x['talk_chara'] = ''
+            elif '\n' in v:
+                x['motion'] = ''
+                x['talk_chara'] = '\n'.join(['1'] * len(v.split('\n'))) if x.get('msg_character') else ''
+        if 'motion' in s:
+            v = s['motion']
+            if x.get('motion') != v:
+                src.setdefault('data_motion', x.get('motion'))
+                x['motion'] = v
+                stats['visual_audit:motion'] += 1
+            strong_motion.add(key)
+
+
 def apply_visual_audit(lines, entries, stats):
     """Apply visually verified character, BG/CG, and tint fixes from archive/detect/visual_audit_fixes.json."""
     if not entries:
@@ -2498,6 +2537,7 @@ def main():
         # matchers on inserted lines; an insert left without a card is theirs)
         strong |= {f"{e['line']['video']}|{e['line']['t']}" for e in insert_ovr.get(name, []) if e['line'].get('character')}
         strong_motion |= {f"{e['line']['video']}|{e['line']['t']}" for e in insert_ovr.get(name, []) if e['line'].get('motion')}
+        apply_visual_audit_chars(lines, visual_audit_fixes.get(name, []), strong, strong_motion, cmd_stats)
         apply_matchers(lines, tags_by.get(name, {}), states_by.get(name, {}), strong, motion_for, family, match_stats, strong_motion=strong_motion)
         apply_visual_audit(lines, visual_audit_fixes.get(name, []), cmd_stats)
         apply_sfx_audit(lines, sfx_audit_fixes.get(name, []), cmd_stats)
