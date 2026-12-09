@@ -7,7 +7,7 @@
 // sound sliders) the widgets reuse its parts: dialog base, common buttons, slider, check box.
 import * as PIXI from 'pixi.js';
 import { TMPText, loadClip } from '../unityui.js';
-import { W, H } from '../stage.js';
+import { W, H, releaseMedia } from '../stage.js';
 
 export const FW = 1080, FH = 1920;
 export const K = Math.min(W / FW, H / FH);                 // 0.75
@@ -96,7 +96,10 @@ export function click(kind = 'decide') {
   try {
     const a = (clickSe ||= new Audio('/se/se_adv_paper01.ogg')).cloneNode();
     a.volume = vol;
-    a.play().catch(() => {});
+    const cleanup = () => releaseMedia(a);
+    a.addEventListener('ended', cleanup, { once: true });
+    a.addEventListener('error', cleanup, { once: true });
+    a.play().catch(cleanup);
   } catch { /* no audio */ }
 }
 

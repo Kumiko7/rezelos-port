@@ -40,6 +40,19 @@ const NPC = /^(citizen|villager|yubisaki)_/;
 export const family = id => (NPC.test(id) ? id.replace(/\d+$/, '') : id.match(/^[a-z]+/)[0]);
 // LipMotion.CalcTalkTime: seconds of game time a text line moves the mouth (LIP_SPEED_VALUE 0.1 per character, at least
 // LIP_TIME_MIN 0.5), divided by ADVPlayer.GetTimeScale (the speed mode's 5, or 1)
+// Tear down any Web Audio / MediaStream / live-set hooks and immediately release the element's Chromium WebMediaPlayer.
+export function releaseMedia(a) {
+  if (!a) return;
+  const rel = a.__release;
+  a.__release = null;
+  if (rel) { try { rel(); } catch {} }
+  try { a.pause(); } catch {}
+  a.onended = null;
+  a.onerror = null;
+  a.removeAttribute('src');
+  try { a.load(); } catch {}
+}
+
 export const talkTime =(chars, timeScale = 1) => (chars > 0 ? Math.max(chars * 0.1, 0.5) / timeScale : 0);
 
 // Card placement on the 1080x1440 panel, calibrated against the recordings
@@ -737,7 +750,7 @@ export class Stage {
   }
 
   stopMovie() {
-    if (this.movie) { this.movie.pause(); this.movie.src = ''; this.movie = null; }
+    if (this.movie) { releaseMedia(this.movie); this.movie = null; }
     this.movieLayer.removeChildren();
   }
 
@@ -764,7 +777,12 @@ export class Stage {
     a.preload = 'auto';
     a.src = url;
     cache.set(url, a);
-    while (cache.size > 60) cache.delete(cache.keys().next().value);
+    while (cache.size > 20) {
+      const k = cache.keys().next().value;
+      const old = cache.get(k);
+      cache.delete(k);
+      releaseMedia(old);
+    }
   }
 
   takeAudio(url) {
@@ -778,14 +796,18 @@ export class Stage {
   playBgm(name) {
     if (!name || name === this.bgmName) return;
     this.bgmName = name;
-    this.bgm?.pause();
+    releaseMedia(this.bgm);
     const a = this.takeAudio(`/bgm/${name}.ogg`);
     const loop = this.loops[name];
     a.volume = 0.5;
     a.addEventListener('timeupdate', () => {
-      if (loop && a.currentTime >= loop.end - 0.05) a.currentTime = loop.start;
+      if (this.bgm === a && loop && a.currentTime >= loop.end - 0.05) a.currentTime = loop.start;
     });
-    a.addEventListener('ended', () => { a.currentTime = loop ? loop.start : 0; a.play(); });
+    a.addEventListener('ended', () => {
+      if (this.bgm !== a) return;
+      a.currentTime = loop ? loop.start : 0;
+      a.play().catch(() => {});
+    });
     a.play().catch(() => {});
     this.bgm = a;
   }
@@ -796,12 +818,19 @@ export class Stage {
     const a = this.takeAudio(`/se/${name}.ogg`);
     a.volume = volume;
     a.loop = name.endsWith('_loop');
-    if (a.loop) (this.seLoops ||= []).push(a);
-    a.play().catch(() => {});
+    if (a.loop) {
+      (this.seLoops ||= []).push(a);
+      a.play().catch(() => {});
+    } else {
+      const cleanup = () => releaseMedia(a);
+      a.addEventListener('ended', cleanup, { once: true });
+      a.addEventListener('error', cleanup, { once: true });
+      a.play().catch(cleanup);
+    }
   }
 
   stopSe() {
-    for (const a of this.seLoops || []) a.pause();
+    for (const a of this.seLoops || []) releaseMedia(a);
     this.seLoops = [];
   }
 
@@ -811,7 +840,7 @@ export class Stage {
     this.bgm = null; this.bgmName = null;
     if (!a) return;
     const v0 = a.volume;
-    this.tween(fade * 1000, t => { a.volume = v0 * (1 - t); }).then(() => a.pause());
+    this.tween(fade * 1000, t => { a.volume = v0 * (1 - t); }).then(() => releaseMedia(a));
   }
 
   // A voice's level for lip sync (RMS over the last 512 samples; 0 once paused). The element plays as any <audio> does,
@@ -822,29 +851,45 @@ export class Stage {
   // sounds worse: a silent twin element metered through Web Audio and no AudioContext at all (the mouth on a rhythm) were
   // tried and did not help or were not acceptable (2026-11-19). run.bat opens the game in Chrome when it is installed.
   voiceMeter(a) {
-    let an = null, buf = null, src = null;
+    let an = null, buf = null, src = null, stream = null, released = false;
     try {
       const ctx = this.audioCtx ||= new AudioContext({ latencyHint: 'playback' });
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       an = ctx.createAnalyser();
       an.fftSize = 512;
       buf = new Float32Array(an.fftSize);
-      if (typeof a.captureStream === 'function') {
-        // the stream has its audio track once the element plays
-        const hook = () => {
-          if (src) return;
+      const onPlaying = () => {
+        if (released || src) return;
+        try {
           const s = a.captureStream();
           if (!s.getAudioTracks().length) return;
+          stream = s;
           src = ctx.createMediaStreamSource(s);
           src.connect(an);
-        };
-        a.addEventListener('playing', () => { try { hook(); } catch { /* no level */ } });
+        } catch { /* no level */ }
+      };
+      if (typeof a.captureStream === 'function') {
+        // the stream has its audio track once the element plays
+        a.addEventListener('playing', onPlaying, { once: true });
       } else {
         src = ctx.createMediaElementSource(a);
         src.connect(an); an.connect(ctx.destination);
       }
+      const prevRelease = a.__release;
+      a.__release = () => {
+        released = true;
+        a.removeEventListener('playing', onPlaying);
+        if (src) { try { src.disconnect(); } catch {} src = null; }
+        if (an) { try { an.disconnect(); } catch {} an = null; }
+        if (stream) {
+          for (const t of stream.getTracks()) { try { t.stop(); } catch {} }
+          stream = null;
+        }
+        prevRelease?.();
+      };
     } catch { return null; }
     return () => {
-      if (a.paused || !src) return 0;
+      if (released || a.paused || !src || !an) return 0;
       an.getFloatTimeDomainData(buf);
       let rms = 0;
       for (const v of buf) rms += v * v;
@@ -852,9 +897,18 @@ export class Stage {
     };
   }
 
+  stopVoice() {
+    const a = this.voice;
+    this.voice = null;
+    const fin = this.voiceFinish;
+    this.voiceFinish = null;
+    if (fin) fin(0);
+    if (a) releaseMedia(a);
+  }
+
   // returns a promise that resolves when the voice ends (or immediately if missing)
   playVoice(clip) {
-    this.voice?.pause();
+    this.stopVoice();
     if (!clip) return Promise.resolve(0);
     const a = this.takeAudio(`/voice/${clip}.ogg`);
     this.voice = a;
@@ -863,11 +917,32 @@ export class Stage {
     const level = () => (this.voice !== a || !meter ? 0 : meter());
     const anim = this.animator;
     return new Promise(resolve => {
-      const done = d => { if (anim?.voiceLevel === level) anim.stopTalk(); resolve(d); };
-      a.onended = () => done(a.duration);
+      let settled = false;
+      const done = d => {
+        if (settled) return;
+        settled = true;
+        if (this.voiceFinish === done) this.voiceFinish = null;
+        if (this.voice === a) this.voice = null;
+        if (anim?.voiceLevel === level) anim.stopTalk();
+        releaseMedia(a);
+        resolve(d);
+      };
+      this.voiceFinish = done;
+      a.onended = () => done(a.duration || 0);
       a.onerror = () => done(0);
-      a.play().then(() => anim?.startTalk(null, level)).catch(() => done(0));
+      a.play().then(() => { if (!settled && this.voice === a) anim?.startTalk(null, level); }).catch(() => done(0));
     });
+  }
+
+  playVoiceCue(cue) {
+    this.stopVoice();
+    if (!cue) return;
+    const a = this.takeAudio(`/voice/${cue}.ogg`);
+    this.voice = a;
+    const cleanup = () => { if (this.voice === a) this.voice = null; releaseMedia(a); };
+    a.onended = cleanup;
+    a.onerror = cleanup;
+    a.play().catch(cleanup);
   }
 
   // the speed mode scales the game's clock (text, waits, motions, effects); clips, music,

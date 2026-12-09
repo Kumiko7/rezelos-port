@@ -15,7 +15,7 @@
 import * as PIXI from 'pixi.js';
 import { CHARACTERS, DEFAULT_CHARACTER, getCharacter } from './characters.js';
 import { Progression } from './progress.js';
-import { W, H, family, talkTime } from '../stage.js';
+import { W, H, family, talkTime, releaseMedia } from '../stage.js';
 import { nextState } from '../live2d_motion.js';
 import {
   FW, FH, K, VIS_X0, VIS_W, initUI, t, img, imgAt, fill, label, labelAt, button, commonButton, roundButton, tween, ease,
@@ -267,7 +267,10 @@ export class Shell {
         });
         a.volume = base;
         live.add(a);
-        a.addEventListener('pause', () => { if (a.ended || a.currentTime === 0) live.delete(a); });
+        const prevRelease = a.__release;
+        a.__release = () => { live.delete(a); prevRelease?.(); };
+        a.addEventListener('ended', () => live.delete(a), { once: true });
+        a.addEventListener('error', () => live.delete(a), { once: true });
         return a;
       };
       const take = st.takeAudio.bind(st);
@@ -760,16 +763,20 @@ export class Shell {
     // the element plays as it is; the level is read off a copy of its sound (Stage.voiceMeter)
     const meter = this.stage.voiceMeter(a);
     const level = meter && (() => (this.homeAudio !== a ? 0 : meter()));
+    let settled = false;
     const done = () => {
+      if (settled) return;
+      settled = true;
       if (this.homeAudio === a) this.homeAudio = null;
       // (a clip cut short too: with a pair the other model is not given a new voice that would replace this one)
       if (level && m?.animator?.voiceLevel === level) m.animator.stopTalk();
       if (balloon) this.unsay(balloon, 800);       // (the next part of a pair line, 0.5 s on, keeps it)
+      releaseMedia(a);
       finished();
     };
     a.onended = done;
     a.onerror = done;
-    a.play().then(() => { if (level && m?.animator) m.animator.startTalk(null, level); }).catch(done);
+    a.play().then(() => { if (!settled && this.homeAudio === a && level && m?.animator) m.animator.startTalk(null, level); }).catch(done);
     if (balloon) {
       if (x.t) this.say(balloon, x.t, who, true);
       else this.unsay(balloon);
@@ -786,7 +793,10 @@ export class Shell {
   stopHomeAudio() {
     const a = this.homeAudio;
     this.homeAudio = null;
-    if (a) { a.pause(); a.onended?.(); }
+    if (a) {
+      if (a.onended) a.onended();
+      else releaseMedia(a);
+    }
   }
 
   // home_main_btn: diamond base with a banner (adv_btn) or a plain base (the upgrade page's buttons), title and deco text
@@ -2104,10 +2114,12 @@ export class Shell {
     // LVアップ, 進化, ボード開放, ホーム, 待機, スペシャル技, 限界突破, ...) and the battle voices under the client's labels.
     // A tap plays one (a pair card's home line: its parts in turn, 0.5 s apart); a battle voice with two takes alternates
     // them; a tap on the one playing stops it.
-    let audio = null, playing = null, seq = 0;
+    let audio = null, audioDone = null, playing = null, seq = 0;
     const stopVoice = () => {
       seq++;
-      audio?.pause(); audio = null;
+      const fin = audioDone; audioDone = null;
+      if (fin) fin();
+      releaseMedia(audio); audio = null;
       playing?.classList.remove('on'); playing = null;
     };
     const playVoice = async (btn, files) => {
@@ -2120,7 +2132,12 @@ export class Shell {
         if (i) await new Promise(r => setTimeout(r, 500));
         if (my !== seq) return;
         const a = audio = this.stage.takeAudio(`/voice/card/${files[i]}.ogg`);
-        await new Promise(r => { a.onended = r; a.onerror = r; a.play().catch(r); });
+        await new Promise(r => {
+          let done = false;
+          const fin = () => { if (done) return; done = true; if (audioDone === fin) audioDone = null; releaseMedia(a); r(); };
+          audioDone = fin;
+          a.onended = fin; a.onerror = fin; a.play().catch(fin);
+        });
       }
       if (my === seq) { playing?.classList.remove('on'); playing = null; audio = null; }
     };

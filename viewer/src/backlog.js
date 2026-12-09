@@ -17,7 +17,7 @@
 // Not from the client: right-click closes it (the client's own close is the 閉じる button, which also works).
 import * as PIXI from 'pixi.js';
 import { loadPrefab, loadClip, TMPText } from './unityui.js';
-import { W, H } from './stage.js';
+import { W, H, releaseMedia } from './stage.js';
 
 const FRAME_W = 1080, FRAME_H = 1920;
 const LIST_H = FRAME_H - 244, ROW = 234, PAD = 10, POOL = 10;
@@ -132,7 +132,7 @@ export class Backlog {
   close() {
     if (!this.isOpen) return;
     this.isOpen = false;
-    this.voiceAudio?.pause();
+    releaseMedia(this.voiceAudio); this.voiceAudio = null;
     this.clip('adv_talk_log_ui_out').then(() => { if (!this.isOpen) this.layer.visible = false; });
     this.onClose?.();
   }
@@ -236,9 +236,12 @@ export class Backlog {
       const vx = r.voice.x, vy = r.view.y + r.voice.y;
       if (Math.abs(p.x - vx) < 95 && Math.abs(p.y - vy) < 95) {     // the collider is 190 square
         const e = this.entries[r.index];
-        this.voiceAudio?.pause();
-        this.voiceAudio = new Audio(e.voice);
-        this.voiceAudio.play().catch(() => {});
+        releaseMedia(this.voiceAudio);
+        const a = this.voiceAudio = new Audio(e.voice);
+        const cleanup = () => { if (this.voiceAudio === a) this.voiceAudio = null; releaseMedia(a); };
+        a.onended = cleanup;
+        a.onerror = cleanup;
+        a.play().catch(cleanup);
         return;
       }
     }

@@ -455,10 +455,8 @@ export class Player extends EventTarget {
     let voiceDone = Promise.resolve(0);
     if (voiced) voiceDone = st.playVoice(voices[0]);
     else if (voices.length) {                        // the cue's clip, without the stage's voice lip sync
-      st.voice?.pause();
       const cue = voices[0].includes(',') ? voices[0].split(',')[1].trim() : voices[0];
-      st.voice = st.takeAudio(`/voice/${cue}.ogg`);
-      st.voice.play().catch(() => {});
+      st.playVoiceCue(cue);
     }
     // the shown character mouths unvoiced lines it speaks (LipMotion.PlayForText)
     if (!rebuilt) {
