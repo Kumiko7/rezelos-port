@@ -397,7 +397,8 @@ async function main() {
     const firstScene = x => Math.min(...x.scenes.map(c => c.num));
     let follows = cands.filter(x => scene != null && x.route.startsWith('本編') && firstScene(x) === scene + 1);
     const lastScene = Math.max(...s.scenes.map(c => c.num));
-    let pick = follows.length === 1 ? follows[0] : cands.length === 1 ? cands[0] : null;
+    const branchNext = last?._src?.next_section != null ? storyById.get(last._src.next_section) : null;
+    let pick = branchNext || (follows.length === 1 ? follows[0] : cands.length === 1 ? cands[0] : null);
     // button labels: English on the developer card, Japanese in the game shell
     const L = (en, jp) => ({ en, jp, toString: () => en });
     const again = [L('Play this section again', 'もう一度プレイ'), () => (shell ? shell.startStory(section, null, { titleCard: true }) : play(section, null, null, { titleCard: true })), 'secondary'];

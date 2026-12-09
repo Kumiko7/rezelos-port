@@ -270,6 +270,111 @@ def progression(base, rebuilt):
     return {'sections': sections, 'keys': keys, 'locks': locks, 'keyLines': key_lines, 'chapters': chapters}
 
 
+
+def merge_event_section(lines_l, lines_r, spec):
+    """Merge a split 選択肢左 / 選択肢右 event section pair into one branching section."""
+    import copy
+    out = copy.deepcopy(lines_l)
+    by_l = {x['scenario_id']: x for x in out}
+    by_r = {x['scenario_id']: x for x in lines_r}
+
+    def next_id(node):
+        bl = node.get('branch_list') or []
+        if not bl:
+            return None
+        tl = bl[0].get('transition_list') or []
+        if not tl or tl[0].get('next_scenario_label') == 'FINISH':
+            return None
+        nid = tl[0].get('next_scenario_id')
+        return None if nid == node['scenario_id'] else nid
+
+    for ci, ch in enumerate(spec['choices']):
+        p_l = by_l[ch['prompt_L']]
+        p_r = by_r[ch['prompt_R']]
+        rej_l = ch.get('rejoin_L')
+        rej_r = ch.get('rejoin_R')
+        l_first = next_id(p_l)
+        r_cur = next_id(p_r)
+        assert l_first is not None and r_cur is not None, f"Missing branch start in {spec['keep']} choice {ci}"
+
+        # Collect R's divergent linear chain strictly between prompt_R and rejoin_R (or to end)
+        r_chain, seen = [], set()
+        while r_cur is not None and r_cur != rej_r and r_cur not in seen:
+            seen.add(r_cur)
+            node = by_r[r_cur]
+            r_chain.append(node)
+            r_cur = next_id(node)
+        assert r_chain, f"Empty R branch in {spec['keep']} choice {ci}"
+
+        # Remap R branch scenario_ids into collision-free block (100000 * (ci + 1) + orig_id)
+        offset = (ci + 1) * 100000
+        id_map = {n['scenario_id']: n['scenario_id'] + offset for n in r_chain}
+        new_r = []
+        for idx_n, orig in enumerate(r_chain):
+            cp = copy.deepcopy(orig)
+            old_id = cp['scenario_id']
+            new_id = id_map[old_id]
+            cp['scenario_id'] = new_id
+            if isinstance(cp.get('uniq_id'), int):
+                cp['uniq_id'] = (cp['uniq_id'] // 1000000) * 1000000 + new_id
+            is_last_r = (idx_n == len(r_chain) - 1)
+            if is_last_r:
+                target_id = rej_l if rej_l is not None else new_id
+            else:
+                target_id = id_map[r_chain[idx_n + 1]['scenario_id']]
+            cp['branch_list'] = [{
+                'uniq_id': 0, 'branch_id': 0, 'gain_points': [0, 0, 0, 0],
+                'quote_voice': '', 'type': 0, 'msg_quote': '', 'msg_quote_subject': '',
+                'transition_list': [{'uniq_id': new_id, 'transition_id': 0,
+                                     'next_scenario_id': target_id, 'next_scenario_label': ''}]
+            }]
+            if is_last_r and rej_l is None and ch['right'].get('next_section'):
+                cp.setdefault('_src', {})['next_section'] = ch['right']['next_section']
+            new_r.append(cp)
+
+        # If choice diverges to section end and specifies next_section for Left, tag L's terminal line
+        if rej_l is None and ch['left'].get('next_section'):
+            cur, l_seen, last_l = l_first, set(), None
+            while cur is not None and cur not in l_seen and cur in by_l:
+                l_seen.add(cur)
+                last_l = by_l[cur]
+                cur = next_id(last_l)
+            if last_l is not None:
+                last_l.setdefault('_src', {})['next_section'] = ch['left']['next_section']
+
+        # Build the 2-option branch_list on prompt_L (preserving any existing metadata)
+        old_bl = p_l.get('branch_list') or []
+        def make_br(idx_b, meta, target):
+            base_b = copy.deepcopy(old_bl[idx_b]) if idx_b < len(old_bl) else {
+                'uniq_id': 0, 'branch_id': 0, 'gain_points': [0, 0, 0, 0],
+                'quote_voice': '', 'type': 0,
+            }
+            base_b['msg_quote_subject'] = meta['subject']
+            base_b['msg_quote'] = meta['quote']
+            base_b['transition_list'] = [{
+                'uniq_id': p_l['scenario_id'], 'transition_id': idx_b,
+                'next_scenario_id': target, 'next_scenario_label': ''
+            }]
+            return base_b
+
+        p_l['branch_list'] = [
+            make_br(0, ch['left'], l_first),
+            make_br(1, ch['right'], id_map[r_chain[0]['scenario_id']]),
+        ]
+        if ch.get('junction'):
+            cmds = list(p_l.get('command') or ['', '', ''])
+            while len(cmds) < 3:
+                cmds.append('')
+            if not any('setjunction' in (c or '').lower() for c in cmds):
+                cmds[2] = f"{cmds[2]}<br>setjunction" if cmds[2] else 'setjunction'
+            p_l['command'] = cmds
+
+        out.extend(new_r)
+        for cp in new_r:
+            by_l[cp['scenario_id']] = cp
+    return out
+
+
 def main():
     os.makedirs(os.path.join(OUT, 'scenario'), exist_ok=True)
     os.makedirs(os.path.join(OUT, 'reference'), exist_ok=True)
@@ -278,6 +383,11 @@ def main():
     scenes = {s['section_id']: s['scene_list'] for s in base['AdventureScene']}
     chapters = json.load(open(os.path.join(A, 'server', 'AdventureChapterListView', 'all.json'), encoding='utf-8'))['chapter_list']
     rebuilt = {os.path.basename(p) for p in glob.glob(os.path.join(A, 'rebuild', 'annotated', 'ch*_s*.json'))}
+    ev_merges_path = os.path.join(ROOT, 'analysis', 'overrides', 'event_merges.json')
+    ev_cfg = json.load(open(ev_merges_path, encoding='utf-8')) if os.path.exists(ev_merges_path) else {}
+    merge_keep = {m['keep']: m for m in ev_cfg.get('merges', [])}
+    merge_drop = {m['drop']: m for m in ev_cfg.get('merges', [])}
+    ev_layouts = {int(k): {int(sk): sv for sk, sv in v.items()} for k, v in ev_cfg.get('layouts', {}).items()}
     # chapters the story menu offers from the server data as it is (2026-11-19): 新章4 was never released; its 28
     # sections hold the notice and the synopsis the game data kept, on a black screen. `rebuilt` stays false (the
     # detection tools read only rebuilt sections); `playable` puts them in the menu
@@ -351,7 +461,21 @@ def main():
             src = os.path.join(A, 'rebuild', 'annotated', fname) if fname in rebuilt else os.path.join(A, 'scenario', fname)
             if not os.path.exists(src):
                 continue
-            shutil.copy2(src, os.path.join(OUT, 'scenario', fname))
+            out_sc = os.path.join(OUT, 'scenario', fname)
+            if sid in merge_drop:
+                if os.path.exists(out_sc):
+                    os.remove(out_sc)
+                continue
+            if sid in merge_keep:
+                mspec = merge_keep[sid]
+                drop_fname = f"ch{ch['id']:03d}_s{mspec['drop']}.json"
+                drop_src = os.path.join(A, 'rebuild', 'annotated', drop_fname)
+                lines_l = json.load(open(src, encoding='utf-8'))
+                lines_r = json.load(open(drop_src, encoding='utf-8'))
+                merged_lines = merge_event_section(lines_l, lines_r, mspec)
+                write_json(out_sc, merged_lines, indent=2)
+            else:
+                shutil.copy2(src, out_sc)
             vid = src.replace('.json', '.videos.json')
             if os.path.exists(vid):
                 shutil.copy2(vid, os.path.join(OUT, 'scenario', os.path.basename(vid)))
@@ -359,13 +483,17 @@ def main():
             name = m.get('name', '')
             summary = m.get('summary', '')
             if ch['id'] >= 900:
-                lines = json.load(open(src, encoding='utf-8'))
-                rec_vid = next((ln.get('_src', {}).get('video') for ln in lines if ln.get('_src', {}).get('video')), '')
-                full_title = clean_event_title(titles.get(rec_vid, {}).get('title') or name)
-                if full_title:
-                    name = full_title
-                    if not summary:
-                        summary = full_title
+                if sid in merge_keep and merge_keep[sid].get('title'):
+                    name = merge_keep[sid]['title']
+                    summary = name
+                else:
+                    lines = json.load(open(src, encoding='utf-8'))
+                    rec_vid = next((ln.get('_src', {}).get('video') for ln in lines if ln.get('_src', {}).get('video')), '')
+                    full_title = clean_event_title(titles.get(rec_vid, {}).get('title') or name)
+                    if full_title:
+                        name = full_title
+                        if not summary:
+                            summary = full_title
             # the chart (ScrollViewSections): grid cell sec_pos_x / sec_pos_y, root, chapter END, IF route (cell prefab 02)
             secs.append({'id': sid, 'file': fname, 'name': name, 'route': m.get('route_name', ''),
                          'summary': summary, 'next': m.get('next_section_id', []),
@@ -378,12 +506,24 @@ def main():
                                     for x in scenes.get(sid, [])]})
         if ch['id'] >= 900 and secs:
             # Event sections were originally ingested in alphabetical YouTube-ID order; sort them in true story /
-            # stage / chronological order and update root, end, and next links to match.
+            # stage / chronological order and update root, end, next, and branching grid coordinates to match.
             secs.sort(key=lambda sec: event_sort_key(ch['id'], sec['name'], sec['id']))
-            for i, sec in enumerate(secs):
-                sec['root'] = (i == 0)
-                sec['end'] = (i == len(secs) - 1)
-                sec['next'] = [secs[i + 1]['id']] if i + 1 < len(secs) else []
+            layout = ev_layouts.get(ch['id'])
+            if layout:
+                for sec in secs:
+                    cfg = layout.get(sec['id'], {})
+                    sec['pos'] = cfg.get('pos', [0, 0])
+                    sec['next'] = cfg.get('next', [])
+                    sec['root'] = bool(cfg.get('root', False))
+                    sec['end'] = bool(cfg.get('end', False))
+                    if cfg.get('route'):
+                        sec['route'] = cfg['route']
+                secs.sort(key=lambda sec: (sec['pos'][1], sec['pos'][0], sec['id']))
+            else:
+                for i, sec in enumerate(secs):
+                    sec['root'] = (i == 0)
+                    sec['end'] = (i == len(secs) - 1)
+                    sec['next'] = [secs[i + 1]['id']] if i + 1 < len(secs) else []
         index.append({'id': ch['id'], 'name': ch['name'], 'title': ch['title'], 'sections': secs})
     # calibration sections (make_calibration.py), with _src pointing at real-client captures where one has been
     # converted (client_reference.py): chapter 99, compared like any rebuilt section (compare=9901)
