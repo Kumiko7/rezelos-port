@@ -320,13 +320,15 @@ def merge_event_section(lines_l, lines_r, spec):
             is_last_r = (idx_n == len(r_chain) - 1)
             if is_last_r:
                 target_id = rej_l if rej_l is not None else new_id
+                target_label = '' if rej_l is not None else 'FINISH'
             else:
                 target_id = id_map[r_chain[idx_n + 1]['scenario_id']]
+                target_label = ''
             cp['branch_list'] = [{
                 'uniq_id': 0, 'branch_id': 0, 'gain_points': [0, 0, 0, 0],
                 'quote_voice': '', 'type': 0, 'msg_quote': '', 'msg_quote_subject': '',
                 'transition_list': [{'uniq_id': new_id, 'transition_id': 0,
-                                     'next_scenario_id': target_id, 'next_scenario_label': ''}]
+                                     'next_scenario_id': target_id, 'next_scenario_label': target_label}]
             }]
             if is_last_r and rej_l is None and ch['right'].get('next_section'):
                 cp.setdefault('_src', {})['next_section'] = ch['right']['next_section']
