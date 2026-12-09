@@ -89,7 +89,6 @@ archive/review_test/
 
 # per-chapter intermediate staging builds & reports (final outputs live in archive/scenario/ and archive/rebuild/annotated/)
 archive/rebuild_ch*/
-archive/scenario_build/
 archive/scenario_build_ch*/
 archive/ocr_units/
 archive/build_report_*.json
@@ -100,3 +99,48 @@ archive/movie_subs_*.json
 archive/scene_cards_*.json
 archive/detect/batch/
 archive/detect/*.log
+
+# ---- Generated rebuild outputs & non-input detect dumps ----
+# Regenerated on every apply_detections.py run (source base lives in archive/scenario_build/)
+archive/rebuild/annotated/
+# Rebuilt sections in archive/scenario/ are regenerated; the 69 tracked non-rebuilt sections stay tracked
+archive/scenario/ch*_s*.json
+# Ignore intermediate/scratch dumps in archive/detect/ (including >100 MB scans); whitelist active inputs only
+archive/detect/*
+!archive/detect/bg.json
+!archive/detect/bgm_music.json
+!archive/detect/bgm_quiet.json
+!archive/detect/card_tags.json
+!archive/detect/cards.json
+!archive/detect/choice_text.json
+!archive/detect/choices_wiki.json
+!archive/detect/commands.json
+!archive/detect/empty_settled.json
+!archive/detect/fog.json
+!archive/detect/hidden_lines.json
+!archive/detect/missing_wipes.json
+!archive/detect/monster_panels.json
+!archive/detect/motion_groups.json
+!archive/detect/motions_d6.json
+!archive/detect/music_fixes.json
+!archive/detect/partial_typed.json
+!archive/detect/placement.json
+!archive/detect/points.json
+!archive/detect/sfx_audit_fixes.json
+!archive/detect/sfx_hits.json
+!archive/detect/sfx_residual_hits.json
+!archive/detect/slot2_waits.json
+!archive/detect/speakers_learned.json
+!archive/detect/states.json
+!archive/detect/text_fix.json
+!archive/detect/text_qwen.json
+!archive/detect/thought_brackets.json
+!archive/detect/tint.json
+!archive/detect/vfx_se_linked.json
+!archive/detect/visual_audit_fixes.json
+!archive/detect/voice_audit_fixes.json
+!archive/detect/voice_cues.json
+!archive/detect/voice_gaps.json
+!archive/detect/voice_grunts.json
+!archive/detect/voice_offsets.json
+!archive/detect/white_fog.json
