@@ -5,6 +5,10 @@ An offline preservation archive and browser-based re-implementation of the ADV s
 - **746 playable sections** (718 recording-rebuilt + 28 server-preserved Ch 9 synopses) · **72,904 lines**
 - **22,692 voiced lines** (story full-voice + 13,264 matched character voice cues across 87 banks) · **4,634 SFX** · **2,099 VFX** · **158 anime clips** · **304 Live2D story models**
 
+<p align="center">
+  <img src="docs/screenshot.jpg" alt="Re:Zero Lost in Memories offline ADV viewer" width="420">
+</p>
+
 ---
 
 ## Chapters & Archive Coverage
