@@ -229,6 +229,7 @@ export class Player extends EventTarget {
     this.pendingChoice?.(0);
     this.pendingChoice = null;
     this.stopArrowBounce();
+    if (this.titleCancel) { this.titleCancel.stop = true; this.titleCancel = null; }
     this.choose?.show(false);
     this.gui?.find('root_appearance_branch')?.show(false);
     const rw = this.gui?.find('root_reward');
@@ -292,7 +293,7 @@ export class Player extends EventTarget {
       const scene = line._src?.scene;
       if (scene != null && scene !== this.scene) {
         this.scene = scene;
-        await this.titleCard(section, scene);
+        await this.titleCard(section, scene, token);
         if (token !== this.token) return;
       }
       const t0 = performance.now();
@@ -1167,18 +1168,21 @@ export class Player extends EventTarget {
     if (!slot.view.children.length) rw.show(false);
   }
 
-  async titleCard(section, sceneNum) {
+  async titleCard(section, sceneNum, token = this.token) {
     const meta = section.scenes?.find(s => s.num === sceneNum);
-    if (!meta) return;
+    if (!meta || this.holdSkip) return;
+    // Clear instant-text fast-forward so the title card plays visibly unless the player taps again (like wipes).
+    if (this.tapSkips) setSkipping(false);
     // 1080x1920 like the GUI and scaled with it: img_bg (1440x1920) then exactly fills the 3:4 screen.
     // Preload both the route's start background texture and the clip before adding the card to the stage, and
-    // apply frame 0's black cover / hidden effects up front so img_bg never flashes uncovered for a frame.
+    // cover the full 3:4 width with a synchronously valid black cover on frame 0 so img_bg never flashes uncovered.
     const bgUrl = `/ui/adv_start_bg_${/IF/.test(section.route) ? 'if' : 'normal'}_01.png`;
     const [card, bgTex] = await Promise.all([
       instantiate('adv_scene_start_ui', 1080, 1920, null, true),
       PIXI.Texture.fromURL(bgUrl).catch(() => null),
       loadClip('adv_scene_start_ui_entry_01'),
     ]);
+    if (token !== this.token || this.holdSkip) { card.view.destroy({ children: true }); return; }
     card.find('root_txt_scene')?.show(false);
     // first character in pink (sampled from the recordings, 05 16:35)
     const title = meta.name.replace(/\[♪\]/g, '');
@@ -1188,15 +1192,27 @@ export class Player extends EventTarget {
     const bg = card.find('img_bg');
     if (bg?.image) bg.image.texture = bgTex || PIXI.Texture.from(bgUrl);
     const black = card.find('img_black');
-    if (black?.image) black.image.alpha = 1;
+    if (black?.image) {
+      const fullW = Math.max(1440, W / (this.gui.view.scale.x || 1));
+      black.view.x = (1080 - fullW) / 2;
+      black.image.texture = PIXI.Texture.WHITE;
+      black.image.tint = 0x000000;
+      black.image.width = fullW;
+      black.image.height = 1920;
+      black.image.alpha = 1;
+    }
     for (const k of ['txt_title', 'txt_sub']) { const n = card.find(k); if (n?.text) n.text.view.alpha = 0; }
     for (let i = 1; i <= 5; i++) { const ef = card.find(`anim_eff_0${i}`); if (ef?.image) ef.image.alpha = 0; }
     for (const p of Object.values(this.panels)) p.show(false);
     this.gui.view.addChild(card.view);
     this.stage.playSe('scene_title', 0.55);
-    await animate(card.find('anim_root'), 'adv_scene_start_ui_entry_01');
-    this.gui.view.removeChild(card.view);
-    card.view.destroy({ children: true });
+    const cancel = this.titleCancel = { stop: false };
+    await animate(card.find('anim_root'), 'adv_scene_start_ui_entry_01', cancel);
+    if (this.titleCancel === cancel) this.titleCancel = null;
+    if (!card.view.destroyed) {
+      this.gui.view.removeChild(card.view);
+      card.view.destroy({ children: true });
+    }
   }
 
   // Load what the coming lines need while this one plays, so that the next line does not wait for it: backgrounds (Pixi's
