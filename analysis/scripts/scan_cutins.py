@@ -27,7 +27,8 @@ import detect_cutin as dc  # noqa: E402
 import find_line_gaps as gaps  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
+import shutil
+FFMPEG = os.environ.get('FFMPEG') or shutil.which('ffmpeg') or 'ffmpeg'
 REC = os.path.join(ROOT, 'archive', 'recordings')
 ANN = os.path.join(ROOT, 'archive', 'rebuild', 'annotated')
 DET = os.path.join(ROOT, 'archive', 'detect')

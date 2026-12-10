@@ -11,7 +11,8 @@ import subprocess, sys, os, collections
 import numpy as np
 from scipy.ndimage import maximum_filter
 
-FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
+import shutil
+FFMPEG = os.environ.get('FFMPEG') or shutil.which('ffmpeg') or 'ffmpeg'
 SR, N, HOP = 11025, 1024, 256          # ~43 frames/s
 FAN, DT = 8, 48                        # pairs per anchor, max frame gap
 

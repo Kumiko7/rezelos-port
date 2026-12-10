@@ -30,7 +30,8 @@ GALLERY = os.path.join(ROOT, 'viewer', 'public', 'data', 'gallery.json')
 TEXT = os.path.join(ROOT, 'viewer', 'public', 'ui', 'text.json')
 DATA = os.path.join(ROOT, 'viewer', 'public', 'data', 'card_voices.json')
 VGM = os.path.join(ROOT, 'tools', 'vgmstream', 'vgmstream-cli.exe')
-FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
+import shutil
+FFMPEG = os.environ.get('FFMPEG') or shutil.which('ffmpeg') or 'ffmpeg'
 BITRATE = '128k'
 GACHA = [('gacha_introduce', '獲得時予告'), ('gacha_greeting', '獲得時')]   # the names the client gave them (card 18402001)
 

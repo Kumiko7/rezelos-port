@@ -28,7 +28,8 @@ OUT_CLUSTERS = os.path.join(DETECT, 'fx_clusters.json')
 SCRATCH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive', 'work', 'fx'))   # 2026-11-20: was an old session's temp folder; archive/work is git-ignored and kept
 STRIPS = os.path.join(SCRATCH, 'strips')
 SHEETS = os.path.join(SCRATCH, 'sheets')
-FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
+import shutil
+FFMPEG = os.environ.get('FFMPEG') or shutil.which('ffmpeg') or 'ffmpeg'
 
 PX, PW, PH = 552, 814, 1080
 W4, H4 = 204, 270

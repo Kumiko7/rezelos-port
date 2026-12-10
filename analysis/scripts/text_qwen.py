@@ -60,7 +60,6 @@ def ensure_server():
     if not os.path.exists(OLLAMA_EXE):
         sys.exit('Ollama is not installed (docs/notes/local-review.md)')
     env = dict(os.environ)
-    env.setdefault('OLLAMA_MODELS', r'E:\ollama_models')
     subprocess.Popen([OLLAMA_EXE, 'serve'], env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                      stderr=subprocess.DEVNULL, creationflags=0x08000008)      # DETACHED_PROCESS | CREATE_NO_WINDOW
     for _ in range(60):

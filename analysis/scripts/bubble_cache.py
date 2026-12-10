@@ -12,7 +12,8 @@ import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 REC = os.path.join(ROOT, 'archive', 'recordings')
 OUT = os.path.join(ROOT, 'archive', 'work', 'bubble')
-FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
+import shutil
+FFMPEG = os.environ.get('FFMPEG') or shutil.which('ffmpeg') or 'ffmpeg'
 FPS, W, H = 15, 48, 16
 PANEL_X = 552
 AREA = (100, 100, 600, 200)         # x, y, w, h inside the panel

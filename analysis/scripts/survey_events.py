@@ -34,7 +34,8 @@ OUT_JSON = os.path.join(DETECT, 'events_survey.json')
 SHEETS = os.path.join(DETECT, 'events_survey_sheets')
 SCRATCH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive', 'work', 'survey'))   # 2026-11-20: was an old session's temp folder; archive/work is git-ignored and kept
 TRACKS = os.path.join(SCRATCH, 'tracks')
-FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
+import shutil
+FFMPEG = os.environ.get('FFMPEG') or shutil.which('ffmpeg') or 'ffmpeg'
 
 PX, PW, PH = 552, 814, 1080
 W4, H4 = 204, 270                      # 1/4 scale panel

@@ -19,7 +19,8 @@ BG_DIR = os.path.join(ROOT, 'viewer', 'public', 'bg')
 PW, PH = 814, 1080
 BG_W = 1086                                  # st recordings: the background's width in the panel (detect_bg.ST_BG_W)
 BG_H0, BG_W0 = 1220, 920
-FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
+import shutil
+FFMPEG = os.environ.get('FFMPEG') or shutil.which('ffmpeg') or 'ffmpeg'
 PANEL_X = 552
 STRIPS = ((0, 190), (624, 814))
 Y0, Y1 = 130, 900

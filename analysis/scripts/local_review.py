@@ -22,7 +22,7 @@ and a JSON answer (Ollama's structured output), and the script does the reasonin
 Per flagged line: compare the field; if it differs, pick a candidate, render it (review_lines fix + shots), compare
 again, accept or escalate. A face whose best candidate still differs is kept as approx (closest). Music flags use
 `music`'s AGREES; structure, voice and effect flags are escalated (nothing here can judge them).
-The model: Ollama at http://127.0.0.1:11434, default qwen3.5:9b, models in E:\\ollama_models. `ollama serve` first.
+The model: Ollama at http://127.0.0.1:11434, default qwen3.5:9b, models in OLLAMA_MODELS. `ollama serve` first.
 """
 import argparse
 import base64

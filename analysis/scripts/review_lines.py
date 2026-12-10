@@ -41,7 +41,8 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 ANN = os.path.join(ROOT, 'archive', 'rebuild', 'annotated')
 PUB = os.path.join(ROOT, 'viewer', 'public')
 REVIEW = os.path.join(ROOT, 'archive', 'review')
-FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
+import shutil
+FFMPEG = os.environ.get('FFMPEG') or shutil.which('ffmpeg') or 'ffmpeg'
 PANEL = (552, 814, 1080)          # x, w, h of the game panel in the normalised recordings
 SPEED = {}                        # no story recording runs the x5 speed mode (straightbet: x1, docs/notes/straightbet-speed.md)
 FIELDS = ('msg_text', 'msg_character', 'character', 'motion', 'talk_chara', 'bg_picture')

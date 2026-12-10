@@ -20,7 +20,8 @@ import numpy as np
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 ARCHIVE = os.path.join(ROOT, 'archive')
 CACHE = os.path.join(ARCHIVE, 'audio_cache')
-FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
+import shutil
+FFMPEG = os.environ.get('FFMPEG') or shutil.which('ffmpeg') or 'ffmpeg'
 SR, NFFT, HOP, NMEL, FMIN, FMAX = 22050, 1024, 256, 64, 60.0, 8000.0
 FPS = SR / HOP
 FLOOR_DB = -120.0

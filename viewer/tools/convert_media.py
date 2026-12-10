@@ -15,7 +15,8 @@ import UnityPy
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 ASSETS = os.path.join(ROOT, 'archive', 'files', 'AssetBundle', 'assets')
 OUT = os.path.join(ROOT, 'viewer', 'public')
-FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
+import shutil
+FFMPEG = os.environ.get('FFMPEG') or shutil.which('ffmpeg') or 'ffmpeg'
 VGM = os.path.join(ROOT, 'tools', 'vgmstream', 'vgmstream-cli.exe')
 # Voices: the banks are HCA at 96 kbps; Opus at 64k re-coded the noise-like high band of breathy and sibilant speech
 # audibly (6-20 kHz -12 dB against the decode; 128k, above the source's rate, -19 to -20 dB; 2026-11-19, the same as

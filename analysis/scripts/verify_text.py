@@ -30,7 +30,8 @@ REC = os.path.join(ROOT, 'archive', 'recordings')
 REC_SB = os.path.join(ROOT, 'archive', 'recordings_sb')
 UNITS = os.path.join(ROOT, 'archive', 'ocr_units')
 ANNOTATED = os.path.join(ROOT, 'archive', 'rebuild', 'annotated')
-FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
+import shutil
+FFMPEG = os.environ.get('FFMPEG') or shutil.which('ffmpeg') or 'ffmpeg'
 
 # ---- geometry -----------------------------------------------------------------------------------
 # The game screen is 1080x1440 (3:4). Its GUI is a 1080x1920 design frame scaled 0.75 and centred

@@ -47,7 +47,8 @@ def _rec_fixed(self, batch, is_vertical):
 
 MeikiOCR._run_recognition_inference = _rec_fixed
 
-FFMPEG = r'C:\D\Programs\mpv\ffmpeg.exe'
+import shutil
+FFMPEG = os.environ.get('FFMPEG') or shutil.which('ffmpeg') or 'ffmpeg'
 X0, X1, H = 552, 1366, 1080          # game panel in the 1920x1080 recording
 W = X1 - X0
 UI = (0, 960, 300, 1080)             # LOG/AUTO/SPEED buttons, panel coords
