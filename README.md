@@ -1,9 +1,8 @@
 # Re:Zero Lost in Memories — Story Archive & Offline Viewer
 
-An offline preservation archive and browser-based re-implementation of the ADV story viewer for **Re:Zero − Starting Life in Another World: Lost in Memories (リゼロス)**, reconstructed from the final game client assets, server master data, and 807 gameplay recordings across all 20 released story and event chapters.
+An offline preservation archive and browser-based re-implementation of the ADV story viewer for **Re:Zero − Starting Life in Another World: Lost in Memories (リゼロス)**, reconstructed from the final game client assets, and 807 gameplay recordings across all 20 released story and event chapters.
 
-- **724 playable sections** (696 recording-rebuilt + 28 server-preserved Ch 9 synopses; 718 source sections with split event branches merged) · **71,231 lines**
-- **10,741 fully voiced story lines** (`advs_*`) · **12,734 character voice cues** (`advg_*` / `advk_*` grunts & barks across 69 banks) · **4,553 SFX** · **2,476 VFX** · **158 anime clips** · **302 Live2D story models**
+Download from the [Releases](https://github.com/Kumiko7/rezelos-port/releases) page.
 
 <p align="center">
   <img src="docs/screenshot.jpg" alt="Re:Zero Lost in Memories offline ADV viewer" width="420">
