@@ -410,7 +410,16 @@ async function main() {
     // after it in the file belongs to another path, so there is nothing safe to resume from; offer the last choice again.
     // a FINISH in a scene the master data marks as an END (is_end) is a route's own ending, even when later-numbered
     // scenes follow (3011's 本編 ends in scene 30, its IF：監獄王 is scene 2010; 2026-11-23, as find_dead_ends.py)
-    const endScene = s.scenes.find(c => c.num === scene)?.end;
+    const endSceneObj = s.scenes.find(c => c.num === scene);
+    const endScene = endSceneObj?.end;
+    const deadIfEnd = Boolean(
+      endScene
+      && /IF/.test(endSceneObj.route || '')
+      && endSceneObj.route !== s.route
+      && !cands.some(x => x.route === endSceneObj.route)
+      && !(shell ? shell.story : story).some(x => shell?.prog?.conditions(x).some(c => (c.any || []).some(([sid, rr]) => sid === s.id && rr === endSceneObj.route)))
+    );
+    if (deadIfEnd) { cands = []; follows = []; pick = null; }
     if (scene != null && scene < lastScene && !endScene && !follows.length) {
       const back = lastChoice?.section?.id === section.id ? lastChoice : null;
       notice({ kicker: `${label(s)} · line ${last.scenario_id}`, title: 'The rebuilt script breaks off here',
@@ -439,7 +448,7 @@ async function main() {
       if (pick && !open(pick)) pick = null;
       // the game offers no choice here: the chart's NEXT is the section the route just ended on leads to
       // (shell/progress.js routeNext). The picker below is left for what that does not decide.
-      if (!pick && !follows.length) {
+      if (!deadIfEnd && !pick && !follows.length) {
         const next = shell.prog.routeNext(s, last, cands, played);
         if (next && open(next)) pick = next;
       }
@@ -453,8 +462,9 @@ async function main() {
       notice({ kicker, title: 'Section clear', text: 'Where to next?', jpTitle: 'セクションクリア', jpText: 'どのルートに進みますか？' },
         [...cands.map(x => [label(x), () => onward(x), 'primary']), again, ...chart, menu]);
     } else {
-      const ifEnd = /IF/.test(s.route);
-      const routeEnd = !ifEnd && s.route && s.route !== '本編' && s.route !== '本編ルート';
+      const endRoute = endSceneObj?.route || s.route;
+      const ifEnd = /IF/.test(endRoute);
+      const routeEnd = !ifEnd && endRoute && endRoute !== '本編' && endRoute !== '本編ルート';
       notice({ kicker, title: 'Section clear',
                text: ifEnd ? 'End of this IF route.' : routeEnd ? 'End of this route.' : 'End of this chapter.',
                jpTitle: 'セクションクリア',
