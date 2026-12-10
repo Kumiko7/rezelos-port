@@ -176,7 +176,7 @@ def main():
                 v, t = src.get('video'), src.get('t')
                 if not v or t is None or x.get('video'):
                     continue
-                kind = 'st' if v.startswith('st_') else 'sb' if v.startswith('sb_') else 'k'
+                kind = 'st' if v.startswith(('st_', 'sega_')) else 'sb' if v.startswith('sb_') else 'k'
                 if kind not in refs:
                     refs[kind] = references(kind)
                 R, strips = refs[kind]

@@ -60,6 +60,21 @@ def st_filter():
             f'[r][p]hstack,setsar=405/407:max=1000')
 
 
+
+# SEGA official YouTube captures (prefix 'sega_', 9:16, 1080x1920, 30 fps, BT.709, AUTO x5):
+# Uniform affine match to st_ normalized canvas (SIFT fit: scale=0.7350 -> 794x1412 at (143, 28) inside 1080x1440).
+SEGA_W, SEGA_H, SEGA_Y = 794, 1412, 28
+
+
+def sega_filter():
+    x = (CW - SEGA_W) // 2
+    return (f'fps=30,scale={SEGA_W}:{SEGA_H}:flags=lanczos:out_color_matrix=bt709:out_range=tv,'
+            f'pad={CW}:{CH}:{x}:{SEGA_Y}:black,'
+            f'fillborders=left={x}:right={CW - SEGA_W - x}:top={SEGA_Y}:mode=smear,'
+            f'setsar=1,scale={PW}:{PH}:flags=lanczos,setsar=1,'
+            f'pad=1920:{PH}:{PANEL_X}:0:black,setsar=405/407:max=1000')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('prefix'); ap.add_argument('videos', nargs='+')
@@ -69,13 +84,14 @@ def main():
     prefix = a.prefix
     cut = (['-ss', str(a.start)] if a.start else []) + (['-t', str(a.secs)] if a.secs else [])
     for v in a.videos:
-        out = os.path.join(a.out, prefix + os.path.splitext(os.path.basename(v))[0] + '.mp4')
+        base = os.path.splitext(os.path.basename(v))[0]
+        out = os.path.join(a.out, (base if base.startswith(prefix) else prefix + base) + '.mp4')
         if os.path.exists(out):
             print('exists', out)
             continue
-        vf = st_filter() if prefix == 'st_' else f'fps=30,scale={PW}:{PH}:flags=lanczos,pad=1920:{PH}:{PANEL_X}:0:black'
+        vf = (st_filter() if prefix == 'st_' else sega_filter() if prefix == 'sega_' else f'fps=30,scale={PW}:{PH}:flags=lanczos,pad=1920:{PH}:{PANEL_X}:0:black')
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *cut, '-i', v, '-vf', vf, '-c:v', 'libx264', '-preset', 'medium',
-                        '-crf', '18', '-pix_fmt', 'yuv420p', *(ST_TAGS if prefix == 'st_' else []), '-c:a', 'copy', out], check=True)
+                        '-crf', '18', '-pix_fmt', 'yuv420p', *(ST_TAGS if prefix in ('st_', 'sega_') else []), '-c:a', 'copy', out], check=True)
         print('wrote', out)
 
 

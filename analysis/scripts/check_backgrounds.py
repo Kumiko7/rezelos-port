@@ -82,7 +82,7 @@ def main():
                 v, t, pub = src.get('video'), src.get('t'), x.get('bg_picture')
                 if not v or t is None or x.get('video') or not pub or only and not (src.get('override') or {}).get('inserted'):
                     continue
-                kind = 'st' if v.startswith('st_') else 'sb' if v.startswith('sb_') else 'k'
+                kind = 'st' if v.startswith(('st_', 'sega_')) else 'sb' if v.startswith('sb_') else 'k'
                 if kind not in refs:
                     refs[kind] = dt.references(kind)
                 R, strips = refs[kind]

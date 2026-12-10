@@ -138,7 +138,7 @@ def main():
                 im = fr.at(t + dt)
                 if im is None:
                     continue
-                vals = [read_value(im[:, PANEL_X:PANEL_X + PW], e, G, v.startswith('st_')) for e in ENDS]
+                vals = [read_value(im[:, PANEL_X:PANEL_X + PW], e, G, v.startswith(('st_', 'sega_'))) for e in ENDS]
                 best = [nv if nv[0] is not None and nv[1] > b[1] else b for nv, b in zip(vals, best)]
             score = min(sc for _, sc in best) if all(val is not None for val, _ in best) else 0
             if score >= MIN_SCORE:

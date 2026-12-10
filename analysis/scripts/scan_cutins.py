@@ -37,7 +37,7 @@ CARD, SOUND, SR = 0.9, 0.55, 16000
 
 
 def kind_of(v):
-    return 'st' if v.startswith('st_') else 'sb' if v.startswith('sb_') else 'k'
+    return 'st' if v.startswith(('st_', 'sega_')) else 'sb' if v.startswith('sb_') else 'k'
 
 
 def lavender(p):

@@ -67,7 +67,7 @@ def edges(f):
 
 
 def kind_of(v):
-    return 'st' if v.startswith('st_') else 'sb' if v.startswith('sb_') else 'k'
+    return 'st' if v.startswith(('st_', 'sega_')) else 'sb' if v.startswith('sb_') else 'k'
 
 
 def lines_of(chapter):

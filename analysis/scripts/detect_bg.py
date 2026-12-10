@@ -157,7 +157,7 @@ def main():
             rec = {'scenario_id': x['scenario_id'], 't': src.get('t'), 'data': x['bg_picture']}
             s = None
             if src.get('video') and src.get('t') is not None and not x['video'] and x['scenario_type'] != 4:
-                st = src['video'].startswith('st_')
+                st = src['video'].startswith(('st_', 'sega_'))
                 M_v = M_st if st else M_sb if src['video'].startswith('sb_') else M
 
                 def look(at):

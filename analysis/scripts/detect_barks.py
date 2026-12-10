@@ -235,7 +235,7 @@ def detect(video, bmap=None, mx=None, all_banks=None):
         sp = x['msg_character']
         if not sp:
             continue
-        if video.startswith(('sb_', 'st_')) and 'advs_' in x['voice']:
+        if video.startswith(('sb_', 'st_', 'sega_')) and 'advs_' in x['voice']:
             continue                                  # a story voice plays instead (IsFullVoice)
         bs = banks_for_line(x, s['sec'], bmap, all_banks)
         if not bs:
