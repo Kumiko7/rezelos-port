@@ -15,7 +15,7 @@ Each picture is skipped when its output exists, so a re-run only adds what is mi
 
 usage: extract_gallery.py [--workers N] [--limit N]     (--limit: the first N cards of each kind, for a test run)
 """
-import argparse, base64, gzip, json, os, re, sys
+import argparse, base64, gzip, json, os, re, shutil, sys
 from concurrent.futures import ProcessPoolExecutor
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -23,6 +23,7 @@ ASSETS = os.path.join(ROOT, 'archive', 'files', 'AssetBundle', 'assets')
 PUBLIC = os.path.join(ROOT, 'viewer', 'public')
 MASTER = os.path.join(ROOT, 'archive', 'server', 'common_GetBaseData', 'type=Card,key=0.json')
 GALLERY = os.path.join(PUBLIC, 'gallery')
+UNRELEASED_DIR = os.path.join(ROOT, 'archive', 'external', 'card_gallery_unreleased')
 
 HOME_FLAT = [('home_bg000', 'adv_bg169a_memory'), ('home_bg001', 'home_bg001a_memory'),
              ('home_bg002', 'home_bg002a_memory_door'), ('home_bg003', 'home_bg003a_memory_outerrim')]
@@ -145,6 +146,36 @@ def main():
     for e in errors:
         print('   failed', *e)
 
+    # 4. unreleased cards from the official card gallery (archive/external/card_gallery_unreleased/)
+    unrel_manifest = os.path.join(UNRELEASED_DIR, 'manifest.json')
+    n_unrel = 0
+    if os.path.exists(unrel_manifest):
+        from PIL import Image
+        entries = json.load(open(unrel_manifest, encoding='utf-8'))
+        if a.limit:
+            entries = entries[:a.limit]
+        for m in entries:
+            cid = m['id']
+            variants = []
+            cx, cy, side = m['crop']
+            for v, key in (('a', 'before'), ('b', 'after')):
+                src = os.path.join(UNRELEASED_DIR, m[key])
+                if not os.path.exists(src):
+                    continue
+                card_out = os.path.join(GALLERY, 'card', f'{cid}{v}.jpg')
+                if not os.path.exists(card_out):
+                    shutil.copy2(src, card_out)
+                thumb_out = os.path.join(GALLERY, 'thumb', f'{cid}{v}.jpg')
+                if not os.path.exists(thumb_out):
+                    with Image.open(src) as im:
+                        crop = im.crop((cx, cy, cx + side, cy + side))
+                        save_jpeg(crop, thumb_out, size=200)
+                variants.append(v)
+            if variants:
+                g = groups.setdefault(m['char_id'], {'id': m['char_id'], 'name': m['char_name'], 'cards': []})
+                g['cards'].append({'id': cid, 'name': m['name'], 'rarity': None, 'variants': variants, 'unreleased': True})
+                n_unrel += 1
+
     ok = lambda p: os.path.exists(os.path.join(GALLERY, p))
     for g in groups.values():
         for c in g['cards']:
@@ -158,7 +189,7 @@ def main():
     bgs = [b for b in bgs if os.path.exists(os.path.join(PUBLIC, 'bg', b['bg'] + '.png'))]
     json.dump(bgs, open(os.path.join(PUBLIC, 'data', 'home_bgs.json'), 'w', encoding='utf-8'), indent=0)
     n = sum(len(g['cards']) for g in gallery['characters'])
-    print(f'-- gallery.json: {len(gallery["characters"])} characters, {n} cards, {len(gallery["memory"])} memory cards; '
+    print(f'-- gallery.json: {len(gallery["characters"])} characters, {n} cards ({n_unrel} unreleased), {len(gallery["memory"])} memory cards; '
           f'home_bgs.json: {len(bgs)}; {len(errors)} failed', flush=True)
     return 1 if errors else 0
 
