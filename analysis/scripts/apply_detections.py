@@ -2037,26 +2037,32 @@ def apply_visual_audit(lines, entries, stats):
 
 
 def apply_visual_audit_post(lines, entries, stats):
-    """Apply post-motion visual audit additions (e.g. append_motion for option clips) after match_motions()."""
+    """Apply post-motion visual audit fixes (set_motion / append_motion) after match_motions()."""
     if not entries:
         return
     by_sid = {x['scenario_id']: x for x in lines}
     by_key = line_keys(lines)
     for e in entries:
+        sm = e.get('set_motion')
         am = e.get('append_motion')
-        if not am:
+        if sm is None and not am:
             continue
         x = by_sid.get(e.get('scenario_id'))
         if x is None and e.get('video') is not None:
             x = by_key.get(f"{e['video']}|{e['t']}")
         if x is None:
             continue
-        cur = (x.get('motion') or '').strip()
-        parts = [p.strip() for p in cur.split(',') if p.strip()]
-        if am not in parts:
-            parts.append(am)
-            x['motion'] = ','.join(parts)
-            stats[f'visual_audit:append_motion:{am}'] += 1
+        if sm is not None and x.get('motion') != sm:
+            x.setdefault('_src', {}).setdefault('data_motion', x.get('motion'))
+            x['motion'] = sm
+            stats['visual_audit:set_motion'] += 1
+        if am:
+            cur = (x.get('motion') or '').strip()
+            parts = [p.strip() for p in cur.split(',') if p.strip()]
+            if am not in parts:
+                parts.append(am)
+                x['motion'] = ','.join(parts)
+                stats[f'visual_audit:append_motion:{am}'] += 1
 
 
 def apply_sfx_audit(lines, entries, stats):

@@ -2,15 +2,63 @@
 removals, before match_motions). Card from card_tags.json, motion from states.json. A line the matchers did not decide keeps
 what the older detectors and the weak overrides (analysis/overrides/lines.json "weak": true, the model-made reviews) gave it;
 a line with a strong override of character or motion is not touched (its picture still counts as the previous line's)."""
-import os, re
+import glob, json, os, re
 
 LIVE2D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'viewer', 'public', 'live2d')
 ACCEPT = ('first', 'wide', 'combo')
 TIE_NEAR, LABEL_LEAD = .012, .01
+_SEVERE_FX_RE = re.compile(r'(eye_shadow|namida|tear|yami|kage_face)', re.I)
+_SEVERE_CACHE = {}
 
 
 def has(cid, clip):
     return os.path.exists(os.path.join(LIVE2D, cid, 'motions', f'AC_{cid}_{clip}.motion3.json'))
+
+
+def _curve_max(segs):
+    if len(segs) < 2:
+        return 0.0
+    mx = float(segs[1])
+    i, n = 2, len(segs)
+    while i < n:
+        if segs[i] == 1:
+            if i + 6 < n:
+                mx = max(mx, float(segs[i + 6]))
+            i += 7
+        else:
+            if i + 2 < n:
+                mx = max(mx, float(segs[i + 2]))
+            i += 3
+    return mx
+
+
+def is_severe_fx(cid, clip):
+    if cid not in _SEVERE_CACHE:
+        found = set()
+        prefix = f'AC_{cid}_'
+        for fp in glob.glob(os.path.join(LIVE2D, cid, 'motions', '*.motion3.json')):
+            fn = os.path.basename(fp)
+            if not fn.startswith(prefix) or 'option' in fn.lower():
+                continue
+            name = fn[len(prefix):-len('.motion3.json')]
+            try:
+                d = json.load(open(fp, encoding='utf-8'))
+            except Exception:
+                continue
+            for c in d.get('Curves', ()):
+                if c.get('Target') == 'Parameter' and _SEVERE_FX_RE.search(c.get('Id', '')) and _curve_max(c.get('Segments', ())) >= 0.4:
+                    found.add(name)
+                    break
+        _SEVERE_CACHE[cid] = found
+    return clip in _SEVERE_CACHE[cid]
+
+
+def clean_body(cid, b):
+    if b.endswith('_hai'):
+        base = b[:-4]
+        if has(cid, 'act_' + base) and not is_severe_fx(cid, 'act_' + base):
+            return base
+    return 'normal'
 
 
 def st(clip):
@@ -106,17 +154,31 @@ def apply_matchers(lines, tags, states, strong, motion_for, family, stats, stron
             elif how not in ACCEPT:
                 stats[f'{how}: kept'] += 1
                 how = None
+            if how and not e.get('body') and e['kind'] == 'F' and e['fit'] < -0.35 and e['lead'] < 0.04 and is_severe_fx(now, e['motion']):
+                stats['low-lead neg-fit severe-fx face: refused'] += 1
+                how = None
             if how:
                 sure = e['llead'] > LABEL_LEAD and e['how'] == 'first'
                 lab = e['label'] if e['label'] != 'none' and (sure or e['how'] == 'first') else None
                 began = lab if lab and sure and st(lab) in alike else None       # an act seen starting on this line
+                if not e.get('body') and e['kind'] == 'A' and e['fit'] < 0 and is_severe_fx(now, 'act_' + n):
+                    n = clean_body(now, n)
+                    if began and is_severe_fx(now, began):
+                        began = None
+                    stats['body-only low-fit severe-fx: cleaned'] += 1
                 if e.get('body'):
+                    eff_body = e['body']
+                    if is_severe_fx(now, 'act_' + eff_body) and not is_severe_fx(now, e['motion']):
+                        eff_body = clean_body(now, eff_body)
+                        stats['severe body + clean face: cleaned'] += 1
                     face = f"AC_{now}_{e['motion']}"
-                    if not new and body == e['body'] and state in alike:
+                    if not new and body == eff_body and state in alike:
                         act = ''
+                    elif eff_body == 'normal':
+                        act = face if (new or body in (None, 'normal')) else (f'AC_{now}_act_normal_w,{face}' if has(now, 'act_normal_w') else face)
                     else:
-                        act = face if not new and body == e['body'] else f"AC_{now}_act_{e['body']},{face}"
-                    body = e['body']
+                        act = face if not new and body == eff_body else f"AC_{now}_act_{eff_body},{face}"
+                    body = eff_body
                 elif began and e['kind'] == 'A':
                     act, body = f'AC_{now}_{began}', st(began)
                     n = st(began)

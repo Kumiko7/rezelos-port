@@ -255,7 +255,7 @@ export class Stage {
     this.effectDef = fetch(`/bgfx/${prefab}.json`).then(r => r.json()).catch(() => null);
     const def = await this.effectDef;
     if (!def || name !== this.effectName) return;
-    this.effect = new BackgroundFx(def, H / this.effectUnits, [0, 0, W, H]);
+    this.effect = new BackgroundFx(def, H / this.effectUnits, [0, 0, W, H], state);
     const targetLayer = /^adv_ef_invisible_(big_)?dark_smoke$/.test(prefab) ? this.bgEffectLayer : this.effectLayer;
     targetLayer.addChild(this.effect.view);
   }
