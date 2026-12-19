@@ -334,8 +334,9 @@ export class BackgroundFx {
       if (!s.active || !s.emission || !s.renderer?.texture) continue;
       const tex = PIXI.Texture.from(`/bgfx/tex/${s.renderer.texture}.png`);
       const sys = new System(s, def.quad, px, origin, tex);
-      if (state === 'b' && !s.prewarm && s.looping && sys.rate > 0) {
-        for (let t = 0; t < s.length; t += 1 / 30) sys.update(1 / 30, false);
+      if ((state === 'a' || state === 'b') && !s.prewarm && s.looping && sys.rate > 0) {
+        const dur = Math.max(s.length, s.main?.startLifetime?.scalar || 0);
+        for (let t = 0; t < dur; t += 1 / 30) sys.update(1 / 30, false);
       }
       this.systems.push(sys);
       this.view.addChild(sys.container);
