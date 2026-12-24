@@ -452,7 +452,22 @@ def decide(scan_path=SCAN_OUT, out_path=HITS_OUT):
                 })
                 stats[why] += 1
         if kept:
-            out[v] = sorted(kept, key=lambda r: r['t'])
+            kept.sort(key=lambda r: r['t'])
+            # Suppress self-sidelobe echo hits of non-loop SFX (e.g. notice01 at +0.82s, beat01 at +0.94s, large_bell01 at +2.62s)
+            dedup = []
+            for r in kept:
+                if not r['effect'].endswith('_loop'):
+                    if any(
+                        p['effect'] == r['effect']
+                        and 0.0 < r['t'] - p['t'] <= 1.2
+                        and r['z'] < p['z'] * 0.95
+                        and r['corr'] < p['corr'] * 0.85
+                        for p in dedup
+                    ):
+                        stats['dropped_sidelobe'] += 1
+                        continue
+                dedup.append(r)
+            out[v] = dedup
     json.dump(out, open(out_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'sfx residual hits: {sum(len(v) for v in out.values())} hits in {len(out)} recordings '
           f'({dict(stats)}) -> {out_path}', flush=True)

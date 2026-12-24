@@ -203,18 +203,36 @@ def search(Rdb, f0, b, top=5, lag=LAG):
         return []
     c = np.einsum('ntb,dtb->nd', A, windows(Rdb, f0, lags, NP))
     best = []
-    for i in np.argsort(c.max(1))[::-1][:top]:
+    # Rescore top 10 (not 5) and pad short voice cues with silence on both sides so a ~0.24s grunt
+    # (e.g. advk_subaru_kirare) cannot beat a longer spoken word by matching one syllable inside it.
+    n_cand = max(top, 10) if b != '*se' else top
+    for i in np.argsort(c.max(1))[::-1][:n_cand]:
         B = full[i]
         d0 = lags[int(c[i].argmax())]
-        sc = []
-        for d in range(d0 - 3, d0 + 4):
-            seg = Rdb[f0 + d:f0 + d + len(B)]
-            if len(seg) == len(B):
-                sc.append((am._pearson(seg, B), d))
+        if b != '*se':
+            pad_l = 10
+            pad_r = max(10, 52 - len(B) - pad_l)
+            Bp = np.vstack([
+                np.full((pad_l, B.shape[1]), FLOOR, np.float32),
+                B,
+                np.full((pad_r, B.shape[1]), FLOOR, np.float32),
+            ])
+            sc = []
+            for d in range(d0 - 3, d0 + 4):
+                st = f0 + d - pad_l
+                en = st + len(Bp)
+                if st >= 0 and en <= len(Rdb):
+                    sc.append((am._pearson(Rdb[st:en], Bp), d))
+        else:
+            sc = []
+            for d in range(d0 - 3, d0 + 4):
+                seg = Rdb[f0 + d:f0 + d + len(B)]
+                if len(seg) == len(B):
+                    sc.append((am._pearson(seg, B), d))
         if sc:
             s, d = max(sc)
             best.append((round(s, 3), names[i], round(d / FPS, 3)))
-    return sorted(best, reverse=True)
+    return sorted(best, reverse=True)[:top]
 
 
 def residual_db(mx):

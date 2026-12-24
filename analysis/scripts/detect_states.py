@@ -216,14 +216,28 @@ class Model:
         for k, p in enumerate(self.P):
             d['F' if len(p) > 3 else 'L' if p[0].endswith('_w') else 'A', p[3] if len(p) > 3 else p[0]][p[1]] = k
         self.ix = {h: (np.array(sorted(v)), np.array([v[g] for g in sorted(v)])) for h, v in d.items()}
-        self.sn = self.groups([st(p[3] if len(p) > 3 else p[0]) for p in self.P])
+        # Restrict wide face_search to settled poses for acts (g >= 1.0 and face-similar to g=5.0)
+        # so pre-expression transition frames (e.g. act_zetsubou@0.1s neutral face) cannot win on settled lines
+        fg_all = (self.G * self.fm[:, :, Y0:Y1]).reshape(len(self.G), -1)
+        fg_all = fg_all / fg_all.norm(dim=1, keepdim=True).clamp(min=1e-9)
+        settled_idx = set()
+        for (k, n), (g, ix) in self.ix.items():
+            if k != 'A':
+                settled_idx.update(int(x) for x in ix)
+            else:
+                c_end = (fg_all[ix] @ fg_all[int(ix[-1])]).cpu().numpy()
+                keep = [int(ix[j]) for j in range(len(ix)) if g[j] >= 1.0 and c_end[j] >= 0.90]
+                settled_idx.update(keep or [int(ix[-1])])
+        sn_all = self.groups([st(p[3] if len(p) > 3 else p[0]) for p in self.P])
+        self.sn_all = sn_all
+        self.sn = {s_name: [idx for idx in idxs if idx in settled_idx]
+                   for s_name, idxs in sn_all.items() if any(idx in settled_idx for idx in idxs)}
         # states whose settled pictures coincide
         rep = {}
         for (k, n), (g, ix) in self.ix.items():
             rep.setdefault(st(n), int(ix[-1] if k == 'A' else ix[len(ix) // 4]))
         ns = list(rep)
-        g = (self.G[[rep[n] for n in ns]] * self.fm[:, :, Y0:Y1]).reshape(len(ns), -1)
-        g = g / g.norm(dim=1, keepdim=True).clamp(min=1e-9)
+        g = fg_all[[rep[n] for n in ns]]
         c = (g @ g.T).cpu().numpy()
         self.eq = {(a, b) for i, a in enumerate(ns) for j, b in enumerate(ns) if i == j or c[i, j] > ALIKE}
         self.X = None
@@ -315,25 +329,39 @@ class Model:
                   alts=[[n, round(v, 3)] for n, v in o[:4]], kind=kinds[0][1], motion=kinds[0][2])
         if not first_ok and fit < EMPTY_FIT:
             return {**e2, 'how': 'empty'}
+        cs = None
+        if first_ok and win_fc < .88:
+            CS = torch.stack([corr(self.G, self.M, t[k][:, Y0:Y1]) for k in q], 1).cpu().numpy()
+            cs = self.by(CS, self.sn)
         GX, MX = self.combos()
         if GX is not None:
             f = self.by(face_search(GX, MX, t0[q], self.fm).cpu().numpy(), self.cf)
             oc = sorted(f.items(), key=lambda x: -x[1])
-            if oc[0][1] > fit + COMBO_GAIN:
-                c, cfit = oc[0]
-                l2 = cfit - max([v for n, v in oc[1:] if not self.same(c, n)] + [fit])
+            c, cfit = oc[0]
+            bad_first = (first_ok and not self.same(c, d['state'])
+                         and win_fc < .88 and cfit >= FIT2 and cfit >= win_fc + .06)
+            if cfit > fit + COMBO_GAIN or bad_first:
                 B = torch.stack([corr(GX[self.cf[c]], MX[self.cf[c]], t[k][:, Y0:Y1]) for k in q], 1).cpu().numpy()
                 b = {a: float(B[[j for j, k in enumerate(self.cf[c]) if self.ca[k] == a]].max(0).mean())
                      for a in {self.ca[k] for k in self.cf[c]}}
                 ob = sorted(b.items(), key=lambda x: -x[1])
+                l2 = cfit - max([v for n, v in oc[1:] if not self.same(c, n)] + [fit])
                 how = ('combo' if l2 > LEAD2 else 'tie') if cfit > FIT2 else 'review'
-                if not first_ok or (how == 'combo' and cfit > win_fc + .04):
+                take = cfit > fit + COMBO_GAIN and (not first_ok or (how == 'combo' and cfit > win_fc + .04))
+                if not take and bad_first:
+                    s_has_face = not self.same(top, d['state']) and fit >= cfit - COMBO_GAIN
+                    if ob[0][1] >= .70 and (not s_has_face or ob[0][1] >= cs.get(top, -1.) + .02):
+                        take, how = True, 'combo'
+                        l2 = cfit - max([v for n, v in oc[1:] if not self.same(c, n)] + [win_fc])
+                if take:
                     return {**e2, 'how': how, 'state': c, 'kind': 'F', 'body': ob[0][0], 'fit': cfit, 'lead': l2,
                             'motion': next(p[3] for p in self.PX if p[3][5:].replace('_w', '') == c),
                             'blead': ob[0][1] - (ob[1][1] if len(ob) > 1 else 0), 'alts': [[n, round(v, 3)] for n, v in oc[:4]],
                             'alike': sorted(n for n in self.sn if n != c and self.same(c, n))}
         if first_ok:
-            if not self.same(top, d['state']) and lead > LEAD2 and fit > win_fc + .06 and (fit > FIT2 or (win_fc < .78 and fit > .85)):
+            if (not self.same(top, d['state']) and lead > LEAD2 and fit > win_fc + .06
+                    and (fit > FIT2 or (win_fc < .78 and fit > .85))
+                    and (cs is None or (cs.get(top, -1.) >= .70 and cs.get(top, -1.) >= cs.get(d['state'], -1.) - .05))):
                 return {**e2, 'how': 'wide'}
             return e
         if fit > FIT2 and lead <= LEAD2 and len(r) >= 2:
